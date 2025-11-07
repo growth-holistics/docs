@@ -1,6 +1,6 @@
 ---
-title: "Handle Path Ambiguity in Dataset"
-description: Scenarios that give rise to ambiguous paths in datasets, and how to handle them
+title: "Path Ambiguity in Dataset"
+description: Understanding and resolving ambiguous join paths in datasets
 slug: /docs/dataset-path-ambiguity
 ---
 
@@ -12,173 +12,273 @@ A grasp of these concepts will help you understand this documentation better:
 
 ## Introduction
 
-In this document, we will go through two common scenarios in which ambiguous path will happen, and how to handle them.
+When building datasets with multiple models, you may encounter situations where there are multiple possible join paths between two models. This is called path ambiguity, and understanding how Holistics handles it is crucial for building accurate analytics.
 
-## Example 1: Role-playing Dimension
+For example, you have some models with relationships as below:
 
-### Definition
-In Star Schema design, a **role-playing dimensions** are dimensions that are used more than once in a fact table, each time with a different meaning or role.
+```aml title="ecommerce.dataset.aml"
+Dataset ecommerce {
+  ...
+  models: [orders, users, order_items, countries, merchants, products, cities]
 
-In Holistics, this design can be imitated by creating multiple relationships between two tables. For example, in an eCommerce company, the date dimension model has three relationships to the `Orders` facts. The same dimension table can be used to filter the facts by order date, delivery date, or cancelled date.
-
-<img alt="Role Playing Dim Date Orders" title="" src="https://cdn.holistics.io/docs/v4/amql/muilti-relationships/role-playing-dim-date-orders.png" width="811" height="447" />
-
-While this design is possible, it's important to understand that there can only be one active relationship between two Holistics models. All remaining relationships must be disabled to make this Dataset not being ambiguous. 
-
-Having a single active relationship means there is a default filter propagation from `date` dim model to `orders` fact model. In this instance, the active relationship is set to the most common filter that is used by reports, which is the `Date → Orders Created Date` and what you can only answer is how many orders has been created (instead of how many orders that has been `delivered` or `cancelled`)
-
-### Solution
-
-To solve the problem of this design, we can use the [**`with_relationship()`**](/as-code/reference/with_relationships) function. The function literally telling Holistics that for this expression, use this relationship, **even if it is inactive**.
-
-:::caution
-Note that the relationships used in `with_relationships()` must be **pre-defined in the dataset.**
-:::
-
-Let’s say that we want to understand how many Orders have been delivered, cancelled, refunded, you can create the metrics as below
-
-```tsx
-Dataset role_playing_dim {
-  models: [
-    fct_orders,
-    dim_dates
-  ]
   relationships: [
-    relationship(fct_orders.created_at > dim_dates.date, true),
-    relationship(fct_orders.cancelled_at > dim_dates.date, false),
-    relationship(fct_orders.delivered_at > dim_dates.date, false),
-    relationship(fct_orders.refunded_at > dim_dates.date, false)
+    relationship(orders.user_id > users.id, true),
+    relationship(order_items.order_id > orders.id, true),
+    relationship(cities.country_code > countries.code, true),
+    relationship(users.city_id > cities.id, true),
+    relationship(order_items.product_id > products.id, true),
+    relationship(products.merchant_id > merchants.id, true),
+    relationship(merchants.city_id > cities.id, true)
   ]
-
-	// AQL Metrics
-	metric total_created_orders { 
-		label: 'Total Created Orders'
-		type: 'number'
-		definition: @aql fct_orders | count(fct_orders.id);;
-	}
-	
-	metric total_delivered_orders {
-		label: 'Total Delivered Orders'
-		type: 'number'
-		definition: @aql 
-			fct_orders 
-			  | count(fct_orders.id)
-			  | with_relationships(fct_orders.delivered_at > dim_dates.date)
-		;;
-	}
-
-	metric total_cancelled_orders {
-		label: 'Total Cancelled Orders'
-		type: 'number'
-		definition: @aql 
-			fct_orders 
-			  | count(fct_orders.id)
-			  | with_relationships(fct_orders.cancelled_at > dim_dates.date)
-		;;
-	}
-	
-	metric total_refunded_orders {
-		label: 'Total Refunded Orders'
-		type: 'number'
-		definition: @aql 
-			fct_orders 
-			  | count(fct_orders.id)
-			  | with_relationships(fct_orders.refunded_at > dim_dates.date)
-		;;
-	}
 }
 ```
 
-And then when you use these metrics altogether, you will get the Result like below
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/f92fc30-ambiguous2.png" width="1683" height="865" />
 
-```tsx
+To answer the question **"Total order quantity by countries"**, you drag in Country Name from `countries` and Total Order Quantity from `order_items`.
+
+```aml
 explore {
-	dimensions {
-		dim_dates.date
-	}
-	// Note that metrics defined in models are called measures
-	measures {
-		total_created_orders,
-		total_delivered_orders,
-		total_cancelled_orders,
-		total_refunded_orders
-	}
-}
-```
-
-<img alt="Chart Role Playing Dim" title="" src="https://holistics-cdn.s3.ap-southeast-1.amazonaws.com/docs/v4/amql/muilti-relationships/chart-role-playing.png" width="1563" height="847" />
-
-
-## Example 2: Fact Constellation Schema Design
-
-### Definition
-
-Fact Constellation Schema is also known as Galaxy Schema that further divides Star Schema in small Star Schema(s) where there are more than one Fact Tables and Reusable dimension to connect multiple Fact Tables.
-
-For example, you could have a fact table for `orders` and another fact table for `inventory`, both linked to the same dimension tables for `products`, `dates`. 
-
-In Holistics, in order for this Dataset to be functional without facing the ambiguous error, you would have to disable 1 relationship from dim to fact. For example, in this case, I will disable the relationship from Products to Inventory
-
-<img alt="Fact Constellation Schema" title="" src="https://holistics-cdn.s3.ap-southeast-1.amazonaws.com/docs/v4/amql/muilti-relationships/fact_constellation_schema.png" width="1164" height="723" />
-
-With this relationship setup, you’re unable to find out what are the Total Quantity Available for a specific product just by using the Drag and Drop in the Dataset Explore because the direct relationship between Products and Inventory is inactive. 
-
-This implies that, in the Dataset Explore, when you use the combination of Product Name and Sum of Quantity Available, instead of the filtering direction goes from `Products → Inventory`, it will go from `Products → Orders → Dates → Inventory` which is analytically incorrect.
-
-### Solution
-
-What is you want to build a Report that tells
-
-- Total Quantity Available by Product
-- Total GMV by Product
-- Filtered by Month
-
-One of the solution can be done here is to use `with_relationship()` in the context of the metric Total Quantity Available by Product
-
-```tsx
-Dataset galaxy_schema {
-  models: [
-    fct_inventory,
-    dim_products,
-    fct_orders,
-    dim_dates
-  ]
-  relationships: [
-    relationship(fct_orders.product_id > dim_products.id, true),
-    relationship(fct_inventory.product_id > dim_products.id, false),
-    relationship(fct_orders.created_at > dim_dates.date, true),
-    relationship(fct_inventory.created_at > dim_dates.date, true)
-  ]
-
-  // AQL Metrics here
-  metric total_available_products {
-    label: 'Total Available Quantity Product'
-    type: 'number'
-    definition: @aql 
-      fct_inventory 
-        | sum(fct_inventory.quantity_available) 
-        | with_relationships(fct_inventory.product_id > dim_products.id) 
-      ;;
+  dimensions {
+    country_name: countries.name
+  }
+  measures {
+    total_order_quantity: sum(order_items.quantity)
   }
 }
 ```
 
-And then when using it in the Dataset Explore to build the report, you will get the Result like below
+As you can see, there are two ways to go from `countries` to `order_items`:
 
-```tsx
-explore {
-	dimensions {
-		dim_products.name
-	}
-	// Note that metrics defined in models are called measures
-	measures {
-		total_available_products,
-		total_gmv_by_products: sum(fct_orders.item_values)
-	}
-	filters {
-		dim_dates.date matches @(last 6 months)
-	}
+- **Path A:** countries → cities → **users → orders → order_items** (by customer country)
+- **Path B:** countries → cities → **merchants → products → order_items** (by merchant country)
+
+Each path will produce a different result with different business meanings (total values by users' countries vs. by merchants' countries).
+
+## How Holistics Resolves Ambiguity Automatically
+
+When multiple paths exist, Holistics intelligently selects the most analytically correct path using a ranking algorithm. You can create datasets with all relationships active, and Holistics will automatically choose the right path at query time.
+
+The algorithm works in 4 steps:
+
+### Step 1: Path Tier Classification
+
+All possible paths are categorized into 4 tiers based on common analytics patterns:
+
+- **Tier 1 (Best):** Only **one-to-many** relationships (e.g., dimension → fact, like `countries → cities → users → orders`)
+- **Tier 2:** Only **many-to-one** relationships (e.g., fact → dimension, like `orders → users → cities → countries`)
+- **Tier 3:** Special sequential patterns (e.g., many-to-many using junction tables, like `users → orders → order_items → products`)
+- **Tier 4:** Mixed patterns not matching the above
+
+### Step 2: Assign Weights
+
+Each relationship in a path has a **default weight of 0**. Weights increase when you explicitly specify relationships:
+
+- **Default relationships** (defined in dataset): Weight = 0
+- **[`with_relationships()`](/as-code/reference/with_relationships) specified**: Higher weight than default
+- **Nested `with_relationships()`**: Inner (nested) relationships get even higher weight
+
+This means explicitly specified paths using `with_relationships()` take priority over default paths.
+
+### Step 3: Rank Paths
+
+Paths are compared in this order:
+1. **Tier first** (Tier 1 > Tier 2 > Tier 3 > Tier 4)
+2. **Weight second** (higher scores preferred)
+3. **Path length third** (shorter paths preferred as they're simpler and more performant)
+
+### Step 4: Automatic Selection with Transparency
+
+- **Clear winner:** Holistics automatically uses the best-ranked path
+- **Tie situation:** If multiple paths have identical rankings, Holistics will:
+  - Show a **warning** in the query preview
+  - Indicate which path was chosen
+  - Suggest resolving ambiguity manually
+
+## Examples
+
+### Example 1: Clear Winner Based on Tier Ranking
+
+Query: "Total products by cities"
+
+**Path 1:** `cities → merchants → products` **(3 hops)**
+- **Business meaning:** Total products produced/sold by merchants in each city
+- **Pattern:** cities → merchants → products
+- **Tier:** Only one-to-many relationships → **Tier 1** (Best)
+- **Length:** 3 hops
+
+**Path 2:** `cities → users → orders → order_items → products` **(5 hops)**
+- **Business meaning:** Total products bought by users living in each city
+- **Pattern:** cities → users → orders → order_items (junction) → products
+- **Tier:** Many-to-many using junction table (order_items) → **Tier 3**
+- **Length:** 5 hops
+
+#### Result: Holistics automatically selects Path 1 
+
+![](https://media.holistics.io/f36960d4-relationship-tier-ranking.png)
+
+- **Tier 1 ranks higher than Tier 3** (tier is the primary ranking criteria)
+- Path 1 has a simpler dimension → fact pattern
+- Path 2 requires a junction table, making it more complex
+
+Both paths are analytically correct but answer different business questions.
+
+#### Overriding the automatic selection
+
+If you need Path 2 (products bought by city residents) instead of Path 1 (products sold by city merchants), you can use [`with_relationships()`](/as-code/reference/with_relationships) to control which path to use. We want the customer path instead of the merchant path, so we disable the direct merchant relationship:
+
+```aml title="ecommerce.dataset.aml"
+Dataset ecommerce {
+  ...
+  metric products_bought_by_city_residents {
+    label: 'Products Bought by City Residents'
+    type: 'number'
+    definition: @aql
+      products
+        | count(products.id)
+        | with_relationships(
+            //highlight-next-line
+            relationship(products.merchant_id > merchants.id, false, 'two_way')
+          )
+    ;;
+  }
 }
 ```
 
-<img alt="Result Fact Constellation Schema" title="" src="https://cdn.holistics.io/docs/v4/amql/muilti-relationships/result_fact_constellation_schema.png" width="1100" height="728" />
+By disabling the `products → merchants` relationship, we're telling Holistics: "Don't take the direct path through merchants. Instead, use the longer path through order_items, orders, and users to reach cities."
+
+![](https://media.holistics.io/21adcd7d-with-rela-ambiguous.png)
+
+### Example 2: Tie Situation with Same Tier, Weight, and Path Length
+
+Query: "Total order items by countries"
+
+**Path A:** `countries → cities → users → orders → order_items` **(5 hops)**
+- **Business meaning:** Order items from customers in each country
+- **Tier:** Only one-to-many relationships → **Tier 1**
+- **Length:** 5 hops
+
+**Path B:** `countries → cities → merchants → products → order_items` **(5 hops)**
+- **Business meaning:** Order items from merchants located in each country
+- **Tier:** Only one-to-many relationships → **Tier 1**
+- **Length:** 5 hops
+
+**Result:** Both paths have:
+- Same tier (Tier 1 - both are valid dimension-to-fact patterns)
+- Same length (5 hops)
+- Same weights (both use default relationships)
+
+When faced with a tie, **Holistics will automatically pick one of the paths** and may display a warning in the query preview, suggesting that you explicitly define which path to use for better clarity.
+
+![](https://media.holistics.io/9ac217dd-relationship-auto-pick-path.png)
+
+**Overriding the automatic selection:**
+
+If you need a different path than the one Holistics selected, you can use [`with_relationships()`](/as-code/reference/with_relationships) to explicitly control which path to use. In this example, we want the merchant path instead of the customer path, so we disable the relationship that leads through customers:
+
+```aml title="ecommerce.dataset.aml"
+Dataset ecommerce {
+  ...
+  metric orders_by_merchant_countries {
+    label: 'Total Orders by Merchant Countries'
+    type: 'number'
+    definition: @aql
+      order_items
+        | count(order_items.id)
+        | with_relationships(
+            //highlight-next-line
+            relationship(order_items.order_id > orders.id, false, 'two_way')
+          )
+    ;;
+  }
+}
+```
+
+By disabling the `order_items → orders` relationship, we're telling Holistics: "Don't go through orders to reach countries. Instead, use the alternative path through products and merchants."
+
+![](https://media.holistics.io/bf70e840-rls-order-items-products.png)
+
+## When Automatic Resolution Cannot Work
+
+While Holistics' automatic path resolution handles most ambiguous path scenarios, there are specific cases where the algorithm cannot determine the correct path automatically. In these situations, you must manually configure your relationships.
+
+### Role-Playing Dimensions
+
+**Role-playing dimensions** occur when the same dimension table is referenced multiple times from a single fact table, each time with a different meaning. The classic example is using a date dimension for multiple date fields in an order fact: created date, delivered date, cancelled date, etc.
+
+<img alt="Role Playing Dim Date Orders" title="" src="https://cdn.holistics.io/docs/v4/amql/muilti-relationships/role-playing-dim-date-orders.png" width="811" height="447" />
+
+**Why automatic resolution fails:** When you have multiple relationships between the same two models (e.g., `fct_orders` → `dim_dates` via created_at, delivered_at, cancelled_at), there is no clear "winner" based on tier, weight, or path length - all paths have identical characteristics.
+
+**Solution:** You must disable all relationships except one (the most commonly used), and use [`with_relationships()`](/as-code/reference/with_relationships) to explicitly activate the other relationships when needed.
+
+For detailed implementation steps and an alternative approach using `extend()`, see [Role-Playing Dimensions Pattern](/docs/modeling/modeling-patterns/role-playing-dimensions).
+
+## Manual Control Options
+
+While automatic resolution works well for most cases, you have full control to override the behavior:
+
+### Option 1: Disable Relationships and Use `with_relationships()`
+
+Use [`with_relationships()`](/as-code/reference/with_relationships) to explicitly specify which path a metric should use. This is ideal when different metrics need different paths.
+
+```aml title="ecommerce.dataset.aml"
+Dataset ecommerce {
+  ...
+
+  relationships: [
+    relationship(orders.user_id > users.id, true),
+    relationship(order_items.order_id > orders.id, true),
+    relationship(order_items.product_id > products.id, true),
+    relationship(users.city_id > cities.id, true),
+    relationship(cities.country_code > countries.code, true),
+    relationship(products.merchant_id > merchants.id, true),
+    //highlight-next-line
+    relationship(merchants.city_id > cities.id, false)  // The relationship is currently disabled
+  ]
+
+  metric order_values_by_merchant_countries {
+    label: 'Total Order Values by Merchant Countries'
+    type: 'number'
+    definition: @aql orders
+      | count(orders.id)
+      //highlight-next-line
+      | with_relationships(merchants.city_id > cities.id);;
+    ;;
+  }
+}
+```
+
+**When to use:**
+- You want to completely prevent a certain path from being used across the entire dataset
+- You're working with legacy datasets and want to maintain existing behavior
+
+**Trade-offs:**
+- ❌ Disables the path for ALL queries in the dataset
+- ❌ Requires `with_relationships()` to re-enable for specific metrics
+
+### Option 2: Duplicate Models
+
+Create separate dimension models for different contexts (e.g., `user_cities` and `merchant_cities`):
+
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/c2cb672-Selection_566.png" width="1459" height="600" />
+
+**When to use:**
+- Clear semantic separation is important for end users
+- You want to avoid any ambiguity warnings
+
+**Trade-offs:**
+- ❌ Makes the dataset larger and more complex to maintain
+- ❌ Duplicates dimension data
+
+## Best Practices
+
+1. **Let Holistics handle it:** For most cases, the automatic resolution works correctly. Trust the algorithm!
+
+2. **Use `with_relationships()` for exceptions:** When you need a specific path that differs from the automatic selection, explicitly declare it.
+
+3. **Monitor warnings:** If you see ambiguity warnings in query previews, review whether the automatic selection makes sense for your use case.
+
+4. **Document complex paths:** Add comments in your AML code explaining why specific paths are chosen for metrics.
+
+5. **Test your metrics:** Always verify that metrics return expected results, especially in datasets with multiple possible paths.
