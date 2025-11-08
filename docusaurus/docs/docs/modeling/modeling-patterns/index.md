@@ -142,18 +142,19 @@ Multiple fact tables sharing common dimensions, also known as fact constellation
 [Learn more about Galaxy Schema →](/docs/modeling/modeling-patterns/galaxy-schema)
 
 
-### [Snowflake Dimensions](/docs/modeling/modeling-patterns/snowflake-dimensions) (Dimension Hierarchies)
+### [Snowflake Schema](/docs/modeling/modeling-patterns/snowflake-dimensions) (Normalized Dimensions)
 
-Dimensions that connect to other dimensions, creating hierarchies and normalized structures.
+A schema pattern where dimensions are normalized into multiple related tables, creating hierarchical structures.
 
 <iframe width="100%" height="600" src='https://dbdiagram.io/e/69048a856735e11170a4e7a1/69048c606735e11170a5329c'> </iframe>
 
 **When to use:**
-- Natural dimension hierarchies exist
-- Reusing dimensions across multiple facts
+- Source data is already normalized
+- Storage efficiency is critical
+- Multiple dimension hierarchies exist
 - Data normalization is important
 
-[Learn more about Snowflake Dimensions →](/docs/modeling/modeling-patterns/snowflake-dimensions)
+[Learn more about Snowflake Schema →](/docs/modeling/modeling-patterns/snowflake-dimensions)
 
 
 ### [Role-Playing Dimensions](/docs/modeling/modeling-patterns/role-playing-dimensions)
@@ -177,9 +178,9 @@ The same dimension used multiple times in a fact table, each with different mean
 
 | Pattern | Use When |
 |---------|----------|
-| **Star Schema** | Single business process, simple queries |
+| **Star Schema** | Single business process, simple queries, performance priority |
 | **Galaxy Schema** | Multiple facts, shared dimensions |
-| **Snowflake Dimensions** | Dimension hierarchies, data normalization |
+| **Snowflake Schema** | Normalized source data, storage efficiency, dimension hierarchies |
 | **Role-Playing Dimensions** | Same dimension, multiple meanings |
 
 
