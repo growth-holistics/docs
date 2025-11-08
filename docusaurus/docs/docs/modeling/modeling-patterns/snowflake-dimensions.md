@@ -31,7 +31,7 @@ The key difference between these two patterns is how dimensions are structured. 
 | **Data redundancy** | ✅ Minimal redundancy | ❌ Category names repeated across products |
 | **Schema complexity** | ❌ More tables and joins | ✅ Simpler structure |
 | **Query performance** | ❌ More joins required | ✅ Fewer joins, faster queries |
-| **Hierarchy support** | ❌ Cannot span multiple tables | ✅ Single-table hierarchies supported |
+| **Hierarchy support** | ✅ Natively supports hierarchies across multiple tables | ✅ Single-table hierarchies supported |
 | **Report author experience** | ❌ More complex navigation | ✅ Easier to understand and use |
 | **Maintenance** | ✅ Single source for updates | ❌ Updates across many rows |
 | **Logical data model** | ✅ Clearer normalized structure | ⚠️ Less normalized |
