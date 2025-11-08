@@ -219,9 +219,9 @@ Model dim_cities {
     type: 'text'
   }
 
-  dimension country_code {
-    label: 'Country Code'
-    type: 'text'
+  dimension country_id {
+    label: 'Country ID'
+    type: 'number'
     hidden: true
   }  // FK to countries
 }
@@ -234,7 +234,7 @@ Model dim_countries {
   data_source_name: 'your_datasource_name'
 
   dimension id {
-    label: 'State ID'
+    label: 'Country ID'
     type: 'number'
     primary_key: true
     hidden: true
@@ -263,7 +263,7 @@ Dataset ecommerce_snowflake {
     dim_categories,      // Product hierarchy
     dim_customers,       // Normalized customer dimension
     dim_cities,          // Customer location hierarchy
-    dim_countries           // Customer location hierarchy
+    dim_countries        // Customer location hierarchy
   ]
 
   relationships: [
@@ -277,12 +277,12 @@ Dataset ecommerce_snowflake {
 
     // Customer location hierarchy chain (snowflake)
     relationship(dim_customers.city_id > dim_cities.id, true),
-    relationship(dim_cities.state_id > dim_countries.id, true)
+    relationship(dim_cities.country_id > dim_countries.id, true)
   ]
 }
 ```
 
-**Result:** You now have a complete snowflake schema with multiple normalized dimension hierarchies. Users can analyze sales by product category, subcategory, and customer location (city, state), even though the fact table only directly links to products and customers.
+**Result:** You now have a complete snowflake schema with multiple normalized dimension hierarchies. Users can analyze sales by product category, subcategory, and customer location (city, country), even though the fact table only directly links to products and customers.
 
 
 ## When to Use Snowflake Schema
