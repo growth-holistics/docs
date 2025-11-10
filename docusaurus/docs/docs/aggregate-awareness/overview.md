@@ -7,7 +7,7 @@ image: "https://cdn.holistics.io/product/performance-aggregate-awareness-thumbna
 ---
 
 :::info Open Beta
-Aggregate Awareness is now in open beta. You can [read the announcement blog post](https://www.holistics.io/blog/aggregate-awareness/).
+[Read the announcement blog post](https://www.holistics.io/blog/aggregate-awareness/).
 :::
 
 ## Introduction
