@@ -1,7 +1,7 @@
 ---
-title: "Dynamic Content Block in Canvas Dashboard"
+title: "Dynamic Content Blocks in Canvas Dashboard"
 description: "Learn how to use Dynamic Content Blocks to display data-driven, templated content in your Canvas Dashboards by combining visualization data with HTML/Markdown templates."
-sidebar_label: Dynamic Content Block
+sidebar_label: Dynamic Content Blocks
 ---
 
 :::info Beta
