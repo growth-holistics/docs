@@ -9,7 +9,7 @@ toc_max_heading_level: 3
 # Default Dashboard Template
 
 :::info
-Default templates are now available for dashboards created in **Development**. Support for dashboards created in **Reporting** is coming soon.
+Default templates are now available for dashboards created in **Development**. Support for dashboards created in **Reporting** is to be supported.
 :::
 
 ## Introduction

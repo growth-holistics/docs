@@ -76,7 +76,7 @@ This feature is not yet available for other databases, such as Databricks or Mot
 
 ### Select Destination Schema For Import 
 
-*Coming soon.*
+*To be supported.*
 
 <!-- You can specify the destination schema for import in this file path `settings > general.aml`.
 

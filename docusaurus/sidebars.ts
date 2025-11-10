@@ -279,7 +279,6 @@ const sidebars = {
         {
           type: "category",
           label: "Modeling Patterns",
-          link: { type: "doc", id: "docs/modeling/modeling-patterns/index" },
           items: [
             { type: "doc", id: "docs/modeling/modeling-patterns/index", label: "Modeling Patterns" },
             { type: "doc", id: "docs/modeling/modeling-patterns/star-schema", label: "Star Schema" },
@@ -458,14 +457,14 @@ const sidebars = {
             },
             {
               type: "category",
-              label: "Dashboard Appearance",
+              label: "Custom Styling",
               items: [
                 "docs/dashboards/themes/index",
                 "docs/dashboards/themes/use-custom-fonts",
                 "docs/dashboards/themes/custom-css",
-                "docs/canvas-dashboard/mobile-responsive",
               ],
             },
+            "docs/canvas-dashboard/mobile-responsive",
             "docs/dashboards/default-dashboard-template",
             "docs/dashboards/settings",
             "docs/dashboards/quick-dashboards",
