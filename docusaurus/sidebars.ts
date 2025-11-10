@@ -420,6 +420,7 @@ const sidebars = {
             // TODO: Revisit
             "docs/dashboards/visualization-blocks",
             { type: "doc", id: "docs/canvas-dashboard/text-block", label: "Text, Markdown, HTML Blocks" },
+            { type: "doc", id: "docs/canvas-dashboard/dynamic-text-block", label: "Dynamic Content Block" },
             {
               type: "category",
               label: "Filter Controls",
