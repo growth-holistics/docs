@@ -4,6 +4,10 @@ description: "Learn how to implement snowflake schema with normalized dimensions
 sidebar_label: "Snowflake Schema"
 ---
 
+:::info
+This article talks about **[snowflake schema pattern](https://www.ibm.com/docs/es/ida/9.1.0?topic=schemas-snowflake)**, and not to be confused with Snowflake (the data warehouse company).
+:::
+
 ## What is Snowflake Schema?
 
 Snowflake schema is a data modeling pattern where dimensions are normalized into multiple related tables, creating a more complex structure than star schema. When visualized, the normalized dimension tables branch out from the fact table like points on a snowflake.
