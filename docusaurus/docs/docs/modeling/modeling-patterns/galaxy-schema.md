@@ -23,19 +23,18 @@ Galaxy schema is the right choice when you need to:
 If you only have a single business process or your facts don't share dimensions, [Star Schema](/docs/modeling/modeling-patterns/star-schema) is simpler and more appropriate.
 
 
-## Understanding Path Selection
+## Handling Multi-path Selection
 
-When multiple facts connect to the same dimensions, there are multiple possible paths between models. Holistics automatically chooses the most analytically correct path using a [ranking algorithm](/docs/datasets/dataset-relationships#how-holistics-resolves-ambiguity-automatically) based on path tier, weight, and length.
+When multiple facts connect to the same dimensions, there are multiple possible paths between models. Holistics <mark>automatically chooses the most analytically correct path</mark> using a [ranking algorithm](/docs/datasets/dataset-relationships#how-holistics-resolves-ambiguity-automatically) based on path tier, weight, and length.
 
-**Example:** "Total quantity available by product"
+**Example:** When you query "total quantity available by product", Holistics intelligently selects the direct path:
 
-When you query inventory metrics by product, Holistics intelligently selects the direct path:
 - **Selected path:** `dim_products` → `fct_inventory`
   - **Pattern:** Dimension to fact (one-to-many)
   - **Tier:** Tier 1 (Best - pure one-to-many relationships)
   - **Length:** 2 hops
 
-- **Alternative path:** `dim_products` → `fct_orders` → `dim_dates` → `fct_inventory`
+- **Not-selected path:** `dim_products` → `fct_orders` → `dim_dates` → `fct_inventory`
   - **Pattern:** Mixed - goes through multiple facts
   - **Tier:** Tier 4 (Mixed pattern not following standard analytics patterns)
   - **Length:** 4 hops
