@@ -23,7 +23,7 @@ This feature streamlines administrative tasks such as:
 1. Go to **Members' Space** in the left sidebar in **Reporting** environment
 2. Find the user whose personal workspace you need to access
 
-<img alt="" title="" src="https://media.holistics.io/6cc317d3-member-spaces.png" />
+<img alt="Accessing a user's personal workspace from the Members' Space list" title="" src="https://media.holistics.io/6cc317d3-member-spaces.png" />
 
 ## Admin Permissions on Users' Personal Workspaces
 - **What admins can do**:
