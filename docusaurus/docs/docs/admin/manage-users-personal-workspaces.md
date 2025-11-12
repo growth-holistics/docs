@@ -49,7 +49,7 @@ This capability is available to all users with the Admin role. If you need more 
 Personal workspaces are designed for individual ownership and management. Allowing Admins to create new items directly in another user's personal workspace can cause confusion about ownership and accountability.
 
 If you need to provision content for users, consider these alternatives:
-- [Impersonate the user](docs/log-in-as-another-user) to create the items
+- [Impersonate the user](/docs/log-in-as-another-user) to create the items
 - Create items in public workspace, and share them with the users
 - Guide users to create the items themselves
 
