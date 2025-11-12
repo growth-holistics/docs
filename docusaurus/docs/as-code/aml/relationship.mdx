@@ -98,7 +98,12 @@ Dataset ecommerce_test {
 }
 ```
 
-The `>` operator indicates a many-to-one relationship (many cities belong to one country), and the `true` parameter sets it as active. This one line accomplishes the same thing as the full-form example above, just with less typing.
+The short-form syntax uses operators to specify the relationship type:
+
+- **`>`** for many-to-one relationships (e.g., many cities belong to one country)
+- **`-`** for one-to-one relationships (e.g., one user has one profile)
+
+The second parameter (`true` or `false`) sets whether the relationship is active. This compact syntax accomplishes the same thing as the full-form example above, just with less typing.
 
 
 ## Defining Reusable Relationships
@@ -147,7 +152,7 @@ When you hover over the relationship name in code mode, Holistics shows you a to
 
 | Parameter name | Description                                                                    |
 | -------------- | ------------------------------------------------------------------------------ |
-| type           | The relationship type: `many_to_one`, `one_to_one`, or `one_to_many` |
+| type           | The relationship type: `many_to_one`, `one_to_one` |
 | from           | The source dimension (which field you're joining from)                                      |
 | to             | The target dimension (which field you're joining to)                                        |
 
