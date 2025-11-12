@@ -25,7 +25,7 @@ These items are only visible and accessible to you and [Admins](/docs/admin/mana
 
 #### 1. Are reports/dashboards and their configuration (email schedule, ...) inside Personal Workspace of my users counted as objects in my pricing plan?
 
-Yes. 
+Yes.
 
 #### 2. Can I move any reports/dashboards/folders from Public Workspace to my Personal Workspace, and vice versa?
 At the moment we do not support copying or moving items across these two workspaces. However, this feature will be added in the future.
