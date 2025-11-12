@@ -6,7 +6,7 @@ toc_min_heading_level: 2
 toc_max_heading_level: 3
 ---
 
-## Introduction 
+## Introduction
 As an Admin, you can directly access and manage all content in any user's [personal workspace](/docs/workspaces.md#personal-workspace-old-private-workspace), including other admin accounts. This streamlines administrative tasks and eliminates the need for [impersonation](/docs/log-in-as-another-user) as a workaround.
 
 ### Benefits
