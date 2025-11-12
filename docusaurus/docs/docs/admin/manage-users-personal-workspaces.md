@@ -5,6 +5,9 @@ slug: /docs/admin/manage-users-personal-workspaces
 toc_min_heading_level: 2
 toc_max_heading_level: 3
 ---
+:::info
+This feature is under development and will be available in December 2025.
+:::
 
 ## Introduction
 As an Admin, you can directly access and manage all content in any user's [personal workspace](/docs/workspaces.md#personal-workspace-old-private-workspace), including other admin accounts. This streamlines administrative tasks and eliminates the need for [impersonation](/docs/log-in-as-another-user) as a workaround.
@@ -41,3 +44,13 @@ Not yet. Activity logging for admin actions in personal workspaces will be suppo
 
 #### 2. Can I restrict which admins have this capability?
 This capability is available to all users with the Admin role. If you need more granular access control, please contact support@holistics.io for a feature request.
+
+#### 3. Why can't Admins create new items in other users' personal workspaces?
+Personal workspaces are designed for individual ownership and management. Allowing Admins to create new items directly in another user's personal workspace can cause confusion about ownership and accountability.
+
+If you need to provision content for users, consider these alternatives:
+- [Impersonate the user](docs/log-in-as-another-user) to create the items
+- Create items in public workspace, and share them with the users
+- Guide users to create the items themselves
+
+If you still need to create new items in other users' personal workspaces, please contact support@holistics.io for a feature request.
