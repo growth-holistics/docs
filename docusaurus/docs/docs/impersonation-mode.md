@@ -4,31 +4,36 @@ description: "Learn how to log in as another user to test permission controls an
 slug: /docs/log-in-as-another-user
 ---
 
-You may need to *impersonate* other users on various occasions, for example:
+## Introduction
+**Impersonation mode** allows Admins and Analysts to log in as another user, and access the personal items of that user (including folders, dashboards, and reports). 
 
-- When you want to check you have correctly implemented some permission controls.
-- When you cannot reproduce a reporting problem that your end-user was facing.
+This feature is useful for:
+- Test your permission control setup
+- Troubleshoot reporting problems that your end-user was facing
 
-The **Impersonating** feature can help you do just that. Impersonators can view and edit your impersonatee’s private resources given that you have access permission to those resources in your original account.
+<!-- The **Impersonating** feature can help you do just that. Impersonators can view and edit your impersonatee’s private resources given that you have access permission to those resources in your original account. -->
 
 :::warning Note
 This feature only works for Admin and Analyst accounts.
 :::
 
-## Enable the Impersonating feature
+## How to impersonate another user
 
-Simply click on the top-right menu > **View and Edit as**, you will see a list of users that you can impersonate:
+- Simply click on the top-right menu > **View and Edit as**, you will see a list of users that you can impersonate. 
+- Select a user, and the system will log you in as that user.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/67819af-eceb367-Selection_558.png" width="750" height="426" />
+<img alt="" title="" src="https://media.holistics.io/c3d9b90d-impersonation.png"/>
 
-Select a user, and you will be able to view Holistics reports/dashboards as if you are that user.
 
-## Impersonation mode as Admin
+## Impersonator's Permissions
+### When impersonator is an Admin
 
-If **Admins** use Impersonation mode to impersonate other users, they **can do anything as if they were the impersonatees** (with all of their privileges and abilities), including editing the private workspace.
+The impersonator can **do anything as if they were the impersonatee** (with all of their privileges and abilities), including editing the personal workspace.
 
-:::info Note 
+:::info Note
 Admins are **unable** to impersonate other admin users. 
+
+However, admins can [manage users' personal workspaces](/docs/admin/manage-users-personal-workspaces) to directly access and manage content in any user's personal workspace, including other admin accounts.
 :::
 
 <!--As an Admin, you may need to *impersonate* other users on various occasions, for examples:
@@ -43,13 +48,13 @@ The **Impersonating** feature can help you do just that. If you have an Admin ac
 Select a user, and you will be able to view Holistics reports/dashboards as if you are that user.-->
 
 
-## Impersonation mode as Analyst
+### When impersonator is an Analyst
 
-If the impersonators are **Analysts**, their permissions in the impersonatees’ accounts will be **the intersection of their original permissions and the impersonatees’ permissions**.
+The impersonator's permissions will be **the intersection of their original permissions and the impersonatee's permissions**.
 
 For example, if Analyst A is not allowed to view report X but Explorer B is, although Analyst A impersonates the account of Explorer B, Analyst A is still unable to view report X.
 
-## FAQ
+<!-- ## FAQ
 
 ### Why an Admin account has full access to all objects but can’t access some of the dashboards & reports?
 
@@ -60,4 +65,4 @@ Admin cannot impersonate another Admin. Holistics hasn't supported accessing pri
 If you want to access the dashboard, there're 2 ways:
 
 - Ask the Admin to move the dashboard from the private workspace to the company workspace.
-- Or, demote that Admin to an Analyst, then use **"Log In As Another User"** with your Admin account, to view the private workspace of that Analyst.
+- Or, demote that Admin to an Analyst, then use **"Log In As Another User"** with your Admin account, to view the private workspace of that Analyst. -->

@@ -1,0 +1,43 @@
+---
+title: "Manage Users' Personal Workspaces"
+description: "Learn how admins can directly access and manage content in users' personal workspaces without impersonation"
+slug: /docs/admin/manage-users-personal-workspaces
+toc_min_heading_level: 2
+toc_max_heading_level: 3
+---
+
+## Introduction 
+As an Admin, you can directly access and manage all content in any user's [personal workspace](/docs/workspaces.md#private-workspace), including other admin accounts. This streamlines administrative tasks and eliminates the need for [impersonation](/docs/log-in-as-another-user) as a workaround.
+
+### Benefits
+This feature streamlines administrative tasks such as:
+- Clean up unused or orphaned content in any user's personal workspace 
+- Resolve cross-workspace dependencies
+- Manage other admin accounts (not possible via impersonation)
+
+### Direct Management vs. Impersonation Mode
+- **Direct management** is more efficient for content management tasks that span multiple users' workspaces, or accessing other admin accounts.
+- **Impersonation mode** is useful for troubleshooting permission issues or testing the user experience.
+
+## How to Access Users' Personal Workspaces
+1. Go to **Members' Space** in the left sidebar in **Reporting** environment
+2. Find the user whose personal workspace you need to access
+
+<img alt="" title="" src="https://media.holistics.io/6cc317d3-member-spaces.png" />
+
+## Admin Permissions on Users' Personal Workspaces
+- **What admins can do**:
+  - View, edit, and delete existing items 
+  - Create new widgets
+  - Share existing items with other users
+- **What admins cannot do**:
+  - Create new items (except widgets)
+  - Move, or copy items to other users' workspaces
+
+## FAQs
+
+#### 1. Are admin actions in personal workspaces logged?
+Not yet. Activity logging for admin actions in personal workspaces will be supported in a future release.
+
+#### 2. Can I restrict which admins have this capability?
+This capability is available to all users with the Admin role. If you need more granular access control, please contact support@holistics.io for a feature request.
