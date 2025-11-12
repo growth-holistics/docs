@@ -7,7 +7,7 @@ toc_max_heading_level: 3
 ## Types of Workspaces
 Every user when login to Holistics will have a **Personal Workspace** and **Shared With Me** section alongside with **Public Workspace**.
 
-<img alt="" title="" src="https://media.holistics.io/83cd4ff1-workspaces.png" />
+<img alt="Holistics workspaces view showing Public, Shared With Me, and Personal workspaces" title="" src="https://media.holistics.io/83cd4ff1-workspaces.png" />
 
 ### Public Workspace 
 This is your company's shared workspace where [certain accounts](permission-system.md#roles-groups) within your tenant/organization have access to.
