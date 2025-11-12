@@ -27,7 +27,7 @@ This feature streamlines administrative tasks such as:
 
 ## Admin Permissions on Users' Personal Workspaces
 - **What admins can do**:
-  - View, edit, and delete existing items 
+  - View, edit, and delete existing items
   - Create new widgets
   - Share existing items with other users
 - **What admins cannot do**:
