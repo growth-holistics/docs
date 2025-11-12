@@ -22,7 +22,7 @@ This feature only works for Admin and Analyst accounts.
 - Simply click on the top-right menu > **View and Edit as**, you will see a list of users that you can impersonate. 
 - Select a user, and the system will log you in as that user.
 
-<img alt="" title="" src="https://media.holistics.io/c3d9b90d-impersonation.png"/>
+<img alt="Impersonation mode option in user menu" title="" src="https://media.holistics.io/c3d9b90d-impersonation.png"/>
 
 
 ## Impersonator's Permissions
