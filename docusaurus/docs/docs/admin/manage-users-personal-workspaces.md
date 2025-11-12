@@ -11,7 +11,7 @@ As an Admin, you can directly access and manage all content in any user's [perso
 
 ### Benefits
 This feature streamlines administrative tasks such as:
-- Clean up unused or orphaned content in any user's personal workspace 
+- Clean up unused or orphaned content in any user's personal workspace
 - Resolve cross-workspace dependencies
 - Manage other admin accounts (not possible via impersonation)
 
