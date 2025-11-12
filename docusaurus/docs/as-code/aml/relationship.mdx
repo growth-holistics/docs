@@ -13,29 +13,28 @@ A grasp of these concepts will help you understand this documentation better:
 
 ## Relationship Syntax Definition
 
-Relationship syntax defines relationships among related Data models. The relationship can be defined inside a relationship file or directly inside the dataset file.
+In AML, you can define relationships between related data models in two ways: directly inside your dataset file for quick, one-off connections, or in a separate relationship file when you want to reuse the same relationship across multiple datasets.
 
-To define relationship, you need to specify:
+Every relationship needs a few key pieces of information:
 
-- Relationship type: `many_to_one | one_to_one`
-- The dimension used as join field between two related models
-
-For the relationship to be functional in the dataset, you need to also specify the configuration of the relationship (active status)
+- **Relationship type**: `many_to_one` or `one_to_one`
+- **Join fields**: The dimensions you're connecting between the two models
+- **Active status**: Whether the relationship should be enabled in your dataset
 <!--
 :::warning Important
 
 Note that `filter_direction` is not supported yet.
 :::-->
 
-## Defining the relationship inside the dataset file
+## Defining Relationships Inside the Dataset File
 
-To understand the relationship that is being defined, consider this example:
+When you define relationships directly in your dataset file, you have two syntax options: full-form and short-form. Let's look at both using an example that connects cities to their countries.
 
-### Full-form
+### Full-form Syntax
 
-You can chose to use full-form to create a relationship:
+The full-form syntax gives you explicit control over each part of the relationship. Here's how it looks:
 
-```aml
+```aml title="ecommerce_test.dataset.aml"
 Dataset ecommerce_test {
   label: 'Ecommerce Test'
   data_source_name: 'demodb'
@@ -43,6 +42,7 @@ Dataset ecommerce_test {
     ecommerce_cities,
     ecommerce_countries
   ]
+  //highlight-start
   relationships: [
     RelationshipConfig {
       rel: Relationship {
@@ -53,35 +53,37 @@ Dataset ecommerce_test {
       active: true
     }
   ]
+  //highlight-end
 }
 
 ```
-- **Relationship {}** is used to define a relationship between two model fields using model name and field name, which is equivalent to this
+
+Let's break down what each part does:
+
+**The `Relationship {}` block** defines how two models connect to each other. It specifies which fields link together (in this case, `country_code` from cities to `code` in countries):
 
 <img alt="relationship" title="" src="https://cdn.holistics.io/docs/as-code/relationship/relationship.png" width="890" height="244" />
 
-- **RelationshipConfig {}** is a function used to define the configuration of the relationship in a dataset, which is equivalent to this
+**The `RelationshipConfig {}` wrapper** controls the relationship's behavior within your dataset. Think of it as the "on/off switch" and other settings for the relationship:
 
 <img alt="relationship config" title="" src="https://cdn.holistics.io/docs/as-code/relationship/relationship_config.png" width="1124" height="140" />
 
 ```aml
 RelationshipConfig {
-  rel: rel
-  active: true|false
+  rel: Relationship {}    // Which relationship to configure
+  active: true|false      // Should it be enabled?
 }
 ```
 
-  In that, `rel:` declares relationships we could have in the dataset,  `active` is the status of each relationship in the dataset. The `active:true` means that the defined relationship is enabled in the data set `ecommerce_test`
-
-- The output will be:
+When you set `active: true`, you're telling Holistics to enable this relationship in the `ecommerce_test` dataset. Here's what the final result looks like in the UI:
 
 <img alt="relationship n-1" title="" src="https://cdn.holistics.io/docs/as-code/relationship/output.png" width="743" height="316" />
 
-### Short-form
+### Short-form Syntax
 
-Or you can use a short-form version:
+If you prefer a more compact approach, you can use the short-form syntax:
 
-```aml
+```aml title="ecommerce_test.dataset.aml"
 Dataset ecommerce_test {
   label: 'Ecommerce Test'
   data_source_name: 'demodb'
@@ -90,168 +92,71 @@ Dataset ecommerce_test {
     ecommerce_countries
   ]
   relationships: [
+    //highlight-next-line
     relationship(ecommerce_cities.country_code > ecommerce_countries.code, true)
   ]
 }
 ```
-<!--
-### Syntax
-```aml
-// Relationship full form defined in dataset file
-RelationshipConfig {
-  rel: Relationship {
-    type: 'many_to_one | one_to_one'
-    from: r(model_name.dimension_name)
-    to: r(model_name.dimension_name)
-  }
-  active: true | false
-}
 
-// Relationship short form defined in dataset file, relationship type > is many_to_one
-relationship(model_a.field_name > model_b.field_name, true)
-
-// Relationship short form defined in dataset file, relationship type - is one_to_one
-relationship(model_a.field_name - model_b.field_name, true)
-```
-
-#### Examples
-
-<details>
-  <summary><b>Relationship full form defined in dataset file</b></summary>
-<p>
+The `>` operator indicates a many-to-one relationship (many cities belong to one country), and the `true` parameter sets it as active. This one line accomplishes the same thing as the full-form example above, just with less typing.
 
 
-```aml
-  relationships: [
-    RelationshipConfig {
-      rel: Relationship {
-      type: 'many_to_one'
-      from: r(ecommerce_cities.country_code)
-      to: r(ecommerce_countries.code)
-      }
-      active: true
-    },
-    RelationshipConfig {
-      rel: Relationship {
-      type: 'many_to_one'
-      from: r(ecommerce_users.city_id)
-      to: r(ecommerce_cities.id)
-      }
-      active: true
-    }
-  ]
-```
+## Defining Reusable Relationships
 
-</p>
-</details>
+While defining relationships directly in your dataset works great for one-off cases, it has a limitation: you can't reuse that relationship definition in other datasets. If you find yourself connecting the same models across multiple datasets, you'll end up duplicating code.
 
-<details>
-  <summary><b>Relationship short form defined in dataset file</b></summary>
-<p>
+The solution? Define your relationship once in a separate relationship file, then reference it wherever you need it.
 
+### Create a Relationship File
 
-```aml
-//Relationship short form defined in dataset file in your dataset file
+First, create a relationship in a file named `relationships.aml`:
 
-Dataset ecommerce_test {
-  label: 'Ecommerce Test'
-  description: ''
-  data_source_name: 'demodb'
-  models: [
-    ecommerce_cities,
-    ecommerce_users,
-    ecommerce_countries
-  ]
-  relationships: [
-    relationship(ecommerce_cities.id < ecommerce_users.city_id, true)
-    , relationship(ecommerce_cities.country_code > ecommerce_countries.code, true)
-  ]
-}
-
-```
-
-</p>
-</details>
-:::-->
-
-Using this approach, you can just conveniently include the relationships’ logic directly in the dataset file. This will make the dataset file easier to read in-line.
-
-
-## Defining Reusable Relationship
-Defining relationships directly in the dataset has a drawback: reusability. The result is only for that specific dataset (*ad-hoc relationship*).
-
-Another way is to define the relationship in the relationship file with the format `relationships.aml` and reuse it in the dataset. By this way, the relationship could be shared or reused in many datasets.
-
-<!--
-```aml
-// Relationship defined in model file
-Relationship relationship_name {
-  type: 'many_to_one | one_to_one'
-  from: r(model_name.dimension_name)
-  to: r(model_name.dimension_name)
-}
-
-// Relationship imported from model file to dataset file
-import '../path/to/file/store/relationship_file' { relationship_name }
-RelationshipConfig {
-  rel: relationship_name
-  active: true | false
-}
-```
-:::-->
-
-### Relationship defined in relationship file
-```aml
-//Relationship defined in relationship file: relationships.aml
-
+```aml title="relationships.aml"
 Relationship order_items_products {
   type: 'many_to_one'
-  from: FieldRef {
-    model: 'ecommerce_order_items'
-    field: 'category_id'
-  }
-  to: FieldRef {
-    model: 'ecommerce_products'
-    field: 'category_code'
-  }
+  from: r(ecommerce_order_items.product_id)
+  to: r(ecommerce_products.id)
 }
 ```
 
-### Import relationship from model file to dataset file
+### Reference the Relationship in Your Dataset
 
-```aml
+Now you can use this relationship in any dataset by referencing its name:
+
+```aml title="ecommerce_orders.dataset.aml"
 Dataset ecommerce_orders {
   data_source_name: 'demodb'
   models: [
-    model__ecommerce_order_items,
-    model__ecommerce_products
+    ecommerce_order_items,
+    ecommerce_products
   ]
   relationships: [
-    relationship(order_items_products,true)
+    //highlight-next-line
+    relationship(order_items_products, true)
   ]
 }
 ```
 
 :::tip Note
-Holistics adds a tooltip in code mode when hovering to the relationship object in the dataset file to show its definition without having to open the relationship file to look up it.
+When you hover over the relationship name in code mode, Holistics shows you a tooltip with the full relationship definition. No need to open the relationship file to look it up.
 :::
 
-## Parameter Definition
+## Parameter Reference
 
 ### Relationship
 
 | Parameter name | Description                                                                    |
 | -------------- | ------------------------------------------------------------------------------ |
-| type           | Define relationship type (whether it's many_to_one, one_to_one or one_to_many) |
-| from           | Specify the dimension in `from` parameter                                      |
-| to             | Specify the dimension in `to` parameter                                        |
+| type           | The relationship type: `many_to_one`, `one_to_one`, or `one_to_many` |
+| from           | The source dimension (which field you're joining from)                                      |
+| to             | The target dimension (which field you're joining to)                                        |
 
 
-### Relationship config
+### Relationship Config
 
 | Parameter name   | Description                                                          |
 | ---------------- | -------------------------------------------------------------------- |
-| rel              | Define relationship that the config will be applied to               |
-| active           | Determine should the current relationship be active in dataset       |
+| rel              | The relationship this configuration applies to               |
+| active           | Whether this relationship should be active in the dataset (true/false)       |
 
 <!--| filter_direction | Determine the filter direction (whether it's two_way or one_to_many) |:::-->
