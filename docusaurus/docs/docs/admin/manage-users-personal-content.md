@@ -1,7 +1,7 @@
 ---
-title: "Manage Users' Personal Workspaces"
+title: "Manage Users' Personal Content"
 description: "Learn how admins can directly access and manage content in users' personal workspaces without impersonation"
-slug: /docs/admin/manage-users-personal-workspaces
+slug: /docs/admin/manage-users-personal-content
 toc_min_heading_level: 2
 toc_max_heading_level: 3
 ---
@@ -22,11 +22,12 @@ This feature streamlines administrative tasks such as:
 - **Direct management** is more efficient for content management tasks that span multiple users' workspaces, or accessing other admin accounts.
 - **Impersonation mode** is useful for troubleshooting permission issues or testing the user experience.
 
-## How to Access Users' Personal Workspaces
-1. Go to **Members' Space** in the left sidebar in **Reporting** environment
-2. Find the user whose personal workspace you need to access
+## How to Access Users' Personal Content
+1. Go to **Members' Spaces** in the left sidebar in **Reporting** environment. This lists the personal workspaces of all users in your organization.
+2. Find the user whose personal content you need to access
+3. Click on the user's name to open their workspace
 
-<img alt="Accessing a user's personal workspace from the Members' Space list" title="" src="https://media.holistics.io/6cc317d3-member-spaces.png" />
+<img alt="Accessing a user's personal content from the Members' Space list" title="" src="https://media.holistics.io/6cc317d3-member-spaces.png" />
 
 ## Admin Permissions on Users' Personal Workspaces
 - **What admins can do**:
@@ -39,7 +40,7 @@ This feature streamlines administrative tasks such as:
 
 ## FAQs
 
-#### 1. Are admin actions in personal workspaces logged?
+#### 1. Are admin actions in users' personal workspaces logged?
 Not yet. Activity logging for admin actions in personal workspaces will be supported in a future release.
 
 #### 2. Can I restrict which admins have this capability?

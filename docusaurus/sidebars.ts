@@ -889,7 +889,7 @@ const sidebars = {
               ],
             },
             "docs/impersonation-mode",
-            "docs/admin/manage-users-personal-workspaces",
+            "docs/admin/manage-users-personal-content",
             "docs/enterprise-features",
             "docs/admin/default-configurations",
             "docs/account-setting",
