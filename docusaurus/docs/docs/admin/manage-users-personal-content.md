@@ -36,7 +36,7 @@ This feature streamlines administrative tasks such as:
   - Share existing items with other users
 - **What admins cannot do**:
   - Create new items (except widgets)
-  - Move, or copy items to other users' workspaces
+  - Move or copy items to other users' workspaces
 
 ## FAQs
 
