@@ -18,7 +18,7 @@ Personal folders, dashboards, and reports of other users that are shared with yo
 ### Personal Workspace (old: Private Workspace)
 This is where you keep your own folders, dashboards, and reports for experiment. If you have specific reporting needs that are not necessary to share with your colleagues, we recommend you to create such reports in your own Personal Workspace to avoid cluttering the Public Workspace.
 
-These items are only visible and accessible to you and [Admins](/docs/admin/manage-users-personal-workspaces), until [you share them with other users](/docs/permission-system#dashboard-level-permission). However, these users (except for Admins) can only view these items, but cannot modify, add or delete them.
+These items are only visible and accessible to you and [Admins](/docs/admin/manage-users-personal-content), until [you share them with other users](/docs/permission-system#dashboard-level-permission). However, these users (except for Admins) can only view these items, but cannot modify, add or delete them.
 
 
 ## FAQs

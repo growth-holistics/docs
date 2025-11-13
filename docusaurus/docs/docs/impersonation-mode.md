@@ -33,7 +33,7 @@ The impersonator can **do anything as if they were the impersonatee** (with al
 :::info Note
 Admins are **unable** to impersonate other admin users. 
 
-However, admins can [directly access and manage personal content of any user](/docs/admin/manage-users-personal-workspaces), including other admin accounts.
+However, admins can [directly access and manage personal content of any user](/docs/admin/manage-users-personal-content), including other admin accounts.
 :::
 
 <!--As an Admin, you may need to *impersonate* other users on various occasions, for examples:
