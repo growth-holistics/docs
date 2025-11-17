@@ -133,7 +133,7 @@ Dataset simple_dataset {
 
 ## Interactions with dataset
 
-### Explore Dataset
+### Explore dataset
 
 Users can easily explore their data with the familiar drag-and-drop interface, and save the result as a widget in a dashboard.
 
@@ -141,7 +141,7 @@ Users can easily explore their data with the familiar drag-and-drop interface, a
 
 You can also explore a report / dashboard widget's result by clicking on it and choose "Explore Data". For more details, please refer to [Explore Data](/docs/data-exploration).
 
-### Share Dataset
+### Share dataset
 
 Just like with your reports, dashboard or KPI metric sheets, you can share Datasets to specific users or groups. Sharing a folder will automatically share all items inside.
 
