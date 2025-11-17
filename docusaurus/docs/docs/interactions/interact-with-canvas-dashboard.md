@@ -23,9 +23,9 @@ You can find useful information about your dashboard by hovering over the 🛈 i
 - [**Tags**](/docs/find-organize/tags): Labels that users create to categorize dashboards.
 - **Description**: A summary to help others understand the dashboard’s purpose or contents.
 
-<VideoPlayer src="https://cdn.holistics.io/product/reporting-dashboard-metadata-20241016-326.mp4" />
+<VideoPlayer src="https://media.holistics.io/20cc93a4--Docs--Dashboard-metadata.mp4" />
 
-Admins can hide the metadata in case of security risks. Find the `Enable Dashboard Metadata` option in `Organization Settings` > `General Settings`.
+Admins can hide the metadata in case of security risks. Find the `Show metadata` option in `Organization Settings` > `General Settings`.
 
 <!-- ## Using HTML
 You can use the `HTML` in the Text widget to have Holistics render HTML instead of just showing a text value. Common use cases can be:
