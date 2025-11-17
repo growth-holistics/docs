@@ -8,6 +8,8 @@ image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
 
 :::info Early Access
 🚀 Holistics AI is now in alpha! [Read our announcement](https://www.holistics.io/blog/introducing-holistics-ai/) and [join our waitlist](https://www.jotform.com/230511857392457?betaFeature=Holistics%20AI) to be among the first to try it.
+
+Disclaimer: Holistics AI is only available in Holistics 4.0. See [Migrating to 4.0](/as-code/3.0-to-4.0-migration).
 :::
 
 ## Introduction

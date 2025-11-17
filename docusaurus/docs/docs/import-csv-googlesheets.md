@@ -74,8 +74,11 @@ This feature is not yet available for other databases, such as Databricks or Mot
 
 ## Other Configurations
 
-### Select Destination Schema For Import
-You can specify the destination schema for import in this file path `settings > general.aml`.
+### Select Destination Schema For Import 
+
+*To be supported.*
+
+<!-- You can specify the destination schema for import in this file path `settings > general.aml`.
 
 <img alt="" title="write-schema-global" src="https://cdn.holistics.io/product/modeling-write-schema-global-20251020-825.png"/>
 
@@ -85,4 +88,4 @@ You can specify the destination schema for import in this file path `settings > 
  }
 ```
 
-This configuration is global for all data sources.
+This configuration is global for all data sources. -->

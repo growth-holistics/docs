@@ -8,6 +8,10 @@ toc_max_heading_level: 3
 
 # Default Dashboard Template
 
+:::info
+Default templates are now available for dashboards created in **Development**. Support for dashboards created in **Reporting** is to be supported.
+:::
+
 ## Introduction
 **Default dashboard templates** ensure every new [canvas dashboard](/docs/dashboards/index.md) in your organization starts with approved layouts, styling, and components. 
 
@@ -59,7 +63,7 @@ Once your template is created, set it as the default for all new dashboards.
 ```
 
 :::info       
-Currently, [reused blocks](/docs/reused-blocks) in templates become independent copies when you [create dashboards in Reporting](/docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting). Support for preserving these connections will be added in a future release.
+Currently, [reused blocks](/docs/reused-blocks) and [extend function](/as-code/aml/extend) in templates become independent copies when you [create dashboards in Reporting](/docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting). Support for preserving these connections will be added in a future release.
 :::
 
 <!-- COMMENTED OUT - TO BE RESTORED WHEN TEMPLATE SELECTION IS AVAILABLE

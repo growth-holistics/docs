@@ -276,6 +276,17 @@ const sidebars = {
             "as-code/amql/metrics-by-example"
           ]
         },
+        {
+          type: "category",
+          label: "Modeling Patterns",
+          items: [
+            { type: "doc", id: "docs/modeling/modeling-patterns/index", label: "Modeling Patterns" },
+            { type: "doc", id: "docs/modeling/modeling-patterns/star-schema", label: "Star Schema" },
+            { type: "doc", id: "docs/modeling/modeling-patterns/galaxy-schema", label: "Galaxy Schema (Fact Constellation)" },
+            { type: "doc", id: "docs/modeling/modeling-patterns/snowflake-dimensions", label: "Snowflake Dimensions" },
+            { type: "doc", id: "docs/modeling/modeling-patterns/role-playing-dimensions", label: "Role-Playing Dimensions" },
+          ]
+        },
         { type: "doc", id: "docs/import-csv-googlesheets" },
         
         {
@@ -408,6 +419,7 @@ const sidebars = {
             // TODO: Revisit
             "docs/dashboards/visualization-blocks",
             { type: "doc", id: "docs/canvas-dashboard/text-block", label: "Text, Markdown, HTML Blocks" },
+            { type: "doc", id: "docs/canvas-dashboard/dynamic-text-block", label: "Dynamic Content Block" },
             {
               type: "category",
               label: "Filter Controls",
@@ -445,14 +457,14 @@ const sidebars = {
             },
             {
               type: "category",
-              label: "Dashboard Appearance",
+              label: "Custom Styling",
               items: [
                 "docs/dashboards/themes/index",
                 "docs/dashboards/themes/use-custom-fonts",
                 "docs/dashboards/themes/custom-css",
-                "docs/canvas-dashboard/mobile-responsive",
               ],
             },
+            "docs/canvas-dashboard/mobile-responsive",
             "docs/dashboards/default-dashboard-template",
             "docs/dashboards/settings",
             "docs/dashboards/quick-dashboards",
@@ -533,7 +545,6 @@ const sidebars = {
               items: [
                 "as-code/aml/reusability-guide",
                 "as-code/guides/const-reuse-sql-definitions",
-                "as-code/guides/extend-role-playing-dimension",
                 "as-code/guides/extend-metric-store",
                 "as-code/guides/extend-reuse-modify-expose-data",
                 "as-code/guides/extend-reuse-modify-values",
@@ -878,6 +889,7 @@ const sidebars = {
               ],
             },
             "docs/impersonation-mode",
+            "docs/admin/manage-users-personal-content",
             "docs/enterprise-features",
             "docs/admin/default-configurations",
             "docs/account-setting",
