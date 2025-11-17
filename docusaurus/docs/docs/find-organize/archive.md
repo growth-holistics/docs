@@ -58,11 +58,12 @@ Deleting an archived item removes it completely from all locations in the applic
 
 Archive recommendations identify inactive objects suitable for archival. Admins and analysts can access the **Archive recommendations** panel on the **Archive** page to review and archive them.
 
-Objects are recommended based on these following rules:
-- **Dashboard**: No views in the past 30+ days (including views on Reporting, sharable links, and embedded links)
-- **Dataset, data model, widget, field**: To be supported
+An object is recommended for archival if it has shown no activity for 30 days or more:
+- **Dashboard:** No views, including views originating from Reporting, sharable links, and embedded links.
+- **Dataset:** No direct views or related dashboards have been opened. (Any view that counts toward a dashboard will also count as usage for the underlying dataset).
+- **Data model, widget, field:** To be supported
 
-Viewing and opening items from the recommendation list does not count toward your view metrics, so you can review safely before deciding to archive.
+You can safely inspect any item on the recommendation list before deciding to archive it, as these views don't count toward usage metrics.
 
 <VideoPlayer src="https://media.holistics.io/e0258552--Docs--Archive-recommendations.mp4" autoplay loop muted />
 
