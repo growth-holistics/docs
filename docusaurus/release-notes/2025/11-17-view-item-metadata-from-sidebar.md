@@ -1,6 +1,6 @@
 ---
-slug: 2025-11-view-item-metadata-from-sidebar
-date: 2025-17-11
+slug: 2025-11-07-view-item-metadata-from-sidebar
+date: 2025-11-07
 ---
 # ℹ️ View item's metadata from sidebar
 
