@@ -34,7 +34,7 @@ CSV and Google Sheets import is designed for quickly setting up your ad-hoc anal
 
 Simply choose a local CSV file for upload, configure the data if necessary, and import. You will have a new data model ready for exploration within seconds.
 
-<VideoPlayer src="https://cdn.holistics.io/product/modeling-csv-import-early-demo-20250708-789.mp4" />
+<VideoPlayer src="https://media.holistics.io/4d5f0e0c-csv-import-beta-demo.mp4" />
 
 ### Replacing Your CSV Data
 
