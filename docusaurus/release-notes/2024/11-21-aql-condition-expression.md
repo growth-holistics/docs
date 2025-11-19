@@ -24,7 +24,7 @@ AQL Condition uses the same expression syntax as the `where()` function's condit
 
 **Before (Repetitive filtering)**
 
-```ts
+```aml
 explore {
   dimensions {
       // your_dimensions
