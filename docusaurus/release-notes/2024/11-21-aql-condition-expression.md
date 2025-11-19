@@ -1,4 +1,7 @@
 ---
+title: "AQL Condition: Apply Complex Filters to All Metrics at Once"
+description: "Define filtering criteria once at the exploration level and apply it to all metrics automatically with AQL Condition."
+sidebar_label: "AQL Condition"
 slug: 2024-11-aql-condition-expression
 date: 2024-11-21
 ---
