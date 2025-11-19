@@ -42,7 +42,7 @@ explore {
 
 **After (Single filter definition)**
 
-```ts
+```aml
 explore {
   dimensions {
       // your_dimensions
