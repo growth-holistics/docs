@@ -1,12 +1,10 @@
 ---
-title: "Fill Missing Values in Running Totals"
+title: "⛳ Fill Missing Values in Running Totals"
 description: "Enable the fill_missing parameter in the running_total() function to handle gaps in pivot tables."
-sidebar_label: "Fill Missing in Running Total"
+sidebar_label: "⛳ Fill Missing in Running Total"
 slug: 2025-05-fill-missing-running-total
 date: 2025-05-14
 ---
-
-# ⛳ Fill missing values in running totals
 
 Ever created a running total that worked perfectly in a simple table, but showed gaps when you pivoted by another dimension? We've added a solution for that.
 

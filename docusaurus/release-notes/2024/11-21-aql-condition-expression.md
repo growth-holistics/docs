@@ -1,12 +1,10 @@
 ---
-title: "AQL Condition: Apply Complex Filters to All Metrics at Once"
+title: "⛳ AQL Condition: Apply Complex Filters to All Metrics at Once"
 description: "Define filtering criteria once at the exploration level and apply it to all metrics automatically with AQL Condition."
-sidebar_label: "AQL Condition"
+sidebar_label: "⛳ AQL Condition"
 slug: 2024-11-aql-condition-expression
 date: 2024-11-21
 ---
-
-# ⬇️ AQL Condition: Apply complex filters to all metrics at once
 
 Stop duplicating the same filter logic across every metric in your exploration. AQL Condition lets you define filtering criteria once and apply it to all your metrics automatically.
 
