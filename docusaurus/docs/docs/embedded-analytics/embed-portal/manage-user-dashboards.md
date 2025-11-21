@@ -32,16 +32,16 @@ UGDs are organized in a specific hierarchy within your AML codebase:
 ```
 📦 AML Studio
 ┗ 📂 modules/
-┗ 📂 embedding/
-┣ 📂 org_${embed_org_id}/
-┃ ┣ 📂 shared_workspace/
-┃ ┃ ┗ 📜 ${uname_with_postfix}.page.aml
-┃ ┗ 📂 personal_workspace/
-┃   ┗ 📂 user_${embed_user_id}/
-┃     ┗ 📜 ${uname_with_postfix}.page.aml
-┗ 📂 org_${another_org_id}/
-┣ 📂 shared_workspace/
-┗ 📂 personal_workspace/
+  ┗ 📂 embedding/
+    ┣ 📂 org_${embed_org_id}/
+    ┃ ┣ 📂 shared_workspace/
+    ┃ ┃ ┗ 📜 ${uname_with_postfix}.page.aml
+    ┃ ┗ 📂 personal_workspace/
+    ┃   ┗ 📂 user_${embed_user_id}/
+    ┃     ┗ 📜 ${uname_with_postfix}.page.aml
+    ┗ 📂 org_${another_org_id}/
+      ┣ 📂 shared_workspace/
+      ┗ 📂 personal_workspace/
 ```
 
 ### File Organization Details

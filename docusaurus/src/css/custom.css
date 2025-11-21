@@ -609,3 +609,9 @@ div.table-condensed + table thead tr th {
   vertical-align: top;
 }
 
+
+mark {
+  background-color: #7df2ac;
+  padding: 0 2px;
+  border-radius: 2px;
+}

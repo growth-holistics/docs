@@ -7,7 +7,7 @@ image: "https://cdn.holistics.io/product/performance-aggregate-awareness-thumbna
 ---
 
 :::info Open Beta
-Aggregate Awareness is now in open beta. You can [read the announcement blog post](https://www.holistics.io/blog/aggregate-awareness/).
+[Read the announcement blog post](https://www.holistics.io/blog/aggregate-awareness/).
 :::
 
 ## Introduction
@@ -19,8 +19,7 @@ However, manually maintaining these tables requires significant effort. Dependin
 
 Aggregate Awareness is designed to address this problem. With Aggregate Awareness, the query engine **automatically selects the appropriate table** based on the query dimensions. It inspects the query sent from Holistics BI and **intelligently rewrites the query to use the smaller, pre-aggregated tables** instead of the raw tables. This results in fewer rows scanned, hence **improving both performance & cost while maintaining query accuracy**.
 
-
-![](https://www.holistics.io/blog/content/images/size/w1000/2024/08/agg-awareness.png)
+<img src="https://media.holistics.io/10368eb0-agaw-overview.png" width="2296" height="2396" alt="Aggregate Awareness - Overview" />
 
 
 <figure class='video-container'>
@@ -35,35 +34,23 @@ Aggregate Awareness is designed to address this problem. With Aggregate Awarenes
 
 
 
-## Glossary
-
-Before we dive deeper into aggregate awareness, let’s build the foundation and align on the same page with some basic terms
-
-- **Pre-aggregate** is the aggregation performed and prepared prior to the query time, producing a condensed version of source data with just enough information that needs to be used frequently. This helps reduce the size of the data and improves the query performance.
-- **Pre-aggregated table** is the output of the pre-aggregate process.
-- **Aggregate Awareness** is the capability of automatically identifying eligible pre-aggregates and substituting them into queries, making the queries use smaller pre-aggregated tables while still producing accurate results.
-- **Granularity** is a term that describes the level of detail or complexity of a set of data.
-    - **Coarse-grained (or low) granularity** includes the data set having less detail with a grasp overview frequently used for quick analysis.
-    - **Fine-grained (or high) granularity**, in contrast, includes the data set having more detail frequently used for in-depth analysis or at the execution level.
-    - For example: 
-        - `month` has coarser-grained (lower) granularity than `day`
-        - (`country`, `city`) has finer-grained (higher) granularity than (`country`)
-
 ## How It Works
 
 :::info KNOWLEDGE CHECKPOINT
 
-You should know the concepts of [Data Model](/docs/data-model.md) and [Dataset](/docs/datasets).
+You should be familiar with:
+- The concepts of [Data Model](/docs/data-model.md) and [Dataset](/docs/datasets).
+- [The concepts](#glossary) of pre-aggregate, pre-aggregated table, and granularity.
+
 :::
 
 Aggregate Awareness can be set up in just two simple steps:
 
-- Define the Pre-Aggregate in the dataset to map between the raw tables/models and the pre-aggregated tables.
-- Create the pre-aggregated table by using either the external tools (like dbt, Airflow, etc.) or the built-in persistence option in Holistics
-
-When you run a query, Holistics will automatically pick the right pre-aggregated tables with just enough information to answer the data question. Therefore, instead of processing millions or billions of raw records, the query only needs to process fewer aggregated rows, leading to faster results.
+- **Define the pre-aggregate** in the dataset to map between the raw tables/models and the pre-aggregated tables.
+- **Create the pre-aggregated table** by using either the external tools (like dbt, Airflow, etc.) or the built-in persistence option in Holistics
 
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-how-it-works-pre-aggregate-ysvfgomggfxiapcl.png" width="1600" height="1071" alt="How it works - Pre-aggregate" />
+<!-- <img src="https://media.holistics.io/bd1ead3b-agaw-how-it-work.png" width="3387" height="4096" alt="How it works - Pre-aggregate" /> -->
 
 When your query is intended to use the original tables, Holistics will automatically pick the right pre-aggregated tables having enough information to answer the data question.
 
@@ -199,3 +186,18 @@ When querying and exploring data, analysts and explorers only work with a single
 With Aggregate Awareness, Holistics can automatically choose the right underlying table to query based on the dimensions of the query. The mechanism in Holistics’s Query Engine might be conceptually like the following:
 
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-quick-example-query-with-pre-aggregate.png" width="1600" height="2018" alt="Quick example - Query with pre-aggregate" />
+
+## Glossary {#glossary}
+
+Here’s a quick glossary to help you make sense of the concepts we've covered.
+<!-- Before we dive deeper into aggregate awareness, let’s build the foundation and align on the same page with some basic terms -->
+
+- **Pre-aggregate** is the aggregation performed and prepared prior to the query time, producing a condensed version of source data with just enough information that needs to be used frequently. This helps reduce the size of the data and improves the query performance.
+- **Pre-aggregated table** is the output of the pre-aggregate process.
+- **Aggregate Awareness** is the capability of automatically identifying eligible pre-aggregates and substituting them into queries, making the queries use smaller pre-aggregated tables while still producing accurate results.
+- **Granularity** is a term that describes the level of detail or complexity of a set of data.
+    - **Coarse-grained (or low) granularity** includes the data set having less detail with a grasp overview frequently used for quick analysis.
+    - **Fine-grained (or high) granularity**, in contrast, includes the data set having more detail frequently used for in-depth analysis or at the execution level.
+    - For example: 
+        - `month` has coarser-grained (lower) granularity than `day`
+        - (`country`, `city`) has finer-grained (higher) granularity than (`country`)

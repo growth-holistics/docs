@@ -407,10 +407,10 @@ For BigQuery, the `group` parameter is not supported. BigQuery will automaticall
 
 ---
 
-### regexp_match
+### regexp_like
 
 ```aml
-regexp_match(text, regex, [flags: _flags])
+regexp_like(text, regex, [flags: _flags])
 ```
 
 **Description**
@@ -424,11 +424,11 @@ Truefalse
 **Examples**
 
 ```aml title="Check if a string contains a number"
-regexp_match('Product123', '[0-9]+')  // Returns true
+regexp_like('Product123', '[0-9]+')  // Returns true
 ```
 
 ```aml title="Check if a string starts with 'hello' (case insensitive)"
-regexp_match('Hello World', '^hello', flags: 'i')  // Returns true
+regexp_like('Hello World', '^hello', flags: 'i')  // Returns true
 ```
 
 **Parameters**

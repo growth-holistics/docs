@@ -13,7 +13,7 @@ Tags help you efficiently categorize analytics content, allowing users to quickl
 
 ## High-level concept
 
-Tags are a type of object metadata that helps organize and categorize your analytics content. Tags can be applied to data models, datasets, and dashboards. 
+Tags are a type of object metadata that helps organize and categorize your analytics content. Tags can be assigned to dashboards, datasets, and data models.
 
 Key characteristics:
 
@@ -22,33 +22,23 @@ Key characteristics:
 - **Enrich details**: You can make your tags more meaningful and visually distinctive by adding descriptions and colors.
 
 ## How-to
-:::warning important
-Changes are only fully applied after they are published to production.
-:::
 
 ### Create tags
 
+:::tip quick start
+Admin can follow the tutorial [**here**](/docs/find-organize/tags#2-how-to-set-up-your-tagging-system) to automatically set up the organization tagging system.
+:::
+
 You can create tags in two ways:
 
-- **Centralized in `tags.aml`**: Create and manage tags in the `tags.aml` file located in the **Development** workspace, under the `settings` folder. You can modify that file using either the Visual editor or Code editor. Using this file, you can:
+- **Centralized in `tags.aml`**: All tags are centralized in the `tags.aml` file, located in Development > settings folder. Using the Code or Visual editor, you can:
     
-    - Create, view, edit, and delete tags
+    - Create, view, edit (name, description, and color), and delete tags
     - Manage all data models, datasets, and dashboards associated with a specific tag
     
-- **Directly on objects:** Create tags on-the-fly by adding them directly to objects without pre-defining them.
-
-:::tip
-- Use [the recommended list of tags](/docs/find-organize/tags#2-how-to-set-up-your-tagging-system) to quickly set up the tagging system.
-- Use [AI to generate descriptions](/docs/ai/enrich-context#create-tag-descriptions-with-ai) based on tag names, keywords you provided, or existing conventions from similar tags.
-:::
+- **Directly on objects:** Create tag by adding them directly to objects without pre-defining them.
 
 <VideoPlayer src="https://media.holistics.io/a7662ff1-docs-tags-create-tags.mp4" autoplay loop muted />
-
-:::warning important
-- `tags.aml` file is not created by default. You can create it manually, or it will be auto-generated when you add your first tag.
-- If you delete the `tags.aml`, all tags will become [ad hoc tags](/docs/find-organize/tags#ad-hoc-tags).
-- To ensure changes propagate across all linked files, **always use the Visual Editor when updating tags**. Updates made through the Code Editor will not automatically apply to related files.
-:::
 
 ### Add tags to an item
 
@@ -70,7 +60,7 @@ Any user with edit permissions on a specific item can assign and remove tags fro
 
 ## Syntax
 
-#### `tags.aml` file
+**`tags.aml` file**: This file centralized the as-code definition of all tags.
 
 ```aml {title="settings/tags.aml"}
 // Create a new tag in tags.aml
@@ -86,7 +76,7 @@ Tag {
 }
 ```
 
-#### Object’s file (e.g., `dashboard.page.aml`)
+**Object’s file (e.g., `dashboard.page.aml`)**: In each tagged object's file, tags are reference as-code.
 
 ```aml {title="dashboard.page.aml"}
 // Add a tag to a data model
@@ -148,136 +138,119 @@ But, if you then add a new tag, `dept/Sales`, directly to the “**Extend Ecomme
 
 ## FAQs
 
-#### 1. We’re on version 3.0. How can we use Tags and Endorsement features?
+#### 1. We’re on version 3.0. How can we use Tags features?
 
 Tagging System is available exclusively on **Holistics version 4.0**. Please ensure you are using this version. 
 
 If not, you can [migrate your Holistics instance to version 4.0](/as-code/3.0-to-4.0-migration).
 
 #### 2. How to set up your tagging system?
-- Go to Development
-- Find your `tags.aml` file in **settings** folder or create it yourself
+**Option 1: Auto setup** _(Only available to admins, and tenants without the `tags.aml` file)_
+
+Admins can automatically set up the organization tagging system with a default tag list and configure the two special tags ([endorse](/docs/find-organize/content-endorsement)/[archive](/docs/find-organize/archive)).
+
+<VideoPlayer src="https://media.holistics.io/e1ce9f9b-quick-set-up.mp4" autoplay loop muted />
+
+**Option 2: Manual setup** _(Available to analysts and admins)_
+- Go to Development, find your `tags.aml` file in **settings** folder or create it yourself
 - Copy our recommended list of tags into your `tags.aml` file
+- Publish to save your changes
 
 <Tabs defaultValue="1.0"
 values={[
-    {label: "View the list", value: '1.0'},
+    {label: "Preview the list", value: '1.0'},
     {label: "Get the code", value: '2.0'},
 ]}>
 <TabItem value = "1.0">
-<img alt="" title="" src="https://media.holistics.io/95582bbc-default-tag-list.png" width="75%"/>
+<img alt="" title="" src="https://media.holistics.io/6c7b9119-default-tag.png" width="75%"/>
 </TabItem>
 
 <TabItem value = "2.0">
 ```
-// #############################################################
+// ############################################################# 
 // 📘 TAGGING SYSTEM OVERVIEW
-//
-// This section defines a reusable tagging system to simulate how BI teams manage:
-// - ✅ Trust: What is recommended?
-// - 📊 Status: Is it up to date and ready to use?
-// - 🚨 Issues: What are the known issue?
-// - 🧑‍💼 Owner: Who is responsible for this content?
-//
+// 
+// This section defines a reusable tagging system to help BI teams manage:
+// - 🎯 System: Special tags with automated behaviors (endorsement & archival)
+// - 📊 Status: Track content maturity and maintenance needs
+// - 🧑‍💼 Owner: Identify which team maintains this content
+// 
 // 🎯 PURPOSE:
-// Tags help BI teams communicate quality, lifecycle, and audience directly inside the reporting tool.
-// It's part of a best practice for dashboard governance.
-//
+// Tags help BI teams communicate quality, lifecycle, and ownership directly 
+// inside the reporting tool. It's part of a best practice for dashboard governance.
+// 
 // 🛠️ SETUP INSTRUCTIONS:
-// You can selectively uncomment relevant Tag blocks below to include in your demo or project.
 // For more information, visit our public docs:
 // - https://docs.holistics.io/docs/find-organize/tags
 // - https://docs.holistics.io/docs/find-organize/content-endorsement
 // - https://docs.holistics.io/docs/find-organize/archive
-//
-// #############################################################
+// 
+// ############################################################# 
 
-// ---------------------
-// ✅ TRUST TAGS
-// Signal how trustworthy or recommended this content is
-// ---------------------
+// --------------------- 
+// 🎯 SYSTEM TAGS
+// Special tags with automated platform behaviors
+// --------------------- 
+
 Tag {
-  name: 'Trust/Endorsed'
+  name: 'Endorsed'
+  color: '#00ff00'
   description: 'The item is highly recommended.'
-  color: '#00ff00'
-}
-
-// ---------------------
-// 📊 STATUS TAGS
-// Communicate lifecycle state of the content
-// ---------------------
-Tag {
-  name: 'Status/Active'
-  color: '#00ff00'
-  description: 'The item is ready to use.'
 }
 
 Tag {
-  name: 'Status/Archived'
+  name: 'Archived'
   color: '#808080'
   description: 'The item is no longer maintained and only preserved for historical or reference purposes.'
 }
 
+// --------------------- 
+// 📊 STATUS TAGS
+// Track content maturity and maintenance needs
+// --------------------- 
+
 Tag {
-  name: 'Status/Deprecated'
-  color: '#808080'
-  description: 'The item is outdated and will eventually be removed.'
+  name: 'Status/Active'
+  color: '#00ffff'
+  description: 'Indicates the item is finalized, maintained, and currently in use for official purposes.'
 }
 
 Tag {
-  name: 'Status/In Development'
+  name: 'Status/Draft'
   color: '#ffa500'
-  description: 'The item is still being developed and not ready to use.'
-}
-
-// ---------------------
-// 🚨 ISSUE TAGS
-// Call out known issues in the dataset or dashboard
-// ---------------------
-Tag {
-  name: 'Issue/Stale Data'
-  description: 'This item is temporarily outdated.'
-  color: '#ff0000'
+  description: 'Indicates the item is in development and not yet finalized for official use.'
 }
 
 Tag {
-  name: 'Issue/Missing Context'
-  description: 'This item lacks documentation, explanation, or dimensions.'
+  name: 'Status/Error'
   color: '#ff0000'
+  description: 'Indicates the presence of issues or inaccuracies that require correction before use.'
 }
 
-Tag {
-  name: 'Issue/Data Mismatch'
-  description: 'Values are inconsistent or conflict with other sources.'
-  color: '#ff0000'
-}
-
-// ---------------------
+// --------------------- 
 // 🧑‍💼 OWNER TAGS
-// Indicates which team or department owns and maintains this content
-// ---------------------
-Tag {
-  name: 'Owner/Marketing'
-  description: 'Maintained by the Marketing team. Related to campaigns, channels, or brand efforts.'
-  color: '#800080'
-}
+// Identify which team or department owns and maintains this content
+// --------------------- 
 
 Tag {
   name: 'Owner/Sales'
-  description: 'Maintained by the Sales team. Related to sales performance or operations.'
   color: '#800080'
+  description: @md Maintained by the **Sales team**. 
+Revenue, pipeline, and customer acquisition metrics.;;
+}
+
+Tag {
+  name: 'Owner/Marketing'
+  color: '#800080'
+  description: @md Maintained by the **Marketing team**.
+Campaign, channel, and brand performance.;;
 }
 
 Tag {
   name: 'Owner/Finance'
-  description: 'Maintained by the Finance team. Related to revenue, costs, budgets, and forecasts.'
   color: '#800080'
-}
-
-Tag {
-  name: 'Owner/Product'
-  description: 'Maintained by the Product team. Related to product analytics, feature usage, and insights.'
-  color: '#800080'
+  description: @md Maintained by the **Finance team**. 
+Revenue, costs, budgets, and forecasts.;;
 }
 ```
 

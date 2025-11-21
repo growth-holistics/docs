@@ -72,6 +72,57 @@ Click the column header → Hide Column. Your table now shows all users (includi
 
 For more details, see [**Show/hide columns**](/docs/charts/table#show--hide-columns)
 
+### What if you want to apply filters?
+
+Sometimes you'll need to filter your data - for instance, you might only want to count delivered orders (where `orders.status == 'delivered'`).
+
+Here's the catch: when you apply this filter, users without any orders disappear from your report again. Why? The filter travels from the `orders` model to the `users` model. Since some users don't have any delivered orders (or any orders at all), they get filtered out completely.
+
+```aml
+explore {
+    dimensions {
+        users.full_name
+    }
+    measures {
+        count_orders: count(orders.id),    // Your original metric
+        total_users: count(users.id)       // Forces all users to appear
+    }
+    filters {
+        //highlight-next-line
+        orders.status == "delivered"
+    } 
+}
+```
+
+<VideoPlayer src="https://media.holistics.io/91cd467e-filter-loss-data.mp4" />
+
+The solution is to modify your helper metric so it stays isolated at the `users` level and isn't affected by filters on other models like `orders`. You do this by adding `keep_grains(users)` to your metric definition.
+
+```aml
+explore {
+    dimensions {
+        users.full_name
+    }
+    measures {
+        count_orders: count(orders.id),    
+        //highlight-next-line
+        total_users: count(users.id) | keep_grains(users)
+    }
+    filters {
+        orders.status == "delivered"
+    } 
+}
+```
+
+<VideoPlayer src="https://media.holistics.io/a1801e3e-filter-keep-grains.mp4" />
+
+For more details, see the [`keep_grains`](/as-code/reference/keep) documentation.
+
+By keeping the metric at the `users` grain, filters on other models won't affect which users appear in your results. Users with no delivered orders will still show up with a count of zero.
+
+This same principle applies to Use Case 2 below when working with date dimensions and filtered data.
+
+
 ## Use Case 2: Running Totals Across All Dates
 
 ### The Problem

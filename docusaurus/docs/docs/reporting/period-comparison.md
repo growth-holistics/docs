@@ -69,7 +69,6 @@ This is the built-in, UI-centric functionality to create period-over-period comp
 
 1. **On Dashboard**: Click on the **Add Control** button, and choose **Period Comparison**.
 2. **On the “Add Period Comparison” modal**:
-    - Enter a label for your comparison
     - Select the Comparison type & Period to compare
     - Select the widgets that you want to apply the comparison, and choose a date/time field to act as the **time dimension of the comparison.**
 

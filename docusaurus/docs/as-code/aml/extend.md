@@ -147,7 +147,7 @@ Extend cannot be used to completely remove properties from objects. The above ex
 As your Holistics project grows in size and complexity, you’ll likely encounter similar situations where it’s useful to define and extend new analytics logic based on existing ones without duplication.
 
 Some use cases for AML Extend:
-- [Implementing role-playing dimensions](/as-code/guides/extend-role-playing-dimension)
+- [Implementing role-playing dimensions](/docs/modeling/modeling-patterns/role-playing-dimensions#approach-2-using-extend)
 - [Implement a metric store](/as-code/guides/extend-metric-store)
 - [Expose different data for different teams](/as-code/guides/extend-reuse-modify-expose-data)
 - [Reuse models but dynamically dimensions](/as-code/guides/extend-reuse-modify-values)

@@ -5,7 +5,7 @@ description: "Leverage AQL Condition for advanced filtering use cases"
 
 ## Introduction
 
-AQL Condition is an expression that lets you apply complex criteria to all metrics in your [explore](/as-code/reference/explore-expression). It follows the structure of the `condition` parameter in the **[where](/as-code/reference/where#definition)** function.
+AQL Condition is an expression that lets you apply complex criteria to your [explore](/as-code/reference/explore-expression). It follows the structure of the `condition` parameter in the **[where](/as-code/reference/where#definition)** function.
 
 Here's an example of an explore with AQL metrics:
 
