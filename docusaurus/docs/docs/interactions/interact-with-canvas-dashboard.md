@@ -1,16 +1,8 @@
 ---
-title: "Interact with dashboard"
+title: "Manage Dashboard"
 description: "Canvas Dashboard gives greater control over the presentation of information. You can easily develop a wide range of presentations to satisfy your reporting needs, from executive dashboards, narrative reports, and beyond."
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 ---
-
-## Applying Controls
-
-After altering the values of your controls, click `Apply` to apply the filters, cross-filters, period comparison, or date drill on your dashboard.
-
-You can view all applied controls on the dashboard footer.
-
-<img alt="" title="" src="https://cdn.holistics.io/canvas/interact-canvas-dashboard.gif" width="2000" height="607" />
 
 
 ## Share Dashboard
@@ -20,62 +12,20 @@ You can give users in your organization access to a dashboard, or share it with 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/dashboards/share-dashboard.png" width="468" height="200" />
 
 ## Dashboard Metadata
-You can find useful information about your dashboard by hovering on the 🛈 icon next to the dashboard title. The information includes:
-* Owner & Created time
-* Last edited time & person
-* Frequent viewers - Top 5 users who view the dashboard most frequently in the last 30 days (excluding public users)
-* Favorites - The number of users who have added the dashboard to their favorites
-* Views - The number of dashboard views in the last 30 days
-* Dashboard description
+You can find useful information about your dashboard by hovering over the 🛈 icon next to the dashboard title. The information includes:
 
-<VideoPlayer src="https://cdn.holistics.io/product/reporting-dashboard-metadata-20241016-326.mp4" />
+- **Owner**: Indicates who’s responsible for the item. It’s auto-assigned to the creator when the dashboard is first created, and can be updated in code at any time.
+- **Creator**: The person who created this item (for Quick dashboard), or the person who first published this item to Production (for Canvas dashboard). This is auto-generated and can’t be changed.
+- **Last editor**: The person who published this item with changes to Production.
+- **Favorites**: The number of users who have added the dashboard to their favorites.
+- **Views**: The number of dashboard views in the last 30 days.
+- **Frequent viewers**: Top 5 users who view the dashboard most frequently in the last 30 days (excluding public users).
+- [**Tags**](/docs/find-organize/tags): Labels that users create to categorize dashboards.
+- **Description**: A summary to help others understand the dashboard’s purpose or contents.
 
-Admins can hide the metadata in case of security risks. Find the `Enable Dashboard Metadata` option in `Organization Settings` > `General Settings`.
+<VideoPlayer src="https://media.holistics.io/20cc93a4--Docs--Dashboard-metadata.mp4" />
 
-## Dashboard Settings & Options
-
-- **Settings**: View general settings of the dashboard, Cache Settings, and Timezone Settings. They can only be edited in the Development workspace.
-
-Click on the **...** symbol to view more options:
-- **Embedded Analytics**: Embed the Holistics dashboard in your application and make it available to your customers. For more information, please refer to the [Embedded Analytics](/docs/embedded-analytics) documentation page.
-- **Pin to Org Homepage**: Pin the dashboard to the organization homepage. For more information, please refer to the [Pin Dashboards to Homepage](/docs/find-organize/search-and-bookmark#pin-dashboards-to-homepage).
-- **Move to**: Move your dashboard to another folder. Note that Canvas Dashboard can only be moved within the public workspace.
-
-## Disable Dashboard Auto-run
-
-Holistics Dashboards, by default, automatically run its widgets when a user visits the Dashboard. Sometimes this is not a desirable behavior, since auto-run dashboards will:
-- cost the user unnecessary wait time
-- yield unnecessary load on your Data Warehouse
-- spawn unnecessary jobs that occupy your [Job Workers](/docs/job-queues-and-workers)
-
-
-To disable this behavior:
-
-1. Go to Dashboard **Preferences** -> **General**
-2. Change the **Dashboard Auto-run** mode to `Off` and **Save Changes**.
-3. Refresh the dashboard for the change to take effect.
-
-<VideoPlayer src="https://cdn.holistics.io/community/performance/disable-dashboard-autorun.mp4" />
-
-*Video timestamps:*
-* **0:00 - 0:10**: How to disable Dashboard Auto-run in the Dashboard Preferences
-* **0:10 - 0:25**: How a Dashboard with Disabled Auto-run works
-
-
-<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/dashboard/disable-dashboard-autorun-demo.png" width="2282" height="1211" /> -->
-
-With Disabled Auto-run, the Dashboard will not run any widget until the user makes an explicit run action such as:
-- Click the Run Dashboard button at the bottom
-- Submit Filters
-- Click the Refresh button on the right side of the Dashboard Title
-
-:::caution
-Note that this setting will **NOT** be applied in
-- Shareable Links
-- Embed Links
-- or when the Dashboard URL has pre-applied filters.
-:::
-
+Admins can hide the metadata in case of security risks. Find the `Show metadata` option in `Organization Settings` > `General Settings`.
 
 <!-- ## Using HTML
 You can use the `HTML` in the Text widget to have Holistics render HTML instead of just showing a text value. Common use cases can be:

@@ -75,4 +75,3 @@ If there are any changes in the schema of the underlying table (columns are dele
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/modeling/refresh-model.png" width="2480" height="700"/>
 
-For more information about this feature, please refer to our [**Sync schema changes from database table**](#sync-schema-changes-from-database-table) document.

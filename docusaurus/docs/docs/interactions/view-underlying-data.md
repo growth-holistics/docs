@@ -1,5 +1,6 @@
 ---
 title: "View underlying data"
+sidebar_label: "View Underlying Data"
 description: "Quickly see \"what makes up this value\" at the most detailed level."
 ---
 

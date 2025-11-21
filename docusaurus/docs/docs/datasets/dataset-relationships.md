@@ -31,80 +31,13 @@ GROUP BY 1
 ORDER BY 2 DESC
 ```
 
-## Ambiguity in join paths
+## Path Ambiguity
 
-Sometimes, there are more than one possible paths to combine fields between two models. For example, you have some models with relationships as below
+When working with complex datasets, you may encounter situations where multiple join paths exist between models. For example, connecting `countries` to `order_items` could go through either customers (via users and orders) or merchants (via merchants and products), each producing different business results.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/f92fc30-ambiguous2.png" width="1683" height="865" />
+Holistics automatically resolves these ambiguous paths using an intelligent ranking algorithm that considers relationship patterns, explicit specifications, and path complexity. The system selects the most analytically appropriate path at query time, allowing you to keep all relationships active without manual intervention.
 
-To answer the question **"Total order values by customers' countries"**,  you drag in Country Name from `countries` and Orders Count from `orders`. As you can see, there are two ways to go from `countries` to `orders`:
-
-- **A:** countries → cities → **users → orders → order items**
-- **B:** countries → cities → **merchants → products → order items**
-
-Each JOIN path will produce a different result with different meanings (total values by users' countries vs. by merchant's origin countries.)
-
-When you add new relationships in the dataset, Holistics will automatically detect path ambiguity and alert you:
-
-<img src="https://cdn.holistics.io/product/aql-ambiguous-relationships-list-20250414-754.png" width="916" height="728" />
-
-### Simple solution
-
-Two simple ways to handle this situation is either **disable one of the relationships** to break the circle. In this case, the B path is disabled:
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/587bbe6-disabled.png" width="1271" height="730" />
-
-Or **duplicate Cities and Countries models** into dedicated models for Users and Merchants:
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/c2cb672-Selection_566.png" width="1459" height="600" />
-
-In the next section we will go more into details on how to handle path ambiguity
-
-### Using `with_relationships()`
-
-The two solutions above have their own problems:
-- Disabling some relationships will, in effect, disable any calculations that use those relationships. For example, it is now impossible to calculate "Total order values by **merchant** countries".
-- Duplicating models will make the dataset bloated.
-
-Another way to handle this situation is to use Holistics's [**`with_relationships()`**](/as-code/reference/with_relationships) in your metrics. This function will force metrics to use certain relationships, even if they are inactive.
-
-:::tip 
-- Use [`with_relationships()`](/as-code/reference/with_relationships) to force metrics to use certain relationships
-- Note that the relationships used in `with_relationships()` must be **pre-defined in the dataset.**
-:::
-
-For example, to calculate **"Total orders by merchant countries"** without activating the B path, we can have a new metric that use a relationship mapping Countries to Merchants:
-
-```aml
-// ecommerce.dataset.aml
-Dataset ecommerce {
-  ...
-
-  relationships: [
-    relationship(orders.user_id > users.id, true),
-    relationship(order_items.order_id > orders.id, true),
-    relationship(order_items.product_id > products.id, true),
-    
-    relationship(users.city_id > cities.id, true),
-    relationship(cities.country_code > countries.code, true),
-    relationship(products.merchant_id > merchants.id, true),
-
-    relationship(merchants.city_id > cities.id, false)  // The relationship is currently disabled
-  ]
-
-  metric order_values_by_merchant_countries {
-        label: 'Total Order Values by Merchant Countries'
-        type: 'number'
-        definition: @aql ecommerce_orders 
-          | count(ecommerce_orders.id) 
-          | with_relationships(merchants.city_id > cities.id);;
-        ;;
-    }
-}
-
-```
-
-For a more detailed discussion on ambiguous path, please check out the [Handle Path Ambiguity in dataset](/docs/dataset-path-ambiguity) document.
+For detailed information about how path ambiguity works, including the automatic resolution algorithm, common scenarios (like role-playing dimensions and galaxy schemas), and manual control options, see [Path Ambiguity in Dataset](/docs/dataset-path-ambiguity).
 
 ## Other notes
 
@@ -125,5 +58,3 @@ In some cases, you will see we apply SELECT DISTINCT in the underlying query for
 First, this is part of our mechanism to avoid fan-out issue. For more information, please refer to our document about [fan-out issue](/docs/faqs/fan-out-issue.md)
 
 Second, we see no value to display all records (even duplicated records) so we have applied SELECT DISTINCT to prevent showing redundant data. Our aim is to provide dataset's explorers an overview of their data.
-
-

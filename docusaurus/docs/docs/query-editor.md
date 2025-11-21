@@ -1,28 +1,26 @@
 ---
-title: "SQL Editor"
-description: "Streamline your data analysis workflow with Holistics's SQL Editor. Explore how to write and execute SQL queries within our platform"
+title: "Analyze Data with SQL Editor"
+sidebar_label: "SQL Editor"
+
 ---
 
-<!-- Deprecated -->
 
-<head>
-   <meta name="robots" content="noindex, nofollow"/>
-</head>
+:::info
+SQL Editor is only available to **analysts** role.
+:::
 
+Beside the [Dataset](/docs/datasets), Holistics also has the **SQL Editor** as another way to explore your data. This tool is suitable for running simple SQL queries to do ad-hoc analysis, to understand the shape of your data, or to prototype a data model setup. 
 
-Beside the [Dataset](/docs/datasets), Holistics also has the **SQL Editor** as another way to explore your data. This tool is great for running SQL queries for adhoc analysis, to understand the shape of your data, or to prototype a data model setup. Similar to the Dataset UI, it also has the visualization panel in case you want to visualize your query results:
+Similar to the Dataset UI, it also has the visualization panel in case you want to visualize your query results:
 
 <VideoPlayer src="https://cdn.holistics.io/docs/v3/sql-editor.mp4" />
 
-## How to access SQL Editor tool
-
-In your home page, simply click on the SQL Editor button in the Top Navigation Bar. 
+The editor can be accessed from the top Navigation Bar:
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/updated-sql-editor1.png" width="2594" height="814" />
 
 
-
-## Running non-select SQL queries
+### Running non-select SQL queries
 
 By default, Holistics only allows SELECT statements to run against your database. However, you can still run non-SELECT statements (like INSERT, UPDATE, DROP, CREATE, GRANT...) in the SQL Editor by toggling on **Non-select query** option:
 

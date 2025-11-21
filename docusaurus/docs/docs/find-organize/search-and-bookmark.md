@@ -9,9 +9,15 @@ toc_max_heading_level: 3
 
 ## Search
 
-You can find items across your workspace using keywords, and also narrow down your search results with **Search filters**. These filters let you refine your search by **object types** and by [**tags**](/docs/find-organize/tags).
+**Search** your workspace directly with [tags](/docs/find-organize/tags) or keywords, and narrow down the search results with filters by object types or tags. 
 
-<VideoPlayer src="https://media.holistics.io/5d755e0f-docs-search-bookmark-search.mp4" autoplay loop muted />
+When you type to search, **keywords are matched against both the item's title and its description** by default, allowing for smarter results. You can always switch to Title-only search to narrow the scope if needed.
+
+Items with certain tags behave differently:
+- [Endorsed items](/docs/find-organize/content-endorsement) are prioritized to show on top
+- [Archived items](/docs/find-organize/archive) are hidden by default, unless **Show archived items** is enabled
+
+<VideoPlayer src="https://media.holistics.io/75134716-docs-search.mp4" autoplay loop muted />
 
 ## Bookmark
 

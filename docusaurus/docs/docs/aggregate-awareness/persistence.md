@@ -97,7 +97,8 @@ Pre-aggregated tables need to be refreshed when your source data changes. This c
 
 When configuring built-in persistence, you have 2 options: full and incremental.
 
-- **FullPersistence**: Rebuilds the whole table from scratch each time. Use this option when you have smaller datasets that refresh quickly, or data that needs to a clean slate each time.
+### FullPersistence
+Rebuilds the whole table from scratch each time. Use this option when you have smaller datasets that refresh quickly, or data that needs to a clean slate each time.
 
   ```aml
   persistence: FullPersistence {
@@ -105,15 +106,24 @@ When configuring built-in persistence, you have 2 options: full and incremental.
   }
   ```
 
-- **IncrementalPersistence**: Pull in the new change (incremental upsert) based on a incremental column key. Use this when you have big datasets where full refreshes take forever, for example time-series data that grows daily.
+### IncrementalPersistence
+Pull in new changes by appending new records and updating existing ones. It identifies new records using an `incremental_column` and updates existing records based on a `primary_key`. Use this when you have big datasets where full refreshes take too long, for example time-series data that grows daily.
 
   ```aml
   persistence: IncrementalPersistence {
     schema: 'persisted'
     incremental_column: 'created_at_day'
+    primary_key: 'created_at_day'
   }
   ```
 
+**Notes**:
+* You **should always** specify `primary_key` (typically to be the same column as `incremental_column`) to make sure the aggregates are **upserted** correctly.
+  <img alt="performance-preagg-persistence-incremental-comparison" title="performance-preagg-persistence-incremental-comparison" src="https://cdn.holistics.io/product/performance-preagg-persistence-incremental-comparison-20250922-814.png" width="2966" height="940" />
+* The column names in `incremental_column` and `primary_key` are the column names of the PreAggregate, _not_ the source models.
+
+
+### Syntax reference
 Learn more about persistence syntax at [AML Persistence](/docs/as-code/aml/persistence.md).
 
 
@@ -123,7 +133,6 @@ Holistics generates a key for each Pre-Aggregate based on its semantics. When ru
 
 The semantics of a Pre-Aggregate includes (but is not limited to):
 
-- Name
 - Dimensions (including their SQL/AQL definitions)
 - Measures (including their SQL/AQL definitions)
 - Dataset's Relationships (that are relevant to the Dimensions and Measures)

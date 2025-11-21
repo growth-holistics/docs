@@ -223,7 +223,9 @@ There are two new parameters:
 - `incremental_column`: Values of this column will be used to check for new records
 - `primary_key` (optional): **Only use this option when your past records change.** Holistics will refer to this column to replaced changed records in the current persisted table.
 
-**How Incremental Persistence works:**
+#### How Incremental Persistence works
+
+**Step 1: Query new data**
 
 When the incremental persistence is triggered, the actual generated query will be:
 
@@ -235,9 +237,19 @@ Explanation:
 - `WHERE [[ incremental_column > {{ max_value }} ]]` is the condition which Holistics insert to the query to only select newly created records.
 - `max_value` is found from the `incremental_column`.
 
+This query returns new data that will be persisted into the destination table later.
+
 :::info Note
 Currently, this filtering condition cannot be customized. In the future, we might allow users to customize their own incremental filtering conditions.
 :::
+
+**Step 2: Delete updated rows in destination table**
+
+If `primary_key` is specified, Holistics will delete the existing rows in destination table that have the same `primary_key` values with the rows returned by step 1.
+
+**Step 3: Insert new data into destination table**
+
+Lastly, Holistics will insert new data (returned by step 1) into the destination table.
 
 
 ## Flow-based (Cascading) Persistence

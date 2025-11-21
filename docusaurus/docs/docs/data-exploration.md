@@ -9,7 +9,7 @@ A grasp of these concepts will help you understand this documentation better:
 :::
 
 
-## Introduction
+## Explore with datasets
 
 Exploring data from a dataset is the starting point toward building a dashboard. Using datasets, users can slice and dice your data with a familiar drag-and-drop interface.
 
@@ -27,9 +27,31 @@ In the following sections, we will walk through some basic concepts to get start
 When opening a dataset, user is presented with a list of fields:
 
 - **Dimensions** are non-aggregated data fields displayed in black. Dimensions can be of any data type.
-- **Measures** are aggregated data fields (counting, summing, averaging, etc.). Measures always return a numerical result and are displayed in blue along with a sigma icon.
+- **Measures** are aggregated data fields (counting, summing, averaging, etc.). Measures are displayed in blue along with a sigma icon.
 
 <img src="https://cdn.holistics.io/docs/fields-calculation/field-types.png" width="600" height="600"></img>
+
+
+
+
+### Chart Types and Styles
+
+Choose from a wide range of chart types to best represent your data, including tables, line charts, bar charts, pie charts, and more specialized visualizations.
+
+See the [Visualizations](/docs/visualizations) section for detailed documentation on each chart type.
+
+### Data Fields
+
+Configure which dimensions and measures to display in your visualization:
+
+- **Dimensions**: Add categorical fields to group and break down your data
+- **Measures**: Add numeric metrics to analyze and aggregate
+
+
+### Format Data
+
+Control how your data values are displayed.
+Learn more about [Data Formatting](/docs/data-format).
 
 ### Filtering Data
 To filter your data while exploring, drag a field into the **Conditions** area, select a comparison operator, and specify the value to apply.
@@ -46,6 +68,7 @@ You can also check out the following for more advanced filter features:
 - [Top/Bottom N filter](/docs/top-bottom-n-filter)
 <!-- - [How to filter on an aggregation](/guides/filter-by-measure) //This page is deleted-->
 - [Filter with Condition Group](/docs/filter-with-condition-group)
+
 
 
 ### Limiting data
@@ -76,38 +99,11 @@ To include items with no data, you can toggle on the option `Show rows with no 
 <VideoPlayer src="https://cdn.holistics.io/docs/dataset/show-row-with-no-data.mp4" />
 
 
-:::tip 
+:::tip
 You might also want to check out how to [show rows with no data when applying filter](/docs/filters/show-row-no-data-applying-filter).
 :::
 
 
-## Explore with SQL 
+## Explore with SQL
 
-:::info
-SQL Editor is only available to **analysts** role.
-:::
-
-Beside the [Dataset](/docs/datasets), Holistics also has the **SQL Editor** as another way to explore your data. This tool is suitable for running simple SQL queries to do ad-hoc analysis, to understand the shape of your data, or to prototype a data model setup. 
-
-Similar to the Dataset UI, it also has the visualization panel in case you want to visualize your query results:
-
-<VideoPlayer src="https://cdn.holistics.io/docs/v3/sql-editor.mp4" />
-
-The editor can be accessed from the top Navigation Bar:
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/updated-sql-editor1.png" width="2594" height="814" />
-
-
-### Running non-select SQL queries
-
-By default, Holistics only allows SELECT statements to run against your database. However, you can still run non-SELECT statements (like INSERT, UPDATE, DROP, CREATE, GRANT...) in the SQL Editor by toggling on **Non-select query** option:
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/updated-sql-editor.png" width="1856" height="606" />
-
-If this is not toggled on, the non-SELECT query will be invalidated by Holistics.
-
-This functionality is available to all account types that has access to Query Editor (i.e Admin & Analyst).
-
-:::caution
-Non-select statements may affect your database directly and cause irreversible changes. Please take great care when using this functionality.
-:::
+For adhoc SQL-based data exploration, you can use SQL editor, see [Using SQL for Data Exploration](/docs/query-editor).

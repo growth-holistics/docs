@@ -2,6 +2,7 @@
 title: "Filter with Condition Group"
 description: "Create complex filter conditions (nested and/or expressions) using Condition Group."
 image: "https://media.holistics.io/2e21261c-condition-groups.png"
+sidebar_label: "Condition Group"
 ---
 
 Holistics allows you to create complex conditions (nested and/or expressions) using Condition Group. Create OR conditions between different fields, nest multiple AND/OR conditions together into groups.
