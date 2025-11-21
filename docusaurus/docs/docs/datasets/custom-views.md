@@ -237,7 +237,7 @@ Let's say you have a project structure like this:
     📁 sales/
       📄 orders.model.aml
       📄 products.model.aml
-      
+
     📁 customers/
       📄 users.model.aml
 ```
@@ -280,10 +280,3 @@ Dataset ecommerce {
   }
 }
 ```
-
-### Important Notes
-
-- You **cannot** use the `module.model` syntax (e.g., `sales.orders`) directly in dataset views
-- The `use` statement must appear before the `Dataset` definition
-- You can import models from multiple modules by using multiple `use` statements
-- Models must be imported before they can be referenced in the `view` block
