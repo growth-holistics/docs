@@ -193,3 +193,90 @@ Notes:
         └── group
             └── group
     ```
+
+## Using Models from Modules in Dataset Views
+
+When working with models defined in [AML modules](/as-code/aml/module), you need to import them using the `use` keyword before referencing them in your dataset view.
+
+Unlike other parts of the dataset definition where you can use the `module.model` syntax, dataset views require explicit imports to reference models from modules.
+
+### Syntax
+
+To use models from a module in your dataset view:
+
+1. Import the models using the `use` statement at the top of your dataset file
+2. Reference the imported models directly in your view definition
+
+```aml
+use module_name { model_1, model_2 }
+
+Dataset dataset_name {
+  models: [model_1, model_2]
+
+  view {
+    model model_1 { }
+    model model_2 { }
+  }
+}
+```
+
+### Example
+
+Let's say you have a project structure like this:
+
+```
+📁 project/
+
+  📁 models/
+
+  📁 datasets/
+    📄 ecommerce.dataset.aml
+  
+  📁 modules/
+
+    📁 sales/
+      📄 orders.model.aml
+      📄 products.model.aml
+
+    📁 customers/
+      📄 users.model.aml
+```
+
+You can import and use models from the `sales` and `customers` modules in your dataset view:
+
+```aml
+use sales { orders, products }
+use customers { users }
+
+Dataset ecommerce {
+  label: 'Ecommerce Dataset'
+  data_source_name: 'demodb'
+
+  models: [orders, products, users]
+
+  relationships: [
+    relationship(orders.user_id > users.id, true),
+    relationship(orders.product_id > products.id, true)
+  ]
+
+  view {
+    model products { }  // Display all fields from Products
+
+    model users {
+      // Display selected fields from Users
+      field id
+      field email
+      field full_name
+    }
+
+    // Group models together
+    group order_details {
+      model orders {
+        field id
+        field order_value
+        field order_status
+      }
+    }
+  }
+}
+```
