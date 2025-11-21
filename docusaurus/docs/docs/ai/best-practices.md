@@ -183,7 +183,7 @@ Holistics AI quickly generates meaningful descriptions for your [tags](/docs/fin
 
 ### Create metrics and dimensions with AI
 
-As noted earlier, the most reliable way to encode context is to translate business rules into actual metrics or dimensions. Our [AI Explore Data](/docs/ai/modes/explore-data) helps you quickly create these. You can always review its analysis and AQL formula before adding the field back to the dataset.
+As noted earlier, the most reliable way to encode context is to translate business rules into actual metrics or dimensions. Our [AI Explore Data](/docs/ai/ask-ai) helps you quickly create these. You can always review its analysis and AQL formula before adding the field back to the dataset.
 
 
 
