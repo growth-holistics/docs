@@ -1,6 +1,6 @@
 ---
-title: "Custom AI Providers"
-sidebar_label: "Custom AI Providers"
+title: "Enable AI Features"
+sidebar_label: "Enable AI Features"
 description: "Configure your own AI providers for Holistics AI"
 slug: "/docs/ai/custom-ai-providers"
 image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
@@ -10,12 +10,21 @@ image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
 This feature is only available on a per-request basis. Please contact Support for assistance.
 :::
 
-## Overview
+## Request access
+
+Holistics AI is currently in Beta. If you're interested in trying it out:
+
+- Please fill out this [form](https://www.jotform.com/230511857392457?betaFeature=Holistics%20AI)
+- We'll contact you when access becomes available
+- Your organization admin can enable/disable Holistics AI in workspace settings
+
+
+## Set up your key
+
 Holistics allows using your own AI provider (with your own AI API key) to control and monitor your AI usage better.
 
 Please see supported AI providers below.
 
-## How to setup
 ### General
 In Holistics, on the top right corner, select **Your Tenant name** > **Organization Settings** > **More Settings**.  
 At the Settings screen, navigate to **Integrations**.
@@ -38,3 +47,15 @@ At the Settings screen, navigate to **Integrations**.
     2. Input your **API Key**
     3. Click **Verify & Save**
 
+
+## AI Settings
+
+In Holistics, on the top right corner, select **Your Tenant name** > **Organization Settings** > **More Settings**.  
+At the Settings screen, navigate to **AI Settings**.
+
+<img alt="ai-ai-settings" title="ai-ai-settings" src="https://cdn.holistics.io/product/ai-ai-settings-20250910-808.png" width="2344" height="2425" />
+
+On this page, you can control workspace-level settings:
+* Enable/disable **AI entirely**
+* Enable/disable specific **data provided to AI**
+* Enable/disable specific **AI features**

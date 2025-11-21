@@ -1453,15 +1453,14 @@ redirects:
   - src: /docs/git-version-control/code-review
     dst: /docs/continuous-integration/pr-workflow-auto-deploy
 
-  # Sep 19, 2025: Redirect for Canvas Dashboard
-  - src: /docs/dashboards/#analytics-blocks-in-canvas-dashboard
-    dst: /docs/dashboards/#dashboard-components
-
-  # Oct 02, 2025: Redirect deprecated aggregate awareness capabilities to the overview page
-  - src: /docs/aggregate-awareness/capabilities
-    dst: /docs/aggregate-awareness
-
-  # PLEASE ADD NEW REDIRECTS BELOW THIS LINE
-  # Nov 06, 2025: Redirect obsolete role-playing dimension guide to new modeling patterns doc
-  - src: /as-code/guides/extend-role-playing-dimension
-    dst: /docs/modeling/modeling-patterns/role-playing-dimensions
+  # # Nov 21, 2025: Revamp AI doc structure and content
+  # - src: /docs/ai/modes/explore-data.md
+  #   dst: /docs/ai/ask-ai.md
+  # - src: /docs/ai/modes/search-docs.md
+  #   dst: /docs/ai/ask-ai.md
+  # - src: /docs/ai/modes/perform-ai-queries.md
+  #   dst: /docs/ai/run-ai-queries.md
+  # - src: /docs/ai/custom-ai-providers.md
+  #   dst: /docs/ai/enable-ai-features.md
+  # - src: /docs/ai/enrich-context.md
+  #   dst: /docs/ai/best-practices.md
