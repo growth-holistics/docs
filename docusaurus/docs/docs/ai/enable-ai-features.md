@@ -2,7 +2,7 @@
 title: "Enable AI Features"
 sidebar_label: "Enable AI Features"
 description: "Configure your own AI providers for Holistics AI"
-slug: "/docs/ai/custom-ai-providers"
+slug: "/docs/ai/enable-ai-features"
 image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
 ---
 
