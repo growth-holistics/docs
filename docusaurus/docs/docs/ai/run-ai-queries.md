@@ -327,7 +327,7 @@ Model intelligent_tickets {
 ```
 
 ## Using AI to generate AI queries
-Holistics' [Explore Data](/docs/ai/modes/explore-data) AI is also capable of leveraging Data Warehouse AI functions!
+Holistics' [Explore Data](/docs/ai/ask-ai) AI is also capable of leveraging Data Warehouse AI functions!
 
 ### Example 1
 
