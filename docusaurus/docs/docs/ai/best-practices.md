@@ -1,7 +1,7 @@
 ---
 title: "Best Practices"
 sidebar_label: "Best Practices"
-slug: "/docs/ai/enrich-context"
+slug: "/docs/ai/best-practices"
 description: "Enrich context for AI to improve answer's accuracy and relevance"
 image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
 ---
