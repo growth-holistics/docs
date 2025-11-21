@@ -1435,3 +1435,15 @@ redirects:
     dst: /docs/interactions/drill-down
   - src: /docs/git-version-control/code-review
     dst: /docs/continuous-integration/pr-workflow-auto-deploy
+
+  # # Nov 21, 2025: Revamp AI doc structure and content
+  # - src: /docs/ai/modes/explore-data.md
+  #   dst: /docs/ai/ask-ai.md
+  # - src: /docs/ai/modes/search-docs.md
+  #   dst: /docs/ai/ask-ai.md
+  # - src: /docs/ai/modes/perform-ai-queries.md
+  #   dst: /docs/ai/run-ai-queries.md
+  # - src: /docs/ai/custom-ai-providers.md
+  #   dst: /docs/ai/enable-ai-features.md
+  # - src: /docs/ai/enrich-context.md
+  #   dst: /docs/ai/best-practices.md

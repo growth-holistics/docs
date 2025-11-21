@@ -4,9 +4,7 @@ sidebar_label: "Architecture"
 description: "How Holistics AI works internally"
 ---
 
-## What is Holistics AI?
-
-Holistics AI enables end-users to get reliable analytics insights through natural language conversations—without the accuracy and reliability problems commonly faced by other AI-powered BI tools.
+Holistics AI enables end-users to get reliable analytics insights through natural language conversations - without the accuracy and reliability problems commonly faced by other AI-powered BI tools.
 
 ## Foundations
 
