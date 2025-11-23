@@ -9,7 +9,7 @@ toc_max_heading_level: 3
 :::info
 Holistics offers two dashboard types: **Canvas Dashboards** and [**Quick Dashboards**](/docs/dashboards/quick-dashboards). We highly recommend using Canvas Dashboards. It’s our latest and most innovative version, offering the best experience while Quick Dashboards is an older, legacy version.
 
-For more details on the differences between these two dashboard types, check out [this comparison section](/docs/dashboards/quick-dashboards#compare-canvas-dashboard-and-quick-dashboard).
+For more details on the differences between these two dashboard types, see [this comparison section](/docs/dashboards/quick-dashboards#compare-canvas-dashboard-and-quick-dashboard).
 :::
 
 ## Introduction
