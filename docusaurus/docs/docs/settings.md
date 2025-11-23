@@ -50,7 +50,7 @@ By default, Holistics displays friendly loading messages when a dashboard or rep
 
 This setting allows you to:
 - **Edit the default sender name**: By default, the sender name for data delivery emails is Holistics. You can change it to your own name or company name. However, we recommend avoiding this if possible, as it may sometimes result in emails being sent to the Spam box.
-- **Configure who receives failure notifications when data delivery fails**. Learn more in [Global Failure Recipients List](/docs/delivery/notify-failed-deliveries#2-global-failure-recipients-list).
+- **Configure who receives failure notifications when data delivery fails**. Learn more in [Global Failure Recipients List](/docs/delivery/notify-failed-deliveries#global).
 
 ## Colors 
 ### Chart Color Palettes
