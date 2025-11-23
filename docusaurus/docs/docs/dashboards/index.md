@@ -67,7 +67,7 @@ And much more.
 
 ## How to create a Canvas Dashboard
 
-:::info Note
+:::info
 Canvas dashboards in [Public workspace](/docs/workspaces.md#public-workspace) are accessible in both **Development** and **Reporting** environments. 
 
 [Personal Canvas dashboards](/docs/workspaces.md#personal-workspace-old-private-workspace) are only accessible in **Reporting**. Support for personal Canvas dashboards in Development is under consideration.
