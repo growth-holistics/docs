@@ -46,7 +46,7 @@ By default, Holistics displays friendly loading messages when a dashboard or rep
 
 ## Data Delivery Settings
 
-<img alt="" title="" src="https://media.holistics.io/0f9d0161-data-delivery-settings.png"/>
+<img alt="Data Delivery Settings in Holistics Administration" title="" src="https://media.holistics.io/0f9d0161-data-delivery-settings.png"/>
 
 This setting allows you to:
 - **Edit the default sender name**: By default, the sender name for data delivery emails is Holistics. You can change it to your own name or company name. However, we recommend avoiding this if possible, as it may sometimes result in emails being sent to the Spam box.
