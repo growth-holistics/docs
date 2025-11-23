@@ -16,7 +16,7 @@ Check out [Data Freshness](/docs/delivery/export-data#data-freshness) for more d
 
 ## Set up Google Sheets Schedules
 To set a Google Sheets schedule for a dashboard, in the dashboard view page, click on **Export > Send to Google Sheets**:
-<img alt="" title="" src="https://media.holistics.io/6f4346ae-reporting-gs-schedule-setup-1.png" />
+<img alt="Navigating to 'Send to Google Sheets' from the dashboard export menu" title="" src="https://media.holistics.io/6f4346ae-reporting-gs-schedule-setup-1.png" />
 
 You'll see the following form:
 <img alt="Google Sheets schedule modal" src="https://media.holistics.io/1cfc5923-reporting-gs-schedule-setup-2.png" />
