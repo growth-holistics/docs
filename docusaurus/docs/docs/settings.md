@@ -42,7 +42,7 @@ Disable this option if you prefer a consistent interface year-round.
 ### Friendly Loading Message
 By default, Holistics displays friendly loading messages when a dashboard or report is being loaded. Disable it if you prefer a more minimalistic interface.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/2ef80d2-funnyLoading.gif" width="1364" height="768" />
+<img alt="Example of a friendly loading message in Holistics" title="" src="https://cdn.holistics.io/docs/readme/2ef80d2-funnyLoading.gif" width="1364" height="768" />
 
 ## Data Delivery Settings
 
