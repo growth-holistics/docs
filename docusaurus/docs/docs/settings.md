@@ -16,7 +16,7 @@ menu </span> Menu -> Settings.
 
 ## General Settings
 
-<img alt="" title="" src="https://media.holistics.io/869ca04b-general-settings.png"/>
+<img alt="General Settings page in Holistics Administration" title="" src="https://media.holistics.io/869ca04b-general-settings.png"/>
 
 
 ### Organization Timezone
