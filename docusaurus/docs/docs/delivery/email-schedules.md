@@ -12,7 +12,7 @@ Email Schedules allow admins/analysts to schedule a report/dashboard to be sent 
 <img alt="" title="" src="https://cdn.holistics.io/landing/features/email-schedules/email-schedule.gif" width="1024" height="1299" />
 
 ## Data Freshness
-Email Schedule always uses **updated data** from the user's database and bypasses cached data to ensure the most up-to-date data. It **does not** fetch data from our cache.
+Check out [Data Freshness](/docs/delivery/export-data#data-freshness) for more details.
 
 ## Delivery Timing
 
@@ -23,26 +23,25 @@ Email Schedule always uses **updated data** from the user's database and bypasse
 * If you plan to send monthly reports at the end of each month (i.e. 30th or 31st of every month), the email schedule will not trigger on months without that date (e.g. email scheduled for the 31st of each month will never send in February)
 * We instead recommend that you send such reports on the 1st of each month and set the date filter to `last month begin to last month end`.
 
-## Setting Up Email Schedule
-
+## Set up Email Schedules
 To set an email schedule for a dashboard, in the dashboard view page, click on **Export > Send to Email:**
-
-![](https://cdn.holistics.io/product/reporting-email-schedule-setup-1-20250218-630.png)
+<img alt="" title="" src="https://media.holistics.io/bcbef612-reporting-email-schedule-setup-1.png" />
 
 You'll see the following form: 
+<img alt="Email schedule modal" src="https://media.holistics.io/66c2b817-email-schedule-setup-2.png" />
 
-![](https://cdn.holistics.io/product/reporting-email-schedule-setup-2-20250218-631.png)
-
+- **Title:** Provide a name for your schedule
 - **Recipients**: Enter a list of email addresses (separated by commas).
 - **Controls (optional)**: Customize dashboard controls before sending each email. You can adjust [Filters](/docs/filters/), [Period Comparison](/docs/period-comparison), and [Date Drill](/docs/interactions/date-drills.md).
     - Changes made here **will not** affect the main dashboard.
     - You can only modify **existing** controls. New controls **cannot** be created.
-- **Exported Widget**: Choose to export either the entire dashboard (by selecting **All**) or specific widgets.
+- **Exported options**: Choose to export the entire dashboard, individual tabs (if the dashboard has multiple tabs), or specific widgets.
 - **Frequency**: Set the schedule interval (e.g., every X hours, daily, weekly, monthly, etc.).
 - **Attachments (optional)**: Attach dashboards as PNG, PDF, CSV, Excel (.xlsx), or Inline widgets.
 - **Email Content**: You can customize the **Email Subject** and **Email Body** using HTML and dynamic variables like `{{$dashboard_title}}`, `{{$today}}`, and more. See [Dynamic Variable Support](/docs/delivery/email-schedules#data-schedule-dynamic-variables-support) for details.
+- **Failure Recipient Email (optional)**: A comma-separated list of email addresses to receive notifications when the email schedule fails to deliver, in addition to the schedule creator and the report/dashboard creator. Learn more in [Notify Delivery Failures](/docs/delivery/notify-failed-deliveries).
 
-## Managing Email Schedules
+## Manage Email Schedules
 
 You can manage email schedules in two ways:
 
@@ -66,6 +65,10 @@ From here, you can:
 - Click the **More Options** (`⋮`) icon next to an email schedule and select Send/Edit/Delete to manage this schedule.
 - Go to **Job History** to view past email deliveries.
 
+## Set up the Sender Name
+
+We allow customizing the sender name of these scheduled emails. You can find this in **[Admin Settings](/docs/settings#data-delivery-settings)**.
+
 ## Data Schedule: Dynamic Variables Support
 You can use the following variables to personalize your scheduled Email and Slack messages:
 
@@ -78,7 +81,3 @@ You can use the following variables to personalize your scheduled Email and Slac
 | `{{$yesterday}}` | Display the previous day's date | ✅ | ✅ | ✅ |
 | `{{$this_month}}` | Display the current month | ✅ | ✅ | ✅ |
 | `{{$last_month}}` | Display the previous month | ✅ | ✅ | ✅ |
-
-## Setting Sender Name
-
-We allow customizing the sender name of these scheduled emails. You can find this in **[Admin Settings](docs/settings.md#email-schedule-settings)**.

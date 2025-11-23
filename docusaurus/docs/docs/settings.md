@@ -16,40 +16,41 @@ menu </span> Menu -> Settings.
 
 ## General Settings
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/general-settings.png" width="2356" height="540" />
+<img alt="" title="" src="https://media.holistics.io/869ca04b-general-settings.png"/>
 
 
-### Timezone
-
-Please refer to [Timezone](/docs/datetimes/timezones) for more information. 
-
+### Organization Timezone
+Check out [Timezone](/docs/datetimes/timezones) for more information.
 
 ### Week Start Day
+Check out [Week Start Day](/docs/datetimes/week-start-day) for more information.
 
+### Enable using Gravatar
+By default, Holistics displays users' initials as avatars. When enabled, users can upload their profile pictures through Gravatar, and Holistics will use those avatars instead. 
 
-Please refer to [Week Start Day](/docs/datetimes/week-start-day) for more information.
+Learn more in [Personalize your Information](/docs/account-setting#personalize-your-information).
 
+### Show Metadata
+This setting controls whether users can view [dataset and dashboard metadata](/docs/interactions/interact-with-canvas-dashboard#dashboard-metadata) in Reporting. 
+Admins may want to disable this option for security reasons, especially when using Holistics account for multiple clients. 
+
+### Special Delights
+When enabled, Holistics displays special animations and celebrations during special events like Christmas, New Year, and other holidays. This adds a festive touch to your workspace.
+
+Disable this option if you prefer a consistent interface year-round.
 
 ### Friendly Loading Message
-
-By default, Holistics will display friendly messages when a Dashboard, Widget or Report is being loaded. 
+By default, Holistics displays friendly loading messages when a dashboard or report is being loaded. Disable it if you prefer a more minimalistic interface.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/2ef80d2-funnyLoading.gif" width="1364" height="768" />
 
+## Data Delivery Settings
 
-Disable this feature by toggling off **Friendly Loading Messages** option under **General Settings**.
+<img alt="" title="" src="https://media.holistics.io/0f9d0161-data-delivery-settings.png"/>
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/0fbb14c-51241806-2a3c2000-19b1-11e9-9fb2-126219664de6.png" width="1638" height="368" />
-
-
-## Email Schedule Settings
-
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/email-schedule-settings.png" width="1027" height="368" />
-
-This setting will help you to edit Sender's Name, and Inform users other than relevant owners when email scheduling fail.
-
-However, for some technical reason, after changing the Sender's Name, sometimes emails will be sent to the Spam box, so please avoid using this if possible.
+This setting allows you to:
+- **Edit the default sender name**: By default, the sender name for data delivery emails is Holistics. You can change it to your own name or company name. However, we recommend avoiding this if possible, as it may sometimes result in emails being sent to the Spam box.
+- **Configure who receives failure notifications when data delivery fails**. Learn more in [Global Failure Recipients List](/docs/delivery/notify-failed-deliveries#2-global-failure-recipients-list).
 
 ## Colors 
 ### Chart Color Palettes
