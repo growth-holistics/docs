@@ -9,7 +9,7 @@ date: 2025-11-23
 
 We’re excited to announce that we’re releasing **Failure Recipients Configuration for individual Data Schedules and Alerts**! :rocket:
 
-<img src="https://media.holistics.io/81d69e0a-schedule-failure-recipients.png" width="1920" height="1080" alt="Failure Notification Recipients Configuration per Schedule & Alert" />
+<img src="https://media.holistics.io/81d69e0a-schedule-failure-recipients.png" width="1920" height="1080" alt="UI showing the configuration modal for a data schedule, with a new section for 'Failure Notification Recipients' where users can add email addresses." />
 
 ## 🌟 The Problem We’ve Solved
 Currently, when a scheduled dashboard delivery fails, the system sends notifications to:
