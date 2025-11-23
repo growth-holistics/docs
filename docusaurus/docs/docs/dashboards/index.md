@@ -9,7 +9,7 @@ toc_max_heading_level: 3
 :::info
 Holistics offers two dashboard types: **Canvas Dashboards** and [**Quick Dashboards**](/docs/dashboards/quick-dashboards). We highly recommend using Canvas Dashboards. It’s our latest and most innovative version, offering the best experience while Quick Dashboards is an older, legacy version.
 
-For more details on the differences between these two dashboard types, please refer to [this section](/docs/dashboards/quick-dashboards#compare-canvas-dashboard-and-quick-dashboard).
+For more details on the differences between these two dashboard types, check out [this comparison section](/docs/dashboards/quick-dashboards#compare-canvas-dashboard-and-quick-dashboard).
 :::
 
 ## Introduction
@@ -67,9 +67,15 @@ And much more.
 
 ## How to create a Canvas Dashboard
 
+:::info Note
+Canvas dashboards in [Public workspace](/docs/workspaces.md#public-workspace) are accessible in both **Development** and **Reporting** environments. 
+
+[Personal Canvas dashboards](/docs/workspaces.md#personal-workspace-old-private-workspace) are only accessible in **Reporting**. Support for personal Canvas dashboards in Development is under consideration.
+:::
+
 ### Create a dashboard from scratch
 
-You can create a new dashboard in both **Development** and **Reporting** environments:
+You can create a new dashboard in both Development and Reporting environments:
 
 - **Development (for Admins / Analysts):** This environment is designed for creating, modifying, and reviewing dashboard changes with full version control. In addition, you’ll get access to both a **Code editor** and a **Visual editor**, allowing you to work directly with our [Analytics Modeling Language (AML)](/as-code/amql/) or use a drag-and-drop interface.
 
@@ -87,8 +93,8 @@ You can create a new dashboard in both **Development** and **Reporting** environ
 
 When you find something meaningful when [exploring a dataset](/docs/data-exploration), you can save your results. Holistics allows you to save exploration results directly to an existing dashboard or to a new one.
 
-- **Development** (for Analyst / Admin): Build, edit, and manage your data workflow with software engineering best practices. Only **Canvas Dashboard** is available.
-- **Reporting** (for Anyone, with permission): Explore and consume data with a self-service and no-code interface. Both **Quick Dashboard** and **Canvas Dashboard** are available.
+- **Development**: Can only save explore results to Canvas dashboards.
+- **Reporting**: Can save explore results to both [Quick dashboards](/docs/dashboards/quick-dashboards) and Canvas dashboards.
 
 <VideoPlayer src="https://media.holistics.io/55abe1a3-docs-canvas-dashboard-create-dashboard-from-dataset-exploration.mp4" autoplay loop muted />
 
