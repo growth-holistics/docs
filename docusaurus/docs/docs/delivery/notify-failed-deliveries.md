@@ -7,7 +7,7 @@ If for some reason, data schedule or data alert fails to run and deliver, the sy
 - The schedule/alert creator
 - The dashboard/report creator
 
-<img alt="" title="" src="https://media.holistics.io/f3667ddb-failure-email-noti.png" />
+<img alt="Example of a delivery failure notification email" title="" src="https://media.holistics.io/f3667ddb-failure-email-noti.png" />
 
 ## Configure additional failure recipients
 
