@@ -63,7 +63,8 @@ Once your template is created, set it as the default for all new dashboards.
 ```
 
 :::info       
-Currently, [reused blocks](/docs/reused-blocks) and [extend function](/as-code/aml/extend) in templates become independent copies when you [create dashboards in Reporting](/docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting). Support for preserving these connections will be added in a future release.
+- Currently, [reused blocks](/docs/reused-blocks) and [extend function](/as-code/aml/extend) in templates become independent copies when you [create dashboards in Reporting](/docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting). Support for preserving these connections will be added in a future release.
+- If the default template contains [visualization blocks](/docs/dashboards/visualization-blocks) using datasets that dashboard creators don't have access to, those blocks will appear invalid. Creators must remove these blocks before they can save the dashboard.
 :::
 
 <!-- COMMENTED OUT - TO BE RESTORED WHEN TEMPLATE SELECTION IS AVAILABLE
