@@ -411,7 +411,7 @@ During your modeling process, if you have modified an existing model or dataset,
   <img alt="Notification showing a list of broken personal dashboards after publishing changes." src="https://media.holistics.io/54f412fa-broken-personal-dashboard-1.png"/>
 
 The broken dashboard in Personal workspace will look like this in Reporting: 
-<img alt="" title="" src="https://media.holistics.io/4c88c689-broken-personal-dashboard-2.png"/>
+<img alt="Example of a broken dashboard in the Personal workspace, showing an error message." src="https://media.holistics.io/4c88c689-broken-personal-dashboard-2.png"/>
 
 :::info 
 [Personal Canvas dashboards](/docs/workspaces.md#personal-workspace-old-private-workspace) can only be viewed and edited in **Reporting**, not in **Development**. If you need to fix a broken personal dashboard, contact [support@holistics.io](mailto:support@holistics.io). 
