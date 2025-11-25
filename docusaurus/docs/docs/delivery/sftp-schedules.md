@@ -27,7 +27,7 @@ To add a new SFTP connection, click **Add SFTP Connection** and fill in the requ
 - **Username, Password**: Credentials to access the SFTP server
 - **Holistics Public Key**: If you are using public key authentication instead of username/password, please add Holistics public key to your authorized keys
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/schedules/sftp-schedule-2.png" width="598" height="855" />
+<img alt="Configuration modal for a new SFTP connection" title="" src="https://cdn.holistics.io/docs/schedules/sftp-schedule-2.png" width="598" height="855" />
 
 :::tip Best Practice
 For security, restrict the SFTP user's permissions to only read and write files within a specific directory. We recommend creating a dedicated user for SFTP purposes rather than using an existing account. Check out [this guide](#how-to-setup-sftp-user-on-your-server) for step-by-step instructions

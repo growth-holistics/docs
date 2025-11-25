@@ -25,7 +25,7 @@ Check out [Data Freshness](/docs/delivery/export-data#data-freshness) for more d
 
 ## Set up Email Schedules
 To set an email schedule for a dashboard, in the dashboard view page, click on **Export > Send to Email:**
-<img alt="" title="" src="https://media.holistics.io/bcbef612-reporting-email-schedule-setup-1.png" />
+<img alt="Navigating to 'Send to Email' from the dashboard export menu" title="" src="https://media.holistics.io/bcbef612-reporting-email-schedule-setup-1.png" />
 
 You'll see the following form: 
 <img alt="Email schedule modal" src="https://media.holistics.io/66c2b817-email-schedule-setup-2.png" />

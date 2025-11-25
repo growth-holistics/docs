@@ -16,7 +16,7 @@ menu </span> Menu -> Settings.
 
 ## General Settings
 
-<img alt="" title="" src="https://media.holistics.io/869ca04b-general-settings.png"/>
+<img alt="General Settings page in Holistics Administration" title="" src="https://media.holistics.io/869ca04b-general-settings.png"/>
 
 
 ### Organization Timezone
@@ -42,15 +42,15 @@ Disable this option if you prefer a consistent interface year-round.
 ### Friendly Loading Message
 By default, Holistics displays friendly loading messages when a dashboard or report is being loaded. Disable it if you prefer a more minimalistic interface.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/2ef80d2-funnyLoading.gif" width="1364" height="768" />
+<img alt="Example of a friendly loading message in Holistics" title="" src="https://cdn.holistics.io/docs/readme/2ef80d2-funnyLoading.gif" width="1364" height="768" />
 
 ## Data Delivery Settings
 
-<img alt="" title="" src="https://media.holistics.io/0f9d0161-data-delivery-settings.png"/>
+<img alt="Data Delivery Settings in Holistics Administration" title="" src="https://media.holistics.io/0f9d0161-data-delivery-settings.png"/>
 
 This setting allows you to:
 - **Edit the default sender name**: By default, the sender name for data delivery emails is Holistics. You can change it to your own name or company name. However, we recommend avoiding this if possible, as it may sometimes result in emails being sent to the Spam box.
-- **Configure who receives failure notifications when data delivery fails**. Learn more in [Global Failure Recipients List](/docs/delivery/notify-failed-deliveries#2-global-failure-recipients-list).
+- **Configure who receives failure notifications when data delivery fails**. Learn more in [Global Failure Recipients List](/docs/delivery/notify-failed-deliveries#global).
 
 ## Colors 
 ### Chart Color Palettes
