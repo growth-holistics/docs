@@ -408,7 +408,7 @@ To learn about what you can do further with your dataset and how to create repor
 During your modeling process, if you have modified an existing model or dataset, your downstream dashboards and reports may be affected. 
 - **Dashboards in [Public workspace](/docs/workspaces.md#public-workspace)**: You'll need to fix the errors before you can publish your changes. This ensures that shared content remains functional for all users.
 - **Dashboards in [Personal workspace](/docs/workspaces.md#personal-workspace-old-private-workspace)**: You can still publish your changes, but you'll receive a notification about which personal dashboards are broken. This applies to both your own personal content and other users' personal items.
-  <img alt="" title="" src="https://media.holistics.io/54f412fa-broken-personal-dashboard-1.png"/>
+  <img alt="Notification showing a list of broken personal dashboards after publishing changes." src="https://media.holistics.io/54f412fa-broken-personal-dashboard-1.png"/>
 
 The broken dashboard in Personal workspace will look like this in Reporting: 
 <img alt="" title="" src="https://media.holistics.io/4c88c689-broken-personal-dashboard-2.png"/>
