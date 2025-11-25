@@ -54,11 +54,9 @@ e.g. `https://company.holistics.io/data_sources/oauth_callback`
 
 1. Navigate to the **Data Sources** page in Holistics (`/manage/data_sources`)
 
-2. If you don't already have a Databricks data source:
-   - Add a new data source using your Personal Access Token
+2. If you don't already have a Databricks data source, add a new data source using your Personal Access Token
    
-3. Enable passthrough authentication:
-   - Click the **"Passthrough"** button on your data source in the listing page
+3. Enable passthrough authentication by clicking the **"Passthrough"** button on your data source in the listing page
 
 <img src="https://media.holistics.io/03b23a42-datasource-passthrough-config.png" alt="Passthrough Data Source Configuration"/>
 <br/>
@@ -90,6 +88,7 @@ Once configured, passthrough authentication will be used for:
 
 The following features are **not compatible** with passthrough authentication:
 - [Query Model Persistence](/docs/persistence)
+- [Import CSV & Google Sheets](/docs/import-csv-googlesheets)
 
 ## Frequently Asked Questions
 
