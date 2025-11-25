@@ -1,6 +1,7 @@
 ---
 title: "Development Workflow"
 description: "This documentation guides you through the process of getting started with As-code (Holistics 4.0), using tutorials for both code-based interface and GUI"
+toc_max_heading_level: 3
 ---
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
@@ -374,7 +375,6 @@ For more information about this feature, please refer to the [Reporting Validati
 
 <img alt="" title="" src="https://cdn.holistics.io/product-newsletter/aug23/report-validation.gif" width="1080" height="608" />
 
-
 ## 6. Commit changes and Publish
 
 ### Commit changes
@@ -402,3 +402,19 @@ To learn about what you can do further with your dataset and how to create repor
 
 - [Visualizations](/docs/visualizations/)
 - [Data Exploration](/docs/data-exploration)
+
+## FAQs
+#### 1. What happens if my modeling changes break existing dashboards and reports?
+During your modeling process, if you have modified an existing model or dataset, your downstream dashboards and reports may be affected. 
+- **Dashboards in [Public workspace](/docs/workspaces.md#public-workspace)**: You'll need to fix the errors before you can publish your changes. This ensures that shared content remains functional for all users.
+- **Dashboards in [Personal workspace](/docs/workspaces.md#personal-workspace-old-private-workspace)**: You can still publish your changes, but you'll receive a notification about which personal dashboards are broken. This applies to both your own personal content and other users' personal items.
+  <img alt="" title="" src="https://media.holistics.io/54f412fa-broken-personal-dashboard-1.png"/>
+
+The broken dashboard in Personal workspace will look like this in Reporting: 
+<img alt="" title="" src="https://media.holistics.io/4c88c689-broken-personal-dashboard-2.png"/>
+
+:::info 
+[Personal Canvas dashboards](/docs/workspaces.md#personal-workspace-old-private-workspace) can only be viewed and edited in **Reporting**, not in **Development**. If you need to fix a broken personal dashboard, contact [support@holistics.io](mailto:support@holistics.io). 
+
+We're considering adding support for personal Canvas dashboards in Development in the future. 
+:::
