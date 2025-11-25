@@ -1,64 +1,48 @@
 ---
-title: "Export Reports to Google Sheets"
+title: "Export to Google Sheets"
 sidebar_label: "Send to Google Sheets"
-description: "Google Sheets Schedules allow you to automatically export data from a report/chart widget to a Google spreadsheet."
+description: "Automatically export data from a report or dashboard to Google Sheets"
+toc_max_heading_level: 3
 ---
 
-Google Sheets Schedules allow you to automatically export data from a report/chart widget to a Google spreadsheet.
+Google Sheets Schedules allows you toautomatically export data from a reports or dashboards directly to Google Sheets.
 
-This is useful when you want to push raw data from your database into Google Sheets so that you can perform further reporting calculations within Google Sheets itself.
+This is useful when you need to push raw data from your database into a spreadsheet for further analysis or calculations.
 
 <VideoPlayer src="https://cdn.holistics.io/docs/data-delivery/google-export-demo.mp4" />
 
 ## Data Freshness
-Google Sheets Schedule always uses **updated data** from the user's database. It **does not** fetch data from our cache.
+Check out [Data Freshness](/docs/delivery/export-data#data-freshness) for more details.
 
+## Set up Google Sheets Schedules
+To set a Google Sheets schedule for a dashboard, in the dashboard view page, click on **Export > Send to Google Sheets**:
+<img alt="Navigating to 'Send to Google Sheets' from the dashboard export menu" title="" src="https://media.holistics.io/6f4346ae-reporting-gs-schedule-setup-1.png" />
 
+You'll see the following form:
+<img alt="Google Sheets schedule modal" src="https://media.holistics.io/1cfc5923-reporting-gs-schedule-setup-2.png" />
 
-## How to Setup
-### 1. Create a scheduled Google Spreadsheet export
+- **Title:** Provide a name for your schedule
+- **Spreadsheet**: Select a spreadsheet to which you want to export data. 
+- **Controls** (optional): Customize dashboard controls before sending each export. You can adjust [Filters](/docs/filters/), [Period Comparison](/docs/period-comparison), and [Date Drill](/docs/interactions/date-drills.md).
+    - Changes made here **will not** affect the main dashboard.
+    - You can only modify **existing** controls. New controls **cannot** be created.
+- **Exported widget**: Select the widget(s) and the worksheet page(s) that you want to export your widget to the spreadsheet. We support exporting multiple widgets in the same data delivery, and each widget must have its worksheet page
+- **Frequency**: Set the schedule interval (e.g., every X hours, daily, weekly, monthly, etc.)
+- **Failure Recipient Email** (optional): A comma-separated list of email addresses to receive notifications when the Google Sheets schedule fails to deliver, in addition to the schedule creator and the report/dashboard creator. Learn more in [Notify Delivery Failures](/docs/delivery/notify-failed-deliveries).
 
-In the dashboard view page, click on **Export > <span class="material-icons">date_range</span> Schedule Export** and select **Google Spreadsheet** under **Destination**.
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/data-delivery/step1.png" width="4560" height="2608" />
-
-:::info Note
-You can schedule an export only if you have a default role of **Admin** or **Analyst**. For more information about default roles, see [Permission System](/docs/permission-system).
-:::
-
-### 2. Authorizing Holistics to Export to your Google Account
+<!-- ### Authorize Holistics to export to your Google Account
 
 The **first time** you schedule an export to Google Sheets, you will be prompted to authorize Holistics to get access to your Google Drive. The credential token is kept to keep the schedule running recurringly. 
 
 - Under **Spreadsheet**, click **Choose File.** The pop-up will show to ask you to authorize.
 - Select your **Google account** and click on **Allow** to grant permission for Holistics.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/delivery/export-ggs/step2.png" width="2000" height="1073" />
+<img alt="" title="" src="https://cdn.holistics.io/docs/delivery/export-ggs/step2.png" width="2000" height="1073" /> -->
 
 :::info Note
-Make sure that the account you use in the login popup is the account that you logged into in the Google Chrome browser.
+- For the **first time** you select a spreadsheet, the system will prompt you to authorize Holistics to get access to your Google Drive. The credential token is kept to keep the schedule running recurringly.
+- When authorizing, make sure that the account you use in the login popup is the account that you logged into in the Google Chrome browser.
 :::
-
-### 3. Configure Schedule Export options
-
-When scheduling a Google Sheet export you will be presented with this dialog.
-
-<img src="https://cdn.holistics.io/docs/data-delivery/step3.png"  width="610" height="400"   style={{ display: 'block', margin: "0 auto" }} />
-
-<br/>
-Let’s fill in the required information for your scheduled export.
-<br/>
-<br/>
-
-**1. Spreadsheet**: Select a spreadsheet to which you want to export data.
-
-**2. Exported widget**: Select the widget(s) and the worksheet page(s) that you want to export your widget to the spreadsheet. Please note that **we support exporting multiple widgets** in the same data delivery, and **each widget must have its worksheet page**.
-
-**3. Frequency**: Either choose a specific time of the day or an interval such as *"Every 6 hours"*
-
-**4. Filter**: Set the filter values for the report.
-
-Finally, click **Save** and you have scheduled an export of data from Holistics to Google Sheets.
 
 ## Caveats
 
@@ -67,28 +51,24 @@ Finally, click **Save** and you have scheduled an export of data from Holistics 
 
 ## FAQs
 
-### Will the entire Google Spreadsheet document (with multiple sheets) be overridden?
-
+#### Will the entire Google Spreadsheet document (with multiple sheets) be overridden?
 No. Each schedule will export data from a single chart widget into a single sheet in your spreadsheet document. The other sheets will remain intact.
-### How can I export more than 15000 rows on Google Sheet Export?
 
+#### How can I export more than 15000 rows on Google Sheet Export?
 - You can split your report result into smaller results using a filter. Then create multiple Google Sheet exports for each page.
 - Otherwise, please contact us via [support@holistics.io](mailto:support@holistics.io) to raise the Google sheet export limit for your Holistics account.
     
     Kindly specify the new limit you would like to have, and kindly note that higher limits might negatively affect the performance and reliability of the exporting. But we can still adjust later if there is any issue.
     
 
-### I face a “Google Authentication Permission Error”, what should I do?
-
+#### I face a “Google Authentication Permission Error”, what should I do?
 If you encounter any permission issues (For example the `forbidden: the caller does not have permission` error which means you do not have permission to access the Google spreadsheet,  `The API developer key is invalid` error or the OAuth flow fails with a `400 error` stating the request is malformed and shouldn't be retried), please simply open the [**Edit**](#editdeletepauserun-your-schedule) schedule dialog and click **refresh the token.**
 <img alt="" title="" src="https://cdn.holistics.io/docs/delivery/export-ggs/faq.gif" width="1908" height="916" />
 
 :::info Note
 - You only need to refresh the token one time for all schedules created by one account.
-
 - Make sure that your browser is ***allowing third-party cookies***. If you are using Chrome, you should be able to find the settings under chrome://settings/cookies.
 :::
 
-### Can other Holistics users use my Google authentication credentials?
-
+#### Can other Holistics users use my Google authentication credentials?
 We link the Google credential token only to your Holistics account and will not share the token with anyone. It means if your colleagues also have a Holistics account, they will not reuse your token but instead, they will need to go through the process of generating their own token.

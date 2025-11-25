@@ -1,5 +1,6 @@
 ---
 title: "Data Alerts"
+toc_max_heading_level: 3
 ---
 
 ## Introduction
@@ -36,22 +37,25 @@ In Alert Condition, users can specify their preferred channel for receiving aler
 
 You can set up Webhooks as a destination for your data alerts to enable seamless integration with third-party applications and services. To learn more about using Webhooks for Data Alerts, please refer to this [documentation](/docs/delivery/webhook).
 
-## Setting up Data Alert
+## Set up Data Alerts
 To start creating an alert, select **Data Alert** from the menu icon of the report > click **Data Alert > Create new alert**:
-![](https://cdn.holistics.io/product/reporting-data-alert-setup-20250218-638.png)
+
+<img alt="" title="" src="https://media.holistics.io/53868254-reporting-data-alert-setup.png" />
 
 Then fill in the following sections:
-- **Alert title:** Provide a name for your alert
-- **Dashboard controls (optional):** Customize dashboard controls before sending alerts. You can adjust [Filters](/docs/filters/), [Period Comparison](/docs/period-comparison), and [Date Drill](/docs/interactions/date-drills.md).
+- **Title:** Provide a name for your alert
+- **Destination:** Select the channel you want to send the alert to (Email, Slack, or Webhook).
+- **Recipients**: Enter a list of email addresses who will receive the alert (separated by commas).
+- **Alert Conditions:** Select the condition that you want your data to meet.
+- **Check Frequency:** Specify how often you want Holistics to check if your data meets the condition set in Alert Conditions.
+- **Controls** (optional): Customize dashboard controls before sending alerts. You can adjust [Filters](/docs/filters/), [Period Comparison](/docs/period-comparison), and [Date Drill](/docs/interactions/date-drills.md).
     - Changes made here **will not** affect the main dashboard.
     - You can only modify **existing** controls. New controls **cannot** be created.
     - The selected controls will be applied to the widget result **before** Holistics checks whether it meets the Alert Conditions.
-- **Alert conditions:** Select the condition that you want your data to meet.
-- **Check Frequency:** specify how often you want Holistics to check if your data meets the condition set in Alert Conditions.
-- **Alert destination and message**: Select the channel you want to send the alert to (Email/Slack) and the message you want to include in the alert.
-    - For the message content, you can customize it using HTML (for Email) or [Slack markup](https://api.slack.com/reference/surfaces/formatting) (for Slack) and dynamic variables like `{{$dashboard_title}}`, `{{$today}}`, and more. See [Dynamic Variable Support](/docs/delivery/data-alert#data-alert-dynamic-variable-support) for details.
+- **Message:** You can customize the alert message using HTML (for Email) or [Slack markup](https://api.slack.com/reference/surfaces/formatting) (for Slack) and dynamic variables like `{{$dashboard_title}}`, `{{$today}}`, and more. See [Dynamic Variable Support](/docs/delivery/data-alert#data-alert-dynamic-variable-support) for details.
+- **Failure Recipient Email** (optional): A comma-separated list of email addresses to receive notifications when the alert fails to deliver, in addition to the alert creator and the dashboard/report creator. Learn more in [Notify Delivery Failures](/docs/delivery/notify-failed-deliveries).
 
-## Managing Data Alerts
+## Manage Data Alerts
 There are two ways to manage the alerts you have created.
 - To manage all the alerts of a report, click on the menu icon "..." in the top right of a report, and select Data Alert.
   At the Data Alert modal, you can view basic information about an alert: Title, Frequency, and Destination. Clicking on the menu icon "..." will give you 3 options: Edit, pause, or delete an alert.
@@ -64,120 +68,39 @@ There are two ways to manage the alerts you have created.
 
 You can use the following variables to personalize your Email and Slack alert messages:
 
-<div class="table-condensed" />
+| Variables | Description | Email Subject | Email Body | Slack |
+| --- | --- | --- | --- | --- |
+| `{{$matched_conditions}}` | List of alert conditions | ❌ Not available | ✅ | ✅ |
+| `{{$matched_data}}` | Table of met records | ❌ | ✅ | ❌ |
+| `{{$dashboard_title}}` | Insert the dashboard title | ✅ Available | ✅ | ✅ |
+| `{{$dashboard_url}}` | Include a link to the dashboard (accessible only to users with the right permissions) | ❌ | ✅ | ✅ |
+| `{{$dashboard_controls}}` | List the applied dashboard controls | ❌ | ✅ | ✅ |
+| `{{$report_label}}` | Insert the report/widget title | ✅ | ✅ | ✅ |
+| `{{$report_url}}` | Include a link to the widget (accessible only to users with the right permissions) | ❌ | ✅ | ✅ |
+| `{{$today}}` | Display the date the schedule is sent. Example: Sales report for `{{$today}}` → Sales report for 2024-02-18 Tue. | ✅ | ✅ | ✅ |
+| `{{$yesterday}}` | Display the previous day's date | ✅ | ✅ | ✅ |
+| `{{$this_month}}` | Display the current month | ✅ | ✅ | ✅ |
+| `{{$last_month}}` | Display the previous month | ✅ | ✅ | ✅ |
 
-<table>
-  <thead>
-    <tr>
-      <th>Variables</th>
-      <th>Description</th>
-      <th>Email Subject</th>
-      <th>Email Body</th>
-      <th>Slack</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>&#123;&#123;$matched_conditions&#125;&#125;</td>
-      <td>List of alert conditions</td>
-      <td>❌ Not available</td>
-      <td>✅</td>
-      <td>✅</td>
-    </tr>
-    <tr>
-      <td>&#123;&#123;$matched_data&#125;&#125;</td>
-      <td>Table of met records</td>
-      <td>❌</td>
-      <td>✅</td>
-      <td>❌</td>
-    </tr>
-    <tr>
-      <td>&#123;&#123;$dashboard_title&#125;&#125;</td>
-      <td>Insert the dashboard title</td>
-      <td>✅ Available</td>
-      <td>✅</td>
-      <td>✅</td>
-    </tr>
-    <tr>
-      <td>&#123;&#123;$dashboard_url&#125;&#125;</td>
-      <td>Include a link to the dashboard (accessible only to users with the right permissions)</td>
-      <td>❌</td>
-      <td>✅</td>
-      <td>✅</td>
-    </tr>
-    <tr>
-      <td>&#123;&#123;$dashboard_controls&#125;&#125;</td>
-      <td>List the applied dashboard controls</td>
-      <td>❌</td>
-      <td>✅</td>
-      <td>✅</td>
-    </tr>
-    <tr>
-      <td>&#123;&#123;$report_label&#125;&#125;</td>
-      <td>Insert the report/widget title</td>
-      <td>✅</td>
-      <td>✅</td>
-      <td>✅</td>
-    </tr>
-    <tr>
-      <td>&#123;&#123;$report_url&#125;&#125;</td>
-      <td>Include a link to the widget (accessible only to users with the right permissions)</td>
-      <td>❌</td>
-      <td>✅</td>
-      <td>✅</td>
-    </tr>
-    <tr>
-      <td>&#123;&#123;$today&#125;&#125;</td>
-      <td>Display the date the schedule is sent.<br/>Example: Sales report for &#123;&#123;$today&#125;&#125; → Sales report for 2024-02-18 Tue.</td>
-      <td>✅</td>
-      <td>✅</td>
-      <td>✅</td>
-    </tr>
-    <tr>
-      <td>&#123;&#123;$yesterday&#125;&#125;</td>
-      <td>Display the previous day's date</td>
-      <td>✅</td>
-      <td>✅</td>
-      <td>✅</td>
-    </tr>
-    <tr>
-      <td>&#123;&#123;$this_month&#125;&#125;</td>
-      <td>Display the current month</td>
-      <td>✅</td>
-      <td>✅</td>
-      <td>✅</td>
-    </tr>
-    <tr>
-      <td>&#123;&#123;$last_month&#125;&#125;</td>
-      <td>Display the previous month</td>
-      <td>✅</td>
-      <td>✅</td>
-      <td>✅</td>
-    </tr>
-  </tbody>
-</table>
-
-## Upcoming
-Support attachment files with format: PDF, PNG, CSV, Excel.
+## To be supported
+Attachment files with format: PDF, PNG, CSV, Excel.
 
 ## FAQ
 
-### 1. Which role can add or edit a Data Alert?
+#### 1. Which role can add or edit a Data Alert?
 Users with Admin and Analyst roles can add or edit any Data Alerts.
 
-### 2. Can I edit/remove the Data Alert created by another person?
+#### 2. Can I edit/remove the Data Alert created by another person?
 Yes, if your role in Holistics is Admin or Analyst, you can do that.
 
-### 3. When to use Dashboard filters?
+#### 3. When to use Dashboard filters?
 It's best to use Dashboard filters when you want to limit the widget results before Holistics checks if that result meets the Alert condition.
 
 Also, you might consider using Dashboard filters as an alternative to Alert Conditions when the field you want to set as Alert Conditions does not exist in the widget settings.
 
-### 4. How many data alerts can I set up for a particular widget?
+#### 4. How many data alerts can I set up for a particular widget?
 You can freely create data alerts in Holistics as many as possible. However, to normally run the alerts, you need to ensure the total object usage of your account does not exceed the usage quota of your pricing plan. *For example:*
 
 - Your pricing plan provides you with a total of 200 objects
 - You currently have a total of 5 reports. Each report is equal to 4 objects. So you have used a total of 4x5 = 20 objects.
 - Since 1 data alert = 5 objects, you can create a maximum (200-20)/5 = 36 alerts.
-
-
