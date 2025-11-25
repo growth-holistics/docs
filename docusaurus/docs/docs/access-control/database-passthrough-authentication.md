@@ -5,7 +5,7 @@ description: "Leverage your data warehouse security policies by authenticating u
 ---
 
 :::info Beta Availability
-This feature is currently in open beta for **Databricks** with support for additional databases coming soon.
+This feature is currently in open beta for **Databricks** with support for additional databases to be implemented.
 Please contact us to get access to the beta program.
 :::
 
