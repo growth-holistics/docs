@@ -625,7 +625,7 @@ const sidebars = {
             "docs/access-control/row-level-permission-as-code",
             "docs/access-control/column-level-permission",
             "docs/access-control/date-based-access-control",
-            "docs/database-passthrough-authentication",
+            "docs/access-control/database-passthrough-authentication",
             "docs/restrict-access-by-ip",
             "guides/using-user-attributes-in-aml",
             "docs/access-control/custom-access-request-page",

@@ -2,7 +2,7 @@
 title: "Export Reports to SFTP"
 sidebar_label: "Send to SFTP"
 description: "Push report data to SFTP servers automatically"
-
+toc_max_heading_level: 3
 ---
 Use SFTP schedules to set up reports/dashboards to be sent to your SFTP folders every day. SFTP Schedules allow admins/analysts to schedule a report/dashboard to be sent to an SFTP destination.
 
@@ -11,15 +11,12 @@ Use SFTP schedules to set up reports/dashboards to be sent to your SFTP folders 
 * Deliver data regularly to your partners' servers
 
 ## Data Freshness
-SFTP Schedule always uses **updated data** from the user's database. It **does not** fetch data from our cache.
+Check out [Data Freshness](/docs/delivery/export-data#data-freshness) for more details.
 
+## Set up SFTP Schedules
 
-## How to Setup 
-This section describes how you can set up Holistics to export report data to your SFTP server.
-
-### Configuring SFTP Integration
-
-To manage your SFTP connections, please visit <a href="https://secure.holistics.io/manage/integrations" target="_blank">Integrations Page</a>
+### Configure SFTP Connection
+To manage your SFTP connections, go to <a href="https://secure.holistics.io/manage/integrations" target="_blank">Integrations Page</a>:
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/schedules/sftp-schedule-1.png" width="1356" height="440" />
 
@@ -30,27 +27,29 @@ To add a new SFTP connection, click **Add SFTP Connection** and fill in the requ
 - **Username, Password**: Credentials to access the SFTP server
 - **Holistics Public Key**: If you are using public key authentication instead of username/password, please add Holistics public key to your authorized keys
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/schedules/sftp-schedule-2.png" width="598" height="855" />
+<img alt="Configuration modal for a new SFTP connection" title="" src="https://cdn.holistics.io/docs/schedules/sftp-schedule-2.png" width="598" height="855" />
 
-### SFTP User Permissions
-You will need to restrict the permissions of the SFTP user on your side. Typically, you would create a user dedicated for SFTP purposes, and allow this user to only read and write files within the root path. [Example here](#how-to-setup-sftp-user-on-your-server).
+:::tip Best Practice
+For security, restrict the SFTP user's permissions to only read and write files within a specific directory. We recommend creating a dedicated user for SFTP purposes rather than using an existing account. Check out [this guide](#how-to-setup-sftp-user-on-your-server) for step-by-step instructions
+:::
 
-## Setup an SFTP Schedule
+### Set up scheduled export options
 
-In any report, click **Export** on the toolbar, choose **Manage Schedules**, then click **New Schedule** and **Add SFTP Schedule**
+To set an SFTP schedule for a dashboard, in the dashboard view page, click on **Export > Send to SFTP**:
+<img alt="" title="" src="https://media.holistics.io/8387de70-reporting-sftp-schedule-setup-2.png" />
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/schedules/sftp-schedule-3.png" width="1919" height="908" />
-<img alt="" title="" src="https://cdn.holistics.io/docs/schedules/sftp-schedule-4.png" width="1919" height="908" />
+You'll see the following form:
+<img alt="SFTP schedule modal" src="https://media.holistics.io/04532aca-reporting-sftp-schedule-setup-1.png" />
 
-Then fill in the required information below for your scheduled export
+- **Title:** Provide a name for your schedule
+- **Controls (optional)**: Customize dashboard controls before sending each export. You can adjust [Filters](/docs/filters/), [Period Comparison](/docs/period-comparison), and [Date Drill](/docs/interactions/date-drills.md).
+    - Changes made here **will not** affect the main dashboard.
+    - You can only modify **existing** controls. New controls **cannot** be created.
 - **Exported Widget**: Choose the widget you want to create Export Schedule
 - **SFTP Connection**: Choose the connection you want to create the Export Schedule, you can manage it at [Integrations Page](https://secure.holistics.io/manage/integrations)
 - **File Name**:  The path of the destination file. Holistics will create folders/files if they do not exist. Otherwise, that file will be overwritten (CSV/Excel files are supported). You are able to include/exclude headers and choose the suitable separator.
-- **Frequency**: Besides sending Once/Hourly/Daily/Weekly/Monthly, Holistics also offers an option for users to customize their own frequency (e.g. every 10 minutes)
-- **Filter**: Set the filter values for the report
-
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/schedules/sftp-schedule-5.png" width="1919" height="908" />
+- **Frequency**: Set the schedule interval (e.g., every X hours, daily, weekly, monthly, etc.)
+- **Failure Recipient Email** (optional): A comma-separated list of email addresses to receive notifications when the SFTP schedule fails to deliver, in addition to the schedule creator and the report/dashboard creator. Learn more in [Notify Delivery Failures](/docs/delivery/notify-failed-deliveries).
 
 ## SFTP Schedule Execution Flow
 
@@ -80,7 +79,7 @@ The variables you can use are:
 * `$source_title`: Title of the report in lowercase with special characters replaced by underscores (e.g., 'Sales@Pivo^*?t Table' -> 'sales_pivo_t_table').
 * `$source_title_uppercase`: Similiar to `$source_title` but in uppercase.
 
-## How to Setup SFTP User on Your Server
+## Set up a dedicated SFTP User
 This section will give you a step-by-step instruction on setting up a new user on your SFTP server that is dedicated to SFTP purposes. The new user will be restricted from accessing a specific directory and use SFTP commands only.
 
 **Run the following commands as root.**  
@@ -130,5 +129,5 @@ service sshd restart
 ```
 
 ## FAQs
-### Could I use FTP instead of SFTP for scheduled deliveries?
+#### Could I use FTP instead of SFTP for scheduled deliveries?
 No. To ensure your data security, Holistics only supports SFTP instead of FTP.
