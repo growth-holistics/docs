@@ -28,9 +28,31 @@ Here's what the experience looks like for dashboard builders using your library 
 
 ## Step-by-Step Process
 
-### 1. Refactor Your Chart into a Function
+### 1. Add Your Block to the Library
 
-The first step is to isolate your visualization logic by moving it into a dedicated function. This encapsulation is essential for reusability.
+<figure class='video-container'>
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/cwI8KwJZ_D8?si=SjTvKdT0CBFpOiF2&autoplay=1&mute=1&loop=1&playlist=cwI8KwJZ_D8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</figure>
+
+The quickest way to create a library block is directly from your canvas dashboard.
+
+**Using the Visual Editor:**
+
+1. Hover over the block you want to add to the library.
+2. Click the **...** menu icon in the top-right corner of the block.
+3. Select **Add to Block Library**.
+4. Fill in the details:
+   - **Title** (required): A clear, descriptive name for your block.
+   - **Description** (optional): Explain what insights this visualization provides.
+   - **Thumbnail URL** (optional): A custom preview image to help users identify your block.
+   - **Group** (optional): Categorize your block for easier discovery.
+5. Click **Confirm**.
+
+Once added, your block automatically appears in the library and becomes available to all dashboard builders.
+
+**What happens under the hood:**
+
+When you add a block to the library through the UI, Holistics automatically refactors your chart into a reusable function and registers it with the `@template` decorator:
 
 ```tsx
 // Before: Chart logic directly in the dashboard
@@ -41,9 +63,13 @@ Dashboard saas {
 }
 ```
 
-
 ```tsx
-// After: Refactored into a function
+// After: Automatically generated when you add to library
+@template(
+  title = "MRR & PoP Growth", // The title you entered
+  description = "How does your revenue evolve over time and compare to last year?", // Your description
+  thumbnail = "https://link.to/image.png" // Your thumbnail URL (if provided)
+)
 Func mrr_breakdown() {
   VizBlock {
     // Chart logic moved here
@@ -56,35 +82,9 @@ Dashboard saas {
 }
 ```
 
-This separation creates a clean boundary between the chart's implementation and its usage.
+This separation creates a clean boundary between the chart's implementation and its usage. The `@template` decorator transforms an ordinary function into a discoverable, reusable block.
 
-### 2. Register Your Component with `@template`
-
-To make your function appear in the library, add the `@template` decorator above it. This decorator transforms an ordinary function into a discoverable, reusable block. Note that a function must return an [Analytics Block](/docs/dashboards/index.md#dashboard-components) in order for it to appear in the library.
-
-```tsx
-@template(
-  title = "MRR & PoP Growth", // Clear, descriptive name
-  description = "VHow does your revenue evolve over time and compare to last year?", // Explain what it does
-  thumbnail = "https://link.to/image.png" // Custom preview image (optional)
-)
-Func mrr_breakdown() {
-  VizBlock {
-    // Chart implementation
-  }
-}
-```
-
-**Key considerations:**
-- **Title**: Choose a descriptive name that clearly indicates the block's purpose
-- **Description**: Explain what insights the visualization provides
-- **Thumbnail**: While optional, a custom thumbnail helps users quickly identify your block
-
-Once decorated, your block will automatically appear in the library and become available to all dashboard builders. 
-
-![Block Library](https://media.holistics.io/ke5eca-add-to-library.gif)
-
-### 3. Define Customizable Parameters
+### 2. Define Customizable Parameters
 
 To make your block truly flexible, replace hardcoded values with parameters. This allows dashboard builders to adapt the block to their specific needs without modifying its core logic. You can use any of the [AML Types](/as-code/aml/types) for parameters.
 
@@ -138,7 +138,7 @@ When dashboard builders edit a block, they will be configured with the default v
 - Consider what aspects users will most likely want to customize.
 - Balance flexibility with simplicity. Too many parameters can be overwhelming.
 
-### 4. Implement Parameter References
+### 3. Implement Parameter References
 
 Update your function to use the parameters so that your block can be dynamic. Use string interpolation to incorporate parameters in AQL field definition. 
 
@@ -184,7 +184,7 @@ Ensure all hardcoded values that might need customization are replaced with para
 - Filter values.
 - Visual properties (colors, labels, etc.).
 
-### 5. (Advanced) Enhance with Comprehensive Metadata
+### 4. (Advanced) Enhance with Comprehensive Metadata
 
 You may want to add detailed metadata to guide users on how to effectively use your block. This creates a self-documenting component that's easier to discover and implement correctly.
 
