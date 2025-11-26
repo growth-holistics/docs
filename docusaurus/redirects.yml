@@ -1460,7 +1460,5 @@ redirects:
     dst: /docs/ai/ask-ai
   - src: /docs/ai/modes/perform-ai-queries
     dst: /docs/ai/run-ai-queries
-  - src: /docs/ai/custom-ai-providers
-    dst: /docs/ai/enable-ai-features
   - src: /docs/ai/enrich-context
     dst: /docs/ai/best-practices
