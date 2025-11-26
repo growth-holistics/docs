@@ -1,5 +1,5 @@
 ---
-title: "Streamline Development Workflow"
+title: "Streamline Workflow"
 sidebar_label: "Streamline Workflow"
 description: "How Holistics AI helps you streamline your workflow"
 image: "https://media.holistics.io/88896a56-ai-thumbnail.png"

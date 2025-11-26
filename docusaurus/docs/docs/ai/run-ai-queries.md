@@ -1,5 +1,5 @@
 ---
-title: "Run AI Queries"
+title: "Run AI Queries in Your Data Warehouse"
 sidebar_label: "Run AI Queries"
 description: "Use AI functions to analyze and enhance your data directly within queries"
 image: "https://media.holistics.io/88896a56-ai-thumbnail.png"

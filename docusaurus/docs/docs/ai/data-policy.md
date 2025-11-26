@@ -29,7 +29,7 @@ Holistics currently uses **OpenAI APIs**.
 * API call logging is disabled
 
 #### Custom AI provider
-When using [Custom AI providers](/docs/ai/custom-ai-providers), you can manage your provider's data settings, such as [Data sharing](https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai), on the provider's platform.
+When using [Custom AI providers](/docs/ai/enable-ai-features), you can manage your provider's data settings, such as [Data sharing](https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai), on the provider's platform.
 
 
 ## Data shared by features

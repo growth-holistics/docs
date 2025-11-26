@@ -574,13 +574,13 @@ const sidebars = {
           label: "Core Capabilities",
           items: [
             "docs/ai/ask-ai",
-            "docs/ai/mcp-server",
             "docs/ai/streamline-workflow",
             "docs/ai/ai-context",
             "docs/ai/run-ai-queries",
           ]
         },
         "docs/ai/enable-ai-features",
+        "docs/ai/mcp-server",
         "docs/ai/best-practices",
         "docs/ai/architecture",
         "docs/ai/data-policy",
