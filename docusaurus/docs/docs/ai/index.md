@@ -41,8 +41,8 @@ Holistics uses OpenAI. Alternatively, you can set up your own key for better con
 
 Holistics AI is currently in Beta. If you're interested in trying it out:
 
-- Step 1: Please fill out this [form](https://www.jotform.com/230511857392457?betaFeature=Holistics%20AI). We'll contact you when access becomes available
-- Step 2: Request your Admin to enable Holistics AI features in workspace settings
+1. Please fill out this [form](https://www.jotform.com/230511857392457?betaFeature=Holistics%20AI). We'll contact you when access becomes available
+2. Request your Admin to enable Holistics AI features in workspace settings
 
 Please note that Holistics AI is only available in Holistics 4.0. See [Migrating to 4.0](/as-code/3.0-to-4.0-migration).
 
