@@ -22,4 +22,4 @@ This means everyone gets every failure notification, regardless of whether theyâ
 ## ðŸŒŸ The Solution
 This feature lets you add custom recipients to receive failure notifications for each individual schedule or alert, **on top of** the default recipients.
 
-For more details, check out our public docs [here](/docs/delivery/notify-failed-deliveries).
+For more details, see our public docs on [Notify Delivery Failures](/docs/delivery/notify-failed-deliveries).
