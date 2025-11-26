@@ -5,10 +5,6 @@ description: ""
 slug: "/docs/ai/ai-context"
 ---
 
-:::info COMING SOON
-This feature is currently under development.
-:::
-
 Allow analysts to provide programmable repo/org-level context to AI:
 
 - Share common business contexts in the whole repo/organization
@@ -16,4 +12,4 @@ Allow analysts to provide programmable repo/org-level context to AI:
 - Customize AI preferences and instructions (e.g. tone, writing style, language, workflow, etc.)
 - Programmable with dynamic logic and user attributes
 
-<VideoPlayer src="https://cdn.holistics.io/product/ai-ai-context-20251121-829.webm" autoPlay={false} />
+<VideoPlayer src="https://cdn.holistics.io/product/ai-ai-context-demo-20251126-841.mp4" autoPlay={false} />
