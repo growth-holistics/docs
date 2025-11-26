@@ -62,7 +62,10 @@ Dataset ecommerce {
 
 Now, when a manager logs in, they will only see data for their assigned region—enforced automatically at the dataset level.
 
-## Caveats
+## Caveats & Limitations
 
+- **No Testing in Development:** Row-level Permission as-code can't be tested while in the Development workspace. Permissions will only take effect after the dataset is published to production.
 - **Admin and Analyst Access:** With Row-level Permission as-code, both Admins and Analysts can view and modify row-level permissions directly in the code, regardless of their data source permissions.
-- **Development Workspace Limitation:** Row-level Permission as-code cannot be tested while in the Development Workspace. Permissions will only take effect after the dataset is published to production.
+- **No Code Assistance:** There is no code suggestion or validation for user attribute values when writing permission rules. You need to ensure the user attribute names match exactly with those defined in User Attributes management.
+- **Can't Edit in Reporting:** Row-level Permission as-code cannot be edited in the Reporting interface. All changes must be made in the dataset code.
+- **No UI in Development:** There is no UI to view or edit Row-level Permission as-code in the Development workspace. All permission rules must be defined and managed directly in the dataset code.

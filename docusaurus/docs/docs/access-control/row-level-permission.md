@@ -15,7 +15,15 @@ For example, you have many sales people that manage different countries, and you
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/row-level-permission/rlp-context.png" width="775" height="616" />
 
+:::info Row-level Permission as-code
+Holistics also supports defining row-level permissions directly in your dataset code, giving you version control over your permission rules.
 
+**Benefits of as-code approach:**
+- Define permissions alongside your dataset logic
+- Version control and track changes through Git
+
+Learn more: [**Row-level Permission (As-code)**](/docs/access-control/row-level-permission-as-code)
+:::
 
 ## High-level Mechanism
 
