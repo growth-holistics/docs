@@ -579,8 +579,9 @@ const sidebars = {
             "docs/ai/run-ai-queries",
           ]
         },
-        "docs/ai/enable-ai-features",
         "docs/ai/mcp-server",
+        "docs/ai/ai-settings",
+        "docs/ai/custom-ai-providers",
         "docs/ai/best-practices",
         "docs/ai/architecture",
         "docs/ai/data-policy",
