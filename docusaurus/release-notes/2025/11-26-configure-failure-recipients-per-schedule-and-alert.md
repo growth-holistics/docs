@@ -7,7 +7,7 @@ date: 2025-11-26
 
 # 🔔 Configure Failure Recipients per Schedule & Alert
 
-We’re excited to share our new feature: **Configure Failure Recipients for individual Data Schedules and Alerts**! :rocket:
+We’re excited to share our new feature: **Configure Failure Recipients per Schedule & Alert**! :rocket:
 
 <img src="https://media.holistics.io/81d69e0a-schedule-failure-recipients.png" width="1920" height="1080" alt="UI showing the configuration modal for a data schedule, with a new section for 'Failure Notification Recipients' where users can add email addresses." />
 
