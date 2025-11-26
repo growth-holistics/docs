@@ -31,11 +31,6 @@ Reference these user attributes in your dataset permission rules:
 
 ```tsx
 Dataset ecommerce {
-  permission regional_access {
-    field: r(order.user_d)
-    operator: 'is'
-    value: 'region' // user attribute
-  }
   permission vendor_access {
     field: r(product.vendor_id)
     operator: 'matches_user_attribute'
@@ -44,8 +39,8 @@ Dataset ecommerce {
 }
 ```
 
-- `H.current_user.<attribute>` references the current user's attribute value.
 - The `matches_user_attribute` operator checks if the field matches the user's attribute.
+- The `value` should be the name of the user attribute (as a string)
 
 ## Typical Use Case
 
@@ -59,7 +54,7 @@ Suppose you run an international e-commerce company with regional managers for e
 Dataset ecommerce {
   permission regional_access {
     field: r(order.region)
-    operator: 'is'
+    operator: 'matches_user_attribute'
     value: 'region'
   }
 }
@@ -71,7 +66,3 @@ Now, when a manager logs in, they will only see data for their assigned regionâ€
 
 - **Admin and Analyst Access:** With Row-level Permission as-code, both Admins and Analysts can view and modify row-level permissions directly in the code, regardless of their data source permissions.
 - **Development Workspace Limitation:** Row-level Permission as-code cannot be tested while in the Development Workspace. Permissions will only take effect after the dataset is published to production.
-
----
-
-By defining row-level permissions as code, you gain full control, auditability, and flexibility over your data access policiesâ€”making your analytics workflow more robust and secure.
