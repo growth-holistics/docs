@@ -50,7 +50,7 @@ The quickest way to create a library block is directly from your canvas dashboar
 
 Once added, your block automatically appears in the library and becomes available to all dashboard builders.
 
-#### What happens under the hood:
+#### What happens under the hood
 
 When you add a block to the library through the UI, Holistics automatically refactors your chart into a reusable function and registers it with the `@template` decorator. The function is created under the `library/blocks` folder in your project:
 
