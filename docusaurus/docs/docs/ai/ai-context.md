@@ -1,5 +1,5 @@
 ---
-title: "Customize AI Experience for Your Users"
+title: "Customize AI Experience"
 sidebar_label: "Customize AI Experience"
 description: ""
 slug: "/docs/ai/ai-context"
