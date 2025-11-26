@@ -1,5 +1,5 @@
 ---
-title: "Connect to Your AI Agents on MCP"
+title: "MCP Server"
 sidebar_label: "MCP Server"
 description: "Model Context Protocol server that lets your AI agents access and perform BI tasks on your Holistics workspace."
 image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
