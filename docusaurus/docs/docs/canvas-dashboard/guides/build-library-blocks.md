@@ -36,7 +36,7 @@ Here's what the experience looks like for dashboard builders using your library 
 
 The quickest way to create a library block is directly from your canvas dashboard.
 
-**Using the Visual Editor:**
+#### Using the Visual Editor
 
 1. Hover over the block you want to add to the library.
 2. Click the **...** menu icon in the top-right corner of the block.
@@ -50,12 +50,28 @@ The quickest way to create a library block is directly from your canvas dashboar
 
 Once added, your block automatically appears in the library and becomes available to all dashboard builders.
 
-**What happens under the hood:**
+#### What happens under the hood:
 
-When you add a block to the library through the UI, Holistics automatically refactors your chart into a reusable function and registers it with the `@template` decorator:
+When you add a block to the library through the UI, Holistics automatically refactors your chart into a reusable function and registers it with the `@template` decorator. The function is created under the `library/blocks` folder in your project:
 
-```tsx
-// Before: Chart logic directly in the dashboard
+```
+//highlight-start
+├── library
+│   └── blocks
+│       └── mrr_pop_growth.block.aml   <-- Your reusable block is created here
+//highlight-end
+├── settings
+├── models
+│   └── model_1.model.aml
+├── datasets
+│   └── dataset_1.dataset.aml
+└── dashboards
+    └── saas.page.aml
+```
+
+**Before: Chart logic directly in the dashboard**
+
+```aml title="saas.page.aml"
 Dashboard saas {
     block v1: VizBlock {
         // Chart logic here
@@ -63,8 +79,9 @@ Dashboard saas {
 }
 ```
 
-```tsx
-// After: Automatically generated when you add to library
+**After: Automatically generated when you add to library**
+
+```aml title="mrr_pop_growth.block.aml"
 @template(
   title = "MRR & PoP Growth", // The title you entered
   description = "How does your revenue evolve over time and compare to last year?", // Your description
@@ -75,7 +92,9 @@ Func mrr_breakdown() {
     // Chart logic moved here
   }
 }
+```
 
+```aml title="saas.page.aml"
 Dashboard saas {
     // Reference the function in your dashboard
     block v1: mrr_breakdown()
