@@ -1454,13 +1454,13 @@ redirects:
     dst: /docs/continuous-integration/pr-workflow-auto-deploy
 
   # Nov 21, 2025: Revamp AI doc structure and content
-  - src: /docs/ai/modes/explore-data.md
-    dst: /docs/ai/ask-ai.md
-  - src: /docs/ai/modes/search-docs.md
-    dst: /docs/ai/ask-ai.md
-  - src: /docs/ai/modes/perform-ai-queries.md
-    dst: /docs/ai/run-ai-queries.md
-  - src: /docs/ai/custom-ai-providers.md
-    dst: /docs/ai/enable-ai-features.md
-  - src: /docs/ai/enrich-context.md
-    dst: /docs/ai/best-practices.md
+  - src: /docs/ai/modes/explore-data
+    dst: /docs/ai/ask-ai
+  - src: /docs/ai/modes/search-docs
+    dst: /docs/ai/ask-ai
+  - src: /docs/ai/modes/perform-ai-queries
+    dst: /docs/ai/run-ai-queries
+  - src: /docs/ai/custom-ai-providers
+    dst: /docs/ai/enable-ai-features
+  - src: /docs/ai/enrich-context
+    dst: /docs/ai/best-practices
