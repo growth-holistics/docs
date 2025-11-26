@@ -6,47 +6,53 @@ description: "Quickly drill down into a data point to see what makes up its valu
 
 ## Introduction
 
-Drill down and break down give your team instant analytical depth without leaving the dashboard. These powerful interactions transform static charts into exploratory tools—click any data point to understand what's driving the numbers.
-
-**Break down** lets you split a metric by any dimension you choose — product, region, customer segment, and more. While viewing a chart, you can add or change breakdowns at will to see different perspectives of the same number.
-
-**Drill down** is a filtered breakdown applied to a specific data point. When you click a value, the chart filters to that item and then shows its breakdown based on your selected dimension. Each click takes you one level deeper in the hierarchy.
+Drill down and break down give your team instant analytical depth without leaving the dashboard. These interactions transform static charts into exploratory tools—click any data point to understand what's driving the numbers.
 
 Both features work immediately on your existing dashboards with **zero configuration required**.
 
 <VideoPlayer src="https://cdn.holistics.io/product/reporting-dd-bd-cf-20250612-783.mp4" />
 
-## Supported visualizations
-- Line, column, bar, area and combination charts
-- Pie, donut, pyramid and funnel charts
-- Pivot table
-- Conversion funnel chart (only Break Down available)
-
 ## Getting started
 
-Simply right-click any data point in a supported chart or hover to see the drill-down options. No setup needed—if you can view a dashboard, these features are ready to use.
+### Break down
 
-## Who has access to this feature
+Break down lets you split a metric by any dimension you choose—product, region, customer segment, and more. Right-click on a chart or use **Analyze** in the toolbar to add or change breakdowns and see different perspectives of the same number.
 
-Users with permission to explore the associated dataset can access these interactions in a dashboard — typically those with the [Explorer, Analyst, or Admin roles](/docs/user-types#roles-in-holistics).
+![A user right-clicks a chart to open the 'Break down by' menu](https://media.holistics.io/a757a2e8-breakdown.png)
 
-These features are not available to users accessing the dashboards via shareable links, as they are limited to Viewer role.
+<!-- To do: Should have a video here instead -->
 
-To customize the dimension list or disable these features, you must have either the Analyst or Admin role.
+### Drill down
 
-If you want to have this feature enabled for your [Embed Portal](/docs/embedded-analytics/embed-portal), please reach out to us.
+Drill down is a filtered breakdown applied to a specific data point. **Right-click on any data point**, select drill-down, and the chart filters to that item and shows its breakdown by your selected dimension. Each click takes you one level deeper in the hierarchy.
+
+![A user right-clicks a data point to open the 'Drill down' menu](https://media.holistics.io/6c498e18-drill-down.png)
+
+<!-- To do: Should have a video here instead -->
+
+### Break down context and configuration
+
+As your needs grow, you can:
+- [Customize the dimension list](#customize-the-dimension-list) — Organize dimensions into logical groups and control which ones appear
+- [Disable the feature](#disable-the-feature) — Turn off drill down and break down for specific datasets or visualizations
+- [Help AI understand your data](#bonus-help-ai-understand-your-data) — Your breakdown configuration also improves AI suggestions
 
 ## Customize the dimension list
 
-When a user clicks "drill down" or "break down," the default dimension list displays all available dimensions from the dataset. Holistics allows you to customize this dimension list to enhance your users' experience.
+By default, the dimension list shows every available dimension from the dataset. This works fine for small datasets, but as your data model grows, users may face a long, unorganized list that makes finding the right dimension difficult.
 
-For example, you can highlight the most relevant dimensions and organize them into groups such as locations, products, and user demographics as shown in the video below.
+Customizing the dimension list solves this by letting you:
+- **Highlight relevant dimensions** — Surface the most useful breakdowns for each context
+- **Organize into logical groups** — Group dimensions by category (e.g., locations, products, user demographics)
+- **Guide the drill-down path** — Arrange fields in a natural hierarchy (e.g., continent → country → city)
+
+Here's an example of a customized dimension list in action:
 
 <VideoPlayer src="https://cdn.holistics.io/product/reporting-bd-customize-dim-list-20250908-802.mp4" />
 
 You can configure the dimension list at either the dataset level or the visualization level. This customization will apply to all metrics within the selected dataset or visualization.
 
-### In dataset
+### Customize at dataset level
 
 In Development, open your dataset definition, and add your breakdown group definition under: `dataset > context > analysis > breakdown > group`
 
@@ -89,7 +95,7 @@ Dataset ecommerce {
 }
 ```
 
-### In visualization
+### Customize at visualization level
 
 In Development, open your dashboard definition, and add your breakdown group definition under: `dashboard > VizBlock > analysis > breakdown > group`
 
@@ -142,7 +148,9 @@ block v23: VizBlock {
 
 ## Disable the feature
 
-In Development, you can disable the feature for an entire dataset or a specific visualization as follows:
+Sometimes you need to turn off drill down and break down—for example, when a dataset contains sensitive dimensions you don't want users exploring, or when breakdowns don't make sense for certain visualizations.
+
+You can disable the feature for an entire dataset or a specific visualization:
     
 ```aml
 Dataset ecommerce {
@@ -166,6 +174,21 @@ Dataset ecommerce {
 ```
 Note that the most restrictive configuration applies. In other words, for "Drill down" and "Break down" to be available in a visualization, it must be enabled at both the dataset and visualization levels.
 
-## Breakdown groups as context for AI
+## Bonus: Help AI understand your data
 
-Holistics AI uses `context` to enhance its capabilities. We encourage you to configure the breakdown groups, as this benefits both end users and the AI, rather than relying on the default settings. Learn more about [Context for AI](/docs/ai/best-practices).
+The breakdown groups you configure aren't just for end users—they also help Holistics AI provide smarter suggestions. When you define meaningful dimension groups, the AI uses this context to better understand your data model and deliver more relevant recommendations.
+
+Learn more about [Context for AI](/docs/ai/best-practices).
+
+## Supported visualizations
+
+- Line, column, bar, area and combination charts
+- Pie, donut, pyramid and funnel charts
+- Pivot table
+- Conversion funnel chart (only Break Down available)
+
+## Who has access
+
+Users with permission to explore the associated dataset can access these interactions—typically those with the [Explorer, Analyst, or Admin roles](/docs/user-types#roles-in-holistics). To customize or disable these features, you need the Analyst or Admin role.
+
+These features are not supported in [Shareable Links](/docs/shareable-links).
