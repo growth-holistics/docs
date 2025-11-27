@@ -210,7 +210,7 @@ Here are some values you might want to make customizable:
 - Filter values.
 - Visual properties (colors, labels, etc.).
 
-## (Advanced) Enhance Block Metadata
+## Enhance Block Metadata
 
 Once you've added parameters, your block is fully functional. For larger teams or complex block libraries, you may want to add metadata that helps users discover and understand your blocks more easily.
 
