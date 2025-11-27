@@ -17,7 +17,7 @@ Your Block Library will:
 - Establish governance over analytical presentation standards.
 
 Dashboard builders can now:
-- Browse the Block Library. filter by category and search for relevant blocks.
+- Browse the Block Library, filter by category, and search for relevant blocks.
 - Add your blocks to their dashboards with a few clicks.
 - Customize parameters through an intuitive interface.
 - Create professional visualizations without writing complex code.
@@ -26,14 +26,50 @@ Here's what the experience looks like for dashboard builders using your library 
 
 <VideoPlayer src="https://media.holistics.io/kqhuei-Dashboard-Block-Library.mp4" />
 
-## Step-by-Step Process
+## Add a Block to the Library
 
-### 1. Refactor Your Chart into a Function
+<figure class='video-container'>
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/cwI8KwJZ_D8?si=SjTvKdT0CBFpOiF2&autoplay=1&mute=1&loop=1&playlist=cwI8KwJZ_D8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</figure>
 
-The first step is to isolate your visualization logic by moving it into a dedicated function. This encapsulation is essential for reusability.
+The quickest way to create a library block is directly from your canvas dashboard.
 
-```tsx
-// Before: Chart logic directly in the dashboard
+### Using the Visual Editor
+
+1. Hover over the block you want to add to the library.
+2. Click the **...** menu icon in the top-right corner of the block.
+3. Select **Add to Block Library**.
+4. Fill in the details:
+   - **Title** (required): A clear, descriptive name for your block.
+   - **Description** (optional): Explain what insights this visualization provides.
+   - **Thumbnail URL** (optional): A custom preview image to help users identify your block.
+   - **Group** (optional): Categorize your block for easier discovery.
+5. Click **Confirm**.
+
+Once added, your block automatically appears in the library and becomes available to all dashboard builders.
+
+### What happens under the hood
+
+When you add a block to the library through the UI, Holistics automatically refactors your chart into a [reusable function](/as-code/aml/func) and registers it with the `@template` decorator. The function is created under the `library/blocks` folder in your project:
+
+```
+//highlight-start
+├── library
+│   └── blocks
+│       └── mrr_pop_growth.block.aml   <-- Your reusable block is created here
+//highlight-end
+├── settings
+├── models
+│   └── model_1.model.aml
+├── datasets
+│   └── dataset_1.dataset.aml
+└── dashboards
+    └── saas.page.aml
+```
+
+**Before: Chart logic directly in the dashboard**
+
+```aml title="saas.page.aml"
 Dashboard saas {
     block v1: VizBlock {
         // Chart logic here
@@ -41,54 +77,41 @@ Dashboard saas {
 }
 ```
 
+**After: Automatically generated when you add to library**
 
-```tsx
-// After: Refactored into a function
+```aml title="mrr_pop_growth.block.aml"
+@template(
+  title = "MRR & PoP Growth", // The title you entered
+  description = "How does your revenue evolve over time and compare to last year?", // Your description
+  thumbnail = "https://link.to/image.png" // Your thumbnail URL (if provided)
+)
 Func mrr_breakdown() {
   VizBlock {
     // Chart logic moved here
   }
 }
+```
 
+```aml title="saas.page.aml"
 Dashboard saas {
     // Reference the function in your dashboard
     block v1: mrr_breakdown()
 }
 ```
 
-This separation creates a clean boundary between the chart's implementation and its usage.
+This separation creates a clean boundary between the chart's implementation and its usage. The `@template` decorator transforms an ordinary function into a discoverable, reusable block.
 
-### 2. Register Your Component with `@template`
+## Create Parameterizable Library Blocks
 
-To make your function appear in the library, add the `@template` decorator above it. This decorator transforms an ordinary function into a discoverable, reusable block. Note that a function must return an [Analytics Block](/docs/dashboards/index.md#dashboard-components) in order for it to appear in the library.
+At this point, your block is ready to use. Other dashboard builders can add it to their dashboards immediately. 
 
-```tsx
-@template(
-  title = "MRR & PoP Growth", // Clear, descriptive name
-  description = "VHow does your revenue evolve over time and compare to last year?", // Explain what it does
-  thumbnail = "https://link.to/image.png" // Custom preview image (optional)
-)
-Func mrr_breakdown() {
-  VizBlock {
-    // Chart implementation
-  }
-}
-```
+However, the block currently uses the same data and settings as the original chart. If you want to **make it more flexible** and allow users to customize datasets, fields, or visual properties, you can add parameters.
 
-**Key considerations:**
-- **Title**: Choose a descriptive name that clearly indicates the block's purpose
-- **Description**: Explain what insights the visualization provides
-- **Thumbnail**: While optional, a custom thumbnail helps users quickly identify your block
+### Define parameters
 
-Once decorated, your block will automatically appear in the library and become available to all dashboard builders. 
+To make your block adaptable for different use cases, replace hardcoded values with parameters. You can use any of the [AML Types](/as-code/aml/types) for parameters.
 
-![Block Library](https://media.holistics.io/ke5eca-add-to-library.gif)
-
-### 3. Define Customizable Parameters
-
-To make your block truly flexible, replace hardcoded values with parameters. This allows dashboard builders to adapt the block to their specific needs without modifying its core logic. You can use any of the [AML Types](/as-code/aml/types) for parameters.
-
-```tsx
+```aml title="mrr_pop_growth.block.aml"
 // Before: Hardcoded values
 Func mrr_breakdown() {
   VizBlock {
@@ -97,10 +120,10 @@ Func mrr_breakdown() {
 }
 ```
 
-```tsx
+```aml title="mrr_pop_growth.block.aml"
 // After: Parameterized for flexibility
 Func mrr_breakdown(
-  dataset: Dataset, 
+  dataset: Dataset,
   mrr_amount: VizFieldRef,
   break_down_dimension: VizFieldRef,
   date_field: VizFieldRef,
@@ -112,17 +135,15 @@ Func mrr_breakdown(
 }
 ```
 
-Provide default values for parameters to ensure the block works out of the box. 
+Provide **default values for parameters** to ensure the block works out of the box. When users add it to their dashboards, the block will just work with the default values, without them having to configure anything.
 
-When users add it to their dashboards, the block will just work with the default values, without them having to configure anything.  This side-steps the problem of users having to read, understand and specify each parameter before a block can be used. 
-
-```tsx
+```aml title="mrr_pop_growth.block.aml"
 // With default values
 Func mrr_breakdown(
   dataset: Dataset = saas_dataset,
   mrr_amount: VizFieldRef = r(mrr_transactions.mrr_amount), // a metric in a model
   break_down_dimension: VizFieldRef = r(mrr_transactions.subscription_type),  // a dimension in a model
-  date: VizFieldRef r(mrr_transactions.subscription_type) // a dimension a model
+  date: VizFieldRef = r(mrr_transactions.subscription_type), // a dimension in a model
   comparison_period: Number = 12
 ) {
   VizBlock {
@@ -131,35 +152,38 @@ Func mrr_breakdown(
 }
 ```
 
-When dashboard builders edit a block, they will be configured with the default values you provided. This ensures a smooth experience for users who want to use the block without any configuration.)
+When dashboard builders edit a block, they will see the default values you provided. This ensures a smooth experience for users who want to use the block without any configuration.
 
 **Parameter best practices:**
 - Provide sensible defaults where appropriate.
 - Consider what aspects users will most likely want to customize.
 - Balance flexibility with simplicity. Too many parameters can be overwhelming.
 
-### 4. Implement Parameter References
+### Implement parameter references
 
-Update your function to use the parameters so that your block can be dynamic. Use string interpolation to incorporate parameters in AQL field definition. 
+Once you've defined parameters, update your function to actually use them. Use [string interpolation](/as-code/aml/string-interpolation) to incorporate parameters in AQL field definitions.
 
-```tsx
+```aml title="mrr_pop_growth.block.aml"
 Func mrr_breakdown(
   dataset: Dataset = saas_dataset,
-  mrr_amount: VizFieldRef = r(mrr_transactions.mrr_amount), 
-  break_down_dimension: VizFieldRef = r(mrr_transactions.subscription_type), 
-  date: VizFieldRef r(mrr_transactions.subscription_type),
+  mrr_amount: VizFieldRef = r(mrr_transactions.mrr_amount),
+  break_down_dimension: VizFieldRef = r(mrr_transactions.subscription_type),
+  date: VizFieldRef = r(mrr_transactions.subscription_type),
   comparison_period: Number = 12
 ) {
     VizBlock {
-        viz: CombinationChart { 
+        viz: CombinationChart {
             // Use dataset parameter
+            //highlight-next-line
             dataset: dataset,
             calculation metric {
-                // Use mrr_amount parameter in field formula with string interpoloation
+                // Use mrr_amount parameter in field formula with string interpolation
+                //highlight-next-line
                 formula: @aql sum(${mrr_amount.model}.${mrr_amount.field}),
             }
             legend: VizFieldFull {
                 // Use break_down_dimension parameter
+                //highlight-next-line
                 ref: break_down_dimension
                 format {
                     type: 'text'
@@ -167,28 +191,30 @@ Func mrr_breakdown(
             }
             filter {
                 // Use other parameters
+                //highlight-next-line
                 field: date
                 operator: 'last'
+                //highlight-next-line
                 value: comparison_period
                 modifier: 'month'
             }
-        }   
+        }
     }
 }
 ```
 
-Ensure all hardcoded values that might need customization are replaced with parameter references. Here are some values that might want to customize:
+Here are some values you might want to make customizable:
 - Dataset names.
 - Field references.
-- Field formula.
+- Field formulas.
 - Filter values.
 - Visual properties (colors, labels, etc.).
 
-### 5. (Advanced) Enhance with Comprehensive Metadata
+## Enhance Block Metadata
 
-You may want to add detailed metadata to guide users on how to effectively use your block. This creates a self-documenting component that's easier to discover and implement correctly.
+Once you've added parameters, your block is fully functional. For larger teams or complex block libraries, you may want to add metadata that helps users discover and understand your blocks more easily.
 
-```tsx
+```aml title="mrr_pop_growth.block.aml"
 @template(
   title = "MRR & PoP Growth",
   description = "Visualize monthly recurring revenue with period-over-period comparison",
@@ -196,11 +222,11 @@ You may want to add detailed metadata to guide users on how to effectively use y
   metadata = {
     // Categorize your block for easier discovery
     group: 'SaaS Metrics',
-    
+
     // Specify default dimensions when added to a dashboard
     block_width: 620,
     block_height: 460,
-    
+
     // Document each parameter
     func: TemplateFuncMetadata {
       param dataset: GeneralParamMetadata {
@@ -212,8 +238,8 @@ You may want to add detailed metadata to guide users on how to effectively use y
       param date_field: GeneralParamMetadata {
         description: 'The date field to use for time series analysis'
       },
-      // Useful when a block needs color customization, Holistics will display a color picker 
-      // for dashboard builders so that they đon't have to input HEX code
+      // Useful when a block needs color customization, Holistics will display a color picker
+      // for dashboard builders so that they don't have to input HEX code
       param third_bin_color: StringParamMetadata {
         input_type: 'color-picker'
       }
@@ -223,17 +249,13 @@ You may want to add detailed metadata to guide users on how to effectively use y
 ```
 
 **Effective metadata includes:**
-- **Grouping**: Logical categorization for easier discovery
-- **Size specifications**: Default dimensions when added to a dashboard
-- **Parameter documentation**: Clear descriptions of each parameter's purpose
-- **Examples**: Sample values to guide users
+- **Grouping**: Logical categorization for easier discovery.
+- **Size specifications**: Default dimensions when added to a dashboard.
+- **Parameter documentation**: Clear descriptions of each parameter's purpose.
+- **Input types**: Special input widgets like color pickers for better user experience.
 
-## Best Practices for Block Library Development
+## Best Practices
+
 - **Test your block**. Before publishing to the library, test your block with various parameter combinations to ensure it behaves as expected in all scenarios.
-- **Maintenance**. Consider how you'll handle updates to your blocks. Major changes might warrant a new block rather than modifying an existing one that's already in use.
-- **Documentation**. Beyond the in-code metadata, maintain comprehensive documentation about your block library, including when to use specific blocks, common customization patterns, real-world examples.
-
-## Conclusion
-
-By following these steps, you've created a powerful, self-documented, and customizable block that others can easily discover, understand, and reuse across dashboards.
-
+- **Plan for maintenance**. Consider how you'll handle updates to your blocks. Major changes might warrant a new block rather than modifying an existing one that's already in use.
+- **Document beyond code**. Maintain comprehensive documentation about your block library, including when to use specific blocks, common customization patterns, and real-world examples.
