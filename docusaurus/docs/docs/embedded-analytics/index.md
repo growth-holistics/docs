@@ -71,7 +71,7 @@ Targeted embedding of specific dashboards using secure iframes. Think of it as *
 
 ## Enable Embedded Analytics
 
-To get started, go to **Tools** → **Embedded Analytics** to control which embedding features you want to enable.
+By default, the Embedded Analytics feature is not enabled in your account. To enable it, go to **Tools** → **Embedded Analytics** to control which embedding features you want to enable.
 
 <VideoPlayer src="https://media.holistics.io/482fb8f3-enable-embed.mp4" />
 
