@@ -69,3 +69,16 @@ Targeted embedding of specific dashboards using secure iframes. Think of it as *
 | **Development Approach** | Fast setup with minimal configuration | As-code approach following software development best practices |
 | **Best For** | Static reporting without self-service requirements | Self-service analytics where users create their own dashboards |
 
+## Enable Embedded Analytics
+
+To get started, go to **Tools** → **Embedded Analytics** to control which embedding features you want to enable.
+
+<VideoPlayer src="https://media.holistics.io/482fb8f3-enable-embed.mp4" />
+
+You can configure:
+
+- **Basic features** - [Single Dashboard embedding](/docs/embedded-analytics/single-dashboard/) for quick, targeted dashboard integration
+- **Advanced features** - [Embed Portal](/docs/embedded-analytics/embed-portal/) for full self-service analytics capabilities
+
+Each feature can be set to **Off**, **Trial**, or **On**. Enable [Trial mode](/docs/embedded-analytics/embed-workers#embed-preview-mode) to try out embedding features without worrying about cost changes. You can also configure the number of [embed workers](/docs/embedded-analytics/embed-workers) to handle your embedded content load.
+
