@@ -66,7 +66,7 @@ yyyy
 | Date Patterns | Example |
 | --- | --- |
 | dd/LL/yyyy or dd-LL-yyyy | 08/02/2000 or 08-02-2000 |
-| LL/dd/yyyy or LL-dd-yyyy | 12/13/2022 or 12/13/2022 |
+| LL/dd/yyyy or LL-dd-yyyy | 12/13/2022 or 12-13-2022 |
 | LLL dd yyyy | Jan 01 2022 |
 | LLL dd, yyyy | Jan 01, 2022 |
 | dd LLL, yyyy | 12 Jan, 2002 |
