@@ -47,11 +47,9 @@ We will use **Ruby** in this guide, but the basic concepts will be the same no m
 
 ### 0. Enable Embedded Analytics
 
-By default, the Embedded Analytics feature is not enabled in your account. To enable it, click on **Tools** -> **Embedded Analytics** -> Turn on the Embedded Analytics feature.
+First, make sure you have enabled Single Dashboard embedding (Basic features) in your account. See [Enable Embedded Analytics](/docs/embedded-analytics#enable-embedded-analytics) for instructions.
 
-Once enabled, you can also set the amount of [embed workers](/docs/embedded-analytics/embed-workers) that you want to employ.
-
-<VideoPlayer src="https://cdn.holistics.io/product/embedded-enable-embedded-20240916-281.mp4" />
+<VideoPlayer src="https://media.holistics.io/482fb8f3-enable-embed.mp4" />
 
 ### 1. Create Embedded Link
 
