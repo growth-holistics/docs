@@ -62,7 +62,7 @@ EmbedPortal sales_portal { // object with a unique name
 You can preview your embed portal before publishing to production by navigating to the **Preview** tab. It helps you validate changes, catch errors, and test configurations in development.
 
 <VideoPlayer 
-  src="https://media.holistics.io/932dc39e-Preview-Embed-Portal-in-Development.**mp4**"
+  src="https://media.holistics.io/932dc39e-Preview-Embed-Portal-in-Development.mp4"
   poster="https://media.holistics.io/939271d6-preview-embed-portal-in-development.png"
   title="Preview Embed Portal in Development"
   autoPlay={false}
