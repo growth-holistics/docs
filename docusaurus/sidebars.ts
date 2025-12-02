@@ -152,6 +152,7 @@ const sidebars = {
                 "docs/connect/databases/amazon-athena",
                 "docs/connect/databases/azure-mssql",
                 "docs/connect/databases/bigquery",
+                "docs/connect/databases/clickhouse",
                 "docs/connect/databases/databricks",
                 "docs/connect/databases/motherduck",
                 "docs/connect/databases/snowflake",
