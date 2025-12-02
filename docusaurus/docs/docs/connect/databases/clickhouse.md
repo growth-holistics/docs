@@ -40,16 +40,16 @@ To connect to ClickHouse with HTTP(S) you will need this information:
 :::tip ClickHouse Cloud Users
 You can find these details by clicking the **Connect** button in your ClickHouse Cloud console and selecting **HTTPS**.
 
-![](https://media.holistics.io/61bed649-clickhouse-cloud-connect-button.png)
+![Location of the Connect button in the ClickHouse Cloud console](https://media.holistics.io/61bed649-clickhouse-cloud-connect-button.png)
 :::
 
 ## Step 2: Configure Network Access
 
 Since Holistics is a cloud-based application, our servers must be able to reach your database. You have two options:
 
-1. **Direct Connection (Recommended):** Allowlist Holistics' IP addresses in your firewall or ClickHouse Cloud IP Access List. **You can find our list of IPs [here](/docs/connect/ip-whitelisting).**
+1. **Direct Connection (Recommended):** Allowlist Holistics' IP addresses in your firewall or ClickHouse Cloud IP Access List. **You can find our list of IPs in the [IP Whitelisting guide](/docs/connect/ip-whitelisting).**
 
-![](https://media.holistics.io/0477a4e3-clickhouse-ip-whitelist.png)
+![Example of IP allowlisting in ClickHouse Cloud](https://media.holistics.io/0477a4e3-clickhouse-ip-whitelist.png)
 
 2. **Reverse SSH Tunnel:** If your database is in a private network (VPC) and cannot be exposed publicly, use a [Reverse SSH Tunnel](/docs/connect/connect-tunnel).
 
@@ -57,11 +57,11 @@ Since Holistics is a cloud-based application, our servers must be able to reach 
 
 1. In Holistics, go to **Settings → Data Sources**.
 
-![](https://media.holistics.io/19339326-clickhouse-select-data-sources.png)
+![Navigating to Data Sources in Holistics settings](https://media.holistics.io/19339326-clickhouse-select-data-sources.png)
 
 2. Click **New Data Source** and select **ClickHouse**.
 
-![](https://media.holistics.io/3e8dbddd-clickhouse-new-data-sources.png)
+![Selecting ClickHouse from the list of new data sources](https://media.holistics.io/3e8dbddd-clickhouse-new-data-sources.png)
 
 3. Fill in the form with the details gathered in Step 1.
 
@@ -72,7 +72,7 @@ Since Holistics is a cloud-based application, our servers must be able to reach 
    | **Require SSL**   | Toggle **ON** if using port 8443 (Required for ClickHouse Cloud). |
    | **Database Name** | `default` (or your specific DB)                                   |
 
-![](https://media.holistics.io/4ce54bfe-clickhouse-connection-details.png)
+![Filling in ClickHouse connection details in Holistics](https://media.holistics.io/4ce54bfe-clickhouse-connection-details.png)
 
 4. Click **Test Connection**.
 
@@ -92,4 +92,4 @@ Holistics supports most standard SQL features in ClickHouse, with the following 
 - **Running Total:** This analytic function currently has limited support on ClickHouse.
 - **Nested Data Types:** Deeply nested JSON or Array structures may require flattening via SQL models before visualization.
 
-For a full list of supported features, please refer to our [Database Compatibility Matrix](/docs/connect/faqs/clickhouse-limitations).
+For a full list of supported features, please refer to our [Database-specific Limitations page](/docs/connect/faqs/clickhouse-limitations).
