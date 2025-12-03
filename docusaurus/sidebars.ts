@@ -144,10 +144,10 @@ const sidebars = {
                 { type: "doc", id: "docs/connect/dont-have-sql-database" },
               ],
             },
-            { type: "doc", id: "docs/connect/databases-supported" },
             {
               type: "category",
-              label: "DB-specific Guides",
+              label: "Supported Databases",
+              link: { type: "doc", id: "docs/connect/databases-supported" },
               items: [
                 "docs/connect/databases/amazon-athena",
                 "docs/connect/databases/azure-mssql",

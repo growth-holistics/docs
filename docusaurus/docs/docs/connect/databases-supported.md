@@ -11,18 +11,18 @@ import StickyTable from "react-sticky-table-thead"
 
 Holistics currently support the following SQL databases/ data sources:
 
-- Amazon Athena
+- [Amazon Athena](/docs/connect/databases/amazon-athena.md)
 - Amazon Redshift
-- Clickhouse
-- Databricks
-- Google BigQuery
-- Microsoft SQL Server
-- MotherDuck
-- Azure DB via Microsoft SQL Server
+- [Clickhouse](/docs/connect/databases/clickhouse.md)
+- [Databricks](/docs/connect/databases/databricks.md)
+- [Google BigQuery](/docs/connect/databases/bigquery.md)
+- [Microsoft SQL Server](/docs/connect/databases/sql-server.md)
+- [MotherDuck](/docs/connect/databases/motherduck.md)
+- [Azure DB via Microsoft SQL Server](/docs/connect/databases/azure-mssql.md)
 - MySQL
 - PostgreSQL (version 9.3 or above recommended)
 - Presto
-- Snowflake
+- [Snowflake](/docs/connect/databases/snowflake.md)
 
 :::info
 Please note that while you can connect to PostgreSQL versions older than 9.3, we cannot guarantee full backward compatibility in those cases.
