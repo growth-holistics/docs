@@ -66,7 +66,8 @@ Custom table styles applied here will override any table theme styles defined in
 - **Text Wrap:** Wrap text in long-content cell. For optimal performance, we recommend keeping these options disabled.
     - **Wrap header text:** Wraps text in column headers.
     - **Wrap cell text:** Wraps text in data cells.
-- **Column Freeze:** Specify the number of columns to freeze from the left, including [hidden columns](/docs/charts/table#show--hide-columns), while excluding the Row Number column. 
+- **Column Freeze:** Specify the number of columns to freeze from the left, including [hidden columns](/docs/charts/table#show--hide-columns), while excluding the Row Number column.
+- **Single-cell display:** Choose how Holistics displays results that only contain a single cell. Select **Large** to show the value in a prominent, single-value layout, or **Normal** to keep the standard table layout.
 
 ### Conditional Formatting
 
