@@ -58,7 +58,7 @@ Custom table styles applied here will override any table theme styles defined in
 :::
 
 ### Configuration
-<img src="https://media.holistics.io/657065e5-Text-wrap---Table.png" width="30%" alt="Table configuration" />
+<img src="https://media.holistics.io/5a312627-table-config.png" width="30%" alt="Table configuration options: Pagination Size, Row Number, Text Wrap, Column Freeze, and Single-cell display." />
 
 
 - **Pagination Size:** Define the number of rows displayed per page in the table.
