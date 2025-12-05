@@ -8,12 +8,8 @@ toc_max_heading_level: 3
 
 # Default Dashboard Template
 
-:::info
-Default templates are now available for dashboards created in **Development**. Support for dashboards created in **Reporting** is to be supported.
-:::
-
 ## Introduction
-**Default dashboard templates** ensure every new [canvas dashboard](/docs/dashboards/index.md) in your organization starts with approved layouts, styling, and components. 
+**Default dashboard templates** ensure every new [canvas dashboard](/docs/dashboards/index.md) in your organization starts with approved layouts, styling, and components.
 
 <img alt="A new dashboard being created with the default template applied." src="https://media.holistics.io/51364798-Default-Dashboard-Template.png" />
 

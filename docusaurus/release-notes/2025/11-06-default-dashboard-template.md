@@ -17,8 +17,4 @@ This guarantees organizational consistency from the moment a user starts buildin
 
 For full details, check our public doc [here](/docs/dashboards/default-dashboard-template).
 
-## 📅 Release Timeline
-- **Phase 1: Dashboards in Development (Released)**: Default templates are now automatically applied to all new dashboards created in Development environment.
-- **Phase 2: Dashboards in Reporting (Coming soon)**: We're currently working on extending this feature to dashboards created in Reporting environment. Stay tuned for updates!
-
 We hope this feature gives you the governance and speed you need to scale dashboard creation confidently. We can't wait to hear what you think! :blush:
