@@ -1,11 +1,11 @@
 ---
 title: "Organization-level Context for AI"
 sidebar_label: "Organization-level Context"
-description: ""
-slug: "/docs/ai/context/organization-level-context"
+description: "Learn how to provide organization-level context to Holistics AI using the context.aml file to customize its behavior and improve response accuracy"
+slug: "/docs/ai/context/organization-level"
 ---
 
-When you go to **Development > settings > ai**, you will find a file `context.aml`. This file is a dedicated place to feed more context to AI at organization level. 
+When you go to **Development > settings > ai**, you will find a file `context.aml`. This file is a dedicated place to provide organization-level context to Holistics AI.
 
 Allow analysts to provide programmable repo/org-level context to AI:
 

@@ -38,7 +38,7 @@ Holistics AI uses the following sources for context. To improve the accuracy and
 
 ## Organization settings 
 
-When you go to Development > settings > ai, you will find a file `context.aml`. This file is a dedicated place to feed more context to AI at organization level. Refer to [Organization Level Context](/docs/ai/context/organization-level.md) for more details.
+When you go to **Development > settings > ai**, you will find a file `context.aml`. This file is a dedicated place to provide organization-level context to Holistics AI. Refer to [Organization Level Context](/docs/ai/context/organization-level) for more details.
 
 ## Other context sources
 
