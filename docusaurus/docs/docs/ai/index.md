@@ -26,11 +26,10 @@ Holistics AI allows you to:
 
 - [Ask AI in natural language](/docs/ai/ask-ai.md) - Type your question and receive a table or visualization plus a short answer. Inspect how results are formed with generated AQL/SQL. Go deeper with guided analysis and next steps (e.g. break down by product or segment to diagnose a drop).
 - [Streamline development workflow](/docs/ai/streamline-workflow.md) - Automate repetitive tasks like drafting commit messages or PR descriptions.
-- [Customize AI experience for your organization](/docs/ai/ai-context.md) - Feed domain context and role-based instructions so AI’s answers are more accurate and relevant to users.
+- [Customize AI experience for your organization](/docs/ai/context/organization-level.md) - Feed domain context and role-based instructions so AI’s answers are more accurate and relevant to users.
 - [Run AI queries](/docs/ai/run-ai-queries.md) - Use AI functions to analyze and enhance your data directly in your data warehouse.
 
 You can also use [MCP Server](/docs/ai/mcp-server.md) to connect Holistics AI with your own AI Agents (e.g., Claude Desktop, Cursor, Slack bot).
-
 
 ## Data security
 

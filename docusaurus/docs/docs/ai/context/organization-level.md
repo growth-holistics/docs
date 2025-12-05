@@ -1,9 +1,11 @@
 ---
-title: "Customize AI Experience"
-sidebar_label: "Customize AI Experience"
+title: "Organization-level Context for AI"
+sidebar_label: "Organization-level Context"
 description: ""
-slug: "/docs/ai/ai-context"
+slug: "/docs/ai/context/organization-level-context"
 ---
+
+When you go to **Development > settings > ai**, you will find a file `context.aml`. This file is a dedicated place to feed more context to AI at organization level. 
 
 Allow analysts to provide programmable repo/org-level context to AI:
 
