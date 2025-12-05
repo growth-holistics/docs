@@ -576,14 +576,22 @@ const sidebars = {
           items: [
             "docs/ai/ask-ai",
             "docs/ai/streamline-workflow",
-            "docs/ai/ai-context",
             "docs/ai/run-ai-queries",
+          ]
+        },
+        {
+          type: "category",
+          collapsible: true,
+          label: "Enrich Context for AI",
+          items: [
+            "docs/ai/context/context-sources",
+            "docs/ai/context/organization-level",
+            "docs/ai/context/best-practices",
           ]
         },
         "docs/ai/mcp-server",
         "docs/ai/ai-settings",
         "docs/ai/custom-ai-providers",
-        "docs/ai/best-practices",
         "docs/ai/architecture",
         "docs/ai/data-policy",
         "docs/ai/feature-roadmap",

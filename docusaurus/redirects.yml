@@ -1462,3 +1462,9 @@ redirects:
     dst: /docs/ai/run-ai-queries
   - src: /docs/ai/enrich-context
     dst: /docs/ai/best-practices
+
+  # Dec 5, 2025: Revamp docs about context for AI
+  - src: /docs/ai/ai-context
+    dst: /docs/ai/context/organization-level
+  - src: /docs/ai/best-practices
+    dst: /docs/ai/context/best-practices
