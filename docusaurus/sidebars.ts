@@ -1307,11 +1307,15 @@ const sidebars = {
             "as-code/reference/trailing_period",
           ],
         },
-        "as-code/reference/window-function",
         {
           type: "category",
+link: {
+            type: "doc",
+            id: "as-code/reference/window-function",
+          },
           label: "Window Functions",
           items: [
+"as-code/reference/window-function",
             "as-code/reference/rank",
             "as-code/reference/dense_rank",
             "as-code/reference/ntile",

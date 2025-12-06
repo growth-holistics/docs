@@ -1,5 +1,6 @@
 ---
 title: Window Functions Overview
+sidebar_label: 'Overview'
 description: >
   AQL Window Functions provide ways to do secondary calculations like navigating
   (previous, next), ranking, or aggregating (sum, avg, etc.) across a subset of
