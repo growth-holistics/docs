@@ -1,8 +1,8 @@
 ---
-slug: upcoming-search-improvements
+slug: 2025-12-05-search-improvements
 title: "Search by Item Descriptions and Show Recently Opened Items"
 description: "Upcoming search updates include expanded matching against item descriptions and quick access to recently opened items."
-date: 2025-10-31
+date: 2025-12-05
 ---
 
 # 🔎 Search Improvements: Search by Item Descriptions and Show Recently Opened Items
@@ -17,5 +17,3 @@ We are excited to share our upcoming Search updates this month that will signifi
 
 For more information, you can check our public doc [here](/docs/find-organize/search-and-bookmark#search).
 
-## ⏰ Timeline
-We expect to release this feature in November 2025.
