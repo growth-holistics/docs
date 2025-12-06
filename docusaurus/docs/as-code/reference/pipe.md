@@ -3,65 +3,74 @@ title: 'Pipe Operator (|)'
 description: 'AQL Syntax: chain expressions together'
 ---
 
-:::tip Knowledge Checkpoint
-This documentation assumes you are familiar with the following concepts:
-- [Expressions](/as-code/reference/expression)
-:::
+## Introduction
 
-## Definition
+The Pipe Operator (`|`) in AQL is a syntactic construct designed to make query logic more readable and composable. It allows you to chain expressions and function calls sequentially.
 
-Pipe operator (`|`) in AQL is a syntactic construct that allows for a more readable and intuitive way to chain expressions/function calls. The below 2 are equivalent:
+Functionally, the operator takes the expression on the left and passes it as the first argument into the function on the right.
+
+**Basic Syntax:** The below 2 are equivalent
 ```aml
-users | avg(users.age)
-avg(users, users.age)
+// Pipe syntax (preferred)
+users | avg(users.age) 
+
+// Standard syntax
+avg(users, users.age) 
 ```
 
-The part before the pipe is fed into the function behind the pipe as the first argument. 
+## Why use pipe?
 
-Unlike SQL, where the whole query requires to be a fixed pattern (select...from...where...group by...), AQL allows a query to be broken down into smaller components joined by the "pipe operator". This syntax allows for a more natural way to map user's mental model to the resulting query.
+Unlike SQL, which enforces a rigid declarative pattern (`SELECT .. FROM .. WHERE .. GROUP BY ..`), AQL is composable. Inspired by functional programming, the pipe operator allows you to break a complex query into smaller components and compose them together. This results in code that:
+
+* Matches your mental model: You read the query from left to right, following the flow of data.
+* Improves maintainability: Steps are decoupled and easier to debug.
 
 
-## Syntax
+## Technical syntax
 
 ```aml
-expression | function_call(arg1, arg2) // pipe syntax
-function_call(expression, arg1, arg2) // non-pipe syntax
+// Pipe syntax
+expression | function_call(arg2, arg3) 
+
+// Equivalent to
+function_call(expression, arg2, arg3)
 ```
 
 ## Example
 
-Suppose we have a dataset with the following setup:
+Let's calculate the **Total Sales for Singapore** using a standard E-commerce dataset.
 
 ```aml
-Dataset ecommerce {
-  models: [orders]
-}
 Model orders {
   dimension country {}
   dimension total_value {}
 }
+Dataset ecommerce {
+  models: [orders]
+}
 ```
 
-And we want to calculate the **total sales of Singapore.** We will use the two functions, `filter()` and `sum()`
+We need to perform two specific operations:
+- [filter()](/as-code/reference/filter): To isolate orders from Singapore.
+- [sum()](/as-code/reference/aggregator-functions#sum): To calculate the total value of those specific orders.
 
 ```aml
 filter(table_expr, filter condition) // -> Table
 sum(table_expr, field_ref) // -> Number
 ```
 
-These two functions accept a `Table` as their first argument.
-
-We then write a pipeline to calculate the number above:
+By using the pipe operator, we can chain these operations to create a clear data pipeline:
 
 ```aml
 orders | filter(orders.country = 'Singapore') | sum(orders.total_value)
 ```
 
-- Model `orders` is passed into `filter()`’s first argument. `filter()` apply the condition on it, and produce a new Table (let’s call it `filtered_orders`)
+- Model `orders` is passed into `filter()`’s first argument. `filter()` apply the condition on it, and produce a new Table (let's call it `filtered_orders`)
 - Table  `filtered_orders` is then piped into `sum()`'s first argument, and the function produces the final result.
 
-The above pipe version is easier to read than the non-pipe version:
+In comparison, without the pipe operator, the code must be written "inside-out," which is significantly harder to read:
 
 ```aml
+// Non-pipe version (Harder to read)
 sum(filter(orders, orders.country = 'Singapore'), orders.total_value)
 ```
