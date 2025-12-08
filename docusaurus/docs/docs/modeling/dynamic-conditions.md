@@ -99,7 +99,7 @@ Dataset ecom_transactions {
 
 In your visualization, add an [AQL Condition](/as-code/reference/aql-condition) that references the parameter. This filter applies to the entire explore, affecting all dimensions and metrics.
 
-![](https://cdn.holistics.io/product/modeling-aql-condition-location-20241211-486.png)
+<img alt="UI showing where to add an AQL Condition in the visualization section" src="https://cdn.holistics.io/product/modeling-aql-condition-location-20241211-486.png" />
 
 ```aml
 // AQL Condition in the visualization's filter section
