@@ -85,11 +85,6 @@ If:
 
 ## Known Limitations
 
-<!-- TODO: Check accuracy of this thing -->
-
 Holistics supports most standard SQL features in ClickHouse, with the following exceptions:
 
-- **Running Total:** This analytic function currently has limited support on ClickHouse.
-- **Nested Data Types:** Deeply nested JSON or Array structures may require flattening via SQL models before visualization.
-
-For a full list of supported features, please refer to our [Database-specific Limitations page](/docs/connect/faqs/clickhouse-limitations).
+- **Nested Data Types:** Deeply nested JSON or Array structures may require flattening via query models before visualization.

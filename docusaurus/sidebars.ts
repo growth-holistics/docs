@@ -583,14 +583,22 @@ const sidebars = {
           items: [
             "docs/ai/ask-ai",
             "docs/ai/streamline-workflow",
-            "docs/ai/ai-context",
             "docs/ai/run-ai-queries",
+          ]
+        },
+        {
+          type: "category",
+          collapsible: true,
+          label: "Enrich Context for AI",
+          items: [
+            "docs/ai/context/context-sources",
+            "docs/ai/context/organization-level",
+            "docs/ai/context/best-practices",
           ]
         },
         "docs/ai/mcp-server",
         "docs/ai/ai-settings",
         "docs/ai/custom-ai-providers",
-        "docs/ai/best-practices",
         "docs/ai/architecture",
         "docs/ai/data-policy",
         "docs/ai/feature-roadmap",
@@ -1306,11 +1314,15 @@ const sidebars = {
             "as-code/reference/trailing_period",
           ],
         },
-        "as-code/reference/window-function",
         {
           type: "category",
+link: {
+            type: "doc",
+            id: "as-code/reference/window-function",
+          },
           label: "Window Functions",
           items: [
+"as-code/reference/window-function",
             "as-code/reference/rank",
             "as-code/reference/dense_rank",
             "as-code/reference/ntile",
