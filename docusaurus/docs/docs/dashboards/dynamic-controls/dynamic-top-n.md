@@ -119,7 +119,7 @@ The `top()` function here:
 
 ### Step 4: Create Dashboard Filter
 
-![](https://media.holistics.io/686c742f-top-n-dashboard-filter.png)
+<img alt="Dashboard filter control for Top N value" src="https://media.holistics.io/686c742f-top-n-dashboard-filter.png" />
 
 1. Add a dashboard filter linked to `param_model.number_param`
 2. Users can now dynamically change how many top buyers are displayed
