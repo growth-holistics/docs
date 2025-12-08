@@ -240,18 +240,7 @@ const sidebars = {
             },
             
             { type: "doc", id: "docs/model-fields", label: "Dimensions & Measures" },
-            {
-              type: "category",
-              label: "Parameter Fields",
-              link: { type: "doc", id: "docs/modeling/param-fields" },
-              items: [
-                { type: "doc", id: "docs/modeling/param-fields", label: "Parameter Fields" },
-                { type: "doc", id: "docs/modeling/query-parameters", label: "Dynamic Query Models" },
-                { type: "doc", id: "docs/modeling/dynamic-dimensions", label: "Dynamic Dimensions Selection" },
-                { type: "doc", id: "docs/modeling/dynamic-measures", label: "Dynamic Metrics Selection" },
-                { type: "doc", id: "docs/modeling/dynamic-conditions", label: "Dynamic Explore Conditions" },
-              ]
-            },
+            { type: "doc", id: "docs/modeling/param-fields", label: "Parameter Fields" },
             { type: "doc", id: "docs/data-types", label: "Data Types" },
           ],
         },
@@ -446,6 +435,24 @@ const sidebars = {
             // TODO: Add Date Drill controls here
             "docs/dashboards/pop-controls",
             "docs/dashboards/date-drill-controls",
+            {
+              type: "category",
+              label: "Dynamic Controls",
+              items: [
+                { type: "doc", id: "docs/modeling/dynamic-dimensions", label: "Dynamic Dimensions Selection" },
+                { type: "doc", id: "docs/modeling/dynamic-measures", label: "Dynamic Metrics Selection" },
+                {
+                  type: "category",
+                  label: "Dynamic Conditions",
+                  items: [
+                    { type: "doc", id: "docs/modeling/dynamic-conditions", label: "In Visualization Block" },
+                    { type: "doc", id: "docs/dashboards/dynamic-controls/dynamic-metric-condition", label: "In Metric Definition" },
+                    { type: "doc", id: "docs/modeling/query-parameters", label: "In Query Model" },
+                  ],
+                },
+                { type: "doc", id: "docs/dashboards/dynamic-controls/dynamic-top-n", label: "Dynamic Top N" },
+              ],
+            },
             {
               type: "category",
               label: "Reused Blocks",
