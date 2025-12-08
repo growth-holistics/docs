@@ -2,6 +2,7 @@
 title: "Dynamic Conditions in Metric Definition"
 description: "Learn how to create metrics with dynamic filtering conditions using the where() function"
 sidebar_label: "In Metric Definition"
+slug: "/docs/dashboards/dynamic-controls/dynamic-metric-condition"
 ---
 
 :::tip knowledge checkpoint
