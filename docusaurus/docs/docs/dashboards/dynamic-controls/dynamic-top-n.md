@@ -1,6 +1,7 @@
 ---
 title: "Dynamic Top N"
 description: "Learn how to create dynamic Top N filtering that adapts based on user input"
+slug: "/docs/dashboards/dynamic-controls/dynamic-top-n"
 ---
 
 :::tip knowledge checkpoint
