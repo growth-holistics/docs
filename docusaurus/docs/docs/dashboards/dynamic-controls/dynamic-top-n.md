@@ -88,7 +88,7 @@ Dataset ecommerce {
 
 In your visualization, use the [AQL Condition](/as-code/reference/aql-condition) to filter results to only show the top N users based on total orders.
 
-![](https://media.holistics.io/8e9db0b3-aql-condition-topn-dynamic.png)
+<img alt="AQL Condition UI showing a dynamic Top N filter using a parameter" src="https://media.holistics.io/8e9db0b3-aql-condition-topn-dynamic.png" />
 
 ```aml
 explore {
