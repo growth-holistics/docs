@@ -450,7 +450,6 @@ const sidebars = {
                     { type: "doc", id: "docs/modeling/query-parameters", label: "In Query Model" },
                   ],
                 },
-                { type: "doc", id: "docs/dashboards/dynamic-controls/dynamic-top-n", label: "Dynamic Top N" },
               ],
             },
             {
