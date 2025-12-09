@@ -129,7 +129,7 @@ buyers.buyer_gender in [param_model.gender_param]
 
 ## See Also
 
-- [Dynamic Metric Condition](/docs/dashboards/dynamic-controls/dynamic-metric-condition) - For filtering inside metric definitions
+- [Dynamic Metric Definition](/docs/modeling/dynamic-metric-definition) - For filtering inside metric definitions
 - [Dynamic Query Model](/docs/query-parameters) - For filtering at the SQL level
 - [AQL Condition Reference](/as-code/reference/aql-condition)
 - [Parameter Fields](/docs/modeling/param-fields)
