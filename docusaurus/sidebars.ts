@@ -441,14 +441,8 @@ const sidebars = {
               items: [
                 { type: "doc", id: "docs/modeling/dynamic-dimensions", label: "Dynamic Dimensions Selection" },
                 { type: "doc", id: "docs/modeling/dynamic-measures", label: "Dynamic Metrics Selection" },
-                {
-                  type: "category",
-                  label: "Dynamic Conditions",
-                  items: [
-                    { type: "doc", id: "docs/modeling/dynamic-conditions", label: "In Visualization Block" },
-                    { type: "doc", id: "docs/dashboards/dynamic-controls/dynamic-metric-condition", label: "In Metric Definition" },
-                  ],
-                },
+                { type: "doc", id: "docs/modeling/dynamic-conditions", label: "Dynamic Conditions in Visualization Block" },
+                { type: "doc", id: "docs/dashboards/dynamic-controls/dynamic-metric-condition", label: "Dynamic Metrics Definition" },
                 { type: "doc", id: "docs/modeling/query-parameters", label: "Dynamic Query Model" },
               ],
             },

@@ -1,7 +1,7 @@
 ---
-title: "Dynamic Conditions in Metric Definition"
+title: "Dynamic Metric Definition"
 description: "Learn how to create metrics with dynamic filtering conditions using the where() function"
-sidebar_label: "In Metric Definition"
+sidebar_label: "Dynamic Metric Definition"
 slug: "/docs/dashboards/dynamic-controls/dynamic-metric-condition"
 ---
 
@@ -16,12 +16,12 @@ A grasp of these concepts will help you understand this documentation better:
 
 Dynamic metric conditions allow you to apply flexible filtering **inside individual metric definitions** using the `where()` function. By combining parameter fields with metric definitions, users can control the filtering logic of the specific metric calculations.
 
+## Use Case: Filter Revenue by Merchant
+
 :::info When to use this vs. Dynamic Explore Conditions
 - **Dynamic Metric Condition** (this page): Filters applied inside metric definitions using `where()` - affects only that specific metric
 - **[Dynamic Explore Conditions](/docs/modeling/dynamic-conditions)**: Filters applied in the visualization's filter/condition section - affects all metrics in the explore
 :::
-
-## Use Case: Revenue by Merchant
 
 Suppose you want to let users filter revenue by different merchants using a single metric.
 

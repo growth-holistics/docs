@@ -1,7 +1,7 @@
 ---
 title: "Dynamic Conditions in Visualization Block"
 description: "Learn how to create dynamic filter conditions at the explore level using parameter fields"
-sidebar_label: "In Visualization Block"
+sidebar_label: "Dynamic Conditions"
 ---
 
 :::tip knowledge checkpoint
@@ -25,11 +25,6 @@ buyers.buyer_gender == {user_input} and sellers.seller_gender == {user_input}
 ```
 
 This allows you to build interactive dashboards where filters apply to all metrics in the explore, without hardcoding values.
-
-:::info When to use this vs. Dynamic Metric Condition
-- **Dynamic Explore Conditions** (this page): Filters applied in the visualization's filter/condition section - affects all metrics in the explore
-- **[Dynamic Metric Condition](/docs/dashboards/dynamic-controls/dynamic-metric-condition)**: Filters applied inside individual metric definitions using `where()` - affects only that specific metric
-:::
 
 ## Use Case: Filter Multiple Models with the Same Condition
 
