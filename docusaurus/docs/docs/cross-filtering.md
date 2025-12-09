@@ -6,7 +6,7 @@ slug: /docs/cross-filtering
 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
-- [Dashboard](/docs/dashboards)
+- [Canvas dashboard](/docs/dashboards)
 - [Dashboard Filter](/docs/filters/index.md)
 :::
 
@@ -20,14 +20,11 @@ For example, you can click on the slice **Philippines** in `Revenue Distribution
 
 ## How to use cross-filtering
 
-### Enable cross-filtering for each dashboard
+### Configure cross-filtering
 
-You can enable/disable Cross-filtering for each individual dashboard.
+Cross-filtering is enabled by default for Canvas dashboards.
 
-- Go to Dashboard Preferences -> Cross-filtering and switch the toggle to ON.
-- Refresh the dashboard for the change to take effect.
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/v3/cross-filtering/cross-filtering-enable.png" width="892" height="566" />
+Builders can disable any visualization blocks that they don’t want to participate in cross-filtering by going to **Block Preferences** → **Cross-filtering** and turning off the option.
 
 Please note that since Cross-filtering is still in beta, dashboards with more widgets may have higher loading time.
 
