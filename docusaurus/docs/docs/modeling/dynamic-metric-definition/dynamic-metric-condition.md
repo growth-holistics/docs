@@ -1,29 +1,28 @@
 ---
-title: "Dynamic Metric Definition"
-description: "Learn how to create metrics with dynamic filtering conditions using the where() function"
-sidebar_label: "Dynamic Metric Definition"
-slug: "/docs/modeling/dynamic-metric-definition"
+title: "Dynamic Metric Conditions"
+description: "Learn how to apply flexible filtering inside metric definitions using the where() function"
+sidebar_label: "Dynamic Metric Conditions"
+slug: "/docs/modeling/dynamic-metric-definition/dynamic-metric-condition"
 ---
 
 :::tip knowledge checkpoint
 A grasp of these concepts will help you understand this documentation better:
 - [Parameter Fields](/docs/modeling/param-fields)
-- [AQL Expression](/as-code/reference/expression)
 - [Where Function](/as-code/reference/where)
 :::
 
 ## Introduction
 
-Dynamic metric conditions allow you to apply flexible filtering **inside individual metric definitions** using the `where()` function. By combining parameter fields with metric definitions, users can control the filtering logic of the specific metric calculations.
-
-## Use Case: Filter Revenue by Merchant
+Dynamic metric conditions allow you to apply flexible filtering **inside individual metric definitions** using the `where()` function. This lets users control which data a specific metric includes, without affecting other metrics in the same explore.
 
 :::info When to use this vs. Dynamic Explore Conditions
 - **Dynamic Metric Condition** (this page): Filters applied inside metric definitions using `where()` - affects only that specific metric
 - **[Dynamic Explore Conditions](/docs/modeling/dynamic-conditions)**: Filters applied in the visualization's filter/condition section - affects all metrics in the explore
 :::
 
-Suppose you want to let users filter revenue by different merchants using a single metric.
+## Example: Filter Revenue by Merchant
+
+Suppose you want to let users filter revenue by different merchants using a single metric, while keeping other metrics (like total orders) unaffected.
 
 **Pre-requisite:** This example assumes you already have a `merchants` model with a `name` dimension and an `orders` model with a `total_revenue` measure.
 
@@ -70,7 +69,7 @@ Model param_model {
 
 ### Step 2: Add Parameter Model to Your Dataset
 
-Include the parameter model in your dataset and define metrics
+Include the parameter model in your dataset and define metrics.
 
 **When your AQL expects a single value**, use the `first()` function to extract only the first value:
 
@@ -167,5 +166,4 @@ Dataset ecommerce {
 
 - [Dynamic Explore Conditions](/docs/modeling/dynamic-conditions) - For filtering at the explore level
 - [Dynamic Query Model](/docs/query-parameters) - For filtering at the SQL level
-- [Dynamic Metrics Selection](/docs/modeling/dynamic-measures)
 - [Where Function Reference](/as-code/reference/where)
