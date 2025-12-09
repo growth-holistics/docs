@@ -447,9 +447,9 @@ const sidebars = {
                   items: [
                     { type: "doc", id: "docs/modeling/dynamic-conditions", label: "In Visualization Block" },
                     { type: "doc", id: "docs/dashboards/dynamic-controls/dynamic-metric-condition", label: "In Metric Definition" },
-                    { type: "doc", id: "docs/modeling/query-parameters", label: "In Query Model" },
                   ],
                 },
+                { type: "doc", id: "docs/modeling/query-parameters", label: "Dynamic Query Model" },
               ],
             },
             {
