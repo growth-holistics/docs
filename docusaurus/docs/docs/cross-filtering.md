@@ -24,7 +24,7 @@ For example, you can click on the slice **Philippines** in `Revenue Distribution
 
 Cross-filtering is enabled by default for [Canvas dashboards](/docs/dashboards).
 
-You can disable any visualization blocks that they don’t want to participate in cross-filtering by going to **Block Preferences** → **Cross-filtering** and turning off the option.
+You can disable any visualization blocks that you don’t want to participate in cross-filtering by going to **Block Preferences** → **Cross-filtering** and turning off the option.
 <img alt="" title="" src="https://media.holistics.io/495dec79-cross-filtering-setup.png" width="892" height="566" />
 
 ### Apply cross-filtering
