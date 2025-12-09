@@ -444,7 +444,7 @@ const sidebars = {
                 { type: "doc", id: "docs/modeling/dynamic-conditions", label: "Dynamic Conditions in Visualization Block" },
                 {
                   type: "category",
-                  label: "Dynamic Metrics Definition",
+                  label: "Dynamic Metric",
                   link: { type: "doc", id: "docs/modeling/dynamic-metric-definition/index" },
                   items: [
                     { type: "doc", id: "docs/modeling/dynamic-metric-definition/index", label: "Dynamic Metrics Definition" },

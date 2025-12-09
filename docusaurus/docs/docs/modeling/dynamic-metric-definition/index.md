@@ -1,7 +1,7 @@
 ---
-title: "Dynamic Metric Definition"
+title: "Dynamic Metric"
 description: "Learn how to create metrics that respond to user inputs from dashboard filters"
-sidebar_label: "Dynamic Metric Definition"
+sidebar_label: "Dynamic Metric"
 slug: "/docs/modeling/dynamic-metric-definition"
 ---
 
@@ -19,10 +19,10 @@ Dynamic metric definitions allow you to create metrics that respond to user inpu
 
 | Use Case | Description | When to Use |
 |----------|-------------|-------------|
-| [Dynamic Metric Conditions](/docs/modeling/dynamic-metric-definition/dynamic-metric-condition) | Apply flexible filtering inside metric definitions using `where()` | Filter a specific metric without affecting others in the same explore |
-| [Dynamic Currency Conversion](/docs/modeling/dynamic-metric-definition/dynamic-currency-conversion) | Switch calculation logic based on user selection | Let users view metrics in different currencies |
-| [What-If Analysis](/docs/modeling/dynamic-metric-definition/what-if-analysis) | Use numeric inputs to model scenarios | Forecasting, budget planning, sensitivity analysis |
-| [Dynamic Top N](/docs/modeling/dynamic-metric-definition/dynamic-top-n) | Let users control ranking limits | Show top N products, customers, etc. |
+| [Dynamic Metric Conditions](/docs/modeling/dynamic-metric-definition/dynamic-metric-condition) | Filter a specific metric based on user selection (e.g., revenue for selected merchants only) | Compare a filtered metric against overall totals in the same chart |
+| [Dynamic Currency Conversion](/docs/modeling/dynamic-metric-definition/dynamic-currency-conversion) | Display monetary values in user-selected currencies (USD, MYR, SGD, etc.) | International teams need to view reports in their local currency |
+| [What-If Analysis](/docs/modeling/dynamic-metric-definition/what-if-analysis) | Let users input values for projections (e.g., "What if we grow 15%?") | Budget planning, forecasting, scenario comparison |
+| [Dynamic Top N](/docs/modeling/dynamic-metric-definition/dynamic-top-n) | Let users choose how many top/bottom items to show (e.g., Top 5 vs Top 10 customers) | Leaderboards, performance rankings, focusing on key performers |
 
 ## How It Works
 
