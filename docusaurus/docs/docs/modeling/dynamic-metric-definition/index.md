@@ -19,9 +19,9 @@ Dynamic metric definitions allow you to create metrics that respond to user inpu
 
 | Use Case | Description | When to Use |
 |----------|-------------|-------------|
-| [Dynamic Metric Conditions](./dynamic-metric-condition) | Apply flexible filtering inside metric definitions using `where()` | Filter a specific metric without affecting others in the same explore |
-| [Dynamic Currency Conversion](./dynamic-currency-conversion) | Switch calculation logic based on user selection | Let users view metrics in different currencies |
-| [What-If Analysis](./what-if-analysis) | Use numeric inputs to model scenarios | Forecasting, budget planning, sensitivity analysis |
+| [Dynamic Metric Conditions](/docs/modeling/dynamic-metric-definition/dynamic-metric-condition) | Apply flexible filtering inside metric definitions using `where()` | Filter a specific metric without affecting others in the same explore |
+| [Dynamic Currency Conversion](/docs/modeling/dynamic-metric-definition/dynamic-currency-conversion) | Switch calculation logic based on user selection | Let users view metrics in different currencies |
+| [What-If Analysis](/docs/modeling/dynamic-metric-definition/what-if-analysis) | Use numeric inputs to model scenarios | Forecasting, budget planning, sensitivity analysis |
 | [Dynamic Top N](/docs/modeling/dynamic-metric-definition/dynamic-top-n) | Let users control ranking limits | Show top N products, customers, etc. |
 
 ## How It Works

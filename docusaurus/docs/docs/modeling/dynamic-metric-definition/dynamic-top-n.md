@@ -3,7 +3,6 @@ title: "Dynamic Top N"
 description: "Learn how to let users control ranking limits in metrics"
 sidebar_label: "Dynamic Top N"
 slug: "/docs/modeling/dynamic-metric-definition/dynamic-top-n"
-draft: true
 ---
 
 :::tip knowledge checkpoint
