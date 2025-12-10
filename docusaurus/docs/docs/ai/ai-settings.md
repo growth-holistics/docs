@@ -13,5 +13,5 @@ At the Settings screen, navigate to **AI Settings**.
 
 On this page, you can control workspace-level settings:
 * Enable/disable **AI entirely**
-* Enable/disable specific **data provided to AI**
+* Enable/disable specific **data provided to AI**. [Learn more](/docs/ai/data-policy)
 * Enable/disable specific **AI features**

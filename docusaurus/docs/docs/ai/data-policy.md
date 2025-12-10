@@ -6,7 +6,7 @@ slug: "/docs/ai/data-policy"
 ---
 
 ## Data settings
-You can manage data sharing under **Settings -> AI Settings -> Data Provided To AI**.
+You can manage data sharing under [**Settings -> AI Settings**](/docs/ai/ai-settings) **-> Data Provided To AI**.
 
 ## Data provided to Holistics AI
 
