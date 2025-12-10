@@ -28,8 +28,6 @@ This feature is not available to users accessing visualizations via shareable li
 
 To customize the underlying views or disable the feature, you must have either the Analyst or Admin role.
 
-If you want to have this feature enabled for your [Embed Portal](/docs/embedded-analytics/embed-portal), please reach out to us.
-
 ## Customize the underlying views
 
 When viewing underlying data, the default table shown may not always be relevant to users' needs. Holistics enables you to ​​**customize different views of the underlying data​​.**
