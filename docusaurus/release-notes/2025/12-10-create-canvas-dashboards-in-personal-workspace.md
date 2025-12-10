@@ -7,7 +7,7 @@ date: 2025-12-10
 
 # 📊 Create Canvas Dashboards in Personal Workspaces
 
-We are thrilled to announce that you are now **able to save Canvas Dashboards directly to your personal workspace**!
+We are thrilled to announce that you can now **save Canvas Dashboards directly to your personal workspace**!
 
 <VideoPlayer src="https://media.holistics.io/23ad9661-Canvas-dashboard-in-Personal-Workspace.mp4" title="Creating Canvas dashboard in Personal workspace" muted />
 
