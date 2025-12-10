@@ -4,6 +4,10 @@ id: cohort-retention
 description: "This documentation contains information on what cohort retention visualization is, when should cohort retention be used, and how to create a cohort retention heatmap in Holistics"
 
 ---
+:::info
+For more advanced and flexible options with additional styling capabilities, refer to the [AQL Cohort Retention guide](/as-code/guides/aql-cohort-retention).
+:::
+
 **Cohort Retention** is an important measurement that reflects a business's health. Retention metric is often analyzed across groups of customers that share some common properties, hence the name **Cohort Retention Analysis.**
 
 Cohort Retention Analysis is a powerful technique that every business owner should know. For more details, please check our dedicated guide on [Build Cohort Retention Chart using Holistics](/guides/cohort-retention-report).
