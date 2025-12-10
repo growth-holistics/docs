@@ -16,7 +16,7 @@ A grasp of these concepts will help you understand this documentation better:
 Dynamic currency conversion allows users to view revenue and other monetary metrics in their preferred currency. Instead of creating separate metrics for each currency, you can use parameter fields to let users switch currencies on-the-fly from a dashboard filter.
 
 <figure class='video-container'>
-  <iframe width="560" height="315" src="https://www.youtube.com/embed/PWJWTf9nujo?si=IJ46VZjPImS91Bbz&autoplay=1&mute=1&loop=1&playlist=PWJWTf9nujo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/XpKeox-WUmk?si=A07c9HXFO1ku7iMm&autoplay=1&mute=1&loop=1&playlist=XpKeox-WUmk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </figure>
 
 ## Example: Multi-Currency Revenue Display
