@@ -74,6 +74,7 @@ Dataset ecommerce {
       when: 'VND' in currency_param.currency, then: gmv * 25450,
       when: 'AUD' in currency_param.currency, then: gmv * 1.57
     ) ;;
+    // the above conversion rate might be adjusted in the future
   }
   //highlight-end
 }
