@@ -5,7 +5,7 @@ description: "Admins will gain direct access and full control over any user's pe
 date: 2025-10-29
 ---
 
-# ⚙️ Direct Admin control over personal workspaces
+# ⚙️ Direct Admin Control over Personal Workspaces
 We're excited to announce a major upgrade to operational governance. Soon, **Admins will have direct access and full control over any user's personal workspace content**, eliminating the need for mandatory impersonation.
 
 <VideoPlayer src="https://media.holistics.io/a12e372f-Direct-Admin-control-over-Personal-workspaces.mp4" title="Direct Admin control over Personal workspaces" muted />
