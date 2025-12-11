@@ -21,6 +21,8 @@ Data Subscription lets your embed users schedule automatic email delivery of das
 - Keep users connected to your platform
 - Reduce "can you send me the report" requests
 
+TODO: add a demo video here
+
 ## Embed User Experience
 
 Once you enable Data Subscription, your embed users can create and manage their own email schedules directly from dashboards.
@@ -72,7 +74,7 @@ const embed_payload = {
 | `settings.allow_data_subscribe` | boolean | Enables the subscription feature | ✅ |
 | `settings.allow_raw_data_export` | boolean | Allows raw data formats (CSV, Excel) | Optional |
 
-## How User Data is Persisted
+## How Embed User Data is Persisted
 
 To execute data subscriptions on schedule, Holistics persists embed user information from your embed payload. This ensures subscriptions can run correctly even when the user is not actively using your application.
 
