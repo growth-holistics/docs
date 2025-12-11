@@ -1,13 +1,13 @@
 ---
 slug: 2025-12-05-search-improvements
 title: "Search by Item Descriptions and Show Recently Opened Items"
-description: "Upcoming search updates include expanded matching against item descriptions and quick access to recently opened items."
+description: "Search now matches item descriptions and highlights your recently opened items for faster access."
 date: 2025-12-05
 ---
 
 # 🔎 Search Improvements: Search by Item Descriptions and Show Recently Opened Items
 
-We are excited to share our upcoming Search updates this month that will significantly improve how you find and access content. The focus is on **better results** and **faster recall** of your recently used items.
+Our latest Search updates are now live to help you find and access content faster, focusing on **better results** and **faster recall** of your recently used items.
 
 <VideoPlayer src="https://media.holistics.io/990f10b0-Search-improvements.mp4" title="Search by Item descriptions and Show Recently opened items" muted />
 
