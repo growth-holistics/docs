@@ -1,7 +1,7 @@
 ---
 title: "Embed Portal - Data Subscription"
-sidebar_label: "Data Subscription"
-description: "Enable your embed users to schedule and receive dashboard data via email with Data Subscription"
+sidebar_label: "Email Schedules"
+description: "Enable your embed users to schedule and receive dashboard data via email"
 ---
 
 :::warning UNDER DEVELOPMENT
@@ -71,6 +71,25 @@ const embed_payload = {
 | `settings.allow_dashboard_export` | boolean | Enables dashboard export functionality | ✅ |
 | `settings.allow_data_subscribe` | boolean | Enables the subscription feature | ✅ |
 | `settings.allow_raw_data_export` | boolean | Allows raw data formats (CSV, Excel) | Optional |
+
+## How User Data is Persisted
+
+To execute data subscriptions on schedule, Holistics persists embed user information from your embed payload. This ensures subscriptions can run correctly even when the user is not actively using your application.
+
+### What Gets Persisted
+
+When an embed user opens your application, Holistics extracts and stores the following information:
+
+- **User identity**: `embed_user_id` and `embed_org_id`
+- **User attributes**: Values used for [row-level permissions](/docs/embedded-analytics/embed-portal/permission-settings) (e.g., `region`, `company_id`)
+- **Permissions**: Workspace roles and access settings (see [Identity and Workspace Settings](/docs/embedded-analytics/embed-portal/identity-workspace-settings))
+- **Settings**: Export permissions and subscription settings
+
+### How Updates Work
+
+User information is updated each time the embed user accesses your application. The user is identified by the combination of `embed_org_id` + `embed_user_id`. Any changes to user attributes or settings in your embed payload will be persisted and used for future subscription executions.
+
+For more details on how embed users are identified, see [Identity and Workspace Settings](/docs/embedded-analytics/embed-portal/identity-workspace-settings).
 
 ## Admin Guide: Managing Subscriptions
 
