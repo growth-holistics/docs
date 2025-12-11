@@ -25,45 +25,52 @@ Data Subscription lets your embed users schedule automatic email delivery of das
 
 Once you enable Data Subscription, your embed users can create and manage their own email schedules directly from dashboards.
 
+:::info Demo
+The final UI may differ from what is shown in these videos.
+:::
+
 ### Creating a Data Subscription
 
 Users can set up scheduled email delivery by clicking the subscribe icon on any dashboard. They can choose the frequency, format, and apply filters to customize what data they receive.
 
-<!-- TODO: Add GIF showing the create subscription flow -->
-<!-- <img src="https://media.holistics.io/xxx-create-data-subscription.gif" alt="Creating a data subscription" /> -->
+<VideoPlayer width="1698" height="1198" src="https://media.holistics.io/47471202-embed-data-subscription-user-subscribes.mp4" />
 
 ### Managing Data Subscriptions
 
 Users can view, edit, pause, or delete their subscriptions at any time from the subscription management panel.
 
-<!-- TODO: Add GIF showing the manage subscription flow -->
-<!-- <img src="https://media.holistics.io/xxx-manage-data-subscription.gif" alt="Managing data subscriptions" /> -->
+<VideoPlayer src="https://media.holistics.io/54b3ba25-embed-data-subscription-manage.mp4" />
 
-## How to Setup Data Subscription in Embed Portal
+## How to Set Up Data Subscription in Embed Portal
 
-To enable Data Subscription, configure your embed payload with the required parameters:
+To enable Data Subscription, add the highlighted parameters to your embed payload:
 
 ```javascript
 const embed_payload = {
+  // your embed portal information
   object_type: 'EmbedPortal',
   object_name: 'your_portal_name',
+  //highlight-start
   embed_user_id: 'user_123',
-  embed_user_email: 'user@example.com',  // Required: where to send emails
+  embed_org_id: 'org_123',
+  embed_user_email: 'user@example.com',
   settings: {
-    allow_dashboard_export: true,         // Required: enables export functionality
-    allow_data_subscribe: true,           // Enables subscription feature
-    allow_raw_data_export: true,          // Optional: allows CSV/Excel formats
+    allow_dashboard_export: true,
+    allow_data_subscribe: true,
+    allow_raw_data_export: true,          // Optional
   }
+  //highlight-end
 }
 ```
 
 | Parameter | Type | Description | Required |
 |-----------|------|-------------|----------|
-| `embed_user_id` | string | Unique identifier for the user | ✅ |
-| `embed_user_email` | string | Email address for delivery | ✅ |
-| `settings.allow_dashboard_export` | boolean | Enables dashboard export | ✅ |
-| `settings.allow_data_subscribe` | boolean | Enables subscription feature | ✅ |
-| `settings.allow_raw_data_export` | boolean | Allows CSV/Excel formats | Optional |
+| `embed_user_id` | string | Unique identifier for the embed user | ✅ |
+| `embed_org_id` | string | Unique identifier for the embed user's organization | Optional |
+| `embed_user_email` | string | Email address where subscriptions will be delivered | ✅ |
+| `settings.allow_dashboard_export` | boolean | Enables dashboard export functionality | ✅ |
+| `settings.allow_data_subscribe` | boolean | Enables the subscription feature | ✅ |
+| `settings.allow_raw_data_export` | boolean | Allows raw data formats (CSV, Excel) | Optional |
 
 ## Admin Guide: Managing Subscriptions
 
