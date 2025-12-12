@@ -91,5 +91,4 @@ Users can now switch between currencies, and the revenue metric will automatical
 ## See Also
 
 - [Dynamic Metric Conditions](./dynamic-metric-condition) - For filtering metrics
-- [What-If Analysis](./what-if-analysis) - For scenario modeling with numeric inputs
 - [Parameter Fields](/docs/modeling/param-fields)

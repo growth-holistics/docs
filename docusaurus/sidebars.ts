@@ -450,7 +450,6 @@ const sidebars = {
                     { type: "doc", id: "docs/modeling/dynamic-metric-definition/index", label: "Dynamic Metrics Definition" },
                     { type: "doc", id: "docs/modeling/dynamic-metric-definition/dynamic-metric-condition", label: "Dynamic Metric Conditions" },
                     { type: "doc", id: "docs/modeling/dynamic-metric-definition/dynamic-currency-conversion", label: "Dynamic Currency Conversion" },
-                    { type: "doc", id: "docs/modeling/dynamic-metric-definition/what-if-analysis", label: "What-If Analysis" },
                     { type: "doc", id: "docs/modeling/dynamic-metric-definition/dynamic-top-n", label: "Dynamic Top N" },
                   ],
                 },
