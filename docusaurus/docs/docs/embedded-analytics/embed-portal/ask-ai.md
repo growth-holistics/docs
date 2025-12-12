@@ -45,6 +45,8 @@ Before enabling Ask AI in Embed Portal, make sure AI is enabled in your workspac
 
 ## How to Set Up Ask AI in Embed Portal
 
+### Enable Ask AI in Embed Portal
+
 To enable AI features for your embed users, set `settings.ai` (boolean) parameters to true in your embed payload:
 
 ```javascript
