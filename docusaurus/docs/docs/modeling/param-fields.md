@@ -7,7 +7,9 @@ description: "Learn how to use parameter fields to make your models more flexibl
 
 ## Introduction
 
-**Parameter fields** (aka param fields) are special type of fields defined at the model. Param field act as variables to **carry user inputs from dashboard controls to the model's query definitions**, thus in turn change the chart results.
+**Parameter fields** (aka param fields) are a special type of field defined in models. They act as variables that **carry user inputs from dashboard controls into your model's query or field definitions**, dynamically changing chart results.
+
+![](https://media.holistics.io/d39bb7d5-param-demo-new.png)
 
 Unlike [dimensions & measures](/docs/model-fields) which contain actual data, parameter fields act as variables that:
 - Accept user inputs through dashboard filters or visualization conditions

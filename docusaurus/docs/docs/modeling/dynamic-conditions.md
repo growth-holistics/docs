@@ -1,62 +1,135 @@
 ---
-title: "Dynamic Explore Conditions"
-description: "Learn how to create dynamic conditions in your explorations"
+title: "Dynamic Conditions in Visualization Block"
+description: "Learn how to create dynamic filter conditions at the explore level using parameter fields"
+sidebar_label: "Dynamic Conditions"
 ---
 
 :::tip knowledge checkpoint
 A grasp of these concepts will help you understand this documentation better:
-- [Explore](/docs/data-exploration)
 - [Parameter Fields](/docs/modeling/param-fields)
 - [AQL Condition](/as-code/reference/aql-condition)
 :::
 
-## Overview
+## Introduction
 
-Dynamic conditions allow you to create flexible conditions that can change their calculation method or aggregation based on context, user input, or other variables.
+With [AQL Conditions](/as-code/reference/aql-condition), you can filter data in the visualization's filter section using expressions like:
+
+```aml
+buyers.buyer_gender == 'female' and sellers.seller_gender == 'female'
+```
+
+Dynamic Conditions take this a step further by **parameterizing those values** so users can control them via dashboard filters:
+
+```aml
+buyers.buyer_gender == {user_input} and sellers.seller_gender == {user_input}
+```
+
+This allows you to build interactive dashboards where filters apply to all metrics in the explore, without hardcoding values.
 
 ## Use Case: Filter Multiple Models with the Same Condition
 
-In this example, we will create a dynamic condition that filters multiple models with the same condition.
+A common scenario is filtering data from multiple models using a single user-controlled parameter. For example, filtering both buyers and sellers by the same gender value.
 
-### Step 1: Create a Query Model to store your parameters
+<figure class='video-container'>
+  <iframe width="560" height="315" src="https://www.youtube.com/embed/vpqR5m7rh-Y?si=LYLzvueqg4jj3-dE&autoplay=1&mute=1&loop=1&playlist=vpqR5m7rh-Y" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</figure>
 
-```tsx
+**Pre-requisite:** This example assumes you have an `ecom_transactions` dataset with the following structure:
+
+```aml title="ecom_transactions.dataset.aml"
+Dataset ecom_transactions {
+  ...
+
+  models: [
+    buyers,
+    sellers,
+    transactions_buyers_sellers
+  ]
+
+  relationships: [
+    relationship(transactions_buyers_sellers.buyer_id > buyers.buyer_id, true),
+    relationship(transactions_buyers_sellers.seller_id > sellers.seller_id, true)
+  ]
+}
+```
+
+Both `buyers` and `sellers` models have a `gender` dimension (e.g., `buyer_gender` and `seller_gender`).
+
+### Step 1: Create a Parameter Model
+
+```aml title="param_model.model.aml"
 Model param_model {
-    label: 'Param Model'
-    type: 'query'
-    data_source_name: 'your_db'
-    query: @sql select 1 ;;
-    
-    param gender_param {
-        label: 'Gender Param'
-        type: 'text'
-    }
-}
-```
-    
-### Step 2: Add the Query Model to Your Dataset
+  type: 'query'
+  label: 'Param Model'
+  data_source_name: 'your_datasource'
 
-```tsx
-Dataset your_dataset {
-    label: 'Your Dataset'
-    data_source_name: 'your_db'
-    models: [model_1, model_2, param_model]
+  query: @sql select 1 ;;
+
+  //highlight-start
+  param gender_param {
+    label: 'Gender'
+    type: 'text'
+  }
+  //highlight-end
 }
 ```
-    
-### Step 3: Create a new Filter Expression in the Condition
-    
-```tsx
+
+### Step 2: Add the Parameter Model to Your Dataset
+
+```aml title="ecom_transactions.dataset.aml"
+Dataset ecom_transactions {
+  ...
+
+  //highlight-next-line
+  models: [buyers, sellers, transactions_buyers_sellers, param_model]
+
+  relationships: [
+    relationship(transactions_buyers_sellers.buyer_id > buyers.buyer_id, true),
+    relationship(transactions_buyers_sellers.seller_id > sellers.seller_id, true)
+  ]
+}
+```
+
+### Step 3: Use Parameter in AQL Condition
+
+In your visualization, add an [AQL Condition](/as-code/reference/aql-condition) that references the parameter. This filter applies to the entire explore, affecting all dimensions and metrics.
+
+<img alt="UI showing where to add an AQL Condition in the visualization section" src="https://cdn.holistics.io/product/modeling-aql-condition-location-20241211-486.png" />
+
+```aml
+// AQL Condition in the visualization's filter section
 buyers.buyer_gender == (param_model.gender_param | first())
-and 
+and
 sellers.seller_gender == (param_model.gender_param | first())
 ```
-        
+
+This single condition filters both the buyers and sellers models using the same parameter value.
+
 ### Step 4: Set Up Dashboard Filter
 
-- Create a field filter called "Gender".
-- Set its source to the any Gender field from Buyers or Sellers model.
-- Map this filter to `gender_param`.
-- Configure the filter to be single-select.
+1. Create a field filter linked to `param_model.gender_param`
+2. Set its source to any gender field (from Buyers or Sellers model)
+3. Configure the filter as single-select (since we use `first()`)
 
 <VideoPlayer src="https://cdn.holistics.io/product/modeling-filter-exp-param-20241211-481.mp4" />
+
+## Handling Single vs. Multiple Values
+
+When using parameters in AQL Conditions:
+
+**For single-value filters**, use `first()` to extract the first value:
+```aml
+buyers.buyer_gender == (param_model.gender_param | first())
+```
+
+**For multi-value filters**, use the `in` operator:
+```aml
+buyers.buyer_gender in [param_model.gender_param]
+```
+
+## See Also
+
+- [Dynamic Metric Definition](/docs/modeling/dynamic-metric-definition) - For filtering inside metric definitions
+- [Dynamic Query Model](/docs/query-parameters) - For filtering at the SQL level
+- [AQL Condition Reference](/as-code/reference/aql-condition)
+- [Parameter Fields](/docs/modeling/param-fields)

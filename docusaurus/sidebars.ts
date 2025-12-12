@@ -240,18 +240,7 @@ const sidebars = {
             },
             
             { type: "doc", id: "docs/model-fields", label: "Dimensions & Measures" },
-            {
-              type: "category",
-              label: "Parameter Fields",
-              link: { type: "doc", id: "docs/modeling/param-fields" },
-              items: [
-                { type: "doc", id: "docs/modeling/param-fields", label: "Parameter Fields" },
-                { type: "doc", id: "docs/modeling/query-parameters", label: "Dynamic Query Models" },
-                { type: "doc", id: "docs/modeling/dynamic-dimensions", label: "Dynamic Dimensions Selection" },
-                { type: "doc", id: "docs/modeling/dynamic-measures", label: "Dynamic Metrics Selection" },
-                { type: "doc", id: "docs/modeling/dynamic-conditions", label: "Dynamic Explore Conditions" },
-              ]
-            },
+            { type: "doc", id: "docs/modeling/param-fields", label: "Parameter Fields" },
             { type: "doc", id: "docs/data-types", label: "Data Types" },
           ],
         },
@@ -446,6 +435,27 @@ const sidebars = {
             // TODO: Add Date Drill controls here
             "docs/dashboards/pop-controls",
             "docs/dashboards/date-drill-controls",
+            {
+              type: "category",
+              label: "Dynamic Controls",
+              items: [
+                { type: "doc", id: "docs/modeling/dynamic-dimensions", label: "Dynamic Dimensions Selection" },
+                { type: "doc", id: "docs/modeling/dynamic-measures", label: "Dynamic Metrics Selection" },
+                { type: "doc", id: "docs/modeling/dynamic-conditions", label: "Dynamic Conditions in Visualization Block" },
+                {
+                  type: "category",
+                  label: "Dynamic Metric",
+                  link: { type: "doc", id: "docs/modeling/dynamic-metric-definition/index" },
+                  items: [
+                    { type: "doc", id: "docs/modeling/dynamic-metric-definition/index", label: "Dynamic Metrics Definition" },
+                    { type: "doc", id: "docs/modeling/dynamic-metric-definition/dynamic-metric-condition", label: "Dynamic Metric Conditions" },
+                    { type: "doc", id: "docs/modeling/dynamic-metric-definition/dynamic-currency-conversion", label: "Dynamic Currency Conversion" },
+                    { type: "doc", id: "docs/modeling/dynamic-metric-definition/dynamic-top-n", label: "Dynamic Top N" },
+                  ],
+                },
+                { type: "doc", id: "docs/modeling/query-parameters", label: "Dynamic Query Model" },
+              ],
+            },
             {
               type: "category",
               label: "Reused Blocks",
