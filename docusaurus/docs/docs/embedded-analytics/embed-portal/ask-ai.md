@@ -70,7 +70,7 @@ You can configure the embed portal to open directly to the Ask AI interface. The
 
 **Option 1: Using embed definition**
 
-Add the `default_page` setting in your `.embed.aml` file:
+Set the `initial_object` setting in your `.embed.aml` file:
 
 ```aml title="sales_portal.embed.aml"
 EmbedPortal sales_portal {
@@ -79,7 +79,7 @@ EmbedPortal sales_portal {
     revenue_trends,
   ],
   //highlight-start
-  default_page: 'ask_ai'  // Open Ask AI as the default page
+  initial_object: 'ai'   // Open Ask AI as the default page
   //highlight-end
 }
 ```
