@@ -24,7 +24,7 @@ Once you enable Ask AI, your embed users can interact with data using natural la
 
 ### Asking Questions
 
-Users can click the "Ask AI" button on any dashboard or chart to start a conversation. They can type questions like:
+Users can use Ask AI to build charts and explore data directly from dashboard widgets or dataset exploration. They can ask questions like:
 - "What were the top 5 products by revenue last month?"
 - "Show me the trend of daily active users"
 - "Why did sales drop in Q3?"
