@@ -6,7 +6,7 @@ slug: "/docs/ai/data-policy"
 ---
 
 ## Data settings
-You can manage data sharing under **Settings -> AI Settings -> Data Provided To AI**.
+You can manage data sharing under [**Settings -> AI Settings**](/docs/ai/ai-settings) **-> Data Provided To AI**.
 
 ## Data provided to Holistics AI
 
@@ -25,11 +25,14 @@ Holistics AI ensures a secure and transparent approach to data processing. To pr
 
 Holistics currently uses **OpenAI APIs**.
 * All processing follows OpenAI's [usage policies](https://openai.com/policies/privacy-policy/) and [API data policies](https://platform.openai.com/docs/guides/your-data).
-* [Data sharing](https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai) is disabled
-* API call logging is disabled
+* OpenAI [**Zero-Data Retention (ZDR)**](https://platform.openai.com/docs/guides/your-data#zero-data-retention) is **enabled**.
+* OpenAI [Data sharing](https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai) is **disabled**.
+* OpenAI API call logging is **disabled**.
 
 #### Custom AI provider
 When using [Custom AI providers](/docs/ai/custom-ai-providers), you can manage your provider's data settings, such as [Data sharing](https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai), on the provider's platform.
+
+**NOTE:** You are responsible to configure your own data and security controls with your provider.
 
 
 ## Data shared by features
