@@ -59,25 +59,34 @@ Local conditions are filters that apply only to one specific visualization block
 
 You can add local conditions in multiple ways as below:
 
+### Right-click on chart elements
+Right-click directly on any chart element to filter instantly. The available options depend on what you click.
+
+**X-axis labels**: Right-click on any x-axis value to focus on or remove specific categories or time periods:
+- **Keep only** — Show only the selected value (e.g., keep only data before "Jan 2023")
+- **Exclude** — Remove the selected value from results (e.g., exclude category "Television")
+
+<VideoPlayer src="https://media.holistics.io/b1f40049-Quick-filtering---X-axis---With-background.mp4" />
+
+**Legend items**: The available actions depend on what your legend displays:
+- If the legend shows a dimension value (e.g., "APAC", "Enterprise") — You can **Keep only** or **Exclude** that segment
+- If the legend shows a metric name (e.g., "Revenue", "Orders") — You can filter **Top 3 / Bottom 3** to rank by that metric
+<VideoPlayer src="https://media.holistics.io/8f76fd96-Quick-filtering---Legend.mp4" />
+
+
+
+**Data points**: Right-click on any data point to filter based on that value:
+- **Filter by value** — Apply comparisons like greater than (`>`), less than (`<`), equal to (`=`), or not equal to (`≠`)
+- **Top 3 / Bottom 3** — Show the highest or lowest values
+
+This is useful when a data point catches your attention and you want to see everything above or below that threshold.
+<VideoPlayer src="https://media.holistics.io/7e3ca858-Quick-filter---Data-point.mp4" />
+
 ### From the visualization's action bar
 
-Hover over any chart and click on the filter icon in the action bar. You'll see the list of currently applied conditions in your chart, then you can configure your filter conditions.
+For more filtering options, hover over any chart and click the filter icon in the toolbar. You'll see all currently applied conditions and can configure additional filter logic.
 
-<VideoPlayer src="https://media.holistics.io/64260b62-Block-Filter---Docs.mp4" />
-
-### From table context menu
-
-For tables, click on any column header and select "Filter" to filter based on that column.
-
-<VideoPlayer src="https://media.holistics.io/684f4365-Block-filter---Context-menu.mp4" />
-
-### From data point right-click (Coming Soon)
-
-:::warning Upcoming feature
-This is an upcoming feature. The demo will be updated once it's released.
-:::
-
-Right-click on any data point in a chart and select `Filter`. The filter popover opens with the selected dimension, allowing you to select any value you want to filter.
+<img alt="" title="" src="https://media.holistics.io/c5fbe992-Block-filtering.png" width="1089" height="625" />
 
 ### Things to know
 
