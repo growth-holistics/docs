@@ -6,17 +6,9 @@ description: "Enable your embed users to explore data and get insights using nat
 
 ## Introduction
 
-Ask AI brings conversational analytics to your embedded application. Your embed users can ask questions in natural language to explore data, get insights, and dig deeper into charts—without needing to write code or understand complex analytics tools.
+Ask AI brings conversational analytics to your embedded application. Your embed users can ask questions in natural language to explore data, get insights, and dig deeper into charts without needing to write code or understand complex analytics tools.
 
-**For your users:**
-- Ask questions in plain language and get instant answers with visualizations
-- Explore data without technical knowledge
-- Get guided analysis with suggested next steps
-
-**For your business:**
-- Empower users to self-serve their analytics needs
-- Reduce support requests for data questions
-- Increase engagement with your embedded analytics
+<VideoPlayer src="https://media.holistics.io/06e6ce7b-ask-ai-in-embed-portal.mp4" />
 
 ## Embed User Experience
 
@@ -29,15 +21,13 @@ Users can use Ask AI to build charts and explore data directly from dashboard wi
 - "Show me the trend of daily active users"
 - "Why did sales drop in Q3?"
 
-<!-- TODO: Add video showing Ask AI in embed portal -->
-<!-- <VideoPlayer src="https://media.holistics.io/xxx-embed-ask-ai.mp4" /> -->
+![Asking questions in Ask AI](https://media.holistics.io/fed27737-embed-asking-questions.jpg)
 
 ### Getting Insights from Charts
 
 Users can hover over any chart and click "Ask AI" to get instant insights, explain data, or dig deeper into the data.
 
-<!-- TODO: Add video showing chart insights -->
-<!-- <VideoPlayer src="https://media.holistics.io/xxx-embed-ask-ai-chart.mp4" /> -->
+![Getting insights from charts](https://media.holistics.io/de3c60f7-embed-insight-from-chart.jpg)
 
 ## Prerequisites
 
