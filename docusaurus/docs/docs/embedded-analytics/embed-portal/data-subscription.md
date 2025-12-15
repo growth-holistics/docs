@@ -10,16 +10,7 @@ This feature is under development. Contact [support@holistics.io](mailto:support
 
 ## Introduction
 
-Data Subscription lets your embed users schedule automatic email delivery of dashboard data. Instead of logging in to check reports, they receive insights directly in their inbox on their preferred schedule.
-
-**For your users:**
-- Receive data on schedule in their inbox without logging into the app
-- Flexible export options from visual formats (PNG, PDF) to raw data (CSV, Excel)
-
-**For your business:**
-- Increase user engagement with your analytics
-- Keep users connected to your platform
-- Reduce "can you send me the report" requests
+With Data Subscription, your embed users can get dashboard data delivered straight to their inbox on a schedule.
 
 TODO: add a demo video here
 
@@ -33,13 +24,13 @@ The final UI may differ from what is shown in these videos.
 
 ### Creating a Data Subscription
 
-Users can set up scheduled email delivery by clicking the subscribe icon on any dashboard. They can choose the frequency, format, and apply filters to customize what data they receive.
+Users can subscribe to dashboards and receive reports on a schedule that works for them. They can customize what they receive by choosing the frequency, applying filters, and selecting a format like PNG, PDF, CSV, or Excel.
 
 <VideoPlayer width="1698" height="1198" src="https://media.holistics.io/47471202-embed-data-subscription-user-subscribes.mp4" />
 
 ### Managing Data Subscriptions
 
-Users can view, edit, pause, or delete their subscriptions at any time from the subscription management panel.
+Users can view, edit, pause, or delete their subscriptions from the subscription management panel.
 
 <VideoPlayer src="https://media.holistics.io/54b3ba25-embed-data-subscription-manage.mp4" />
 
