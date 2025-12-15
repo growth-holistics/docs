@@ -5,7 +5,7 @@ description: "Announcing the ability for users to save Canvas Dashboards directl
 date: 2025-12-10
 ---
 
-# 📊 [Open Beta] Create Canvas Dashboards in Personal Workspaces
+# 📊 [Open Beta] Create Canvas Dashboards in Personal Workspace
 
 We are thrilled to announce that you can now **save Canvas Dashboards directly to your personal workspace**!
 
