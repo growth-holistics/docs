@@ -1,5 +1,5 @@
 ---
-title: "Embed Portal - Ask AI"
+title: "Ask AI for embedded analytics"
 sidebar_label: "Ask AI"
 description: "Enable your embed users to explore data and get insights using natural language with Ask AI"
 ---
@@ -29,11 +29,13 @@ Users can hover over any chart and click "Ask AI" to get instant insights, expla
 
 ![Getting insights from charts](https://media.holistics.io/de3c60f7-embed-insight-from-chart.jpg)
 
-## Prerequisites
 
-Before enabling Ask AI in Embed Portal, make sure AI is enabled in your workspace. See [Getting Started with Holistics AI](/docs/ai#getting-started) for instructions.
 
 ## How to Set Up Ask AI in Embed Portal
+
+### Prerequisites
+
+Before enabling Ask AI in Embed Portal, make sure AI is enabled in your workspace. See [Getting Started with Holistics AI](/docs/ai#getting-started) for instructions.
 
 ### Enable Ask AI in Embed Portal
 
