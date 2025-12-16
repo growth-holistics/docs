@@ -17,7 +17,7 @@ A grasp of these concepts will help you understand this documentation better:
 
 We will provide a step-by-step walkthrough on how to build a report in Holistics that demonstrates the classic cohort retention.
 
-<img alt="" title="" src="https://media.holistics.io/04d0d4ca-cohort-retention-background.png" width="1019" height="215" />
+<img alt="Cohort retention analysis chart" title="" src="https://media.holistics.io/04d0d4ca-cohort-retention-background.png" width="1019" height="215" />
 
 ## Setup
 
