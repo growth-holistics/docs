@@ -71,7 +71,7 @@ To execute data subscriptions on schedule, Holistics persists embed user informa
 
 ### What Gets Persisted
 
-When an embed user opens your application, Holistics extracts and stores the following information:
+When an embed user accesses embedded iframe, Holistics extracts and stores the following information:
 
 - **User identity**: `embed_user_id` and `embed_org_id`
 - **User attributes**: Values used for [row-level permissions](/docs/embedded-analytics/embed-portal/permission-settings) (e.g., `region`, `company_id`)
@@ -80,25 +80,25 @@ When an embed user opens your application, Holistics extracts and stores the fol
 
 ### How Updates Work
 
-User information is updated each time the embed user accesses your application. The user is identified by the combination of `embed_org_id` + `embed_user_id`. Any changes to user attributes or settings in your embed payload will be persisted and used for future subscription executions.
+User information is updated each time the embed user accesses embedded iframe. The user is identified by the combination of `embed_org_id` + `embed_user_id`. Any changes to user attributes or settings in your embed payload will be persisted and used for future subscription executions.
 
 For more details on how embed users are identified, see [Identity and Workspace Settings](/docs/embedded-analytics/embed-portal/identity-workspace-settings).
 
-## Admin Guide: Managing Subscriptions
+## Admin Guide: Managing Data Subscriptions
 
 As an admin, you can view and manage all subscriptions created by your embed users.
 
-### Viewing All Subscriptions
+### Viewing All Data Subscriptions
 
 1. Navigate to **Tools → Embedded Analytics**
 2. Select your embed portal
 3. Click **Manage Subscriptions**
 
-From here, you can see all active subscriptions across your embed users, including their schedules, formats, and delivery status.
+From here, admins can see all data subscriptions across your embed users, including their schedules, formats, and delivery status.
 
 ### Managing User Subscriptions
 
-You have full control over user subscriptions:
+Admins have full control over user subscriptions:
 
 - **Pause**: Temporarily stop email delivery without deleting the subscription
 - **Delete**: Permanently remove a subscription
