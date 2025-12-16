@@ -1,7 +1,7 @@
 ---
 title: "Create Cohort Retention"
 description: "This step-by-step tutorial helps you understand and apply AQL for solving the Cohort Retention Analysis use case"
-image: "https://cdn.holistics.io/product/aql-final-aql-cohort-analysis-20240722-148.png"
+image: "https://media.holistics.io/04d0d4ca-cohort-retention-background.png"
 ---
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
@@ -17,10 +17,7 @@ A grasp of these concepts will help you understand this documentation better:
 
 We will provide a step-by-step walkthrough on how to build a report in Holistics that demonstrates the classic cohort retention.
 
-<img alt="" title="" src="https://cdn.holistics.io/product/aql-final-aql-cohort-analysis-20240722-148.png" width="1019" height="215" />
-
-## Video Tutorial
-<iframe width="100%" height="412" src="https://www.youtube.com/embed/ZomIayb8kis?si=JzP09lIyyUxChctp" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<img alt="Cohort retention analysis chart" title="" src="https://media.holistics.io/04d0d4ca-cohort-retention-background.png" width="1019" height="215" />
 
 ## Setup
 
@@ -131,7 +128,7 @@ Dataset e_commerce {
 
 </Tabs>
 
-_Sample data _
+_Sample data_
 <img alt="" title="" src="https://cdn.holistics.io/guides/aql-acquisition-cohort/context-data-preview.png" width="1069" height="436" />
 
 ## High-level flow
@@ -141,6 +138,10 @@ _Sample data _
 3. **Define the retention logic:** How many users of the cohort are still active in subsequent months
 
 ## Implementation
+
+<figure class='video-container'>
+  <iframe width="100%" height="412" src="https://www.youtube.com/embed/ZomIayb8kis?si=JzP09lIyyUxChctp" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</figure>
 
 ### 1. Define Acquisition Cohort
 
