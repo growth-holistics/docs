@@ -5,7 +5,7 @@ description: "Enable your embed users to schedule and receive dashboard data via
 ---
 
 :::warning UNDER DEVELOPMENT
-This feature is under development. Contact [support@holistics.io](mailto:support@holistics.io) to be in our waitlist.
+This feature is under development. Contact [support@holistics.io](mailto:support@holistics.io) to be on our waitlist.
 :::
 
 ## Introduction
@@ -71,7 +71,7 @@ To execute data subscriptions on schedule, Holistics persists embed user informa
 
 ### What Gets Persisted
 
-When an embed user accesses embedded iframe, Holistics extracts and stores the following information:
+When an embed user accesses the embedded iframe, Holistics extracts and stores the following information:
 
 - **User identity**: `embed_user_id` and `embed_org_id`
 - **User attributes**: Values used for [row-level permissions](/docs/embedded-analytics/embed-portal/permission-settings) (e.g., `region`, `company_id`)
@@ -80,7 +80,7 @@ When an embed user accesses embedded iframe, Holistics extracts and stores the f
 
 ### How Updates Work
 
-User information is updated each time the embed user accesses embedded iframe. The user is identified by the combination of `embed_org_id` + `embed_user_id`. Any changes to user attributes or settings in your embed payload will be persisted and used for future subscription executions.
+User information is updated each time the embed user accesses the embedded iframe. The user is identified by the combination of `embed_org_id` + `embed_user_id`. Any changes to user attributes or settings in your embed payload will be persisted and used for future subscription executions.
 
 For more details on how embed users are identified, see [Identity and Workspace Settings](/docs/embedded-analytics/embed-portal/identity-workspace-settings).
 
