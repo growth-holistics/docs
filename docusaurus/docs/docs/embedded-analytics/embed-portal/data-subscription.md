@@ -5,18 +5,18 @@ description: "Enable your embed users to schedule and receive dashboard data via
 ---
 
 :::warning UNDER DEVELOPMENT
-This feature is under development. Contact [support@holistics.io](mailto:support@holistics.io) to be on our waitlist.
+This feature is under development. The beta version is expected to be available in December 2025, with an official launch in January 2026. Contact [support@holistics.io](mailto:support@holistics.io) to be on our waitlist.
 :::
 
 ## Introduction
 
-With Data Subscription, your embed users can get dashboard data delivered straight to their inbox on a schedule.
+With Data Subscription, your embed users can set up their own schedules to receive dashboard data directly in their email.
 
 TODO: add a demo video here
 
 ## Embed User Experience
 
-Once you enable Data Subscription, your embed users can create and manage their own email schedules directly from dashboards.
+Once you enable Data Subscription, your embed users can create and manage their own email schedules directly.
 
 :::info Demo
 The final UI may differ from what is shown in these videos.
