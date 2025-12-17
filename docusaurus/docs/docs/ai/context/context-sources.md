@@ -19,10 +19,12 @@ Holistics AI uses the following sources for context. To improve the accuracy and
 - **Data models:**
    - Metadata: `name`, `label` and `description`
    - `tags`
+   - dbt description (via [dbt integration](/docs/dbt-integration))
 
 - **Fields (dimensions, measures, and metrics):**
    - Metadata: `name`, `label`, `type` and `description`
    - `definition`
+   - dbt description (via [dbt integration](/docs/dbt-integration))
 
 ## From the reporting layer
 
