@@ -6,13 +6,13 @@ description: "Enable your embed users to explore data and get insights using nat
 
 ## Introduction
 
-Ask AI brings conversational analytics to your embedded application. Your embed users can ask questions in natural language to explore data, get insights, and dig deeper into charts without needing to write code or understand complex analytics tools.
+Ask AI brings conversational analytics to your embedded application. Your embed users can ask questions in natural language to explore data, get insights, and dig deeper into charts.
 
 <VideoPlayer src="https://media.holistics.io/06e6ce7b-ask-ai-in-embed-portal.mp4" />
 
 ## Embed User Experience
 
-Once you enable Ask AI, your embed users can interact with data using natural language directly from dashboards.
+Once you enable Ask AI, your embed users can interact with data using natural language.
 
 ### Asking Questions
 
@@ -39,7 +39,7 @@ Before enabling Ask AI in Embed Portal, make sure AI is enabled in your workspac
 
 ### Enable Ask AI in Embed Portal
 
-To enable AI features for your embed users, set `settings.ai` (boolean) parameters to true in your embed payload:
+To enable AI features for your embed users, set `settings.ai` parameters to true in your embed payload:
 
 ```javascript
 const embed_payload = {
@@ -54,6 +54,34 @@ const embed_payload = {
   //highlight-end
 }
 ```
+
+### Configure Data Access & Permissions
+
+Ask AI can only query and return data the current embed user is permitted to see. It automatically enforces your Embed Portal's data permissions.
+
+#### Dataset Access
+
+Ask AI can query only [datasets included in your Embed Portal](/docs/embedded-analytics/embed-portal/getting-started#choosing-what-to-embed). If a dataset isn't added to the portal, Ask AI won't be able to use it.
+
+```aml title="sales_portal.embed.aml"
+EmbedPortal sales_portal {
+  //highlight-start
+  objects: [
+    sales_dashboard,
+    ecom_dataset,       // Ask AI can query this dataset
+    marketing_dataset,  // Ask AI can query this dataset
+  ]
+  //highlight-end
+}
+```
+
+:::info
+Include at least one dataset in your Embed Portal, otherwise Ask AI won't be able to answer questions.
+:::
+
+#### Row-Level Permissions (RLP)
+
+Ask AI runs every query as the current embed user, so [Row-level Permissions](/docs/embedded-analytics/embed-portal/permission-settings) are applied automatically. Users only see rows they're permitted to access.
 
 
 ### Set Ask AI as the Default Page
