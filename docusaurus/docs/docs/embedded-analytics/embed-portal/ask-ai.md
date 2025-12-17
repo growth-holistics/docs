@@ -84,7 +84,7 @@ Include at least one dataset in your Embed Portal, otherwise Ask AI won't be abl
 Ask AI runs every query as the current embed user, so [Row-level Permissions](/docs/embedded-analytics/embed-portal/permission-settings) are applied automatically. Users only see rows they're permitted to access.
 
 
-### Set Ask AI as the Default Page
+### Set Ask AI as the Default Page (Optional)
 
 You can configure the embed portal to open directly to the Ask AI interface. There are two ways to do this:
 
