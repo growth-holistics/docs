@@ -3,34 +3,50 @@ title: "Promote Ad-hoc Fields"
 description: "Learn how to promote ad-hoc fields into dataset fields for reusability"
 ---
 
-:::info Note
-Currently, you can only promote ad-hoc fields within the development workspace (from a dashboard's visualization block to dataset fields).
-
-Promoting ad-hoc fields from the **reporting** workspace to the **development** workspace is not supported yet.
-:::
-
 ## Introduction
 
-Have you created [ad-hoc fields](/docs/ad-hoc-fields) in your dashboards or Dataset Explore that turned out to be valuable for your team? Instead of recreating these fields multiple times, you can promote them to become permanent [Dataset Metrics](/docs/metrics-in-datasets) or [Dataset Dimensions](/docs/dimensions-in-datasets).
+When business users or analysts create [ad-hoc fields](/docs/ad-hoc-fields) while exploring data, those calculations often turn out to be valuable beyond a single report. Instead of recreating the same formulas across multiple dashboards, you can **promote** them to become permanent [Dataset Metrics](/docs/metrics-in-datasets) or [Dataset Dimensions](/docs/dimensions-in-datasets).
 
 ![](https://media.holistics.io/6quf2u-field-promotion-development.png)
 
-Field Promotion allows you to transform your proven ad-hoc calculations into reusable dataset fields, making them easily accessible across all dashboards and reports.
+## Use Cases
+
+### Business User and Analyst Collaboration
+
+This workflow enables business users to propose new metrics that analysts can review and promote.
+
+**Scenario:** A sales manager needs a "Revenue per Active Customer" metric that doesn't exist in the dataset.
+
+1. **Business user creates the ad-hoc field**: In Reporting, they [explore a dataset](/docs/data-exploration) or open a dashboard, create an ad-hoc metric with the formula, and save it to a dashboard.
+
+2. **Analyst reviews in Development**: The analyst opens the dashboard in Development, reviews the ad-hoc field's logic, and validates it makes sense for broader use.
+
+3. **Analyst promotes the field**: If approved, the analyst promotes the ad-hoc field to the dataset. The metric is now available for everyone across all dashboards.
+
+This creates a natural "propose → review → approve" workflow. Business users can self-serve without waiting for the data team, while analysts maintain data quality by acting as gatekeepers.
+
+### Analyst Testing Before Committing
+
+This workflow lets analysts experiment with calculations in a real dashboard context before adding them to the data model.
+
+**Scenario:** An analyst is building a new dashboard and needs to test several metric variations.
 
 <figure class='video-container'>
     <iframe width="560" height="315" src="https://www.youtube.com/embed/cpuAysid-9Q?si=DcPpz5mExLn0kTUX" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </figure>
 
-## How to Promote Ad-hoc Fields
+1. **Create a dashboard with a visualization block**: The analyst creates a new dashboard and adds a visualization block to test their ideas.
 
-When you create an ad-hoc field in a report that you want to reuse, you can easily promote it to become a permanent dataset field. Here's how:
+2. **Iterate with ad-hoc fields**: They create multiple ad-hoc metrics and dimensions, tweaking formulas until the results look correct in context.
 
-1. Create an ad-hoc field in your report using existing dataset metrics and dimensions
-2. Click the `...` menu next to the ad-hoc field
-3. Select "Promote" to convert it into a permanent dataset field
+3. **Build more visualization blocks**: Once satisfied, they need to add more charts to the dashboard - all using the same metrics.
 
-Once promoted, you can use this field across all your dashboards and reports.
+4. **Promote for reuse**: Instead of recreating the same ad-hoc fields in each visualization block, they promote the proven fields to the dataset and reference them across all blocks.
 
-For more information about the **Difference between Ad-hoc Fields and Dataset Fields**, you can refer to [our doc here](/docs/ad-hoc-fields#how-to-distinguish-between-ad-hoc-fields-and-dataset-fields)
+This approach reduces risk - you see results immediately in your actual report before committing to the data model.
 
-![](https://media.holistics.io/9434a221-promote-ad-hoc.png)
+## See Also
+
+- [Ad-hoc Fields](/docs/ad-hoc-fields) - How to create ad-hoc metrics and dimensions
+- [Dataset Metrics](/docs/metrics-in-datasets) - Understanding dataset-level metrics
+- [Dataset Dimensions](/docs/dimensions-in-datasets) - Understanding dataset-level dimensions
