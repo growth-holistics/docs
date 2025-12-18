@@ -1,5 +1,5 @@
 ---
-title: "Embed Portal - Data Subscription"
+title: "Embed Portal - Email Subscription"
 sidebar_label: "Email Schedules"
 description: "Enable your embed users to schedule and receive dashboard data via email"
 ---
@@ -10,33 +10,33 @@ This feature is under development. The beta version is expected to be available 
 
 ## Introduction
 
-With Data Subscription, your embed users can set up their own schedules to receive dashboard data directly in their email.
+With Email Subscription, your embed users can set up their own schedules to receive dashboard data directly in their email.
 
 TODO: add a demo video here
 
 ## Embed User Experience
 
-Once you enable Data Subscription, your embed users can create and manage their own email schedules directly.
+Once you enable Email Subscription, your embed users can create and manage their own email schedules directly.
 
 :::info Demo
 The final UI may differ from what is shown in these videos.
 :::
 
-### Creating a Data Subscription
+### Creating an Email Subscription
 
 Users can subscribe to dashboards and receive reports on a schedule that works for them. They can customize what they receive by choosing the frequency, applying filters, and selecting a format like PNG, PDF, CSV, or Excel.
 
 <VideoPlayer width="1698" height="1198" src="https://media.holistics.io/47471202-embed-data-subscription-user-subscribes.mp4" />
 
-### Managing Data Subscriptions
+### Managing Email Subscriptions
 
 Users can view, edit, pause, or delete their subscriptions from the subscription management panel.
 
 <VideoPlayer src="https://media.holistics.io/54b3ba25-embed-data-subscription-manage.mp4" />
 
-## How to Set Up Data Subscription in Embed Portal
+## How to Set Up Email Subscription in Embed Portal
 
-To enable Data Subscription, add the highlighted parameters to your embed payload:
+To enable Email Subscription, add the highlighted parameters to your embed payload:
 
 ```javascript
 const embed_payload = {
@@ -67,7 +67,7 @@ const embed_payload = {
 
 ## How Embed User Data is Persisted
 
-To execute data subscriptions on schedule, Holistics persists embed user information from your embed payload. This ensures subscriptions can run correctly even when the user is not actively using your application.
+To execute email subscriptions on schedule, Holistics persists embed user information from your embed payload. This ensures subscriptions can run correctly even when the user is not actively using your application.
 
 ### What Gets Persisted
 
@@ -84,17 +84,17 @@ User information is updated each time the embed user accesses the embedded ifram
 
 For more details on how embed users are identified, see [Identity and Workspace Settings](/docs/embedded-analytics/embed-portal/identity-workspace-settings).
 
-## Admin Guide: Managing Data Subscriptions
+## Admin Guide: Managing Email Subscriptions
 
 As an admin, you can view and manage all subscriptions created by your embed users.
 
-### Viewing All Data Subscriptions
+### Viewing All Email Subscriptions
 
 1. Navigate to **Tools → Embedded Analytics**
 2. Select your embed portal
 3. Click **Manage Subscriptions**
 
-From here, admins can see all data subscriptions across your embed users, including their schedules, formats, and delivery status.
+From here, admins can see all email subscriptions across your embed users, including their schedules, formats, and delivery status.
 
 ### Managing User Subscriptions
 
