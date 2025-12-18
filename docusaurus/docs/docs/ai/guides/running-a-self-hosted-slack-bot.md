@@ -117,7 +117,7 @@ LLM providers supported by slack-mcp-client: OpenAI, Anthropic, Ollama.
     ```shell
     SLACK_BOT_TOKEN="xoxb..."        # from step B.7
     SLACK_APP_TOKEN="xapp..."        # from step B.7
-    OPENAI_API_KEY="..."             # from step A.2
+    OPENAI_API_KEY="..."             # from step A
     HOLISTICS_API_KEY="..."          # from step C.2
     ```
 5. Create `prompt.txt` inside `slack-bot`:

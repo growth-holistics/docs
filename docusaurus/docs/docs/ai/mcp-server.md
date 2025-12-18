@@ -115,7 +115,7 @@ async function chat(input: ResponseInput) {
 ```
 
 ### Using a Slack (MCP Client) bot
-See this guide one [Running a self-hosted Slack bot](/docs/ai/guides/running-a-self-hosted-slack-bot).
+See this guide [Running a self-hosted Slack bot](/docs/ai/guides/running-a-self-hosted-slack-bot).
 
 ## Protocol
 Holistics MCP server supports:
