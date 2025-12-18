@@ -605,6 +605,14 @@ const sidebars = {
         "docs/ai/architecture",
         "docs/ai/data-policy",
         "docs/ai/feature-roadmap",
+        {
+          type: "category",
+          collapsible: true,
+          label: "Guides",
+          items: [
+            "docs/ai/guides/running-a-self-hosted-slack-bot",
+          ]
+        },
       ],
     },
     { type: "category",
