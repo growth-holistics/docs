@@ -10,31 +10,22 @@ slug: /docs/filter-data
 Holistics supports filtering, allowing you to narrow down results by time, customer segment, product category, or any other dimension. This helps you focus on exactly what matters — without rebuilding your dashboards.
 
 With Holistics filters, you can:
-- Filter multiple charts at once
+- Filter multiple visualizations at once
 - Track which filters are active on your dashboard
 - Share dashboard with prefilled filters
-- Filter a single chart without affecting others
+- Filter a single visualization without affecting others
 
-## Filter multiple charts at once
+## Filter multiple visualizations at once
 
-When you need to see trends across your entire dashboard with a consistent lens — like analyzing Q3 data or focusing on a specific region — use **dashboard filters** to apply the same filter across multiple charts simultaneously.
+When you need to see trends across your entire dashboard with a consistent lens — like analyzing Q3 data or focusing on a specific region — use **dashboard filters** to apply the same filter across multiple visualizations simultaneously.
 
 Find the filter either directly on the dashboard or in the Filter Panel. After updating the values, click Apply to see all compatible visualizations refresh with the new data.
 
 <VideoPlayer src="https://media.holistics.io/873af963-Dashboard-Filter---Docs---Latest-v2.mp4" />
 
+### Track and manage filters across dashboard
 
-### Things to know
-
-- **Filtered views can be shared and bookmarked** as the URL contains your filter state. Recipients see the same filtered view when they click your link.
-
-- **Filters work on hidden fields** - Dashboard filters work even when the filtered field isn't visible in the chart. For example, filter by customer segment without showing the segment column in your revenue table.
-
-- **Filters can be scoped** to affect all charts using the filtered field, or configured to apply to specific visualization blocks only (see [Setup dashboard filter](/docs/filters)).
-
-## Track and manage filters across dashboard
-
-When working with dashboards containing a large number of visualizations and filter mappings, understanding which filters affect which charts can become challenging—especially as you navigate between tabs. 
+When working with dashboards containing a large number of visualizations and filter mappings, understanding which filters affect which visualizations can become challenging—especially as you navigate between tabs. 
 
 The **controls & filters panel** provides a centralized view to help you manage this complexity.
 
@@ -51,16 +42,32 @@ What you can do with the **controls & filters panel**:
 - **Reset** **filters** **at different levels** - Reset controls to their default values at different levels: current tab only, specific tabs, or the entire dashboard.
 - **Interact with filters directly at the panel** - Apply filter changes directly from the panel without returning to the dashboard view. This is especially useful for dense or lengthy dashboards.
 
-## Filter a single chart
+### How it works and behavior
 
-When you want to drill into a specific chart without affecting other visualizations — like investigating an outlier or exploring a particular data segment — use **local condition** to isolate your analysis to just that chart.
+- **Filtered views can be shared and bookmarked** as the URL contains your filter state. Recipients see the same filtered view when they click your link.
 
-Local conditions are filters that apply only to one specific visualization block, leaving all other charts unchanged. This gives you the flexibility to explore individual charts independently while maintaining the overall dashboard context.
+- **Filters work on hidden fields** - Dashboard filters work even when the filtered field isn't visible in the visualization. For example, filter by customer segment without showing the segment column in your revenue table.
+
+- **Filters can be scoped** to affect all visualizations using the filtered field, or configured to apply to specific visualization blocks only (see [Setup dashboard filter](/docs/filters)).
+
+## Filter a single visualization
+When you want to drill into a specific visualization without affecting other visualizations — like investigating an outlier or exploring a particular data segment — use **local condition** to isolate your analysis to just that visualization.
+
+Local conditions are filters that apply only to one specific visualization block, leaving all other visualizations unchanged. This gives you the flexibility to explore individual visualizations independently while maintaining the overall dashboard context.
 
 You can add local conditions in multiple ways as below:
 
-### Right-click on chart elements
-Right-click directly on any chart element to filter instantly. The available options depend on what you click.
+### Using the visualization's tool bar
+
+Hover over any visualization and click the filter icon in the toolbar. You'll see all currently applied conditions and can configure additional filter logic.
+<VideoPlayer src="https://media.holistics.io/0cb5baca-Block-filter---Docs.mp4" />
+
+### Right-click on visualization elements
+Right-click provides quick filtering capabilities as an alternative to the toolbar filter. Simply right-click any element in your visualization — whether it's a chart or table — for context-specific filter options.
+
+#### For charts
+
+Right-click on different chart components to filter your data:
 
 **X-axis labels**: Right-click on any x-axis value to focus on or remove specific categories or time periods:
 - **Keep only** — Show only the selected value (e.g., keep only data before "Jan 2023")
@@ -73,8 +80,6 @@ Right-click directly on any chart element to filter instantly. The available opt
 - If the legend shows a metric name (e.g., "Revenue", "Orders") — You can filter **Top 3 / Bottom 3** to rank by that metric
 <VideoPlayer src="https://media.holistics.io/8f76fd96-Quick-filtering---Legend.mp4" />
 
-
-
 **Data points**: Right-click on any data point to filter based on that value:
 - **Filter by value** — Apply comparisons like greater than (`>`), less than (`<`), equal to (`=`), or not equal to (`≠`)
 - **Top 3 / Bottom 3** — Show the highest or lowest values
@@ -82,19 +87,23 @@ Right-click directly on any chart element to filter instantly. The available opt
 This is useful when a data point catches your attention and you want to see everything above or below that threshold.
 <VideoPlayer src="https://media.holistics.io/7e3ca858-Quick-filter---Data-point.mp4" />
 
-### From the visualization's action bar
+#### For tables and pivot tables
 
-For more filtering options, hover over any chart and click the filter icon in the toolbar. You'll see all currently applied conditions and can configure additional filter logic.
+Right-click different parts of your table for specific filtering options:
 
-<img alt="" title="" src="https://media.holistics.io/c5fbe992-Block-filtering.png" width="1089" height="625" />
+- **Column headers** — Right-click to apply Top N or Bottom N filters to rank your data
+- **Row headers** (dimension values) — Right-click to **Include** or **Exclude** specific dimension values
+- **Value cells** — Right-click to apply Top/Bottom filters or filter by the specific value in that cell
 
-### Things to know
+<VideoPlayer src="https://media.holistics.io/9437cf8c-Quick-filter---Table-1-.mp4" />
 
-- **Filters work on hidden fields** - Block filters work even when the filtered field isn't visible in the chart. For example, filter by customer segment without showing the segment column in your revenue table.
+### How it works and behavior
 
-- **Block filters are temporary** and reset when the page refreshes. They're ideal for quick, exploratory analysis without permanently changing your dashboard view.
+- **Filters work on hidden fields** - Block filters work even when the filtered field isn't visible in the visualization. For example, filter by customer segment without showing the segment column in your revenue table.
 
-- **Block filters combine with dashboard filters** - When both exist, they use AND logic, meaning both conditions must be met for data to be rendered.
+- **Local condition are temporary** and reset when the page refreshes. They're ideal for quick, exploratory analysis without permanently changing your dashboard view.
+
+- **Local condition combine with dashboard filters** - When both exist, they use AND logic, meaning both conditions must be met for data to be rendered.
 
 ---
 
