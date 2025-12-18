@@ -107,7 +107,6 @@ When an embed user accesses the embedded iframe, Holistics stores:
 - **User identity**: `embed_user_id` and `embed_org_id`, used to [identify the embed user](/docs/embedded-analytics/embed-portal/identity-workspace-settings)
 - **Delivery email**: `embed_user_email` (where subscription emails are sent)
 - **User attributes**: Values used for [row-level permissions](/docs/embedded-analytics/embed-portal/permission-settings)
-- **Object permissions**: Which [dashboards](/docs/embedded-analytics/embed-portal/getting-started#choosing-what-to-embed) the user can access
 - **Settings**: Export and subscription settings from the embed payload
 
 Holistics only stores the information needed to execute embedded queries and subscriptions—no additional user profile data.
@@ -120,7 +119,7 @@ When a subscription runs, Holistics uses the most recently stored embed user con
 
 - Resolve the embed user's identity
 - Check workspace roles and access settings
-- Check the subscription's dashboard (and underlying dataset) access at run time
+- Check the subscription's dashboard access at run time (dashboard must be still included in the embed portal)
 - Apply row-level permissions via `user_attributes`
 - Generate the exported dashboard (and optional raw data attachments if enabled)
 
