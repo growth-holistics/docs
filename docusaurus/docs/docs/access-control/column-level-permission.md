@@ -16,9 +16,17 @@ Consider some of these real-world use cases:
 
 <img alt="Column-level Permission for PII" title="" src="https://cdn.holistics.io/docs/v3/row-level-permission/clp-pii-context.png" width="1025" height="532" />
 
-Unlike [Row-level Permission](row-level-permission.md), this approach doesn't completely remove the rows for the users, only hiding the columns that the user is not supposed to see.
+Unlike [Row-level Permission](row-level-permission.md), this approach doesn't completely remove the rows for the users. Instead, it masks the column values (e.g., showing "(redacted)") for users who shouldn't see them.
 
+:::warning Important Limitation
+Column-level Permission is **only effective for users who don't have access to the underlying Dataset**. This includes users who only view pre-built dashboards and reports.
 
+**Users with Dataset access can bypass this protection** because they can access the original (non-masked) fields directly or create ad-hoc calculations that reference raw data.
+
+If you need to protect sensitive data from users with Dataset access, consider:
+- Not granting Dataset access to those users
+- Removing sensitive columns from the Dataset entirely
+:::
 
 ## Use Case
 
