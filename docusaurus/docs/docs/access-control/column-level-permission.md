@@ -184,12 +184,14 @@ Notice that `email` is not in the `SELECT` statement.
 Create a constant that checks the user's `pii_access` attribute and returns either the real column name or a redacted string literal.
 
 ```aml title="pii_users.model.aml"
+//highlight-start
 const pii =
-  if (H.current_user.pii_access == false) {
+  if (H.current_user.pii_access != 1) {
     '\'(redacted)\''
   } else {
     'email'
   }
+//highlight-end
 
 Model pii_users {
   ...
@@ -206,7 +208,7 @@ Inject the `pii` expression into the Query Model's SQL and alias it as `email`.
 
 ```aml title="pii_users.model.aml"
 const pii =
-  if (H.current_user.pii_access == false) {
+  if (H.current_user.pii_access != 1) {
     '\'(redacted)\''
   } else {
     'email'
