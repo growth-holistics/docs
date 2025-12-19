@@ -32,7 +32,7 @@ Holistics currently uses **OpenAI APIs**.
 #### Custom AI provider
 When using [Custom AI providers](/docs/ai/custom-ai-providers), you can manage your provider's data settings, such as [Data sharing](https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai), on the provider's platform.
 
-**NOTE:** You are responsible to configure your own data and security controls with your provider.
+**NOTE:** You are responsible for configuring your own data and security controls with your provider.
 
 
 ## Data shared by features
