@@ -1,6 +1,6 @@
 ---
 title: "Email Subscriptions for Embed Users"
-sidebar_label: "Email Schedules"
+sidebar_label: "Email Subscriptions"
 description: "Enable your embed users to schedule and receive dashboard data via email"
 ---
 
