@@ -79,10 +79,12 @@ Go to your `users` model (`users` is the model that contains list of users in yo
 ```aml
 Model users {
   
-  dimension email { // this is your original email dimnesion
+  dimension email { // this is your original email dimension
     label: 'Email'
     type: 'text'
-    hidden: hide  // hide this original email field in the field list of your dataset
+    hidden: true  // Note: This only hides from the field picker UI.
+                  // It is NOT a security control - users with Dataset access
+                  // can still reference this field in custom calculations.
     definition: @sql {{ #SOURCE.email }};;
   }
 
