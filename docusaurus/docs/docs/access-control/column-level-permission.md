@@ -27,14 +27,14 @@ In this post, we'll share with you how to implement the PII access example above
 
 Once set up, whenever a user views the Orders report or dataset, appropriate PII check will take place to determine the user can see the customer information.
 
-## High-level Approach
+## Approach 1: Set up Column-level Permission for Viewers only
 
-:::warning Important Limitation
-This approach is **only effective for users who don't have access to the underlying Dataset**. This includes users who only view pre-built dashboards and reports (for e.g., `Viewer` role).
+:::warning Viewers Only
+This approach only works for **users without Dataset access** (e.g., [Viewers](/docs/user-types)). 
 
-**Users with [Dataset access](/docs/datasets#share-dataset) can bypass this protection** because they can access the original (non-masked) fields directly (for e.g., [create ad-hoc calculations](/docs/ad-hoc-fields) that reference raw data).
+Users with [Dataset access](/docs/datasets#share-dataset) can bypass this Column-level Permission rule by referencing the original un-masked fields directly, for example through [ad-hoc calculations](/docs/ad-hoc-fields).
 
-If you need to protect sensitive data from users with Dataset access, see [Enforcing Column-level Permission for Explorers](#enforcing-column-level-permission-for-explorers) below.
+For protecting data from Explorers, see [Approach 2](#approach-2-set-up-column-level-permission-for-explorers) below.
 :::
 
 To determine if a user can see PII data, we create a user attribute (e.g `pii_access`). We create a `Managers` group with default `pii_access` turned on. All manager-level users will be added to this group.
@@ -51,18 +51,18 @@ end
 So when a manager (with `pii_access = true`) views a dashboard, they will see the full data. When a non-manager views, they will see the customer email redacted.
 
 
-## Implementation (For Viewers Only)
+### Implementation
 
 Let's walk through the detailed steps below.
 
-### 1. Create user_attribute `pii_access` {#step-user_attribute}
+#### 1. Create user_attribute `pii_access` {#step-user_attribute}
 
 Create a [user attribute](/docs/user-attributes) called `pii_access` with Number type. 0 will mean no access, and 1 will mean access.
 
 <img alt="Column-level Permission for PII" title="" src="https://cdn.holistics.io/docs/v3/row-level-permission/clp-create-attr.png" width="772" height="464" />
 
 
-### 2. Create group 'Managers' and add all managers to the group {#step-user-group}
+#### 2. Create group 'Managers' and add all managers to the group {#step-user-group}
 
 Create a usergroup 'Managers'. Also set `pii_access` to 1 for this usergroup.
 
@@ -70,7 +70,7 @@ Add all manager-level users to this group.
 
 <img alt="Column-level Permission for PII" title="" src="https://cdn.holistics.io/docs/v3/row-level-permission/clp-create-group.png" width="916" height="489" />
 
-### 3. Create custom field with PII-aware logic
+#### 3. Create custom field with PII-aware logic
 
 Go to your `users` model (`users` is the model that contains list of users in your system), and create a custom field `email_pii` using [AQL expression](/as-code/reference/expression):
 
@@ -109,7 +109,7 @@ Model users {
 Setting `hidden: true` only hides the field from the field picker UI. Users with Dataset access can still reference hidden fields in custom calculations. Do not rely on this as a security measure.
 :::
 
-### 4. Result
+#### 4. Result
 
 Done. Now when a user explores `email_pii`, or views a chart/dashboard that uses this field, the system checks their PII access and shows the customer email only when they have been granted permission.
 
@@ -117,7 +117,7 @@ Done. Now when a user explores `email_pii`, or views a chart/dashboard that uses
 
 ---
 
-## Enforcing Column-level Permission for Explorers
+## Approach 2: Set up Column-level Permission for Explorers
 
 The approach above works well for Viewers, but **[Explorers (who get shared the underlying dataset)](/docs/datasets#share-dataset)** can bypass it since they have access to the underlying model fields. This section covers how to enforce column-level permission for users with Dataset access.
 
