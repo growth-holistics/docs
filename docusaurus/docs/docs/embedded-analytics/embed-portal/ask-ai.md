@@ -1,6 +1,6 @@
 ---
-title: "Ask AI for embedded analytics"
-sidebar_label: "Ask AI"
+title: "Ask AI for Embedded Analytics"
+sidebar_label: "Embeddable AI (Ask AI in Embed)"
 description: "Enable your embed users to explore data and get insights using natural language with Ask AI"
 ---
 
