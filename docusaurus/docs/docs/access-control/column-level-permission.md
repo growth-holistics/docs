@@ -119,7 +119,7 @@ Done. Now when a user explores `email_pii`, or views a chart/dashboard that uses
 
 ## Enforcing Column-level Permission for Explorers
 
-The approach above works well for Viewers, but **[Explorers (who get shared the underlying dataset](/docs/datasets#share-dataset))** can bypass it since they have access to the underlying model fields. This section covers how to enforce column-level permission for users with Dataset access.
+The approach above works well for Viewers, but **[Explorers (who get shared the underlying dataset)](/docs/datasets#share-dataset)** can bypass it since they have access to the underlying model fields. This section covers how to enforce column-level permission for users with Dataset access.
 
 ### High-level Approach
 
