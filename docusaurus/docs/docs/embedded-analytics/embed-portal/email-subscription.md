@@ -5,7 +5,7 @@ description: "Enable your embed users to schedule and receive dashboard data via
 ---
 
 :::warning UNDER DEVELOPMENT
-This feature is under development. Planned beta: December 2025. Planned GA: January 2026. Timelines may change.
+This feature is under development. Target beta: December 2025. Target GA: January 2026. Timelines may change.
 
 If you'd like early access, contact [support@holistics.io](mailto:support@holistics.io) to join the waitlist.
 :::
@@ -96,32 +96,19 @@ const embed_payload = {
 
 
 
-## How Embed User Data Is Persisted
+## Persisted Embed User Context
 
 Email Subscriptions run on a schedule and may execute when an embed user is not actively using your application. To support this, Holistics stores a minimal set of embed user context from your embed payload so subscriptions can execute reliably and with the correct access controls.
 
-### What Data Is Persisted
+### What’s Stored and How It’s Used
 
 When an embed user accesses the embedded iframe, Holistics stores:
+- Identity: `embed_user_id` and `embed_org_id` (if provided). Used to identify the embed user and retrieve the correct stored context.
+- Delivery email: `embed_user_email`. Where subscription emails are sent
+- Row-level permission attributes: `user_attributes`. Used to apply row-level permissions during subscription execution
+- `permissions` and `settings`: Used to validate what the embed user can export when generating the subscription output (dashboard access and available formats).
 
-- **User identity**: `embed_user_id` and `embed_org_id`, used to [identify the embed user](/docs/embedded-analytics/embed-portal/identity-workspace-settings)
-- **Delivery email**: `embed_user_email` (where subscription emails are sent)
-- **User attributes**: Values used for [row-level permissions](/docs/embedded-analytics/embed-portal/permission-settings)
-- **Settings**: Export and subscription settings from the embed payload
-
-Holistics only stores the information needed to execute embedded queries and subscriptions—no additional user profile data.
-
-### How It Works
-
-Subscriptions are just scheduled embeds—executed with the same identity, permissions, and filters as when the user last accessed the portal.
-
-When a subscription runs, Holistics uses the most recently stored embed user context to:
-
-- Resolve the embed user's identity
-- Check workspace roles and access settings
-- Check the subscription's dashboard access at run time (dashboard must be still included in the embed portal)
-- Apply row-level permissions via `user_attributes`
-- Generate the exported dashboard (and optional raw data attachments if enabled)
+When a subscription runs, Holistics uses the latest stored embed user context to generate and deliver the email. Holistics only stores what’s needed to execute embedded queries and subscriptions—no additional user profile data.
 
 ### How Users Are Identified
 
@@ -129,9 +116,9 @@ Holistics identifies an embed user using `embed_org_id` + `embed_user_id` (see [
 
 ### How Updates Are Applied
 
-Your embed payload is the source of truth. Each time an embed user loads the embedded iframe, Holistics refreshes the stored delivery email (`embed_user_email`), attributes, permissions, and settings from your latest payload.
+When an embed user accesses the embedded iframe, Holistics updates the stored embed user context from the latest payload—including embed_user_email, user_attributes, permissions, and settings.
 
-Future subscription runs use this most recently stored state. Changes to access, `user_attributes`, or `embed_user_email` take effect on the subscription's next scheduled execution after the user accesses the embedded iframe.
+As a result, updates in the embed payload take effect starting with **the next scheduled subscription run after that iframe access**.
 
 ## Admin Guide: Managing Email Subscriptions
 
