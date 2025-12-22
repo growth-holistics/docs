@@ -38,9 +38,9 @@ Users can view, edit, pause, or delete their subscriptions from the subscription
 
 ## How to Set Up Email Subscriptions in Embed Portal
 
-To enable Email Subscriptions, add the highlighted parameters to your embed payload:
+To enable Email Subscriptions, you need to provide [user identity](/docs/embedded-analytics/embed-portal/identity-workspace-settings) and user email, then enable dashboard export and data subscription permissions. See the sample code below for details.
 
-### Full setup (recommended)
+**Full setup (recommended)**
 ```javascript
 const embed_payload = {
   // your embed portal information
@@ -77,7 +77,7 @@ const embed_payload = {
 }
 ```
 
-### Minimal setup (required only)
+**Minimal setup (required only)**
 
 ```javascript
 const embed_payload = {
