@@ -32,13 +32,11 @@ The **controls & filters panel** provides a centralized view to help you manage 
 <p></p>
 What you can do with the **controls & filters panel**:
 
-- See recently changed filters (marked with purple dots)
-- View filters grouped by context ("In this tab" vs "From other tabs")
-- Identify unmapped filters
 - Quickly locate any filter on the dashboard
-- View which visualizations each filter affects
-- Reset filters at different levels (current tab only, specific tabs, or the entire dashboard).
 - Apply filters directly from the panel
+- See changed filters (marked with purple dots)
+- Reset filters at current tab, specific tabs, or entire dashboard
+- View which visualizations each filter maps to and identify unmapped filters
 
 ### How it works and behaviors
 
