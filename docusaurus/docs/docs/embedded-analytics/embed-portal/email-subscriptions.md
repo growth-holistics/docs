@@ -5,7 +5,9 @@ description: "Enable your embed users to schedule and receive dashboard data via
 ---
 
 :::warning UNDER DEVELOPMENT
-This feature is under development. Target beta: December 2025. Target GA: January 2026. Timelines may change.
+This feature is under development. 
+- Target beta: December 2025. 
+- Target GA: January 2026. 
 
 If you'd like early access, contact [support@holistics.io](mailto:support@holistics.io) to join the waitlist.
 :::
