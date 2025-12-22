@@ -155,7 +155,7 @@ Note that the query itself takes < 300ms to run in the database.
   * UHUGEINT
 * See [Number precision](#number-precision) below.
 #### Databricks
-* [Databricks Cloud Fetch](https://www.databricks.com/blog/2021/08/11/how-we-achieved-high-bandwidth-connectivity-with-bi-tools.html) is enabled.
+* Holistics uses [Databricks Cloud Fetch](https://www.databricks.com/blog/2021/08/11/how-we-achieved-high-bandwidth-connectivity-with-bi-tools.html) to enable high-bandwidth data transfer (aka. the _Parallel Download_ feature).
 
 #### Unsupported Databases:
 * If you are using another database that is [supported by Holistics](/docs/connect/databases-supported) but has not been supported by Holistics **Canal**, please let us know via this [form](https://form.jotform.com/230511857392457/prefill/66fcc4dc303765e102d717984267).
