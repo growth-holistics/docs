@@ -17,9 +17,7 @@ With Holistics filters, you can:
 
 ## Filter multiple visualizations at once
 
-When you need to see trends across your entire dashboard with a consistent lens — like analyzing Q3 data or focusing on a specific region — use **dashboard filters** to apply the same filter across multiple visualizations simultaneously.
-
-Find the filter either directly on the dashboard or in the Filter Panel. After updating the values, click Apply to see all compatible visualizations refresh with the new data.
+**Dashboard filters** apply the same filter across multiple visualizations simultaneously, helping you analyze your entire dashboard through a consistent lens.
 
 <VideoPlayer src="https://media.holistics.io/873af963-Dashboard-Filter---Docs---Latest-v2.mp4" />
 
@@ -34,21 +32,21 @@ The **controls & filters panel** provides a centralized view to help you manage 
 <p></p>
 What you can do with the **controls & filters panel**:
 
-- **See recently changed filters** - Purple dots indicate which controls have newly applied values.
-- **View filters grouped by relevant context**: Controls are grouped into "In this tab" and "From other tabs," making it clear which filters are relevant to your current view.
-- **Identify unmapped filters** - Inactive controls with no mappings are displayed, helping you spot controls that need to be connected to visualizations.
-- **Quickly locate any filter** - Click the locate icon next to any control to jump directly to it on the dashboard.
-- **View filter mappings on hover** - Hover over any control to see which visualizations it affects. You can also click on any listed visualization to locate it.
-- **Reset** **filters** **at different levels** - Reset controls to their default values at different levels: current tab only, specific tabs, or the entire dashboard.
-- **Interact with filters directly at the panel** - Apply filter changes directly from the panel without returning to the dashboard view. This is especially useful for dense or lengthy dashboards.
+- See recently changed filters (marked with purple dots)
+- View filters grouped by context ("In this tab" vs "From other tabs")
+- Identify unmapped filters
+- Quickly locate any filter on the dashboard
+- View which visualizations each filter affects
+- Reset filters at different levels (current tab only, specific tabs, or the entire dashboard).
+- Apply filters directly from the panel
 
-### How it works and behavior
+### How it works and behaviors
 
-- **Filtered views can be shared and bookmarked** as the URL contains your filter state. Recipients see the same filtered view when they click your link.
+- **Filtered views can be shared and bookmarked** - The URL automatically updates to include your filter state (e.g., `dashboard/sales-overview?_fstate=qKs9pdVM`). Recipients see the same filtered view when they click your link.
 
-- **Filters work on hidden fields** - Dashboard filters work even when the filtered field isn't visible in the visualization. For example, filter by customer segment without showing the segment column in your revenue table.
+- **Filters work on fields not displayed in the visualization** - Dashboard filters work even when the filtered field isn't displayed in the visualization. For example, filter by customer segment without showing the segment column in your revenue table.
 
-- **Filters can be scoped** to affect all visualizations using the filtered field, or configured to apply to specific visualization blocks only (see [Setup dashboard filter](/docs/filters)).
+- **Filters can be scoped** - Dashboard filter can be configured to affect all visualization blocks on the dashboard, or limit them to specific visualizations only (see [Setup dashboard filter](/docs/filters)).
 
 ## Filter a single visualization
 When you want to drill into a specific visualization without affecting other visualizations — like investigating an outlier or exploring a particular data segment — use **local condition** to isolate your analysis to just that visualization.
@@ -57,7 +55,7 @@ Local conditions are filters that apply only to one specific visualization block
 
 You can add local conditions in multiple ways as below:
 
-### Using the visualization's tool bar
+### Using the visualization's toolbar
 
 Hover over any visualization and click the filter icon in the toolbar. You'll see all currently applied conditions and can configure additional filter logic.
 <VideoPlayer src="https://media.holistics.io/0cb5baca-Block-filter---Docs.mp4" />
@@ -97,14 +95,13 @@ Right-click different parts of your table for specific filtering options:
 
 <VideoPlayer src="https://media.holistics.io/9437cf8c-Quick-filter---Table-1-.mp4" />
 
-### How it works and behavior
+### How it works and behaviors
 
-- **Filters work on hidden fields** - Block filters work even when the filtered field isn't visible in the visualization. For example, filter by customer segment without showing the segment column in your revenue table.
+- **Filters work on fields not displayed in the visualization** - Local conditions work even when the filtered field isn't displayed in the visualization. For example, filter by customer segment without showing the segment column in your revenue table.
 
 - **Local condition are temporary** and reset when the page refreshes. They're ideal for quick, exploratory analysis without permanently changing your dashboard view.
 
 - **Local condition combine with dashboard filters** - When both exist, they use AND logic, meaning both conditions must be met for data to be rendered.
-
 ---
 
 ## Advanced Filtering Options
@@ -119,4 +116,4 @@ Holistics also supports other advanced filtering options:
 - [Show rows with no data when applying filters](/docs/filters/show-row-no-data-applying-filter)
 
 ---
-*Ready to explore your data? Start with dashboard filters for broad analysis and use block filters for detailed investigation. For interactive data discovery, explore [Cross-Filtering](/docs/cross-filtering).*
+*Ready to explore your data? Start with dashboard filters for broad analysis and use local conditions for detailed investigation. For interactive data discovery, explore [Cross-Filtering](/docs/cross-filtering).*
