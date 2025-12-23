@@ -49,6 +49,25 @@ This workflow lets analysts experiment with calculations in a real dashboard con
 
 This approach reduces risk - you see results immediately in your actual report before committing to the data model.
 
+## How to Promote an Ad-hoc Field
+
+Once you have an ad-hoc field in a dashboard that you want to make permanent, you can promote it from the Development workspace.
+
+<figure class='video-container'>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/cpuAysid-9Q?si=DcPpz5mExLn0kTUX" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</figure>
+
+Here's how:
+
+1. Open the dashboard containing the ad-hoc field in **Development mode**.
+2. Locate the ad-hoc field in the visualization settings or data panel.
+3. Click the `...` menu next to the ad-hoc field.
+4. Select **"Promote"** to convert it into a permanent dataset field.
+
+![](https://media.holistics.io/9434a221-promote-ad-hoc.png)
+
+Once promoted, the field becomes part of the dataset and can be used across all reports and dashboards that use that dataset.
+
 ## See Also
 
 - [Ad-hoc Fields](/docs/ad-hoc-fields) - How to create ad-hoc metrics and dimensions
