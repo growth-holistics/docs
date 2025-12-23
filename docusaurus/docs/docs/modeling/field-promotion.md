@@ -29,9 +29,9 @@ This workflow enables business users to propose new metrics that analysts can re
 
 This creates a natural "propose → review → approve" workflow. Business users can self-serve without waiting for the data team, while analysts maintain data quality by acting as gatekeepers.
 
-### Analyst Testing Before Committing
+### Analyst Testing Before Promoting
 
-This workflow lets analysts experiment with calculations in a real dashboard context before adding them to the data model.
+This workflow lets analysts experiment with calculations in a real dashboard context before adding them to the dataset.
 
 **Scenario:** An analyst is building a new dashboard and needs to test several metric variations.
 
@@ -47,7 +47,7 @@ This workflow lets analysts experiment with calculations in a real dashboard con
 
 4. **Promote for reuse**: Instead of recreating the same ad-hoc fields in each visualization block, they promote the proven fields to the dataset and reference them across all blocks.
 
-This approach reduces risk - you see results immediately in your actual report before committing to the data model.
+This approach reduces risk - you see results immediately in your actual report before promoting to the dataset.
 
 ## How to Promote an Ad-hoc Field
 
