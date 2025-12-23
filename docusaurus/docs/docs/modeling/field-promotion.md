@@ -53,10 +53,6 @@ This approach reduces risk - you see results immediately in your actual report b
 
 Once you have an ad-hoc field in a dashboard that you want to make permanent, you can promote it from the Development workspace.
 
-<figure class='video-container'>
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/cpuAysid-9Q?si=DcPpz5mExLn0kTUX" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</figure>
-
 Here's how:
 
 1. Open the dashboard containing the ad-hoc field in **Development mode**.
