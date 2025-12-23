@@ -15,6 +15,10 @@ When business users or analysts create [ad-hoc fields](/docs/ad-hoc-fields) whil
 
 This workflow enables business users to propose new metrics that analysts can review and promote.
 
+<figure class='video-container'>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/8aiLn8p-L5o?si=o1TxJoCPWC6tBte7&autoplay=1&loop=1&mute=1&playlist=8aiLn8p-L5o" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</figure>
+
 **Scenario:** A sales manager needs a "Revenue per Active Customer" metric that doesn't exist in the dataset.
 
 1. **Business user creates the ad-hoc field**: In Reporting, they [explore a dataset](/docs/data-exploration) or open a dashboard, create an ad-hoc metric with the formula, and save it to a dashboard.
