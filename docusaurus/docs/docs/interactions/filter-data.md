@@ -58,19 +58,15 @@ You can apply local conditions in two ways: through quick filtering (right-click
 
 Right-click different elements in your visualization for context-specific filtering options:
 
-**Include/Exclude values** — Right-click on x-axis labels or legend items that show dimension values to keep only specific segments or remove outliers from your analysis.
-<VideoPlayer src="https://media.holistics.io/b1f40049-Quick-filtering---X-axis---With-background.mp4" />
+**Include/Exclude values** — Right-click on x-axis labels or legend items that show dimension values to keep only specific segments or remove outliers from your analysis. <VideoPlayer src="https://media.holistics.io/b1f40049-Quick-filtering---X-axis---With-background.mp4" />
 
-**Apply Top N / Bottom N** — Right-click on legend items that display metric names to instantly focus on your highest or lowest performing segments.
-<VideoPlayer src="https://media.holistics.io/b2a16443-Quick-filtering---Top---Bottom-N.mp4" />
+**Apply Top N / Bottom N** — Right-click on legend items that display metric names to instantly focus on your highest or lowest performing segments. <VideoPlayer src="https://media.holistics.io/b2a16443-Quick-filtering---Top---Bottom-N.mp4" />
 
-**Filter by value** — Right-click on any data point to filter using greater than (`>`) or less than (`<`) comparisons. Perfect for finding all values above a threshold or identifying outliers that exceed specific targets.
-<VideoPlayer src="https://media.holistics.io/7e3ca858-Quick-filter---Data-point.mp4" />
+**Filter by value** — Right-click on any data point to filter using greater than (`>`) or less than (`<`) comparisons. Perfect for finding all values above a threshold or identifying outliers that exceed specific targets. <VideoPlayer src="https://media.holistics.io/7e3ca858-Quick-filter---Data-point.mp4" />
 
 ### Using the visualization's toolbar
 
-For more filtering options, hover over any chart and click the filter icon in the toolbar. You'll see all currently applied conditions and can configure additional filter logic.
-<VideoPlayer src="https://media.holistics.io/0cb5baca-Block-filter---Docs.mp4" />
+For more filtering options, hover over any chart and click the filter icon in the toolbar. You'll see all currently applied conditions and can configure additional filter logic. <VideoPlayer src="https://media.holistics.io/0cb5baca-Block-filter---Docs.mp4" />
 
 ### How it works and behaviors
 
