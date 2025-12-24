@@ -1,7 +1,7 @@
 ---
 title: "Control Which Dimensions Can Group Your Metrics"
 description: Control how filters and aggregations flow between models in relationships
-slug: /docs/datasets/filter-direction
+slug: /docs/filter-direction
 ---
 
 ## Introduction
@@ -65,7 +65,7 @@ This creates a many-to-many join between the two fact tables, resulting in **inf
 
 ### Example: Unintended Intermediate Join
 
-A user wants **inventory quantities by user email**:
+What if you want to analyze **inventory quantities by user email**:
 
 - **Metric:** `SUM(fct_inventory.quantity_available)`
 - **Dimension:** `dim_users.email`
