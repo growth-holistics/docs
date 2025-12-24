@@ -21,7 +21,12 @@ With Holistics filters, you can:
 
 <VideoPlayer src="https://media.holistics.io/873af963-Dashboard-Filter---Docs---Latest-v2.mp4" />
 
-### Track and manage filters across dashboard
+### How it works and behaviors
+- **Filters work on fields not displayed in the visualization** - Dashboard filters work even when the filtered field isn't displayed in the visualization. For example, filter by customer segment without showing the segment column in your revenue table.
+
+- **Filters can be scoped** - Dashboard filter can be configured to affect all visualization blocks on the dashboard, or limit them to specific visualizations only (see [Setup dashboard filter](/docs/filters)).
+
+## Track and manage filters across dashboard
 
 When working with dashboards containing a large number of visualizations and filter mappings, understanding which filters affect which visualizations can become challenging—especially as you navigate between tabs. 
 
@@ -38,68 +43,40 @@ What you can do with the **controls & filters panel**:
 - Reset filters at current tab, specific tabs, or entire dashboard
 - View which visualizations each filter maps to and identify unmapped filters
 
-### How it works and behaviors
-
-- **Filtered views can be shared and bookmarked** - The URL automatically updates to include your filter state (e.g., `dashboard/sales-overview?_fstate=qKs9pdVM`). Recipients see the same filtered view when they click your link.
-
-- **Filters work on fields not displayed in the visualization** - Dashboard filters work even when the filtered field isn't displayed in the visualization. For example, filter by customer segment without showing the segment column in your revenue table.
-
-- **Filters can be scoped** - Dashboard filter can be configured to affect all visualization blocks on the dashboard, or limit them to specific visualizations only (see [Setup dashboard filter](/docs/filters)).
+## Share dashboard with filters
+When you apply dashboard filters, the URL automatically updates to include your filter state (e.g., `dashboard/sales-overview?_fstate=qKs9pdVM`). Share this URL with others to give them the exact same filtered view — perfect for highlighting specific insights or focusing discussions on relevant data.
 
 ## Filter a single visualization
-When you want to drill into a specific visualization without affecting other visualizations — like investigating an outlier or exploring a particular data segment — use **local condition** to isolate your analysis to just that visualization.
 
-Local conditions are filters that apply only to one specific visualization block, leaving all other visualizations unchanged. This gives you the flexibility to explore individual visualizations independently while maintaining the overall dashboard context.
+Use **local conditions** to filter individual visualizations without affecting the rest of your dashboard. These temporary filters are ideal for drilling into specific data points during exploration.
 
-You can add local conditions in multiple ways as below:
+You can apply local conditions in two ways: through quick filtering (right-click) for instant actions, or through the visualization toolbar for more complex conditions.
+
+### Quick filtering with right-click
+
+Right-click different elements in your visualization for context-specific filtering options:
+
+**Include/Exclude values** — Right-click on x-axis labels or legend items that show dimension values to keep only specific segments or remove outliers from your analysis.
+<VideoPlayer src="https://media.holistics.io/b1f40049-Quick-filtering---X-axis---With-background.mp4" />
+
+**Apply Top N / Bottom N** — Right-click on legend items that display metric names to instantly focus on your highest or lowest performing segments.
+<VideoPlayer src="https://media.holistics.io/b2a16443-Quick-filtering---Top---Bottom-N.mp4" />
+
+**Filter by value** — Right-click on any data point to filter using greater than (`>`) or less than (`<`) comparisons. Perfect for finding all values above a threshold or identifying outliers that exceed specific targets.
+<VideoPlayer src="https://media.holistics.io/7e3ca858-Quick-filter---Data-point.mp4" />
 
 ### Using the visualization's toolbar
 
-Hover over any visualization and click the filter icon in the toolbar. You'll see all currently applied conditions and can configure additional filter logic.
+For more filtering options, hover over any chart and click the filter icon in the toolbar. You'll see all currently applied conditions and can configure additional filter logic.
 <VideoPlayer src="https://media.holistics.io/0cb5baca-Block-filter---Docs.mp4" />
-
-### Right-click on visualization elements
-Right-click provides quick filtering capabilities as an alternative to the toolbar filter. Simply right-click any element in your visualization — whether it's a chart or table — for context-specific filter options.
-
-#### For charts
-
-Right-click on different chart components to filter your data:
-
-**X-axis labels**: Right-click on any x-axis value to focus on or remove specific categories or time periods:
-- **Keep only** — Show only the selected value (e.g., keep only data before "Jan 2023")
-- **Exclude** — Remove the selected value from results (e.g., exclude category "Television")
-
-<VideoPlayer src="https://media.holistics.io/b1f40049-Quick-filtering---X-axis---With-background.mp4" />
-
-**Legend items**: The available actions depend on what your legend displays:
-- If the legend shows a dimension value (e.g., "APAC", "Enterprise") — You can **Keep only** or **Exclude** that segment
-- If the legend shows a metric name (e.g., "Revenue", "Orders") — You can filter **Top 3 / Bottom 3** to rank by that metric
-<VideoPlayer src="https://media.holistics.io/8f76fd96-Quick-filtering---Legend.mp4" />
-
-**Data points**: Right-click on any data point to filter based on that value:
-- **Filter by value** — Apply comparisons like greater than (`>`), less than (`<`), equal to (`=`), or not equal to (`≠`)
-- **Top 3 / Bottom 3** — Show the highest or lowest values
-
-This is useful when a data point catches your attention and you want to see everything above or below that threshold.
-<VideoPlayer src="https://media.holistics.io/7e3ca858-Quick-filter---Data-point.mp4" />
-
-#### For tables and pivot tables
-
-Right-click different parts of your table for specific filtering options:
-
-- **Column headers** — Right-click to apply Top N or Bottom N filters to rank your data
-- **Row headers** (dimension values) — Right-click to **Include** or **Exclude** specific dimension values
-- **Value cells** — Right-click to apply Top/Bottom filters or filter by the specific value in that cell
-
-<VideoPlayer src="https://media.holistics.io/9437cf8c-Quick-filter---Table-1-.mp4" />
 
 ### How it works and behaviors
 
 - **Filters work on fields not displayed in the visualization** - Local conditions work even when the filtered field isn't displayed in the visualization. For example, filter by customer segment without showing the segment column in your revenue table.
 
-- **Local condition are temporary** and reset when the page refreshes. They're ideal for quick, exploratory analysis without permanently changing your dashboard view.
+- **Local conditions are temporary** and reset when the page refreshes. They're ideal for quick, exploratory analysis without permanently changing your dashboard view.
 
-- **Local condition combine with dashboard filters** - When both exist, they use AND logic, meaning both conditions must be met for data to be rendered.
+- **Local conditions combine with dashboard filters** - When both exist, they use AND logic, meaning both conditions must be met for data to be rendered.
 ---
 
 ## Advanced Filtering Options
