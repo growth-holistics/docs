@@ -45,7 +45,7 @@ What you can do with the **controls & filters panel**:
 
 ## Share dashboard with filters
 When you apply dashboard filters, the URL automatically updates to include your filter state (e.g., `dashboard/sales-overview?_fstate=qKs9pdVM`). Share this URL with others to give them the exact same filtered view — perfect for highlighting specific insights or focusing discussions on relevant data.
-<img alt="" title="" src="https://media.holistics.io/6e44d9c9-Share-dashboard-with-filter.png" width="1089" height="625" />
+<img alt="" title="" src="https://media.holistics.io/e870ed41-Share-dashboard-with-filter.png" width="1089" height="625" />
 
 
 ## Filter a single visualization
