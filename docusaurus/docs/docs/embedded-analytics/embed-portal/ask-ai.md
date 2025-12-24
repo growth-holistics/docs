@@ -1,6 +1,6 @@
 ---
 title: "Ask AI for Embedded Analytics"
-sidebar_label: "Embeddable AI (Ask AI in Embed)"
+sidebar_label: "Embeddable Ask AI"
 description: "Enable your embed users to explore data and get insights using natural language with Ask AI"
 ---
 
@@ -33,9 +33,9 @@ Users can hover over any chart and click "Ask AI" to get instant insights, expla
 
 ## How to Set Up Ask AI in Embed Portal
 
-### Prerequisites
-
-Before enabling Ask AI in Embed Portal, make sure AI is enabled in your workspace. See [Getting Started with Holistics AI](/docs/ai#getting-started) for instructions.
+To use Embeddable AI, make sure you enabled:
+- [AI](/docs/ai#getting-started): Powers the natural language query capabilities.
+- [Embed Portal](https://form.jotform.com/230511857392457/prefill/684bfbbc30393001e0ede1234b54): The embedding framework to integrate Ask AI into your application.
 
 ### Enable Ask AI in Embed Portal
 
