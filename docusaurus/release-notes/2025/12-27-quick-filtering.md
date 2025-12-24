@@ -15,8 +15,7 @@ With **Quick Filtering** capabilities, you can just right-click any data point o
 ### Right-click to include/exclude
 Remove unusually high or low values that might skew your analysis with exclude, or spotlight specific subsets by including them. You can do this by right-click on x-axis or legend that contain the dimension value. <VideoPlayer src="https://media.holistics.io/b1f40049-Quick-filtering---X-axis---With-background.mp4" />
 
-Or by right-click on rows header of table / pivot table
-<VideoPlayer src="https://media.holistics.io/a96f3d01-Quick-filter---Table---Row-header.mp4" />
+Or by right-click on rows header of table / pivot table <VideoPlayer src="https://media.holistics.io/a96f3d01-Quick-filter---Table---Row-header.mp4" />
 
 
 ### Right-click to apply Top N / Bottom N filter
