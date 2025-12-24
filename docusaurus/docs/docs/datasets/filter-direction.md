@@ -44,7 +44,7 @@ Business users expect to select any metric and dimension combination and get cor
 
 ### Example: Unintended Cross-Fact Join
 
-Suppose a user wants to analyze **inventory quantities by order status**:
+Suppose you want to analyze **inventory quantities by order status**:
 
 - **Metric:** `SUM(fct_inventory.quantity_available)`
 - **Dimension:** `fct_orders.status`
