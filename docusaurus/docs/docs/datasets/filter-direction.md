@@ -6,7 +6,7 @@ slug: /docs/datasets/filter-direction
 
 ## Introduction
 
-When working with datasets that have multiple fact tables sharing common dimensions (a [galaxy schema](/docs/modeling/modeling-patterns/galaxy-schema)), you may encounter an issue: Holistics can automatically find join paths between models that might produce unexpected result.
+When working with datasets that have multiple fact tables sharing common dimensions (a [galaxy schema](/docs/modeling/modeling-patterns/galaxy-schema)), you may encounter an issue: Holistics can automatically find join paths between models that might produce unexpected results.
 
 Consider this e-commerce dataset with two fact tables (`fct_orders` and `fct_inventory`) sharing several dimension tables:
 
