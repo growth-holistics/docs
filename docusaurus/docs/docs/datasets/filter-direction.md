@@ -137,11 +137,11 @@ With this setup:
 - ✅ `fact_inventory` metrics can be grouped by `dim_products`, `dim_merchants`, and `dim_categories`
 - ❌ `fact_inventory` metrics **cannot** be grouped by `dim_users`, `dim_cities`, or `fact_orders` fields (no valid path exists)
 
-## Edge Cases
+## Edge Cases: Legitimate Reverse-Flow Queries
 
-### Legitimate Reverse-Flow Queries
+Sometimes you have a valid business need to query in the "reverse" direction. Here are two common scenarios:
 
-Sometimes you have a valid business need to query in the "reverse" direction. For example:
+**Use case 1: Aggregating dimension attributes by fact attributes**
 
 > "What's the latest user sign-up date for each order status?"
 
@@ -149,15 +149,31 @@ This requires: `fact_orders.status → dim_users.sign_up_date`
 
 The relationship is still 1-to-many (one user has many orders) with no fan-out risk, but `filter_direction: 'one_way'` blocks it because it goes "backwards" from the fact to the dimension.
 
-**Solution:** Use [`with_relationships()`](/as-code/reference/with_relationships) to override the direction for specific metrics:
+**Use case 2: Many-to-many between dimensions via a bridge table**
+
+> "List all users purchase a specific product"
+
+This requires traversing: `dim_products → fact_orders → dim_users`
+
+Here, `fact_orders` acts as a bridge table connecting two dimension models. With `one_way` on both relationships, you can't traverse from `dim_users` through to `dim_products`.
+
+
+### Solution
+
+For both use cases above, you have two options
+
+**Option 1: Override for a specific metric**
+
+Use [`with_relationships()`](/as-code/reference/with_relationships) to override the direction for individual metrics. This keeps the default `one_way` protection while allowing specific metrics to use bidirectional traversal.
 
 ```aml title="ecommerce.dataset.aml"
 Dataset ecommerce {
   // ... models and relationships ...
 
+  
+  // Use case 1: Aggregating dimension attributes by fact attributes
   metric latest_user_signup_by_order_status {
     label: "Latest User Sign-up Date"
-    description: "Shows the most recent user sign-up date"
     definition: @aql
       max(dim_users.sign_up_date)
       | with_relationships(
@@ -165,7 +181,48 @@ Dataset ecommerce {
         )
     ;;
   }
+
+  
+  // Use case 2: Many-to-many between dimensions via a bridge table
+  metric list_users_by_products {
+    label: "List All Users Purchase Product"
+    definition: @aql
+      unique(dim_users.email)
+      | with_relationships(
+          relationship(fact_orders.user_id > dim_users.id, true, 'two_way')
+        )
+    ;;
+  }
+
 }
 ```
 
-This allows the specific metric to use bidirectional traversal while keeping the default `one_way` protection for everything else.
+**Option 2: Change the relationship to `two_way`**
+
+If you have multiple scenarios where reverse-flow queries make sense between two models, change the relationship's `filter_direction` from `'one_way'` to `'two_way'`:
+
+```aml title="ecommerce.dataset.aml"
+Dataset ecommerce {
+  ...
+
+  relationships: [
+    //highlight-next-line
+    relationship(fact_orders.user_id > dim_users.id, true, 'two_way'),
+    relationship(fact_orders.product_id > dim_products.id, true, 'one_way'),
+
+    relationship(fact_inventory.product_id > dim_products.id, true, 'one_way'),
+
+    relationship(dim_users.city_id > dim_cities.id, true, 'one_way'),
+    relationship(dim_products.merchant_id > dim_merchants.id, true, 'one_way'),
+    relationship(dim_products.category_id > dim_categories.id, true, 'one_way'),
+  ]
+}
+```
+
+In a multi-fact setup, changing one relationship to `two_way` won't cause cross-fact or intermediate joins as long as the other relationships remain `one_way`. 
+
+In the example above, setting `fact_orders → dim_users` to `two_way` is safe because `dim_products → fact_orders` is still `one_way`, there's no path from `dim_users` to `fact_inventory`.
+
+:::warning
+Be careful when setting relationships to `two_way` in multi-fact scenarios. If you set too many relationships to `two_way`, you may inadvertently create paths between fact tables, leading to the same cross-fact join issues described earlier. Always review your relationship graph to ensure no unintended paths exist.
+:::
