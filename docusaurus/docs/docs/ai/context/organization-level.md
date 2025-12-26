@@ -15,48 +15,62 @@ Organization-level context typically includes:
 - Response Preferences: Standardized instructions for the AI’s tone, language, and writing style.
 - Data Exploration: Configurations that map specific user roles or attributes to their most relevant datasets.
 
-## How to enrich organization-level context for AI?
+## How to add this context?
 
-Please follow these steps:
-- Go to Development > Project Explorer > settings > ai > `context.aml`
-- Define your logics by AML or natural language under `const ai_context = @md`
+In Holistics, you can add your organization-level context in the file `context.aml`. We have already created an empty file for you to start with.
 
-Below is an example of Adventure Works - an international bike company:
+You can find it under either:
+- Development > Project Explorer > settings > ai
+- Your Tenant name > Organization Settings > More Settings > AI Settings
+
+Next step, define your logics by AML or natural language under `const ai_context = @md`.
+
+## Examples
+
+### Add business background
 
 ```aml
-
-const product_context = ''' 
-  Preferred dataset: ${adventure_works_product_sales}
-  Focused analyses: 
-    - Sales: Sales trends over time, sales by territory, sales by product, sales by customer segment
-    - Products: Product profit margin, reviews and ratings
-'''
-
-const customer_context = '''
-  Preferred dataset: ${adventure_works_customers}
-  Focused analyses:
-    - Growth of new customers and return customers over time
-    - Shopping behaviors (frequency, order value, payment method, etc)
-'''
-
-const purchasing_context = '''
-  Preferred dataset: ${adventure_works_purchasing}
-  Focused analyses:
-    - Purchase order trends (volume, value, frequency)
-    - Vendor performance (on-time delivery, rejection rates, credit rating)
-    - Inventory status (out-of-stock rates, safety stock analysis)
-'''
-
-// highlight-start
 const ai_context = @md
 
-## Business Overview
-  Adventure Works sells high-quality road bikes and mountain bikes,
-  and cycling accessories such as bike racks, stands, tires and tubes, etc.
+## Business Background:
+    Adventure Works sells high-quality road bikes and mountain bikes, 
+    and cycling accessories such as bike racks, stands, tires and tubes, etc.
+
+;;
+
+```
+
+### Add AI repsonse preference
+
+```aml
+const ai_context = @md
 
 ## AI Response Preferences
   - Be concise, professional and objective
   - Always give 1-2 key insights and suggest next steps for deeper analysis
+
+;;
+
+```
+
+### Customize responses by user attribute
+
+```aml
+
+const product_context = ''' 
+  Preferred dataset: ${products_dataset}
+'''
+
+const customer_context = '''
+  Preferred dataset: ${customers_dataset}
+'''
+
+const purchasing_context = '''
+  Preferred dataset: ${purching_dataset}
+'''
+
+// highlight-start
+const ai_context = @md
 
 ${
   if (H.current_user.team == 'Business Analyst') {
