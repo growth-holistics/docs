@@ -1,5 +1,7 @@
 ---
-title: "Set a default map view"
+title: "Set a Default Map View"
+description: "Learn how to set a custom default map view with a specific zoom level and center point for your users."
+slug: "/docs/charts/map/set-default-map-view"
 ---
 
 ## Set a default map view
