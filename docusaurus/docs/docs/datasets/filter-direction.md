@@ -78,7 +78,7 @@ For example, given a relationship `fact_orders.user_id > dim_users.id`:
 
 It's a property of the [relationship configuration](/docs/datasets/dataset-relationships) in a dataset:
 
-```aml
+```aml title="ecommerce.dataset.aml"
 Dataset ecommerce {
   ...
 
