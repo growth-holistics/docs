@@ -1,38 +1,34 @@
 ---
-title: "Control Which Dimensions Can Group Your Metrics"
+title: "Configuring fact-dimension compatibility"
 description: Control how filters and aggregations flow between models in relationships
 slug: /docs/filter-direction
 ---
 
 ## Introduction
 
-When working with datasets that have multiple fact tables sharing common dimensions (a [galaxy schema](/docs/modeling/modeling-patterns/galaxy-schema)), you may encounter an issue: Holistics automatically finds join paths between models that might produce unexpected results.
+In a multi-fact modeling setup (like a [galaxy schema](/docs/modeling/modeling-patterns/galaxy-schema)), each metric belongs to a specific fact table and has a defined set of dimensions that make analytical sense to segment by.
 
 Consider this e-commerce dataset with two fact tables (`fct_orders` and `fct_inventory`) sharing several dimension tables:
-
-<iframe width="100%" height="600" src='https://dbdiagram.io/e/6936797085d373de45cfd71d/69398f38e877c630744fa887'> </iframe>
 
 ```aml title="ecommerce.dataset.aml"
 Dataset ecommerce {
   ...
-  
+
   models: [
-    dim_users, dim_products, dim_dates, dim_cities,
+    dim_users, dim_products, dim_cities,
     dim_merchants, dim_categories,
     fct_orders, fct_inventory
   ]
 
   relationships: [
-    // Dimension to fct_orders (one-way: dimension filters fact)
+    // Dimension to fct_orders
     relationship(fct_orders.user_id > dim_users.id, true),
     relationship(fct_orders.product_id > dim_products.id, true),
-    relationship(fct_orders.created_date > dim_dates.date_key, true),
 
-    // Dimension to fct_inventory (one-way: dimension filters fact)
+    // Dimension to fct_inventory
     relationship(fct_inventory.product_id > dim_products.id, true),
-    relationship(fct_inventory.created_date > dim_dates.date_key, true),
 
-    // Dimension chains (one-way flows through)
+    // Dimension chains
     relationship(dim_users.city_id > dim_cities.id, true),
     relationship(dim_products.merchant_id > dim_merchants.id, true),
     relationship(dim_products.category_id > dim_categories.id, true),
@@ -40,39 +36,31 @@ Dataset ecommerce {
 }
 ```
 
-Business users expect to select any metric and dimension combination and get correct results. However, when Holistics finds indirect paths through shared dimensions, it can return inflated or incorrect aggregations.
+Based on the schema above, **each metric should only be combined with certain dimensions**:
+
+<VideoPlayer src="https://media.holistics.io/26752ed0-metric-can-group-with.mp4" />
+
+- **`total_orders`** (from `fct_orders`) makes sense to segment by dimensions from `dim_users`, `dim_products`, `dim_cities`, `dim_merchants`, and `dim_categories`
+- **`total_inventory`** (from `fct_inventory`) makes sense to segment by dimensions from `dim_products`, `dim_merchants`, and `dim_categories`
+
+## The problem: Invalid breakdowns are allowed by default
+
+With the above setup, some metric-dimension combinations don't make analytical sense:
+
+### Example: Unintended Intermerdiate Join
+
+`total_inventory` by `dim_users.email`: inventory isn't tied to users
+
+![](https://media.holistics.io/95493855-intermediate-join.png)
 
 ### Example: Unintended Cross-Fact Join
 
-Suppose you want to analyze **inventory quantities by order status**:
+- `total_inventory` by `fct_orders.status`: inventory isn't tied to orders
+- `total_orders` by `fact_inventory.id`: inventory isn't tied to orders
 
-- **Metric:** `SUM(fct_inventory.quantity_available)`
-- **Dimension:** `fct_orders.status`
+![](https://media.holistics.io/964f6639-cross-fact-join.png)
 
-There's no direct relationship between `fct_inventory` and `fct_orders`. However, Holistics finds an indirect path:
-
-```
-fct_orders → dim_products → fct_inventory
-```
-
-or
-
-```
-fct_orders → dim_dates → fct_inventory
-```
-
-This creates a many-to-many join between the two fact tables, resulting in **inflated totals** from an implicit cartesian product. The query runs without errors, but the numbers are wrong analytically.
-
-### Example: Unintended Intermediate Join
-
-What if you want to analyze **inventory quantities by user email**:
-
-- **Metric:** `SUM(fct_inventory.quantity_available)`
-- **Dimension:** `dim_users.email`
-
-Holistics might traverse: `dim_users → fct_orders → dim_products → fct_inventory`
-
-This unnecessarily introduces order data into the aggregation path, producing incorrect counts.
+By default, Holistics allows these combinations because it finds indirect join paths through shared dimensions (e.g., `dim_users → fct_orders → dim_products → fct_inventory`). This can produce incorrect or inflated results.
 
 ## Why This Happens
 

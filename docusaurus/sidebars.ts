@@ -339,7 +339,7 @@ const sidebars = {
           label: "Advanced Topics",
           items: [
             { type: "doc", id: "docs/datasets/dataset-path-ambiguity", label: "Handle Path Ambiguity" },
-            { type: "doc", id: "docs/datasets/filter-direction", label: "Control Which Dimensions Can Group Your Metrics" },
+            { type: "doc", id: "docs/datasets/filter-direction", label: "Configuring fact-dimension compatibility" },
             "docs/faqs/how-holistics-handles-joins",
             "docs/faqs/fan-out-issue",
           ]
