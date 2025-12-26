@@ -56,7 +56,7 @@ With the above setup, some metric-dimension combinations don't make analytical s
 #### Example: Unintended Cross-Fact Join
 
 - `total_inventory` by `fact_orders.status`: inventory isn't tied to orders
-- `total_orders` by `fact_inventory.id`: inventory isn't tied to orders
+- `total_orders` by `fact_inventory.id`: orders isn't tied to inventory
 
 ![](https://media.holistics.io/964f6639-cross-fact-join.png)
 
@@ -99,9 +99,9 @@ Dataset ecommerce {
 | `one_way` | Filters flow only from the "one" side (dimension) to the "many" side (fact). | Standard dimension-to-fact relationships. <br/><br/>Use this as your default for <br/>* [Star schema](/docs/modeling/modeling-patterns/star-schema) or <br/>* [Galaxy schema](/docs/modeling/modeling-patterns/galaxy-schema). |
 | `two_way` | Filters can flow in both directions. | * [Many-to-many](/docs/relationships#handling-many-to-many-n-n-relationship) relationships <br/> * 1:1 relationships |
 
-### Applying to the Galaxy Schema Example
+### Applying to the e-commerce example
 
-Now, let's change all the filter_direction to one_way
+To fix the invalid breakdowns in our e-commerce dataset above, now set all relationships to `'one_way'`:
 
 ```aml title="ecommerce.dataset.aml"
 Dataset ecommerce {
