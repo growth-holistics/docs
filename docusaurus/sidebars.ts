@@ -1071,8 +1071,8 @@ const sidebars = {
           type: "category",
           label: "Map Settings",
           items: [
-            { type: "doc", id: "guides/map/improve-map-precision", label: "Improve map precision in Holistics" },
-            { type: "doc", id: "docs/charts/map/set-default-map-view", label: "Set a default map view" },
+            { type: "doc", id: "guides/map/improve-map-precision", label: "Improve Map Precision in Holistics" },
+            { type: "doc", id: "docs/charts/map/set-default-map-view", label: "Set a Default Map View" },
             { type: "doc", id: "docs/charts/supported-location-formats", label: "Supported Location Formats" },
           ],
         },
