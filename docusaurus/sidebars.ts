@@ -1062,14 +1062,20 @@ const sidebars = {
       label: "Maps",
       collapsible: false,
       items: [
-        { type: "doc", id: "docs/charts/map", },
-        { type: "doc", id: "guides/map/create-filled-map", },
-        { type: "doc", id: "guides/map/create-point-map", },
-        { type: "doc", id: "guides/map/create-custom-map", },
-        { type: "doc", id: "guides/map/create-heatmap", },
-        { type: "doc", id: "guides/map/improve-map-precision", },
-        { type: "doc", id: "docs/charts/supported-location-formats", },
-
+        { type: "doc", id: "docs/charts/map", label: "Geo Map Introduction" },
+        { type: "doc", id: "guides/map/create-filled-map", label: "Filled Map" },
+        { type: "doc", id: "guides/map/create-point-map", label: "Point Map" },
+        { type: "doc", id: "guides/map/create-heatmap", label: "Heatmap" },
+        { type: "doc", id: "guides/map/create-custom-map", label: "Custom Map" },
+        {
+          type: "category",
+          label: "Map Settings",
+          items: [
+            { type: "doc", id: "guides/map/improve-map-precision", label: "Improve map precision in Holistics" },
+            { type: "doc", id: "docs/charts/map/set-default-map-view", label: "Set a default map view" },
+            { type: "doc", id: "docs/charts/supported-location-formats", label: "Supported Location Formats" },
+          ],
+        },
       ]
     },
 
