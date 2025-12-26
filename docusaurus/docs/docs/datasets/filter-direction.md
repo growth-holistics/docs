@@ -47,7 +47,7 @@ Based on the schema above, **each metric should only be combined with certain di
 
 With the above setup, some metric-dimension combinations don't make analytical sense:
 
-#### Example: Unintended Intermerdiate Join
+#### Example: Unintended Intermediate Join
 
 `total_inventory` by `dim_users.email`: inventory isn't tied to users
 
@@ -56,7 +56,7 @@ With the above setup, some metric-dimension combinations don't make analytical s
 #### Example: Unintended Cross-Fact Join
 
 - `total_inventory` by `fact_orders.status`: inventory isn't tied to orders
-- `total_orders` by `fact_inventory.id`: orders isn't tied to inventory
+- `total_orders` by `fact_inventory.id`: orders aren't tied to inventory
 
 ![](https://media.holistics.io/964f6639-cross-fact-join.png)
 
@@ -66,7 +66,7 @@ By default, relationships are **bidirectional**, meaning filters and groupings c
 
 ![](https://media.holistics.io/6c3a517d-invalid-filter-path.png)
 
-This document shows you how to prevent this issue using the `filter_direction` property.
+You can prevent this using the `filter_direction` property.
 
 ## The `filter_direction` Property
 
@@ -101,7 +101,7 @@ Dataset ecommerce {
 
 ### Applying to the e-commerce example
 
-To fix the invalid breakdowns in our e-commerce dataset above, now set all relationships to `'one_way'`:
+To fix the invalid breakdowns in our e-commerce dataset, set all relationships to `'one_way'`:
 
 ```aml title="ecommerce.dataset.aml"
 Dataset ecommerce {
@@ -133,8 +133,8 @@ Dataset ecommerce {
 
 With this setup:
 
-- ✅ `fact_orders` metrics can be grouped by `dim_users`, `dim_products`, `dim_dates`, `dim_cities`, `dim_merchants`, and `dim_categories`
-- ✅ `fact_inventory` metrics can be grouped by `dim_products`, `dim_dates`, `dim_merchants`, and `dim_categories`
+- ✅ `fact_orders` metrics can be grouped by `dim_users`, `dim_products`, `dim_cities`, `dim_merchants`, and `dim_categories`
+- ✅ `fact_inventory` metrics can be grouped by `dim_products`, `dim_merchants`, and `dim_categories`
 - ❌ `fact_inventory` metrics **cannot** be grouped by `dim_users`, `dim_cities`, or `fact_orders` fields (no valid path exists)
 
 ## Edge Cases
