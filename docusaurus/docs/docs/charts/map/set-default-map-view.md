@@ -24,3 +24,5 @@ By default, maps auto-zoom to fit all available data. If you want your users to 
 1. Click **Return to default view** to jump back to the saved location.
 2. Click the dark **Pin** button to clear the saved view.
 3. The map returns to auto-zoom behavior, and the **Pin** button returns to its inactive state.
+
+<img alt="Return to default view" src="https://media.holistics.io/0d09a196-return-to-default-view.png" width="725" height="582" />
