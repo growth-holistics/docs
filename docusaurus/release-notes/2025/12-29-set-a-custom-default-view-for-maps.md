@@ -16,7 +16,7 @@ Maps currently auto-zoom to fit available data. This sometimes results in maps z
 
 ### The solution
 
-We’ve introduced a configuration that allows users to set a custom default view for map visualizations. This allows a map to open in a specific zoom level and center point, instead of always auto-zooming to fit the data.
+We’ve introduced a configuration that allows you to set a custom default view for map visualizations. This allows a map to open in a specific zoom level and center point, instead of always auto-zooming to fit the data.
 
 ⚙️ **How it works:**
 
