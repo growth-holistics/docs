@@ -20,7 +20,7 @@ cd docusaurus
 mise install
 ```
 
-Then 
+Then install dependencies and start server with:
 
 ```
 yarn install
@@ -35,6 +35,11 @@ Then set up the development environment & start server with. This will automatic
 
 ```bash
 flox activate
+```
+
+Install dependencies and start server:
+
+```
 cd docusaurus
 yarn install
 yarn start
