@@ -9,11 +9,10 @@ In a well-designed analytical setup, **each metric should only be broken down by
 
 This document shows how you can **explicitly control which dimensions can be used with each metric** in Holistics.
 
-For example, in a typical multi-fact (galaxy schema) setup shown below, order-related metrics and inventory-related metrics **each have their own distinct set of compatible dimensions**.
+For example, in a typical multi-fact ([**galaxy schema**](/docs/modeling/modeling-patterns/galaxy-schema)) setup shown below, order-related metrics and inventory-related metrics **each have their own distinct set of compatible dimensions**.
 
 
 <VideoPlayer src="https://media.holistics.io/26752ed0-metric-can-group-with.mp4" />
-
 
 
 ## Problem: Invalid metric breakdowns
@@ -24,26 +23,31 @@ In Holistics, these cases often show up as metric breakdowns that return results
 
 For example, inventory-related metrics are not tied to individual orders or users. Breaking them down by order, user, or city attributes therefore does not make sense from a business perspective. However, in a multi-fact setup where fact tables share common dimensions, such combinations can still be queried and will return results.
 
-![Multi-fact model where querying a metric from one fact model and a dimension to other fact model](https://media.holistics.io/95493855-intermediate-join.png)
+![Multi-fact model where querying a metric from one fact model and a dimension to other fact model](https://media.holistics.io/f8d94e64-filter-direction-invalid-path.png)
 
 
-The most dangerous aspect of these queries is that they fail silently. Because the query executes successfully and produces plausible-looking output, end users may assume the results are correct—even though the breakdown itself is fundamentally invalid.
+The most dangerous aspect of these queries is that they fail silently. Because the query executes successfully and produces plausible-looking output, end users may assume the results are correct, even though the breakdown itself is fundamentally invalid.
 
 
-## Why this happens: join paths
+## Why this happens: Bidirectional relationship
 
-Holistics determines **whether a metric and a dimension can be combined based on graph connectivity**, rather than business meaning. In practice, this means that if a dimension is reachable from a metric’s fact table through a chain of relationships, it can be used to group or filter that metric.
+In Holistics, dimensions from a dimension model can be combined with metrics from a fact model as long as there's a path of relationships connecting them, regardless of how many models sit in between.
 
-By default, **relationships are bidirectional**. As a result, filters and groupings can flow in both directions, and any models connected through the relationship graph may participate in a query.
+Take `dim_users` and `fact_inventory` as an example. A path exists between them:
 
+```
+dim_users → fact_orders → dim_products → fact_inventory
+```
 
-In a multi-fact schema, shared dimensions can unintentionally create join paths like:
+![](https://media.holistics.io/b24d8b11-invalid-fact-filter-dim.png)
 
-> fact_inventory → dim_products → fact_orders → dim_users
+Because this path exists, the system allows you to break down `inventory` metrics by any dimensions from `dim_users`.
 
-Even though `fact_inventory` and `dim_users` describe unrelated business entities, the system identifies a valid traversal path and permits the query.
+**This is technically valid, but analytically wrong.**
 
-This behavior is intentional and enables flexible analysis, but without additional constraints it also makes it easy to produce breakdowns that are technically valid yet analytically incorrect.
+By default, **relationships in Holistics are bidirectional**, so filters and groupings can flow in either direction. This lets the system traverse from `fact_orders` through `dim_products` into `fact_inventory`, creating an unintentional cross-fact path.
+
+The issue is that **inventory isn't tied to users**. One product can have multiple inventory records (across warehouses, for example), so grouping inventory by user inflates the results. The query runs successfully and the numbers look plausible, but they're misleading.
 
 
 
@@ -61,7 +65,7 @@ The most dangerous aspect of these queries is that they do not fail. Because the
 
 
 
-## What we want: Semantic compatibility
+<!-- ## What we want: Semantic compatibility
 
 The core issue with invalid metric breakdowns is that **technical joinability does not imply analytical validity**. From a modeling perspective, each metric belongs to a specific fact table, and each fact table has a limited set of dimensions that describe it meaningfully.
 
@@ -69,22 +73,75 @@ A valid breakdown is therefore defined by **semantic compatibility**, not by whe
 
 The goal is to encode these rules directly into the model, so that invalid combinations are blocked by default rather than left to user discretion.
 
+![](https://media.holistics.io/519b492b-filter-direction-one-way.png) -->
+
+
+
+## The Solution: Single-directional relationships
+
+To prevent invalid cross-fact paths, you can control the direction in which filters and groupings flow between models using the `filter_direction` property on relationships.
+
 ![](https://media.holistics.io/519b492b-filter-direction-one-way.png)
 
+Setting `filter_direction` to `one_way` allows dimensions to filter and group metrics in fact models, but blocks the reverse. This means `dim_products` can filter `fact_inventory`, but `fact_orders` cannot traverse through `dim_products` to reach `fact_inventory`.
 
+The guiding principle: **dimensions describe facts, not the other way around.**
 
-## The Solution: One-Way Filter Flow
+## Applying This to a Multi-Fact Example
 
-Holistics enforces semantic compatibility through the `filter_direction` property on relationships, which controls how filters and groupings propagate across the relationship graph.
+Consider an e-commerce dataset with two fact tables:
 
-In most analytical models, the guiding principle is straightforward: **dimensions describe facts, not the other way around**. When relationships are configured as `one_way`, filters flow from the dimension (the “one” side) to the fact (the “many” side), allowing valid breakdowns while preventing unintended reverse traversal.
+* `fact_orders`
+* `fact_inventory`
 
-Bidirectional flow (`two_way`) is also supported, but should be used selectively. For star schemas and galaxy schemas, `one_way` provides a safe default that prevents cross-fact joins while preserving intended analytical flexibility.
+And shared dimensions like `users`, `products`, `merchants`, and `categories`.
+
+By setting **all dimension-to-fact and dimension-chain relationships to `one_way`**, you establish clear boundaries:
+
+* `fact_orders` metrics can only be grouped by dimensions that directly describe orders
+* `fact_inventory` metrics can only be grouped by dimensions that directly describe inventory
+* No accidental paths exist between fact tables
+
+```aml title="ecommerce.dataset.aml"
+Dataset ecommerce {
+  ...
+  
+  models: [
+    dim_users, dim_products, dim_cities,
+    dim_merchants, dim_categories,
+    fact_orders, fact_inventory
+  ]
+
+  relationships: [
+    // Dimension to fact_orders (one-way: dimension filters fact)
+    relationship(fact_orders.user_id > dim_users.id, true, 'one_way'),
+    relationship(fact_orders.product_id > dim_products.id, true, 'one_way'),
+
+    // Dimension to fact_inventory (one-way: dimension filters fact)
+    relationship(fact_inventory.product_id > dim_products.id, true, 'one_way'),
+
+    // Dimension chains (one-way flows through)
+    relationship(dim_users.city_id > dim_cities.id, true, 'one_way'),
+    relationship(dim_products.merchant_id > dim_merchants.id, true, 'one_way'),
+    relationship(dim_products.category_id > dim_categories.id, true, 'one_way'),
+  ]
+}
+```
+
+As a result:
+
+* ✅ Valid breakdowns continue to work
+* ❌ Invalid breakdowns are blocked by design
+* ❌ Cross-fact joins are no longer possible
+
+This turns semantic correctness into a **default guarantee**, not a guideline.
+
+<!-- Bidirectional flow (`two_way`) is also supported, but should be used selectively. For star schemas and galaxy schemas, `one_way` provides a safe default that prevents cross-fact joins while preserving intended analytical flexibility.
 
 | Value     | Meaning                                                                |
 | --------- | ---------------------------------------------------------------------- |
 | `one_way` | Filters flow from the “one” side (dimension) to the “many” side (fact) |
-| `two_way` | Filters can flow in both directions                                    |
+| `two_way` | Filters can flow in both directions                                    | -->
 
 
 
@@ -128,32 +185,7 @@ This is represented by setting relationships to `one_way`.
 For **star schemas** and **galaxy schemas**, `one_way` should be the default. -->
 
 
-## Applying This to a Multi-Fact Example
-
-Consider an e-commerce dataset with two fact tables:
-
-* `fact_orders`
-* `fact_inventory`
-
-And shared dimensions like users, products, merchants, and categories.
-
-By setting **all dimension-to-fact and dimension-chain relationships to `one_way`**, you establish clear boundaries:
-
-* `fact_orders` metrics can only be grouped by dimensions that directly describe orders
-* `fact_inventory` metrics can only be grouped by dimensions that directly describe inventory
-* No accidental paths exist between fact tables
-
-As a result:
-
-* ✅ Valid breakdowns continue to work
-* ❌ Invalid breakdowns are blocked by design
-* ❌ Cross-fact joins are no longer possible
-
-This turns semantic correctness into a **default guarantee**, not a guideline.
-
----
-
-## Legitimate Exceptions: When Reverse Flow Is Needed
+<!-- ## Legitimate Exceptions: When Reverse Flow Is Needed
 
 There are cases where querying “against the grain” is valid and intentional.
 
@@ -185,11 +217,10 @@ dim_products → fact_orders → dim_users
 
 Here, the fact table acts as a bridge in a many-to-many analysis between dimensions.
 
-With strict `one_way` relationships, both of these queries would be blocked.
+With strict `one_way` relationships, both of these queries would be blocked. -->
 
----
 
-## How to Handle Exceptions Safely
+<!-- ## How to Handle Exceptions Safely
 
 There are two ways to allow reverse-flow queries without reintroducing global risk.
 
@@ -228,15 +259,4 @@ In multi-fact setups, **`two_way` relationships compose**, so use them sparingly
 * Use `one_way` as the default in star and galaxy schemas
 * Treat `two_way` relationships as high-leverage tools with real risk
 * Prefer metric-level overrides over global model changes
-* Always reason about the full relationship graph, not just a single edge
-
----
-
-If you want next, I can:
-
-* Tighten this further for brevity
-* Split it into **conceptual doc + reference doc**
-* Rewrite it to match an existing Holistics docs tone exactly
-* Or map each section to screenshots and diagrams
-
-5
+* Always reason about the full relationship graph, not just a single edge -->
