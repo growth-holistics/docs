@@ -12,7 +12,7 @@ We’re excited to launch **Custom default view for map**s — a new configurati
 
 ### The problem
 
-Maps currently auto-zoom to fit available data. This sometimes results in maps zooming to areas users don’t care about, forcing them to manually zoom and pan to find the right spot every time they open the map.
+Maps currently auto-zoom to fit available data. This sometimes results in maps zooming to areas you don’t care about, forcing you to manually zoom and pan to find the right spot every time you open the map.
 
 ### The solution
 
