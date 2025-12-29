@@ -5,15 +5,15 @@ date: 2025-12-29
 
 # 🗺️ Set a default view for maps
 
-We’re excited to launch **Custom default view for maps** — a new configuration that gives you more control over how maps are displayed.
+We’re excited to launch **Custom default view for map**s — a new configuration that gives you more control over how maps are displayed.
 
 ### The problem
 
-Maps currently auto-zoom to fit available data every time they’re opened. This often results in maps zooming to areas users don’t care about, forcing them to manually zoom and pan to find the right spot every time they open the map.
+Maps currently auto-zoom to fit available data. This sometimes results in maps zooming to areas users don’t care about, forcing them to manually zoom and pan to find the right spot every time they open the map.
 
 ### The solution
 
-We’ve introduced a map-level configuration that allows users to set a custom default view for map visualizations. Hence, the map opens with the intended zoom level and center, rather than always auto-fitting to the data.
+We’ve introduced a configuration that allows users to set a custom default view for map visualizations. This allows a map to open in a specific zoom level and center point, instead of always auto-zooming to fit the data.
 
 ⚙️ **How it works:**
 
