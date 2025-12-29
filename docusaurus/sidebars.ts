@@ -336,11 +336,12 @@ const sidebars = {
         },
         {
           type: "category",
-          label: "Advanced Topics",
+          label: "On Joins & Relationships",
           items: [
-            { type: "doc", id: "docs/datasets/dataset-path-ambiguity", label: "Handle Path Ambiguity" },
-            { type: "doc", id: "docs/datasets/filter-direction", label: "Configuring fact-dimension compatibility" },
             "docs/faqs/how-holistics-handles-joins",
+            { type: "doc", id: "docs/datasets/dataset-path-ambiguity", label: "Handle Path Ambiguity" },
+            "docs/datasets/filter-direction",
+            "docs/modeling/modeling-patterns/control-dimensions-for-metric",
             "docs/faqs/fan-out-issue",
           ]
         },

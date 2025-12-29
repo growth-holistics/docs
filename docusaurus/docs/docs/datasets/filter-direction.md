@@ -4,8 +4,6 @@ description: Control how filters and aggregations flow between models in relatio
 slug: /docs/filter-direction
 ---
 
-## Introduction
-
 In a multi-fact modeling setup (like a [galaxy schema](/docs/modeling/modeling-patterns/galaxy-schema)), each metric belongs to a specific fact table and has a defined set of dimensions that make analytical sense to segment by.
 
 Consider this e-commerce dataset with two fact tables (`fact_orders` and `fact_inventory`) sharing several dimension tables:
