@@ -39,7 +39,7 @@ Take `dim_users` and `fact_inventory` as an example. A path exists between them:
 dim_users → fact_orders → dim_products → fact_inventory
 ```
 
-![](https://media.holistics.io/b24d8b11-invalid-fact-filter-dim.png)
+![](https://media.holistics.io/b8be0216-invalid-path.png)
 
 Because this path exists, the system allows you to break down `inventory` metrics by any dimensions from `dim_users`.
 
