@@ -25,6 +25,8 @@ For example, inventory-related metrics are not tied to individual orders or user
 
 ![Multi-fact model where querying a metric from one fact model and a dimension to other fact model](https://media.holistics.io/f8d94e64-filter-direction-invalid-path.png)
 
+Imagine a user asking: **"What is the total inventory quantity available by user email?"**. This question doesn't make sense, as inventory exists at the product level, not the user level. Yet with the default relationship setup, they can drag `Total Quantity Available` (from `fact_inventory`) and `User Email` (from `dim_users`) into a report, and the system will return results.
+
 
 The most dangerous aspect of these queries is that they fail silently. Because the query executes successfully and produces plausible-looking output, end users may assume the results are correct, even though the breakdown itself is fundamentally invalid.
 
