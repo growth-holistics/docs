@@ -28,4 +28,4 @@ After exploring the map, viewers can quickly return to the saved default view by
 <VideoPlayer src="https://media.holistics.io/7aa36446-video-set-a-custom-default-view-for-maps.mp4" width="100%" autoPlay muted loop controls />
 
 ### Documentation
-For more details, check out our documentation: [here](/docs/charts/map/set-default-map-view)
+For more details, check out our documentation: [Set a Default Map View](/docs/charts/map/set-default-map-view)
