@@ -31,7 +31,7 @@ The most dangerous aspect of these queries is that they fail silently. Because t
 
 ## Why this happens: Bidirectional relationship
 
-In Holistics, dimensions from a dimension model can be combined with metrics from a fact model as long as there's a path of relationships connecting them, regardless of how many models sit in between.
+In Holistics, a dimension from one model can be combined with a metric from another model as long as there's a path of relationships connecting them, regardless of how many models sit in between
 
 Take `dim_users` and `fact_inventory` as an example. A path exists between them:
 
