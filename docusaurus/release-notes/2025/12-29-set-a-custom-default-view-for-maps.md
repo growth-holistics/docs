@@ -7,7 +7,7 @@ date: 2025-12-29
 
 # 🗺️ Set a default view for maps
 
-We’re excited to launch **Custom default view for map**s — a new configuration that gives you more control over how maps are displayed.
+We’re excited to launch **Custom default view for maps** — a new configuration that gives you more control over how maps are displayed.
 
 ### 1️⃣ The problem
 
