@@ -20,8 +20,3 @@ Content Archiving provides a clear way to streamline your workspace and ensure d
 
 ## Documentation
 For details, visit our public documentation: [Content Archiving](/docs/find-organize/archive)
-
-## Timeline 
-- `Released`: Archive models, datasets, and dashboards
-- `Released`: Access all archived items via the Archive page or search
-- `Upcoming`: Get archive suggestions for inactive items (30/60/90 days)
