@@ -1,80 +1,20 @@
 ---
-title: "Configuring fact-dimension compatibility"
-description: Control how filters and aggregations flow between models in relationships
+title: "Controlling filter and grouping paths"
+description: Control how filters and groupings flow between models in relationships
 slug: /docs/filter-direction
 ---
 
-In a multi-fact modeling setup (like a [galaxy schema](/docs/modeling/modeling-patterns/galaxy-schema)), each metric belongs to a specific fact table and has a defined set of dimensions that make analytical sense to segment by.
+## Introduction
 
-Consider this e-commerce dataset with two fact tables (`fact_orders` and `fact_inventory`) sharing several dimension tables:
+When you explore data in Holistics, using a dimension with a metric means the metric gets grouped or sliced by that dimension. If the dimension and metric come from different models, Holistics relies on the relationships defined between them to generate the proper joins, and then performs the grouping.
 
-```aml title="ecommerce.dataset.aml"
-Dataset ecommerce {
-  ...
+As long as a relationship path exists between two models, Holistics will find a way to join them. This is usually what you want, but sometimes [**combining a dimension and metric from different models doesn't make analytical sense**](/docs/modeling/modeling-patterns/control-dimensions-for-metric#problem-invalid-metric-breakdowns).
 
-  models: [
-    dim_users, dim_products, dim_cities,
-    dim_merchants, dim_categories,
-    fact_orders, fact_inventory
-  ]
+This document explains how to control the filtering and grouping behavior between models.
 
-  relationships: [
-    // Dimension to fact_orders
-    relationship(fact_orders.user_id > dim_users.id, true),
-    relationship(fact_orders.product_id > dim_products.id, true),
+## How to control filter and grouping behavior
 
-    // Dimension to fact_inventory
-    relationship(fact_inventory.product_id > dim_products.id, true),
-
-    // Dimension chains
-    relationship(dim_users.city_id > dim_cities.id, true),
-    relationship(dim_products.merchant_id > dim_merchants.id, true),
-    relationship(dim_products.category_id > dim_categories.id, true),
-  ]
-}
-```
-
-Based on the schema above, **each metric should only be combined with certain dimensions**:
-
-<VideoPlayer src="https://media.holistics.io/26752ed0-metric-can-group-with.mp4" />
-
-- **`total_orders`** (from `fact_orders`) makes sense to segment by dimensions from `dim_users`, `dim_products`, `dim_cities`, `dim_merchants`, and `dim_categories`
-- **`total_inventory`** (from `fact_inventory`) makes sense to segment by dimensions from `dim_products`, `dim_merchants`, and `dim_categories`
-
-### The problem: Invalid breakdowns are allowed by default
-
-With the above setup, some metric-dimension combinations don't make analytical sense:
-
-#### Example: Unintended Intermediate Join
-
-`total_inventory` by `dim_users.email`: inventory isn't tied to users
-
-![](https://media.holistics.io/95493855-intermediate-join.png)
-
-#### Example: Unintended Cross-Fact Join
-
-- `total_inventory` by `fact_orders.status`: inventory isn't tied to orders
-- `total_orders` by `fact_inventory.id`: orders aren't tied to inventory
-
-![](https://media.holistics.io/964f6639-cross-fact-join.png)
-
-### Why does this happen?
-
-By default, relationships are **bidirectional**, meaning filters and groupings can flow in both directions. This allows indirect join paths through shared dimensions (e.g., `dim_users → fact_orders → dim_products → fact_inventory`), which can produce incorrect or inflated results.
-
-![](https://media.holistics.io/6c3a517d-invalid-filter-path.png)
-
-You can prevent this using the `filter_direction` property.
-
-## The `filter_direction` Property
-
-`filter_direction` **controls which direction filters and groupings can flow between models** in a relationship.
-
-For example, given a relationship `fact_orders.user_id > dim_users.id`:
-- With `one_way`: You can group `fact_orders` metrics by `dim_users` dimensions, but not the reverse
-- With `two_way`: You can group in both directions
-
-It's a property of the [relationship configuration](/docs/datasets/dataset-relationships) in a dataset:
+Relationships in a dataset have a property called `filter_direction` that controls which direction filters and groupings can flow between two models.
 
 ```aml title="ecommerce.dataset.aml"
 Dataset ecommerce {
@@ -92,84 +32,78 @@ Dataset ecommerce {
 }
 ```
 
-| Value | Behavior | When to Use |
+### Available values
+
+| Value | Behavior | When to use |
 |-------|----------|-------------|
-| `one_way` | Filters flow only from the "one" side (dimension) to the "many" side (fact). | Standard dimension-to-fact relationships. <br/><br/>Use this as your default for <br/>* [Star schema](/docs/modeling/modeling-patterns/star-schema) or <br/>* [Galaxy schema](/docs/modeling/modeling-patterns/galaxy-schema). |
-| `two_way` | Filters can flow in both directions. | * [Many-to-many](/docs/relationships#handling-many-to-many-n-n-relationship) relationships <br/> * 1:1 relationships |
+| `one_way` | Filters and groupings flow only from the "one" side (dimension) to the "many" side (fact). | Standard dimension to fact relationships. <br/><br/>Use this as your default for <br/>* [Star schema](/docs/modeling/modeling-patterns/star-schema) or <br/>* [Galaxy schema](/docs/modeling/modeling-patterns/galaxy-schema). |
+| `two_way` | Filters and groupings can flow in both directions. This is the default if not specified. | * [Many-to-many](/docs/relationships#handling-many-to-many-n-n-relationship) relationships <br/> * 1:1 relationships |
 
-### Applying to the e-commerce example
+### How it works
 
-To fix the invalid breakdowns in our e-commerce dataset, set all relationships to `'one_way'`:
+Given a relationship `fact_orders.user_id > dim_users.id`:
+
+- With `one_way`: You can group `fact_orders` metrics by `dim_users` dimensions, but not the reverse. The dimension can filter and segment the fact, but the fact cannot reach back to filter or segment the dimension.
+- With `two_way`: You can group in both directions. This allows more flexibility but can create unintended join paths in complex schemas.
+
+## Example use cases
+
+### When to use `one_way`
+
+The most common use case for `one_way` is preventing invalid metric and dimension combinations in multi-fact setups like galaxy schemas. When you have multiple fact tables sharing common dimensions, bidirectional relationships can create unintended join paths that produce misleading results.
+
+For example, in an e-commerce dataset with `fact_orders` and `fact_inventory` both connected to `dim_products`, you want to ensure that inventory metrics can only be grouped by product dimensions, not by user or order dimensions.
+
+![](https://media.holistics.io/519b492b-filter-direction-one-way.png)
+
+For a detailed walkthrough of this scenario, see [Controlling which dimensions can be used with a metric](/docs/modeling/modeling-patterns/control-dimensions-for-metric).
+
+### When to use `two_way`
+
+Use `two_way` when you genuinely need filters and groupings to flow in both directions between two models. Common scenarios include:
+
+#### Dimension to dimension analysis
+
+When you need to analyze one dimension filtered by another dimension, traversing through a fact table, you may need `two_way` to allow the filter to flow in both directions.
+
+Consider this model: `dim_users → fact_orders ← dim_products`. If you want to answer questions like "**How many unique products (from a specific category) were purchased by each user age group?**", the query needs to traverse from `dim_users` through the fact tables to reach `dim_products`.
+
+![](https://media.holistics.io/3999be2e-dim-dim.png)
+
+If all relationships are set to `one_way`, the filter flows from `dim_users` to `fact_orders` to `fact_order_items`, but stops there. It cannot continue to `dim_products` because that would require flowing in the reverse direction. To enable this traversal, you would need to set the relationship between `fact_order_items` and `dim_products` to `two_way`.
 
 ```aml title="ecommerce.dataset.aml"
 Dataset ecommerce {
   ...
+  models: [dim_users, fact_orders, dim_products]
   
-  models: [
-    dim_users, dim_products, dim_cities,
-    dim_merchants, dim_categories,
-    fact_orders, fact_inventory
-  ]
-
   relationships: [
-    // Dimension to fact_orders (one-way: dimension filters fact)
     relationship(fact_orders.user_id > dim_users.id, true, 'one_way'),
-    relationship(fact_orders.product_id > dim_products.id, true, 'one_way'),
-
-    // Dimension to fact_inventory (one-way: dimension filters fact)
-    relationship(fact_inventory.product_id > dim_products.id, true, 'one_way'),
-
-    // Dimension chains (one-way flows through)
-    relationship(dim_users.city_id > dim_cities.id, true, 'one_way'),
-    relationship(dim_products.merchant_id > dim_merchants.id, true, 'one_way'),
-    relationship(dim_products.category_id > dim_categories.id, true, 'one_way'),
+    //highlight-next-line
+    relationship(fact_orders.product_id > dim_products.id, true, 'two_way')
   ]
 }
+
 ```
 
-![](https://media.holistics.io/519b492b-filter-direction-one-way.png)
+#### 1:1 relationships
 
-With this setup:
+When two models have a true one-to-one relationship, there's no risk of data fan-out in either direction, so `two_way` is appropriate.
 
-- ✅ `fact_orders` metrics can be grouped by `dim_users`, `dim_products`, `dim_cities`, `dim_merchants`, and `dim_categories`
-- ✅ `fact_inventory` metrics can be grouped by `dim_products`, `dim_merchants`, and `dim_categories`
-- ❌ `fact_inventory` metrics **cannot** be grouped by `dim_users`, `dim_cities`, or `fact_orders` fields (no valid path exists)
+For example, if each user can only be the admin of one merchant, and each merchant can only have one admin user, the relationship between `dim_users` and `dim_merchants` is 1:1. You can safely use `two_way` here because grouping merchants by user attributes or users by merchant attributes will never inflate the results.
 
-## Edge Cases: Legitimate Reverse-Flow Queries
+## Overriding filter direction at the metric level
 
-Sometimes you have a valid business need to query in the "reverse" direction. Here are two common scenarios:
+Sometimes you want to keep `one_way` as the default for safety, but allow specific metrics to traverse in the reverse direction. You can do this using [`with_relationships()`](/as-code/reference/with_relationships) to override the filter direction for individual metrics.
 
-**Use case 1: Aggregating dimension attributes by fact attributes**
+For example, say you want to answer: "What's the latest user sign-up date for each order status?" This query needs to go from `fact_orders.status` to `dim_users.sign_up_date`, which is the reverse of the normal dimension to fact flow. If the relationship is set to `one_way`, this query would be blocked.
 
-> "What's the latest user sign-up date for each order status?"
-
-This requires: `fact_orders.status → dim_users.sign_up_date`
-
-The relationship is still 1-to-many (one user has many orders) with no fan-out risk, but `filter_direction: 'one_way'` blocks it because it goes "backwards" from the fact to the dimension.
-
-**Use case 2: Many-to-many between dimensions via a bridge table**
-
-> "List all users purchase a specific product"
-
-This requires traversing: `dim_products → fact_orders → dim_users`
-
-Here, `fact_orders` acts as a bridge table connecting two dimension models. With `one_way` on both relationships, you can't traverse from `dim_users` through to `dim_products`.
-
-
-### Solution
-
-For both use cases above, you have two options
-
-**Option 1: Override for a specific metric**
-
-Use [`with_relationships()`](/as-code/reference/with_relationships) to override the direction for individual metrics. This keeps the default `one_way` protection while allowing specific metrics to use bidirectional traversal.
+Instead of changing the dataset relationship to `two_way` (which would affect all queries), you can override it just for this metric:
 
 ```aml title="ecommerce.dataset.aml"
 Dataset ecommerce {
   // ... models and relationships ...
 
-  
-  // Use case 1: Aggregating dimension attributes by fact attributes
   metric latest_user_signup_by_order_status {
     label: "Latest User Sign-up Date"
     definition: @aql
@@ -179,48 +113,7 @@ Dataset ecommerce {
         )
     ;;
   }
-
-  
-  // Use case 2: Many-to-many between dimensions via a bridge table
-  metric list_users_by_products {
-    label: "List All Users Purchase Product"
-    definition: @aql
-      unique(dim_users.email)
-      | with_relationships(
-          relationship(fact_orders.user_id > dim_users.id, true, 'two_way')
-        )
-    ;;
-  }
-
 }
 ```
 
-**Option 2: Change the relationship to `two_way`**
-
-If you have multiple scenarios where reverse-flow queries make sense between two models, change the relationship's `filter_direction` from `'one_way'` to `'two_way'`:
-
-```aml title="ecommerce.dataset.aml"
-Dataset ecommerce {
-  ...
-
-  relationships: [
-    //highlight-next-line
-    relationship(fact_orders.user_id > dim_users.id, true, 'two_way'),
-    relationship(fact_orders.product_id > dim_products.id, true, 'one_way'),
-
-    relationship(fact_inventory.product_id > dim_products.id, true, 'one_way'),
-
-    relationship(dim_users.city_id > dim_cities.id, true, 'one_way'),
-    relationship(dim_products.merchant_id > dim_merchants.id, true, 'one_way'),
-    relationship(dim_products.category_id > dim_categories.id, true, 'one_way'),
-  ]
-}
-```
-
-In a multi-fact setup, changing one relationship to `two_way` won't cause cross-fact or intermediate joins as long as the other relationships remain `one_way`. 
-
-In the example above, setting `fact_orders → dim_users` to `two_way` is safe because `dim_products → fact_orders` is still `one_way`, there's no path from `dim_users` to `fact_inventory`.
-
-:::warning
-Be careful when setting relationships to `two_way` in multi-fact scenarios. If you set too many relationships to `two_way`, you may inadvertently create paths between fact tables, leading to the same cross-fact join issues described earlier. Always review your relationship graph to ensure no unintended paths exist.
-:::
+This approach keeps the default `one_way` protection for all other queries while allowing this specific metric to use bidirectional traversal.
