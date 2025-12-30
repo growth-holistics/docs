@@ -75,7 +75,7 @@ EmbedPortal sales_portal {
 }
 ```
 
-:::info
+:::warning
 Include at least one dataset in your Embed Portal, otherwise Ask AI won't be able to answer questions.
 :::
 
@@ -88,7 +88,7 @@ Ask AI runs every query as the current embed user, so [Row-level Permissions](/d
 
 You can configure the embed portal to open directly to the Ask AI interface. There are two ways to do this:
 
-**Option 1: Using embed definition**
+#### Option 1: Using embed definition
 
 Set the `initial_object` setting in your `.embed.aml` file:
 
@@ -104,7 +104,7 @@ EmbedPortal sales_portal {
 }
 ```
 
-**Option 2: Using URL path**
+#### Option 2: Using URL path
 
 Append `/ai` to your embed URL:
 
@@ -119,4 +119,3 @@ This option can override the initial object defined in your embed definition, al
 For more information about the underlying AI capabilities, see:
 - [Holistics AI Overview](/docs/ai)
 - [Ask AI in Natural Language](/docs/ai/ask-ai)
-- [Explore Dashboards with AI](/docs/ai/explore-dashboards-with-ai)
