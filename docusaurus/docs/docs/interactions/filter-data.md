@@ -33,7 +33,7 @@ Remove outliers that skew your analysis with exclude, or spotlight specific segm
 Instantly surface your best or worst performing segments without manual sorting. Perfect for identifying leaders and laggards in sales, customer segments, or any ranked metric.
 
 **How to apply**: Right-click on legend items that display metric names or table column headers to apply Top N or Bottom N filters.
-<VideoPlayer src="https://media.holistics.io/90492641-Quick-filter---Top-or-Bottom.mp4" />
+<VideoPlayer src="https://media.holistics.io/edaf7652-Quick-filter---Top-or-Bottom-1-.mp4" />
 
 ### Filter by value
 
