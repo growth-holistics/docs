@@ -1,6 +1,7 @@
 ---
 slug: 2025-12-csv-google-sheets-import
 title: "⬆️ Import CSV & Google Sheets"
+description: "Announcing the closed beta for CSV Import and the upcoming Google Sheets Import feature."
 date: 2025-12-10
 ---
 
