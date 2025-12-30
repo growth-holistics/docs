@@ -275,6 +275,7 @@ const sidebars = {
             { type: "doc", id: "docs/modeling/modeling-patterns/galaxy-schema", label: "Galaxy Schema (Fact Constellation)" },
             { type: "doc", id: "docs/modeling/modeling-patterns/snowflake-dimensions", label: "Snowflake Dimensions" },
             { type: "doc", id: "docs/modeling/modeling-patterns/role-playing-dimensions", label: "Role-Playing Dimensions" },
+            { type: "doc", id: "docs/modeling/modeling-patterns/control-dimensions-for-metric", label: "Controlling Which Dimensions Can Be Used With a Metric" },
           ]
         },
         { type: "doc", id: "docs/import-csv-googlesheets" },
@@ -341,7 +342,6 @@ const sidebars = {
             "docs/faqs/how-holistics-handles-joins",
             { type: "doc", id: "docs/datasets/dataset-path-ambiguity", label: "Handle Path Ambiguity" },
             "docs/datasets/filter-direction",
-            "docs/modeling/modeling-patterns/control-dimensions-for-metric",
             "docs/faqs/fan-out-issue",
           ]
         },
