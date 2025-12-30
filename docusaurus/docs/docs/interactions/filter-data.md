@@ -26,7 +26,7 @@ You can apply local conditions through right-click actions for quick filtering o
 Remove outliers that skew your analysis with exclude, or spotlight specific segments with include. Perfect for removing noise from your data or zeroing in on specific regions, time periods, or categories.
 
 **How to apply**: Right-click on x-axis labels, legend items with dimension values, or table rows to include or exclude those values.
-<VideoPlayer src="https://media.holistics.io/f2538872-Quick-filtering---Include-or-Exclude.mp4" />
+<VideoPlayer src="https://media.holistics.io/b1f31b4c-Quick-filtering---Include-or-Exclude.mp4" />
 
 ### Identify top and bottom performers
 
