@@ -1,12 +1,15 @@
 ---
-slug: upcoming-csv-google-sheets-import
-date: 2025-07-07
+slug: 2025-12-csv-google-sheets-import
+title: "⬆️ Import CSV & Google Sheets"
+description: "Announcing the closed beta for CSV Import and the upcoming Google Sheets Import feature."
+date: 2025-12-10
 ---
 
-# ⬆️ Import CSV & Google Sheets
+<!-- # ⬆️ Import CSV & Google Sheets -->
 
-:::warning Coming Soon
-This feature is under development and will be released soon!
+:::tip Feature Availability
+- **CSV Import** is now available in closed beta!
+- **Google Sheets Import** is under development and will be released soon.
 :::
 
 ## Why Spreadsheet Analysis Is Still A Pain
@@ -35,5 +38,9 @@ Your data stays in your own infrastructure, gets proper validation and configura
 **Want early access?** Reach out to us via a support ticket!
 
 :::info Want early access?
+If you'd like to:
+- Participate in the CSV Import beta
+- Join the waitlist for Google Sheets Import's early access
+
 Let us know via this **[Beta Request form](https://form.jotform.com/230511857392457/prefill/68763709323636a3f73b9dc4abce)**.
 :::
