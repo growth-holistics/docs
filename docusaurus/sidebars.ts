@@ -867,6 +867,7 @@ const sidebars = {
             { type: "doc", id: "docs/embedded-analytics/embed-portal/manage-user-dashboards", },
           ]
         },
+        { type: "doc", id: "docs/embedded-analytics/embed-portal/ask-ai", },
         { type: "doc", id: "docs/embedded-analytics/dynamic-data-sources", },
         { type: "doc", id: "docs/embedded-analytics/embed-workers", },
         { type: "doc", id: "docs/embedded-analytics/security", label: "Security", },
