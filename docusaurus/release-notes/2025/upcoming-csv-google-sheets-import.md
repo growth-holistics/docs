@@ -39,7 +39,7 @@ Your data stays in your own infrastructure, gets proper validation and configura
 
 :::info Want early access?
 If you'd like to:
-- Participate in the CSV Import beta 
+- Participate in the CSV Import beta
 - Join the waitlist for Google Sheets Import's early access
 
 Let us know via this **[Beta Request form](https://form.jotform.com/230511857392457/prefill/68763709323636a3f73b9dc4abce)**.
