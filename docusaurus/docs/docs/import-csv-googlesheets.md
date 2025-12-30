@@ -78,7 +78,7 @@ This feature is not yet available for other databases, such as Databricks or Mot
 
 You can specify the destination schema for import in this file path `settings > project_settings.aml`.
 
-<img alt="" title="default-schema-option-global" src="https://media.holistics.io/3e574dbe-default-schema-option-global.png"/>
+<img alt="Setting the default write schema for data import in project settings" title="default-schema-option-global" src="https://media.holistics.io/3e574dbe-default-schema-option-global.png"/>
 
 ```
 ProjectSettings project_settings {
