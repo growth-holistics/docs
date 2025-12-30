@@ -15,7 +15,7 @@ This is your company's shared workspace where [certain accounts](permission-syst
 ### Shared With Me
 Personal folders, dashboards, and reports shared with you by other users appear in this section.
 
-Permission:
+**Permission**:
 - **Non-admin users:** You have **view-only** permission for these items.
 - **Admin users:** Check your permissions [here](/docs/admin/manage-users-personal-content#admin-permissions-on-users-personal-workspaces).
 
