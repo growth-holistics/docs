@@ -33,8 +33,7 @@ Break free from built-in chart types and create any visualization your business 
 
 ## 3. Custom Dashboard Controls
 <video autoplay loop muted playsinline>
-  <source src="https://media.holistics.io/1854801e-dynamic-content-control-video.mp4
-" type="video/mp4" />
+  <source src="https://media.holistics.io/1854801e-dynamic-content-control-video.mp4" type="video/mp4" />
 </video>
 
 You can even create custom controls for your dashboards, such as tailored filter or date drill interfaces, utilizing the freedom of HTML and cross-filtering mechanisms.
