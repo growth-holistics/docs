@@ -98,16 +98,15 @@ Consider an e-commerce dataset with two fact tables:
 
 And shared dimensions like `users`, `products`, `merchants`, and `categories`.
 
-By setting **all dimension-to-fact and dimension-chain relationships to `one_way`**, you establish clear boundaries:
+To fix this, add `'one_way'` to all dimension-to-fact and dimension-chain relationships. By default, relationships have no `filter_direction` specified, which means they default to `two_way`. Adding `'one_way'` restricts the filter flow to one direction only.
 
-* `fact_orders` metrics can only be grouped by dimensions that directly describe orders
-* `fact_inventory` metrics can only be grouped by dimensions that directly describe inventory
-* No accidental paths exist between fact tables
+<Tabs defaultValue="after">
+<TabItem value="before" label="Before">
 
 ```aml title="ecommerce.dataset.aml"
 Dataset ecommerce {
   ...
-  
+
   models: [
     dim_users, dim_products, dim_cities,
     dim_merchants, dim_categories,
@@ -115,20 +114,50 @@ Dataset ecommerce {
   ]
 
   relationships: [
-    // Dimension to fact_orders (one-way: dimension filters fact)
-    relationship(fact_orders.user_id > dim_users.id, true, 'one_way'),
-    relationship(fact_orders.product_id > dim_products.id, true, 'one_way'),
-
-    // Dimension to fact_inventory (one-way: dimension filters fact)
-    relationship(fact_inventory.product_id > dim_products.id, true, 'one_way'),
-
-    // Dimension chains (one-way flows through)
-    relationship(dim_users.city_id > dim_cities.id, true, 'one_way'),
-    relationship(dim_products.merchant_id > dim_merchants.id, true, 'one_way'),
-    relationship(dim_products.category_id > dim_categories.id, true, 'one_way'),
+    relationship(fact_orders.user_id > dim_users.id, true),
+    relationship(fact_orders.product_id > dim_products.id, true),
+    relationship(fact_inventory.product_id > dim_products.id, true),
+    relationship(dim_users.city_id > dim_cities.id, true),
+    relationship(dim_products.merchant_id > dim_merchants.id, true),
+    relationship(dim_products.category_id > dim_categories.id, true)
   ]
 }
 ```
+
+</TabItem>
+<TabItem value="after" label="After">
+
+```aml title="ecommerce.dataset.aml"
+Dataset ecommerce {
+  ...
+
+  models: [
+    dim_users, dim_products, dim_cities,
+    dim_merchants, dim_categories,
+    fact_orders, fact_inventory
+  ]
+
+  relationships: [
+    //highlight-start
+    relationship(fact_orders.user_id > dim_users.id, true, 'one_way'),
+    relationship(fact_orders.product_id > dim_products.id, true, 'one_way'),
+    relationship(fact_inventory.product_id > dim_products.id, true, 'one_way'),
+    relationship(dim_users.city_id > dim_cities.id, true, 'one_way'),
+    relationship(dim_products.merchant_id > dim_merchants.id, true, 'one_way'),
+    relationship(dim_products.category_id > dim_categories.id, true, 'one_way')
+    //highlight-end
+  ]
+}
+```
+
+</TabItem>
+</Tabs>
+
+With `'one_way'` set on all relationships:
+
+* `fact_orders` metrics can only be grouped by dimensions that directly describe orders
+* `fact_inventory` metrics can only be grouped by dimensions that directly describe inventory
+* No accidental paths exist between fact tables
 
 As a result:
 
