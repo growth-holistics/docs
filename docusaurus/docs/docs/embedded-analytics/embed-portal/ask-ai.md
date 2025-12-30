@@ -8,7 +8,7 @@ description: "Enable your embed users to explore data and get insights using nat
 
 Ask AI brings conversational analytics to your embedded application. Your embed users can ask questions in natural language to explore data, get insights, and dig deeper into charts.
 
-<VideoPlayer src="https://media.holistics.io/06e6ce7b-ask-ai-in-embed-portal.mp4" />
+<VideoPlayer src="https://media.holistics.io/5f2c8c77-ask-ai-embedded-analytics.mp4" />
 
 ## Embed User Experience
 
@@ -33,7 +33,7 @@ Users can hover over any chart and click "Ask AI" to get instant insights, expla
 
 ## How to Set Up Ask AI in Embed Portal
 
-To use Embeddable AI, make sure you enabled:
+To use embeddable Ask AI , make sure you enabled:
 - [AI](/docs/ai#getting-started): Powers the natural language query capabilities.
 - [Embed Portal](https://form.jotform.com/230511857392457/prefill/684bfbbc30393001e0ede1234b54): The embedding framework to integrate Ask AI into your application.
 
