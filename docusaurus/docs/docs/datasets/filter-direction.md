@@ -95,9 +95,9 @@ When you need to analyze one dimension filtered by another dimension, traversing
 
 Consider this model: `dim_users → fact_orders ← dim_products`. If you want to answer questions like "**How many unique products (from a specific category) were purchased by each user age group?**", the query needs to traverse from `dim_users` through the fact tables to reach `dim_products`.
 
-![](https://media.holistics.io/3999be2e-dim-dim.png)
+If all relationships are set to `one_way`, the filter flows from `dim_users` to `fact_orders`, but stops there. It cannot continue to `dim_products` because that would require flowing in the reverse direction. To enable this traversal, you would need to set the relationship between `fact_orders` and `dim_products` to `two_way`.
 
-If all relationships are set to `one_way`, the filter flows from `dim_users` to `fact_orders` to `fact_order_items`, but stops there. It cannot continue to `dim_products` because that would require flowing in the reverse direction. To enable this traversal, you would need to set the relationship between `fact_order_items` and `dim_products` to `two_way`.
+![](https://media.holistics.io/3999be2e-dim-dim.png)
 
 ```aml title="ecommerce.dataset.aml"
 Dataset ecommerce {
