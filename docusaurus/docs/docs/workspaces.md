@@ -16,8 +16,8 @@ This is your company's shared workspace where [certain accounts](permission-syst
 Personal folders, dashboards, and reports shared with you by other users appear in this section.
 
 **Permission**:
-- **Non-admin users:** You have **view-only** permission for these items.
-- **Admin users:** Check your permissions [here](/docs/admin/manage-users-personal-content#admin-permissions-on-users-personal-workspaces).
+- **Non-admin user:** You have **view-only** permission for these items.
+- **Admin user:** You have **extra** management rights. [See details here](/docs/admin/manage-users-personal-content#admin-permissions-on-users-personal-workspaces).
 
 ### Personal Workspace (old: Private Workspace)
 This is where you keep your own folders, dashboards, and reports for experiment. If you have specific reporting needs that are not necessary to share with your colleagues, we recommend you to create such reports in your own Personal Workspace to avoid cluttering the Public Workspace.
