@@ -11,45 +11,27 @@ After working with these ad-hoc fields, analysts may identify calculations that 
 
 ![](https://media.holistics.io/9df75a5a-field-promotion-intro.png)
 
-## Use Cases
+This opens up two powerful workflows:
 
-### Business User and Analyst Collaboration
+- **Business users and analysts can collaborate**: business users propose new metrics by creating ad-hoc fields, and analysts review and promote the good ones. Everyone moves faster without sacrificing data quality.
+- **Analysts can iterate safely**: test calculations in a real dashboard, see results immediately, and only promote fields once they're proven useful.
 
-This workflow enables business users to propose new metrics that analysts can review and promote.
+
+## Typical Workflow
+
+Field promotion follows a natural progression from exploration to standardization:
+
+1. **Explore data**: Start by [exploring a dataset](/docs/data-exploration) or [building a visualization](/docs/dashboards/visualization-blocks) in a dashboard.
+
+2. **Create ad-hoc fields**: During exploration, create [ad-hoc dimensions or metrics](/docs/ad-hoc-fields) to answer specific questions or test new calculations.
+
+3. **Promote valuable fields**: When these ad-hoc fields prove useful and reusable, promote them to become permanent [Dataset Metrics](/docs/metrics-in-datasets) or [Dataset Dimensions](/docs/dimensions-in-datasets).
 
 <figure class='video-container'>
     <iframe width="560" height="315" src="https://www.youtube.com/embed/8aiLn8p-L5o?si=o1TxJoCPWC6tBte7&autoplay=1&loop=1&mute=1&playlist=8aiLn8p-L5o" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </figure>
 
-**Scenario:** A sales manager needs a "Revenue per Active Customer" metric that doesn't exist in the dataset.
-
-1. **Business user creates the ad-hoc field**: In Reporting, they [explore a dataset](/docs/data-exploration) or open a dashboard, create an ad-hoc metric with the formula, and save it to a dashboard.
-
-2. **Analyst reviews in Development**: The analyst opens the dashboard in Development, reviews the ad-hoc field's logic, and validates it makes sense for broader use.
-
-3. **Analyst promotes the field**: If approved, the analyst promotes the ad-hoc field to the dataset. The metric is now available for everyone across all dashboards.
-
-This creates a natural "propose → review → approve" workflow. Business users can self-serve without waiting for the data team, while analysts maintain data quality by acting as gatekeepers.
-
-### Analyst Testing Before Promoting
-
-This workflow lets analysts experiment with calculations in a real dashboard context before adding them to the dataset.
-
-**Scenario:** An analyst is building a new dashboard and needs to test several metric variations.
-
-<figure class='video-container'>
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/cpuAysid-9Q?si=DcPpz5mExLn0kTUX" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</figure>
-
-1. **Create a dashboard with a visualization block**: The analyst creates a new dashboard and adds a visualization block to test their ideas.
-
-2. **Iterate with ad-hoc fields**: They create multiple ad-hoc metrics and dimensions, tweaking formulas until the results look correct in context.
-
-3. **Build more visualization blocks**: Once satisfied, they need to add more charts to the dashboard - all using the same metrics.
-
-4. **Promote for reuse**: Instead of recreating the same ad-hoc fields in each visualization block, they promote the proven fields to the dataset and reference them across all blocks.
-
-This approach reduces risk - you see results immediately in your actual report before promoting to the dataset.
+This workflow lets anyone experiment freely while ensuring only validated, valuable fields become part of the official dataset.
 
 ## How to Promote an Ad-hoc Field
 
