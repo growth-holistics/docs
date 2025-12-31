@@ -9,7 +9,7 @@ In Holistics, not every metric needs to be pre-defined by analysts in the datase
 
 After working with these ad-hoc fields, analysts may identify calculations that are valuable enough to share with everyone. Instead of recreating the same formulas across multiple dashboards, you can **promote** them to become permanent [Dataset Metrics](/docs/metrics-in-datasets) or [Dataset Dimensions](/docs/dimensions-in-datasets).
 
-![](https://media.holistics.io/9df75a5a-field-promotion-intro.png)
+![](https://media.holistics.io/2bd14bca-promote-fields-intro.png)
 
 This opens up two powerful workflows:
 
@@ -19,13 +19,17 @@ This opens up two powerful workflows:
 
 ## Typical Workflow
 
+![](https://media.holistics.io/7a464db4-field-promotion-workflow.png)
+
 Field promotion follows a natural progression from exploration to standardization:
 
 1. **Explore data**: Start by [exploring a dataset](/docs/data-exploration) or [building a visualization](/docs/dashboards/visualization-blocks) in a dashboard.
 
 2. **Create ad-hoc fields**: During exploration, create [ad-hoc dimensions or metrics](/docs/ad-hoc-fields) to answer specific questions or test new calculations.
 
-3. **Promote valuable fields**: When these ad-hoc fields prove useful and reusable, promote them to become permanent [Dataset Metrics](/docs/metrics-in-datasets) or [Dataset Dimensions](/docs/dimensions-in-datasets).
+3. **Review the logic**: Before promoting, analysts review the ad-hoc field's formula and validate it makes sense for broader use.
+
+4. **Promote valuable fields**: Once approved, promote them to become permanent [Dataset Metrics](/docs/metrics-in-datasets) or [Dataset Dimensions](/docs/dimensions-in-datasets).
 
 <figure class='video-container'>
     <iframe width="560" height="315" src="https://www.youtube.com/embed/8aiLn8p-L5o?si=o1TxJoCPWC6tBte7&autoplay=1&loop=1&mute=1&playlist=8aiLn8p-L5o" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
