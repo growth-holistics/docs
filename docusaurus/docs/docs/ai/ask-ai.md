@@ -29,7 +29,7 @@ image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
 
 ## Ask your questions
 
-Ask questions in natural language to explore metrics, run complex analyses, or get step‑by‑step instructions. Our Ask AI automatically determines your intent and selects the appropriate knowledge source to deliver the right answers.
+Ask questions in natural language to explore metrics, run complex analyses, or get step‑by‑step instructions. Our Agentic AI automatically determines your intent and selects the appropriate knowledge source to deliver the right answers.
 
 <VideoPlayer src="https://cdn.holistics.io/product/ai-ask-ai-demo-nov-2025-20251111-826.mp4" autoPlay={false} />
 
@@ -37,10 +37,16 @@ Ask questions in natural language to explore metrics, run complex analyses, or g
 
 Inspect how ​Ask AI​ interprets your question, the analysis it performs, and the underlying formulas for each metric and dimension.
 
-<img alt="holistics-ai-thinking-process" title="" src="https://media.holistics.io/ccd69b06-ai-thinking-process.png" width="1600" height="1393" />
+<VideoPlayer src="https://cdn.holistics.io/product/ai-ai-steps-20251231-852.mp4" autoPlay={false} />
 
 ## Go deeper with guided analysis
 
 Great data analysts don't just stop at presenting a chart. Holistics AI serves as your data analyst companion, surfacing key insights and suggesting next steps so you can decide with confidence.
 
 <VideoPlayer src="https://cdn.holistics.io/product/ai-ask-ai-with-guided-analysis-20251125-840.mp4" autoPlay={false} />
+
+## Add context for smarter AI answers
+
+Provide context — like specific datasets — to help the AI give more accurate answers. Type `@` to reference an object in a single message, or click `+ Context` to pin it for the entire conversation.
+
+<VideoPlayer src="https://cdn.holistics.io/product/ai-add-context-in-ai-chat-20251210-842.mp4" autoPlay={false} />
