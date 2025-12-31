@@ -5,9 +5,11 @@ description: "Learn how to promote ad-hoc fields into dataset fields for reusabi
 
 ## Introduction
 
-When business users or analysts create [ad-hoc fields](/docs/ad-hoc-fields) while exploring data, those calculations often turn out to be valuable beyond a single report. Instead of recreating the same formulas across multiple dashboards, you can **promote** them to become permanent [Dataset Metrics](/docs/metrics-in-datasets) or [Dataset Dimensions](/docs/dimensions-in-datasets).
+In Holistics, not every metric needs to be pre-defined by analysts in the dataset. Users can create [ad-hoc fields](/docs/ad-hoc-fields) on the fly while exploring data, avoiding the bottleneck of waiting for the data team.
 
-![](https://media.holistics.io/6quf2u-field-promotion-development.png)
+After working with these ad-hoc fields, analysts may identify calculations that are valuable enough to share with everyone. Instead of recreating the same formulas across multiple dashboards, you can **promote** them to become permanent [Dataset Metrics](/docs/metrics-in-datasets) or [Dataset Dimensions](/docs/dimensions-in-datasets).
+
+![](https://media.holistics.io/9df75a5a-field-promotion-intro.png)
 
 ## Use Cases
 
