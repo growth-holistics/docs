@@ -30,7 +30,7 @@ This feature streamlines administrative tasks such as:
 <img alt="Accessing a user's personal content from the Members' Space list" title="" src="https://media.holistics.io/6cc317d3-member-spaces.png" />
 
 :::note
-For more efficient admin management, we only display member personal spaces that are not empty. If you want us to display empty spaces as well, contact [support@holistics.io](mailto:support@holistics.io).
+For more efficient admin management, you will only see member personal spaces that contain content. If you need empty spaces to be displayed as well, please contact [support@holistics.io](mailto:support@holistics.io).
 :::
 
 ## Admin Permissions on Users' Personal Workspaces
