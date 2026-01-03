@@ -1,6 +1,6 @@
 ---
 slug: 2025-12-27-quick-filtering
-title: "Quick filtering in Canvas Dashboard"
+title: "🔎 Quick filtering in Canvas Dashboard"
 description: "Interact directly with chart on canvas dashboard to instantly filter data"
 date: 2025-12-27
 ---
