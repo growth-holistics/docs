@@ -1,6 +1,6 @@
 ---
 slug: 2025-12-set-a-custom-default-view-for-maps
-title: "🗺️ Set a default view for maps"
+title: "🗺️ Set a Default View for Maps"
 description: "Learn how to set a custom default view for map visualizations to control the initial zoom level and center point."
 sidebar_label: "Set Default Map View"
 date: 2025-12-29
