@@ -1,11 +1,11 @@
 ---
 slug: 2025-12-05-search-improvements
-title: "🔎 Search by Item Descriptions and Show Recently Opened Items"
+title: "🔎 Search Descriptions & Show Recent Items"
 description: "Search now matches item descriptions and highlights your recently opened items for faster access."
 date: 2025-12-05
 ---
 
-# 🔎 Search Improvements: Search by Item Descriptions and Show Recently Opened Items
+# 🔎 Search Improvements: Search Descriptions & Show Recent Items
 
 Our latest Search updates are now live to help you find and access content faster, focusing on **better results** and **faster recall** of your recently used items.
 
