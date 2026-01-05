@@ -14,7 +14,7 @@ This guide uses open-source code (https://github.com/tuannvm/slack-mcp-client) a
 :::
 
 ## Architecture
-<img alt="ai-slack-bot-architecture" title="ai-slack-bot-architecture" src="https://cdn.holistics.io/product/ai-slack-bot-architecture-20251218-851.png" width="7813" height="2629" />
+<img alt="ai-slack-bot-architecture" title="ai-slack-bot-architecture" src="https://media.holistics.io/c40d52bf-Frame-16.png" width="7813" height="2629" />
 
 * **Slack workspace**: The workspace where you and your users will be chatting with the Slack bot.
 * **Slack App**: Slack's configuration for your bot, including how the bot is connected, how the bot appears, what the bot is allowed to do.
