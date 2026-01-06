@@ -14,4 +14,4 @@ Our search capability has expanded beyond dashboards, allowing you to find visua
 
 Visit our documentation to explore all of the search capabilities [here](/docs/find-organize/search-and-bookmark#search).
 
-<VideoPlayer src="https://media.holistics.io/7e7deadb-final-search-viz-block.mp4" />
+<VideoPlayer src="https://media.holistics.io/6de9c1e7-final-search-viz-block.mp4" />
