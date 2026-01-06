@@ -17,7 +17,7 @@ You can further refine your results using filters:
 - By types: Dashboard, Report/Widget, Dataset, Folder
 - By tags
 
-<img src="https://media.holistics.io/4e5b1129-image-search-filter.png" alt="Search filters" />
+<img src="https://media.holistics.io/4e5b1129-image-search-filter.png" alt="Filtering search results in Holistics by object type and tags." width="1200" height="446" />
 
 Note that items with certain tags behave differently:
 - [Endorsed items](/docs/find-organize/content-endorsement) are prioritized to show on top.
