@@ -10,26 +10,6 @@ Ask AI brings conversational analytics to your embedded application. Your embed 
 
 <VideoPlayer src="https://media.holistics.io/5f2c8c77-ask-ai-embedded-analytics.mp4" />
 
-## Embed User Experience
-
-Once you enable Ask AI, your embed users can interact with data using natural language.
-
-### Asking Questions
-
-Users can use Ask AI to build charts and explore data directly from dashboard widgets or dataset exploration. They can ask questions like:
-- "What were the top 5 products by revenue last month?"
-- "Show me the trend of daily active users"
-- "Why did sales drop in Q3?"
-
-![Asking questions in Ask AI](https://media.holistics.io/fed27737-embed-asking-questions.jpg)
-
-### Getting Insights from Charts
-
-Users can hover over any chart and click "Ask AI" to get instant insights, explain data, or dig deeper into the data.
-
-![Getting insights from charts](https://media.holistics.io/de3c60f7-embed-insight-from-chart.jpg)
-
-
 
 ## How to Set Up Ask AI in Embed Portal
 
