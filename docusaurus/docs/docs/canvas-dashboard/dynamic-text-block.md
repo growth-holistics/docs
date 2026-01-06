@@ -164,16 +164,26 @@ You'll learn how to reference specific rows (`rows[0]`, `rows[1]`), apply condit
   <!-- <p><strong>Key Insights:</strong></p> -->
   <ul>
   <li><p style="margin-bottom: 1rem; line-height: 1.8;">
-    <strong>Top Performers:</strong> Dumbbells (<span class="insights-badge">{{ rows[0].`Purchased` }}</span>), Fitness Tracker (<span class="insights-badge">{{ rows[1].`Purchased` }}</span>), and Wireless Headphones (<span class="insights-badge">{{ rows[2].`Purchased` }}</span>) lead in actual sales conversions.
+    <strong>Top Performers:</strong>
+    <span>{{ rows[0].`Product name` }}</span> (<span class="insights-badge">{{ rows[0].`Purchased` }}</span>),
+    <span>{{ rows[1].`Product name` }}</span> (<span class="insights-badge">{{ rows[1].`Purchased` }}</span>),
+    and <span>{{ rows[2].`Product name` }}</span> (<span class="insights-badge">{{ rows[2].`Purchased` }}</span>) lead in actual sales conversions.
   </p></li>
   <li><p style="margin-bottom: 1rem; line-height: 1.8;">
-    <strong>Largest Cart Abandonment:</strong> Exercise Bike shows a big gap with <span class="insights-badge red">{{ rows[3].`Cart abandonment` }} abandoned</span> (<span style="color: #DC2626; font-weight: 600;">{{ rows[3].`Added to cart` }}</span> added vs. <span style="color: #0891F2; font-weight: 600;">{{ rows[3].`Purchased` }}</span> purchased), followed by Resistance Bands (<span class="insights-badge red">{{ rows[4].`Cart abandonment` }} gap</span>) and Yoga Mat (<span class="insights-badge red">{{ rows[5].`Cart abandonment` }} gap</span>).
+    <strong>Largest Cart Abandonment:</strong>
+    <span>{{ rows[-1].`Product name` }}</span> shows the biggest gap with <span class="insights-badge red">{{ rows[-1].`Cart abandonment` }} </span> abandoned
+    (<span style="color: #DC2626; font-weight: 600;">{{ rows[-1].`Added to cart` }}</span> added vs. <span style="color: #0891F2; font-weight: 600;">{{ rows[-1].`Purchased` }}</span> purchased),
+    followed by <span>{{ rows[-2].`Product name` }}</span> (<span class="insights-badge red">{{ rows[-2].`Cart abandonment` }}</span>)
+    and <span>{{ rows[-3].`Product name` }}</span> (<span class="insights-badge red">{{ rows[-3].`Cart abandonment` }} gap</span>).
   </p></li>
   <li><p style="margin-bottom: 1rem; line-height: 1.8;">
-    <strong>High Conversion Rate:</strong> Dumbbells demonstrates the strongest purchase intent with only a <span class="insights-badge green">{{ rows[0].`Cart abandonment` }}-unit gap</span>, while Jump Rope (<span class="insights-badge green">{{ rows[6].`Cart abandonment` }} gap</span>) and Fitness Tracker (<span class="insights-badge green">{{ rows[1].`Cart abandonment` }} gap</span>) also show relatively strong conversion.
+    <strong>High Conversion Rate:</strong>
+    <span>{{ rows[0].`Product name` }}</span> demonstrates the strongest purchase intent with only a <span class="insights-badge green">{{ rows[0].`Cart abandonment` }}</span> unit gap,
+    while <span>{{ rows[1].`Product name` }}</span> (<span class="insights-badge green">{{ rows[1].`Cart abandonment` }}</span>)
+    and <span>{{ rows[2].`Product name` }}</span> (<span class="insights-badge green">{{ rows[2].`Cart abandonment` }} gap</span>) also show relatively strong conversion.
   </p></li>
   <li><p style="margin-bottom: 0; line-height: 1.8;">
-    <strong>Opportunity Area:</strong> Products with <span class="insights-badge red">&gt;200 gap</span> suggest potential for targeted remarketing campaigns or checkout optimization.
+    <strong>Opportunity Area:</strong> Products with <span class="insights-badge red">&ge;{{ rows[-3].`Cart abandonment` }}</span> gap suggest potential for targeted remarketing campaigns or checkout optimization.
   </p></li>
   </ul>
 </div>
@@ -348,11 +358,11 @@ You'll learn how to use the `{% map(rows) %}` loop to iterate through data, calc
     <div class="dumbbell-label">{{ `Product name` }}</div>
     <div class="dumbbell-plot-area">
       <div class="dumbbell-bar-container">
-        <div class="dumbbell-line" style="left: {{ `Start Percent` }}%; width: {{ `Bar Width` }}%;"></div>
-        <div class="dumbbell-dot start" style="left: {{ `Start Percent` }}%;"></div>
-        <div class="dumbbell-value start" style="left: {{ `Start Percent` }}%;">{{ `Purchased` }}</div>
-        <div class="dumbbell-dot end" style="left: {{ `End Percent` }}%;"></div>
-        <div class="dumbbell-value end" style="left: {{ `End Percent` }}%;">{{ `Added to cart` }}</div>
+        <div class="dumbbell-line" style="left: {{ `Start Percent`.raw }}%; width: {{ `Bar Width`.raw }}%;"></div>
+        <div class="dumbbell-dot start" style="left: {{ `Start Percent`.raw }}%;"></div>
+        <div class="dumbbell-value start" style="left: {{ `Start Percent`.raw }}%;">{{ `Purchased` }}</div>
+        <div class="dumbbell-dot end" style="left: {{ `End Percent`.raw }}%;"></div>
+        <div class="dumbbell-value end" style="left: {{ `End Percent`.raw }}%;">{{ `Added to cart` }}</div>
       </div>
     </div>
   </div>
@@ -644,6 +654,23 @@ padding-right: 0.50rem;
   .ring-green-600\/10 {
   border: 1px solid rgb(22 163 74 / 0.1);;
   }
+
+.h-drill-selected {
+  color: green;
+}
+
+.deal-container:has(.h-drill-selected) {
+  border-color: #2563EB;
+  background: #EFF6FF;
+  transform: translateY(0);
+}
+
+.deal-name:has(.h-drill-selected) {
+  border-color: #2563EB;
+  background: #EFF6FF;
+  transform: translateY(0);
+}
+
 </style>
 
 <ul class="deals-container">
@@ -652,7 +679,7 @@ padding-right: 0.50rem;
 
 <li class="deal-container">
 <div class="deal-header">
-<img src="{{ `Product Image Url`.raw }}" class="deal-logo" alt="{{ `Name` }}">
+<img src="{{ `Product Image Url`.raw }}" class="deal-logo" alt="{{ `Name`.raw }}">
 <section class="deal-name flex flex-col" style="justify-content: start;">
 <div class="flex flex-row" style="align-items: center;">{{ `Name` }}
 </div>
@@ -931,7 +958,7 @@ You'll learn how to display profile images and handle external links, create met
 
 <!-- Header Section -->
 <div class="record-header">
-<img src="{{ rows.0.`Profile Image URL`.raw }}" alt="{{ rows.0.`Full Name` }}" class="record-image" />
+<img src="{{ rows.0.`Profile Image URL`.raw }}" alt="{{ rows.0.`Full Name`.formatted }}" class="record-image" />
 
 <div class="record-info">
 <div class="record-name">{{ rows.0.`Full Name` }}</div>
