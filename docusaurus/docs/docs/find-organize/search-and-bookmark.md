@@ -9,7 +9,7 @@ toc_max_heading_level: 3
 
 ## Search
 
-**Search** your workspace directly with **keywords or tags**. By default, keywords are matched against both the **title and description** for smarter results. You can always narrow the scope to the title-only search if needed.
+**Search** your workspace directly with **keywords or [tags](/docs/find-organize/tags)**. By default, keywords are matched against both the **title and description** for smarter results. You can always narrow the scope to the title-only search if needed.
 
 <img src="https://media.holistics.io/ce75bff4-image-search-keyword.png" alt="Searching in Holistics using a keyword, which highlights matches in both the title and description of assets." width="1200" height="366" />
 

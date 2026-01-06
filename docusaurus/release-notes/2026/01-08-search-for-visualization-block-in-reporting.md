@@ -9,8 +9,8 @@ sidebar_label: "🔍 Search for Visualization Block in Reporting"
 Our search capability has expanded beyond dashboards, allowing you to find visualization blocks by name or description.
 
 ### 🌟 What's new
-- *Deeper access:* Jump straight to the exact visualization you’re looking for, even in large or complex dashboards.
-- *Less scrolling, more focus:* Find relevant blocks instantly without needing to remember which dashboard they live in.
+- **Deeper access:** Jump straight to the exact visualization you’re looking for, even in large or complex dashboards.
+- **Less scrolling, more focus:** Find relevant blocks instantly without needing to remember which dashboard they live in.
 
 Visit our documentation to explore all of the search capabilities [here](/docs/find-organize/search-and-bookmark#search).
 
