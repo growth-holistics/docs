@@ -1,9 +1,9 @@
 ---
 slug: 2026-01-search-for-visualization-block-in-reporting
 date: 2026-01-08
-title: "🔍 Search for visualization block in Reporting"
+title: "🔍 Search for Visualization Block in Reporting"
 description: "Search now includes visualization blocks in Reporting so you can find them by name or description."
-sidebar_label: "🔍 Search for visualization block in Reporting"
+sidebar_label: "🔍 Search for Visualization Block in Reporting"
 ---
 
 Our search capability has expanded beyond dashboards, allowing you to find visualization blocks by name or description.
