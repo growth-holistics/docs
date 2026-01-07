@@ -411,7 +411,16 @@ const sidebars = {
             // TODO: Revisit
             "docs/dashboards/visualization-blocks",
             { type: "doc", id: "docs/canvas-dashboard/text-block", label: "Text, Markdown, HTML Blocks" },
-            { type: "doc", id: "docs/canvas-dashboard/dynamic-text-block", label: "Dynamic Content Block" },
+            {
+              type: "category",
+              label: "Dynamic Content Blocks",
+              link: { type: "doc", id: "docs/canvas-dashboard/dynamic-content-blocks/index" },
+              items: [
+                { type: "doc", id: "docs/canvas-dashboard/dynamic-content-blocks/getting-started", label: "Getting Started" },
+                { type: "doc", id: "docs/canvas-dashboard/dynamic-content-blocks/syntax-reference", label: "Syntax Reference" },
+                { type: "doc", id: "docs/canvas-dashboard/dynamic-content-blocks/showcase", label: "Template Showcase" },
+              ],
+            },
             {
               type: "category",
               label: "Filter Controls",

@@ -96,17 +96,16 @@ block control-buttons: VizBlock {
     transform: translateY(0);
   }
 
-
-  .h-drill-selected > .country-card {
+  .h-drill-selected.country-card {
     border-color: #1B7CE4;
     background: #EFF6FF;
     transform: translateY(0);
   }
 
-  .h-drill-selected > .country-card > .country-label {
+  .h-drill-selected.country-card > .country-label {
     color: #1B7CE4;
   }
-
+  
   .country-icon {
     font-size: 1.5rem;
     line-height: 1;
@@ -139,7 +138,7 @@ block control-buttons: VizBlock {
   </div>
   </h-drill>
 {% end %}
-</div>          ;;
+</div>  ;;
       settings {
         show_row_total: true
         show_column_total: true
