@@ -418,7 +418,18 @@ const sidebars = {
               items: [
                 { type: "doc", id: "docs/canvas-dashboard/dynamic-content-blocks/getting-started", label: "Getting Started" },
                 { type: "doc", id: "docs/canvas-dashboard/dynamic-content-blocks/syntax-reference", label: "Syntax Reference" },
-                { type: "doc", id: "docs/canvas-dashboard/dynamic-content-blocks/showcase", label: "Template Showcase" },
+                {
+                  type: "category",
+                  label: "Template Gallery",
+                  link: { type: "doc", id: "docs/canvas-dashboard/dynamic-content-blocks/gallery/index" },
+                  items: [
+                    { type: "doc", id: "docs/canvas-dashboard/dynamic-content-blocks/gallery/executive-insights", label: "Executive Insights" },
+                    { type: "doc", id: "docs/canvas-dashboard/dynamic-content-blocks/gallery/dumbbell-chart", label: "Dumbbell Chart" },
+                    { type: "doc", id: "docs/canvas-dashboard/dynamic-content-blocks/gallery/product-cards", label: "Product Cards Grid" },
+                    { type: "doc", id: "docs/canvas-dashboard/dynamic-content-blocks/gallery/user-profile", label: "User Profile Card" },
+                    { type: "doc", id: "docs/canvas-dashboard/dynamic-content-blocks/gallery/control-buttons", label: "Control Buttons" },
+                  ],
+                },
               ],
             },
             {

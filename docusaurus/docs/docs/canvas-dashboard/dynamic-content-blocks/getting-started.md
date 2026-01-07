@@ -97,4 +97,4 @@ Let's create a simple "Top Product" card. Assuming you have fields `Product Name
 Now that you've created your first Dynamic Content Block:
 
 - **[Syntax Reference](./syntax-reference.md)**: Learn all the template syntax options, including loops, raw values, and conditional styling
-- **[Template Showcase](./showcase.md)**: Browse ready-to-use examples for inspiration
+- **[Template Gallery](./gallery/)**: Browse ready-to-use examples for inspiration
