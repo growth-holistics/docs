@@ -1468,3 +1468,7 @@ redirects:
     dst: /docs/ai/context/organization-level
   - src: /docs/ai/best-practices
     dst: /docs/ai/context/best-practices
+
+  # Jan 7, 2026: Restructure Dynamic Content Blocks docs
+  - src: /docs/canvas-dashboard/dynamic-text-block
+    dst: /docs/canvas-dashboard/dynamic-content-block
