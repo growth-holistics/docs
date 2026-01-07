@@ -42,4 +42,4 @@ When your underlying data changes, the rendered content updates automatically.
 
 - **[Getting Started](./getting-started.md)** - Step-by-step tutorial to create your first block
 - **[Syntax Reference](./syntax-reference.md)** - Complete guide to template syntax and troubleshooting
-- **[Template Showcase](./showcase.md)** - Ready-to-use examples you can copy and customize
+- **[Template Gallery](./gallery/index.mdx)** - Ready-to-use examples you can copy and customize
