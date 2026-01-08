@@ -22,6 +22,6 @@ We've shipped a **performance improvement** that makes **saving edits on Canvas 
 
 ### :zap: After (faster path)
 
-- Instead of caring about every single action, we now **compare the dashboard version "before edit session" and "when user click save"**
+- Instead of caring about every single action, we now **compare the dashboard version "before edit session" and "when user clicks save"**
 - We then **generate the update code once**, based on the final difference.
 - Result: **much less work during Save**, and a noticeably faster saving experience, especially for “heavy edit” sessions.
