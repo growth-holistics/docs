@@ -28,7 +28,7 @@ In the **Holistics** application overview, click on **Single Sign-on** on the le
 
 ### Section 1: Basic SAML Configuration section
 
-1. Cick <span style= {{ verticalAlign: "middle" }} class="material-icons">edit</span> **Edit** in the **Basic SAML Configuration** section (section 1). 
+1. Click <span style= {{ verticalAlign: "middle" }} class="material-icons">edit</span> **Edit** in the **Basic SAML Configuration** section (section 1). 
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/azure-sso/edit-basic-saml-configuration.png" width="4508" height="1820" />
 
@@ -93,4 +93,3 @@ Depending on your [data center](/docs/data-centers#how-do-i-know-which-data-cent
 Click on **Test** in this section to verify that the setup was done correctly. You should be able to login to Holistics.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/azure-sso/test.png" width="1565" height="281" />
-
