@@ -12,6 +12,7 @@ We’ve shipped a small UX improvement that makes it quicker to access settings 
 
 ### 🌟 What's Changed
 Previously, to open a context menu, you had to hunt for the little `…` button on the component, creating friction while editing on Canvas dashboards.
+
 Now, you can **right-click to quickly open the context menu for a page/canvas, tab, or group of blocks.**
 
 <VideoPlayer src="https://media.holistics.io/86271790-final-right-click-action.mp4" />
