@@ -5,9 +5,7 @@ description: "Enable your embed users to schedule and receive dashboard data via
 ---
 
 :::warning UNDER DEVELOPMENT
-This feature is under development. 
-- Target beta: December 2025. 
-- Target GA: January 2026. 
+This feature is under development. Target GA: January 2026. 
 
 If you'd like early access, contact [support@holistics.io](mailto:support@holistics.io) to join the waitlist.
 :::
@@ -16,7 +14,8 @@ If you'd like early access, contact [support@holistics.io](mailto:support@holist
 
 Email Subscriptions let embed users schedule dashboards to be emailed automatically, so they can stay up to date without logging into your app.
 
-TODO: add a demo video here
+<VideoPlayer src="https://media.holistics.io/0b21de4c-embed-email-subscription.mp4" />
+
 
 ## Embed User Experience
 
@@ -30,13 +29,13 @@ The final UI may differ from what is shown in these videos.
 
 Users can subscribe to dashboards and receive reports on a schedule that works for them. They can customize what they receive by choosing the frequency, applying filters, and selecting a format like PNG, PDF, CSV, or Excel.
 
-<VideoPlayer width="1698" height="1198" src="https://media.holistics.io/47471202-embed-data-subscription-user-subscribes.mp4" />
+<VideoPlayer src="https://media.holistics.io/5112101b-edit-email-subscription.mp4" />
 
 ### Managing Email Subscriptions
 
 Users can view, edit, pause, or delete their subscriptions from the subscription management panel.
 
-<VideoPlayer src="https://media.holistics.io/54b3ba25-embed-data-subscription-manage.mp4" />
+<VideoPlayer src="https://media.holistics.io/5f137edf-manage-email-subscriptions.mp4" />
 
 ## How to Set Up Email Subscriptions in Embed Portal
 
