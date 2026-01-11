@@ -6,7 +6,7 @@ date: 2026-01-11
 ---
 
 # ⚙️ Direct Admin Control over Personal Workspaces
-We're excited to announce a major upgrade to operational governance. Admins now have direct access and full control over any user's personal workspace content, eliminating the need for mandatory impersonation.
+We're excited to announce a major upgrade to operational governance. Admins now have **direct access and full control over any user's personal workspace content**, eliminating the need for mandatory impersonation.
 
 <VideoPlayer src="https://media.holistics.io/a12e372f-Direct-Admin-control-over-Personal-workspaces.mp4" title="Direct Admin control over Personal workspaces" muted />
 
