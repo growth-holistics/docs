@@ -10,6 +10,11 @@ Holistics allows you to use your own AI provider (with your own API key) for bet
 
 Currently, we only support OpenAI, but we will be adding more AI providers in the future.
 
+:::warning SECURITY NOTE
+You are responsible for configuring your own data and security controls with your provider.
+For reference, check out Holistics' [data controls for default AI providers](/docs/ai/data-policy#ai-providers).
+:::
+
 ## OpenAI
 
 In Holistics, on the top right corner, select **Your Tenant name** > **Organization Settings** > **More Settings**.  

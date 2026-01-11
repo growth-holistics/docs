@@ -3,7 +3,7 @@ slug: 2025-08-calculation-builder-updates-02
 date: 2025-08-27
 ---
 
-# 🧮 [Beta - Updates] Calculation Builder: new claculations, more utilities
+# 🧮 [Beta - Updates] Calculation Builder: new calculations, more utilities
 
 Building fields just got easier with new updates from Calculation Builder. Let's take a look!
 

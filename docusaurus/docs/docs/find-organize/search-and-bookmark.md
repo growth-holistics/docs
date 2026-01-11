@@ -9,15 +9,19 @@ toc_max_heading_level: 3
 
 ## Search
 
-**Search** your workspace directly with [tags](/docs/find-organize/tags) or keywords, and narrow down the search results with filters by object types or tags. 
+**Search** your workspace directly with **keywords** or [**tags**](/docs/find-organize/tags). By default, keywords are matched against both the **title and description** for smarter results. You can always narrow the scope to the title-only search if needed.
 
-When you type to search, **keywords are matched against both the item's title and its description** by default, allowing for smarter results. You can always switch to Title-only search to narrow the scope if needed.
+<img src="https://media.holistics.io/ce75bff4-image-search-keyword.png" alt="Searching in Holistics using a keyword, which highlights matches in both the title and description of assets." width="1200" height="366" />
 
-Items with certain tags behave differently:
-- [Endorsed items](/docs/find-organize/content-endorsement) are prioritized to show on top
-- [Archived items](/docs/find-organize/archive) are hidden by default, unless **Show archived items** is enabled
+You can further refine your results using filters:
+- **By types:** Dashboard, Report/Widget, Dataset, Folder
+- **By tags**
 
-<VideoPlayer src="https://media.holistics.io/75134716-docs-search.mp4" autoplay loop muted />
+<img src="https://media.holistics.io/4e5b1129-image-search-filter.png" alt="Filtering search results in Holistics by object type and tags." width="1200" height="446" />
+
+Note that items with certain tags behave differently:
+- [Endorsed items](/docs/find-organize/content-endorsement) are prioritized to show on top.
+- [Archived items](/docs/find-organize/archive) are hidden by default, unless **Show archived items** is enabled.
 
 ## Bookmark
 

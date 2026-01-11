@@ -13,7 +13,11 @@ Every user when login to Holistics will have a **Personal Workspace** and **Shar
 This is your company's shared workspace where [certain accounts](permission-system.md#roles-groups) within your tenant/organization have access to.
 
 ### Shared With Me
-Personal folders, dashboards, and reports of other users that are shared with you will show in this section. You only have **view** permission for these items.
+Personal folders, dashboards, and reports shared with you by other users appear in this section.
+
+**Permission**:
+- **Non-admin user:** You have **view-only** permission for these items.
+- **Admin user:** You have **extra** management rights. [See details here](/docs/admin/manage-users-personal-content#admin-permissions-on-users-personal-workspaces).
 
 ### Personal Workspace (old: Private Workspace)
 This is where you keep your own folders, dashboards, and reports for experiment. If you have specific reporting needs that are not necessary to share with your colleagues, we recommend you to create such reports in your own Personal Workspace to avoid cluttering the Public Workspace.
@@ -34,4 +38,3 @@ At the moment we do not support copying or moving items across these two workspa
 <!-- At the moment we do not support moving items across these two workspaces. However, you can copy any reports/dashboards/folders from Public Workspace to your Personal Workspace.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/0edabc4-copy_to_private.gif" width="1364" height="768" /> -->
-

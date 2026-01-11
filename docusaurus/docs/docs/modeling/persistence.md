@@ -17,6 +17,12 @@ A grasp of these concepts will help you understand this documentation better:
 Query Model Persistence feature allows you to write the result of your Query Model to your database to either make it available for querying with an external tool, or to improve performance when exploring data in Holistics.
 
 
+:::info
+Ensure the database user connected to Holistics has **WRITE/CREATE permissions** on the target schema defined in your persistence block.
+
+Without this, the build job will fail, and Holistics will revert to executing the live SQL query.
+:::
+
 ## High-level workflow
 
 In general, here are the steps to enable Persistence for your Query Model:

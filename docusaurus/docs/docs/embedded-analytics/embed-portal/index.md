@@ -9,12 +9,6 @@ image: "https://media.holistics.io/e9790219-Embed-Portal.png"
 This is a beta feature. The documentation and feature may change rapidly. You can **[request Beta access](https://form.jotform.com/230511857392457/prefill/684bfbbc30393001e0ede1234b54)** and try it out.
 :::
 
-## Prerequisites
-
-Before using Embed Portal, make sure you have enabled Advanced features in your account. See [Enable Embedded Analytics](/docs/embedded-analytics#enable-embedded-analytics) for instructions.
-
-<VideoPlayer src="https://media.holistics.io/482fb8f3-enable-embed.mp4" />
-
 ## Introduction
 
 Embed Portal allows developers to embed a mini BI application within their application. Developers can distribute multiple dashboards to embed users, as well as allow embed users to self-serve and customize their own dashboards.
@@ -40,3 +34,10 @@ Benefits:
 5. **Self-service Analytics:** Embedded users can explore data, create dashboards, and collaborate based on their permissions—all within your application.
 
 ![embed portal overview diagram](https://media.holistics.io/347e2a6d-embed-portal-getting-started.png)
+
+
+## Prerequisites
+
+Before using Embed Portal, make sure you have enabled Advanced features in your account. See [Enable Embedded Analytics](/docs/embedded-analytics#enable-embedded-analytics) for instructions.
+
+<VideoPlayer src="https://media.holistics.io/482fb8f3-enable-embed.mp4" />

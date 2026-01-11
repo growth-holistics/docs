@@ -240,18 +240,7 @@ const sidebars = {
             },
             
             { type: "doc", id: "docs/model-fields", label: "Dimensions & Measures" },
-            {
-              type: "category",
-              label: "Parameter Fields",
-              link: { type: "doc", id: "docs/modeling/param-fields" },
-              items: [
-                { type: "doc", id: "docs/modeling/param-fields", label: "Parameter Fields" },
-                { type: "doc", id: "docs/modeling/query-parameters", label: "Dynamic Query Models" },
-                { type: "doc", id: "docs/modeling/dynamic-dimensions", label: "Dynamic Dimensions Selection" },
-                { type: "doc", id: "docs/modeling/dynamic-measures", label: "Dynamic Metrics Selection" },
-                { type: "doc", id: "docs/modeling/dynamic-conditions", label: "Dynamic Explore Conditions" },
-              ]
-            },
+            { type: "doc", id: "docs/modeling/param-fields", label: "Parameter Fields" },
             { type: "doc", id: "docs/data-types", label: "Data Types" },
           ],
         },
@@ -286,6 +275,7 @@ const sidebars = {
             { type: "doc", id: "docs/modeling/modeling-patterns/galaxy-schema", label: "Galaxy Schema (Fact Constellation)" },
             { type: "doc", id: "docs/modeling/modeling-patterns/snowflake-dimensions", label: "Snowflake Dimensions" },
             { type: "doc", id: "docs/modeling/modeling-patterns/role-playing-dimensions", label: "Role-Playing Dimensions" },
+            { type: "doc", id: "docs/modeling/modeling-patterns/control-dimensions-for-metric", label: "Controlling Which Dimensions Can Be Used With a Metric" },
           ]
         },
         { type: "doc", id: "docs/import-csv-googlesheets" },
@@ -347,10 +337,11 @@ const sidebars = {
         },
         {
           type: "category",
-          label: "Advanced Topics",
+          label: "On Joins & Relationships",
           items: [
-            { type: "doc", id: "docs/datasets/dataset-path-ambiguity", label: "Handle Path Ambiguity" },
             "docs/faqs/how-holistics-handles-joins",
+            { type: "doc", id: "docs/datasets/dataset-path-ambiguity", label: "Handle Path Ambiguity" },
+            "docs/datasets/filter-direction",
             "docs/faqs/fan-out-issue",
           ]
         },
@@ -420,7 +411,27 @@ const sidebars = {
             // TODO: Revisit
             "docs/dashboards/visualization-blocks",
             { type: "doc", id: "docs/canvas-dashboard/text-block", label: "Text, Markdown, HTML Blocks" },
-            { type: "doc", id: "docs/canvas-dashboard/dynamic-text-block", label: "Dynamic Content Block" },
+            {
+              type: "category",
+              label: "Dynamic Content Blocks",
+              link: { type: "doc", id: "docs/canvas-dashboard/dynamic-content-blocks/index" },
+              items: [
+                { type: "doc", id: "docs/canvas-dashboard/dynamic-content-blocks/getting-started", label: "Getting Started" },
+                { type: "doc", id: "docs/canvas-dashboard/dynamic-content-blocks/syntax-reference", label: "Syntax Reference" },
+                {
+                  type: "category",
+                  label: "Template Gallery",
+                  link: { type: "doc", id: "docs/canvas-dashboard/dynamic-content-blocks/gallery/index" },
+                  items: [
+                    { type: "doc", id: "docs/canvas-dashboard/dynamic-content-blocks/gallery/executive-insights", label: "Executive Insights" },
+                    { type: "doc", id: "docs/canvas-dashboard/dynamic-content-blocks/gallery/dumbbell-chart", label: "Dumbbell Chart" },
+                    { type: "doc", id: "docs/canvas-dashboard/dynamic-content-blocks/gallery/product-cards", label: "Product Cards Grid" },
+                    { type: "doc", id: "docs/canvas-dashboard/dynamic-content-blocks/gallery/user-profile", label: "User Profile Card" },
+                    { type: "doc", id: "docs/canvas-dashboard/dynamic-content-blocks/gallery/control-buttons", label: "Control Buttons" },
+                  ],
+                },
+              ],
+            },
             {
               type: "category",
               label: "Filter Controls",
@@ -446,6 +457,27 @@ const sidebars = {
             // TODO: Add Date Drill controls here
             "docs/dashboards/pop-controls",
             "docs/dashboards/date-drill-controls",
+            {
+              type: "category",
+              label: "Dynamic Controls",
+              items: [
+                { type: "doc", id: "docs/modeling/dynamic-dimensions", label: "Dynamic Dimensions Selection" },
+                { type: "doc", id: "docs/modeling/dynamic-measures", label: "Dynamic Metrics Selection" },
+                { type: "doc", id: "docs/modeling/dynamic-conditions", label: "Dynamic Conditions in Visualization Block" },
+                {
+                  type: "category",
+                  label: "Dynamic Metric",
+                  link: { type: "doc", id: "docs/modeling/dynamic-metric-definition/index" },
+                  items: [
+                    { type: "doc", id: "docs/modeling/dynamic-metric-definition/index", label: "Dynamic Metrics Definition" },
+                    { type: "doc", id: "docs/modeling/dynamic-metric-definition/dynamic-metric-condition", label: "Dynamic Metric Conditions" },
+                    { type: "doc", id: "docs/modeling/dynamic-metric-definition/dynamic-currency-conversion", label: "Dynamic Currency Conversion" },
+                    { type: "doc", id: "docs/modeling/dynamic-metric-definition/dynamic-top-n", label: "Dynamic Top N" },
+                  ],
+                },
+                { type: "doc", id: "docs/modeling/query-parameters", label: "Dynamic Query Model" },
+              ],
+            },
             {
               type: "category",
               label: "Reused Blocks",
@@ -595,6 +627,14 @@ const sidebars = {
         "docs/ai/architecture",
         "docs/ai/data-policy",
         "docs/ai/feature-roadmap",
+        {
+          type: "category",
+          collapsible: true,
+          label: "Guides",
+          items: [
+            "docs/ai/guides/running-a-self-hosted-slack-bot",
+          ]
+        },
       ],
     },
     { type: "category",
@@ -850,6 +890,7 @@ const sidebars = {
             { type: "doc", id: "docs/embedded-analytics/embed-portal/email-subscriptions", },
           ]
         },
+        { type: "doc", id: "docs/embedded-analytics/embed-portal/ask-ai", },
         { type: "doc", id: "docs/embedded-analytics/dynamic-data-sources", },
         { type: "doc", id: "docs/embedded-analytics/embed-workers", },
         { type: "doc", id: "docs/embedded-analytics/security", label: "Security", },
@@ -1045,14 +1086,20 @@ const sidebars = {
       label: "Maps",
       collapsible: false,
       items: [
-        { type: "doc", id: "docs/charts/map", },
-        { type: "doc", id: "guides/map/create-filled-map", },
-        { type: "doc", id: "guides/map/create-point-map", },
-        { type: "doc", id: "guides/map/create-custom-map", },
-        { type: "doc", id: "guides/map/create-heatmap", },
-        { type: "doc", id: "guides/map/improve-map-precision", },
-        { type: "doc", id: "docs/charts/supported-location-formats", },
-
+        { type: "doc", id: "docs/charts/map", label: "Geo Map Introduction" },
+        { type: "doc", id: "guides/map/create-filled-map", label: "Filled Map" },
+        { type: "doc", id: "guides/map/create-point-map", label: "Point Map" },
+        { type: "doc", id: "guides/map/create-heatmap", label: "Heatmap" },
+        { type: "doc", id: "guides/map/create-custom-map", label: "Custom Map" },
+        {
+          type: "category",
+          label: "Map Settings",
+          items: [
+            { type: "doc", id: "guides/map/improve-map-precision", label: "Improve Map Precision in Holistics" },
+            { type: "doc", id: "docs/charts/map/set-default-map-view", label: "Set a Default Map View" },
+            { type: "doc", id: "docs/charts/supported-location-formats", label: "Supported Location Formats" },
+          ],
+        },
       ]
     },
 

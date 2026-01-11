@@ -1,11 +1,11 @@
 ---
 slug: 2025-12-10-create-canvas-dashboards-in-personal-workspace
-title: "Create Canvas Dashboards in Personal Workspaces"
+title: "📊 [Open Beta] Create Canvas Dashboards in Personal Workspace"
 description: "Announcing the ability for users to save Canvas Dashboards directly to their personal workspace."
 date: 2025-12-10
 ---
 
-# 📊 Create Canvas Dashboards in Personal Workspaces
+# 📊 [Open Beta] Create Canvas Dashboards in Personal Workspace
 
 We are thrilled to announce that you can now **save Canvas Dashboards directly to your personal workspace**!
 
@@ -16,5 +16,6 @@ We are thrilled to announce that you can now **save Canvas Dashboards directly t
 - **After**: You now have both Quick Dashboards and Canvas Dashboards in your Personal workspace for a flexible, end-to-end creation experience.
 
 ## 📝 Notes
+- This feature is currently **in open beta**. Functionality and availability may change as we collect feedback.
 - Personal Canvas dashboards are only accessible in Reporting. Support for personal Canvas dashboards in Development is under consideration.
 - Modeling changes can occasionally break personal dashboards. Learn how to resolve them in the [dev workflow guide](/docs/development/dev-workflow#1-what-happens-if-my-modeling-changes-break-existing-dashboards-and-reports).

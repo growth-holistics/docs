@@ -1,27 +1,55 @@
 # Holistics Docs
 
+This repository contains the documentation site for Holistics, including setup instructions and guides for contributing or running the docs locally.
+
+
 ## Setup
 
-### Option 1: Using Flox (Recommended)
+Requirements: Node v22 (or above), yarn.
+
+### Option 1: Using mise (recommended)
+
+Mise is a simple, lightweight runtime manager, allowing you to install different versions of Node, Ruby, Python, etc.
+
+First install [mise](https://mise.jdx.dev/getting-started.html).
+
+Then ask mise to auto set up env. This will automatically set up the correct Node.js version and yarn.
+
+```bash
+cd docusaurus
+mise install
+```
+
+Then install dependencies and start server with:
+
+```
+yarn install
+yarn start
+```
+
+### Option 2: Using Flox
 
 First make sure you have [Flox](https://flox.dev/docs/install-flox/install/) installed.
 
-Then set up the development environment & start server with:
+Then set up the development environment & start server with. This will automatically set up the correct Node.js version and dependencies in an isolated environment.
 
 ```bash
 flox activate
+```
+
+Install dependencies and start server:
+
+```
 cd docusaurus
 yarn install
 yarn start
 ```
 
-This will automatically set up the correct Node.js version and dependencies in an isolated environment.
+### Option 3: Manual Setup
 
-### Option 2: Manual Setup
+Install Node v22, install yarn.
 
-Install Node v22 and above.
-
-Then:
+Then
 
 ```bash
 cd docusaurus

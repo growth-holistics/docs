@@ -44,47 +44,33 @@ Note that if this feature is active, permission to [enable Shareable Links](shar
 Consequently, if you want both Admin and Analyst to be able to generate shareable links, you **will not be able to** enforce passwords for all created links. 
 :::
 
-## User Access Control in Shareable Links (Row-level Permission)
+## Data Restriction with Shareable Links (Row-level Permission)
 
-One crucial feature of Shareable Links is the ability to **restrict report data for each link generated**. You can do that by applying the proper "Permission Settings". 
+Shareable Links let you control what data viewers can see by applying **Permission Settings** to each link.
 
-For example, given a generic Revenue dashboard, you have 2 external customers that you want to share data such that:
-- Customer A can only see Revenue data in country A.
-- Customer B can only see Revenue data in country B.
-
-
-How this works:
-- You apply a permission condition at the dataset/data model level (e.g. `Country.code == 'Vietnam'`)
-- The Shareable Link will always apply that condition when viewers open the link.
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/bc745e9-rlp-shareable.png" width="1107" height="676" />
-
-
-
-<!-- The example below generates a shareable link that restricts data to only country Vietnam. -->
+<img alt="Row-level permission settings for a shareable link" title="" src="https://cdn.holistics.io/docs/readme/bc745e9-rlp-shareable.png" width="1107" height="676" />
 
 <!-- TODO: Change to a video -->
 
-<!-- For example, let's say I have an eCommerce Dashboard like this
+**Example**
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/61160ad-dashboard.png" width="1863" height="831" />
+You have a Revenue dashboard and want to share it with two external customers:
+- Customer A should only see revenue from US
+- Customer B should only see revenue from VN
 
-If I want whoever accesses my Shareable Link can only see data from Vietnam (because this Link is meant to be sent to my Vietnam Manager), I will set the country_name in the Countries model inside the Ecommerce Dataset to `Vietnam`. 
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/3c03040-rlp-vietnam.png" width="1115" height="751" />
-
-And vòila, when viewing the Shareable Link, only data in Vietnam is presented  
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/ea61fe2-rlp-dashboard.png" width="1906" height="848" /> -->
+**How to set up**
+1. Create two separate Shareable Links—one for each customer (Link A and Link B).
+2. For each link, define a permission condition in the Permission Settings section.
+   - Link A: `country.code = 'US'`
+   - Link B: `country.code = 'VN'`
+3. Anyone opening a link will only see the data allowed by its permission condition.
 
 ## Default Filter Settings
-If you want to set the default values for the filters, you can just do that in Shareable Link Settings.
+Use **Default filter settings** in the Shareable Link settings to prefill filter values so viewers immediately see them when they first open the link. Prefilled values are only a starting point—viewers can change them as needed.
 
-Let's say, for example, you want your dashboard viewers to see the data within the last 3 months first when opening the Link, then you can just set the default value for the Order Date filter under Filter Settings.
+<img alt="Default filter settings for a shareable link" title="" src="https://cdn.holistics.io/docs/readme/83a1589-filter_settings.png" width="1218" height="872" />
 
-Note: To avoid unintended changes, when you update the default filter values on a dashboard, Holistics will **not** update the default filter values of the dashboard's Shareable Links.
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/83a1589-filter_settings.png" width="1218" height="872" />
+Note: Dashboard default filters don't sync to existing Shareable Links; edit the link's default filters to update them.
 
 
 ## FAQs

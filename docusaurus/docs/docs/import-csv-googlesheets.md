@@ -74,18 +74,30 @@ This feature is not yet available for other databases, such as Databricks or Mot
 
 ## Other Configurations
 
-### Select Destination Schema For Import 
+### Set Default Write Schema For Import 
 
-*To be supported.*
+You can specify the default schema for import in this file path `settings > project_settings.aml`.
 
-<!-- You can specify the destination schema for import in this file path `settings > general.aml`.
+<img alt="Setting the default write schema for data import in project settings" title="default-schema-option-global" src="https://media.holistics.io/3e574dbe-default-schema-option-global.png"/>
 
-<img alt="" title="write-schema-global" src="https://cdn.holistics.io/product/modeling-write-schema-global-20251020-825.png"/>
+```
+ProjectSettings project_settings {
+  data_import {
+    default_write_schema: 'public_persisted' //<-- Your default write schema goes here.
+  }
+}
+```
+
+Notes:
+- This setting only specifies the default option. You can still change the schema when importing.
+- This setting is global for all data sources.
+
+<!--
+<img alt="" title="default-schema-option-global" src="https://cdn.holistics.io/product/modeling-write-schema-global-20251020-825.png"/>
 
 ```
  ImportSettings {
    default_schema: 'public' //<--Your destination schema goes here.
  }
 ```
-
-This configuration is global for all data sources. -->
+-->

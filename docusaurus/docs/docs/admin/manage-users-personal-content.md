@@ -5,9 +5,6 @@ slug: /docs/admin/manage-users-personal-content
 toc_min_heading_level: 2
 toc_max_heading_level: 3
 ---
-:::info
-This feature is under development and will be available in December 2025.
-:::
 
 ## Introduction
 As an Admin, you can directly access and manage all content in any user's [personal workspace](/docs/workspaces.md#personal-workspace-old-private-workspace), including other admin accounts. This streamlines administrative tasks and eliminates the need for [impersonation](/docs/log-in-as-another-user) as a workaround.
@@ -28,6 +25,10 @@ This feature streamlines administrative tasks such as:
 3. Click on the user's name to open their workspace
 
 <img alt="Accessing a user's personal content from the Members' Space list" title="" src="https://media.holistics.io/6cc317d3-member-spaces.png" />
+
+:::info
+For more efficient admin management, you will only see personal spaces that contain content. If you need empty spaces to be displayed as well, please contact [support@holistics.io](mailto:support@holistics.io).
+:::
 
 ## Admin Permissions on Users' Personal Workspaces
 - **What admins can do**:

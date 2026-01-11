@@ -1,6 +1,6 @@
 ---
 slug: 2025-11-26-failure-recipients-configuration-per-schedule-and-alert
-title: "Configure Failure Recipients per Schedule & Alert"
+title: "🔔 Configure Failure Recipients per Schedule & Alert"
 description: "Configure additional recipients for failure notifications on individual schedules and alerts."
 date: 2025-11-26
 ---

@@ -15,7 +15,7 @@ When a user opens a report (a chart) in Holistics, it will typically go through 
 6. **Transfer the result set to user’s browser:** The result set (or a part of it) is transferred to the user’s browser.
 7. **Visualize the result set on user's browser:** The visualizations are rendered from the result set on the user's browser. 
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/report-performance/01.png" width="10188" height="4208" />
+<img alt="" title="" src="https://media.holistics.io/df7655c9-Diagram-1.png" width="10188" height="4208" />
 
 :::tip Note
 If the query result is [cached](/docs/data-caching#cache-duration), step 2 to 5 of this flow **would not be executed**.
@@ -27,7 +27,7 @@ Understanding the above process will help us pinpoint the bottlenecks and factor
 ## Can Holistics work with large volumes of data?
 
 To answer this question, let's look at this _simplified_ flow of a **single Report execution**:
-<img alt="" title="" src="https://cdn.holistics.io/docs/report-performance/simplified-report-execution.png" width="4380" height="1929" />
+<img alt="" title="" src="https://media.holistics.io/f0f5e8c2-Diagram-2.png" width="4380" height="1929" />
 
 * Holistics does not have any constraint on the amount of data on your Data Warehouse.
     * Your Data Warehouse can have billions of rows or more, per its own capacity and capabilities.

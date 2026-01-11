@@ -20,11 +20,7 @@ Every relationship needs a few key pieces of information:
 - **Relationship type**: `many_to_one` or `one_to_one`
 - **Join fields**: The dimensions you're connecting between the two models
 - **Active status**: Whether the relationship should be enabled in your dataset
-<!--
-:::warning Important
-
-Note that `filter_direction` is not supported yet.
-:::-->
+- **Filter direction** (optional): Whether filters can flow in one or both directions (see [Controlling filter and grouping paths](/docs/filter-direction))
 
 ## Defining Relationships Inside the Dataset File
 
@@ -51,6 +47,7 @@ Dataset ecommerce_test {
         to: r(ecommerce_countries.code)
       }
       active: true
+      filter_direction: 'one_way' | 'two_way'
     }
   ]
   //highlight-end
@@ -70,8 +67,9 @@ Let's break down what each part does:
 
 ```aml
 RelationshipConfig {
-  rel: Relationship {}    // Which relationship to configure
-  active: true|false      // Should it be enabled?
+  rel: Relationship {}              // Which relationship to configure
+  active: true|false                // Should it be enabled?
+  filter_direction: 'one_way'|'two_way'  // Optional: control filter flow direction
 }
 ```
 
@@ -103,7 +101,13 @@ The short-form syntax uses operators to specify the relationship type:
 - **`>`** for many-to-one relationships (e.g., many cities belong to one country)
 - **`-`** for one-to-one relationships (e.g., one user has one profile)
 
-The second parameter (`true` or `false`) sets whether the relationship is active. This compact syntax accomplishes the same thing as the full-form example above, just with less typing.
+The second parameter (`true` or `false`) sets whether the relationship is active. You can also add an optional third parameter for `filter_direction`:
+
+```aml
+relationship(ecommerce_cities.country_code > ecommerce_countries.code, true, 'one_way')
+```
+
+This compact syntax accomplishes the same thing as the full-form example above, just with less typing.
 
 
 ## Defining Reusable Relationships
@@ -163,5 +167,4 @@ When you hover over the relationship name in code mode, Holistics shows you a to
 | ---------------- | -------------------------------------------------------------------- |
 | rel              | The relationship this configuration applies to               |
 | active           | Whether this relationship should be active in the dataset (true/false)       |
-
-<!--| filter_direction | Determine the filter direction (whether it's two_way or one_to_many) |:::-->
+| filter_direction | Controls which direction filters and groupings can flow: `'one_way'` or `'two_way'` (defaults to `'two_way'`). See [Configuring fact-dimension compatibility](/docs/filter-direction) for details. |

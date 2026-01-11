@@ -26,6 +26,7 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
         <th style={{ 'min-width': 150 }}>ClickHouse</th>
         <th style={{ 'min-width': 150 }}>Motherduck</th>
         <th style={{ 'min-width': 150 }}>Databricks</th>
+        <th style={{ 'min-width': 150 }}>Presto</th>
       </tr>
     </thead>
     <tbody>
@@ -35,9 +36,10 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
         <td>✅ Stable</td>
         <td>✅ Stable</td>
         <td>✅ Stable</td>
-        <td>️🆕 Beta</td>
         <td>✅ Stable</td>
         <td>✅ Stable</td>
+        <td>✅ Stable</td>
+        <td>🆕 Beta</td>
         <td>🆕 Beta</td>
         <td>🆕 Beta</td>
         <td>🚧 Coming soon</td>
@@ -54,9 +56,11 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
         <td>See ClickHouse's<br/><a href="https://github.com/ClickHouse/ClickHouse/blob/master/SECURITY.md" target="_blank">Supported Versions</a></td>
         <td></td>
         <td></td>
+        <td></td>
       </tr>
       <tr>
         <td><b>Connection Pooling</b></td>
+        <td>✅ Yes</td>
         <td>✅ Yes</td>
         <td>✅ Yes</td>
         <td>✅ Yes</td>
@@ -79,6 +83,7 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
         <td>❌ No</td>
         <td>❌ No</td>
         <td>❌ No</td>
+        <td>✅ Yes</td>
         <td></td>
       </tr>
     </tbody>
@@ -149,6 +154,8 @@ Note that the query itself takes < 300ms to run in the database.
   * VARINT
   * UHUGEINT
 * See [Number precision](#number-precision) below.
+#### Databricks
+* Holistics uses [Databricks Cloud Fetch](https://www.databricks.com/blog/2021/08/11/how-we-achieved-high-bandwidth-connectivity-with-bi-tools.html) to enable high-bandwidth data transfer (aka. the _Parallel Download_ feature).
 
 #### Unsupported Databases:
 * If you are using another database that is [supported by Holistics](/docs/connect/databases-supported) but has not been supported by Holistics **Canal**, please let us know via this [form](https://form.jotform.com/230511857392457/prefill/66fcc4dc303765e102d717984267).

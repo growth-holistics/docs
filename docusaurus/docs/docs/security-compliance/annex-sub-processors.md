@@ -7,7 +7,7 @@ description: "Learn more about Holistics Sub-Processors here"
 This is a part of our [Data Processing Agreement (DPA)](/docs/security-compliance/data-processing-agreement).
 :::
 
-&quot;Sub-Processors for Customer Database&quot; refers to the service providers that are used by Holistics as described in the DPA ([https://r.holistics.io/dpa](https://r.holistics.io/dpa)).
+&quot;Sub-Processors for Customer Database&quot; refers to the service providers that are used by Holistics as described in the DPA ([https://go.holistics.io/dpa](https://go.holistics.io/dpa)).
 
 ### Sub-processors For Customer Database
 

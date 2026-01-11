@@ -8,7 +8,7 @@ description: "Learn more about Data Processing Agreement in Holistics here"
 </head>
 
 :::tip Where to sign this document
-Sign the Holistics Data Processing Agreement at: https://r.holistics.io/signdpa
+Sign the Holistics Data Processing Agreement at: https://go.holistics.io/signdpa
 :::
 
 ## Holistics Data Processing Agreement (DPA)
@@ -340,7 +340,7 @@ _Last Updated: 24 August 2022_
 
 **Included Core Documents** :
 
-- This Data Protection Agreement (DPA), as defined in https://r.holistics.io/dpa
+- This Data Protection Agreement (DPA), as defined in https://go.holistics.io/dpa
 - Holistics Terms of Service (Terms), as defined in [https://holistics.io/terms](https://holistics.io/terms)
 - Annex 1: Subject Matter and Details of Data Processing
 - Annex 2: Security Measures (Technical And Organisational Measures To Ensure The Security Of The Data)

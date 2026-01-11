@@ -22,7 +22,12 @@ Behind the scenes, Holistics generates queries from user's interactions, and the
 In the following sections, we will walk through some basic concepts to get started with data exploration.
 
 
-### Dimensions & Measures
+### How it works
+
+You select data from the Dataset fields Panel and use the Visualization settings Panel to configure your final visualization.
+
+
+### Dataset fields Panel
 
 When opening a dataset, user is presented with a list of fields:
 
@@ -34,26 +39,25 @@ When opening a dataset, user is presented with a list of fields:
 
 
 
-### Chart Types and Styles
+### Visualization settings Panel
+
+#### Chart Types and Styles
 
 Choose from a wide range of chart types to best represent your data, including tables, line charts, bar charts, pie charts, and more specialized visualizations.
 
 See the [Visualizations](/docs/visualizations) section for detailed documentation on each chart type.
 
-### Data Fields
+#### Data Fields
 
-Configure which dimensions and measures to display in your visualization:
-
-- **Dimensions**: Add categorical fields to group and break down your data
-- **Measures**: Add numeric metrics to analyze and aggregate
+Configure which dataset fields are used in the visualization. The required fields change depending on the selected visualization type. For example, a column chart may need **X** and **Y** axes plus an optional **Breakdown**, while a pie chart uses **Values** and **Labels**, and a pivot table requires **Rows**, **Columns**, and **Values**. The panel will guide you on which slots need to be filled for the current visualization.
 
 
-### Format Data
+#### Format Data
 
 Control how your data values are displayed.
 Learn more about [Data Formatting](/docs/data-format).
 
-### Filtering Data
+#### Filtering Data
 To filter your data while exploring, drag a field into the **Conditions** area, select a comparison operator, and specify the value to apply.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/filters/apply-condition.png" width="1318" height="927" />
@@ -71,7 +75,7 @@ You can also check out the following for more advanced filter features:
 
 
 
-### Limiting data
+#### Limiting data
 
 Sometimes, to speed up the process of exploring data, you only want to see a subset of your complete results from your query. You can do this in Holistics by using our **Row Limit** feature:
 
@@ -83,6 +87,11 @@ Without a set row limit, Holistics supports up to 1,000,000 rows for Data Explor
 - The Row Limit is directly applied on your query.
 - Our sort order is important in these situations: Holistics will first applies the limit, and then applies the sort. For more detail, please refer to the [Sorting data](/docs/charts/data-sort) page.
 :::
+
+
+### Result Panel
+
+This panel displays the final visualization, which is generated from the query sent to the database using the configurations from the Visualization Settings Panel.
 
 
 ### Show Items with No Data

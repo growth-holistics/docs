@@ -1,0 +1,23 @@
+---
+title: "Template Gallery"
+description: "Ready-to-use Dynamic Content Block templates for executive insights, custom charts, product cards, user profiles, and interactive controls."
+sidebar_label: Overview
+sidebar_position: 0
+hide_table_of_contents: true
+pagination_next: "docs/canvas-dashboard/dynamic-content-blocks/gallery/executive-insights"
+---
+
+import CustomChartGallery from '@site/src/components/CustomChartGallery';
+import {useCurrentSidebarCategory} from '@docusaurus/theme-common';
+
+Browse our collection of ready-to-use templates. Each example includes the complete code you can copy and customize for your own dashboards.
+
+<CustomChartGallery
+  items={useCurrentSidebarCategory().items.filter(item =>
+    !["Overview"].includes(item.label)
+  )}
+/>
+
+## Contribution
+
+Have a template to share? Post it on [Holistics Community](https://community.holistics.io/) so others can see it too!
