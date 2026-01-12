@@ -68,10 +68,22 @@ You have a Revenue dashboard and want to share it with two external customers:
 ## Default Filter Settings
 Use **Default filter settings** in the Shareable Link settings to prefill filter values so viewers immediately see them when they first open the link. Prefilled values are only a starting point—viewers can change them as needed.
 
-<img alt="Default filter settings for a shareable link" title="" src="https://cdn.holistics.io/docs/readme/83a1589-filter_settings.png" width="1218" height="872" />
+<img alt="Default filter settings for a shareable link" title="" src="https://media.holistics.io/12afb5ae-shareable-link-modal.png" width="1218" height="872" />
 
 Note: Dashboard default filters don't sync to existing Shareable Links; edit the link's default filters to update them.
 
+### Hide filters
+<img alt="Hide filter" title="" src="https://media.holistics.io/1425ab9d-Hide-filters.png" width="1218" height="872" />
+
+
+You can hide filters from dashboard viewers by dragging them outside the canvas area in **Development mode**. When viewers access the dashboard through Shareable Links, these filters won't be visible.
+
+:::danger This is not a data security feature
+
+Hiding filters/controls is a visual feature only and does not restrict data access. Viewers can bypass hidden filters by modifying URL parameters or by inspecting the page and revealing hidden filters. For data security, we recommend using **[Row-level Permission](#data-restriction-with-shareable-links-row-level-permission)** instead.
+
+
+::: 
 
 ## FAQs
 
