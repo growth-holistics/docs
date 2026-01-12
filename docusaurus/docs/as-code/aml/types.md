@@ -60,11 +60,13 @@ lines
 ### List
 
 - Stores a collection of elements, typically of the same type
-- Syntax: `List<T>` (where `T` is element’s type)
+- Syntax: `List[T]` (where `T` is element’s type)
 
 ```tsx
-List<Int> numbers = [1, 2, 3]
-List<String> names = ['Alex', 'John', 'Bob']
+Type ListInt = List[Int]
+Type ListString = List[String]
+ListInt numbers = [1, 2, 3]
+ListString names = ['Alex', 'John', 'Bob']
 
 // access elements inside a list
 numbers(0) // 1
@@ -78,16 +80,18 @@ names(1) // 'John'
 
 - Stores a collection of key-value pairs
 - Each key-value pair maps the key to its associated value
-- Syntax: `Dict<K, V>` where `K` is a key’s type, `V` is a value’s type
+- Syntax: `Dict[K, V]` where `K` is a key’s type, `V` is a value’s type
 
 ```tsx
-Dict<String, Number> employee_ages = {
+Type NumberDict = Dict[String, Number]
+NumberDict employee_ages = {
 	alex: 23
 	bob: 30
 	john: 29
 }
 
-Dict<String, String> employee_addresses = {
+Type StringDict = Dict[String, String]
+StringDict employee_addresses = {
 	alex: '505 SW 1st Ave'
 	john: '	4070 Red Arrow Hwy'
 	bob: '851 St Georges Ave'
