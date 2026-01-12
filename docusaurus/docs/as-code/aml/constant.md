@@ -87,14 +87,15 @@ modelDict('orders') // 'countries'
 
 ```aml
 // AML list
-List<String> models = ['users', 'countries', 'orders']
+Type ListString = List[String]
+ListString models = ['users', 'countries', 'orders']
 // access to list's elements
 models(0) // 'users'
 models(1) // 'countries'
 models(2) // 'orders'
 
 // AML dictionary
-Type StringDict = Dict<String, String>
+Type StringDict = Dict[String, String]
 StringDict modelDict = {
 	users: 'users'
 	countries: 'countries'
