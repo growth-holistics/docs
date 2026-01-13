@@ -103,7 +103,6 @@ jobs:
         with:
           ref: release
           token: ${{ secrets.GITHUB_TOKEN }}
-          fetch-depth: 0
 
       - name: Update k8s versions file
         if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
