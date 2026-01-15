@@ -1,24 +1,24 @@
 ---
-title: "Organization-level Context for AI"
+title: "Organization-level AI Context"
 sidebar_label: "Organization-level Context"
-description: "Learn how to provide organization-level context to Holistics AI using the context.aml file to customize its behavior and improve response accuracy"
+description: "Learn how to provide organization-level context to Holistics AI to customize its behavior and improve response accuracy."
 slug: "/docs/ai/context/organization-level"
 ---
 
 ## What is organization-level context for AI?
 
-Organization-level context allows you to provide global knowledge base and instructions to the AI. It guides the AI to adhere to your company’s specific business logic, terminology, and data standards.
+Organization-level context allows you to define a global knowledge base and instructions for the AI. It ensures that AI responses follow your company’s business logic, terminology, and data standards.
 
-Organization-level context typically includes:
+This context typically includes:
 - Business Background: High-level information about your company’s industry and goals.
-- Operational Knowledge: Unique processes and industry nuances not yet captured in your AMQL formulas.
+- Operational Knowledge: Unique processes and industry nuances not captured in your AMQL formulas.
 - Response Preferences: Standardized instructions for the AI’s tone, language, and writing style.
 
-## How to add this context?
+## How to add organization-level context
 
-In Holistics, you can add your organization-level context under `const ai_context = @md` in the file `context.aml`. It's programmable and dynamic. You can reference different objects and user attributes.
+In Holistics, you can define your organization-level context under `const ai_context = @md` in the `context.aml` file. This context is programmable and dynamic, and can reference different objects and user attributes.
 
-We have already created an empty file for you to start with. You can find it under either:
+We provide an empty file to help you get started. You can find it in either of the following locations:
 - Development > Project Explorer > settings > ai
 - Your Tenant name > Organization Settings > More Settings > AI Settings
 
@@ -37,13 +37,13 @@ const ai_context = @md
 
 ```
 
-### Add AI repsonse preference
+### Add AI response preference
 
 ```aml
 const ai_context = @md
 
 ## AI Response Preferences
-  - Be concise, professional and objective
+  - Be concise, professional, and objective
   - Always give 1-2 key insights and suggest next steps for deeper analysis
 
 ;;
@@ -51,6 +51,7 @@ const ai_context = @md
 ```
 
 ### Customize responses by user attribute
+// You can dynamically customize AI responses based on user attributes, such as team membership. This allows different teams to receive responses tailored to their workflows and datasets.
 
 ```aml
 
@@ -63,7 +64,7 @@ const customer_context = '''
 '''
 
 const purchasing_context = '''
-  Preferred dataset: ${purching_dataset}
+  Preferred dataset: ${purchasing_dataset}
 '''
 
 // highlight-start
