@@ -1,6 +1,6 @@
 ---
 title: "Pre-aggregate Persistence"
-description: "Let Holistics create and manage pre-aggregated tables for you"
+description: "Let Holistics create and manage pre-aggregated tables or connect existing external tables"
 image: "https://cdn.holistics.io/product/performance-aggregate-awareness-thumbnail-20240823-200.png"
 ---
 
@@ -8,14 +8,20 @@ image: "https://cdn.holistics.io/product/performance-aggregate-awareness-thumbna
 
 When setting up aggregate awareness, you are required to specify an underlying table in your data warehouse for Holistics to pick up. These are called **pre-aggregated tables**.
 
-If you don't have existing pre-aggregated tables, Holistics can create and manage them for you right in your data warehouse. We call this **Built-in Persistence**. Use this when:
-- You don't have existing pre-aggregated tables
-- You want Holistics to automatically manage table creation and updates
-- You have a writeable schema in your data warehouse
+Holistics supports two options:
 
-## How it works
+- **Option 01 - Built-in Persistence:** Holistics creates and manages the pre-aggregated tables directly in your data warehouse. Use this when:
+  + You don't have existing pre-aggregated tables
+  + You want Holistics to automatically manage table creation and updates
+  + You have a writeable schema in your data warehouse
 
-### Step 1: Configure persistence setting
+- **Option 02 - External Persistence:** If you already maintain pre-aggregated tables (e.g., via dbt, Airflow, or other tools), point Holistics to those existing tables.
+
+## Option 01 - Built-in Persistence
+
+### How it works
+
+#### Step 1: Configure persistence setting
 
 Just add a persistence config to your pre-aggregate:
 
@@ -54,18 +60,18 @@ Dataset ecommerce {
 - Your Holistics connection needs [write permissions](/docs/connect/create-db-user#read-only-or-write-permission) to this schema
 :::
 
-### Step 2: Manually trigger table creation
+#### Step 2: Manually trigger table creation
 
 Head to your Dataset in Holistics, find the Pre-aggregate section. Locate the relevant pre-aggregate, and click on **Run** button.
 
 <VideoPlayer src="https://cdn.holistics.io/performance/aggregate-awareness-persist-the-pre-aggregated-table-vnizveawytkruman.mp4" />
 
-### Step 3: You're all set!
+#### Step 3: You're all set!
 
 Now it's all set up. This pre-aggregated table will be considered by Aggregate Awareness when a right combination of queried fields happens.
 
 
-## Rerunning your preaggregated tables
+### Rerunning your preaggregated tables
 
 Pre-aggregated tables need to be refreshed when your source data changes. This can be triggered in a few ways.
 
@@ -93,11 +99,11 @@ Pre-aggregated tables need to be refreshed when your source data changes. This c
 - **API refresh (to be implemented)**: For more advanced workflows, integrate persistence with your existing orchestration tools via our API trigger. This is currently not supported but it is to be implemented.
 
 
-## Persistence types
+### Persistence types
 
 When configuring built-in persistence, you have 2 options: full and incremental.
 
-### FullPersistence
+#### FullPersistence
 Rebuilds the whole table from scratch each time. Use this option when you have smaller datasets that refresh quickly, or data that needs to a clean slate each time.
 
   ```aml
@@ -106,7 +112,7 @@ Rebuilds the whole table from scratch each time. Use this option when you have s
   }
   ```
 
-### IncrementalPersistence
+#### IncrementalPersistence
 Pull in new changes by appending new records and updating existing ones. It identifies new records using an `incremental_column` and updates existing records based on a `primary_key`. Use this when you have big datasets where full refreshes take too long, for example time-series data that grows daily.
 
   ```aml
@@ -123,11 +129,11 @@ Pull in new changes by appending new records and updating existing ones. It iden
 * The column names in `incremental_column` and `primary_key` are the column names of the PreAggregate, _not_ the source models.
 
 
-### Syntax reference
+#### Syntax reference
 Learn more about persistence syntax at [AML Persistence](/docs/as-code/aml/persistence.md).
 
 
-## Uniqueness of persisted tables
+### Uniqueness of persisted tables
 
 Holistics generates a key for each Pre-Aggregate based on its semantics. When running a Persistence, Holistics would associate that key to the persisted table.
 
@@ -143,7 +149,7 @@ Therefore, if you make semantic changes to your Pre-Aggregate (for example, by c
 Additional notes: Pre-Aggregates defined in different git branches of your project can re-use the same persisted tables if (and only if) they have the same semantics.
 
 
-## Automated table cleanup
+### Automated table cleanup
 We'll clean up unused tables after 7 days (but you can change that):
 
 1. Pop into **Administration Settings**
@@ -157,7 +163,7 @@ The countdown resets whenever:
 - Someone queries the table
 
 
-## Learn more
+### Learn more
 
 - [AML Persistence Syntax Reference](/as-code/aml/persistence)
 - [Query Model Persistence](/docs/persistence) (similar concepts apply)
@@ -182,3 +188,28 @@ In terms of persistence modes, Holistics supports both **full refresh** and *
 Additionally, the platform automatically cleans up stale tables, so you don’t have to worry about managing outdated data.
 
 With Holistics, analysts have the option to full-cycle manage the pre-aggregates within the tool itself, rather than relying on external data transformation tools. -->
+
+## Option 02 - External Persistence
+
+If you already have pre-aggregated tables in your data warehouse (created by dbt, Airflow, or other tools), simply point to them using `ExternalPersistence`:
+
+```aml
+Dataset ecommerce {
+  pre_aggregates: {
+    agg_transactions: PreAggregate {
+      // ... mapping of dimensions and measures
+      
+// highlight-start
+      // Point to your existing table
+      persistence: ExternalPersistence {
+        table_name: 'your_schema.your_aggregated_table'  // Replace with your actual table name
+      }
+// highlight-end
+    }
+  }
+}
+```
+
+:::important Key requirement
+The dimension and measure names in your pre-aggregate must **exactly match** the column names in your external table.
+:::
