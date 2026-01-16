@@ -140,6 +140,8 @@ components:
       $ref: '#/components/schemas/RecordError'
     _DataModelingCondition:
       $ref: '#/components/schemas/Condition'
+    _DataSetQuery:
+      $ref: '#/components/schemas/Query'
     Schedule:
       type: object
       properties:
@@ -721,6 +723,64 @@ components:
         - $ref: '#/components/schemas/DataScheduleDest'
       required:
         - recipients
+    DataScheduleEmailSubscriptionDest:
+      type: object
+      properties:
+        recipients:
+          type: array
+          items:
+            type: string
+            format: email
+        options:
+          type: object
+          properties:
+            type:
+              type: string
+              enum:
+                - EmailSubscriptionDest
+            preview:
+              type: boolean
+              description: Include preview inside email content.
+            include_header:
+              type: boolean
+              description: Include column headers in Excel, CSV attachments.
+            include_report_link:
+              type: boolean
+              description: Include link to report / dashboard.
+            include_filters:
+              type: boolean
+              description: Include filters info in email content.
+            dont_send_when_empty:
+              type: boolean
+              description: Only send the email when at least one widget has data.
+            body_text:
+              type: string
+              nullable: true
+              description: Text content inside email body.
+            selected_type:
+              type: string
+              nullable: true
+              description: >-
+                Specifies the type of content to be exported, which determines
+                how the data will be structured in the export output.
+              enum:
+                - dashboard
+                - tab
+                - widget
+            selected_values:
+              type: array
+              items:
+                anyOf:
+                  - type: string
+                  - type: integer
+              nullable: true
+              description: >-
+                An array of selected export option values, which can include tab
+                names or widget IDs.
+            attachment_formats:
+              type: array
+              items:
+                $ref: '#/components/schemas/DataScheduleAttachmentFormat'
     DataScheduleSftpDest:
       type: object
       allOf:
@@ -807,6 +867,7 @@ components:
           type: string
           enum:
             - EmailDest
+            - EmailSubscriptionDest
             - SlackDest
             - SftpDest
             - GsheetDest
@@ -850,6 +911,7 @@ components:
           type: object
           oneOf:
             - $ref: '#/components/schemas/DataScheduleEmailDest'
+            - $ref: '#/components/schemas/DataScheduleEmailSubscriptionDest'
             - $ref: '#/components/schemas/DataScheduleSftpDest'
             - $ref: '#/components/schemas/DataScheduleSlackDest'
             - $ref: '#/components/schemas/DataScheduleGoogleSheetDest'
@@ -857,6 +919,7 @@ components:
             propertyName: type
             mapping:
               EmailDest: '#/components/schemas/DataScheduleEmailDest'
+              EmailSubscriptionDest: '#/components/schemas/DataScheduleEmailSubscriptionDest'
               SftpDest: '#/components/schemas/DataScheduleSftpDest'
               SlackDest: '#/components/schemas/DataScheduleSlackDest'
               GsheetDest: '#/components/schemas/DataScheduleGoogleSheetDest'
@@ -1194,6 +1257,7 @@ components:
             type: object
         hashid:
           type: string
+          nullable: true
         custom_chart_id:
           type: integer
           nullable: true
@@ -1507,6 +1571,7 @@ components:
           type: string
         owner:
           type: string
+          nullable: true
         blocks:
           type: array
           items:
@@ -1549,6 +1614,24 @@ components:
         - admin
         - growth_admin
         - it_admin
+    UserSettings:
+      type: object
+      description: Personal settings (AI preferences, etc.).
+      properties:
+        personal:
+          type: object
+          properties:
+            ai:
+              type: object
+              properties:
+                auto_generate_charts:
+                  description: Automatically generate charts for query results.
+                  type: boolean
+                  nullable: true
+                include_past_conversations:
+                  description: Include past conversations.
+                  type: boolean
+                  nullable: true
     User:
       type: object
       properties:
@@ -1590,6 +1673,8 @@ components:
         job_title:
           type: string
           nullable: true
+        settings:
+          $ref: '#/components/schemas/UserSettings'
       required:
         - id
         - email
@@ -1651,6 +1736,7 @@ components:
         - ReportCategory
         - EmbedOrgWorkspace
         - EmbedPersonalWorkspace
+        - PersonalCategory
     Job:
       type: object
       allOf:
@@ -1675,7 +1761,7 @@ components:
             data_source_stats:
               description: >
                 Data Source statistics collected when running queries in this
-                Job.
+                Job.  
 
 
                 Note: Only available in Jobs which run queries on Data Sources
@@ -1778,9 +1864,11 @@ components:
             mapping:
               AmlStudio::Publish.call: '#/components/schemas/SubmitDeployResult'
               AmlStudio::RemoteObjectValidation.call: '#/components/schemas/SubmitValidateResult'
+              DataModel.execute_model_query: '#/components/schemas/SubmitQueryResult'
           oneOf:
             - $ref: '#/components/schemas/SubmitDeployResult'
             - $ref: '#/components/schemas/SubmitValidateResult'
+            - $ref: '#/components/schemas/SubmitQueryResult'
     EmptyData:
       type: object
       properties:
@@ -1790,7 +1878,6 @@ components:
             - created
             - queued
             - running
-            - failure
             - cancelled
             - cancelling
             - already_existed
@@ -1801,6 +1888,27 @@ components:
           description: The result value will always be null
           type: object
           nullable: true
+    WithFailureData:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - failure
+        error:
+          type: string
+          description: Error class name
+        result:
+          type: object
+          discriminator:
+            propertyName: type
+            mapping:
+              AmlStudio::Publish.call: '#/components/schemas/FailedDeployResult'
+              AmlStudio::RemoteDeploy.call: '#/components/schemas/FailedDeployResult'
+              AmlStudio::RemoteObjectValidation.call: '#/components/schemas/FailedValidateResult'
+          oneOf:
+            - $ref: '#/components/schemas/FailedDeployResult'
+            - $ref: '#/components/schemas/FailedValidateResult'
     SuccessDeploy:
       type: object
       properties:
@@ -1840,31 +1948,92 @@ components:
         target_commit:
           type: string
           description: target commit of the deployment
-    FailedDeploy:
+    SubmitDeployResult:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - AmlStudio::Publish.call
+        data:
+          type: object
+          discriminator:
+            propertyName: status
+            mapping:
+              success: '#/components/schemas/SuccessDeploy'
+          oneOf:
+            - $ref: '#/components/schemas/SuccessDeploy'
+    SuccessValidate:
       type: object
       properties:
         status:
           type: string
           enum:
-            - error
-        error_type:
+            - success
+    SubmitValidateResult:
+      type: object
+      properties:
+        type:
           type: string
           enum:
-            - syntax_error
-            - dataset_mapping
-            - dashboard_mapping
-            - dashboard_deployment
-            - aml_server_error
-        error_details:
+            - AmlStudio::RemoteObjectValidation.call
+        data:
+          type: object
+          discriminator:
+            propertyName: status
+            mapping:
+              success: '#/components/schemas/SuccessValidate'
           oneOf:
-            - $ref: '#/components/schemas/SyntaxError'
-            - $ref: '#/components/schemas/DatasetMapping'
-            - $ref: '#/components/schemas/DashboardMapping'
-            - $ref: '#/components/schemas/DashboardDeployment'
-            - $ref: '#/components/schemas/AmlServerError'
-        target_commit:
+            - $ref: '#/components/schemas/SuccessValidate'
+    Data:
+      type: object
+      properties:
+        values:
+          type: array
+          description: List of result rows
+          items:
+            type: array
+            items:
+              type: string
+          example:
+            - - refunded
+              - '181'
+            - - cancelled
+              - '800'
+            - - delivered
+              - '2317'
+        meta:
+          type: object
+          properties:
+            page:
+              type: integer
+              example: 1
+            page_size:
+              type: integer
+              example: 20
+            num_rows:
+              type: integer
+              example: 3
+        fields:
+          type: array
+          items:
+            type: string
+          example:
+            - Status
+            - CountD of Id
+      required:
+        - values
+        - meta
+        - fields
+    SubmitQueryResult:
+      type: object
+      properties:
+        type:
           type: string
-          description: target commit of the deployment
+          enum:
+            - DataModel.execute_model_query
+        data:
+          $ref: '#/components/schemas/Data'
     SyntaxError:
       type: object
       properties:
@@ -1941,30 +2110,43 @@ components:
         message:
           type: string
           description: error message
-    SubmitDeployResult:
+    FailedDeploy:
+      type: object
+      nullable: true
+      properties:
+        status:
+          type: string
+          enum:
+            - error
+        error_type:
+          type: string
+          enum:
+            - syntax_error
+            - dataset_mapping
+            - dashboard_mapping
+            - dashboard_deployment
+            - aml_server_error
+        error_details:
+          oneOf:
+            - $ref: '#/components/schemas/SyntaxError'
+            - $ref: '#/components/schemas/DatasetMapping'
+            - $ref: '#/components/schemas/DashboardMapping'
+            - $ref: '#/components/schemas/DashboardDeployment'
+            - $ref: '#/components/schemas/AmlServerError'
+        target_commit:
+          type: string
+          description: target commit of the deployment
+    FailedDeployResult:
       type: object
       properties:
         type:
           type: string
           enum:
             - AmlStudio::Publish.call
+            - AmlStudio::RemoteDeploy.call
         data:
-          type: object
-          discriminator:
-            propertyName: status
-            mapping:
-              success: '#/components/schemas/SuccessDeploy'
-              error: '#/components/schemas/FailedDeploy'
-          oneOf:
-            - $ref: '#/components/schemas/FailedDeploy'
-            - $ref: '#/components/schemas/SuccessDeploy'
-    SuccessValidate:
-      type: object
-      properties:
-        status:
-          type: string
-          enum:
-            - success
+          $ref: '#/components/schemas/FailedDeploy'
+          nullable: true
     FailedValidate:
       type: object
       properties:
@@ -1977,7 +2159,7 @@ components:
           type: array
           items:
             type: object
-    SubmitValidateResult:
+    FailedValidateResult:
       type: object
       properties:
         type:
@@ -1985,15 +2167,8 @@ components:
           enum:
             - AmlStudio::RemoteObjectValidation.call
         data:
-          type: object
-          discriminator:
-            propertyName: status
-            mapping:
-              success: '#/components/schemas/SuccessValidate'
-              error: '#/components/schemas/FailedValidate'
-          oneOf:
-            - $ref: '#/components/schemas/FailedValidate'
-            - $ref: '#/components/schemas/SuccessValidate'
+          $ref: '#/components/schemas/FailedValidate'
+          nullable: true
     JobResult:
       type: object
       discriminator:
@@ -2003,12 +2178,13 @@ components:
           created: '#/components/schemas/EmptyData'
           queued: '#/components/schemas/EmptyData'
           running: '#/components/schemas/EmptyData'
-          failure: '#/components/schemas/EmptyData'
+          failure: '#/components/schemas/WithFailureData'
           cancelled: '#/components/schemas/EmptyData'
           cancelling: '#/components/schemas/EmptyData'
           already_existed: '#/components/schemas/EmptyData'
       oneOf:
         - $ref: '#/components/schemas/WithData'
+        - $ref: '#/components/schemas/WithFailureData'
         - $ref: '#/components/schemas/EmptyData'
     DataAlertDest:
       type: object
@@ -2580,6 +2756,167 @@ components:
                 $ref: '#/components/schemas/DataModel'
               nullable: true
         - $ref: '#/components/schemas/DataSet'
+    Metric:
+      title: DataSetQueryMetric
+      type: object
+      required:
+        - field
+      properties:
+        id:
+          description: >-
+            A unique identifier for this metric. Use this ID to reference the
+            metric in the order-by clause.
+          type: string
+        field:
+          type: string
+        aggregation:
+          description: >-
+            The aggregation that will be applied on the field when processing
+            the condition.
+          type: string
+          nullable: true
+          enum:
+            - sum
+            - avg
+            - max
+            - min
+            - running sum
+            - running avg
+            - running max
+            - running min
+            - count
+            - count distinct
+            - median
+            - stdev
+            - stdevp
+            - var
+            - varp
+            - custom
+    Dimension:
+      title: DataSetQueryDimension
+      type: object
+      required:
+        - field
+      properties:
+        id:
+          description: >-
+            A unique identifier for this dimension. Use this ID to reference the
+            dimension in the order-by clause.
+          type: string
+        field:
+          type: string
+        transformation:
+          description: >-
+            The transformation that will be applied on the field when processing
+            the condition.
+          type: string
+          nullable: true
+          enum:
+            - datetrunc year
+            - datetrunc quarter
+            - datetrunc month
+            - datetrunc week
+            - datetrunc day
+            - datetrunc hour
+            - datetrunc minute
+    Filter:
+      title: DataSetQueryFilter
+      type: object
+      required:
+        - field
+        - operator
+        - values
+      properties:
+        field:
+          type: string
+        modifier:
+          type: string
+          nullable: true
+        operator:
+          type: string
+        values:
+          type: array
+          items:
+            $ref: '#/components/schemas/ConditionValue'
+      discriminator:
+        propertyName: operator
+        mapping:
+          is: '#/components/schemas/Is'
+          is_not: '#/components/schemas/IsNot'
+          is_null: '#/components/schemas/IsNull'
+          not_null: '#/components/schemas/NotNull'
+          greater_than: '#/components/schemas/GreaterThan'
+          less_than: '#/components/schemas/LessThan'
+          between: '#/components/schemas/Between'
+          matches_user_attribute: '#/components/schemas/MatchesUserAttribute'
+          contains: '#/components/schemas/Contains'
+          does_not_contain: '#/components/schemas/DoesNotContain'
+          starts_with: '#/components/schemas/StartsWith'
+          ends_with: '#/components/schemas/EndsWith'
+          is_true: '#/components/schemas/IsTrue'
+          is_false: '#/components/schemas/IsFalse'
+          last: '#/components/schemas/Last'
+          next: '#/components/schemas/Next'
+          before: '#/components/schemas/Before'
+          after: '#/components/schemas/After'
+          matches: '#/components/schemas/Matches'
+          transform_pop_relative: '#/components/schemas/TransformPopRelative'
+          transform_pop_absolute: '#/components/schemas/TransformPopAbsolute'
+          transform_pop_none: '#/components/schemas/TransformPopNone'
+          transform_date_drill: '#/components/schemas/TransformDateDrill'
+          none: '#/components/schemas/None'
+    OrderBy:
+      title: DataSetQueryOrderBy
+      type: object
+      description: The identifier of the metric or dimension to apply ordering to.
+      required:
+        - id
+        - order
+      properties:
+        id:
+          type: string
+        order:
+          type: string
+          enum:
+            - asc
+            - desc
+    Query:
+      title: DataSetQuery
+      type: object
+      properties:
+        metrics:
+          type: array
+          items:
+            $ref: '#/components/schemas/Metric'
+        dimensions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Dimension'
+        filters:
+          type: array
+          items:
+            $ref: '#/components/schemas/Filter'
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 1000000
+        page:
+          type: integer
+          minimum: 1
+        page_size:
+          type: integer
+          minimum: -1
+          maximum: 1000
+        order:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderBy'
+        timezone:
+          type: string
+          pattern: ^[A-Za-z]+/[A-Za-z_]+$
+        bust_cache:
+          type: boolean
+          default: false
     UserStatus:
       description: User status.
       type: string
@@ -2796,6 +3133,40 @@ components:
         - event_type
         - data
         - created_at
+    DashboardTemplate:
+      type: object
+      properties:
+        uname:
+          type: string
+          description: Unique name of the dashboard template
+        title:
+          type: string
+          description: Title of the dashboard template
+        description:
+          type: string
+          nullable: true
+          description: Description of the dashboard template
+        definition:
+          type: object
+          description: Dashboard definition object
+        render_options:
+          type: object
+          nullable: true
+          description: Rendering options for the dashboard
+        tags:
+          type: array
+          items:
+            type: string
+          nullable: true
+          description: Tags associated with the template
+        template:
+          type: object
+          nullable: true
+          description: Template configuration
+      required:
+        - uname
+        - title
+        - definition
     RowBasedPermissionRule:
       type: object
       properties:
@@ -2884,7 +3255,6 @@ components:
           enum:
             - phoebe
             - docsearch
-            - meg
             - aqua
             - scout
             - suga_commit_message
@@ -2892,6 +3262,9 @@ components:
             - suga_model_field_description
             - suga_pr_description
             - suga_tag_description
+            - agentic
+            - suga_explore_dataset
+            - vivid
       required:
         - _name
     AgentPhoebe:
@@ -2918,23 +3291,6 @@ components:
       allOf:
         - type: object
           properties: {}
-        - $ref: '#/components/schemas/Agent'
-    AgentMeg:
-      type: object
-      allOf:
-        - type: object
-          properties:
-            aml_binding:
-              type: object
-              nullable: true
-            project_id:
-              type: integer
-              nullable: true
-            field_descriptions:
-              type: object
-              additionalProperties:
-                type: string
-              nullable: true
         - $ref: '#/components/schemas/Agent'
     AgentScout:
       type: object
@@ -3032,11 +3388,32 @@ components:
           required:
             - tag_name
         - $ref: '#/components/schemas/Agent'
+    AgentAgentic:
+      type: object
+      allOf:
+        - type: object
+          properties: {}
+        - $ref: '#/components/schemas/Agent'
+    AgentSugaExploreDataset:
+      type: object
+      allOf:
+        - type: object
+          properties: {}
+        - $ref: '#/components/schemas/Agent'
+    AgentVivid:
+      type: object
+      allOf:
+        - type: object
+          properties: {}
+        - $ref: '#/components/schemas/Agent'
     Answer:
       type: object
       properties:
         answer:
           type: string
+        next:
+          type: integer
+          nullable: true
       required:
         - answer
     SecretProvider:
@@ -3086,9 +3463,6 @@ components:
       properties:
         name:
           type: string
-          enum:
-            - explore_dataset
-            - list_datasets
         title:
           type: string
         description:
@@ -3154,14 +3528,20 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/BaseError'
+    InvalidParametersError:
+      description: Invalid parameters were sent.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/BaseError'
     PermissionDeniedError:
       description: Access forbidden.
       content:
         application/json:
           schema:
             $ref: '#/components/schemas/BaseError'
-    InvalidParametersError:
-      description: Invalid parameters were sent.
+    InvalidOperationError:
+      description: Invalid Operation.
       content:
         application/json:
           schema:
@@ -3174,20 +3554,14 @@ components:
             $ref: '#/components/schemas/BaseError'
     AsyncResult:
       description: >-
-        Async result.
+        Async result.  
 
         The operation will be executed asynchronously in a Job. You can check
-        Job status using [Jobs APIs](#tag/Jobs).
+        Job status using [Jobs APIs](#tag/Jobs). 
       content:
         application/json:
           schema:
             $ref: '#/components/schemas/AsyncResult'
-    InvalidOperationError:
-      description: Invalid Operation.
-      content:
-        application/json:
-          schema:
-            $ref: '#/components/schemas/BaseError'
     JobResult:
       description: Job result.
       content:
@@ -3206,6 +3580,17 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/BaseError'
+    DataOrAsyncResult:
+      description: >-
+        Will return result data directly if cached, else create job to do the
+        action and return job's status.
+      content:
+        application/json:
+          schema:
+            type: object
+            oneOf:
+              - $ref: '#/components/schemas/Data'
+              - $ref: '#/components/schemas/AsyncResult'
     RateLimitExceedError:
       description: Rate Limit Exceed.
       content:
@@ -3246,6 +3631,22 @@ components:
             oneOf:
               - $ref: '#/components/schemas/AsyncResult'
               - $ref: '#/components/schemas/Answer'
+    McpToolResultOrAsyncResult:
+      description: >-
+        Will return MCP result immediately, else create job to do the action and
+        return job's status. This is based on tool type
+      content:
+        application/json:
+          schema:
+            type: object
+            oneOf:
+              - $ref: '#/components/schemas/AsyncResult'
+              - type: object
+                properties:
+                  result:
+                    type: object
+                required:
+                  - result
   examples:
     DataScheduleEmailDest:
       value:
@@ -3341,10 +3742,12 @@ paths:
                     $ref: '#/components/schemas/DataSchedule'
                 required:
                   - data_schedule
+        '400':
+          $ref: '#/components/responses/InvalidParametersError'
         '403':
           $ref: '#/components/responses/PermissionDeniedError'
         '422':
-          $ref: '#/components/responses/InvalidParametersError'
+          $ref: '#/components/responses/InvalidOperationError'
     get:
       operationId: DataSchedules_List
       summary: List Data Schedules
@@ -3461,6 +3864,8 @@ paths:
                     $ref: '#/components/schemas/DataSchedule'
                 required:
                   - data_schedule
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
     delete:
       operationId: DataSchedules_Delete
       summary: Delete a Data Schedule
@@ -3473,6 +3878,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Message'
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
   /data_schedules/submit_execute:
     post:
       operationId: DataSchedules_SubmitExecuteTest
@@ -3499,6 +3906,8 @@ paths:
       responses:
         '200':
           $ref: '#/components/responses/AsyncResult'
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
   /data_schedules/{id}/submit_execute:
     parameters:
       - $ref: '#/components/parameters/IntResourceId'
@@ -3903,9 +4312,9 @@ paths:
           in: query
           description: >
             IDs of the Jobs that you want to list. Non-existent IDs will be
-            ignored.
+            ignored.  
 
-            Limit: 100
+            Limit: 100  
 
             Example: `ids[]=1&ids[]=2&ids[]=3`
           schema:
@@ -4041,7 +4450,7 @@ paths:
           description: >2-
              Successful Response. You will be redirected to the exported file's secured URL on Amazon S3.
             Note that the response content type depends on your exported file.
-            `text/csv` below is just an example.
+            `text/csv` below is just an example. 
           content:
             text/csv:
               schema:
@@ -4186,6 +4595,8 @@ paths:
                     $ref: '#/components/schemas/DataAlert'
                 required:
                   - data_alert
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
         '422':
           $ref: '#/components/responses/InvalidOperationError'
     delete:
@@ -4341,6 +4752,59 @@ paths:
         '404':
           $ref: '#/components/responses/NotFoundError'
   /data_sources/upload_dbt_manifest: {}
+  /data_sets/{id}/submit_query:
+    parameters:
+      - $ref: '#/components/parameters/IntResourceId'
+    post:
+      operationId: DataSets_SubmitQuery
+      summary: Run query on a dataset
+      tags:
+        - Data Sets
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                query:
+                  $ref: '#/components/schemas/Query'
+              required:
+                - query
+      responses:
+        '200':
+          $ref: '#/components/responses/DataOrAsyncResult'
+        '422':
+          $ref: '#/components/responses/BaseError'
+  /data_sets/{id}/generate_sql:
+    parameters:
+      - $ref: '#/components/parameters/IntResourceId'
+    post:
+      operationId: DataSets_Sql
+      summary: Get a SQL of a query on a dataset
+      tags:
+        - Data Sets
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                query:
+                  $ref: '#/components/schemas/Query'
+              required:
+                - query
+      responses:
+        '200':
+          description: The SQL query.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  sql:
+                    type: string
+        '422':
+          $ref: '#/components/responses/BaseError'
   /data_sets/{id}:
     parameters:
       - $ref: '#/components/parameters/IntResourceId'
@@ -4669,6 +5133,9 @@ paths:
                       type: array
                       items:
                         type: integer
+                    settings:
+                      allOf:
+                        - $ref: '#/components/schemas/UserSettings'
       responses:
         '200':
           description: The updated User.
@@ -5860,6 +6327,7 @@ paths:
           $ref: '#/components/responses/AsyncResult'
         '403':
           $ref: '#/components/responses/PermissionDeniedError'
+  /tags/recommend_archived_objects: {}
   /git_webhooks/github_event:
     post:
       operationId: GitWebhooks_GithubEvent
@@ -5900,6 +6368,49 @@ paths:
           schema:
             type: string
           description: The HMAC hex digest of the payload, used for verification
+      responses:
+        '200':
+          description: Event processed successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+        '422':
+          $ref: '#/components/responses/InvalidOperationError'
+  /git_webhooks/gitlab_event:
+    post:
+      operationId: GitWebhooks_GitlabEvent
+      summary: Process GitLab webhook events
+      description: >-
+        Endpoint for receiving GitLab webhook events related to merge requests
+        and push events. Used for AmlStudio PR workflow integration.
+      tags:
+        - Webhook
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: GitLab webhook payload containing event data
+      parameters:
+        - in: header
+          name: X-Gitlab-Event
+          required: true
+          schema:
+            type: string
+            enum:
+              - Merge Request Hook
+              - Push Hook
+              - System Hook
+          description: The type of event that triggered the webhook
+        - in: header
+          name: X-Gitlab-Token
+          required: true
+          schema:
+            type: string
+          description: The secret token used for webhook verification
       responses:
         '200':
           description: Event processed successfully
@@ -5987,7 +6498,7 @@ tags:
       the table below:
 
 
-      |    Level      |  Quota   |
+      |    Level      |  Quota   |                
       Note                                    |
 
       |---------------|----------|---------------------------------------------------------|
@@ -6059,12 +6570,12 @@ tags:
   - name: Jobs
     description: >-
       Async (asynchronous) operations are operations that are executed within a
-      background Job.
+      background Job.  
 
       If an API endpoint triggers an async operation, it will return an
-      AsyncResult response containing the background Job info.
+      AsyncResult response containing the background Job info.  
 
-      You can use the bellow APIs to poll for the updated Job status.
+      You can use the bellow APIs to poll for the updated Job status.  
   - name: Development
     description: Development APIs
   - name: Dashboards
