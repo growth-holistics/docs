@@ -3,7 +3,7 @@ title: "User Profile Card"
 sidebar_label: User Profile Card
 sidebar_position: 4
 description: "A detailed profile view combining images, metrics, and contact information in a polished card layout."
-slug: /docs/canvas-dashboard/dynamic-content-blocks/gallery/user-profile
+slug: /docs/charts/dynamic-content-blocks/gallery/user-profile
 sidebar_custom_props:
   image: https://media.holistics.io/57897039-dynamic-content-block-ex4.png
 ---
