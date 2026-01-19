@@ -3,7 +3,7 @@ title: "Dumbbell Chart"
 sidebar_label: Dumbbell Chart
 sidebar_position: 2
 description: "A custom visualization comparing two related metrics side-by-side, perfect for showing gaps between values like cart additions vs. purchases."
-slug: /docs/canvas-dashboard/dynamic-content-blocks/gallery/dumbbell-chart
+slug: /docs/charts/dynamic-content-blocks/gallery/dumbbell-chart
 sidebar_custom_props:
   image: https://media.holistics.io/06c02ec4-dynamic-content-block-ex2.png
 ---

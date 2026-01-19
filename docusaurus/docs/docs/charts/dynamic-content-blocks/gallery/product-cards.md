@@ -3,7 +3,7 @@ title: "Product Cards Grid"
 sidebar_label: Product Cards Grid
 sidebar_position: 3
 description: "A responsive grid of product cards with images, metrics, and clean layouts for displaying multiple items at a glance."
-slug: /docs/canvas-dashboard/dynamic-content-blocks/gallery/product-cards
+slug: /docs/charts/dynamic-content-blocks/gallery/product-cards
 sidebar_custom_props:
   image: https://media.holistics.io/a801bd65-dynamic-content-block-ex3.png
 ---

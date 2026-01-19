@@ -3,7 +3,7 @@ title: "Executive Insights"
 sidebar_label: Executive Insights
 sidebar_position: 1
 description: "Transform raw data into actionable narrative summaries with color-coded badges highlighting key metrics, trends, and opportunities."
-slug: /docs/canvas-dashboard/dynamic-content-blocks/gallery/executive-insights
+slug: /docs/charts/dynamic-content-blocks/gallery/executive-insights
 sidebar_custom_props:
   image: https://media.holistics.io/a4dc2d7f-dynamic-content-block-ex1.png
 ---

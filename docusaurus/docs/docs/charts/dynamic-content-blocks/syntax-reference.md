@@ -54,7 +54,7 @@ Each field has two value types you can access:
 - Dates with specific format applied
 
 **Default behavior (no suffix):**
-When you use `{{ rows[0].\`Field Name\` }}` without `.raw` or `.formatted`, it returns a clickable drill component with the formatted value as the label. This enables cross-filtering when users click on the value.
+When you use ``{{ rows[0].`Field Name` }}`` without `.raw` or `.formatted`, it returns a clickable drill component with the formatted value as the label. This enables cross-filtering when users click on the value.
 
 ### Aggregated Values (Metrics)
 
@@ -170,7 +170,7 @@ For pivot-style layouts (like heatmaps or matrices), you can loop through column
 </table>
 ```
 
-Inside `{% map(values) %}`, use `value.\`Metric Name\`` to access specific metrics for each cell.
+Inside `{% map(values) %}`, use `` value.`Metric Name` `` to access specific metrics for each cell.
 
 ## Interactive Elements
 

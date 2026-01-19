@@ -1471,4 +1471,28 @@ redirects:
 
   # Jan 7, 2026: Restructure Dynamic Content Blocks docs
   - src: /docs/canvas-dashboard/dynamic-text-block
-    dst: /docs/canvas-dashboard/dynamic-content-block
+    dst: /docs/charts/dynamic-content-block
+
+  # Jan 19, 2026: Move Dynamic Content Blocks to Visualizations tab
+  - src: /docs/canvas-dashboard/dynamic-content-block
+    dst: /docs/charts/dynamic-content-block
+  - src: /docs/canvas-dashboard/dynamic-content-blocks
+    dst: /docs/charts/dynamic-content-block
+  
+  - src: /docs/canvas-dashboard/dynamic-content-blocks/getting-started
+    dst: /docs/charts/dynamic-content-blocks/getting-started
+  - src: /docs/canvas-dashboard/dynamic-content-blocks/syntax-reference
+    dst: /docs/charts/dynamic-content-blocks/syntax-reference
+
+  - src: /docs/canvas-dashboard/dynamic-content-blocks/gallery
+    dst: /docs/charts/dynamic-content-blocks/gallery
+  - src: /docs/canvas-dashboard/dynamic-content-blocks/gallery/executive-insights
+    dst: /docs/charts/dynamic-content-blocks/gallery/executive-insights
+  - src: /docs/canvas-dashboard/dynamic-content-blocks/gallery/dumbbell-chart
+    dst: /docs/charts/dynamic-content-blocks/gallery/dumbbell-chart
+  - src: /docs/canvas-dashboard/dynamic-content-blocks/gallery/product-cards
+    dst: /docs/charts/dynamic-content-blocks/gallery/product-cards
+  - src: /docs/canvas-dashboard/dynamic-content-blocks/gallery/user-profile
+    dst: /docs/charts/dynamic-content-blocks/gallery/user-profile
+  - src: /docs/canvas-dashboard/dynamic-content-blocks/gallery/control-buttons
+    dst: /docs/charts/dynamic-content-blocks/gallery/control-buttons

@@ -42,7 +42,7 @@ You can even create custom controls for your dashboards, such as tailored filter
 - **No JavaScript execution** in templates (HTML/CSS only), for security reasons.
 - Docs launch with **4 starter templates**; we’ll expand the library over time.
 
-👉 For full details and setup instructions, see: [**Dynamic Content Blocks | Holistics Docs**](/docs/canvas-dashboard/dynamic-content-block).
+👉 For full details and setup instructions, see: [**Dynamic Content Blocks | Holistics Docs**](/docs/charts/dynamic-content-block).
 
 :::info Want early access?
 Let us know via this **[Beta Request form](https://form.jotform.com/230511857392457/prefill/6952354f633931cd2b4ee72fa302)**.

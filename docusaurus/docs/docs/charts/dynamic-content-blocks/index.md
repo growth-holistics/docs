@@ -2,7 +2,7 @@
 title: "Dynamic Content Blocks"
 description: "Create rich, data-driven content by combining your chart data with HTML or Markdown templates in Canvas Dashboards."
 sidebar_label: Overview
-slug: /docs/canvas-dashboard/dynamic-content-block
+slug: /docs/charts/dynamic-content-block
 ---
 
 :::info Get Beta Access

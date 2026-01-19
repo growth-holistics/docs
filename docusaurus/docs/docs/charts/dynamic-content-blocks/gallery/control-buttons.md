@@ -3,7 +3,7 @@ title: "Interactive Control Buttons"
 sidebar_label: Control Buttons
 sidebar_position: 5
 description: "Clickable buttons that act as filter controls, allowing users to select options that filter other dashboard components."
-slug: /docs/canvas-dashboard/dynamic-content-blocks/gallery/control-buttons
+slug: /docs/charts/dynamic-content-blocks/gallery/control-buttons
 sidebar_custom_props:
   image: https://media.holistics.io/ad698fbc-dynamic-content-block-ex5.png
 ---
