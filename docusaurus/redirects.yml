@@ -1478,7 +1478,7 @@ redirects:
     dst: /docs/charts/dynamic-content-block
   - src: /docs/canvas-dashboard/dynamic-content-blocks
     dst: /docs/charts/dynamic-content-block
-  
+
   - src: /docs/canvas-dashboard/dynamic-content-blocks/getting-started
     dst: /docs/charts/dynamic-content-blocks/getting-started
   - src: /docs/canvas-dashboard/dynamic-content-blocks/syntax-reference
