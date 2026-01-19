@@ -23,5 +23,5 @@ That means the same governed metrics your dashboards use can power notebooks, in
 - **Works with any tool.** Jupyter/Python, terminal (curl), internal services, automation workflows. If it can make HTTP requests, it can query your Holistics dataset.
 
 :::info
-📖 **Full documentation**: [Query Holistics Dataset from External Tools](/docs/data-exploration/query-dataset)
+📖 **Full documentation**: [Query Holistics Dataset from External Tools](/docs/data-exploration/query-dataset-from-external-tool)
 :::

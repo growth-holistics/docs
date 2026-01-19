@@ -2,6 +2,7 @@
 title: "Query Holistics Dataset from External Tools"
 sidebar_label: "Query Dataset from External Tools"
 description: "Access your Holistics datasets from any application. Define metrics once, query them everywhere (Python, internal tools, data pipelines, or any system that makes HTTP requests)."
+slug: "/docs/data-exploration/query-dataset-from-external-tool"
 ---
 
 You’ve already done the hard part: **defining trusted business metrics in Holistics** (revenue logic, customer segments, sales velocity). Your team relies on them in dashboards and reports every day.
@@ -29,7 +30,7 @@ Your metric definitions stay centralized and governed in Holistics. External too
 
 You query a Holistics dataset by specifying which dimensions and metrics you want. The API returns the aggregated results as JSON.
 
-![Query Dataset Flow](https://media.holistics.io/ac3cf193-query-dataset-api-howto.png)
+<img alt="A diagram showing the flow of querying a Holistics dataset via API from an external tool. An external app sends an API request with a query to Holistics, which returns the data as JSON." title="Query Dataset Flow" src="https://media.holistics.io/ac3cf193-query-dataset-api-howto.png" />
 
 ## Quick Start
 
@@ -116,6 +117,8 @@ response = requests.post(
         }
     }
 )
+response.raise_for_status()  # Raises an HTTPError for bad responses (4xx or 5xx)
+
 data = response.json()
 ```
 
@@ -172,12 +175,7 @@ Check the URL when you log into Holistics (`secure.holistics.io` is APAC, `us.ho
 
 ### Authentication
 
-Include your API key in the `X-Holistics-Key` header:
-
-```bash
-curl -H "X-Holistics-Key: YOUR_API_KEY" \
-     https://secure.holistics.io/api/v2/data_sets
-```
+Include your API key in the `X-Holistics-Key` header with every request. See the [Quick Start examples](#3-build-your-query) above for curl and Python implementations.
 
 ## Next Steps
 
