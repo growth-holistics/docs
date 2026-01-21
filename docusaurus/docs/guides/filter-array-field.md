@@ -42,7 +42,7 @@ For available text filter operators, see: https://docs.holistics.io/docs/filters
 
 To ensure exact matches, wrap each array element with delimiters (i.e. `,`, `#`) before converting it to text. This prevents partial matches such as `PROMO10` matching `PROMO100`.
 
-```tsx
+```aml
 dimension applied_promo_codes {
   label: 'Applied Promo Codes'
   type: 'text'
