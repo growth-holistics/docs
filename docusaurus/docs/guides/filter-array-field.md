@@ -21,7 +21,7 @@ You have an `orders` table with a column like `applied_promo_codes` (ARRAY of te
 
 Convert the ARRAY into a text representation and use Holistics’ built-in **contains** text filter.
 
-```tsx
+```aml
 dimension applied_promo_codes {
   label: 'Applied Promo Codes'
   type: 'text'
