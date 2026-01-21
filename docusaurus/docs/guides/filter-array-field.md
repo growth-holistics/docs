@@ -1,5 +1,8 @@
 ---
-title: "How to filter elements in ARRAY fields"
+title: "How to Filter Elements in ARRAY Fields"
+description: "A guide on how to filter rows based on whether a specific value exists within an ARRAY field in Holistics, using two different approaches."
+sidebar_label: "Filter ARRAY Fields"
+slug: "/guides/filter-array-field"
 ---
 
 Many modern data warehouses support ARRAY data types (e.g. Snowflake, PostgreSQL, BigQuery, Redshift). This guide describes a practical workaround in Holistics to filter rows based on whether a specific value exists inside an array field.
