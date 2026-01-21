@@ -53,7 +53,7 @@ dimension applied_promo_codes {
 
 Create a parameter to capture the desired promo code value:
 
-```tsx
+```aml
 param array_value_param {
   label: 'Array Value'
   type: 'text'
