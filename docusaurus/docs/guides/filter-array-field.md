@@ -8,7 +8,7 @@ slug: "/guides/filter-array-field"
 Many modern data warehouses support ARRAY data types (e.g. Snowflake, PostgreSQL, BigQuery, Redshift). This guide describes a practical workaround in Holistics to filter rows based on whether a specific value exists inside an array field.
 
 :::info
-This guide is database-agnostic. PostgreSQL syntax is used in examples for simplicity.
+This guide uses PostgreSQL syntax for its examples, but the concepts can be adapted to other databases that support array functions.
 :::
 
 ## Use case
