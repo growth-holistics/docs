@@ -174,7 +174,7 @@ Inside `{% map(values) %}`, use `` value.`Metric Name` `` to access specific met
 
 ## Interactive Elements
 
-### Cross-filtering with Drill Components
+### Clickable Element for Cross-filtering and Drill
 
 To create clickable elements that filter other dashboard components, wrap them with the `<h-drill>` tag:
 
@@ -193,9 +193,9 @@ To create clickable elements that filter other dashboard components, wrap them w
 - Use `.raw` for the `value` attribute (the actual filter value)
 - Use `.formatted` for display text inside the element
 
-### Styling Selected State
+### Styling Active State For The Selected Data Point
 
-When a user clicks a drill element, the `.h-drill-selected` class is added directly to the child element inside `<h-drill>`. Use this class to style the active state:
+When a user clicks on a data point ot a drill element, the `.h-drill-selected` class is added directly to the child element inside `<h-drill>`. Use this class to style the active state:
 
 ```html
 <style>
