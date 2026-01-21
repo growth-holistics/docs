@@ -193,7 +193,7 @@ To create clickable elements that filter other dashboard components, wrap them w
 - Use `.raw` for the `value` attribute (the actual filter value)
 - Use `.formatted` for display text inside the element
 
-### Styling Active State For The Selected Data Point
+### Styling Active State for Selected Data Point
 
 When a user clicks on a data point or a drill element, the `.h-drill-selected` class is added directly to the child element inside `<h-drill>`. Use this class to style the active state:
 
