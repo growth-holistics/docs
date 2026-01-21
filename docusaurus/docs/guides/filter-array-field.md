@@ -62,7 +62,7 @@ param array_value_param {
 
 Then filter using a delimiter-aware `LIKE` condition on `applied_promo_codes`, ensuring only exact promo code matches are returned.
 
-```tsx
+```aql
 model.applied_promo_codes LIKE concat('%#', model.array_value_param | first(), '#%')
 ```
 
