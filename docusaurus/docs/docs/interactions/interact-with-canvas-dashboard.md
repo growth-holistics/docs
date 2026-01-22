@@ -15,8 +15,8 @@ You can give users in your organization access to a dashboard, or share it with 
 You can find useful information about your dashboard by hovering over the 🛈 icon next to the dashboard title. The information includes:
 
 - **Owner _(Canvas dashboard only)_**: Indicates who is responsible for the item. Holistics automatically assigns this to the creator when the dashboard is first created, and you can update it in code at any time.
-- **First deployed _(Canvas dashboard only)_**: Shows the first person who deployed/published to Production. This is auto-generated and can’t be changed.
-- **Created _(Quick dashboard only)_**: Shows the creator and created time. This is auto-generated and can’t be changed.
+- **First deployed _(Canvas dashboard only)_**: Shows the first person who deployed or published to Production. Holistics auto-generates this, and you can't change it.
+- **Created _(Quick dashboard only)_**: Shows the creator and creation time. Holistics auto-generates this, and you can't change it.
 - **Last editor**: The person who published this item with changes to Production.
 - **Favorites**: The number of users who have added the dashboard to their favorites.
 - **Views**: The number of dashboard views in the last 30 days.
