@@ -29,7 +29,9 @@ const embed_payload = {
   embed_org_id: 'org_123',
   //highlight-start
   settings: {
-    ai: true,  // Enable Ask AI feature
+    ai: {
+      enabled: true,  // Enable Ask AI feature
+    }
   }
   //highlight-end
 }
