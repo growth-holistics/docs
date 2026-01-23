@@ -4787,7 +4787,7 @@ support_tickets
 #### Inputs
 
 - text (Text: required): The text to classify
-- categories (Text: required): Variable number of category options
+- categories (Text: required, repeatable): Variable number of category options
 
 #### Output
 
@@ -5035,7 +5035,7 @@ sql_truefalse('STARTS_WITH', users.name, 'John')
 #### Syntax
 
 ```tsx
-agg_text('FUNCTION_NAME', param1, param2, ...)
+agg_text(table, 'FUNCTION_NAME', param1, param2, ...)
 ```
 
 #### Description
@@ -5049,14 +5049,15 @@ Function, SQL Passthrough Function
 #### Examples
 
 ```tsx title="Concatenate all status values"
-agg_text('GROUP_CONCAT', orders.status)
+agg_text(orders, 'GROUP_CONCAT', orders.status)
 ```
 
 ```tsx title="Aggregate emails with separator"
-agg_text('STRING_AGG', users.email, ',')
+agg_text(users, 'STRING_AGG', users.email, ',')
 ```
 
 #### Inputs
+- table (Table: required): The table to aggregate
 - function_name (Text: required): The name of the SQL aggregate function to call
 - params (Any: optional, repeatable): Parameters to pass to the SQL function
 
@@ -5072,7 +5073,7 @@ agg_text('STRING_AGG', users.email, ',')
 #### Syntax
 
 ```tsx
-agg_number('FUNCTION_NAME', param1, param2, ...)
+agg_number(table, 'FUNCTION_NAME', param1, param2, ...)
 ```
 
 #### Description
@@ -5086,14 +5087,15 @@ Function, SQL Passthrough Function
 #### Examples
 
 ```tsx title="Calculate sample standard deviation"
-agg_number('STDDEV_SAMP', orders.amount)
+agg_number(orders, 'STDDEV_SAMP', orders.amount)
 ```
 
 ```tsx title="Calculate population variance"
-agg_number('VAR_POP', sales.revenue)
+agg_number(sales, 'VAR_POP', sales.revenue)
 ```
 
 #### Inputs
+- table (Table: required): The table to aggregate
 - function_name (Text: required): The name of the SQL aggregate function to call
 - params (Any: optional, repeatable): Parameters to pass to the SQL function
 
@@ -5109,7 +5111,7 @@ agg_number('VAR_POP', sales.revenue)
 #### Syntax
 
 ```tsx
-agg_datetime('FUNCTION_NAME', param1, param2, ...)
+agg_datetime(table, 'FUNCTION_NAME', param1, param2, ...)
 ```
 
 #### Description
@@ -5123,14 +5125,15 @@ Function, SQL Passthrough Function
 #### Examples
 
 ```tsx title="Get latest order date"
-agg_datetime('MAX', orders.created_at)
+agg_datetime(orders, 'MAX', orders.created_at)
 ```
 
 ```tsx title="Get earliest registration date"
-agg_datetime('MIN', users.registered_at)
+agg_datetime(users, 'MIN', users.registered_at)
 ```
 
 #### Inputs
+- table (Table: required): The table to aggregate
 - function_name (Text: required): The name of the SQL aggregate function to call
 - params (Any: optional, repeatable): Parameters to pass to the SQL function
 
@@ -5146,7 +5149,7 @@ agg_datetime('MIN', users.registered_at)
 #### Syntax
 
 ```tsx
-agg_date('FUNCTION_NAME', param1, param2, ...)
+agg_date(table, 'FUNCTION_NAME', param1, param2, ...)
 ```
 
 #### Description
@@ -5160,14 +5163,15 @@ Function, SQL Passthrough Function
 #### Examples
 
 ```tsx title="Get latest order date"
-agg_date('MAX', orders.order_date)
+agg_date(orders, 'MAX', orders.order_date)
 ```
 
 ```tsx title="Get earliest event date"
-agg_date('MIN', events.event_date)
+agg_date(events, 'MIN', events.event_date)
 ```
 
 #### Inputs
+- table (Table: required): The table to aggregate
 - function_name (Text: required): The name of the SQL aggregate function to call
 - params (Any: optional, repeatable): Parameters to pass to the SQL function
 
@@ -5183,7 +5187,7 @@ agg_date('MIN', events.event_date)
 #### Syntax
 
 ```tsx
-agg_truefalse('FUNCTION_NAME', param1, param2, ...)
+agg_truefalse(table, 'FUNCTION_NAME', param1, param2, ...)
 ```
 
 #### Description
@@ -5197,14 +5201,15 @@ Function, SQL Passthrough Function
 #### Examples
 
 ```tsx title="Check if all orders are paid"
-agg_truefalse('BOOL_AND', orders.is_paid)
+agg_truefalse(orders, 'BOOL_AND', orders.is_paid)
 ```
 
 ```tsx title="Check if any user is active"
-agg_truefalse('BOOL_OR', users.is_active)
+agg_truefalse(users, 'BOOL_OR', users.is_active)
 ```
 
 #### Inputs
+- table (Table: required): The table to aggregate
 - function_name (Text: required): The name of the SQL aggregate function to call
 - params (Any: optional, repeatable): Parameters to pass to the SQL function
 
