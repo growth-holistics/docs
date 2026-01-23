@@ -172,6 +172,45 @@ For pivot-style layouts (like heatmaps or matrices), you can loop through column
 
 Inside `{% map(values) %}`, use `` value.`Metric Name` `` to access specific metrics for each cell.
 
+### Accessing Pivot Total Values
+
+When working with pivot tables, you can access aggregated totals for columns, rows, and the entire dataset.
+
+**Column Totals**
+
+Access the total values for each column using `col_totals`:
+
+```aml
+{{ col_totals.`Total Revenue` }}
+{{ col_totals.`Average Order Value` }}
+```
+
+You can also iterate through all column totals:
+
+```html
+{% map(col_totals) %}
+  <p>{{ value.`Total Revenue` }}</p>
+{% end %}
+```
+
+Note: `col_totals` is a key-value object, not an array, so you must use ``{{ value.`Field Name` }}`` inside the map.
+
+**Row Totals** *(Coming Soon)*
+
+Access the total values for each row:
+
+```aml
+{{ row_totals[0].`Total Revenue` }}
+```
+
+**Grand Totals** *(Coming Soon)*
+
+Access the grand total for the entire dataset:
+
+```aml
+{{ grand_totals.`Total Revenue` }}
+```
+
 ## Interactive Elements
 
 ### Clickable Element for Cross-filtering and Drill
