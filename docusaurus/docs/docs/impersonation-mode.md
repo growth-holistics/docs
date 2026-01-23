@@ -50,6 +50,8 @@ Select a user, and you will be able to view Holistics reports/dashboards as if y
 
 ### When impersonator is an Analyst
 
+Analyst Role can only impersonate an Explorer Role or Business User Role, impersonating another Analyst is not allowed
+
 The impersonator's permissions will be **the intersection of their original permissions and the impersonatee's permissions**.
 
 For example, if Analyst A is not allowed to view report X but Explorer B is, although Analyst A impersonates the account of Explorer B, Analyst A is still unable to view report X.
