@@ -290,7 +290,9 @@ When you need data values in inline styles (like positioning or sizing), you mus
 
 3. **Test with real data**: Use the live preview to see how your template renders with actual data
 
-4. **Keep CSS scoped**: Use specific class names to avoid conflicts with other dashboard elements
+4. **Keep CSS scoped**: Avoid generic class names like `.title`, `.card`, `.button` that could conflict with Holistics app's styles or other dashboard blocks. Instead, use prefixed or specific names:
+   - ❌ Bad: `.title`, `.card`, `.button`, `.wrapper`, `.container`
+   - ✅ Good: `.custom-metric-title`, `.product-card`, `.mkt-insight-button`, `.dcb-wrapper`, `.deal-container`
 
 5. **Handle missing data**: Test your template with incomplete data to ensure it fails gracefully
 
