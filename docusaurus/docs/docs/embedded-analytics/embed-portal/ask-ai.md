@@ -89,10 +89,12 @@ EmbedPortal sales_portal {
 Append `/ai` to your embed URL:
 
 ```
-https://secure.holistics.io/embed/<embed_key_id>/ai?_token=<generated_token>
+https://holistics.io/embed/{embed_key_id}/ai?token={generated_token}
 ```
 
-This option can override the initial object defined in your embed definition, allowing you to dynamically control which page users land on.
+This option overrides the initial object defined in your embed definition, allowing you to dynamically control which page users land on.
+
+For more URL customization options, see the [Parameters Reference](/docs/embedded-analytics/embed-portal/parameters-reference#url-parameters-not-signed).
 
 ## Learn More
 

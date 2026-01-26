@@ -137,15 +137,11 @@ async function loadPortal(userId, orgId) {
 }
 ```
 
-## Embed portal payload's parameters
+## Next Steps
 
-| Parameter | Type | Description | Required |
-|-----------|------|-------------|----------|
-| `object_name` | string | Name of your EmbedPortal | ✅ |
-| `object_type` | string | Must be `'EmbedPortal'` | ✅ |
-| `embed_user_id` | string | Unique identifier for the user | For SSBI features |
-| `embed_org_id` | string | Unique identifier for user's organization | For org workspaces |
-| `user_attributes` | object | Values for row-level permissions | If using row-level permission |
-| `settings` | object | Portal configuration settings | Optional |
-| `permissions.enable_personal_workspace` | boolean | Enable personal workspace for user | Optional |
-| `permissions.org_workspace_role` | string | User's role in organization workspace: `'no_access'`, `'viewer'`, `'editor'` | Optional |
+Once you have your basic embed working, explore these capabilities:
+
+- **[Parameters Reference](/docs/embedded-analytics/embed-portal/parameters-reference)** - Complete reference for all payload and URL parameters
+- **[Row-level Permission](/docs/embedded-analytics/embed-portal/permission-settings)** - Control which data each user can access
+- **[Identity & Workspace Settings](/docs/embedded-analytics/embed-portal/identity-workspace-settings)** - Set up user identities and workspaces
+- **[Interactive Embedding](/docs/embedded-analytics/embed-portal/interactive-embedding)** - Enable data exploration and drill-through
