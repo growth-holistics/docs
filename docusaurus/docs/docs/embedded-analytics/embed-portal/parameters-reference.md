@@ -2,6 +2,7 @@
 title: "Embed Portal Parameters Reference"
 sidebar_label: "Parameters Reference"
 description: "Complete reference for all Embed Portal parameters including JWT payload parameters and URL customization options"
+slug: "/docs/embedded-analytics/embed-portal/parameters-reference"
 ---
 
 Embed Portal supports two types of parameters that control different aspects of the embedded experience:
@@ -87,6 +88,7 @@ const embed_payload = {
 };
 
 // Generate JWT token
+const embed_secret = 'YOUR_EMBED_SECRET'; // Replace with your actual secret from Holistics
 const token = jwt.sign(embed_payload, embed_secret, { algorithm: 'HS256' });
 ```
 
@@ -113,9 +115,9 @@ Control which page loads when the portal opens. This is useful for deep-linking 
 
 | Path | Behavior | Example |
 |------|----------|---------|
-| _(empty)_ | Loads `initial_object` from embed definition, or first object in list | `/embed/{key_id}?_token=...` |
-| `/objects/<object_name>` | Opens specific dashboard or dataset | `/embed/{key_id}/objects/sales_dashboard?_token=...` |
-| `/ai` | Opens Ask AI page (requires `settings.ai: true`) | `/embed/{key_id}/ai?_token=...` |
+| _(empty)_ | Loads `initial_object` from embed definition, or first object in list | `https://holistics.io/embed/{key_id}?_token=...` |
+| `/objects/<object_name>` | Opens specific dashboard or dataset | `https://holistics.io/embed/{key_id}/objects/sales_dashboard?_token=...` |
+| `/ai` | Opens Ask AI page (requires `settings.ai: true`) | `https://holistics.io/embed/{key_id}/ai?_token=...` |
 
 #### Priority Order
 
@@ -179,6 +181,7 @@ https://holistics.io/embed/abc123/objects/revenue_trends?_token=eyJhbG...&left_p
 ```javascript
 // Generate embed URL with customizations
 function getEmbedUrl(token, options = {}) {
+  const EMBED_KEY_ID = 'your_embed_key_id'; // Replace with your embed key ID
   const baseUrl = `https://holistics.io/embed/${EMBED_KEY_ID}`;
 
   // Build path based on initial object
@@ -199,6 +202,7 @@ function getEmbedUrl(token, options = {}) {
 }
 
 // Usage examples
+const token = 'your_generated_jwt_token'; // Replace with the token from your backend
 const embedUrl = getEmbedUrl(token, {
   initialObject: 'sales_dashboard',
   leftPanelState: 'expanded'
