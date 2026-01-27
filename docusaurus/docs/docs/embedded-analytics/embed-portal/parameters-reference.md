@@ -20,37 +20,39 @@ These parameters are included in your JWT token and control security-sensitive a
 |-----------|------|-------------|----------|
 | `object_name` | string | Name of your EmbedPortal as defined in `.embed.aml` | Yes |
 | `object_type` | string | Must be `'EmbedPortal'` | Yes |
+| `exp` | number | [Token expiration](/docs/embedded-analytics/security#token-expiration) time as Unix timestamp (e.g., `1769502969`). Token becomes invalid after this time. | Recommended |
 
 ### User Identity
 
 | Parameter | Type | Description | Required |
 |-----------|------|-------------|----------|
-| `embed_user_id` | string | Unique identifier for the user in your system | For SSBI features |
-| `embed_org_id` | string | Unique identifier for the user's organization | For org workspaces |
-| `embed_user_email` | string | User's email address for notifications | For email subscriptions |
+| `embed_user_id` | string | Unique identifier for the user in your system. See [Identity & Workspace Settings](/docs/embedded-analytics/embed-portal/identity-workspace-settings). | For SSBI features |
+| `embed_org_id` | string | Unique identifier for the user's organization. See [Identity & Workspace Settings](/docs/embedded-analytics/embed-portal/identity-workspace-settings). | For org workspaces |
+| `embed_user_email` | string | User's email address for [email subscriptions](/docs/embedded-analytics/embed-portal/email-subscriptions) | Required for email subscriptions |
 
 ### Data Access
 
 | Parameter | Type | Description | Required |
 |-----------|------|-------------|----------|
-| `user_attributes` | object | Key-value pairs for [row-level permissions](/docs/embedded-analytics/embed-portal/permission-settings) | If using row-level permissions |
+| `user_attributes` | object | Key-value pairs to control data access via [row-level permissions](/docs/embedded-analytics/embed-portal/permission-settings). Values must be arrays (e.g., `region: ['US']`). <br/>Also serves as [Ask AI context](/docs/ai/context/organization-level) for [Embeddable Ask AI](/docs/embedded-analytics/embed-portal/ask-ai). | If using row-level permissions or Ask AI |
 
 ### Settings
 
 | Parameter | Type | Description | Default |
 |-----------|------|-------------|---------|
-| `settings.default_timezone` | string | Timezone for data display (e.g., `"UTC"`, `"America/New_York"`) | Workspace default |
-| `settings.ai` | boolean | Enable [Ask AI](/docs/embedded-analytics/embed-portal/ask-ai) feature | `false` |
+| `settings.ai.enabled` | boolean | Enable [Ask AI](/docs/embedded-analytics/embed-portal/ask-ai) feature | `false` |
 | `settings.allow_dashboard_export` | boolean | Allow users to export dashboards | `false` |
 | `settings.allow_raw_data_export` | boolean | Allow raw data export (CSV, Excel) | `false` |
 | `settings.allow_data_subscribe` | boolean | Enable [email subscriptions](/docs/embedded-analytics/embed-portal/email-subscriptions) | `false` |
+| `settings.default_timezone` | string | Timezone for data display (e.g., `"UTC"`, `"America/New_York"`) | Workspace default |
+| `settings.allow_dashboard_timezone_change` | boolean | Allow users to change the current dashboard's timezone | `true` |
 
 ### Permissions
 
 | Parameter | Type | Description | Default |
 |-----------|------|-------------|---------|
-| `permissions.enable_personal_workspace` | boolean | Allow user to save dashboards to personal workspace | `false` |
-| `permissions.org_workspace_role` | string | User's role in organization workspace: `'no_access'`, `'viewer'`, `'editor'` | `'no_access'` |
+| `permissions.enable_personal_workspace` | boolean | Allow user to save dashboards to [personal workspace](/docs/embedded-analytics/embed-portal/identity-workspace-settings#personal-workspace) | `false` |
+| `permissions.org_workspace_role` | string | User's role in [organization workspace](/docs/embedded-analytics/embed-portal/identity-workspace-settings#organization-workspace): `'no_access'`, `'viewer'`, `'editor'` | `'no_access'` |
 
 ### Full Payload Example
 
@@ -74,7 +76,7 @@ const embed_payload = {
   // Settings
   settings: {
     default_timezone: 'America/New_York',
-    ai: true,
+    ai: { enabled: true },
     allow_dashboard_export: true,
     allow_raw_data_export: false,
     allow_data_subscribe: true,
@@ -85,6 +87,9 @@ const embed_payload = {
     enable_personal_workspace: true,
     org_workspace_role: 'editor',
   },
+
+  // Token expiration (Unix timestamp)
+  exp: Math.floor(Date.now() / 1000) + 3600,  // Expires in 1 hour
 };
 
 // Generate JWT token
@@ -99,49 +104,33 @@ These parameters customize the portal experience through the embed URL. They don
 ### URL Structure
 
 ```
-https://holistics.io/embed/{embed_key_id}/<initial_object>?_token={token}&left_panel_state={state}
+https://holistics.io/embed/{embed_key_id}/{initial_object}?_token={token}&{query_params}
+                           └──────┬─────┘ └──────┬───────┘        └──┬──┘ └─────┬─────┘
+                              Embed Key     Path (optional)        Token    Query params
 ```
 
 | Component | Description |
 |-----------|-------------|
-| `{embed_key_id}` | Your embed key ID from Holistics |
-| `<initial_object>` | Optional path to control which page opens first |
-| `{_token}` | JWT token generated from payload parameters |
-| `{state}` | Optional query parameters for UI customization |
+| `{initial_object}` | Optional path to control which page opens first |
+| `{query_params}` | Optional query parameters for UI customization (see [Query Parameters](#query-parameters)) |
 
 ### Initial Object (URL Path)
 
-Control which page loads when the portal opens. This is useful for deep-linking users directly to specific content.
+Control which page loads when the portal opens. Useful for deep-linking users to specific content.
 
-| Path | Behavior | Example |
-|------|----------|---------|
-| _(empty)_ | Loads `initial_object` from embed definition, or first object in list | `https://holistics.io/embed/{key_id}?_token=...` |
-| `/objects/<object_name>` | Opens specific dashboard or dataset | `https://holistics.io/embed/{key_id}/objects/sales_dashboard?_token=...` |
-| `/ai` | Opens Ask AI page (requires `settings.ai: true`) | `https://holistics.io/embed/{key_id}/ai?_token=...` |
+**Supported paths:**
+- `/objects/<object_name>` – Open specific dashboard or dataset
+- `/ai` – Open Ask AI page (requires `settings.ai.enabled: true`)
+- _(empty)_ – Use default (see resolution order below)
 
-#### Priority Order
+**Examples:**
+- Dashboard: `https://holistics.io/embed/abc123/objects/sales_dashboard?_token=...`
+- Ask AI: `https://holistics.io/embed/abc123/ai?_token=...`
 
-When determining which page to show:
-
-1. **URL path** (highest priority) - If specified, always used
-2. **`initial_object` in `.embed.aml`** - Used if no URL path specified
-3. **First object in `objects` list** - Fallback if neither is specified
-
-#### Setting Default via Embed Definition
-
-You can also set the default initial object in your `.embed.aml` file:
-
-```aml title="sales_portal.embed.aml"
-EmbedPortal sales_portal {
-  objects: [
-    sales_overview,
-    revenue_trends,
-  ],
-  // highlight-start
-  initial_object: 'sales_overview'  // or 'ai' for Ask AI page
-  // highlight-end
-}
-```
+**Resolution order:**
+1. URL path (if specified and accessible)
+2. `initial_object` in embed definition
+3. First object in `objects` list
 
 ### Query Parameters
 
@@ -151,78 +140,12 @@ EmbedPortal sales_portal {
 
 ### URL Examples
 
-**Basic embed (default page, collapsed panel):**
-```
-https://holistics.io/embed/abc123?_token=eyJhbG...
-```
-
-**Open specific dashboard:**
-```
-https://holistics.io/embed/abc123/objects/sales_dashboard?_token=eyJhbG...
-```
-
-**Open Ask AI page:**
-```
-https://holistics.io/embed/abc123/ai?_token=eyJhbG...
-```
-
-**Open with expanded navigation panel:**
-```
-https://holistics.io/embed/abc123?_token=eyJhbG...&left_panel_state=expanded
-```
-
-**Combine: specific dashboard with expanded panel:**
-```
-https://holistics.io/embed/abc123/objects/revenue_trends?_token=eyJhbG...&left_panel_state=expanded
-```
-
-### Frontend Implementation Example
-
-```javascript
-// Generate embed URL with customizations
-function getEmbedUrl(token, options = {}) {
-  const EMBED_KEY_ID = 'your_embed_key_id'; // Replace with your embed key ID
-  const baseUrl = `https://holistics.io/embed/${EMBED_KEY_ID}`;
-
-  // Build path based on initial object
-  let path = '';
-  if (options.initialObject === 'ai') {
-    path = '/ai';
-  } else if (options.initialObject) {
-    path = `/objects/${options.initialObject}`;
-  }
-
-  // Build query parameters
-  const params = new URLSearchParams({ _token: token });
-  if (options.leftPanelState) {
-    params.set('left_panel_state', options.leftPanelState);
-  }
-
-  return `${baseUrl}${path}?${params.toString()}`;
-}
-
-// Usage examples
-const token = 'your_generated_jwt_token'; // Replace with the token from your backend
-const embedUrl = getEmbedUrl(token, {
-  initialObject: 'sales_dashboard',
-  leftPanelState: 'expanded'
-});
-```
-
-## Quick Reference
-
-| Parameter | Location | JWT Signed | Purpose |
-|-----------|----------|------------|---------|
-| `object_name` | Payload | Yes | Portal identification |
-| `object_type` | Payload | Yes | Portal identification |
-| `embed_user_id` | Payload | Yes | User identity |
-| `embed_org_id` | Payload | Yes | Organization identity |
-| `embed_user_email` | Payload | Yes | Email delivery |
-| `user_attributes` | Payload | Yes | Row-level permissions |
-| `settings.*` | Payload | Yes | Feature toggles |
-| `permissions.*` | Payload | Yes | Workspace access |
-| Initial object | URL path | No | Page navigation |
-| `left_panel_state` | URL query | No | UI preference |
+| Use case | URL |
+|----------|-----|
+| Basic embed | holistics.io/embed/abc123?_token=... |
+| Open specific dashboard | holistics.io/embed/abc123<strong>/objects/sales_dashboard</strong>?_token=... |
+| Open Ask AI page | holistics.io/embed/abc123<strong>/ai</strong>?_token=... |
+| Expanded navigation panel | holistics.io/embed/abc123?_token=...&<strong>left_panel_state=expanded</strong> |
 
 ## Related Documentation
 
