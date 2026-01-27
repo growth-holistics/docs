@@ -222,6 +222,7 @@ const config: Config = {
         }
       };
     },
+    'docusaurus-plugin-llms',
   ].filter(Boolean),
 };
 
