@@ -38,6 +38,12 @@ Visualization is the representation of your raw data in graphical form. Please v
   - [Heatmap](/docs/charts/geo-heatmap)
   - [Filled Map](/guides/map/create-filled-map)
 
+### Dynamic Content Blocks
+- [Dynamic Content Blocks](/docs/charts/dynamic-content-block): Build custom, data-driven content using HTML/Markdown templates
+  - [Getting Started](/docs/charts/dynamic-content-blocks/getting-started)
+  - [Syntax Reference](/docs/charts/dynamic-content-blocks/syntax-reference)
+  - [Template Gallery](/docs/charts/dynamic-content-blocks/gallery)
+
 ### Custom Charts
 - [Custom Charts](/docs/charts/custom-charts)
   - [Box Plot](/docs/charts/custom-charts/library/box-plot)

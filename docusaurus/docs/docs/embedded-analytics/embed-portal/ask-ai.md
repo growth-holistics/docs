@@ -19,7 +19,7 @@ To use embeddable Ask AI , make sure you enabled:
 
 ### Enable Ask AI in Embed Portal
 
-To enable AI features for your embed users, set `settings.ai` parameters to true in your embed payload:
+To enable AI features for your embed users, set `settings.ai.enabled` parameters to true in your embed payload:
 
 ```javascript
 const embed_payload = {
@@ -29,7 +29,9 @@ const embed_payload = {
   embed_org_id: 'org_123',
   //highlight-start
   settings: {
-    ai: true,  // Enable Ask AI feature
+    ai: {
+      enabled: true,  // Enable Ask AI feature
+    }
   }
   //highlight-end
 }
