@@ -5,10 +5,15 @@ description: "Complete reference for all Embed Portal parameters including JWT p
 slug: "/docs/embedded-analytics/embed-portal/parameters-reference"
 ---
 
-Embed Portal supports two types of parameters that control different aspects of the embedded experience:
+This reference covers all parameters for your embed portal. Use them to control access, permissions, and UI behavior.
 
-- **Payload parameters**: Included in the JWT token, control security and permissions. These cannot be modified by end users.
-- **URL parameters**: Customize the user experience through the embed URL. These don't require JWT protection.
+Embed Portal supports two types of parameters:
+
+|  | [**Payload parameters**](#payload-parameters-jwt-signed) | [**URL parameters**](#url-parameters-not-signed) |
+|--|----------------------------------------------------------|--------------------------------------------------|
+| **Location** | [Signed JWT token](/docs/embedded-analytics/security#secret-key) | Appended to embed URL |
+| **Purpose** | Security, permissions, data access | UI, navigation, display preferences |
+| **User modifiable** | No | Yes |
 
 ## Payload Parameters (JWT-Signed)
 
