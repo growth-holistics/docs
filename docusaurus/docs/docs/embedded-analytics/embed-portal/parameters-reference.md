@@ -97,14 +97,14 @@ These parameters customize the portal experience through the embed URL. They don
 ### URL Structure
 
 ```
-https://holistics.io/embed/{embed_key_id}/<initial_object>?token={token}&left_panel_state={state}
+https://holistics.io/embed/{embed_key_id}/<initial_object>?_token={token}&left_panel_state={state}
 ```
 
 | Component | Description |
 |-----------|-------------|
 | `{embed_key_id}` | Your embed key ID from Holistics |
 | `<initial_object>` | Optional path to control which page opens first |
-| `{token}` | JWT token generated from payload parameters |
+| `{_token}` | JWT token generated from payload parameters |
 | `{state}` | Optional query parameters for UI customization |
 
 ### Initial Object (URL Path)
@@ -113,9 +113,9 @@ Control which page loads when the portal opens. This is useful for deep-linking 
 
 | Path | Behavior | Example |
 |------|----------|---------|
-| _(empty)_ | Loads `initial_object` from embed definition, or first object in list | `/embed/{key_id}?token=...` |
-| `/objects/<object_name>` | Opens specific dashboard or dataset | `/embed/{key_id}/objects/sales_dashboard?token=...` |
-| `/ai` | Opens Ask AI page (requires `settings.ai: true`) | `/embed/{key_id}/ai?token=...` |
+| _(empty)_ | Loads `initial_object` from embed definition, or first object in list | `/embed/{key_id}?_token=...` |
+| `/objects/<object_name>` | Opens specific dashboard or dataset | `/embed/{key_id}/objects/sales_dashboard?_token=...` |
+| `/ai` | Opens Ask AI page (requires `settings.ai: true`) | `/embed/{key_id}/ai?_token=...` |
 
 #### Priority Order
 
@@ -151,27 +151,27 @@ EmbedPortal sales_portal {
 
 **Basic embed (default page, collapsed panel):**
 ```
-https://holistics.io/embed/abc123?token=eyJhbG...
+https://holistics.io/embed/abc123?_token=eyJhbG...
 ```
 
 **Open specific dashboard:**
 ```
-https://holistics.io/embed/abc123/objects/sales_dashboard?token=eyJhbG...
+https://holistics.io/embed/abc123/objects/sales_dashboard?_token=eyJhbG...
 ```
 
 **Open Ask AI page:**
 ```
-https://holistics.io/embed/abc123/ai?token=eyJhbG...
+https://holistics.io/embed/abc123/ai?_token=eyJhbG...
 ```
 
 **Open with expanded navigation panel:**
 ```
-https://holistics.io/embed/abc123?token=eyJhbG...&left_panel_state=expanded
+https://holistics.io/embed/abc123?_token=eyJhbG...&left_panel_state=expanded
 ```
 
 **Combine: specific dashboard with expanded panel:**
 ```
-https://holistics.io/embed/abc123/objects/revenue_trends?token=eyJhbG...&left_panel_state=expanded
+https://holistics.io/embed/abc123/objects/revenue_trends?_token=eyJhbG...&left_panel_state=expanded
 ```
 
 ### Frontend Implementation Example
@@ -190,7 +190,7 @@ function getEmbedUrl(token, options = {}) {
   }
 
   // Build query parameters
-  const params = new URLSearchParams({ token });
+  const params = new URLSearchParams({ _token: token });
   if (options.leftPanelState) {
     params.set('left_panel_state', options.leftPanelState);
   }
