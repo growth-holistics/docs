@@ -74,7 +74,7 @@ function loadDashboard(dashboardName) {
   const dashboard = dashboards.find(d => d.name === dashboardName);
   const payload = { /* dashboard-specific payload */ };
   const token = jwt.sign(payload, dashboard.secret);
-  const url = `https://holistics.io/embed/${dashboard.code}?token=${token}`;
+  const url = `https://holistics.io/embed/${dashboard.code}?_token=${token}`;
 
   document.getElementById('analytics-frame').src = url;
 }
@@ -104,13 +104,13 @@ const embed_payload = {
 };
 
 const token = jwt.sign(embed_payload, SINGLE_EMBED_SECRET);
-const portalUrl = `https://holistics.io/embed/${KEY_ID}?token=${token}`;
+const portalUrl = `https://holistics.io/embed/${KEY_ID}?_token=${token}`;
 ```
 
 ```html
 <!-- Single iframe with built-in navigation -->
 <iframe
-  src="https://holistics.io/embed/your-key-id?token=generated-token"
+  src="https://holistics.io/embed/your-key-id?_token=generated-token"
   width="100%" 
   height="600"
   frameborder="0">
