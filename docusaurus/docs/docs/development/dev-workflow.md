@@ -1,420 +1,174 @@
 ---
 title: "Development Workflow"
-description: "This documentation guides you through the process of getting started with As-code (Holistics 4.0), using tutorials for both code-based interface and GUI"
+description: "Learn how to build analytics in Holistics—from connecting databases to publishing dashboards"
 toc_max_heading_level: 3
 ---
-:::tip Knowledge Checkpoint
-A grasp of these concepts will help you understand this documentation better:
-- [Development workspace](/docs/development/aml-studio)
-- [Dimension and Measure](/docs/model-fields)
-- [Data Model](/docs/data-model)
-- [Dataset](/docs/datasets)
-:::
+
 ## Introduction
 
-:::info Note
-As-code features are only available on Holistics 4.0. If you are on Holistics 3.0 and would like to try them out, please submit a request to us at [support@holistics.io](mailto:support@holistics.io)
-:::
+Building analytics in Holistics follows a structured workflow that transforms raw database tables into meaningful dashboards and reports. This workflow cleanly separates **development** from **production**, allowing you to iterate safely without affecting your end users.
 
-In Holistics 4.0, the major update is the capability to implement software engineering best practices in the analytics workflow, which also known as As-code.
+The journey progresses through three layers:
 
-This documentation aims to guide you through the process of getting started with As-code, using tutorials for both the code-based interface and the GUI.
+| Layer | What You Build | Purpose |
+|-------|---------------|---------|
+| **Data Sources** | Database connections | Connect to your data warehouses |
+| **Modeling** | Data models, datasets | Define business logic and relationships |
+| **Reporting** | Explorations, ad-hoc reports, dashboards | Visualize and share insights |
 
 ![Workflow Diagram](https://cdn.holistics.io/assets/workflow-diagram.png)
 
-These are the basic steps of the development workflow in Holistics:
+This guide walks you through each step of the development workflow:
 
 1. [Connect to a Database](/docs/development/dev-workflow#1-connect-to-a-database)
 2. [Enable Development Mode](/docs/development/dev-workflow#2-enable-development-mode)
 3. [Develop Data Models](/docs/development/dev-workflow#3-develop-data-models)
 4. [Develop Datasets](/docs/development/dev-workflow#4-develop-datasets)
-5. [Validate Reports](/docs/development/dev-workflow#5-validate-your-reports)
-6. [Commit Changes & Deploy](/docs/development/dev-workflow#6-commit-changes-and-publish)
-7. [Data Exploration & Reporting](/docs/development/dev-workflow#7-data-exploration--reporting)
-
-In this document, we will briefly walk through each step.
+5. [Develop Dashboards](/docs/development/dev-workflow#5-develop-dashboards)
+6. [Commit Changes & Publish](/docs/development/dev-workflow#6-commit-changes-and-publish)
+7. [Explore Data & Build Reports](/docs/development/dev-workflow#7-explore-data--build-reports)
 
 
 ## 1. Connect to a Database
 
-Since Holistics only works with databases, make sure you have [connected to at least one database](/docs/connect/connect.md) so that you can start building models and datasets on top of your physical tables.
+Your database connection is the foundation of everything in Holistics. All data models, datasets, and reports build on top of the tables in your connected data warehouse.
+
+:::info
+For detailed setup instructions, see [Connect to a Database](/docs/connect/connect).
+:::
+
+Before you can start modeling, make sure you have connected to at least one database. Holistics supports a wide range of databases including PostgreSQL, MySQL, BigQuery, Snowflake, and more.
 
 
 ## 2. Enable Development Mode
 
-After navigating to the **Development workspace** page, click the toggle to switch from **Production Mode** to **Development Mode**. In the Development Mode, you can freely change your models and datasets without affecting the reports your end-users are viewing.
+The Development/Production separation is what makes it safe to iterate on your analytics. In Development Mode, you can freely modify models, datasets, and dashboards without affecting the reports your end users are viewing in Production.
 
-For more information about the two modes, please refer to [Mode & Deployment](/docs/development/dev-prod-mode) docs.
+:::info
+For more details on the two modes, see [Mode & Deployment](/docs/development/dev-prod-mode).
+:::
+
+To enable Development Mode, navigate to the **Development workspace** and click the toggle to switch from **Production Mode** to **Development Mode**.
 
 <VideoPlayer src="https://cdn.holistics.io/product/modeling-enable-dev-mode-20250103-534.mp4" />
 
+
 ## 3. Develop Data Models
 
+Data models are abstract representations of your database tables. They let you define business logic, add calculated fields, and enrich raw data with metadata, all without modifying the underlying database.
+
 :::info
-For more information, please refer to [Data Model](/docs/data-model) doc
+For detailed instructions, see [Data Models](/docs/data-model) and [AML Model syntax](/as-code/aml/model).
 :::
 
-There are two types of data model in Holistics 4.0: Table Model and Query Model.
+Holistics supports two types of data models:
 
-### Table Model
-A Table Model is used to make a table in your database available in Holistics's modeling layer. There are two ways to create a Table Model:
+| Model Type | Description | Use Case |
+|------------|-------------|----------|
+| **[Table Model](/docs/table-models)** | Maps directly to an existing database table | When you want to expose a table as-is with added metadata |
+| **[Query Model](/docs/query-models)** | Defined by custom SQL that selects from tables or other models | When you need to clean up data, perform calculations, or define reusable business logic in SQL |
 
-<Tabs defaultValue="1.0"
-values={[
-{label: "With GUI", value: '1.0'},
-{label: "With Code", value: '2.0'},
-]}>
+You can create models using either the visual GUI or by writing AML code directly in the Development workspace.
 
-  <TabItem value = "2.0">
-
-  **Step 1**: Add a model object in the model file and name it:
-  ```aml
-  Model users { }
-  ```
-  **Step 2**: Inside the curly brackets `{ }`, add model's metadata:
-  ```aml
-  type: 'table'
-  label: 'Users'
-  description: ''
-  data_source_name: 'demodb'
-  owner: 'email@holistics.io'
-  table_name: '"ecommerce"."users"'
-  ```
-  **Step 3**:  Specify which [dimensions and measures](/as-code/aml/field.md) you want to include in the model.
-  ```aml
-  dimension id {
-    label: 'Id'
-    type: 'number'
-  }
-  dimension sign_up_date {
-    label: 'Sign Up Date'
-    type: 'date'
-  }
-  ```
-
-![Table Model Code](https://cdn.holistics.io/docs/get-started/table-model-code.png)
-
-  **Full example**:
-```aml
-Model users {
-  type: 'table'
-  label: 'Users'
-  description: ''
-  data_source_name: 'demodb'
-  owner: 'email@holistics.io'
-  table_name: '"ecommerce"."users"'
-
-  dimension id {
-    label: 'Id'
-    type: 'number'
-  }
-  dimension sign_up_date {
-    label: 'Sign Up Date'
-    type: 'date'
-  }
-  dimension sign_up_at {
-    label: 'Sign Up At'
-    type: 'datetime'
-  }
-  dimension first_name {
-    label: 'First Name'
-    type: 'text'
-  }
-  dimension last_name {
-    label: 'Last Name'
-    type: 'text'
-  }
-}
-```
-  </TabItem>
-  <TabItem value = "1.0">
+**Creating a Table Model:**
 
 <VideoPlayer src="https://cdn.holistics.io/product/modeling-table-model-creation-demo-20250106-540.mp4" />
 
-  **Step 1**: Click the “Add (+)” button to add Table Model. Alternatively, you can select the “Add” button located under the folder where you want to organize your Data Models
-
-  **Step 2**: Choose a Data Source that contains the model you want to use.
-
-  **Step 3**: From the list of available models within the dataset, select the model that you would like to use
-
-  **Step 4**: Finally, select `CREATE`
-<img src="https://cdn.holistics.io/docs/get-started/table-model.png" width="500" height="400"></img>
-
-<!-- <img alt="" title="" src="https://cdn.holistics.io/docs/get-started/table-model.png" width="1121" height="1012" /> -->
-
-  </TabItem>
-</Tabs>
-
-
-### Query Model
-
-A Query Model is used to centralize SQL logic and data transformations into a reusable model, enabling the reusability of business logic across reports and analyses. This helps reduce duplicate SQL queries and improve query performance.
-
-<Tabs defaultValue="1.0"
-values={[
-{label: "With GUI", value: '1.0'},
-{label: "With Code", value: '2.0'},
-]}>
-
-<TabItem value = "2.0">
-
-
-**Step 1**: Add a model object in the model file and name it:
-```aml
-Model location{ }
-```
-
-**Step 2**: Define model's metadata inside the curly brackets `{ }` of model object:
-
-```aml
-type: 'query'
-label: 'Location'
-description: ''
-data_source_name: 'demodb'
-owner: 'email@holistics.io'
-```
-
-**Step 3**: Add the names of the models that will be used in the query:
-```aml
-models: [
-  ecommerce_cities,
-  ecommerce_countries
-]
-```
-
-**Step 4**: Define the query of the model
-```aml
-//These queries select data from two tables, "ecommerce_cities" and "ecommerce_countries",
-//and combine them to show the name of each city and its corresponding country.
-query: @sql
-      SELECT {{ #ci.name }} as city_name,
-             {{ #co.name }} as country_name
-      FROM {{ #ecommerce_cities as ci }}
-      LEFT JOIN {{ #ecommerce_countries as co }}
-      ON {{ #co.code }} = {{ #ci.country_code }}
-:::
-```
-
-**Step 5**: Specify which [dimensions and measures](/as-code/aml/field.md) you want to include in the model:
-
-```aml
-dimension city_name {
-  label: 'City Name'
-  type: 'text'
-}
-dimension country_name {
-  label: 'Country Name'
-  type: 'text'
-}
-```
-
-<!-- <img src="https://cdn.holistics.io/docs/get-started/query-model-code.png" width="80%"></img> -->
-
-
-**Full example**:
-```aml
-
-Model location {
-  type: 'query'
-  label: 'Location'
-  description: ''
-  data_source_name: 'demodb'
-  owner: 'email@holistics.io'
-
-  models: [
-    ecommerce_cities,
-    ecommerce_countries
-  ]
-  query: @sql
-          SELECT {{ #ci.name }} as city_name,
-              {{ #co.name }} as country_name
-          FROM {{ #ecommerce_cities as ci }}
-          LEFT JOIN {{ #ecommerce_countries as co }} ON {{ #co.code }} = {{ #ci.country_code }}
-  ;;
-  dimension city_name {
-    label: 'City Name'
-    type: 'text'
-  }
-  dimension country_name {
-    label: 'Country Name'
-    type: 'text'
-  }
-}
-```
-
-</TabItem>
-
-<TabItem value="1.0">
+**Creating a Query Model:**
 
 <VideoPlayer src="https://cdn.holistics.io/product/modeling-query-model-creation-demo-20250106-541.mp4" />
-
-**Step 1**: Click the “Add (+)” button to add Query Model. Alternatively, you can select “Add” button located under the folder where you want to organize your Data Models
-
-**Step 2**: Choose a Data Source that contains the model you want to use (We choose “demodb” in this walk-through)
-
-<img src="https://cdn.holistics.io/docs/get-started/query-model.png" width="50%"></img>
-
-**Step 3**: Fill out the `Model name` and define the query of the model
-
-**Full example**:
-```aml
-//These queries select data from two tables, "ecommerce_cities" and "ecommerce_countries",
-//and combine them to show the name of each city and its corresponding country.
-SELECT {{ #ci.name }} as city_name,
-      {{ #co.name }} as country_name
-FROM {{ #ecommerce_cities as ci }}
-LEFT JOIN {{ #ecommerce_countries as co }} ON {{ #co.code }} = {{ #ci.country_code }}
-```
-
-</TabItem>
-
-</Tabs>
 
 
 ## 4. Develop Datasets
 
-:::info
-For more information, please refer to [Dataset](/docs/datasets) doc
-:::
-
-<Tabs defaultValue="1.0"
-values={[
-{label: "With GUI", value: '1.0'},
-{label: "With Code", value: '2.0'},
-]}>
-
-<TabItem value="2.0">
+Datasets connect your data models together with relationships, making them available for exploration. Think of a dataset as a curated collection of related models that business users can query without writing SQL.
 
 :::info
-For more information, please refer to [Dataset Syntax](/as-code/aml/dataset.md) doc
+For detailed instructions, see [Datasets](/docs/datasets) and [AML Dataset syntax](/as-code/aml/dataset).
 :::
 
-A dataset object is defined in a dataset file. You can create a dataset file by **adding a new file with the extension `.dataset.aml`** (its full form is `dataset_name.dataset.aml`).
+A dataset includes:
+- **Models**: The data models included in the dataset
+- **Relationships**: How models connect to each other (e.g., `orders.user_id > users.id`)
 
-A dataset component includes its metadata, models used in the dataset, and the relationship among these models.
+In Holistics, you can design your dataset following proven [modeling patterns](/docs/modeling-patterns) like star schema, galaxy schema, or snowflake schema depending on your analytical needs.
 
-**Step 1**: Add dataset object in the dataset file and name it
-```aml
-Dataset dataset_name { }
-```
-
-Then inside the curly brackets `{ }` of dataset object
-
-**Step 2**: Define Dataset metadata
-```aml
-label: "General Dataset"
-description: "Short Descritpion"
-data_source_name: 'your_data_source'
-```
-**Step 3**: Include all the models in the dataset
-```aml
-models: [model_a, model_b, model_c]
-```
-**Step 4**: Define the [relationship](/as-code/aml/relationship.mdx) among those models added in **step 3**.
-```aml
-relationships: [
-  // define many-to-one relationship
-  relationship(model_a.field_name > model_c.field_name, true),
-
-  //define one-to-one relationship
-  relationship(model_a.field_name - model_c.field_name, true)
-]
-```
-
-<!-- <img src="https://cdn.holistics.io/docs/get-started/dataset_code.png" width="80%"></img> -->
-
-**Example**:
-```aml
-Dataset demo_dataset {
-  label: 'Demo Dataset'
-  description: ''
-  data_source_name: 'demodb'
-
-  models: [
-    ecommerce_users,
-    ecommerce_countries,
-    ecommerce_cities,
-  ]
-  relationships: [
-    relationship(users.city_id > cities.id, true),
-    relationship(cities.country_code - countries.code, true)
- ]
-}
-```
-
-  </TabItem>
-
-  <TabItem value="1.0">
-
-  **Step 1**: Click the “Add (+)” button to add Dataset. Alternatively, you can select “+” button located under the folder where you want to organize your Data Models
-
-  **Step 2**: Fill out `Dataset Name` field
-
-  **Step 3**: Choose a `Data Source` that contains the model you want to use.
-
-  **Step 4**: From the `list of available models` within the dataset, select the model that you would like to use
-
-  **Step 5**: Finally, select `Create Dataset`
-
-<img src="https://cdn.holistics.io/docs/get-started/dataset.png" width="80%"></img>
+Once published, datasets appear in the Reporting tab where users can explore them with a drag-and-drop interface.
 
 
-Once you have created a dataset, you can also create relationships between data models to allow more flexible data exploration.
+## 5. Develop Dashboards
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/get-started/relationship.png" width="1212" height="318" />
+Dashboards bring your data to life with visualizations, filters, and interactive controls. In Holistics, dashboards are defined using AML code, giving you full control over layout, interactions, and styling with the benefits of version control and reusability.
 
-  </TabItem>
+:::info
+For detailed instructions, see [Canvas Dashboard](/docs/dashboards/) and [AML Dashboard syntax](/as-code/aml/dashboard).
+:::
 
-</Tabs>
+A dashboard consists of:
+- **Blocks**: Visual components like charts (VizBlock), text (TextBlock), filters (FilterBlock), and date drills (DateDrillBlock)
+- **Interactions**: Define how blocks interact with each other (e.g., filters affecting charts)
+- **Views**: Control the layout and positioning of blocks on the canvas
+- **Settings**: Configure timezone, caching, and other dashboard-level options
 
-## 5. Validate your reports
+To create a dashboard, add a new file with the extension `.page.aml` (e.g., `my_dashboard.page.aml`) in the Development workspace.
 
-During your modeling process, if you have modified an existing model or dataset, your downstream reports may be affected. To check if the changes break any existing reports, you can use the **Reporting Validation** feature. The validation step will also detect if any of your current reports are already broken, so that you can trace the cause and fix them.
+<VideoPlayer src="https://media.holistics.io/defd08da-docs-canvas-dashboard-create-dashboard-from-scratch-on-development.mp4" autoplay loop muted />
 
-For more information about this feature, please refer to the [Reporting Validation](/docs/development/reporting-validation) docs.
-
-<img alt="" title="" src="https://cdn.holistics.io/product-newsletter/aug23/report-validation.gif" width="1080" height="608" />
 
 ## 6. Commit changes and Publish
+
+This is where your work moves from development to production. Publishing makes your models, datasets, and dashboards available to end users in the Reporting tab.
 
 ### Commit changes
 
 :::info
-This step is necessary only if you're using the [Holistics Git Flow](/docs/git-version-control). Otherwise, you may skip it and proceed directly to the [Public step](/docs/development/dev-workflow#publish).
+This step is necessary only if you're using [Holistics Git Flow](/docs/git-version-control). Otherwise, skip directly to [Publish](/docs/development/dev-workflow#publish).
 :::
 
-While developing your AML files, your changes will be automatically saved. If you have connected to an external Git repository, these changes need to be **committed** to your AML code base to be deployed. 
+If you've connected an external Git repository, commit your changes before publishing. Click **Commit changes & Push**, update the commit message if needed, and then **Commit and push**.
 
 <VideoPlayer src="https://cdn.holistics.io/product/modeling-demo-commit-20250103-535.mp4" />
 
-After you have validated your models and dataset, click **Commit changes & Push**, change the commit message and description if necessary, and then **Commit and push**.
-
 ### Publish
 
-Finally, to have your prepared data available for exploration and insights in Reporting tab, simply click **Publish**.
+Click **Publish** to deploy your changes to production. Your datasets and dashboards will now be available in the Reporting tab.
 
 <VideoPlayer src="https://cdn.holistics.io/product/modeling-demo-publish-20250103-536.mp4" />
 
-## 7. Data Exploration & Reporting
-After your code has been successfully deployed, the new datasets will appear in the **Reporting** tab. You can now begin exploring and analyzing your data.
 
-To learn about what you can do further with your dataset and how to create reports:, please refer to:
+## 7. Explore Data & Build Reports
 
-- [Visualizations](/docs/visualizations/)
-- [Data Exploration](/docs/data-exploration)
+Your data is now ready for exploration. After publishing, your datasets appear in the **Reporting** tab where you and your team can start discovering insights.
+
+With published datasets, users can:
+- **Explore with drag-and-drop**: Select dimensions and measures, apply filters, and visualize data without writing SQL
+- **Create visualizations**: Build charts, tables, and other visualizations from your curated datasets
+- **Save to dashboards**: Capture meaningful explorations and add them to dashboards for ongoing monitoring
+
+:::info
+To learn more about what you can do with your data, see:
+- [Data Exploration](/docs/data-exploration): Learn the drag-and-drop exploration interface
+- [Visualizations](/docs/visualizations/): Explore available chart types and formatting options
+:::
+
 
 ## FAQs
-#### 1. What happens if my modeling changes break existing dashboards and reports?
-During your modeling process, if you have modified an existing model or dataset, your downstream dashboards and reports may be affected. 
-- **Dashboards in [Public workspace](/docs/workspaces.md#public-workspace)**: You'll need to fix the errors before you can publish your changes. This ensures that shared content remains functional for all users.
-- **Dashboards in [Personal workspace](/docs/workspaces.md#personal-workspace-old-private-workspace)**: You can still publish your changes, but you'll receive a notification about which personal dashboards are broken. This applies to both your own personal content and other users' personal items.
-  <img alt="Notification showing a list of broken personal dashboards after publishing changes." src="https://media.holistics.io/54f412fa-broken-personal-dashboard-1.png"/>
 
-The broken dashboard in Personal workspace will look like this in Reporting: 
+### What happens if my modeling changes break existing dashboards and reports?
+
+When you modify models or datasets, downstream dashboards and reports may be affected:
+
+- **Dashboards in [Public workspace](/docs/workspaces#public-workspace)**: You'll need to fix errors before publishing. This ensures shared content remains functional for all users.
+- **Dashboards in [Personal workspace](/docs/workspaces#personal-workspace-old-private-workspace)**: You can still publish, but you'll receive a notification about which personal dashboards are broken.
+
+<img alt="Notification showing a list of broken personal dashboards after publishing changes." src="https://media.holistics.io/54f412fa-broken-personal-dashboard-1.png"/>
+
+The broken dashboard in Personal workspace will look like this in Reporting:
+
 <img alt="Example of a broken dashboard in the Personal workspace, showing an error message." src="https://media.holistics.io/4c88c689-broken-personal-dashboard-2.png"/>
 
-:::info 
-[Personal Canvas dashboards](/docs/workspaces.md#personal-workspace-old-private-workspace) can only be viewed and edited in **Reporting**, not in **Development**. If you need to fix a broken personal dashboard, contact [support@holistics.io](mailto:support@holistics.io). 
+:::info
+[Personal Canvas dashboards](/docs/workspaces#personal-workspace-old-private-workspace) can only be viewed and edited in **Reporting**, not in **Development**. If you need to fix a broken personal dashboard, contact [support@holistics.io](mailto:support@holistics.io).
 
-We're considering adding support for personal Canvas dashboards in Development in the future. 
+We're considering adding support for personal Canvas dashboards in Development in the future.
 :::
