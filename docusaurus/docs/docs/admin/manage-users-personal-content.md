@@ -38,7 +38,7 @@ This feature streamlines administrative tasks such as:
 ## FAQs
 
 #### 1. Are admin actions in users' personal workspaces logged?
-Not yet. Activity logging for admin actions in personal workspaces will be supported in a future release.
+Yes. Since the [Canvas dashboard](/docs/dashboards) is as-code, all activities are tracked via version control. While these logs are currently internal, we plan to make them visible to users in a future release.
 
 #### 2. Can I restrict which admins have this capability?
 This capability is available to all users with the Admin role. If you need more granular access control, please contact support@holistics.io for a feature request.
