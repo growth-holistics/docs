@@ -141,7 +141,7 @@ Control which page loads when the portal opens. Useful for deep-linking users to
 
 | Parameter | Values | Default | Description |
 |-----------|--------|---------|-------------|
-| `left_panel_state` | `expanded`, `collapsed` | `collapsed` | Controls the left navigation panel visibility |
+| `left_panel_state` | `expanded`, `collapsed` | `collapsed` | Controls the left navigation panel's expand/collapse state |
 
 ### URL Examples
 
