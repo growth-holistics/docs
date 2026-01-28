@@ -1,8 +1,8 @@
 ---
-title: "Query Holistics Dataset from External Tools"
-sidebar_label: "Query Dataset from External Tools"
+title: "Query Holistics Dataset via API"
+sidebar_label: "Query Dataset via API"
 description: "Access your Holistics datasets from any application. Define metrics once, query them everywhere (Python, internal tools, data pipelines, or any system that makes HTTP requests)."
-slug: "/docs/data-exploration/query-dataset-from-external-tool"
+slug: "/docs/data-exploration/query-dataset-via-api"
 ---
 
 You’ve already done the hard part: **defining trusted business metrics in Holistics** (revenue logic, customer segments, sales velocity). Your team relies on them in dashboards and reports every day.

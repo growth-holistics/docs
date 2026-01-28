@@ -400,7 +400,7 @@ const sidebars = {
             },
             "docs/actions",
             { type: "doc", id: "docs/data-format" },
-            { type: "doc", id: "docs/data-exploration/query-dataset", label: "Query Dataset from External Tools" },
+            { type: "doc", id: "docs/data-exploration/query-dataset", label: "Query Dataset via API" },
           ],
         },
         {

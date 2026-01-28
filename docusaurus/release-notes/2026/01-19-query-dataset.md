@@ -1,9 +1,9 @@
 ---
 slug: 2026-01-query-dataset
 date: 2026-01-19
-title: "⬇️ Query Holistics Dataset from External Tools"
+title: "⬇️ Query Holistics Dataset via API"
 description: "Query Holistics datasets via API and get results as JSON. Use the same governed metrics from your dashboards in notebooks, internal tools, and automations."
-sidebar_label: "⬇️ Query Holistics Dataset from External Tools"
+sidebar_label: "⬇️ Query Holistics Dataset via API"
 ---
 
 We've launched **Query Holistics Dataset from External Tools**, you can now query Holistics datasets (dimensions + metrics) outside of Holistics via API, and get results back as JSON.
@@ -23,5 +23,5 @@ That means the same governed metrics your dashboards use can power notebooks, in
 - **Works with any tool.** Jupyter/Python, terminal (curl), internal services, automation workflows. If it can make HTTP requests, it can query your Holistics dataset.
 
 :::info
-📖 **Full documentation**: [Query Holistics Dataset from External Tools](/docs/data-exploration/query-dataset-from-external-tool)
+📖 **Full documentation**: [Query Holistics Dataset via API](/docs/data-exploration/query-dataset-via-api)
 :::
