@@ -34,7 +34,7 @@ This guide walks you through each step of the development workflow:
 Your database connection is the foundation of everything in Holistics. All data models, datasets, and reports build on top of the tables in your connected data warehouse.
 
 :::info
-For detailed setup instructions, see [Connect to a Database](/docs/connect/connect).
+For detailed setup instructions, see [Connect to a Database](/docs/connect/).
 :::
 
 Before you can start modeling, make sure you have connected to at least one database. Holistics supports a wide range of databases including PostgreSQL, MySQL, BigQuery, Snowflake, and more.
