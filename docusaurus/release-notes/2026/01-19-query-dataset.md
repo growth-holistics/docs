@@ -6,7 +6,7 @@ description: "Query Holistics datasets via API and get results as JSON. Use the 
 sidebar_label: "⬇️ Query Holistics Dataset via API"
 ---
 
-We've launched **Query Holistics Dataset from External Tools**, you can now query Holistics datasets (dimensions + metrics) outside of Holistics via API, and get results back as JSON.
+We've launched **Query Holistics Dataset via API**, you can now query Holistics datasets (dimensions + metrics) outside of Holistics via API, and get results back as JSON.
 
 That means the same governed metrics your dashboards use can power notebooks, internal tools, automations, and more.
 
