@@ -80,5 +80,3 @@ Holistics maps the code-name to a Reporting ID internally. If you change dashboa
 Holistics treats this as deleting the old dashboard and creating a new one.
 
 Result: All existing schedules, permissions, and Embed URLs associated with that dashboard will be permanently deleted.
-
-es or specific database roles, these must be audited in each environment to ensure they point to the correct production/dev user groups.
