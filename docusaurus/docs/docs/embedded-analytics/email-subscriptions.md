@@ -1,5 +1,5 @@
 ---
-title: "Email Subscriptions for Embed Users"
+title: "Email subscriptions for embed users"
 sidebar_label: "Email Subscriptions"
 description: "Enable your embed users to schedule and receive dashboard data via email"
 ---
@@ -17,27 +17,32 @@ Email Subscriptions let embed users schedule dashboards to be emailed automatica
 <VideoPlayer src="https://media.holistics.io/0b21de4c-embed-email-subscription.mp4" />
 
 
-## Embed User Experience
+## Functionality
 
 Once you enable Email Subscriptions, your embed users can create and manage their own email schedules directly.
 
-### Creating an Email Subscription
+### Creating an email subscription
 
 Users can subscribe to dashboards and receive reports on a schedule that works for them. They can customize what they receive by choosing the frequency, applying filters, and selecting a format like PNG, PDF, CSV, or Excel.
 
 <VideoPlayer src="https://media.holistics.io/5112101b-edit-email-subscription.mp4" />
 
-### Managing Email Subscriptions
+### Managing email subscriptions
 
 Users can view, edit, pause, or delete their subscriptions from the subscription management panel.
 
 <VideoPlayer src="https://media.holistics.io/5f137edf-manage-email-subscriptions.mp4" />
 
-## How to Set Up Email Subscriptions in Embed Portal
+## Setup instructions
+
+Email subscriptions are only available when you embed using [Embed Portal](/docs/embedded-analytics/embed-portal/).
+
+Setting up Email Subscriptions requires just a few key fields in your embed payload. The essential components are user identity, an email address for delivery, and the appropriate permissions to enable subscription features.
 
 To enable Email Subscriptions, you need to provide [user identity](/docs/embedded-analytics/embed-portal/identity-workspace-settings) and user email, then enable dashboard export and data subscription permissions. See the sample code below for details.
 
-**Full setup (recommended)**
+### Full setup (recommended)
+
 ```javascript
 const embed_payload = {
   // your embed portal information
@@ -74,7 +79,7 @@ const embed_payload = {
 }
 ```
 
-**Minimal setup (required only)**
+### Minimal setup (required only)
 
 ```javascript
 const embed_payload = {
@@ -93,11 +98,11 @@ const embed_payload = {
 
 
 
-## Persisted Embed User Context
+## How Holistics stores embed user context
 
 Email Subscriptions run on a schedule and may execute when an embed user is not actively using your application. To support this, Holistics stores a minimal set of embed user context from your embed payload so subscriptions can execute reliably and with the correct access controls.
 
-### What’s Stored and How It’s Used
+### What's stored and how it's used
 
 When an embed user accesses the embedded iframe, Holistics stores:
 - Identity: `embed_user_id` and `embed_org_id` (if provided). Used to identify the embed user and retrieve the correct stored context.
@@ -107,21 +112,21 @@ When an embed user accesses the embedded iframe, Holistics stores:
 
 When a subscription runs, Holistics uses the latest stored embed user context to generate and deliver the email. Holistics only stores what’s needed to execute embedded queries and subscriptions—no additional user profile data.
 
-### How Users Are Identified
+### How users are identified
 
 Holistics identifies an embed user using `embed_org_id` + `embed_user_id` (see [Identity and Workspace Settings](/docs/embedded-analytics/embed-portal/identity-workspace-settings)).
 
-### How Updates Are Applied
+### How updates are applied
 
 When an embed user accesses the embedded iframe, Holistics updates the stored embed user context from the latest payload—including embed_user_email, user_attributes, permissions, and settings.
 
 As a result, updates in the embed payload take effect starting with **the next scheduled subscription run after that iframe access**.
 
-## Admin Guide: Managing Email Subscriptions
+## Admin: Managing email subscriptions
 
 As an admin, you can view and manage all subscriptions created by your embed users.
 
-### Viewing All Email Subscriptions
+### Viewing all email subscriptions
 
 1. Navigate to **Tools → Embedded Analytics**
 2. Select your embed portal
@@ -129,7 +134,7 @@ As an admin, you can view and manage all subscriptions created by your embed use
 
 From here, admins can see all email subscriptions across your embed users, including their schedules, formats, and delivery status.
 
-### Managing User Subscriptions
+### Managing user subscriptions
 
 Admins have full control over user subscriptions:
 
@@ -137,7 +142,7 @@ Admins have full control over user subscriptions:
 - **Delete**: Permanently remove a subscription
 - **View details**: See subscription configuration and delivery history
 
-## FAQ
+## FAQs
 
 ### What happens if `embed_user_email` changes?
 

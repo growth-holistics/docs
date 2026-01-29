@@ -1496,3 +1496,7 @@ redirects:
     dst: /docs/charts/dynamic-content-blocks/gallery/user-profile
   - src: /docs/canvas-dashboard/dynamic-content-blocks/gallery/control-buttons
     dst: /docs/charts/dynamic-content-blocks/gallery/control-buttons
+
+
+  - src: /docs/embedded-analytics/embed-portal/email-subscriptions
+    dst: /docs/embedded-analytics/email-subscriptions
