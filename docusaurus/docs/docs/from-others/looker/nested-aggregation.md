@@ -59,7 +59,7 @@ Because `SUM` and `MEDIAN` operate on different "grains" of data, SQL requires t
 Standard SQL expresses this through subqueries/CTE:
 
 ```sql
--- For each country, display average revenue per user
+-- For each country, display median revenue per user
 WITH cte AS (
   SELECT
     country,
