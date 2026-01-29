@@ -868,9 +868,9 @@ const sidebars = {
             { type: "doc", id: "docs/embedded-analytics/embed-portal/interactive-embedding", },
             { type: "doc", id: "docs/embedded-analytics/embed-portal/identity-workspace-settings", },
             { type: "doc", id: "docs/embedded-analytics/embed-portal/manage-user-dashboards", },
-            { type: "doc", id: "docs/embedded-analytics/embed-portal/email-subscriptions", },
           ]
         },
+        { type: "doc", id: "docs/embedded-analytics/email-subscriptions", },
         { type: "doc", id: "docs/embedded-analytics/embed-portal/ask-ai", },
         { type: "doc", id: "docs/embedded-analytics/dynamic-data-sources", },
         { type: "doc", id: "docs/embedded-analytics/embed-workers", },
