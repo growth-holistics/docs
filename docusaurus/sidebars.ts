@@ -74,6 +74,7 @@ const sidebars = {
               items: [
                 "docs/from-others/looker/index",
                 { type: "doc", id: "docs/from-others/looker/conceptual-differences" },
+                { type: "doc", id: "docs/from-others/looker/nested-aggregation", label: "Nested Aggregation: Looker vs Holistics" },
                 { type: "doc", id: "docs/from-others/looker/migration-guide", label: "Migration Quickstart" },
                 {
                   type: "category", label: "Migrating Objects",
