@@ -193,6 +193,6 @@ For the end user, this means true self-service: the ability to slice complex, ne
 
 ## Related Resources
 
-- [AQL Overview](/as-code/aql/overview) - Learn more about Analytics Query Language
+- [AQL Overview](/as-code/aql) - Learn more about Analytics Query Language
 - [Nested Aggregation in AQL](/as-code/guides/aql-nested-aggregation) - Detailed guide on nested aggregations
 - [Metrics by Example](/as-code/amql/metrics-by-example) - See more metric definition patterns
