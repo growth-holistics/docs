@@ -63,7 +63,7 @@ Standard SQL expresses this through subqueries/CTE:
 WITH cte AS (
   SELECT
     country,
-    customer_id,
+    user_id,
     SUM(revenue) AS revenue
   FROM orders
   GROUP BY 1,2
@@ -90,11 +90,14 @@ Looker's approach is to **"dimensionalize" the inner measure**. You first turn t
 ```sql
 view: user_order_facts {
   derived_table: {
-    explore_source: orders {
-      column: country {}
-      column: user_id {}
-      column: total_revenue { field: orders.revenue }
-    }
+    sql: 
+      SELECT
+        country,
+        user_id,
+        SUM(revenue) AS revenue
+      FROM orders
+      GROUP BY 1,2
+    ;;
   }
 
   dimension: country { type: string }
@@ -131,7 +134,7 @@ WITH cte AS (
   SELECT
     country,
 -- highlight-next-line
-    customer_id,
+    user_id,
 -- highlight-next-line
     SUM(revenue) AS revenue
 -- highlight-next-line
