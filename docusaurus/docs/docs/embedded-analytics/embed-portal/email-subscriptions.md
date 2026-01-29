@@ -21,10 +21,6 @@ Email Subscriptions let embed users schedule dashboards to be emailed automatica
 
 Once you enable Email Subscriptions, your embed users can create and manage their own email schedules directly.
 
-:::info Demo
-The final UI may differ from what is shown in these videos.
-:::
-
 ### Creating an Email Subscription
 
 Users can subscribe to dashboards and receive reports on a schedule that works for them. They can customize what they receive by choosing the frequency, applying filters, and selecting a format like PNG, PDF, CSV, or Excel.
