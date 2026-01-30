@@ -2,81 +2,65 @@
 title: "Multi-Environment Setup"
 description: "Learn about how to setup multiple environments for your Embedded Analytics"
 ---
+# Holistics Multi-Environment
 
-# Holistics Multi-Environment Setup & Deployment Guide
+## I. Introduction
 
-This document outlines the architecture and operational procedures for managing multiple Holistics environments (e.g., Development, QA, UAT, and Production).
+![Multi-environment setup](https://media.holistics.io/2fce5ce5-multi-environment-dev-1.png)
 
-By adopting a multi-environment setup, organizations can implement a robust Software Development Life Cycle (SDLC) for their analytics, ensuring that changes are tested against isolated data sources before reaching end-users.
+A multi-environment setup for embedded analytics involves using multiple Holistics accounts, each connected to its own isolated data source, analytics code is synchronized across all environments using GitHub or GitLab version control.
 
-## I. High-Level Concept
+**Use Case 1 - Development Pipeline**: Analytics code is developed in a development environment, promoted to UAT for testing, and finally deployed to production for end-users.
 
-In a multi-environment setup, each stage of your deployment process exists as a separate Holistics account (e.g., company-dev.holistics.io, company-prod.holistics.io).
+**Use Case 2 - Regional Compliance**: Maintain data compliance across different regions (e.g., APAC, EU, US) while using identical analytics code across all regions.
 
-### 1. The Core Principles
+By adopting a multi-environment setup, organizations can implement a robust Software Development Life Cycle (SDLC) for their analytics. This ensures that changes are thoroughly tested against isolated data sources before reaching end-users, reducing the risk of errors in production.
 
-- Unified Codebase: All environments connect to the same GitHub repository. Git acts as the single source of truth and the bridge between environments.
 
-- Data Isolation: Each environment connects to its own dedicated data source (e.g., Dev account connects to dev_db, Prod account connects to prod_db).
+## II. High-Level Concept
 
-- Consistency via Naming: By keeping data source names identical across accounts (e.g., both accounts call their connection dw_main), the code remains portable without modification.
+In a multi-environment setup, each stage of your deployment process exists as a separate Holistics account (e.g., `dev-your-company.holistics.io`, `prod-your-company.holistics.io`).
 
-### 2. Environment Mapping Example
+- **Shared Codebase**: All environments connect to the same GitHub/Gitlab repository for code sharing and syncing.
 
-| Environment | URL | Purpose | Data Source |
-|-------------|-----|---------|-------------|
-| QA/DEV | dev.holistics.io | Feature development & Sandboxing | dev_db |
-| UAT | uat.holistics.io | User acceptance testing | uat_db |
-| PROD | prod.holistics.io | Production | prod_db |
+- **Data Isolation**: Each environment connects to its own dedicated data source (e.g., Dev account connects to `dev_db`, Prod account connects to `prod_db`).
 
-## II. Branching Strategy
+- **Consistency via Naming**: By keeping data source names identical across accounts, both accounts call their connection dw_main), the code remains portable without modification.
 
-To maintain stability, we recommend a "Release Branch" workflow:
-- Feature Branches: Analysts create individual branches in the QA/DEV environment for specific tasks (e.g., `feat/mrr-dashboard`).
-- The Release Branch: A dedicated branch (e.g., `release`) used to promote code Production.
-- The Master Branch: Represents the currently "Published" state within a specific environment.
-
-### III. Step-by-Step Implementation Guide
+## III. Implementation Guide
 
 **Step 1: Initial Account Configuration**
-
-For each Holistics environment: Connect GitHub:
-- Go to Settings > Source Control and link the account to your central repository.
+- Log into each Holistics account, connect your Github/Gitlab repository
 - Setup Data Sources: Create data sources using **identical names** across all accounts.
 
-**Step 2: The Development Workflow (In QA/DEV)**
-- Branch: Create a new branch in the Development tab.
-- Build: Write your AML code, create datasets, and build dashboards.
-- Internal Test: Validate that the visualizations work correctly against the Dev data source.
-- Commit & Push: Save your changes to GitHub.
-- Click Publish. This merges your code to master (in Git) and updates the Reporting tab in the Dev environment for final validation.
+<br/>
 
-**Step 3: Promotion to UAT/Production**
+**Step 2: The Development Workflow (In QA/DEV)**
+- Create a new branch in the Development tab e.g. `feature/mrr-dashboard`
+- Develop your AML codes such as models, datasets, dashboards, etc.
+- Commit and Publish
+
+<br/>
+
+**Step 3: Promotion to Production**
 
 Once the dashboard is verified in the Dev environment:
-- Log in to the **Production Environment** (e.g., `prod.holistics.io`).
-- Switch Branch: In the Development tab, switch to the release branch e.g. `release`.
-- Pull Changes: Click **Pull from Production** to bring in the new code committed from the Dev environment.
-- Publish: Click Publish. This updates the Reporting tab in the Production environment.
+- Log in to the **Production Environment** (e.g., `prod-your-company.holistics.io`).
+- Choose a pre-release branch e.g. `pre-release`
+- Pull Changes: Click **Pull from Production** to merge the changes from `master` branch to the `pre-release` branch
+- Finally, publish the changes to production
 
-### IV. Critical Constraints & "Gotchas"
-**1. What Does NOT Sync?**
+## IV. Constraints
+**1. What does NOT sync?**
 
 Only items defined "as-code" in the Development tab (AML files) are synced via Git. The following items must be configured manually in each environment's Reporting tab:
+- **Permissions**: Sharing settings for folders and dashboards.
+- **Schedules**: Email/Slack data deliveries and alerts.
+- **Dashboard Metadata**: Folder structures within the Reporting tab.
 
-Permissions: Sharing settings for folders and dashboards.
+**2. Constraints on naming Rule**
 
-Schedules: Email/Slack data deliveries and alerts.
-
-Dashboard Metadata: Folder structures within the Reporting tab.
-
-Embed Settings: Secret keys and embedded dashboard configurations.
-
-**2. The Naming Golden Rule**
-
-Never rename a dashboard/dataset in the Development (AML) code once it has been published.
-Holistics maps the code-name to a Reporting ID internally. If you change dashboard: old_name to dashboard: new_name:
-
-Holistics treats this as deleting the old dashboard and creating a new one.
-
-Result: All existing schedules, permissions, and Embed URLs associated with that dashboard will be permanently deleted.
+Avoid renaming a dashboard/dataset in the Development (AML) code once it has been published.
+Holistics maps the code-name to a Reporting ID internally. If you change dashboard `old_name` to dashboard `new_name`:
+- Holistics treats this as deleting the old dashboard and creating a new one.
+- Result: All existing schedules, permissions, and Embed URLs associated with that dashboard will be deleted.
