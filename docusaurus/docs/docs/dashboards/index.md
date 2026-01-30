@@ -129,8 +129,8 @@ To convert a Quick Dashboard to a Canvas Dashboard, ensure the following:
 
 - Click the *Update to Canvas Dashboard 4.0* button on your Quick Dashboard.
 - Choose the saving folder in:
-  - [Public workspace](/docs/workspaces#public-workspace): Only able to choose folders that users have *Create & Edit child* OR *Edit* permission.
-  - [Personal workspace](/docs/workspaces#personal-workspace-old-private-workspace): Can save to any folder.
+  - [Public workspace](/docs/workspaces#public-workspace): You can only choose folders where you have *Create & Edit child* or *Edit* permission.
+  - [Personal workspace](/docs/workspaces#personal-workspace-old-private-workspace): You can save to any folder.
 
 <VideoPlayer src="https://media.holistics.io/e4a01cad-final-generate-canvas-dashboard-reporting-docs.mp4" autoplay loop muted />
 
