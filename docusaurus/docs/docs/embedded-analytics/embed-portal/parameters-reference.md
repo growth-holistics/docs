@@ -1,11 +1,34 @@
 ---
 title: "Embed portal parameters reference"
-sidebar_label: "Parameters reference"
+sidebar_label: "Parameters Reference"
 description: "Complete reference for all Embed Portal parameters including JWT payload parameters and URL customization options"
 slug: "/docs/embedded-analytics/embed-portal/parameters-reference"
 ---
 
 This reference covers all parameters for your embed portal. Use them to control access, permissions, and UI behavior.
+
+**How parameters work:**
+
+```
+1. Create payload with parameters          2. Sign payload to create JWT token
+   ┌─────────────────────────┐                              │
+   │ const payload = {       │                              │
+   │   object_name: '...',   │             ┌────────────────▼──────────────┐
+   │   embed_user_id: '...', │────────────▶│ jwt.sign(payload, secret)     │
+   │   settings: { ... },    │             └────────────────┬──────────────┘
+   │   permissions: { ... }  │                              │
+   │ }                       │                              │
+   └─────────────────────────┘                              │
+         Payload params                                     │
+                                                            ▼
+3. Use token in embed URL                       eyJ0eXAiOiJKV1QiLCJhbGc...
+   ┌────────────────────────────────────────────────────────────────────────────┐
+   │ https://holistics.io/embed/abc123?_token=eyJ0eXA...&left_panel_state=expanded │
+   │                                           └────┬────┘ └──────────┬──────────┘ │
+   │                                        Payload params         URL params      │
+   │                                        (JWT signed)         (query string)    │
+   └────────────────────────────────────────────────────────────────────────────┘
+```
 
 Embed Portal supports two types of parameters:
 
