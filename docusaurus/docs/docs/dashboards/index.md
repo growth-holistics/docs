@@ -123,12 +123,16 @@ However, we will provide customers with at least **six-month advance notice** be
 To convert a Quick Dashboard to a Canvas Dashboard, ensure the following:
 
 - You are on Holistics version 4.0.
-- You have an **Admin** or **Analyst role**.
+- You have an **Admin**, **Analyst**, or **Explorer** role.
 
+**How to generate**:
 
-**How to generate**: Click “Generate Canvas Dashboard” button on your Quick Dashboard, and confirm. 
+- Click the *Update to Canvas Dashboard 4.0* button on your Quick Dashboard.
+- Choose the saving folder in:
+  - [Public workspace](/docs/workspaces#public-workspace): Only able to choose folders that users have *Create & Edit child* OR *Edit* permission.
+  - [Personal workspace](/docs/workspaces#personal-workspace-old-private-workspace): Can save to any folder.
 
-<VideoPlayer src="https://media.holistics.io/038494e7-generate-canvas-dashboard-from-quick-dashboard.mp4" autoplay loop muted />
+<VideoPlayer src="https://media.holistics.io/e4a01cad-final-generate-canvas-dashboard-reporting-docs.mp4" autoplay loop muted />
 
 :::note
 - This process **doesn't affect your original Quick Dashboard**. You'll have two separate dashboards: the original Quick Dashboard and the newly created Canvas Dashboard.
