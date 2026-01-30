@@ -1,6 +1,6 @@
 ---
-title: "Embed Portal Parameters Reference"
-sidebar_label: "Parameters Reference"
+title: "Embed portal parameters reference"
+sidebar_label: "Parameters reference"
 description: "Complete reference for all Embed Portal parameters including JWT payload parameters and URL customization options"
 slug: "/docs/embedded-analytics/embed-portal/parameters-reference"
 ---
@@ -15,11 +15,15 @@ Embed Portal supports two types of parameters:
 | **Purpose** | Security, permissions, data access | UI, navigation, display preferences |
 | **User modifiable** | No | Yes |
 
-## Payload Parameters (JWT-Signed)
+## Payload parameters (JWT-signed)
 
-These parameters are included in your JWT token and control security-sensitive aspects like identity, permissions, and data access.
+Payload parameters let you create personalized, secure analytics experiences for each user. These parameters are included in your JWT token and control security-sensitive aspects like identity, permissions, and data access.
 
-### Basic Configuration
+Since these are cryptographically signed, users can't modify them—making them perfect for security-critical settings like data access and permissions.
+
+### Basic configuration
+
+Every embed session needs these parameters to identify which portal to load and ensure tokens expire for security.
 
 | Parameter | Type | Description | Required |
 |-----------|------|-------------|----------|
@@ -27,7 +31,19 @@ These parameters are included in your JWT token and control security-sensitive a
 | `object_type` | string | Must be `'EmbedPortal'` | Yes |
 | `exp` | number | [Token expiration](/docs/embedded-analytics/security#token-expiration) time as Unix timestamp (e.g., `1769502969`). Token becomes invalid after this time. | Recommended |
 
-### User Identity
+**Example:**
+
+```javascript
+const payload = {
+  object_name: 'customer_analytics',
+  object_type: 'EmbedPortal',
+  exp: Math.floor(Date.now() / 1000) + 3600,  // Expires in 1 hour
+};
+```
+
+### User identity
+
+These parameters identify who's viewing the portal and enable personalized features like saving dashboards, email subscriptions, and organization workspaces.
 
 | Parameter | Type | Description | Required |
 |-----------|------|-------------|----------|
@@ -35,13 +51,41 @@ These parameters are included in your JWT token and control security-sensitive a
 | `embed_org_id` | string | Unique identifier for the user's organization. See [Identity & Workspace Settings](/docs/embedded-analytics/embed-portal/identity-workspace-settings). | For org workspaces |
 | `embed_user_email` | string | User's email address for [email subscriptions](/docs/embedded-analytics/embed-portal/email-subscriptions) | Required for email subscriptions |
 
-### Data Access
+**Example:**
+
+```javascript
+const payload = {
+  // ... basic configuration
+  embed_user_id: 'user_123',
+  embed_org_id: 'org_456',
+  embed_user_email: 'user@example.com',
+};
+```
+
+### Data access
+
+Control which data each user can see by passing attributes that filter queries at the row level. This ensures users only access data they're authorized to view.
 
 | Parameter | Type | Description | Required |
 |-----------|------|-------------|----------|
 | `user_attributes` | object | Key-value pairs to control data access via [row-level permissions](/docs/embedded-analytics/embed-portal/permission-settings). Values must be arrays (e.g., `region: ['US']`). <br/>Also serves as [Ask AI context](/docs/ai/context/organization-level) for [Embeddable Ask AI](/docs/embedded-analytics/embed-portal/ask-ai). | If using row-level permissions or Ask AI |
 
+**Example:**
+
+```javascript
+const payload = {
+  // ... basic configuration and user identity
+  user_attributes: {
+    region: ['US', 'EU'],
+    company_id: [123],
+    department: ['Sales', 'Marketing'],
+  },
+};
+```
+
 ### Settings
+
+Configure feature availability and default behaviors for the embedded portal. These settings control what users can do with the data and how it's displayed.
 
 | Parameter | Type | Description | Default |
 |-----------|------|-------------|---------|
@@ -52,14 +96,46 @@ These parameters are included in your JWT token and control security-sensitive a
 | `settings.default_timezone` | string | Timezone for data display (e.g., `"UTC"`, `"America/New_York"`) | Workspace default |
 | `settings.allow_dashboard_timezone_change` | boolean | Allow users to change the current dashboard's timezone | `true` |
 
+**Example:**
+
+```javascript
+const payload = {
+  // ... basic configuration and user identity
+  settings: {
+    default_timezone: 'America/New_York',
+    ai: { enabled: true },
+    allow_dashboard_export: true,
+    allow_raw_data_export: false,
+    allow_data_subscribe: true,
+    allow_dashboard_timezone_change: true,
+  },
+};
+```
+
 ### Permissions
+
+Define what users can create and modify within workspaces. These permissions determine whether users can save their own dashboards or collaborate with their team.
 
 | Parameter | Type | Description | Default |
 |-----------|------|-------------|---------|
 | `permissions.enable_personal_workspace` | boolean | Allow user to save dashboards to [personal workspace](/docs/embedded-analytics/embed-portal/identity-workspace-settings#personal-workspace) | `false` |
 | `permissions.org_workspace_role` | string | User's role in [organization workspace](/docs/embedded-analytics/embed-portal/identity-workspace-settings#organization-workspace): `'no_access'`, `'viewer'`, `'editor'` | `'no_access'` |
 
-### Full Payload Example
+**Example:**
+
+```javascript
+const payload = {
+  // ... basic configuration and user identity
+  permissions: {
+    enable_personal_workspace: true,
+    org_workspace_role: 'editor',  // Options: 'no_access', 'viewer', 'editor'
+  },
+};
+```
+
+### Full payload example
+
+Here's a complete example combining all parameter types together:
 
 ```javascript
 const embed_payload = {
@@ -102,11 +178,18 @@ const embed_secret = 'YOUR_EMBED_SECRET'; // Replace with your actual secret fro
 const token = jwt.sign(embed_payload, embed_secret, { algorithm: 'HS256' });
 ```
 
-## URL Parameters (Not Signed)
+## URL parameters (not signed)
 
-These parameters customize the portal experience through the embed URL. They don't affect security or data access, so they don't require JWT protection.
+URL parameters give you flexibility to customize the user interface without regenerating JWT tokens. Use them to control UI elements like navigation panel state, deep-link to specific dashboards, or adjust display preferences.
 
-### URL Structure
+Since they don't affect security or data access, users can safely modify these parameters by changing the URL—perfect for features like bookmarking specific views or sharing links to particular dashboards.
+
+
+### URL structure
+
+Understanding the URL structure helps you control where users land and how the portal behaves when it opens.
+
+
 
 ```
 https://holistics.io/embed/{embed_key_id}/{initial_object}?_token={token}&{query_params}
@@ -117,11 +200,13 @@ https://holistics.io/embed/{embed_key_id}/{initial_object}?_token={token}&{query
 | Component | Description |
 |-----------|-------------|
 | `{initial_object}` | Optional path to control which page opens first |
-| `{query_params}` | Optional query parameters for UI customization (see [Query Parameters](#query-parameters)) |
+| `{query_params}` | Optional query parameters for UI customization (see [Query parameters](#query-parameters)) |
 
-### Initial Object (URL Path)
+### Initial object (URL path)
 
-Control which page loads when the portal opens. Useful for deep-linking users to specific content.
+Deep-link users directly to the content they need—whether it's a specific dashboard, dataset, or the Ask AI page. This lets you create targeted links from emails, notifications, or your application's navigation.
+
+
 
 **Supported paths:**
 - `/objects/<object_name>` – Open specific dashboard or dataset
@@ -137,13 +222,17 @@ Control which page loads when the portal opens. Useful for deep-linking users to
 2. `initial_object` in embed definition
 3. First object in `objects` list
 
-### Query Parameters
+### Query parameters
+
+Fine-tune the portal's UI behavior with query parameters appended to your embed URL.
 
 | Parameter | Values | Default | Description |
 |-----------|--------|---------|-------------|
 | `left_panel_state` | `expanded`, `collapsed` | `collapsed` | Controls the left navigation panel's expand/collapse state |
 
-### URL Examples
+### URL examples
+
+Here are common scenarios showing how to combine URL paths and query parameters:
 
 | Use case | URL |
 |----------|-----|
@@ -152,7 +241,7 @@ Control which page loads when the portal opens. Useful for deep-linking users to
 | Open Ask AI page | holistics.io/embed/abc123<strong>/ai</strong>?_token=... |
 | Expanded navigation panel | holistics.io/embed/abc123?_token=...&<strong>left_panel_state=expanded</strong> |
 
-## Related Documentation
+## Related documentation
 
 - [Getting Started](/docs/embedded-analytics/embed-portal/getting-started) - Basic setup and integration
 - [Row-level Permission](/docs/embedded-analytics/embed-portal/permission-settings) - Configure data access
