@@ -873,6 +873,7 @@ const sidebars = {
         { type: "doc", id: "docs/embedded-analytics/email-subscriptions", },
         { type: "doc", id: "docs/embedded-analytics/embed-portal/ask-ai", },
         { type: "doc", id: "docs/embedded-analytics/dynamic-data-sources", },
+        { type: "doc", id: "docs/embedded-analytics/multi-environment", },
         { type: "doc", id: "docs/embedded-analytics/embed-workers", },
         { type: "doc", id: "docs/embedded-analytics/security", label: "Security", },
         { type: "doc", id: "docs/embedded-analytics/faqs", },
