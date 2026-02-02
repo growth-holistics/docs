@@ -1,6 +1,6 @@
 ---
 slug: 2026-02-02-generate-canvas-dashboard-directly-in-reporting
-title: "🖥️ Generate Canvas Dashboard directly in Reporting"
+title: "🖥️ Generate Canvas Dashboard Directly in Reporting"
 description: "Convert Quick dashboards to Canvas dashboards without leaving Reporting."
 date: 2026-02-02
 ---
