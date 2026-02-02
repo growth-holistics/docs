@@ -16,7 +16,7 @@ Managing analytics across development, testing, and production—or across diffe
 **Use case 2 - Regional compliance**: Keep data isolated across regions (e.g., APAC, EU, US)
   while using identical analytics code everywhere.
 
-![Multi-environment setup](https://media.holistics.io/2fce5ce5-multi-environment-dev-1.png)
+![Multi-environment setup](https://media.holistics.io/42a0c98e-embed-multi-env.jpg)
 
 
 ## High-level concept
