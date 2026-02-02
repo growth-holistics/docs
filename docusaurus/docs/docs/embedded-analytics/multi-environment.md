@@ -1,5 +1,5 @@
 ---
-title: "Multi-environment setup"
+title: "Multi-environment"
 description: "Learn about how to setup multiple environments for your Embedded Analytics"
 ---
 

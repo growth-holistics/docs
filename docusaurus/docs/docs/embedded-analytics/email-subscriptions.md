@@ -12,7 +12,7 @@ If you'd like early access, contact [support@holistics.io](mailto:support@holist
 
 ## Introduction
 
-Email Subscriptions let embed users schedule dashboards to be emailed automatically, so they can stay up to date without logging into your app.
+Email subscriptions **let embed users schedule dashboards to be emailed to themselves regularly**, so they can stay up to date without logging into your app.
 
 <VideoPlayer src="https://media.holistics.io/0b21de4c-embed-email-subscription.mp4" />
 

@@ -1,23 +1,23 @@
 ---
-title: "Ask AI for Embedded Analytics"
-sidebar_label: "Embeddable Ask AI"
+title: "AI assistant in embedding"
+sidebar_label: "Ask AI"
 description: "Enable your embed users to explore data and get insights using natural language with Ask AI"
 ---
 
 ## Introduction
 
-Ask AI brings conversational analytics to your embedded application. Your embed users can ask questions in natural language to explore data, get insights, and dig deeper into charts.
+Ask AI brings **conversational analytics to your embedded application**. Your embed users can ask questions in natural language to explore data, get insights, and dig deeper into charts.
 
 <VideoPlayer src="https://media.holistics.io/5f2c8c77-ask-ai-embedded-analytics.mp4" />
 
 
-## How to Set Up Ask AI in Embed Portal
+## Setting up
 
-To use embeddable Ask AI , make sure you enabled:
+Ask AI is only available when you use [Embed Portal](./embed-portal/index.md) method. To use embeddable Ask AI , make sure you enabled:
 - [AI](/docs/ai#getting-started): Powers the natural language query capabilities.
 - [Embed Portal](https://form.jotform.com/230511857392457/prefill/684bfbbc30393001e0ede1234b54): The embedding framework to integrate Ask AI into your application.
 
-### Enable Ask AI in Embed Portal
+### Enable Ask AI
 
 To enable AI features for your embed users, set `settings.ai.enabled` parameters to true in your embed payload:
 
@@ -37,11 +37,11 @@ const embed_payload = {
 }
 ```
 
-### Configure Data Access & Permissions
+### Configure data access & permissions
 
 Ask AI can only query and return data the current embed user is permitted to see. It automatically enforces your Embed Portal's data permissions.
 
-#### Dataset Access
+#### Dataset access
 
 Ask AI can query only [datasets included in your Embed Portal](/docs/embedded-analytics/embed-portal/getting-started#choosing-what-to-embed). If a dataset isn't added to the portal, Ask AI won't be able to use it.
 
@@ -61,12 +61,12 @@ EmbedPortal sales_portal {
 Include at least one dataset in your Embed Portal, otherwise Ask AI won't be able to answer questions.
 :::
 
-#### Row-Level Permissions (RLP)
+#### Row-level permissions (RLP)
 
 Ask AI runs every query as the current embed user, so [Row-level Permissions](/docs/embedded-analytics/embed-portal/permission-settings) are applied automatically. Users only see rows they're permitted to access.
 
 
-### Set Ask AI as the Default Page (Optional)
+### Set Ask AI as the default page (optional)
 
 You can configure the embed portal to open directly to the Ask AI interface. There are two ways to do this:
 
@@ -96,7 +96,7 @@ https://secure.holistics.io/embed/<embed_key_id>/ai?_token=<generated_token>
 
 This option can override the initial object defined in your embed definition, allowing you to dynamically control which page users land on.
 
-## Learn More
+## Learn more
 
 For more information about the underlying AI capabilities, see:
 - [Holistics AI Overview](/docs/ai)

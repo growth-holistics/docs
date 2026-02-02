@@ -1500,3 +1500,5 @@ redirects:
 
   - src: /docs/embedded-analytics/embed-portal/email-subscriptions
     dst: /docs/embedded-analytics/email-subscriptions
+  - src: /docs/embedded-analytics/embed-portal/ask-ai
+    dst: /docs/embedded-analytics/ask-ai
