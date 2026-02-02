@@ -23,4 +23,4 @@ We're excited to share our new feature: **Generate Canvas Dashboard directly in 
 
 ## 📚 Documentation
 
-Learn how to convert your dashboard to the latest version: [here](https://docs.holistics.io/docs/dashboards#4-how-to-generate-a-canvas-dashboard-from-a-quick-dashboard).
+Learn how to convert your dashboard to the latest version: [here](/docs/dashboards#4-how-to-generate-a-canvas-dashboard-from-a-quick-dashboard).
