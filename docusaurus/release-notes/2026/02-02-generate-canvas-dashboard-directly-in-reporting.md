@@ -9,7 +9,7 @@ date: 2026-02-02
 
 We're excited to share our new feature: **Generate Canvas Dashboard directly in Reporting**.
 
-## ☔ Why We Built This
+## ☔ Why we built this
 
 1. **Can't generate Canvas dashboard from Quick dashboard in Reporting:** Previously, converting a dashboard from version 3.0 → version 4.0 **always** navigated users to Development (even when “Edit on Reporting” was turned on), which:
    - **Disrupts the editing workflow** when users expect to continue their work in Reporting but are redirected to Development instead.
