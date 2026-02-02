@@ -35,7 +35,7 @@ Embed Portal supports two types of parameters:
 |  | [**Payload parameters**](#payload-parameters-jwt-signed) | [**URL parameters**](#url-parameters-not-signed) |
 |--|----------------------------------------------------------|--------------------------------------------------|
 | **Location** | [Signed JWT token](/docs/embedded-analytics/security#secret-key) | Appended to embed URL |
-| **Purpose** | Security, permissions, data access | UI, navigation, display preferences |
+| **Purpose** | Security, permissions, data access (e.g., enable/disable raw data export, set row-level data permissions) | UI, navigation, display preferences (e.g., expand/collapse navigation panel, deep-link to specific dashboard) |
 | **User modifiable** | No | Yes |
 
 ## Payload parameters (JWT-signed)
