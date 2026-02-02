@@ -16,7 +16,7 @@ We're excited to share our new feature: **Generate Canvas Dashboard directly in 
    - **Restricts Explorers from converting Quick dashboards into Canvas dashboards**, including those in their personal workspace.
 2. **Can't select the destination folder to save the generated Canvas dashboard:** All dashboards created from Development are automatically placed in the public root folder.
 
-## ⭐ What's New
+## ⭐ What's new
 
 - **Generate directly in Reporting:** Convert Quick Dashboards to Canvas in Reporting without navigating to Development (when Dashboard Editing on Reporting = ON).
 - **Explorer self-serve migration:** Explorers can now generate Canvas dashboards, including from their **Personal workspace**.
