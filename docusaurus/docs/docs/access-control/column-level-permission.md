@@ -123,13 +123,12 @@ The approach above works well for Viewers, but **[Explorers (who get shared the 
 
 ### High-level Approach
 
-The key idea is to **completely remove the sensitive column from the model** so that Explorers cannot access it, even with ad-hoc dimensions. We achieve this using a [Query Model](/docs/query-models) with [AML If-else expression](/as-code/aml/if-else) and [string interpolation](/as-code/aml/string-interpolation).
+The key idea is to make the dimension's SQL definition dynamic based on user attributes. We achieve this using [AML If-else expression](/as-code/aml/if-else) and [string interpolation](/as-code/aml/string-interpolation) directly in a [Table Model](/docs/table-models).
 
 Here's how it works:
 
-1. **Create a Query Model** that queries the original table but explicitly excludes the sensitive column from the `SELECT` statement
-2. **Use an AML expression** to check the user's PII access and return either the real column name or a redacted string literal
-3. **Inject this expression** into the Query Model's SQL via string interpolation
+1. **Use an AML expression** to check the user's PII access and return either the actual column reference or a redacted string literal
+2. **Inject this expression** into the dimension's SQL definition via string interpolation
 
 ### Implementation
 
@@ -137,51 +136,9 @@ Here's how it works:
 This section assumes you have already set up the `pii_access` user attribute and user groups as described in [Step 1](#step-user_attribute) and [Step 2](#step-user-group) above.
 :::
 
-#### 1. Create a Query Model that excludes the raw PII column
+#### 1. Define the PII logic using an AML expression
 
-Instead of selecting all columns from your source table, explicitly list only the non-sensitive columns. Do not include the original `email` column, we'll add a safe, computed version later.
-
-```aml title="pii_users.model.aml"
-Model pii_users {
-
-  ...
-
-  dimension id {
-    label: 'Id'
-    type: 'number'
-    definition: @sql {{ #SOURCE.id }};;
-  }
-
-  dimension first_name {
-    label: 'First Name'
-    type: 'text'
-    definition: @sql {{ #SOURCE.first_name }};;
-  }
-
-  dimension last_name {
-    label: 'Last Name'
-    type: 'text'
-    definition: @sql {{ #SOURCE.last_name }};;
-  }
-
-  // Other non-sensitive dimensions...
-
-  //highlight-start
-  query: @sql
-    select
-      id, sign_up_at, first_name, last_name, birth_date, gender, city_id
-    from ecommerce.users
-  ;;
-  //highlight-end
-
-}
-```
-
-Notice that `email` is not in the `SELECT` statement.
-
-#### 2. Define the PII logic using an AML expression
-
-Create a constant that checks the user's `pii_access` attribute and returns either the real column name or a redacted string literal.
+Create a constant that checks the user's `pii_access` attribute and returns either a redacted string literal or the actual column reference.
 
 ```aml title="pii_users.model.aml"
 //highlight-start
@@ -189,32 +146,31 @@ const pii =
   if (H.current_user.pii_access != 1) {
     '\'(redacted)\''
   } else {
-    'email'
+    '{{ #SOURCE.email }}'
   }
 //highlight-end
-
-Model pii_users {
-  ...
-}
-
 ```
 
-- If the user **doesn't have** PII access, the expression injects a string literal `'(redacted)'`
-- If the user **has** access, it injects the real column name `email`
+- If the user **doesn't have** PII access, the expression returns a string literal `'(redacted)'`
+- If the user **has** access, it returns `{{ #SOURCE.email }}` which references the actual column
 
-#### 3. Add the safe email into the Query Model via interpolation
+#### 2. Use the expression in the Table Model dimension
 
-Inject the `pii` expression into the Query Model's SQL and alias it as `email`.
+Apply the constant directly in the dimension's SQL definition using string interpolation.
 
 ```aml title="pii_users.model.aml"
 const pii =
   if (H.current_user.pii_access != 1) {
     '\'(redacted)\''
   } else {
-    'email'
+    '{{ #SOURCE.email }}'
   }
 
 Model pii_users {
+  type: 'table'
+  label: 'Users'
+  description: ''
+  data_source_name: 'demodb'
 
   dimension id {
     label: 'Id'
@@ -226,25 +182,19 @@ Model pii_users {
   dimension email {
     label: 'Email'
     type: 'text'
-    definition: @sql {{ #SOURCE.email }};;
+    definition: @sql ${pii};;
   }
   //highlight-end
 
   // Other dimensions...
 
-  query: @sql
-    select
-      id, sign_up_at, first_name, last_name, birth_date, gender, city_id,
-      //highlight-next-line
-      ${pii} as email
-    from ecommerce.users
-  ;;
-
+  table_name: 'ecommerce.users'
 }
 ```
 
 This way:
 
-- The original `users.email` never appears in the model's base `SELECT`
-- The only `email` field that exists in `pii_users` is the safe one we created
-- Explorers cannot access or reference the raw column, even with ad-hoc dimensions, because it isn't part of the model
+- The dimension's SQL definition is dynamically generated based on the user's `pii_access` attribute
+- For users without PII access, the SQL resolves to just `'(redacted)'`
+- For users with PII access, the SQL resolves to `{{ #SOURCE.email }}` which fetches the actual column value
+- Explorers cannot bypass this because the dimension definition itself is evaluated at query time based on user attributes
