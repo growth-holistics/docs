@@ -11,7 +11,7 @@ This feature is available in Beta. Let us know via this **[Beta Request form](ht
 
 Dynamic Content Blocks let you build **custom, data-driven content** using Markdown, HTML, and CSS that **automatically updates with live data** from your models.
 
-<img src="https://media.holistics.io/f47db0ab-dynamic-content-hero.png" alt="Dynamic Content Block overview" />
+<img src="https://media.holistics.io/254a65e8-dynamic-content-hero-official.png" alt="Dynamic Content Block overview" />
 
 ## Why Use Dynamic Content Blocks?
 
