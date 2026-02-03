@@ -864,6 +864,7 @@ const sidebars = {
           items: [
             { type: "doc", id: "docs/embedded-analytics/embed-portal/index", },
             { type: "doc", id: "docs/embedded-analytics/embed-portal/getting-started", },
+            { type: "doc", id: "docs/embedded-analytics/embed-portal/parameters-reference", },
             { type: "doc", id: "docs/embedded-analytics/embed-portal/permission-settings", },
             { type: "doc", id: "docs/embedded-analytics/embed-portal/interactive-embedding", },
             { type: "doc", id: "docs/embedded-analytics/embed-portal/identity-workspace-settings", },
