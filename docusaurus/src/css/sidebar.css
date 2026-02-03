@@ -1,14 +1,15 @@
 .menu li.theme-doc-sidebar-item-category-level-1 {
   margin-top: 24px; 
 }
+
 .menu li.theme-doc-sidebar-item-category-level-1:first-child {
   margin-top: 12px;
 }
 
 .menu li.theme-doc-sidebar-item-category-level-1 > div > a.menu__link {
-  font-weight: 800;
-  font-size: 15px;
-  color: var(--ifm-menu-color) !important;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-gray-900);
+  padding-inline: 0;
 }
 
 .menu li.theme-doc-sidebar-item-category-level-1 > div.menu__list-item-collapsible {
@@ -16,7 +17,7 @@
 }
 
 nav.menu {
-  padding: 0.5rem;
+  padding-inline: var(--ifm-navbar-padding-horizontal);
 }
 
 .menu__list .menu__list {
@@ -26,45 +27,44 @@ nav.menu {
 
 .menu {
   scroll-padding-bottom: 20%;
+  font-weight: var(--font-weight-regular);
 }
 
-.menu__link {
-  font-size: 90%;
-  line-height: 16px;
-  padding: var(--ifm-menu-link-padding-vertical);
+.menu__link {  
+  --ifm-menu-link-padding-horizontal: .5rem;
+  font-size: .875rem;
+  line-height: 1.25rem;
+  border-radius: 6px;
 }
 
 a.menu__link {
   transition: none !important;
-  -webkit-transition: none !important;
-  -moz-transition: none !important;
-  -o-transition: none !important;
-  transition-property: none !important;
-  -webkit-transition-property: none !important;
-  -moz-transition-property: none !important;
-  -o-transition-property: none !important;
-}
-
-.menu__link:active, .menu__link--active:not(.menu__link--sublist) {
-  font-weight: 600;
-  color: var(--ifm-color-primary);
 }
 
 .menu__link:hover {
   background: var(--ifm-menu-color-background-hover);
 }
 
-.menu__link--sublist {
-  font-weight: normal;
-}
-
-.menu__link--sublist[tabindex='0'] {
-  font-weight: 400;
-}
 .menu__link--sublist[tabindex='0'].menu__link--active {
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .menu__link--sublist:after {
   background-size: 1rem;
+}
+
+[data-theme="light"] .menu__link {
+  --ifm-menu-color: var(--color-gray-700);
+}
+[data-theme="dark"] aside.docSidebarContainer_0YBq {
+  background: transparent;
+}
+
+.menu__link--active:not(.menu__link--sublist) {
+  font-weight: var(--font-weight-semibold);
+}
+
+html[data-theme="dark"] .menu__link:hover {
+  color: var(--ifm-color-primary);
+  background: transparent;
 }

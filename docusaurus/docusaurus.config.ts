@@ -117,11 +117,11 @@ const config: Config = {
       searchParameters: {},
     },
     navbar: {
-      title: 'Holistics',
       logo: {
         alt: 'Holistics',
         href: 'https://holistics.io',
-        src: 'img/logo.png',
+        src: 'img/logo.svg',
+        srcDark: 'img/logo-dark.svg',
       },
       items: [
         {

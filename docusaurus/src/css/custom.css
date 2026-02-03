@@ -4,13 +4,15 @@
  * bundles Infima by default. Infima is a CSS framework designed to
  * work well for content-centric websites.
  */
-
-@import url('https://fonts.googleapis.com/css2?family=Inter&display=swap');
-@import url("https://fonts.googleapis.com/icon?family=Material+Icons");
+@import url('./variables.css');
+@import url('./typography.css');
+@import url('https://rsms.me/inter/inter.css');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
 
 /* You can override the default Infima variables here. */
 :root {
-  --ifm-color-primary: #009f6f;
+  --ifm-color-primary: var(--color-green-600);
   --ifm-color-primary-dark: rgb(33, 175, 144);
   --ifm-color-primary-darker: rgb(31, 165, 136);
   --ifm-color-primary-darkest: rgb(26, 136, 112);
@@ -27,12 +29,17 @@
   --ifm-list-item-margin: .5rem;
 
   --ifm-link-color: #009f6f;
-  /* --ifm-link-color: #4a69c7; */
   --ifm-menu-color-active: #009f6f;
-  --ifm-navbar-link-hover-color: #009f6f;
+
+  --ifm-navbar-link-color: var(--color-gray-700);
+  --ifm-navbar-link-hover-color: var(--color-gray-900);
+  --ifm-navbar-link-active-color: var(--color-green-600);
+  --ifm-navbar-item-padding-vertical: .5rem;
+
+
   --ifm-breadcrumb-item-background-active: rgba(0, 0, 0, 0.05);
 
-  --ifm-font-family-base: 'Inter', sans-serif;
+  --ifm-font-family-base: 'InterVariable', sans-serif;
   --ifm-color-info: #4162c6;
   --ifm-alert-background-color: #23b0c7;
   --ifm-alert-border-color: #23b0c7;
@@ -41,6 +48,11 @@
 
   --ifm-line-height-base: 1.5;
   --ifm-heading-line-height: 1.25;
+  --ifm-heading-font-weight: var(--font-weight-semibold);
+  --ifm-font-weight-normal: var(--font-weight-regular);
+  --ifm-font-weight-semibold: var(--font-weight-semibold);
+  --ifm-font-weight-bold: var(--font-weight-semibold);
+  --ifm-font-family-monospace: 'JetBrains Mono', monospace;
 }
 
 /* Code block tab size configuration */
@@ -64,6 +76,13 @@ pre code,
   padding: 0 var(--ifm-pre-padding);
 }
 
+.navbar__items {
+  gap: 8px;
+}
+
+.navbar__brand {
+  margin-right: 0;
+}
 
 @media (max-width: 1170px) {
   .navbar__item {
@@ -93,7 +112,7 @@ pre code,
 .table-of-contents:before {
   content: "On this page";
   margin-left: 8px;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
   color: var(--docsearch-muted-color);
 }
@@ -145,7 +164,7 @@ pre code,
 .markdown h6:not(:first-child) {
   margin-top: 48px;
   margin-bottom: 16px;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   line-height: 1.25;
   scroll-margin-top: 70px;
 }
@@ -188,35 +207,28 @@ html[data-theme="light"] .feedback-form {
   background: #fbfbfb;
 }
 
-html[data-theme="light"] .menu__link {
-  --ifm-menu-color: #0f1012;
-}
-
-html[data-theme="dark"] aside.docSidebarContainer_0YBq {
-  background: transparent;
-}
-
-html[data-theme="dark"] .menu__link:active, html[data-theme="dark"] .menu__link--active:not(.menu__link--sublist) {
-  font-weight: 600;
-  color: var(--ifm-color-primary);
-  background: transparent;
-}
-
-html[data-theme="dark"] .menu__link:hover {
-  color: var(--ifm-color-primary);
-  background: transparent;
-}
-
 html[data-theme="dark"] .feedback-form {
   background: transparent;
 }
 
 .navbar__link {
-  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1;
+  font-weight: var(--font-weight-semibold);
+  background-color: transparent;
+  border-radius: 6px;
+}
+
+.navbar__link:hover {
+  background-color: var(--color-gray-200);
+}
+
+.navbar__link--active, .navbar__link--active:hover {
+  background-color: var(--color-green-50);
+  color: var(--color-green-600)
 }
 
 .navbar__inner {
-  max-width: 1440px;
   margin: 0 auto;
 }
 
@@ -249,10 +261,6 @@ div.docItemContainer_node_modules-\@docusaurus-theme-classic-lib-next-theme-DocI
 .docMainContainer_r8cw,
 .docMainContainer_node_modules-\@docusaurus-theme-classic-lib-next-theme-DocPage-styles-module {
   padding-right: calc((100% - 1480px) / 2);
-}
-
-.menu {
-  font-weight: var(--ifm-font-weight-normal);
 }
 
 /* Redocusaurus restyling */
@@ -298,7 +306,7 @@ div.docItemContainer_node_modules-\@docusaurus-theme-classic-lib-next-theme-DocI
 .redocusaurus h4,
 .redocusaurus h5,
 .redocusaurus h6 {
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   line-height: 1.25;
   scroll-margin-top: 70px;
 }
@@ -325,7 +333,8 @@ img {
 }
 
 .navbar__logo img {
-  border: none
+  border: none;
+  height: 28px;
 }
 
 .feature_gap_table{
@@ -371,19 +380,8 @@ article img {
   Responsive for sidebar: 1480px = navbar width; 300px = sidebar width => use to calculate padding for content
 */
 aside.theme-doc-sidebar-container {
-  /* background: #f5f7f9; */
-  width: calc((100% - 1480px) / 2 + 300px);
-  padding-left: calc((100% - 1480px) / 2);
-}
-
-
-@media (max-width: 1480px) {
-  aside.theme-doc-sidebar-container {
-    min-width: 300px;
-  }
-  details {
-    max-width: 100%
-  }
+  --doc-sidebar-width: 320px;
+  border-right: none;
 }
 
 /* for dark theme */
@@ -393,10 +391,6 @@ html[data-theme="dark"] aside.theme-doc-sidebar-container {
 
 details {
   width: 100%;
-}
-main {
-  /* padding-left: 12px; */
-  padding-right: calc((100% - 1480px) / 2);
 }
 
 @media (max-width: 992px) {
@@ -412,7 +406,7 @@ h5 {
   margin-bottom: 1.67em;
   margin-left: 0;
   margin-right: 0;
-  font-weight: bold;
+  font-weight: var(--font-weight-semibold);
   font-size: large;
 }
 
@@ -423,7 +417,7 @@ h4 {
   margin-bottom: 1.67em;
   margin-left: 0;
   margin-right: 0;
-  font-weight: bold;
+  font-weight: var(--font-weight-semibold);
   font-size: large;
 }
 
@@ -528,7 +522,7 @@ pre {
 }
 
 .comparison-table th {
-  font-weight: bold;
+  font-weight: var(--font-weight-semibold);
 }
 
 html[data-theme="light"] {
@@ -566,7 +560,7 @@ div.table-condensed + table td {
 }
 
 div.table-condensed + table thead tr th {
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 /* Custom CSS for AQL Cheatsheet
