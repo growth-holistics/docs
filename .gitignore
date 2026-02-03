@@ -31,3 +31,5 @@ yarn-error.log*
 
 temp_docs/
 *.local.md
+.yarn/
+.yarnrc.yml
