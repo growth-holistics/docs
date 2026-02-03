@@ -74,6 +74,7 @@ const sidebars = {
               items: [
                 "docs/from-others/looker/index",
                 { type: "doc", id: "docs/from-others/looker/conceptual-differences" },
+                { type: "doc", id: "docs/from-others/looker/nested-aggregation", label: "Nested Aggregation: Looker vs Holistics" },
                 { type: "doc", id: "docs/from-others/looker/migration-guide", label: "Migration Quickstart" },
                 {
                   type: "category", label: "Migrating Objects",
@@ -400,7 +401,7 @@ const sidebars = {
             },
             "docs/actions",
             { type: "doc", id: "docs/data-format" },
-            { type: "doc", id: "docs/data-exploration/query-dataset", label: "Query Dataset from External Tools" },
+            { type: "doc", id: "docs/data-exploration/query-dataset", label: "Query Dataset via API" },
           ],
         },
         {
@@ -868,11 +869,12 @@ const sidebars = {
             { type: "doc", id: "docs/embedded-analytics/embed-portal/interactive-embedding", },
             { type: "doc", id: "docs/embedded-analytics/embed-portal/identity-workspace-settings", },
             { type: "doc", id: "docs/embedded-analytics/embed-portal/manage-user-dashboards", },
-            { type: "doc", id: "docs/embedded-analytics/embed-portal/email-subscriptions", },
           ]
         },
-        { type: "doc", id: "docs/embedded-analytics/embed-portal/ask-ai", },
+        { type: "doc", id: "docs/embedded-analytics/ask-ai", },
+        { type: "doc", id: "docs/embedded-analytics/email-subscriptions", },
         { type: "doc", id: "docs/embedded-analytics/dynamic-data-sources", },
+        { type: "doc", id: "docs/embedded-analytics/multi-environment", },
         { type: "doc", id: "docs/embedded-analytics/embed-workers", },
         { type: "doc", id: "docs/embedded-analytics/security", label: "Security", },
         { type: "doc", id: "docs/embedded-analytics/faqs", },
