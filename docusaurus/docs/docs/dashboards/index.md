@@ -27,9 +27,9 @@ Key features of Holistics canvas dashboards:
 <img alt="canvas-dashboard-thumbnail" title="canvas-dashboard-thumbnail" src="https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png" />
 
 ## Dashboard components
-Canvas dashboards combine two key concepts: **[Block](#blocks)**, and **[Layout](#layouts)**.
+Canvas dashboards combine two key concepts: **[Block](#block)**, and **[Layout](#layout)**.
 
-### Blocks
+### Block
 A canvas dashboard is composed of modular units called **analytics blocks**. Think of it like constructing a LEGO castle from individual bricks — each block serves a specific purpose and can be combined in countless ways. 
   
 Holistics provides a wide range of blocks: 
@@ -44,10 +44,10 @@ Holistics provides a wide range of blocks:
 
 - **[Reused block](/docs/reused-blocks):** Let you define a single “main block” and reference it in many dashboards. That way, you can build it once and reuse it multiple times, while having the flexibility to customize where needed.
 
-### Layouts
+### Layout
 Blocks are positioned and organized by a **layout**. Holistics supports two layout types:
 - **Canvas layout**: A single free-form page; this is the default for new canvas dashboards.
-- **[Tab layout](/docs/dashboards/tabs.md):** Functionally similar to Canvas, but content is split into tabbed sections.
+- **[Tab layout](/docs/dashboards/tabs.md):** Functionally similar to canvas layout, but content is split into tabbed sections.
 
 
 ## Dashboard as code
@@ -112,7 +112,7 @@ However, we strongly recommend converting them to canvas dashboards, because thi
 
 #### 3. I'm using both canvas dashboards and quick dashboards. Is the older version going to be deprecated, and when?
 
-While there is currently no finalized plan, we are considering the **end of 2025** as the earliest potential timeframe for deprecating the quick dashboard.
+While there is currently no finalized plan, we are considering the **end of 2026** as the earliest potential timeframe for deprecating the quick dashboard.
 
 However, we will provide customers with at least **six-month advance notice** before any deprecation occurs, once the timeline is confirmed.
 
@@ -123,13 +123,13 @@ However, we will provide customers with at least **six-month advance notice** be
 To convert a quick dashboard to a canvas dashboard, ensure the following:
 
 - You are on Holistics version 4.0.
-- You have an **Admin**, **Analyst**, or **Explorer** role.
+- You have an **admin**, **analyst**, or **explorer** role.
 
 **How to generate**:
 
-- Click the **Update to canvas dashboard 4.0** button on your quick dashboard.
+- Click the **Generate canvas dashboard** button on your quick dashboard.
 - Choose the saving folder in:
-  - [**Public workspace**](/docs/workspaces#public-workspace): You can only choose folders where you have **Create & Edit child** or **Edit** permission.
+  - [**Public workspace**](/docs/workspaces#public-workspace): You can only choose folders where you have **create & edit child** or **edit** permission.
   - [**Personal workspace**](/docs/workspaces#personal-workspace-old-private-workspace): You can save to any folder.
 
 <VideoPlayer src="https://media.holistics.io/e4a01cad-final-generate-canvas-dashboard-reporting-docs.mp4" autoplay loop muted />
