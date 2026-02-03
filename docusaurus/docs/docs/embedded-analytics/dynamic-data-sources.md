@@ -11,7 +11,10 @@ This is a Beta feature. The documentation and feature may change rapidly. Contac
 
 ## Introduction
 
-![dynamic data source embed](https://cdn.holistics.io/product/modeling-dynamic-source-embed-20240830-218.png)
+![dynamic data source embed](https://media.holistics.io/8f4aef4d-embed-dynamic-data-sources.jpg)
+
+
+<!-- ![dynamic data source embed](https://cdn.holistics.io/product/modeling-dynamic-source-embed-20240830-218.png) -->
 
 When implementing embedded analytics, you may have customers with their own separate databases (or schemas). In this case, you'll want to configure your embedded dashboard to dynamically connect to the appropriate database based on which user is viewing it.
 
