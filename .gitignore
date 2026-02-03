@@ -33,3 +33,5 @@ temp_docs/
 *.local.md
 .yarn/
 .yarnrc.yml
+
+.claude/settings.local.json

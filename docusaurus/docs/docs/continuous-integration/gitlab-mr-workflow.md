@@ -1,5 +1,6 @@
 ---
 title: "Set up Merge Request Workflow (for GitLab)"
+sidebar_label: "Gitlab (Merge Request)"
 description: "Learn how to setup Merge Request Workflow for GitLab in Holistics"
 ---
 

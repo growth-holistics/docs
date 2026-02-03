@@ -1,38 +1,29 @@
 ---
-title: "Auto Publish (with Publish API)"
+title: "Auto Deploy on Merge"
+sidebar_label: "Auto-publish on Merge"
 description: "Learn how to leverage Holistics Publish API to set up Auto Publish in CI/CD Workflow"
 ---
 
 ## Introduction
 
-The Publish API enables you to publish your project externally from Holistics, facilitating seamless integration with CI/CD workflows. By doing so, it leverages the full potential of an as-code approach, enhancing both automation and scalability. 
+If you connect your Holistics project to your own Git repository and make changes via a local IDE, this guide shows you how to automatically publish your Holistics project whenever changes are merged to the `master` branch.
 
-This capability is particularly beneficial in scenarios such as below:
-
-- Publish the latest update after merging PR into the `master` branch by integrating **Publish API** with the CI/CD workflow.
-- Publish the latest update after new changes are pushed to `master` branch.
+:::info Choose your method
+- **[GitHub Action](#option-1-github-action)** — Simple and straightforward integration with your Git workflow.
+- **[Publish API](#option-2-publish-api)** — More customization and programmatic control over your publishing flow.
+:::
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/wIS_-dq6ptU?si=C4F_4eEoQ_pguWbT" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-## Setting up
+## Prerequisites
 
-### Prerequisite - Set up the Holistics API
+To use our Publish API or GitHub Action, you need to set up the Holistics API first. See [Holistics API](/api) for setup instructions.
 
-To use our Publish API or GitHub Action, you need to set up the Holistics API first. See [Holistics API](/api) to set up the API correctly.
+## Option 1: GitHub Action
 
+We offer a [GitHub Action](https://github.com/holistics/publish-aml) that simplifies integrating the publishing process into your workflow.
 
-:::info
-- For a simple and straightforward integration with your Git workflow, use the [GitHub Action](/docs/continuous-integration/auto-publish#using-github-action).
-- For more customization and programmatic control over your publishing flow, use the [Publish and Job API](/docs/continuous-integration/auto-publish#using-publish-api).
-:::
-
-### Using GitHub Action
-
-In addition to the Publish API, we offer a [GitHub Action](https://github.com/holistics/publish-aml) that simplifies the integration of publishing process into your workflow.
-
-The setup is quite simple, use the `@holistics/publish-aml` action in your GitHub Action config.
-
-Here is an example:
+Use the `holistics/publish-aml` action in your GitHub Action config:
 
 ```yaml
 name: Publish AML
@@ -66,29 +57,26 @@ jobs:
         uses: holistics/publish-aml@v1.0
 ```
 
-This GitHub Action use the Publish API. See the [Publishing Result](/docs/continuous-integration/auto-publish#publishing-results) for more details.
+This GitHub Action uses the Publish API under the hood. See [Understanding the Response](#understanding-the-response) for interpreting the results.
 
+## Option 2: Publish API
 
-### Using Publish API
+For programmatic control, use the Publish API directly. The flow involves two steps:
 
-To submit and retrieve the result of the Publish API
-
-1. Submit the [Publish API](/api/#tag/AML-Studio/operation/AmlStudioProjects_SubmitDeploy) and receive a Job.
-2. Poll the Job result using [Job API](/api/#tag/Jobs) until finished.
+1. Submit a publish request and receive a Job ID.
+2. Poll the Job API until the job completes.
 
 ![Publish API Flow](https://cdn.holistics.io/product/modeling-deploy-api-flow-20241001-300.png)
 
-See our example of [publish script](https://github.com/holistics/deploy-aml/blob/master/src/index.ts) to have a detailed look.
+See our [publish script example](https://github.com/holistics/deploy-aml/blob/master/src/index.ts) for a complete implementation.
 
-## Publish API
-
-Start the Publishing Flow by submitting this API
+### Submit publish request
 
 :::info
 POST `<holistics domain>/api/v2/aml_studio/projects/submit_deploy`
 :::
 
-This API triggers the publishing process in Holistics at the **latest commit** on your **`master` branch** - the default production branch in Holistics - and returns a Job.
+This API triggers the publishing process at the **latest commit** on your **`master` branch** (the default production branch in Holistics) and returns a Job.
 
 ```json
 {
@@ -99,9 +87,9 @@ This API triggers the publishing process in Holistics at the **latest commit** o
 
 [*See API doc*](/api/#tag/AML-Studio/operation/AmlStudioProjects_SubmitDeploy)
 
-### Retrieve Publishing Results
+### Poll for job completion
 
-The publishing results can be retrieved via Job API. Keep polling until you receive the result.
+Retrieve the publishing results via the Job API. Keep polling until the job finishes.
 
 :::info
 GET `jobs/<job_id>/result`
@@ -109,25 +97,27 @@ GET `jobs/<job_id>/result`
 
 [*See API doc*](/api/#tag/Jobs/operation/Jobs_GetResult)
 
-- If the publishing process hasn’t been finished, it returns the status
-    
-    ```json
-    {
-        "status": "running"
-    }
-    ```
-    
-- If the publishing process is complete, it returns the publishing result
+While the job is running:
 
+```json
+{
+    "status": "running"
+}
+```
 
-### Publishing Results
+Once complete, the response contains the full publishing result (see below).
 
-#### Publish Success
+## Understanding the response
 
-The publishing process is successful, you can go to the Reporting page to see your latest changes.
+Both the GitHub Action and Publish API return the same response structure.
+
+### Success
+
+The publishing process completed successfully. Go to the Reporting page to see your latest changes.
 
 <details>
   <summary><b>example</b></summary>
+
   ```json
   {
     "status": "success", // job status
@@ -158,14 +148,12 @@ The publishing process is successful, you can go to the Reporting page to see yo
   ```
 </details>
 
+* `object_status`: Objects updated or created in this publishing process. Currently, Holistics only supports status for Canvas Dashboards.
+* `target_commit`: The commit version of this publish.
 
-* `object_status`: indicate objects that are updated or created in this publishing process. Currently, Holistics only supports status for the Canvas Dashboard.
-* `target_commit`: target version of the publishing process.
+### Error: Syntax error
 
-
-#### Error - Syntax Error
-
-There is a syntax error in your project. Please correct it and try publishing again.
+There is a syntax error in your project. Correct it and try publishing again.
 
 <details>
 
@@ -200,10 +188,9 @@ There is a syntax error in your project. Please correct it and try publishing ag
 
 </details>
 
+### Error: Dashboard mapping
 
-#### Error - Dashboard Mapping Error
-
-This error occurs when attempting to delete a Dashboard with dependencies (such as Shareable Links or Embedded Analytics). Please review the code or remove the Dashboard’s dependencies before proceeding.
+This error occurs when attempting to delete a Dashboard with dependencies (such as Shareable Links or Embedded Analytics). Review the code or remove the Dashboard's dependencies before proceeding.
 
 <details>
   <summary><b>example</b></summary>
@@ -242,11 +229,9 @@ This error occurs when attempting to delete a Dashboard with dependencies (such 
 
 </details>
 
+### Error: Dataset mapping
 
-#### Error - Dataset Mapping error
-
-This error occurs when attempting to delete a dataset that is currently in use by a Report or Dashboard. Please review the code or perform Dataset Mapping to proceed.
-
+This error occurs when attempting to delete a dataset that is currently in use by a Report or Dashboard. Review the code or perform Dataset Mapping to proceed.
 
 <details>
   <summary><b>example</b></summary>
@@ -289,15 +274,12 @@ This error occurs when attempting to delete a dataset that is currently in use b
 ```
 </details>
 
-
-To perform Dataset Mapping, it’s easier to use the:
+To perform Dataset Mapping, use:
 
 * [Reporting Validation](/docs/development/reporting-validation#to-fix-an-already-broken-reporting-item) 
-* or [Dataset Mapping UI](/docs/development/reporting-validation#to-fix-an-already-broken-reporting-item) in Holistics App.
+* [Dataset Mapping UI](/docs/development/reporting-validation#to-fix-an-already-broken-reporting-item) in Holistics App
 
-
-
-#### Other Errors
+### Other errors
 
 <details>
   <summary><b>Error in Dashboard</b></summary>
@@ -313,4 +295,3 @@ To perform Dataset Mapping, it’s easier to use the:
 }
 ```
 </details>
-
