@@ -7,7 +7,7 @@ date: 2025-12-30
 
 We’re excited to announce **Dynamic Content Blocks**, now available in Canvas Dashboards!
 
-<img src="https://media.holistics.io/f47db0ab-dynamic-content-hero.png" width="1920" height="1080" alt="Dynamic Content Block overview" />
+<img src="https://media.holistics.io/254a65e8-dynamic-content-hero-official.png" width="1920" height="1080" alt="Dynamic Content Block overview" />
 
 Dynamic Content Blocks let you build **custom, data-driven narratives and visual components** using Markdown / HTML / CSS, and have them **automatically update with live data** from your models (no manual copy/paste into slides).
 

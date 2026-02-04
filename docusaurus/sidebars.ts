@@ -669,9 +669,10 @@ const sidebars = {
       label: "Development Workflow",
       collapsible: false,
       items: [
+        // Version Control - NO CHANGE
         {
           type: "category",
-          label: "Version Control",
+          label: "Version Control (Git)",
           items: [
             { type: "doc", id: "docs/git-version-control/index", label: "Version Control with Git" },
             { type: "doc", id: "docs/git-version-control/external-git" },
@@ -680,49 +681,39 @@ const sidebars = {
             { type: "doc", id: "docs/git-version-control/resolve-merge-conflicts" },
           ]
         },
+        {
+          type: "category",
+          label: "Pull Request Workflow",
+          link: { type: "doc", id: "docs/continuous-integration/pr-workflow-auto-deploy" },
+          items: [
+            "docs/continuous-integration/pr-workflow-auto-deploy",
+            "docs/continuous-integration/github-pr-workflow",
+            "docs/continuous-integration/gitlab-mr-workflow",
+          ]
+        },
         { type: "doc", id: "docs/development/code-search", label: "Code Search" },
         {
           type: "category",
-          label: "Validation / Testing",
+          label: "CI/CD",
           items: [
-            { type: "doc", id: "docs/development/reporting-validation", label: "Reporting Validation" },
+            { type: "doc", id: "docs/development/dev-prod-mode", label: "Code Deployment" },
+            { type: "doc", id: "docs/continuous-integration/index", label: "CI/CD Overview" },
+            { type: "doc", id: "docs/continuous-integration/validation-api", label: "Validation API" },
+            { type: "doc", id: "docs/continuous-integration/auto-publish"},
           ]
         },
         {
           type: "category",
-          label: "Dynamic Environments",
+          label: "Multi-Environment Setup",
           items: [
             { type: "doc", id: "docs/development/dynamic-data-source", label: "Dynamic Data Sources" },
             { type: "doc", id: "docs/development/dynamic-schema", label: "Dynamic Schemas" },
             { type: "doc", id: "docs/continuous-integration/dynamic-dev-prod-environment", label: "Dynamic Environments" },
           ]
         },
-        {
-          type: "category",
-          label: "Publish to Production",
-          items: [
-            { type: "doc", id: "docs/development/dev-prod-mode", label: "Code Deployment" }
-          ]
-        },
-        {
-          type: "category",
-          label: "CI/CD",
-          items: [
-            "docs/continuous-integration/index",
-            "docs/continuous-integration/validation-api",
-            "docs/continuous-integration/auto-publish",
-            {
-              type: "category",
-              label: "Pull Request Workflow",
-              link: { type: "doc", id: "docs/continuous-integration/pr-workflow-auto-deploy" },
-              items: [
-                "docs/continuous-integration/pr-workflow-auto-deploy",
-                "docs/continuous-integration/github-pr-workflow",
-                "docs/continuous-integration/gitlab-mr-workflow",
-              ]
-            }
-          ]
-        },
+
+
+        // CLI - NO CHANGE
         {
           type: "category",
           label: "CLI",
@@ -733,6 +724,8 @@ const sidebars = {
             "docs/cli/dbt",
           ],
         },
+
+        // dbt Integration - NO CHANGE
         {
           type: "category",
           label: "dbt Integration",

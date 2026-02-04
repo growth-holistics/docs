@@ -53,7 +53,7 @@ These parameters identify who's viewing the portal and enable personalized featu
 |-----------|------|-------------|----------|
 | `embed_user_id` | string | Unique identifier for the user in your system. See [Identity & Workspace Settings](/docs/embedded-analytics/embed-portal/identity-workspace-settings). | For SSBI features |
 | `embed_org_id` | string | Unique identifier for the user's organization. See [Identity & Workspace Settings](/docs/embedded-analytics/embed-portal/identity-workspace-settings). | For org workspaces |
-| `embed_user_email` | string | User's email address for [email subscriptions](/docs/embedded-analytics/embed-portal/email-subscriptions) | Required for email subscriptions |
+| `embed_user_email` | string | User's email address for [email subscriptions](/docs/embedded-analytics/email-subscriptions) | Required for email subscriptions |
 
 **Example:**
 
@@ -72,7 +72,7 @@ Control which data each user can see by passing attributes that filter queries a
 
 | Parameter | Type | Description | Required |
 |-----------|------|-------------|----------|
-| `user_attributes` | object | Key-value pairs to control data access via [row-level permissions](/docs/embedded-analytics/embed-portal/permission-settings). Values must be arrays (e.g., `region: ['US']`). <br/>Also serves as [Ask AI context](/docs/ai/context/organization-level) for [Embeddable Ask AI](/docs/embedded-analytics/embed-portal/ask-ai). | If using row-level permissions or Ask AI |
+| `user_attributes` | object | Key-value pairs to control data access via [row-level permissions](/docs/embedded-analytics/embed-portal/permission-settings). Values must be arrays (e.g., `region: ['US']`). <br/>Also serves as [Ask AI context](/docs/ai/context/organization-level) for [Embeddable Ask AI](/docs/embedded-analytics/ask-ai). | If using row-level permissions or Ask AI |
 
 **Example:**
 
@@ -93,10 +93,10 @@ Configure feature availability and default behaviors for the embedded portal. Th
 
 | Parameter | Type | Description | Default |
 |-----------|------|-------------|---------|
-| `settings.ai.enabled` | boolean | Enable [Ask AI](/docs/embedded-analytics/embed-portal/ask-ai) feature | `false` |
+| `settings.ai.enabled` | boolean | Enable [Ask AI](/docs/embedded-analytics/ask-ai) feature | `false` |
 | `settings.allow_dashboard_export` | boolean | Allow users to export dashboards | `false` |
 | `settings.allow_raw_data_export` | boolean | Allow raw data export (CSV, Excel) | `false` |
-| `settings.allow_data_subscribe` | boolean | Enable [email subscriptions](/docs/embedded-analytics/embed-portal/email-subscriptions) | `false` |
+| `settings.allow_data_subscribe` | boolean | Enable [email subscriptions](/docs/embedded-analytics/email-subscriptions) | `false` |
 | `settings.default_timezone` | string | Timezone for data display (e.g., `"UTC"`, `"America/New_York"`) | Workspace default |
 | `settings.allow_dashboard_timezone_change` | boolean | Allow users to change the current dashboard's timezone | `true` |
 
@@ -250,5 +250,5 @@ Here are common scenarios showing how to combine URL paths and query parameters:
 - [Getting Started](/docs/embedded-analytics/embed-portal/getting-started) - Basic setup and integration
 - [Row-level Permission](/docs/embedded-analytics/embed-portal/permission-settings) - Configure data access
 - [Identity & Workspace Settings](/docs/embedded-analytics/embed-portal/identity-workspace-settings) - User and organization setup
-- [Ask AI](/docs/embedded-analytics/embed-portal/ask-ai) - Enable AI features
-- [Email Subscriptions](/docs/embedded-analytics/embed-portal/email-subscriptions) - Schedule email reports
+- [Ask AI](/docs/embedded-analytics/ask-ai) - Enable AI features
+- [Email Subscriptions](/docs/embedded-analytics/email-subscriptions) - Schedule email reports
