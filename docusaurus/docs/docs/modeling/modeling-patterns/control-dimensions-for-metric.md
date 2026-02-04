@@ -9,6 +9,10 @@ In a well-designed analytical setup, **each metric should only be broken down by
 
 This document shows how you can **explicitly control which dimensions can be used with each metric** in Holistics.
 
+<figure class='video-container'>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/-aNOCHtAD1U?si=Nt3FcAtbMWZ3c3d" title="Video demonstrating how to control dimensions for metrics" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</figure>
+
 For example, in a typical multi-fact ([**galaxy schema**](/docs/modeling/modeling-patterns/galaxy-schema)) setup shown below, order-related metrics and inventory-related metrics **each have their own distinct set of compatible dimensions**.
 
 
