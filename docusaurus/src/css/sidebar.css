@@ -1,9 +1,9 @@
 .menu li.theme-doc-sidebar-item-category-level-1 {
-  margin-top: 24px; 
+  margin-top: 20px;
 }
 
 .menu li.theme-doc-sidebar-item-category-level-1:first-child {
-  margin-top: 12px;
+  margin-top: 8px;
 }
 
 .menu li.theme-doc-sidebar-item-category-level-1 > div > a.menu__link {
@@ -111,9 +111,20 @@ a.menu__link {
   background: none !important;
 }
 
-.menu__link:hover::before,
-.menu__list-item-collapsible:has(button.menu__caret):hover .menu__link::before {
+/* Only show hover state on links, excluding level-1 category headers */
+a.menu__link:hover::before,
+.menu__list-item-collapsible:has(button.menu__caret):hover a.menu__link::before {
   background: var(--ifm-menu-color-background-hover);
+}
+
+/* Remove hover state from level-1 category headers (section titles) */
+.menu li.theme-doc-sidebar-item-category-level-1 > div > .menu__link:hover::before,
+.menu li.theme-doc-sidebar-item-category-level-1 > div.menu__list-item-collapsible:hover .menu__link::before {
+  background: transparent !important;
+}
+
+.menu li.theme-doc-sidebar-item-category-level-1 > div > .menu__link {
+  cursor: default;
 }
 
 .menu__link--sublist[tabindex='0'].menu__link--active {
@@ -128,7 +139,7 @@ a.menu__link {
   --ifm-menu-color: var(--color-gray-700);
 }
 [data-theme="dark"] aside.docSidebarContainer_0YBq {
-  background: transparent;
+  background: var(--ifm-background-color);
 }
 
 .menu__link--active:not(.menu__link--sublist) {
@@ -175,10 +186,10 @@ a.menu__link {
 }
 
 html[data-theme="dark"] .menu__link:hover {
-  color: var(--ifm-color-primary);
+  color: var(--ifm-menu-color);
 }
 
-html[data-theme="dark"] .menu__link:hover::before,
-html[data-theme="dark"] .menu__list-item-collapsible:has(button.menu__caret):hover .menu__link::before {
-  background: transparent;
+html[data-theme="dark"] a.menu__link:hover::before,
+html[data-theme="dark"] .menu__list-item-collapsible:has(button.menu__caret):hover a.menu__link::before {
+  background: color-mix(in srgb, var(--color-gray-600) 20%, transparent);
 }

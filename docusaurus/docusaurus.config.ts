@@ -183,7 +183,7 @@ const config: Config = {
     //   trackingID: 'UA-47899822-3',
     // },
     footer: {
-      style: 'dark',
+      style: 'light',
       links: [],
       copyright: `Copyright © ${new Date().getFullYear()} Holistics Data.`,
     },

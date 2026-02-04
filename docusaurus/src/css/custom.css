@@ -10,49 +10,183 @@
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
 @import url('https://fonts.googleapis.com/icon?family=Material+Icons');
 
-/* You can override the default Infima variables here. */
+/* ==========================================================================
+   Infima Color Variables - Light Mode
+   Mapped to custom color variables from variables.css
+   ========================================================================== */
 :root {
+  /* Primary Colors (Green - Brand) */
   --ifm-color-primary: var(--color-green-600);
-  --ifm-color-primary-dark: rgb(33, 175, 144);
-  --ifm-color-primary-darker: rgb(31, 165, 136);
-  --ifm-color-primary-darkest: rgb(26, 136, 112);
-  --ifm-color-primary-light: rgb(70, 203, 174);
-  --ifm-color-primary-lighter: rgb(102, 212, 189);
-  --ifm-color-primary-lightest: rgb(146, 224, 208);
+  --ifm-color-primary-dark: var(--color-green-700);
+  --ifm-color-primary-darker: var(--color-green-800);
+  --ifm-color-primary-darkest: var(--color-green-900);
+  --ifm-color-primary-light: var(--color-green-500);
+  --ifm-color-primary-lighter: var(--color-green-400);
+  --ifm-color-primary-lightest: var(--color-green-300);
+  --ifm-color-primary-contrast-background: var(--color-green-50);
+  --ifm-color-primary-contrast-foreground: var(--color-green-900);
+
+  /* Secondary Colors (Gray) */
+  --ifm-color-secondary: var(--color-gray-200);
+  --ifm-color-secondary-dark: var(--color-gray-300);
+  --ifm-color-secondary-darker: var(--color-gray-400);
+  --ifm-color-secondary-darkest: var(--color-gray-500);
+  --ifm-color-secondary-light: var(--color-gray-100);
+  --ifm-color-secondary-lighter: var(--color-gray-50);
+  --ifm-color-secondary-lightest: var(--color-white);
+  --ifm-color-secondary-contrast-background: var(--color-gray-50);
+  --ifm-color-secondary-contrast-foreground: var(--color-gray-900);
+
+  /* Success Colors (Green) */
+  --ifm-color-success: var(--color-green-600);
+  --ifm-color-success-dark: var(--color-green-700);
+  --ifm-color-success-darker: var(--color-green-800);
+  --ifm-color-success-darkest: var(--color-green-900);
+  --ifm-color-success-light: var(--color-green-500);
+  --ifm-color-success-lighter: var(--color-green-400);
+  --ifm-color-success-lightest: var(--color-green-300);
+  --ifm-color-success-contrast-background: var(--color-green-50);
+  --ifm-color-success-contrast-foreground: var(--color-green-900);
+
+  /* Info Colors (Blue) */
+  --ifm-color-info: var(--color-blue-600);
+  --ifm-color-info-dark: var(--color-blue-700);
+  --ifm-color-info-darker: var(--color-blue-800);
+  --ifm-color-info-darkest: var(--color-blue-900);
+  --ifm-color-info-light: var(--color-blue-500);
+  --ifm-color-info-lighter: var(--color-blue-400);
+  --ifm-color-info-lightest: var(--color-blue-300);
+  --ifm-color-info-contrast-background: var(--color-blue-50);
+  --ifm-color-info-contrast-foreground: var(--color-blue-900);
+
+  /* Warning Colors (Orange) */
+  --ifm-color-warning: var(--color-orange-600);
+  --ifm-color-warning-dark: var(--color-orange-700);
+  --ifm-color-warning-darker: var(--color-orange-800);
+  --ifm-color-warning-darkest: var(--color-orange-900);
+  --ifm-color-warning-light: var(--color-orange-500);
+  --ifm-color-warning-lighter: var(--color-orange-400);
+  --ifm-color-warning-lightest: var(--color-orange-300);
+  --ifm-color-warning-contrast-background: var(--color-orange-50);
+  --ifm-color-warning-contrast-foreground: var(--color-orange-900);
+
+  /* Danger Colors (Red) */
+  --ifm-color-danger: var(--color-red-600);
+  --ifm-color-danger-dark: var(--color-red-700);
+  --ifm-color-danger-darker: var(--color-red-800);
+  --ifm-color-danger-darkest: var(--color-red-900);
+  --ifm-color-danger-light: var(--color-red-500);
+  --ifm-color-danger-lighter: var(--color-red-400);
+  --ifm-color-danger-lightest: var(--color-red-300);
+  --ifm-color-danger-contrast-background: var(--color-red-50);
+  --ifm-color-danger-contrast-foreground: var(--color-red-900);
+
+  /* Background & Surface Colors */
+  --ifm-background-color: var(--color-white);
+  --ifm-background-surface-color: var(--color-white);
+  --ifm-hover-overlay: var(--color-green-50);
+
+  /* Font Colors */
+  --ifm-font-color-base: var(--color-gray-800);
+  --ifm-font-color-secondary: var(--color-gray-600);
+
+  /* Link Colors */
+  --ifm-link-color: var(--color-green-700);
+  --ifm-link-hover-color: var(--color-green-800);
+
+  /* Navbar Colors */
+  --ifm-navbar-background-color: var(--color-white);
+  --ifm-navbar-link-color: var(--color-gray-700);
+  --ifm-navbar-link-hover-color: var(--color-gray-900);
+  --ifm-navbar-link-active-color: var(--color-green-700);
+
+  /* Menu Colors */
+  --ifm-menu-color: var(--color-gray-700);
+  --ifm-menu-color-active: var(--color-green-700);
+  --ifm-menu-color-background-active: var(--color-green-50);
+  --ifm-menu-color-background-hover: var(--color-gray-100);
+
+  /* Table Colors */
+  --ifm-table-background: var(--color-white);
+  --ifm-table-stripe-background: var(--color-gray-50);
+  --ifm-table-border-color: var(--color-gray-300);
+
+  /* Code Colors */
+  --ifm-code-background: var(--color-gray-100);
+  --ifm-pre-background: var(--color-gray-900);
+
+  /* Border Colors */
+  --ifm-hr-border-color: var(--color-gray-300);
+  --ifm-toc-border-color: var(--color-gray-200);
+
+  /* Card Colors */
+  --ifm-card-background-color: var(--color-white);
+  --ifm-card-border-color: var(--color-gray-200);
+
+  /* Footer Colors */
+  --ifm-footer-background-color: var(--color-gray-100);
+  --ifm-footer-color: var(--color-gray-700);
+  --ifm-footer-link-color: var(--color-gray-700);
+  --ifm-footer-link-hover-color: var(--color-green-700);
+
+  /* Breadcrumb Colors */
+  --ifm-breadcrumb-color-active: var(--color-green-700);
+  --ifm-breadcrumb-item-background-active: var(--color-green-50);
+
+  /* Other Settings */
   --ifm-code-font-size: 85%;
   --ifm-spacing-horizontal: calc(1.5 * var(--ifm-global-spacing, 1rem));
-  --ifm-hover-overlay: #EAF8F2;
-
-  --ifm-menu-link-padding-vertical: 6px;
+  --ifm-menu-link-padding-vertical: 4px;
   --ifm-menu-link-padding-horizontal: 8px;
   --ifm-breadcrumb-border-radius: 4px;
   --ifm-list-item-margin: .5rem;
-
-  --ifm-link-color: #009f6f;
-  --ifm-menu-color-active: #009f6f;
-
-  --ifm-navbar-link-color: var(--color-gray-700);
-  --ifm-navbar-link-hover-color: var(--color-gray-900);
-  --ifm-navbar-link-active-color: var(--color-green-600);
   --ifm-navbar-item-padding-vertical: .5rem;
-
-
-  --ifm-breadcrumb-item-background-active: rgba(0, 0, 0, 0.05);
-
-  --ifm-font-family-base: 'InterVariable', sans-serif;
-  --ifm-color-info: #4162c6;
-  --ifm-alert-background-color: #23b0c7;
-  --ifm-alert-border-color: #23b0c7;
-
-  --ifm-color-danger: #f1444a;
-
   --ifm-line-height-base: 1.5;
   --ifm-heading-line-height: 1.25;
   --ifm-heading-font-weight: var(--font-weight-semibold);
   --ifm-font-weight-normal: var(--font-weight-regular);
   --ifm-font-weight-semibold: var(--font-weight-semibold);
   --ifm-font-weight-bold: var(--font-weight-semibold);
+  --ifm-font-family-base: 'InterVariable', sans-serif;
   --ifm-font-family-monospace: 'JetBrains Mono', monospace;
+
+  font-feature-settings: "liga" 1, "calt" 1, "ss03";
+}
+
+/* ==========================================================================
+   Infima Color Variables - Dark Mode Overrides
+   Only includes variables that need different values from light mode
+   (Most variables auto-switch via [data-theme='dark'] in variables.css)
+   ========================================================================== */
+html[data-theme='dark'] {
+  /* Background & Surface - switch from white to gray */
+  --ifm-background-color: var(--color-gray-50);
+  --ifm-background-surface-color: var(--color-gray-50);
+  --ifm-hover-overlay: var(--color-gray-200);
+  --ifm-navbar-background-color: var(--color-gray-50);
+  --ifm-table-background: var(--color-gray-50);
+  --ifm-card-background-color: var(--color-gray-100);
+
+  /* Code - different step for better contrast */
+  --ifm-code-background: var(--color-gray-200);
+  --ifm-pre-background: var(--color-gray-100);
+
+  /* Navbar border */
+  --ifm-navbar-shadow: 0 1px 0 0 var(--color-gray-300);
+
+  /* Menu hover - slightly more visible */
+  --ifm-menu-color-background-hover: var(--color-gray-200);
+
+}
+
+/* Breadcrumb styling */
+.breadcrumbs__link {
+  font-size: .875rem;
+  line-height: 1.25rem;
+}
+
+.breadcrumbs__item--active .breadcrumbs__link {
+  font-weight: var(--font-weight-medium);
 }
 
 /* Code block tab size configuration */
@@ -70,7 +204,7 @@ pre code,
 }
 
 .docusaurus-highlight-code-line {
-  background-color: rgb(72, 77, 91);
+  background-color: var(--color-gray-700);
   display: block;
   margin: 0 calc(-1 * var(--ifm-pre-padding));
   padding: 0 var(--ifm-pre-padding);
@@ -101,6 +235,8 @@ pre code,
 }
 
 .table-of-contents__link {
+  font-size: .875rem;
+  line-height: 1.25rem;
   transition: all .15s ease-in-out;
   display: inline-block;
 }
@@ -111,10 +247,12 @@ pre code,
 
 .table-of-contents:before {
   content: "On this page";
-  margin-left: 8px;
+  display: block;
+  margin-bottom: 8px;
+  font-size: .875rem;
+  line-height: 1.25rem;
   font-weight: var(--font-weight-semibold);
-  text-transform: uppercase;
-  color: var(--docsearch-muted-color);
+  color: var(--color-gray-900);
 }
 
 /* Copied from https://github.com/facebook/flux/blob/master/website/src/css/custom.css */
@@ -169,6 +307,30 @@ pre code,
   scroll-margin-top: 70px;
 }
 
+h1,h2,h3 {
+  font-variation-settings: "opsz" 28;
+}
+
+h4 {
+  font-variation-settings: "opsz" 24;
+}
+
+h5 {
+  font-variation-settings: "opsz" 22;
+}
+
+.markdown a {
+  font-weight: var(--font-weight-medium);
+}
+
+.markdown h1 {
+  color: var(--color-blue-900);
+}
+
+.markdown h2, .markdown h3, .markdown h4 {
+  color: var(--color-gray-900);
+}
+
 .admonition h5 {
   margin-top: 0;
   margin-bottom: 8px;
@@ -177,7 +339,7 @@ pre code,
 .markdown h2 {
   --ifm-h2-font-size: 1.5em;
   padding-bottom: .3em;
-  border-bottom: 1px solid #eaecef;
+  border-bottom: 1px solid var(--color-gray-300);
 }
 
 .markdown h3 {
@@ -204,11 +366,11 @@ h1, h1.docTitle_1Lrw, h1.docTitle_node_modules-\@docusaurus-theme-classic-lib-th
 }
 
 html[data-theme="light"] .feedback-form {
-  background: #fbfbfb;
+  background: var(--color-gray-50);
 }
 
 html[data-theme="dark"] .feedback-form {
-  background: transparent;
+  background: var(--color-gray-100);
 }
 
 .navbar__link {
@@ -225,7 +387,17 @@ html[data-theme="dark"] .feedback-form {
 
 .navbar__link--active, .navbar__link--active:hover {
   background-color: var(--color-green-50);
-  color: var(--color-green-600)
+  color: var(--color-green-600);
+}
+
+/* Dark mode navbar link hover - uses same variables since palette auto-switches */
+[data-theme='dark'] .navbar__link:hover {
+  background-color: color-mix(in srgb, var(--color-gray-500) 30%, transparent);
+}
+
+[data-theme='dark'] .navbar__link--active,
+[data-theme='dark'] .navbar__link--active:hover {
+  background-color: color-mix(in srgb, var(--color-green-600) 20%, transparent);
 }
 
 .navbar__inner {
@@ -290,7 +462,7 @@ div.docItemContainer_node_modules-\@docusaurus-theme-classic-lib-next-theme-DocI
 }
 .redocusaurus .api-content table tr {
   background-color: transparent;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid var(--color-gray-300);
 }
 .redocusaurus .scrollbar-container ul[role="navigation"] + div {
   visibility: hidden;
@@ -358,9 +530,8 @@ img {
 }
 
 
-html[data-theme='dark'] .feedback-form,
 html[data-theme="dark"] div.navbar-sidebar__items.navbar-sidebar__items--show-secondary {
-  background: transparent;
+  background: var(--color-gray-100);
 }
 
 button.menu__caret {
@@ -397,7 +568,7 @@ aside.theme-doc-sidebar-container {
 
 /* for dark theme */
 html[data-theme="dark"] aside.theme-doc-sidebar-container {
-  background: transparent;
+  background: var(--ifm-background-color);
 }
 
 details {
@@ -433,7 +604,7 @@ h4 {
 }
 
 #report-button {
-  background-color: #009f6f; /* Green */
+  background-color: var(--color-green-600); /* Green */
   border: none;
   color: white;
   padding: 15px 32px;
@@ -459,32 +630,32 @@ body[data-rh] .redocusaurus {
 }
 
 div.theme-code-block {
-  border: 1px solid #dcdce0; /* A light grey border for light mode */
+  border: 1px solid var(--color-gray-300);
 }
 
 /* Dark Mode Border */
 html[data-theme='dark'] div.theme-code-block {
-  border: 1px solid #444; /* A darker grey border for dark mode */
+  border: 1px solid var(--color-gray-400);
 }
 
 .code-block-error-line {
-  background-color: #ff000020;
+  background-color: color-mix(in srgb, var(--color-red-500) 12%, transparent);
   display: block;
   margin: 0 calc(-1 * var(--ifm-pre-padding));
   padding: 0 var(--ifm-pre-padding);
-  border-left: 3px solid #ff000080;
+  border-left: 3px solid color-mix(in srgb, var(--color-red-500) 50%, transparent);
 }
 
 .theme-code-block-highlighted-line {
-  background-color: #009f6f30 !important;
+  background-color: color-mix(in srgb, var(--color-green-600) 18%, transparent) !important;
   display: block;
   margin: 0 calc(-1 * var(--ifm-pre-padding));
   padding: 0 var(--ifm-pre-padding);
-  border-left: 3px solid #009f6f80 !important;
+  border-left: 3px solid color-mix(in srgb, var(--color-green-600) 50%, transparent) !important;
 }
 
 .theme-code-block-highlighted-line-gray {
-  background-color: #d4d9e180 !important;
+  background-color: color-mix(in srgb, var(--color-gray-400) 50%, transparent) !important;
   display: block;
   margin: 0 calc(-1 * var(--ifm-pre-padding));
   padding: 0 var(--ifm-pre-padding);
@@ -537,11 +708,11 @@ pre {
 }
 
 html[data-theme="light"] {
-  --comparision-table-better-background-color: #e6f3e6;
+  --comparision-table-better-background-color: var(--color-green-100);
 }
 
 html[data-theme="dark"] {
-  --comparision-table-better-background-color: #009f6f80;
+  --comparision-table-better-background-color: color-mix(in srgb, var(--color-green-600) 50%, transparent);
 }
 
 .comparison-table .better {
@@ -580,7 +751,7 @@ div.table-condensed + table thead tr th {
 .aql-cheatsheet h3 {
   --ifm-h3-font-size: 1.5em !important;
   padding-bottom: .3em;
-  border-bottom: 1px solid #eaecef;
+  border-bottom: 1px solid var(--color-gray-300);
 }
 
 .aql-cheatsheet h4 {
@@ -616,19 +787,97 @@ div.table-condensed + table thead tr th {
 
 
 mark {
-  background-color: #7df2ac;
+  background-color: var(--color-green-300);
   padding: 0 2px;
   border-radius: 2px;
 }
 
-/* DocSearch Styling */
-.DocSearch {
+/* ==========================================================================
+   DocSearch/Algolia Styling
+   Mapped to custom color variables from variables.css
+   ========================================================================== */
+
+/* Light Mode */
+:root {
+  /* Primary & Brand Colors */
+  --docsearch-primary-color: var(--color-green-600);
+  --docsearch-soft-primary-color: var(--color-green-100);
+  --docsearch-highlight-color: var(--color-green-600);
+  --docsearch-logo-color: var(--color-green-600);
+  --docsearch-focus-color: var(--color-green-700);
+
+  /* Text Colors */
+  --docsearch-text-color: var(--color-gray-800);
+  --docsearch-secondary-text-color: var(--color-gray-600);
+  --docsearch-muted-color: var(--color-gray-500);
+  --docsearch-muted-color-darker: var(--color-gray-400);
+  --docsearch-icon-color: var(--color-gray-600);
+  --docsearch-subtle-color: var(--color-gray-300);
+
+  /* Status Colors */
+  --docsearch-error-color: var(--color-red-500);
+  --docsearch-success-color: var(--color-green-100);
+
+  /* Background Colors */
+  --docsearch-background-color: var(--color-gray-100);
+  --docsearch-container-background: var(--color-gray-900-alpha-15);
+  --docsearch-modal-background: var(--color-white);
   --docsearch-searchbox-background: var(--color-white);
+  --docsearch-searchbox-focus-background: var(--color-white);
+  --docsearch-hit-background: var(--color-white);
+  --docsearch-hit-active-color: var(--color-white);
+  --docsearch-footer-background: var(--color-gray-50);
+
+  /* Shadows */
+  --docsearch-modal-shadow: 0 3px 8px 0 var(--color-gray-900-alpha-10);
+  --docsearch-hit-shadow: 0 1px 3px 0 var(--color-gray-900-alpha-10);
+  --docsearch-footer-shadow: 0 -1px 0 0 var(--color-gray-200);
+  --docsearch-key-shadow: inset 0 -2px 0 0 var(--color-gray-300), inset 0 0 1px 1px var(--color-white), 0 1px 2px 1px var(--color-gray-900-alpha-10);
+  --docsearch-key-gradient: linear-gradient(-225deg, var(--color-gray-100) 0%, var(--color-white) 100%);
 }
 
-.DocSearch-Button {
+/* Dark Mode */
+[data-theme='dark'] {
+  /* Primary & Brand Colors */
+  --docsearch-primary-color: var(--color-green-600);
+  --docsearch-soft-primary-color: var(--color-green-100);
+  --docsearch-highlight-color: var(--color-green-600);
+  --docsearch-logo-color: var(--color-green-600);
+  --docsearch-focus-color: var(--color-green-700);
+
+  /* Text Colors */
+  --docsearch-text-color: var(--color-gray-800);
+  --docsearch-secondary-text-color: var(--color-gray-600);
+  --docsearch-muted-color: var(--color-gray-500);
+  --docsearch-muted-color-darker: var(--color-gray-400);
+  --docsearch-icon-color: var(--color-gray-600);
   --docsearch-subtle-color: var(--color-gray-300);
-  --docsearch-muted-color: var(--color-gray-600);
+
+  /* Status Colors */
+  --docsearch-error-color: var(--color-red-500);
+  --docsearch-success-color: var(--color-green-100);
+
+  /* Background Colors */
+  --docsearch-background-color: var(--color-gray-100);
+  --docsearch-container-background: var(--color-black-alpha-40);
+  --docsearch-modal-background: var(--color-gray-50);
+  --docsearch-searchbox-background: var(--color-gray-100);
+  --docsearch-searchbox-focus-background: var(--color-gray-100);
+  --docsearch-hit-background: var(--color-gray-100);
+  --docsearch-hit-active-color: var(--color-white);
+  --docsearch-footer-background: var(--color-gray-100);
+
+  /* Shadows */
+  --docsearch-modal-shadow: 0 3px 8px 0 var(--color-black-alpha-40);
+  --docsearch-hit-shadow: none;
+  --docsearch-footer-shadow: 0 -1px 0 0 var(--color-gray-300);
+  --docsearch-key-shadow: inset 0 -2px 0 0 var(--color-gray-400), inset 0 0 1px 1px var(--color-gray-200), 0 1px 2px 1px var(--color-black-alpha-40);
+  --docsearch-key-gradient: linear-gradient(-225deg, var(--color-gray-200) 0%, var(--color-gray-100) 100%);
+}
+
+/* DocSearch Button Customization */
+.DocSearch-Button {
+  width: 100% !important;
   border-radius: 99px !important;
 }
 
@@ -636,3 +885,72 @@ mark {
   height: 20px !important;
   width: 20px !important;
 }
+
+/* ==========================================================================
+   Admonition/Alert CSS Variables
+   Using color variables from variables.css
+   ========================================================================== */
+
+/*
+ * Admonition Type → CSS Class → Color Mapping:
+ * - Note    → .alert--secondary → Gray
+ * - Tip     → .alert--success   → Green
+ * - Info    → .alert--info      → Blue
+ * - Warning → .alert--warning   → Orange
+ * - Danger  → .alert--danger    → Red
+ */
+
+/* Note admonition (:::note) - Gray */
+.alert--secondary {
+  --ifm-alert-background-color: var(--color-gray-100);
+  --ifm-alert-background-color-highlight: var(--color-gray-200);
+  --ifm-alert-foreground-color: var(--color-gray-900);
+  --ifm-alert-border-color: var(--color-gray-600);
+}
+
+/* Tip admonition (:::tip) - Green */
+.alert--success {
+  --ifm-alert-background-color: var(--color-green-50);
+  --ifm-alert-background-color-highlight: var(--color-green-100);
+  --ifm-alert-foreground-color: var(--color-green-900);
+  --ifm-alert-border-color: var(--color-green-600);
+}
+
+/* Info admonition (:::info) - Blue */
+.alert--info {
+  --ifm-alert-background-color: var(--color-blue-50);
+  --ifm-alert-background-color-highlight: var(--color-blue-100);
+  --ifm-alert-foreground-color: var(--color-blue-900);
+  --ifm-alert-border-color: var(--color-blue-600);
+}
+
+/* Warning admonition (:::warning) - Orange */
+.alert--warning {
+  --ifm-alert-background-color: var(--color-orange-50);
+  --ifm-alert-background-color-highlight: var(--color-orange-100);
+  --ifm-alert-foreground-color: var(--color-orange-900);
+  --ifm-alert-border-color: var(--color-orange-600);
+}
+
+/* Danger admonition (:::danger) - Red */
+.alert--danger {
+  --ifm-alert-background-color: var(--color-red-50);
+  --ifm-alert-background-color-highlight: var(--color-red-100);
+  --ifm-alert-foreground-color: var(--color-red-900);
+  --ifm-alert-border-color: var(--color-red-600);
+}
+
+/* Note: Dark mode colors are automatically applied via [data-theme='dark'] in variables.css */
+
+/* ==========================================================================
+   Footer Styling
+   Override Infima's footer--light defaults to use our color variables
+   ========================================================================== */
+.footer {
+  --ifm-footer-background-color: var(--color-gray-100);
+  --ifm-footer-color: var(--color-gray-700);
+  --ifm-footer-link-color: var(--color-gray-700);
+  --ifm-footer-link-hover-color: var(--color-green-700);
+  box-shadow: 0 -1px 0 0 var(--color-gray-300);
+}
+
