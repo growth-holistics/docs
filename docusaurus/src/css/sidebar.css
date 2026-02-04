@@ -16,13 +16,43 @@
   background: none;
 }
 
+/* Remove background from collapsible container on hover and active */
+.menu__list-item-collapsible:hover,
+.menu__list-item-collapsible--active {
+  background: none !important;
+}
+
+/* Allow ::before to overflow on collapsible items */
+.menu__list-item-collapsible,
+.menu__list-item,
+[class*="categoryLink"] {
+  overflow: visible !important;
+}
+
 nav.menu {
   padding-inline: var(--ifm-navbar-padding-horizontal);
 }
 
+.menu__list {
+  --menu-indent: 0px;
+}
+
 .menu__list .menu__list {
-  margin-left: 12px;
-  border-left: 1px solid #E3E7ED;
+  --menu-indent: 12px;
+  border-left: 1px solid var(--color-gray-300);
+  padding-left: 12px;
+}
+
+.menu__list .menu__list .menu__list {
+  --menu-indent: 24px;
+}
+
+.menu__list .menu__list .menu__list .menu__list {
+  --menu-indent: 36px;
+}
+
+.menu__list .menu__list .menu__list .menu__list .menu__list {
+  --menu-indent: 48px;
 }
 
 .menu {
@@ -30,11 +60,42 @@ nav.menu {
   font-weight: var(--font-weight-regular);
 }
 
-.menu__link {  
-  --ifm-menu-link-padding-horizontal: .5rem;
+.menu__link {
+  padding-inline: 0;
   font-size: .875rem;
   line-height: 1.25rem;
   border-radius: 6px;
+  position: relative;
+}
+
+.menu__link > span {
+  position: relative;
+  z-index: 1;
+}
+
+/* Background effect on hover */
+.menu__link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(-8px - var(--menu-indent, 0px));
+  right: -8px;
+  border-radius: 6px;
+  background: transparent;
+  transition: background 0.15s ease;
+  z-index: -1;
+}
+
+/* Extended touch/hover area - exclude sublist items which use ::after for caret */
+.menu__link:not(.menu__link--sublist)::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: calc(-12px - var(--menu-indent, 0px));
+  right: -12px;
+  z-index: 0;
 }
 
 a.menu__link {
@@ -42,6 +103,10 @@ a.menu__link {
 }
 
 .menu__link:hover {
+  background: none !important;
+}
+
+.menu__link:hover::before {
   background: var(--ifm-menu-color-background-hover);
 }
 
@@ -64,7 +129,35 @@ a.menu__link {
   font-weight: var(--font-weight-semibold);
 }
 
+/* Remove background from all active links */
+.menu__link--active {
+  background: none !important;
+}
+
+/* Only show ::before background for non-category active links */
+.menu__link--active:not([class*="categoryLink"])::before {
+  background: color-mix(in srgb, var(--color-green-600) 10%, transparent);
+}
+
+/* Green border on active links - positioned to align with parent's gray border */
+/* z-index: 0 to render above parent's gray border */
+.menu__list .menu__list .menu__link--active:not([class*="categoryLink"])::before {
+  z-index: 0;
+  background:
+    linear-gradient(
+      to right,
+      transparent calc(var(--menu-indent, 12px) - 5px),
+      var(--color-green-600) calc(var(--menu-indent, 12px) - 5px),
+      var(--color-green-600) calc(var(--menu-indent, 12px) - 4px),
+      transparent calc(var(--menu-indent, 12px) - 4px)
+    ),
+    color-mix(in srgb, var(--color-green-600) 10%, transparent);
+}
+
 html[data-theme="dark"] .menu__link:hover {
   color: var(--ifm-color-primary);
+}
+
+html[data-theme="dark"] .menu__link:hover::before {
   background: transparent;
 }
