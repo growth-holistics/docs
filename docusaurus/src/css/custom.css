@@ -363,8 +363,19 @@ html[data-theme="dark"] div.navbar-sidebar__items.navbar-sidebar__items--show-se
   background: transparent;
 }
 
+button.menu__caret {
+  background: none !important;
+  padding: 0;
+  margin-left: 4px;
+}
+
+button.menu__caret:hover,
+button.menu__caret:active {
+  background: none !important;
+}
+
 button.menu__caret:before {
-  background: var(--ifm-menu-link-sublist-icon) 50%/2rem 1rem;
+  background: var(--ifm-menu-link-sublist-icon) 50%/1rem 1rem;
 }
 
 article {
@@ -608,4 +619,20 @@ mark {
   background-color: #7df2ac;
   padding: 0 2px;
   border-radius: 2px;
+}
+
+/* DocSearch Styling */
+.DocSearch {
+  --docsearch-searchbox-background: var(--color-white);
+}
+
+.DocSearch-Button {
+  --docsearch-subtle-color: var(--color-gray-300);
+  --docsearch-muted-color: var(--color-gray-600);
+  border-radius: 99px !important;
+}
+
+.DocSearch-Button-Key {
+  height: 20px !important;
+  width: 20px !important;
 }

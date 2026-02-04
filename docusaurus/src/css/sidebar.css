@@ -87,6 +87,11 @@ nav.menu {
   z-index: -1;
 }
 
+/* Extend ::before to cover sibling button caret */
+.menu__link:has(+ button.menu__caret)::before {
+  right: -32px;
+}
+
 /* Extended touch/hover area - exclude sublist items which use ::after for caret */
 .menu__link:not(.menu__link--sublist)::after {
   content: '';
@@ -106,7 +111,8 @@ a.menu__link {
   background: none !important;
 }
 
-.menu__link:hover::before {
+.menu__link:hover::before,
+.menu__list-item-collapsible:has(button.menu__caret):hover .menu__link::before {
   background: var(--ifm-menu-color-background-hover);
 }
 
@@ -135,13 +141,27 @@ a.menu__link {
 }
 
 /* Only show ::before background for non-category active links */
-.menu__link--active:not([class*="categoryLink"])::before {
+/* Exclude both categoryLink and sublist (expandable categories) unless they're the current page */
+.menu__link--active:not([class*="categoryLink"]):not(.menu__link--sublist)::before {
   background: color-mix(in srgb, var(--color-green-600) 10%, transparent);
+}
+
+/* Also show active state for category links that are the current page */
+.menu__link--sublist.menu__link--active[aria-current="page"]::before,
+.menu__link--active[class*="categoryLink"][aria-current="page"]::before {
+  background: color-mix(in srgb, var(--color-green-600) 10%, transparent);
+}
+
+/* Don't show active background on category link if a child link is also the current page */
+.menu__list-item:has(.menu__list .menu__link[aria-current="page"]) > .menu__list-item-collapsible .menu__link[aria-current="page"]::before {
+  background: transparent !important;
 }
 
 /* Green border on active links - positioned to align with parent's gray border */
 /* z-index: 0 to render above parent's gray border */
-.menu__list .menu__list .menu__link--active:not([class*="categoryLink"])::before {
+.menu__list .menu__list .menu__link--active:not([class*="categoryLink"]):not(.menu__link--sublist)::before,
+.menu__list .menu__list .menu__link--sublist.menu__link--active[aria-current="page"]::before,
+.menu__list .menu__list .menu__link--active[class*="categoryLink"][aria-current="page"]::before {
   z-index: 0;
   background:
     linear-gradient(
@@ -158,6 +178,7 @@ html[data-theme="dark"] .menu__link:hover {
   color: var(--ifm-color-primary);
 }
 
-html[data-theme="dark"] .menu__link:hover::before {
+html[data-theme="dark"] .menu__link:hover::before,
+html[data-theme="dark"] .menu__list-item-collapsible:has(button.menu__caret):hover .menu__link::before {
   background: transparent;
 }
