@@ -9,7 +9,7 @@ image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 
 <img alt="reporting-show-mobile-display" title="reporting-show-mobile-display" src="https://cdn.holistics.io/product/reporting-show-mobile-display-20250210-607.gif" width="800" height="450" />
 
-### Mobile display modes
+## Mobile display modes
 
 Our mobile view follows a single-column structure, stacking blocks vertically. It offers three configuration modes:
 
@@ -20,13 +20,13 @@ Our mobile view follows a single-column structure, stacking blocks vertically. I
   * Modify block height using the height or aspect-ratio properties in the code editor.
 * **None** – The desktop layout remains unchanged on all devices.
 
-### How to update the mobile display
-You can preview and control the mobile display by enabling **Show mobile display** in Dashboard edit mmode: 
+## How to update the mobile view
+You can preview and control the mobile view by enabling **Show mobile display** in Dashboard edit mmode: 
 - **Development**: Support both Visual and Code mode
 - **Reporting**: Support Visual mode only
 
 
-#### Syntax
+## Syntax
 ```tsx
 Dashboard my_dashboard {
   ...
