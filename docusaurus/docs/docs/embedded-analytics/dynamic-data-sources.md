@@ -45,7 +45,7 @@ When naming each data source, use a unique and meaningful identifier (e.g., `cus
 
 Before you can pass the `data_source` value in your embed payload, you need to define it as a user attribute in Holistics.
 
-Navigate to **Settings > User Attributes** and create a new attribute named `data_source`. See [User Attributes Documentation](https://docs.holistics.io/docs/user-attributes#add-new-user-attributes) for detailed instructions.
+Navigate to **Settings > User Attributes** and create a new attribute named `data_source`. See [User Attributes Documentation](/docs/user-attributes#add-new-user-attributes) for detailed instructions.
 
 ![data_source user attribute](https://media.holistics.io/3301aeec-dynamic-datasource-user-attribute.png)
 
