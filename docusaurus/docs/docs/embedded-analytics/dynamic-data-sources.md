@@ -109,58 +109,38 @@ Before deploying to production, use the Embed Sandbox to verify your dynamic dat
 
 ## Alternative: Dynamic schema
 
-If your customers share the same database but use different schemas (common in multi-tenant architectures), you can use dynamic schemas instead of dynamic data sources.
+If your customers share the same database but use different schemas (common in multi-tenant architectures), you can use `schema` instead of `data_source`. The setup follows the same pattern—the key difference is where you apply the variable.
 
-This approach is useful when:
-- All customers are in the same database instance
-- Each customer has their own schema (e.g., `tenant_acme`, `tenant_globex`)
-- You want to avoid managing multiple database connections
-
-### Implementation steps
-
-**1. Create the `schema` user attribute**
-
-Define a `schema` user attribute in Holistics (Settings > User Attributes).
-
-![schema user attribute](https://media.holistics.io/a89d5f2a-dynamic-schema-user-attribute.jpg)
-
-**2. Create a schema variable in AML**
+Instead of setting `data_source_name` at the **dataset** level, you interpolate the schema into `table_name` or `query` at the **model** level:
 
 ```aml
+// Define the variable (same pattern as data_source)
 const client_schema = if (H.current_user.schema) {
                         H.current_user.schema
                       } else {
                         'default_schema'
                       }
-```
 
-**3. Use the variable in your models**
-
-For TableModel:
-```aml
+// Use in TableModel
 Model dynamic_model {
   type: 'table'
   data_source_name: 'my_wh'
   // highlight-next-line
   table_name: '${client_schema}.cities'
 }
-```
 
-For QueryModel:
-```aml
-Model dynamic_model {
+// Or in QueryModel
+Model dynamic_query_model {
   type: 'query'
   data_source_name: 'my_wh'
   query: @sql
-    select *
     // highlight-next-line
-    from ${client_schema}.cities
+    select * from ${client_schema}.cities
   ;;
-  models: []
 }
 ```
 
-**4. Pass the schema in your embed payload**
+Then pass the schema in your embed payload:
 
 ```tsx
 embedded_payload = {
