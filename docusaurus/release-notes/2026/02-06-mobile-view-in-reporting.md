@@ -12,5 +12,5 @@ We’re excited to share that *Mobile view configuration* is now available in Re
 Previously, dashboard editors — especially explorers — had to switch to the Development environment to configure mobile display. This added unnecessary friction and completely blocked explorers, who can only work in Reporting.
 
 ## The solution
-With this features now live, you can configure mobile view *directly in Reporting* when building canvas dashboards.
+With this feature now live, you can configure mobile view *directly in Reporting* when building canvas dashboards.
 Learn more: <https://docs.holistics.io/docs/canvas-dashboard/mobile-responsive>
