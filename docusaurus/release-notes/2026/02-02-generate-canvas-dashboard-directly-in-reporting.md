@@ -1,25 +1,29 @@
 ---
 slug: 2026-02-02-generate-canvas-dashboard-directly-in-reporting
-title: "🖥️ Generate Canvas Dashboard Directly in Reporting"
-description: "Convert Quick dashboards to Canvas dashboards without leaving Reporting."
+title: "🖥️ Generate canvas dashboards from quick dashboards directly in Reporting"
+description: "Generate canvas dashboards from quick dashboards without leaving Reporting."
 date: 2026-02-02
 ---
 
-# 🖥️ Generate Canvas Dashboard directly in Reporting
+# 🖥️ Generate canvas dashboards from quick dashboards directly in Reporting
 
-We're excited to share our new feature: **Generate Canvas Dashboard directly in Reporting**.
+We're excited to share our new feature: **Generate canvas dashboards from quick dashboards directly in Reporting**.
 
 ## ☔ Why we built this
-
-1. **Can't generate Canvas dashboard from Quick dashboard in Reporting:** Previously, converting a dashboard from version 3.0 → version 4.0 **always** navigated you to Development (even when “Edit on Reporting” was turned on), which:
+1. **Can't generate canvas dashboards from quick dashboards in Reporting:** Previously, converting a dashboard from version 3.0 → version 4.0 **always** navigated you to Development (even when “Edit on Reporting” was turned on), which:
    - **Disrupts your editing workflow** when you expect to continue your work in Reporting but are redirected to Development instead.
-   - **Restricts Explorers from converting Quick dashboards into Canvas dashboards**, including those in their personal workspace.
-2. **Can't select the destination folder to save the generated Canvas dashboard:** All dashboards created from Development are automatically placed in the public root folder.
+   - **Restricts explorers from converting quick dashboards into canvas dashboards**, including those in their personal workspace.
+2. **Can't select the destination folder to save the generated canvas dashboard:** All dashboards created from Development are automatically placed in the public root folder.
 
 ## ⭐ What's new
+This update enables you to:
+1. **Generate directly in Reporting**: When generating canvas dashboards from quick dashboards:
+- **For dashboards in Public workspace**:
+   + “Edit on Reporting” is enabled: The system prioritizes to generate dashboards directly in Reporting
+   + “Edit on Reporting” is disabled: Users (with permission) will be navigated to Development to generate dashboards.
+- **For dashboards in Personal workspace**: Generate directly in Reporting.
 
-- **Generate directly in Reporting:** Convert Quick Dashboards to Canvas in Reporting without navigating to Development (when Dashboard Editing on Reporting = ON).
-- **Explorer self-serve migration:** Explorers can now generate Canvas dashboards, including from their **Personal workspace**.
+2. **Choose the saving folder:** Save to the Public workspace for team sharing, or the Personal workspace for private exploration
 
 ## 📚 Documentation
 
