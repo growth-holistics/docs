@@ -1,6 +1,6 @@
 ---
 slug: 2026-02-06-mobile-view-in-reporting
-title: ":iphone:Configure Mobile view in Reporting"
+title: ":iphone: Configure mobile view in Reporting"
 date: 2026-02-06
 ---
 
