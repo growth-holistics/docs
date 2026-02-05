@@ -20,7 +20,7 @@ Our mobile view follows a single-column structure, stacking blocks vertically. I
   * Modify block height using the height or aspect-ratio properties in the code editor.
 * **None** – The desktop layout remains unchanged on all devices.
 
-## How to update the mobile view
+## How to configure the mobile view
 You can preview and control the mobile view by enabling **Show mobile display** in Dashboard edit mode: 
 - **Development**: Support both Visual and Code mode
 - **Reporting**: Support Visual mode only
