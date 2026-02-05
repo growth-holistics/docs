@@ -5,7 +5,7 @@ sidebar_label: "Send to Slack"
 
 Enabling Slack integration to deliver scheduled reports/dashboards to your Slack team. This helps your team keep in touch with the latest data changes as well as start discussing data questions instantly from Slack.
 
-<VideoPlayer src="https://cdn.holistics.io/docs/data-delivery/slack/slack-schedule.mp4" />
+<VideoPlayer src="https://media.holistics.io/d466c061-slack-schedule.mp4" />
 
 
 ## Data Freshness
