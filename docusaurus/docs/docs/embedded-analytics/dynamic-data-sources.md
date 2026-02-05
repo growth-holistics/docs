@@ -2,7 +2,7 @@
 title: "Dynamic data sources for embedded analytics"
 description: "Point your embedded dashboards to different database dynamically for each customer"
 sidebar_label: "Dynamic Data Sources"
-image: "https://cdn.holistics.io/product/modeling-dynamic-source-embed-20240830-218.png"
+image: "https://media.holistics.io/ae3d740d-embed-dynamic-dw.png"
 ---
 
 ## Introduction
