@@ -31,7 +31,7 @@ For example, inventory-related metrics are not tied to individual orders or user
 
 Imagine a user asking: **"What is the total inventory quantity available by user email?"**. This question doesn't make sense, as inventory exists at the product level, not the user level. Yet with the default relationship setup, they can drag `Total Quantity Available` (from `fact_inventory`) and `User Email` (from `dim_users`) into a report, and the system will return results.
 
-![](https://media.holistics.io/bcd20446-fd-incorrect.png)
+<img alt="Incorrect result showing inventory quantity by user email" src="https://media.holistics.io/bcd20446-fd-incorrect.png" />
 
 The most dangerous aspect of these queries is that they fail silently. Because the query executes successfully and produces plausible-looking output, end users may assume the results are correct, even though the breakdown itself is fundamentally invalid.
 
