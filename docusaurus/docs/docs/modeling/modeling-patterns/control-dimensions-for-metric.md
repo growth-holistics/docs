@@ -7,11 +7,11 @@ description: Control how filters and aggregations flow between models in relatio
 
 In a well-designed analytical setup, **each metric should only be broken down by dimensions that are semantically relevant to it**. While many fields may be technically joinable, only a subset of those combinations preserve the intended meaning of a metric.
 
-This document shows how you can **explicitly control which dimensions can be used with each metric** in Holistics.
-
 <figure class='video-container'>
     <iframe width="560" height="315" src="https://www.youtube.com/embed/-aNOCHtAD1U?si=Nt3FcAtbMWZ3c3d" title="Video demonstrating how to control dimensions for metrics" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </figure>
+
+This document shows how you can **explicitly control which dimensions can be used with each metric** in Holistics.
 
 For example, in a typical multi-fact ([**galaxy schema**](/docs/modeling/modeling-patterns/galaxy-schema)) setup shown below, order-related metrics and inventory-related metrics **each have their own distinct set of compatible dimensions**.
 
@@ -31,6 +31,7 @@ For example, inventory-related metrics are not tied to individual orders or user
 
 Imagine a user asking: **"What is the total inventory quantity available by user email?"**. This question doesn't make sense, as inventory exists at the product level, not the user level. Yet with the default relationship setup, they can drag `Total Quantity Available` (from `fact_inventory`) and `User Email` (from `dim_users`) into a report, and the system will return results.
 
+![](https://media.holistics.io/bcd20446-fd-incorrect.png)
 
 The most dangerous aspect of these queries is that they fail silently. Because the query executes successfully and produces plausible-looking output, end users may assume the results are correct, even though the breakdown itself is fundamentally invalid.
 
@@ -170,6 +171,8 @@ As a result:
 * ❌ Cross-fact joins are no longer possible
 
 This turns semantic correctness into a **default guarantee**, not a guideline.
+
+![](https://media.holistics.io/e6097415-fd-block-correct.png)
 
 <!-- Bidirectional flow (`two_way`) is also supported, but should be used selectively. For star schemas and galaxy schemas, `one_way` provides a safe default that prevents cross-fact joins while preserving intended analytical flexibility.
 
