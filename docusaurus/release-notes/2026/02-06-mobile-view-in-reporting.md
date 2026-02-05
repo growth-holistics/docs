@@ -14,4 +14,4 @@ Previously, dashboard editors — especially explorers — had to switch to the 
 ## The solution
 With this feature now live, you can configure mobile view *directly in Reporting* when building canvas dashboards.
 
-Learn more: <a href="https://docs.holistics.io/docs/canvas-dashboard/mobile-responsive" target="_blank">Mobile responsiveness<a/>
+Learn more: <a href="https://docs.holistics.io/docs/canvas-dashboard/mobile-responsive" target="_blank">Mobile responsiveness</a>
