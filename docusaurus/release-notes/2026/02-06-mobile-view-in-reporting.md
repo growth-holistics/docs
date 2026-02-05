@@ -6,7 +6,7 @@ date: 2026-02-06
 
 We’re excited to share that *Mobile view configuration* is now available in Reporting! Dashboard editors can now set up responsive mobile layout directly where they already work — without switching to Development.
 
-![Mobile view in Reporting](https://media.holistics.io/3de5152b-mobile.png)
+<img alt="Configuring mobile view for a dashboard in Reporting mode" title="Mobile view in Reporting" src="https://media.holistics.io/3de5152b-mobile.png" />
 
 ## The problem we’ve solved
 Previously, dashboard editors — especially explorers — had to switch to the Development environment to configure mobile display. This added unnecessary friction and completely blocked explorers, who can only work in Reporting.
