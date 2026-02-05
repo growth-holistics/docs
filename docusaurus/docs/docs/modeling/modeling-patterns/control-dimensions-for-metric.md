@@ -172,7 +172,7 @@ As a result:
 
 This turns semantic correctness into a **default guarantee**, not a guideline.
 
-![](https://media.holistics.io/e6097415-fd-block-correct.png)
+<img alt="Dimension blocked from being used with metric after setting one_way filter direction" src="https://media.holistics.io/e6097415-fd-block-correct.png" />
 
 <!-- Bidirectional flow (`two_way`) is also supported, but should be used selectively. For star schemas and galaxy schemas, `one_way` provides a safe default that prevents cross-fact joins while preserving intended analytical flexibility.
 
