@@ -1,44 +1,33 @@
 ---
-title: "Query Holistics Dataset via API"
-sidebar_label: "Query Dataset via API"
-description: "Access your Holistics datasets from any application. Define metrics once, query them everywhere (Python, internal tools, data pipelines, or any system that makes HTTP requests)."
-slug: "/docs/data-exploration/query-dataset-via-api"
+title: "Query data via API"
+sidebar_label: "Query data via API"
+description: "Step-by-step guide to querying your metrics and dimensions programmatically via REST API."
+slug: "/docs/semantic-api/query-data"
 ---
 
-You’ve already done the hard part: **defining trusted business metrics in Holistics** (revenue logic, customer segments, sales velocity). Your team relies on them in dashboards and reports every day.
+This guide shows you how to query your metrics and dimensions programmatically. For background on why this matters, see [Open Semantic Layer](/docs/semantic-api/open-semantic-layer).
 
-Now you can use those same metric definitions outside Holistics.
+## How it works
 
-Holistics **lets you query datasets programmatically**, so you can pull governed metrics into notebooks, internal applications, and automated workflows, without rebuilding logic in every tool.
+You specify which dimensions and metrics you want. Holistics executes the query against your data warehouse and returns the aggregated results as JSON.
+
+<img alt="A diagram showing the flow of querying data via API from an external tool. An external app sends an API request with a query to Holistics, which returns the data as JSON." title="Query data flow" src="https://media.holistics.io/ac3cf193-query-dataset-api-howto.png" />
+
+The API handles all the complexity: joining tables, applying aggregations, respecting relationships, and enforcing permissions. Your external application just receives clean, governed data.
 
 <figure class='video-container'>
   <iframe width="560" height="315" src="https://www.youtube.com/embed/dZ-GqtS1w7c?si=RMJ8wou_FCD8KVRM&autoplay=1&mute=1&loop=1&playlist=dZ-GqtS1w7c" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </figure>
 
-## What You Can Build
+## Quick start
 
-With programmatic access to your Holistics datasets, you can:
-
-- **Enrich analysis**: Pull metrics into notebook tools (like Jupyter) and combine them with external data sources
-- **Power applications**: Serve trusted numbers to internal tools, customer portals, or operational systems
-- **Automate workflows**: Trigger actions from metric thresholds (alerts, reorders, notifications)
-- **Extend reporting**: Create custom visualizations or embed data where Holistics dashboards don’t reach
-
-Your metric definitions stay centralized and governed in Holistics. External tools simply consume the results.
-
-## How It Works
-
-You query a Holistics dataset by specifying which dimensions and metrics you want. The API returns the aggregated results as JSON.
-
-<img alt="A diagram showing the flow of querying a Holistics dataset via API from an external tool. An external app sends an API request with a query to Holistics, which returns the data as JSON." title="Query Dataset Flow" src="https://media.holistics.io/ac3cf193-query-dataset-api-howto.png" />
-
-## Quick Start
-
-### 1. Get Your API Key
+### 1. Get your API key
 
 Go to **User Settings** in Holistics and generate an API key. You'll include this key in every API request using the `X-Holistics-Key` header.
 
-### 2. Find Your Dataset ID
+### 2. Find your dataset ID
+
+Your metrics and dimensions are organized in datasets. To query them, you'll need the dataset ID.
 
 **Option A: From the URL**
 
@@ -58,9 +47,9 @@ List all datasets you have access to:
 GET /api/v2/data_sets
 ```
 
-### 3. Build Your Query
+### 3. Build your query
 
-To query a dataset, send a POST request to:
+Send a POST request specifying the dimensions and metrics you want:
 
 ```
 POST /api/v2/data_sets/{id}/submit_query
@@ -78,7 +67,7 @@ The request body specifies what data you want:
 ```
 
 - **dimensions**: Fields to group by (e.g., `countries.name`, `products.category`)
-- **metrics**: Aggregated measures defined in your dataset (e.g., `gmv`, `order_count`)
+- **metrics**: Aggregated measures to calculate (e.g., `gmv`, `order_count`)
 
 <details>
 <summary>Example: curl</summary>
@@ -124,7 +113,7 @@ data = response.json()
 
 </details>
 
-### 4. Get Results
+### 4. Get results
 
 The API returns JSON with field names and row values:
 
@@ -142,17 +131,17 @@ The API returns JSON with field names and row values:
 }
 ```
 
-## API Reference
+## API reference
 
 ### Endpoints
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
 | `/data_sets` | GET | List available datasets |
-| `/data_sets/{id}` | GET | Get dataset structure (models, fields, metrics) |
-| `/data_sets/{id}/submit_query` | POST | Query the dataset |
+| `/data_sets/{id}` | GET | Get available dimensions and metrics |
+| `/data_sets/{id}/submit_query` | POST | Query data |
 
-### Query Object
+### Query object
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -161,7 +150,7 @@ The API returns JSON with field names and row values:
 | `filters` | array | Conditions to filter data |
 | `limit` | number | Maximum rows to return |
 
-### Regional Endpoints
+### Regional endpoints
 
 | Region | Base URL |
 |--------|----------|
@@ -169,14 +158,14 @@ The API returns JSON with field names and row values:
 | US | `https://us.holistics.io/api/v2` |
 | EU | `https://eu.holistics.io/api/v2` |
 
-:::tip Finding Your Region
+:::tip Finding your region
 Check the URL when you log into Holistics (`secure.holistics.io` is APAC, `us.holistics.io` is US, `eu.holistics.io` is EU).
 :::
 
 ### Authentication
 
-Include your API key in the `X-Holistics-Key` header with every request. See the [Quick Start examples](#3-build-your-query) above for curl and Python implementations.
+Include your API key in the `X-Holistics-Key` header with every request. See the [Quick start examples](#3-build-your-query) above for curl and Python implementations.
 
-## Next Steps
+## Next steps
 
 - **Full API reference**: Explore all endpoints in the [API documentation](/api/#tag/Data-Sets)

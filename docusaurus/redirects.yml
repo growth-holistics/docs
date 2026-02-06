@@ -1502,3 +1502,7 @@ redirects:
     dst: /docs/embedded-analytics/email-subscriptions
   - src: /docs/embedded-analytics/embed-portal/ask-ai
     dst: /docs/embedded-analytics/ask-ai
+
+  # Feb 2026: Reposition Query Dataset via API to Programmatic Access section
+  - src: /docs/data-exploration/query-dataset-via-api
+    dst: /docs/semantic-api/query-data

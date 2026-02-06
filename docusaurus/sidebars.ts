@@ -401,7 +401,6 @@ const sidebars = {
             },
             "docs/actions",
             { type: "doc", id: "docs/data-format" },
-            { type: "doc", id: "docs/data-exploration/query-dataset", label: "Query Dataset via API" },
           ],
         },
         {
@@ -722,6 +721,15 @@ const sidebars = {
             "docs/cli/index",
             "docs/cli/aml",
             "docs/cli/dbt",
+          ],
+        },
+
+        {
+          type: "category",
+          label: "Semantic API",
+          items: [
+            { type: "doc", id: "docs/semantic-api/open-semantic-layer", label: "Open semantic layer" },
+            { type: "doc", id: "docs/semantic-api/query-data" },
           ],
         },
 
