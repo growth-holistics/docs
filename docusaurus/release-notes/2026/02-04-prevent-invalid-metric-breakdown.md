@@ -12,9 +12,7 @@ These queries run successfully and return plausible numbers, but the results are
 
 Now you can **control which dimensions can be used with each metric** using the `filter_direction` property on relationships.
 
-<figure class='video-container'>
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/-aNOCHtAD1U?si=Nt3FcAtbMWZ3c3d" title="Video explaining how to prevent invalid metric breakdowns using filter_direction" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</figure>
+<VideoPlayer src="https://media.holistics.io/1fae9f3a-controlling-dimensions-with-metric-with-sub.mp4" title="Video explaining how to prevent invalid metric breakdowns using filter_direction" />
 
 ## Why this matters
 
