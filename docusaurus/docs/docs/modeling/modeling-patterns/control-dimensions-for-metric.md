@@ -7,7 +7,7 @@ description: Control how filters and aggregations flow between models in relatio
 
 In a well-designed analytical setup, **each metric should only be broken down by dimensions that are semantically relevant to it**. While many fields may be technically joinable, only a subset of those combinations preserve the intended meaning of a metric.
 
-<VideoPlayer src="https://media.holistics.io/1fae9f3a-controlling-dimensions-with-metric-with-sub.mp4" />
+<VideoPlayer src="https://media.holistics.io/1fae9f3a-controlling-dimensions-with-metric-with-sub.mp4" title="Video demonstrating how to control dimensions for metrics" />
 
 This document shows how you can **explicitly control which dimensions can be used with each metric** in Holistics.
 
