@@ -15,7 +15,7 @@ Previously, dashboard editors — especially explorers — had to switch to the 
 
 ## The solution
 With this feature, you will be able to select themes to apply *directly in Reporting* when building canvas dashboards.
-For more information on Dashboard themes, refer to our public doc: <https://docs.holistics.io/docs/dashboards/themes>
+For more information on Dashboard themes, refer to our [public doc](https://docs.holistics.io/docs/dashboards/themes).
 
 ## Timeline
 This feature is under development, and expect to be available by the end of Feb 2026.
