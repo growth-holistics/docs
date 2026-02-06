@@ -2,7 +2,7 @@
 title: "Open semantic layer"
 sidebar_label: "Open Semantic Layer"
 description: "Your metrics shouldn't be locked inside a single tool. Query your Holistics semantic layer from any application."
-slug: "/docs/semantic-api/open-semantic-layer"
+slug: "/docs/open-semantic-layer"
 ---
 
 ## Your metrics, everywhere
@@ -10,6 +10,39 @@ slug: "/docs/semantic-api/open-semantic-layer"
 Traditional BI tools lock your metric definitions inside their platform. Define "revenue" in one tool, and you can't use that same logic in a Python script or feed it to an AI agent.
 
 Holistics takes a different approach: **your semantic layer is open**. Once you define a metric in Holistics, you can query it from anywhere - notebooks, internal applications, data pipelines, or any system that makes HTTP requests. One definition, unlimited consumption.
+
+## What makes it open
+
+An "open" semantic layer isn't just about having an API. It's about giving you full ownership and control over your business logic through three pillars:
+
+### Code-based definitions
+
+Your metrics are defined in [AML (Analytics Modeling Language)](/as-code/aml/overview) - human-readable code that lives in your repository, not hidden inside a proprietary database.
+
+This means your semantic layer is:
+
+- **Portable** - Move between environments or tools without losing your work
+- **Reviewable** - Use code review workflows for metric changes
+- **Transparent** - Anyone can read and understand how metrics are calculated
+
+### Version controlled
+
+Because your semantic layer is code, you get the full power of [Git version control](/docs/git-version-control):
+
+- **History** - See who changed what and when
+- **Branching** - Test metric changes in isolation before merging
+- **Rollback** - Revert problematic changes instantly
+- **Collaboration** - Multiple team members can work on different parts simultaneously
+
+### Programmatically accessible
+
+Query your metrics from anywhere via [API](/docs/semantic-api/query-data) and [CLI](/docs/cli):
+
+- **API** - HTTP endpoints let any application fetch governed metrics
+- **CLI** - Local development tools integrate with your existing workflows
+- **CI/CD** - Validate metric definitions automatically before deployment
+
+Together, these ensure you're never locked in. Your business logic stays yours.
 
 ## Why this matters
 

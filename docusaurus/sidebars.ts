@@ -16,6 +16,7 @@ const sidebars = {
             "docs/key-concepts",
             "docs/difference",
             "docs/how-holistics-fits-data-stack",
+            "docs/open-semantic-layer",
           ],
         },
         {
@@ -665,10 +666,9 @@ const sidebars = {
     },
     {
       type: "category",
-      label: "Development Workflow",
+      label: "Developer Workflow",
       collapsible: false,
       items: [
-        // Version Control - NO CHANGE
         {
           type: "category",
           label: "Version Control (Git)",
@@ -711,8 +711,13 @@ const sidebars = {
           ]
         },
 
-
-        // CLI - NO CHANGE
+        {
+          type: "category",
+          label: "Semantic API",
+          items: [
+            { type: "doc", id: "docs/semantic-api/query-data" },
+          ],
+        },
         {
           type: "category",
           label: "CLI",
@@ -723,17 +728,6 @@ const sidebars = {
             "docs/cli/dbt",
           ],
         },
-
-        {
-          type: "category",
-          label: "Semantic API",
-          items: [
-            { type: "doc", id: "docs/semantic-api/open-semantic-layer", label: "Open semantic layer" },
-            { type: "doc", id: "docs/semantic-api/query-data" },
-          ],
-        },
-
-        // dbt Integration - NO CHANGE
         {
           type: "category",
           label: "dbt Integration",

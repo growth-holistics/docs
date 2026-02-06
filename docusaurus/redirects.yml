@@ -1506,3 +1506,7 @@ redirects:
   # Feb 2026: Reposition Query Dataset via API to Programmatic Access section
   - src: /docs/data-exploration/query-dataset-via-api
     dst: /docs/semantic-api/query-data
+
+  # Feb 2026: Move Open Semantic Layer to How Holistics Works section
+  - src: /docs/semantic-api/open-semantic-layer
+    dst: /docs/open-semantic-layer
