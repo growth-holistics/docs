@@ -4,12 +4,6 @@ sidebar_label: "Email Subscriptions"
 description: "Enable your embed users to schedule and receive dashboard data via email"
 ---
 
-:::warning UNDER DEVELOPMENT
-This feature is under development. Target GA: January 2026. 
-
-If you'd like early access, contact [support@holistics.io](mailto:support@holistics.io) to join the waitlist.
-:::
-
 ## Introduction
 
 Email subscriptions **let embed users schedule dashboards to be emailed to themselves regularly**, so they can stay up to date without logging into your app.
