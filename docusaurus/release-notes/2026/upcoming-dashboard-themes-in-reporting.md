@@ -1,6 +1,8 @@
 ---
 slug: upcoming-dashboard-themes-in-reporting
-title: "Configure Dashboard themes in Reporting"
+title: "Configure dashboard themes in Reporting"
+description: "Announcing the upcoming ability for dashboard editors to configure and apply themes directly within the Reporting environment."
+sidebar_label: "Upcoming: Dashboard Themes in Reporting"
 date: 2026-02-07
 ---
 
