@@ -1,6 +1,7 @@
 ---
 slug: 2026-02-06-email-subscriptions-for-embedded-analytics
 title: "📧 Email Subscriptions for Embedded Analytics"
+sidebar_label: "Email Subscriptions for Embedded Analytics"
 description: "Enable your embed users to schedule and receive dashboard data via email automatically."
 date: 2026-02-06
 ---
