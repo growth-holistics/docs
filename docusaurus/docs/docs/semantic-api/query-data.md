@@ -150,6 +150,108 @@ The API returns JSON with field names and row values:
 | `filters` | array | Conditions to filter data |
 | `limit` | number | Maximum rows to return |
 
+### Query examples
+
+#### Basic query
+
+Query GMV by country:
+
+```json
+{
+  "query": {
+    "dimensions": [{"field": "countries.name"}],
+    "metrics": [{"field": "gmv"}]
+  }
+}
+```
+
+#### Multiple dimensions
+
+Break down by country and product category:
+
+```json
+{
+  "query": {
+    "dimensions": [
+      {"field": "countries.name"},
+      {"field": "products.category"}
+    ],
+    "metrics": [
+      {"field": "gmv"},
+      {"field": "order_count"}
+    ]
+  }
+}
+```
+
+#### Filter by value
+
+Only include orders from specific countries:
+
+```json
+{
+  "query": {
+    "dimensions": [{"field": "countries.name"}],
+    "metrics": [{"field": "gmv"}],
+    "filters": [
+      {
+        "field": "countries.name",
+        "operator": "is",
+        "value": ["United States", "United Kingdom"]
+      }
+    ]
+  }
+}
+```
+
+#### Filter by date range
+
+Query data for a specific time period:
+
+```json
+{
+  "query": {
+    "dimensions": [{"field": "orders.created_date"}],
+    "metrics": [{"field": "gmv"}],
+    "filters": [
+      {
+        "field": "orders.created_date",
+        "operator": "between",
+        "value": ["2025-01-01", "2025-12-31"]
+      }
+    ]
+  }
+}
+```
+
+#### Limit results
+
+Get top 10 results:
+
+```json
+{
+  "query": {
+    "dimensions": [{"field": "products.name"}],
+    "metrics": [{"field": "gmv"}],
+    "limit": 10
+  }
+}
+```
+
+#### Filter operators
+
+| Operator | Description | Example value |
+|----------|-------------|---------------|
+| `is` | Equals any of the values | `["USA", "UK"]` |
+| `isNot` | Not equal to any of the values | `["Unknown"]` |
+| `contains` | Contains substring | `["phone"]` |
+| `notContains` | Does not contain substring | `["test"]` |
+| `greaterThan` | Greater than | `[100]` |
+| `lessThan` | Less than | `[1000]` |
+| `between` | Between two values (inclusive) | `["2025-01-01", "2025-12-31"]` |
+| `isNull` | Value is null | `[]` |
+| `isNotNull` | Value is not null | `[]` |
+
 ### Regional endpoints
 
 | Region | Base URL |
