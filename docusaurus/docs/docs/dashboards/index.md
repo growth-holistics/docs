@@ -117,6 +117,7 @@ Holistics 4.0 is fully backward compatible for your account, so you can continue
 #### 3. I'm using both canvas dashboards and quick dashboards. Is the older version going to be deprecated, and when?
 
 While we have already moved to canvas-only for accounts created after **February 10, 2026**, there is no finalized deprecation date for existing users. The earliest potential timeframe for retiring quick dashboards is the **end of 2026**. We will provide at least a **six-month advance notice** before any changes occur to ensure you have plenty of time to transition.
+
 In the meantime, we recommend using canvas dashboards for any new work to take advantage of our latest features.
 
 #### 4. How to generate a canvas dashboard from a quick dashboard?
