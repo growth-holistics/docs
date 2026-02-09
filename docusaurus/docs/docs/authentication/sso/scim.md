@@ -143,7 +143,7 @@ Groups in your identity provider map directly to groups in Holistics by name. Wh
 You can use synced groups in two ways:
 
 1. **Assign groups to resources**: Give a group access to specific folders, dashboards, or datasets.
-2. **Map groups to roles**: Automatically assign a role to all users in a group (see [Group-to-Role Mapping](#step-1-configure-group-to-role-mapping)).
+2. **Map groups to roles**: Automatically assign a role to all users in a group (see [Group-to-Role Mapping](#step-2-configure-group-to-role-mapping)).
 
 ## Transitioning Existing Organizations
 
