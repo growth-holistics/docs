@@ -39,7 +39,7 @@ Once SCIM is enabled, you'll have two types of users in Holistics:
 
 - **Manually-created users** are users you create directly in Holistics. You can still add users manually if needed. If a user with the same email is later synced from your identity provider, they become a synced user.
 
-<img src="https://media.holistics.io/c0f8ed2a-users-management-scim.png" alt="users-management-scim.png" />
+<img src="https://media.holistics.io/c0f8ed2a-users-management-scim.png" alt="User management page in Holistics showing a table of users with a 'Source' column indicating whether they are 'Synced' or 'Manual'." />
 
 You can identify the user type by checking the **Source** column in the User Management page.
 
