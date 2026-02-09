@@ -35,7 +35,9 @@ HTTP_FILES=""
 
 for FILE in $FILES; do
     [[ -z "$FILE" || "$FILE" == *"check_http_string.sh" ]] && continue
-    
+    # Skip SVG files - they contain standard W3C namespace URIs (e.g. http://www.w3.org/2000/svg)
+    [[ "$FILE" == *.svg ]] && continue
+
     if [[ -f "$FILE" ]] && grep -q "http://" "$FILE"; then
         echo "❌ Found unsafe HTTP in: $FILE"
         HTTP_FILES="$HTTP_FILES $FILE"
