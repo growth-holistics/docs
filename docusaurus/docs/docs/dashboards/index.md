@@ -9,7 +9,7 @@ toc_max_heading_level: 3
 :::info
 Holistics offers two dashboard types:
 
-- **Canvas dashboard**: Our latest, most innovative engine. We highly recommend using canvas dashboards for the best experience and advanced customization.
+- **Canvas dashboard**: Our latest, most innovative dashboard. We highly recommend using canvas dashboards for the best experience and advanced customization.
 - [**Quick dashboard**](/docs/dashboards/quick-dashboards): Now a legacy version. Please note that this version has been deprecated for all new accounts created since **February 10, 2026**.
 
 For more details on the differences between these two dashboard types, see [this comparison section](/docs/dashboards/quick-dashboards#compare-canvas-dashboard-and-quick-dashboard).
