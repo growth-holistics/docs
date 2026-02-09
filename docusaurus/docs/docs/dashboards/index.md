@@ -10,7 +10,7 @@ toc_max_heading_level: 3
 Holistics offers two dashboard types:
 
 - **Canvas dashboard**: Our latest, most innovative engine. We highly recommend using canvas dashboards for the best experience and advanced customization.
-- [**Quick dashboard**](/docs/dashboards/quick-dashboards): 😞 Now a legacy version. Please note that this version has been deprecated for all new accounts created since February 10, 2026.
+- [**Quick dashboard**](/docs/dashboards/quick-dashboards): Now a legacy version. Please note that this version has been deprecated for all new accounts created since **February 10, 2026**.
 
 For more details on the differences between these two dashboard types, see [this comparison section](/docs/dashboards/quick-dashboards#compare-canvas-dashboard-and-quick-dashboard).
 :::
@@ -109,15 +109,14 @@ Canvas dashboard is available exclusively on **Holistics version 4.0**. Please e
 
 #### 2. What happens to my existing dashboards if I migrate from Holistics version 3.0 to 4.0?
 
-Your existing dashboards will remain *fully functional and unchanged* after the migration.
+Your existing dashboards will remain **fully functional and unchanged** after the migration.
 Holistics 4.0 is fully backward compatible for your account, so you can continue to use both quick dashboards (your current version) and the new canvas dashboards side-by-side. Everything will continue to work exactly as expected.
 
-*Our recommendation:* While your existing dashboards are supported, we strongly recommend converting them to canvas dashboards. As our most modern and innovative version, Canvas dashboard offers the best overall experience and advanced capabilities, whereas Quick dashboard is now maintained as a legacy version.
+**Our recommendation:** While your existing dashboards are supported, we strongly recommend converting them to canvas dashboards. As our most modern and innovative version, Canvas dashboard offers the best overall experience and advanced capabilities, whereas Quick dashboard is now maintained as a legacy version.
 
 #### 3. I'm using both canvas dashboards and quick dashboards. Is the older version going to be deprecated, and when?
 
-While we have already moved to canvas-only for accounts created after *February 10, 2026*, there is no finalized deprecation date for existing users.
-The earliest potential timeframe for retiring quick dashboards is the *end of 2026*. We will provide at least a *six-month advance notice* before any changes occur to ensure you have plenty of time to transition.
+While we have already moved to canvas-only for accounts created after **February 10, 2026**, there is no finalized deprecation date for existing users. The earliest potential timeframe for retiring quick dashboards is the **end of 2026**. We will provide at least a **six-month advance notice** before any changes occur to ensure you have plenty of time to transition.
 In the meantime, we recommend using canvas dashboards for any new work to take advantage of our latest features.
 
 #### 4. How to generate a canvas dashboard from a quick dashboard?
