@@ -1,5 +1,5 @@
 ---
-title: "Controlling filter and grouping paths"
+title: "[Beta] Controlling filter and grouping paths"
 description: Control how filters and groupings flow between models in relationships
 slug: /docs/filter-direction
 ---
