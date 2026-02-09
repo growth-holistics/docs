@@ -65,7 +65,7 @@ Follow these steps to enable SCIM provisioning for your organization.
    - **Certificate**: Required by your identity provider to authenticate SCIM requests
    - **Group to role mapping**: Configure role assignments for synced users
 
-<img src="https://media.holistics.io/aa98c5e1-scim-enablement.png" alt="scim-enablement.png" />
+<img src="https://media.holistics.io/aa98c5e1-scim-enablement.png" alt="SCIM provisioning settings in Holistics, showing the toggle to enable it, the SCIM Base URL, and the Certificate." />
 
 ### Step 2: Configure Group-to-Role Mapping
 
