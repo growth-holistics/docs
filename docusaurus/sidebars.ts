@@ -859,7 +859,6 @@ const sidebars = {
             { type: "doc", id: "docs/embedded-analytics/embed-portal/getting-started", },
             { type: "doc", id: "docs/embedded-analytics/embed-portal/parameters-reference", },
             { type: "doc", id: "docs/embedded-analytics/embed-portal/permission-settings", },
-            { type: "doc", id: "docs/embedded-analytics/embed-portal/role-based-portal-access", },
             { type: "doc", id: "docs/embedded-analytics/embed-portal/interactive-embedding", },
             { type: "doc", id: "docs/embedded-analytics/embed-portal/identity-workspace-settings", },
             { type: "doc", id: "docs/embedded-analytics/embed-portal/manage-user-dashboards", },
@@ -869,6 +868,14 @@ const sidebars = {
         { type: "doc", id: "docs/embedded-analytics/email-subscriptions", },
         { type: "doc", id: "docs/embedded-analytics/dynamic-data-sources", },
         { type: "doc", id: "docs/embedded-analytics/multi-environment", },
+        {
+          type: "category",
+          label: "Use Cases",
+          items: [
+            { type: "doc", id: "docs/embedded-analytics/role-based-portal-access", },
+            { type: "doc", id: "docs/embedded-analytics/saas-tiered-plans", },
+          ],
+        },
         { type: "doc", id: "docs/embedded-analytics/embed-workers", },
         { type: "doc", id: "docs/embedded-analytics/security", label: "Security", },
         { type: "doc", id: "docs/embedded-analytics/faqs", },

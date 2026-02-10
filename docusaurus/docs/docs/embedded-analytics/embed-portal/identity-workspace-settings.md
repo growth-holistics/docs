@@ -1,6 +1,6 @@
 ---
-title: "Embed Portal - Identity & Workspace Settings"
-sidebar_label: "Identity & Workspace Settings"
+title: "Identity & Workspace"
+sidebar_label: "Identity & Workspace"
 description: "This guide shows you how to set up identity and workspace permissions for your embed users"
 ---
 
