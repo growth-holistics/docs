@@ -53,7 +53,7 @@ Please do not include any sensitive data (for example, user's password) inside t
 
 ## Enforcing Data Access Control the right way
 
-Although it seems that both [**Permission Settings**](/embedded/single-dashboard/permission-settings) and [**Control Settings**](/embedded/single-dashboard/controls-settings.md) can restrict user's access to data, in reality, they serve two different purposes.
+Although it seems that both [**Permission Settings**](/embedded/single-dashboard/permission-settings) and [**Control Settings**](/embedded/single-dashboard/basic-settings#control-settings) can restrict user's access to data, in reality, they serve two different purposes.
 
 Here is the general rule of thumb to help you decide which one to use:
 

@@ -1,24 +1,24 @@
 ---
-title: "Single Dashboard embedding - Drill-Through"
-sidebar_label: "Embedded Drill-Through"
+title: "Drill-through"
+sidebar_label: "Drill-Through"
 description: "Dig deeper into your data with drill-through in Embedded Analytics"
 image: "https://cdn.holistics.io/product/embedded-og-image-20240916-284.png"
 
 ---
 
-:::tip Knowledge Checkpoint
-This documentation assumes you have gone through the following documentation:
+:::tip Knowledge checkpoint
+This documentation assumes you're familiar with:
 - [Drill-Through](/docs/interactions/drill-through)
-- [How to embed your Holistics Dashboard](/embedded)
+- [How to embed your Holistics dashboard](/embedded)
 :::
 
 ## Introduction
 
-**Drill-Through** is a great way to allow your embed users to dig deeper, explore data related to the ones currently presented, and generate more business insights. Drill-Through in embedded dashboards behave exactly like how it is in normal dashboards, aside from some additional setting up steps.
+**Drill-through** lets your embedded users dig deeper, explore related data, and generate more business insights. Drill-through in embedded dashboards works exactly like it does in normal dashboards, with a few additional setup steps.
 
-## How to set up Drill-Through in Embedded Dashboard
+## How to set up drill-through in embedded dashboards
 
-:::info **Pre-requisite**
+:::info **Prerequisite**
 You must have already set up a drill-through for the dashboard inside Holistics.
 :::
 
@@ -30,34 +30,34 @@ To enable drill-through in your embedded dashboard, add the `drillthroughs` valu
 payload = {
 	settings: settings,
 	permissions: permissions,
-	filters: filters, 
+	filters: filters,
 	drillthroughs: drillthroughs,
 	exp: expired_time
 }
 ```
 
 
-The `drillthroughs` value comprises of the id(s) of the dashboard that you allow your embed users to drill to.
+The `drillthroughs` value contains the ID(s) of the dashboards that you allow your embedded users to drill into.
 
 ### Add destination dashboard_id to the `drillthroughs`
 
 :::info Notes
-Your dashboard inside Holistics may be able to drill to multiple dashboards. To control which dashboard you allow your embed users to drill to, you need to **explicitly** add the drill-able dashboard's ID to the `drillthroughs` value. 
+Your dashboard inside Holistics may drill to multiple dashboards. To control which ones your embedded users can access, you need to **explicitly** add each destination dashboard's ID to the `drillthroughs` value.
 :::
 
-For example, your dashboard **A inside Holistics** can drill to dashboard **B, C, D, E** with id **123, 456, 789, and 111** respectively. If you want your users to drill from your **embedded dashboard A** to dashboard B, C, and D only, simply include id 123, 456, 789 inside `drillthroughs` value `drillthroughs = { }`:
+For example, your dashboard **A inside Holistics** can drill to dashboard **B, C, D, E** with id **123, 456, 789, and 111** respectively. If you want your users to drill from your **embedded dashboard A** to dashboard B, C, and D only, include id 123, 456, 789 inside `drillthroughs`:
 
 ```ruby
 drillthroughs = {
-	"123": { 
-		# other settings of dashboard 123 go here 
+	"123": {
+		# other settings of dashboard 123 go here
 	},
 
-	"456": { 
+	"456": {
 		# other settings of dashboard 456 go here
 	},
-  
-	"789": { 
+
+	"789": {
 		# other settings of dashboard 789 go here
 	}
 
@@ -68,9 +68,9 @@ You can get the dashboard ID from its URL:
 
 <img alt="get dashboard id" title="" src="https://cdn.holistics.io/v3/embedded-analytics/drill-through/get-url.png" width="1206" height="844" />
 
-### Edit Filter Display in your destination dashboard (optional)
+### Edit filter display in your destination dashboard (optional)
 
-In case you want to hide or overwrite the default filter value for your destination dashboard, just simply add value `filter = { }` nested under the destination dashboard_id and add the filter_name you want to overwrite or hide.
+If you want to hide or overwrite the default filter value for your destination dashboard, add a `filters` value nested under the destination dashboard_id with the filter names you want to customize.
 
 ```ruby
 drillthroughs = {
@@ -94,7 +94,7 @@ drillthroughs = {
 			}
 		}
 	},
-	"456": { 
+	"456": {
 		# other settings of dashboard 456 go here
 	},
 	"789": {
@@ -103,5 +103,4 @@ drillthroughs = {
 }
 ```
 
-In the example above, we want to hide both filter city and country in the destination dashboard and overwrite the default filter value of country (set to Vietnam), I changed the **hidden** value to `true` and changed the value inside **default_condition** to `Vietnam`.
-
+In the example above, we hide both the city and country filters in the destination dashboard and set the default country value to Vietnam by changing **hidden** to `true` and updating the **default_condition** values.

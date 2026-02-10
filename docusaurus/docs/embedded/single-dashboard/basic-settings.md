@@ -1,59 +1,53 @@
 ---
-title: "Single-dashboard embedding - Basic settings"
+title: "Basic settings"
 sidebar_label: "Basic Settings"
-description: "Introducing general settings for your single-dashboard embedding"
+description: "Configure general settings for your single-dashboard embedding"
 image: https://cdn.holistics.io/product/embedded-og-image-20240916-284.png
 ---
 
 ## Introduction
 
-This document will walk you through the basic settings you can configure interactively through the **Embedded Analytics Sandbox**.
+This page covers the basic settings you can configure through the **Embedded Analytics Sandbox** — things like export permissions, timezone, header visibility, and filter defaults.
 
 
-## General Settings
+## General settings
 
-The **General Settings** controls some general aspects of the embedded dashboard, including:
-- Allowing users to export dashboard or not
+The **General Settings** section control some general aspects of the embedded dashboard, including:
+- Allowing users to export the dashboard or not
 - Allowing users to export raw data or not
 - Showing or hiding the dashboard header panel
 - Showing or hiding the dashboard control panel
 
-When you toggle on/off the options, the generated embedding script will be updated accordingly.
+When you toggle these options on or off, the generated embedding script updates accordingly.
 
 <VideoPlayer src="https://media.holistics.io/0711f453-single-dashboard-embedding-sandbox.mp4" />
 
 
 ## Timezone settings
 
-Similar to normal dashboards, you can also set the default timezone for an embedded dashboard, and allow viewers to flexibly change the timezone as follows:
+Similar to normal dashboards, you can set the default timezone for an embedded dashboard and allow viewers to change the timezone:
 
 <VideoPlayer src="https://cdn.holistics.io/docs/timezone/embedded-timezone.mp4" />
 
-For more detailed information, please refer to our dedicated doc for[**Timezone Settings**](/docs/datetimes/timezones)
+For more details, see [Timezone Settings](/docs/datetimes/timezones).
 
-## Permission Settings
-Please refer to our dedicated doc for this topic: [**Permission Settings for Embedded Analytics**](/embedded/single-dashboard/permission-settings)
-
-
-## Control Settings
+## Control settings
 
 :::danger This is not a data security feature
 
 Hiding filters and overriding default values are only convenience features to customize the look and feel of your dashboard. **No data restriction is implemented.**
 
-If you want to enforce data access restriction, please use [**Permission Settings**](/embedded/single-dashboard/permission-settings) instead of Control Settings. 
-
-You can find more details about the difference between the two settings in the [**Security**](/embedded/security#enforcing-data-access-control-the-right-way) documentation. 
+If you want to enforce data access restriction, use [**Permission Settings**](/embedded/single-dashboard/permission-settings) instead. You can find more details about the difference in the [Security](/embedded/security#enforcing-data-access-control-the-right-way) documentation.
 :::
 
 
-The **Control Settings** section allows you to override the default settings of your dashboard filters, in case you want to present the Embedded Dashboard differently from how it looks when viewed directly in Holistics.
+The **Control Settings** section lets you override the default settings of your dashboard filters, in case you want to present the embedded dashboard differently from how it looks in Holistics.
 
 <VideoPlayer src="https://cdn.holistics.io/assets/videos/Guide-embed3.0-filter.mp4" />
 
-Similar to other settings, when you change the default values and operators in the graphical filter list, your choice will be reflected in the embedding code.
+When you change the default values and operators in the graphical filter list, your choices are reflected in the embedding code.
 
-The code representation of each Control Setting has the following form:
+The code representation of each control setting has the following form:
 
 ```js
 filters = {

@@ -38,7 +38,7 @@ Embed a mini BI application within your application where users can explore data
 
 Targeted embedding of specific dashboards using secure iframes. Think of it as **embedding individual views** exactly where you need them in your existing workflows. Perfect for quick implementation and specific use cases.
 
-**[→ Overview](/embedded/single-dashboard/)** | **[→ Getting Started](/embedded/single-dashboard/#high-level-mechanism)** | **[→ Settings & Configuration](/embedded/single-dashboard/basic-settings)**
+**[→ Overview](/embedded/single-dashboard/)** | **[→ Getting Started](/embedded/quickstart)** | **[→ Settings & Configuration](/embedded/single-dashboard/basic-settings)**
 
 ### Key differences
 
