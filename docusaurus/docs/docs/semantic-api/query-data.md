@@ -5,7 +5,7 @@ description: "Step-by-step guide to querying your metrics and dimensions program
 slug: "/docs/semantic-api/query-data"
 ---
 
-This guide shows you how to query your metrics and dimensions programmatically. For background on why this matters, see [Open Semantic Layer](/docs/semantic-api/open-semantic-layer).
+This guide shows you how to query your metrics and dimensions programmatically. For background on why this matters, see [Open Semantic Layer](/docs/open-semantic-layer).
 
 ## How it works
 

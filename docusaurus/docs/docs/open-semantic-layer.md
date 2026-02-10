@@ -17,7 +17,7 @@ An "open" semantic layer isn't just about having an API. It's about giving you f
 
 ### Code-based definitions
 
-Your metrics are defined in [AML (Analytics Modeling Language)](/as-code/aml/overview) - human-readable code that lives in your repository, not hidden inside a proprietary database.
+Your metrics are defined in [AML (Analytics Modeling Language)](/as-code/aml/) - human-readable code that lives in your repository, not hidden inside a proprietary database.
 
 This means your semantic layer is:
 
