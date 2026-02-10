@@ -1386,7 +1386,7 @@ link: {
         { type: "doc", id: "embedded/quickstart", },
         {
           type: "category",
-          label: "Embed Dashboard",
+          label: "Single Dashboard",
           link: { type: "doc", id: "embedded/single-dashboard/index" },
           items: [
             { type: "doc", id: "embedded/single-dashboard/index", },
