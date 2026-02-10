@@ -8,6 +8,8 @@ sidebar_label: "SCIM Provisioning"
 
 SCIM automatically syncs users and groups from your identity provider (Okta, Microsoft Entra ID, etc.) to Holistics. Manage access in one place: add or remove users in your IdP, and Holistics stays in sync.
 
+<img src="https://media.holistics.io/a2ae347c-okta-sync-demo-imp.png" alt="okta-sync-demo-imp.png" />
+
 ## Before you begin
 
 :::info Prerequisites
@@ -34,7 +36,7 @@ SCIM provisioning in Holistics is **one-way only**, changes flow from your ident
 
 ### Two types of users
 
-Once SCIM is enabled, you'll have two types of users in Holistics:
+Once SCIM is enabled, you'll have two types of [users](/docs/user-management) in Holistics:
 
 - **Synced users** are automatically created and managed through your identity provider. They cannot be edited directly in Holistics. Any changes (name, email, status) must be made in your IdP. By default, synced users are assigned the Viewer role.
 
@@ -48,7 +50,7 @@ You can identify the user type by checking the **Source** column in the User Man
 
 ### Two types of groups
 
-Similarly, groups can be synced or manual:
+Similarly, [groups](/docs/user-management#group-management) can be synced or manual:
 
 - **Synced groups** come from your identity provider and cannot be edited in Holistics.
 - **Manual groups** are created directly in Holistics and remain fully editable.
@@ -113,38 +115,6 @@ Now configure SCIM provisioning in your identity provider using the **SCIM Base 
 5. Configure attribute mappings and enable provisioning.
 
 For other identity providers, refer to your provider's SCIM documentation using the SCIM Base URL and Certificate from Holistics.
-
-## Managing users with SCIM
-
-Once SCIM is enabled, user management works differently depending on the user type.
-
-### Synced users
-
-Synced users are managed entirely through your identity provider:
-
-- Changes to name or email must be made in your IdP, they'll sync automatically to Holistics.
-- To deactivate a user, remove them from the Holistics application in your IdP.
-- Their role is determined by group-to-role mapping (or defaults to Viewer if no mapping applies).
-
-
-### Manual users
-
-You can still create users directly in Holistics if needed. These users:
-
-- Can be edited directly in Holistics.
-- Will become synced users if later provisioned from your IdP with the same email.
-
-## Managing groups with SCIM
-
-Groups in your identity provider map directly to groups in Holistics by name. When you push a group from your IdP, Holistics creates a matching group and keeps the membership in sync.
-
-
-### Using groups for permissions
-
-You can use synced groups in two ways:
-
-1. **Assign groups to resources**: Give a group access to specific folders, dashboards, or datasets.
-2. **Map groups to roles**: Automatically assign a role to all users in a group (see [Group-to-role mapping](#step-2-configure-group-to-role-mapping)).
 
 ## Transitioning existing organizations
 
