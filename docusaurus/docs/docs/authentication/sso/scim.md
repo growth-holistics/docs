@@ -1,5 +1,5 @@
 ---
-title: "[Upcoming] SCIM Integration"
+title: "[Upcoming] Auto-provisioning Holistics users with SCIM"
 description: "Automatically sync users and groups between your identity provider and Holistics using SCIM"
 ---
 
