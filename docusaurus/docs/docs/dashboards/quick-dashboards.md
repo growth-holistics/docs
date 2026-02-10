@@ -1,15 +1,15 @@
 ---
-title: "Quick Dashboards"
+title: "Quick dashboard"
 description: "Quick Dashboard is the Dashboard 3.0 (Legacy) that we still maintain for tenants using the 3.0 version. This dashboard has limited functionalities compared to Canvas Dashboard, and we are in the process of deprecating Quick Dashboard, expected by the end of 2025."
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 toc_max_heading_level: 3
 ---
 
 :::info
-Holistics offers two dashboard types: [**Canvas Dashboards**](/docs/dashboards/) and **Quick Dashboards**.
-**We highly recommend using Canvas Dashboards**. It's our latest and most innovative version, offering the best experience while Quick Dashboards is an older, legacy version.
-
-For more details on the differences between these two dashboard types, please refer to [this section](/docs/dashboards/quick-dashboards#compare-canvas-dashboard-and-quick-dashboard).
+Holistics offers two dashboard types:
+- *[Canvas dashboard](/docs/dashboards/)*: Our latest, most innovative dashboard. We highly recommend using canvas dashboards for the best experience and advanced customization.
+- *Quick dashboard*: Now a legacy version. Please note that this version has been deprecated for all new accounts created since *February 10, 2026*.
+For more details on the differences between these two dashboard types, see [this comparison section](https://codex-update-canvas-dashboard-documentation.docs.holistics.dev/docs/dashboards/quick-dashboards#compare-canvas-dashboard-and-quick-dashboard).
 :::
 
 ## Introduction
