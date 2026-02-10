@@ -12,9 +12,13 @@ This is a Beta feature. The documentation and feature may change rapidly. You ca
 
 **The problem:** Different user roles need to see different dashboards. Your sales team needs revenue and pipeline dashboards, while your operations team needs fulfillment and logistics dashboards — you don't want everyone seeing everything.
 
-**How this differs from row-level permissions:** [Row-level permissions](/docs/embedded-analytics/embed-portal/permission-settings) control *what data* a user sees within a dashboard (e.g., only US region data). Role-based portal access controls *which dashboards* a user sees in the first place.
+```
+ Sales users        ──▶  📊 Revenue, Pipeline
+ Operations users   ──▶  📊 Fulfillment, Logistics
+ Executives         ──▶  📊 Revenue, Fulfillment, Executive Summary
+```
 
-**The approach:** Define a different Embed Portal for each role, each containing only the dashboards that role needs. Your backend picks the right portal by setting the `object_name` field in the embed payload.
+**How this differs from row-level permissions:** [Row-level permissions](/docs/embedded-analytics/embed-portal/permission-settings) control *what data* a user sees within a dashboard (e.g., only US region data). Role-based portal access controls *which dashboards* a user sees in the first place.
 
 
 ## How it works
