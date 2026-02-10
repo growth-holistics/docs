@@ -1,5 +1,5 @@
 ---
-title: "Embed Portal - Getting started"
+title: "Getting started"
 sidebar_label: "Getting Started"
 description: "This guide walks you through creating your first Embed Portal by defining objects in a .embed.aml file, publishing to production, and integrating the portal into your application with self-service analytics capabilities"
 ---
@@ -51,7 +51,7 @@ EmbedPortal sales_portal { // object with a unique name
 }
 ```
 
-#### Choosing What to Embed
+#### Choosing what to embed
 
 - **Dashboards**: Deliver instant, actionable insights through pre-built reports—no configuration required.
 
@@ -73,7 +73,7 @@ You can preview your embed portal before publishing to production by navigating 
 
 Once you're satisfied with the preview, publish your portal to make it available for embedding.
 
-For more information, please refer to [**publishing to production**](/docs/development/dev-prod-mode#publishing-to-production-go-live)
+For more information, please refer to [**publishing to production**](/docs/development/dev-prod-mode#publishing-to-production-go-live).
 
 
 ### Step 2: Generate embed credentials
@@ -89,7 +89,7 @@ You only need to generate embed credentials once; the same credentials can be us
 
 ## Integrate into your application
 
-### Step 3: Backend Token Generation
+### Step 3: Backend token generation
 
 To embed your portal into your application, you need to generate secure tokens on your backend.
 
@@ -109,16 +109,16 @@ const embed_payload = {
 const token = jwt.sign(embed_payload, embed_secret, { algorithm: 'HS256' });
 ```
 
-### Step 4: Frontend Integration
+### Step 4: Frontend integration
 
-#### Basic iframe Implementation
+#### Basic iframe implementation
 
 ```html
 <!-- Generate this URL in your backend -->
 <iframe  src="https://holistics.io/embed/{embed_key_id}?token={generated_token}"  width="100%"  height="600"  frameborder="0"></iframe>
 ```
 
-#### Optional: Call API to generate Embedded URL (or embedded token)
+#### Optional: Call API to generate embedded URL (or embedded token)
 
 ```js
 // Frontend JavaScript example
@@ -137,11 +137,11 @@ async function loadPortal(userId, orgId) {
 }
 ```
 
-## Next Steps
+## Next steps
 
 Once you have your basic embed working, explore these capabilities:
 
-- **[Parameters Reference](/docs/embedded-analytics/embed-portal/parameters-reference)** - Complete reference for all payload and URL parameters
-- **[Row-level Permission](/docs/embedded-analytics/embed-portal/permission-settings)** - Control which data each user can access
-- **[Identity & Workspace Settings](/docs/embedded-analytics/embed-portal/identity-workspace-settings)** - Set up user identities and workspaces
-- **[Interactive Embedding](/docs/embedded-analytics/embed-portal/interactive-embedding)** - Enable data exploration and drill-through
+- **[Parameters Reference](/embedded/embed-portal/parameters-reference)** - Complete reference for all payload and URL parameters
+- **[Row-level Permission](/embedded/embed-portal/permission-settings)** - Control which data each user can access
+- **[Identity & Workspace Settings](/embedded/embed-portal/identity-workspace-settings)** - Set up user identities and workspaces
+- **[Interactive Embedding](/embedded/embed-portal/interactive-embedding)** - Enable data exploration and drill-through

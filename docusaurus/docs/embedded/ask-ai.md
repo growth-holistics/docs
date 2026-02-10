@@ -43,7 +43,7 @@ Ask AI can only query and return data the current embed user is permitted to see
 
 #### Dataset access
 
-Ask AI can query only [datasets included in your Embed Portal](/docs/embedded-analytics/embed-portal/getting-started#choosing-what-to-embed). If a dataset isn't added to the portal, Ask AI won't be able to use it.
+Ask AI can query only [datasets included in your Embed Portal](/embedded/embed-portal/getting-started#choosing-what-to-embed). If a dataset isn't added to the portal, Ask AI won't be able to use it.
 
 ```aml title="sales_portal.embed.aml"
 EmbedPortal sales_portal {
@@ -63,7 +63,7 @@ Include at least one dataset in your Embed Portal, otherwise Ask AI won't be abl
 
 #### Row-level permissions (RLP)
 
-Ask AI runs every query as the current embed user, so [Row-level Permissions](/docs/embedded-analytics/embed-portal/permission-settings) are applied automatically. Users only see rows they're permitted to access.
+Ask AI runs every query as the current embed user, so [Row-level Permissions](/embedded/embed-portal/permission-settings) are applied automatically. Users only see rows they're permitted to access.
 
 
 ### Set Ask AI as the default page (optional)
@@ -96,7 +96,7 @@ https://holistics.io/embed/{embed_key_id}/ai?token={generated_token}
 
 This option overrides the initial object defined in your embed definition, allowing you to dynamically control which page users land on.
 
-For more URL customization options, see the [Parameters Reference](/docs/embedded-analytics/embed-portal/parameters-reference#url-parameters-not-signed).
+For more URL customization options, see the [Parameters Reference](/embedded/embed-portal/parameters-reference#url-parameters-not-signed).
 
 ## Learn more
 

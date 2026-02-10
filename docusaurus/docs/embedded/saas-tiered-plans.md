@@ -11,8 +11,8 @@ Turn your embedded analytics into a revenue driver by offering different capabil
 | Plan | Capabilities |
 |------|--------------|
 | **Basic** | View dashboards |
-| **Pro** | View + [Explore data](/docs/embedded-analytics/embed-portal/interactive-embedding) |
-| **Enterprise** | View + Explore + [Ask AI](/docs/embedded-analytics/ask-ai) |
+| **Pro** | View + [Explore data](/embedded/embed-portal/interactive-embedding) |
+| **Enterprise** | View + Explore + [Ask AI](/embedded/ask-ai) |
 
 This approach lets you:
 - **Create upsell opportunities** — Users see the value of higher tiers through feature limits
@@ -127,7 +127,7 @@ The frontend code is the same regardless of tier — all the logic is in your ba
 
 ## Multi-tenant data isolation
 
-In a SaaS application, you'll also want each customer to see only their own data. Combine portal selection with [row-level permissions](/docs/embedded-analytics/embed-portal/permission-settings) using `user_attributes`.
+In a SaaS application, you'll also want each customer to see only their own data. Combine portal selection with [row-level permissions](/embedded/embed-portal/permission-settings) using `user_attributes`.
 
 ```javascript
 function generateEmbedUrl(user) {
@@ -158,7 +158,7 @@ This ensures:
 - **Portal selection** controls which dashboards and features they get (based on subscription)
 - **Row-level permissions** controls which data they see (based on their client/tenant ID)
 
-For setup details, see the [Row-level Permission guide](/docs/embedded-analytics/embed-portal/permission-settings).
+For setup details, see the [Row-level Permission guide](/embedded/embed-portal/permission-settings).
 
 ## Additional features by tier
 
@@ -166,10 +166,10 @@ Beyond the core view/explore/AI progression, you can gate other features:
 
 | Feature | How to enable | Typical tier |
 |---------|---------------|--------------|
-| [Personal workspace](/docs/embedded-analytics/embed-portal/identity-workspace-settings#personal-workspace) | `permissions.enable_personal_workspace: true` | Pro+ |
-| [Shared workspace](/docs/embedded-analytics/embed-portal/identity-workspace-settings#shared-workspace) | `permissions.org_workspace_role: 'editor'` | Enterprise |
-| [Email subscriptions](/docs/embedded-analytics/email-subscriptions) | `settings.allow_data_subscribe: true` | Pro+ |
-| [Data export](/docs/embedded-analytics/embed-portal/parameters-reference) | `permissions.allow_dashboard_export: true` | Pro+ |
+| [Personal workspace](/embedded/embed-portal/identity-workspace-settings#personal-workspace) | `permissions.enable_personal_workspace: true` | Pro+ |
+| [Shared workspace](/embedded/embed-portal/identity-workspace-settings#shared-workspace) | `permissions.org_workspace_role: 'editor'` | Enterprise |
+| [Email subscriptions](/embedded/email-subscriptions) | `settings.allow_data_subscribe: true` | Pro+ |
+| [Data export](/embedded/embed-portal/parameters-reference) | `permissions.allow_dashboard_export: true` | Pro+ |
 
 ```javascript
 function generateEmbedUrl(user) {
@@ -199,7 +199,7 @@ function generateEmbedUrl(user) {
 
 ## Related guides
 
-- [Role-based portal access](/docs/embedded-analytics/role-based-portal-access) — Show different dashboards to different user roles
-- [Interactive embedding](/docs/embedded-analytics/embed-portal/interactive-embedding) — Enable data exploration features
-- [Ask AI](/docs/embedded-analytics/ask-ai) — Set up AI-powered analytics
-- [Parameters reference](/docs/embedded-analytics/embed-portal/parameters-reference) — Full list of embed payload options
+- [Role-based portal access](/embedded/role-based-portal-access) — Show different dashboards to different user roles
+- [Interactive embedding](/embedded/embed-portal/interactive-embedding) — Enable data exploration features
+- [Ask AI](/embedded/ask-ai) — Set up AI-powered analytics
+- [Parameters reference](/embedded/embed-portal/parameters-reference) — Full list of embed payload options

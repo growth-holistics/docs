@@ -75,7 +75,7 @@ When auto-run is disabled, the dashboard will remain blank until you manually tr
    - If editing in **Reporting**: Reload the page
 
 :::caution
-This setting is NOT applicable for [Shareable links](/docs/delivery/shareable-links), [Embed links](/docs/embedded-analytics/single-dashboard/), and dashboard URLs with pre-applied filters.
+This setting is NOT applicable for [Shareable links](/docs/delivery/shareable-links), [Embed links](/embedded/single-dashboard/), and dashboard URLs with pre-applied filters.
 :::
 
 ### Cache Settings
@@ -104,4 +104,4 @@ Learn more: [Shareable Links](/docs/delivery/shareable-links)
 ### Embedded Analytics
 Configure settings for embedding your dashboard in external applications, websites, or internal tools. This allows you to integrate Holistics dashboards seamlessly into your product or portal while maintaining security and branding.
 
-Learn more: [Embedded Analytics](/docs/embedded-analytics/)
+Learn more: [Embedded Analytics](/embedded/)

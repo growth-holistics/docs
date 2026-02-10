@@ -1,5 +1,5 @@
 ---
-title: "Embed Portal - Interactive Embedding"
+title: "Interactive embedding"
 sidebar_label: "Interactive Embedding"
 description: "This guide shows you how to enable interactive capabilities like data drill and exploration for your embed users"
 ---
@@ -12,12 +12,12 @@ This is a Beta feature. The documentation and feature may change rapidly. You ca
 
 Interactive embedding goes beyond just displaying static dashboards in your app. It lets your users actively explore data, drill down into details, and discover insights on their own - just like they would in a full analytics platform.
 
-## Why Enable Interactive Features?
+## Why enable interactive features?
 
 **For your users**:
 * They can answer follow-up questions without leaving your app
 * They get deeper insights by exploring data themselves
-* They can customize views to match their specific needs*
+* They can customize views to match their specific needs
 
 **For your business**:
 * Reduced support requests for "Can you show me..." questions
@@ -26,7 +26,7 @@ Interactive embedding goes beyond just displaying static dashboards in your app.
 
 
 
-## How to Set Up Interactive Features
+## How to set up interactive features
 
 :::info 
 What interactive features are available?
@@ -35,7 +35,7 @@ What interactive features are available?
 * [Create and manage dashboards](#feature-3-save-functionality)
 :::
 
-### Feature 1: Drill Through
+### Feature 1: Drill through
 
 Drill through lets users navigate between related dashboards to explore data in more detail.
 
@@ -43,15 +43,15 @@ Drill through lets users navigate between related dashboards to explore data in 
     <iframe width="560" height="315" src="https://www.youtube.com/embed/Qp0JxafRc5M?si=B4M2X4XQWbxG_wpn" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </figure>
 
-#### Step 1: Configure Drill Through in Holistics
+#### Step 1: Configure drill through in Holistics
 
 Before your embedded users can drill through data, you need to set up the drill paths in your Holistics workspace.
 
 **What this means**: Define which dashboard connects to which (e.g., "Sales Overview" drills to "Product Details")
 
-📖 **Need help?** Check our [drill through setup guide](/docs/interactions/drill-through) for detailed instructions.
+**Need help?** Check our [drill through setup guide](/docs/interactions/drill-through) for detailed instructions.
 
-#### Step 2: Include All Connected Dashboards
+#### Step 2: Include all connected dashboards
 
 Add every dashboard in your drill-through chain to the embed portal.
 
@@ -72,12 +72,12 @@ EmbedPortal ecommerce_portal {
 - Drill targets: "Regional Sales Details", "Product Performance", "Customer Segments"
 - Result: Users can start with the overview and drill into any specific area
 
-#### Step 3: Deploy Your Setup
+#### Step 3: Deploy your setup
 
 1. **Publish** your embed portal in Holistics
 2. **Integrate** it into your application using the embed code
 
-### Feature 2: Data Exploration
+### Feature 2: Data exploration
 
 Data exploration lets users modify and interact with individual charts and visualizations. For more details, see our [data exploration guide](/docs/data-exploration)
 
@@ -85,11 +85,11 @@ Data exploration lets users modify and interact with individual charts and visua
     <iframe width="560" height="315" src="https://www.youtube.com/embed/P4cWNLTzSUE?si=8d-uMRE9EYVTza3w" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </figure>
 
-#### Step 1: Understand What's Needed
+#### Step 1: Understand what's needed
 
 For users to explore a chart, they need access to the underlying dataset that powers it.
 
-#### Step 2: Add Datasets to Your Embed Portal
+#### Step 2: Add datasets to your embed portal
 
 Include the datasets used by any visualizations in your dashboards you want users to explore.
 
@@ -103,7 +103,7 @@ EmbedPortal ecommerce_portal {
 }
 ```
 
-#### Step 3: Test the Exploration Features
+#### Step 3: Test the exploration features
 
 Your users will now be able to:
 - Change visualization types (bar chart → line chart)
@@ -112,17 +112,17 @@ Your users will now be able to:
 - Adjust time ranges
 
 
-### Feature 3: Save Functionality
+### Feature 3: Save functionality
 
 If you want users to save their custom explorations, they need a workspace to save them to.
 
-#### What You Need
+#### What you need
 
 Users must have either:
 - **Personal workspace access** (for private saves)
 - **Shared workspace access** (for team collaboration)
 
-#### How to Enable It
+#### How to enable it
 
 This is configured in your embed portal permissions:
 
@@ -141,4 +141,4 @@ const embed_payload = {
 }
 ```
 
-📖 **Need workspace setup help?** Check our [identity and workspace settings guide](/docs/embedded-analytics/embed-portal/identity-workspace-settings)
+**Need workspace setup help?** Check our [identity and workspace settings guide](/embedded/embed-portal/identity-workspace-settings).
