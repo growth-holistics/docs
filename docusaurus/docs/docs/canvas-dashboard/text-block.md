@@ -107,11 +107,11 @@ classDef purple fill:#E1BEE7,stroke:#8E24AA,stroke-width:2px;
 
 <img alt="reporting-text-block-add-mermaid-diagrams" title="reporting-text-block-add-mermaid-diagrams" src="https://cdn.holistics.io/product/reporting-text-block-add-mermaid-diagrams-20241015-324.png" width="2236" height="706" style={{ boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)' }} />
 
-## Adding Dynamic Data to Your Text Blocks
+## Inject Live Data to Your Text Blocks
 
 The standard text blocks described above can be used for static content.
 
-To display live data that updates automatically, use **[Dynamic Content Blocks](/docs/charts/dynamic-content-block)**.
+To display live data that updates automatically, use [**Dynamic Content Blocks**](/docs/charts/dynamic-content-block).
 
 Dynamic Content Blocks combine your data with HTML/Markdown templates to create data-driven content such as narrative insights, custom visualizations or dashboard controls.
 
@@ -121,4 +121,4 @@ Example use case: an executive summary with live metrics and conditional formatt
 
 <img src="https://media.holistics.io/a4dc2d7f-dynamic-content-block-ex1.png" alt="Executive Insights example" width="800" />
 
-For more information, see the [Dynamic Content Blocks documentation](/docs/charts/dynamic-content-block).
+For more information, see [**Dynamic Content Blocks**](/docs/charts/dynamic-content-block).
