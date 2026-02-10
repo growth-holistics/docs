@@ -240,8 +240,7 @@ function generateEmbedUrl(user) {
 
 ## Best practices
 
-- **Name portals descriptively** — Use names like `sales_portal` or `enterprise_portal` rather than `portal_1` or `portal_a`. It makes your code and AML definitions easier to maintain.
-- **Reuse dashboards across portals** — A dashboard can belong to multiple portals. You don't need to duplicate dashboards just because two roles need to see the same one.
-- **Test each portal** — Preview each portal in the Holistics development environment before publishing. Make sure every role sees the right set of dashboards.
-- **Keep portal definitions in sync** — When you add a new dashboard, remember to add it to all relevant portals. It's easy to forget a portal when you're focused on one role.
 - **Combine with row-level permissions** — Portal selection controls which dashboards a user sees, while row-level permissions control which data they see. Use both together for the most secure setup.
+- **Name portals descriptively** — Use names like `sales_portal` or `enterprise_portal` rather than `portal_1` or `portal_a`. It makes your code and AML definitions easier to maintain.
+- **Test each portal** — Preview each portal in the Holistics development environment before publishing. Make sure every role sees the right set of dashboards.
+- **Reuse dashboards across portals** — A dashboard can belong to multiple portals. You don't need to duplicate dashboards just because two roles need to see the same one.
