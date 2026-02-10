@@ -122,8 +122,8 @@ Define what users can create and modify within workspaces. These permissions det
 
 | Parameter | Type | Description | Default |
 |-----------|------|-------------|---------|
-| `permissions.enable_personal_workspace` | boolean | Allow user to save dashboards to [personal workspace](/embedded/embed-portal/identity-workspace-settings#personal-workspace) | `false` |
-| `permissions.org_workspace_role` | string | User's role in [organization workspace](/embedded/embed-portal/identity-workspace-settings#organization-workspace): `'no_access'`, `'viewer'`, `'editor'` | `'no_access'` |
+| `permissions.enable_personal_workspace` | boolean | Allow user to save dashboards to [personal workspace](/embedded/embed-portal/identity-workspace-settings#option-1-individual-users-only-b2c) | `false` |
+| `permissions.org_workspace_role` | string | User's role in [organization workspace](/embedded/embed-portal/identity-workspace-settings#option-2-business-users-with-organizations-b2b): `'no_access'`, `'viewer'`, `'editor'` | `'no_access'` |
 
 **Example:**
 
@@ -241,9 +241,9 @@ Here are common scenarios showing how to combine URL paths and query parameters:
 | Use case | URL |
 |----------|-----|
 | Basic embed | holistics.io/embed/abc123?_token=... |
-| Open specific dashboard | holistics.io/embed/abc123<strong>/objects/sales_dashboard</strong>?_token=... |
-| Open Ask AI page | holistics.io/embed/abc123<strong>/ai</strong>?_token=... |
-| Expanded navigation panel | holistics.io/embed/abc123?_token=...&<strong>left_panel_state=expanded</strong> |
+| Open specific dashboard | holistics.io/embed/abc123**/objects/sales_dashboard**?_token=... |
+| Open Ask AI page | holistics.io/embed/abc123**/ai**?_token=... |
+| Expanded navigation panel | holistics.io/embed/abc123?_token=...&**left_panel_state=expanded** |
 
 ## Related documentation
 

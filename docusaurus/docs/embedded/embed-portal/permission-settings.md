@@ -1,5 +1,5 @@
 ---
-title: "Embed Portal - Row-level Settings"
+title: "Row-level permission"
 sidebar_label: "Row-level Permission"
 description: "This guide shows you how to set up and enforce row-level permissions for your embed users"
 ---
