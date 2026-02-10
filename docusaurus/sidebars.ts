@@ -1377,8 +1377,9 @@ link: {
   ],
 
   embedded: [
-    { type: "category",
-      label: "Embedded Analytics",
+    {
+      type: "category",
+      label: "Getting Started",
       collapsible: false,
       items: [
         { type: "doc", id: "embedded/index", },
@@ -1407,20 +1408,35 @@ link: {
             { type: "doc", id: "embedded/embed-portal/manage-user-dashboards", },
           ]
         },
+      ]
+    },
+    {
+      type: "category",
+      label: "Features",
+      collapsible: false,
+      items: [
         { type: "doc", id: "embedded/ask-ai", },
         { type: "doc", id: "embedded/email-subscriptions", },
         { type: "doc", id: "embedded/dynamic-data-sources", },
-        { type: "doc", id: "embedded/multi-environment", },
-        {
-          type: "category",
-          label: "Use Cases",
-          items: [
-            { type: "doc", id: "embedded/role-based-portal-access", },
-            { type: "doc", id: "embedded/saas-tiered-plans", },
-          ],
-        },
+      ]
+    },
+    {
+      type: "category",
+      label: "Operations & Security",
+      collapsible: false,
+      items: [
         { type: "doc", id: "embedded/embed-workers", },
+        { type: "doc", id: "embedded/multi-environment", },
         { type: "doc", id: "embedded/security", label: "Security", },
+      ]
+    },
+    {
+      type: "category",
+      label: "Use Cases & FAQs",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "embedded/role-based-portal-access", },
+        { type: "doc", id: "embedded/saas-tiered-plans", },
         { type: "doc", id: "embedded/faqs", },
       ]
     },
