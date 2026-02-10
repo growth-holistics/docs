@@ -23,37 +23,34 @@ This is a Beta feature. The documentation and feature may change rapidly. You ca
 
 ## How it works
 
-Here's how the pieces fit together:
+Your app needs to show different dashboards depending on the user's role. Holistics supports this by letting you define a separate Embed Portal for each role, and your backend selects the right one by setting `object_name` in the embed payload.
 
 ```
-Your Backend                        Holistics
-┌─────────────────┐
-│ User logs in    │
-│ Role = "sales"  │──▶ object_name: 'sales_portal'   ──▶ ┌─────────────────┐
-└─────────────────┘                                       │  Sales Portal   │
-                                                          │  - Revenue      │
-                                                          │  - Pipeline     │
-┌─────────────────┐                                       └─────────────────┘
-│ User logs in    │
-│ Role = "ops"    │──▶ object_name: 'ops_portal'     ──▶ ┌─────────────────┐
-└─────────────────┘                                       │  Ops Portal     │
-                                                          │  - Fulfillment  │
-                                                          │  - Logistics    │
-                                                          └─────────────────┘
+── 1. Define portals in Holistics ──────────────────────
+
+  sales_portal        ops_portal         exec_portal
+  ├ Revenue           ├ Fulfillment      ├ Revenue
+  └ Pipeline          └ Logistics        ├ Fulfillment
+                                         └ Summary
+
+── 2. Backend selects portal based on role ─────────────
+
+  User (role=sales)      ──▶  object_name: 'sales_portal'
+  User (role=ops)        ──▶  object_name: 'ops_portal'
+  User (role=executive)  ──▶  object_name: 'exec_portal'
+
+── 3. User sees their dashboards ───────────────────────
+
+  Sales user       sees  📊 Revenue, Pipeline
+  Ops user         sees  📊 Fulfillment, Logistics
+  Executive        sees  📊 Revenue, Fulfillment, Summary
 ```
-
-Three key things to understand:
-
-1. **Separate portals** — Each role gets its own `EmbedPortal` with only the dashboards relevant to that role
-2. **Same credentials** — All portals share the same embed key and secret. You don't need separate credentials per portal
-3. **Backend selects** — Your backend sets the `object_name` in the JWT payload, which determines which portal the user sees. Since this value is inside the signed token, users can't tamper with it
-
 
 ## Step-by-step implementation
 
 ### Step 1: Define a portal for each role
 
-Create a separate `.embed.aml` file for each role. Each portal includes only the dashboards and datasets that role needs.
+Create a separate `.embed.aml` file for each role. Each portal includes only the dashboards and datasets that role needs. (See [Define your portal](/docs/embedded-analytics/embed-portal/getting-started#step-1-define-your-portal) for the basics.)
 
 ```aml title="sales_portal.embed.aml"
 EmbedPortal sales_portal {
@@ -82,7 +79,7 @@ EmbedPortal ops_portal {
 
 ### Step 2: Select the portal in your backend
 
-In your backend, map each user role to the corresponding portal name, and use that when generating the embed token.
+In your backend, map each user role to the corresponding portal name, and use that when [generating the embed token](/docs/embedded-analytics/embed-portal/getting-started#step-3-backend-token-generation).
 
 ```javascript
 // Map roles to portal names
@@ -169,13 +166,15 @@ For more on setting up row-level permissions, see the [Row-level Permission guid
 
 ## Example: SaaS with tiered plans
 
-A common use case is showing different analytics to users based on their subscription tier. Here's a concrete example.
+A common use case is showing different dashboards available to users based on their subscription tier. Each higher tier includes everything from the previous tier, plus additional content. Here's a concrete example.
 
-| Plan | Dashboards available | Portal |
-|------|---------------------|--------|
-| **Basic** | Overview | `basic_portal` |
-| **Pro** | Overview, Sales Analytics, Customer Insights | `pro_portal` |
-| **Enterprise** | Overview, Sales Analytics, Customer Insights, Executive Summary, Custom Reports | `enterprise_portal` |
+| Plan | Portal | Dashboards | Datasets* |
+|------|--------|-----------|----------|
+| **Basic** | `basic_portal` | Overview | — |
+| **Pro** | `pro_portal` | All Basic dashboards <br/> + **Sales Analytics**, **Customer Insights** | **Sales** |
+| **Enterprise** | `enterprise_portal` | All Pro dashboards <br/> + **Executive Summary** | All Pro datasets <br/> + **Operations** |
+
+*Including a [dataset](/docs/embedded-analytics/embed-portal/interactive-embedding) allows users to explore data across the dashboards in the portal.
 
 ```aml title="basic_portal.embed.aml"
 EmbedPortal basic_portal {
@@ -189,9 +188,11 @@ EmbedPortal basic_portal {
 EmbedPortal pro_portal {
   objects: [
     overview_dashboard,
+    // highlight-start
     sales_analytics,
     customer_insights,
     sales_data,          // dataset for self-service
+    // highlight-end
   ]
 }
 ```
@@ -202,10 +203,14 @@ EmbedPortal enterprise_portal {
     overview_dashboard,
     sales_analytics,
     customer_insights,
+    sales_data,          // dataset for self-service
+    // highlight-start
     executive_summary,
     custom_reports,
-    sales_data,          // dataset for self-service
+    // highlight-end
+    // highlight-start
     operations_data,     // dataset for self-service
+    // highlight-end
   ]
 }
 ```
