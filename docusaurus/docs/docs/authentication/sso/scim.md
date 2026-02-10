@@ -1,11 +1,12 @@
 ---
 title: "[Upcoming] Auto-provisioning Holistics users with SCIM"
 description: "Automatically sync users and groups between your identity provider and Holistics using SCIM"
+sidebar_label: "SCIM Provisioning"
 ---
 
-Managing user accounts across multiple platforms is time-consuming and error-prone. Every time someone joins, leaves, or changes roles, you need to update their access in each system manually. SCIM (System for Cross-domain Identity Management) solves this by letting your identity provider automatically sync users and groups to Holistics.
+## Introduction
 
-With SCIM, your IdP - identity provider (like Okta or Microsoft Entra ID) becomes the single source of truth. When you add a user in your IdP, they're automatically provisioned in Holistics. When you remove them, their access is revoked. No more forgotten accounts or manual updates.
+SCIM automatically syncs users and groups from your identity provider (Okta, Microsoft Entra ID, etc.) to Holistics. Manage access in one place: add or remove users in your IdP, and Holistics stays in sync.
 
 ## Before you begin
 
@@ -188,7 +189,7 @@ You can check the SCIM audit logs page to view provisioning history and troubles
 
 <!-- TODO: Add screenshot of SCIM audit logs page -->
 
-## FAQ
+## FAQs
 
 ### Can I still add users directly in Holistics after enabling SCIM?
 
