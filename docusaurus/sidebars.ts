@@ -869,6 +869,14 @@ const sidebars = {
         { type: "doc", id: "docs/embedded-analytics/email-subscriptions", },
         { type: "doc", id: "docs/embedded-analytics/dynamic-data-sources", },
         { type: "doc", id: "docs/embedded-analytics/multi-environment", },
+        {
+          type: "category",
+          label: "Use Cases",
+          items: [
+            { type: "doc", id: "docs/embedded-analytics/role-based-portal-access", },
+            { type: "doc", id: "docs/embedded-analytics/saas-tiered-plans", },
+          ],
+        },
         { type: "doc", id: "docs/embedded-analytics/embed-workers", },
         { type: "doc", id: "docs/embedded-analytics/security", label: "Security", },
         { type: "doc", id: "docs/embedded-analytics/faqs", },

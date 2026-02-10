@@ -1,6 +1,6 @@
 ---
 title: "Managing user-created dashboards"
-sidebar_label: "Managing User-created Dashboards"
+sidebar_label: "Manage User Dashboards"
 description: "Learn how to view, monitor, and manage user-created dashboards stored as code files in your Development environment"
 ---
 
