@@ -47,7 +47,7 @@ We will use **Ruby** in this guide, but the basic concepts will be the same no m
 
 ### 0. Enable Embedded Analytics
 
-First, make sure you have enabled Single Dashboard embedding (Basic features) in your account. See [Enable Embedded Analytics](/embedded#enable-embedded-analytics) for instructions.
+First, make sure you have enabled Single Dashboard embedding (Basic features) in your account. See [Enable Embedded Analytics](/embedded/quickstart#enable-embedded-analytics) for instructions.
 
 <VideoPlayer src="https://media.holistics.io/482fb8f3-enable-embed.mp4" />
 

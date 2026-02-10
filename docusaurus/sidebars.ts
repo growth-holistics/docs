@@ -1383,6 +1383,7 @@ link: {
       collapsible: false,
       items: [
         { type: "doc", id: "embedded/index", },
+        { type: "doc", id: "embedded/quickstart", },
         {
           type: "category",
           label: "Embed Dashboard",

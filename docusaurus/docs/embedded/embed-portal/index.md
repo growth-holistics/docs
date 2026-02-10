@@ -38,6 +38,6 @@ Benefits:
 
 ## Prerequisites
 
-Before using Embed Portal, make sure you have enabled Advanced features in your account. See [Enable Embedded Analytics](/embedded#enable-embedded-analytics) for instructions.
+Before using Embed Portal, make sure you have enabled Advanced features in your account. See [Enable Embedded Analytics](/embedded/quickstart#enable-embedded-analytics) for instructions.
 
 <VideoPlayer src="https://media.holistics.io/482fb8f3-enable-embed.mp4" />
