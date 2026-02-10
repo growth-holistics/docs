@@ -108,7 +108,7 @@ function generateEmbedUrl(user) {
 ```
 
 :::info
-Portal selection happens inside the JWT token, not in the URL. Since the token is cryptographically signed, users can't switch to a different portal by modifying the URL — they only see what your backend assigns to them.
+Portal selection happens inside the [embed payload](/docs/embedded-analytics/embed-portal/getting-started#step-3-backend-token-generation), which is [encrypted](/docs/embedded-analytics/security#why-json-web-token-jwt). Users can't switch to a different portal by modifying the URL, they only see what your backend assigns to them.
 :::
 
 
