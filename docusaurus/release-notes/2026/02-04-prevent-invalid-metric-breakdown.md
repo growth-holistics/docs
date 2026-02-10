@@ -1,9 +1,9 @@
 ---
 slug: 2026-02-prevent-invalid-metric-breakdown
 date: 2026-02-04
-title: "🛡️ Prevent invalid metric breakdowns in multi-fact schemas"
+title: "🛡️ [Beta] Prevent invalid metric breakdowns in multi-fact schemas"
 description: "Control which dimensions can be used with each metric using filter_direction, preventing silent data correctness issues in complex models."
-sidebar_label: "🛡️ Prevent invalid metric breakdowns"
+sidebar_label: "🛡️ [Beta] Prevent invalid metric breakdowns"
 ---
 
 In complex data models, users can create metric breakdowns that are **technically valid but analytically wrong**. 

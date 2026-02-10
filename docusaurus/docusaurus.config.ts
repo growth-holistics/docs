@@ -117,16 +117,16 @@ const config: Config = {
       searchParameters: {},
     },
     navbar: {
-      title: 'Holistics',
       logo: {
         alt: 'Holistics',
         href: 'https://holistics.io',
-        src: 'img/logo.png',
+        src: 'img/logo.svg',
+        srcDark: 'img/logo-dark.svg',
       },
       items: [
         {
           to: '/docs/',
-          activeBaseRegex: 'docs(?!/charts|/visualizations)',
+          activeBaseRegex: 'docs(?!/charts|/visualizations|/embedded-analytics)',
           label: 'Docs',
           position: 'left',
         },
@@ -136,6 +136,12 @@ const config: Config = {
           // activeBasePath: 'as-code',
           activeBaseRegex: 'as-code/[^guides]',
           position: 'left',
+        },
+        {
+          to: 'docs/embedded-analytics',
+          label: 'Embedded Analytics',
+          activeBasePath: 'docs/embedded-analytics',
+          position: 'left'
         },
         {
           to: '/docs/visualizations/',
@@ -177,7 +183,7 @@ const config: Config = {
     //   trackingID: 'UA-47899822-3',
     // },
     footer: {
-      style: 'dark',
+      style: 'light',
       links: [],
       copyright: `Copyright © ${new Date().getFullYear()} Holistics Data.`,
     },
