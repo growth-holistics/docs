@@ -859,6 +859,7 @@ const sidebars = {
             { type: "doc", id: "docs/embedded-analytics/embed-portal/getting-started", },
             { type: "doc", id: "docs/embedded-analytics/embed-portal/parameters-reference", },
             { type: "doc", id: "docs/embedded-analytics/embed-portal/permission-settings", },
+            { type: "doc", id: "docs/embedded-analytics/embed-portal/role-based-portal-access", },
             { type: "doc", id: "docs/embedded-analytics/embed-portal/interactive-embedding", },
             { type: "doc", id: "docs/embedded-analytics/embed-portal/identity-workspace-settings", },
             { type: "doc", id: "docs/embedded-analytics/embed-portal/manage-user-dashboards", },
