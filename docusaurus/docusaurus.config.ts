@@ -126,7 +126,7 @@ const config: Config = {
       items: [
         {
           to: '/docs/',
-          activeBaseRegex: 'docs(?!/charts|/visualizations|/embedded-analytics)',
+          activeBaseRegex: 'docs(?!/charts|/visualizations)',
           label: 'Docs',
           position: 'left',
         },
@@ -138,9 +138,9 @@ const config: Config = {
           position: 'left',
         },
         {
-          to: 'docs/embedded-analytics',
-          label: 'Embedded Analytics',
-          activeBasePath: 'docs/embedded-analytics',
+          to: '/embedded/',
+          label: 'Embedding',
+          activeBasePath: 'embedded',
           position: 'left'
         },
         {

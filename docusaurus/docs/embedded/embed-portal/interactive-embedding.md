@@ -141,4 +141,4 @@ const embed_payload = {
 }
 ```
 
-📖 **Need workspace setup help?** Check our [identity and workspace settings guide](/docs/embedded-analytics/embed-portal/identity-workspace-settings)
+📖 **Need workspace setup help?** Check our [identity and workspace settings guide](/embedded/embed-portal/identity-workspace-settings)

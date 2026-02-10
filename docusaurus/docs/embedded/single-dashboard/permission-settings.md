@@ -120,9 +120,9 @@ This happens because the dataset was renamed.
 - The Dataset’s unique name is auto-generated when the dataset is created. we don't update Dataset’s unique name to avoid breaking existing embed payloads.
 
 ### What are the differences between Permission Settings and Control Settings?
-Although it seems that both Permission Settings and [Control Settings](/docs/embedded-analytics/single-dashboard/basic-settings#control-settings) have the ability to restrict user's access to data, in reality, they serve two different purposes.
+Although it seems that both Permission Settings and [Control Settings](/embedded/single-dashboard/basic-settings#control-settings) have the ability to restrict user's access to data, in reality, they serve two different purposes.
 
-Please read more about the distinction between the two settings in the [Security](/docs/embedded-analytics/security#enforcing-data-access-control-the-right-way) documentation page.
+Please read more about the distinction between the two settings in the [Security](/embedded/security#enforcing-data-access-control-the-right-way) documentation page.
 
 
 <!-- **Other Note**: when **Permission Setting** is set, the data restriction rules are also applied to the related filters.  -->

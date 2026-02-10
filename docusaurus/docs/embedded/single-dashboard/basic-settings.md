@@ -32,7 +32,7 @@ Similar to normal dashboards, you can also set the default timezone for an embed
 For more detailed information, please refer to our dedicated doc for[**Timezone Settings**](/docs/datetimes/timezones)
 
 ## Permission Settings
-Please refer to our dedicated doc for this topic: [**Permission Settings for Embedded Analytics**](/docs/embedded-analytics/single-dashboard/permission-settings)
+Please refer to our dedicated doc for this topic: [**Permission Settings for Embedded Analytics**](/embedded/single-dashboard/permission-settings)
 
 
 ## Control Settings
@@ -41,9 +41,9 @@ Please refer to our dedicated doc for this topic: [**Permission Settings for Emb
 
 Hiding filters and overriding default values are only convenience features to customize the look and feel of your dashboard. **No data restriction is implemented.**
 
-If you want to enforce data access restriction, please use [**Permission Settings**](/docs/embedded-analytics/single-dashboard/permission-settings) instead of Control Settings. 
+If you want to enforce data access restriction, please use [**Permission Settings**](/embedded/single-dashboard/permission-settings) instead of Control Settings. 
 
-You can find more details about the difference between the two settings in the [**Security**](/docs/embedded-analytics/security#enforcing-data-access-control-the-right-way) documentation. 
+You can find more details about the difference between the two settings in the [**Security**](/embedded/security#enforcing-data-access-control-the-right-way) documentation. 
 :::
 
 

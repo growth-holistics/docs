@@ -1,6 +1,6 @@
 ---
 title: "Embed Portal"
-slug: "/docs/embedded-analytics/embed-portal/"
+slug: "/embedded/embed-portal/"
 description: "Allow embedded users to self-serve and customize their own dashboards with Embed Portal"
 image: "https://media.holistics.io/e9790219-Embed-Portal.png"
 ---
@@ -19,7 +19,7 @@ Embed Portal allows developers to embed a mini BI application within their appli
 
 Benefits:
 - **Easy Content Management**: Add or remove embedded dashboards and datasets through a simple interface. Your analysts can manage embedded content directly without involving your engineering team.
-- **Self-Service Analytics**: Let your users [explore data, interact with charts](/docs/embedded-analytics/embed-portal/interactive-embedding#feature-2-data-exploration), and [build their own custom dashboards](/docs/embedded-analytics/embed-portal/identity-workspace-settings) right within your application.
+- **Self-Service Analytics**: Let your users [explore data, interact with charts](/embedded/embed-portal/interactive-embedding#feature-2-data-exploration), and [build their own custom dashboards](/embedded/embed-portal/identity-workspace-settings) right within your application.
 - **Multi-Tenant Collaboration**: Set up separate organizations with secure data boundaries, where each organization only sees their own data. Within each organization, users can share dashboards and collaborate with customizable permissions for different user roles.
 - **Subscription-Based Access**: Control what analytics features each user sees based on their subscription level or user tier. Give premium users access to advanced features while keeping basic features for standard users.
 - **Developer-Friendly Setup**: Configure everything through code, test integrations in a sandbox environment, and use preview environments to streamline your development process.
@@ -38,6 +38,6 @@ Benefits:
 
 ## Prerequisites
 
-Before using Embed Portal, make sure you have enabled Advanced features in your account. See [Enable Embedded Analytics](/docs/embedded-analytics#enable-embedded-analytics) for instructions.
+Before using Embed Portal, make sure you have enabled Advanced features in your account. See [Enable Embedded Analytics](/embedded#enable-embedded-analytics) for instructions.
 
 <VideoPlayer src="https://media.holistics.io/482fb8f3-enable-embed.mp4" />

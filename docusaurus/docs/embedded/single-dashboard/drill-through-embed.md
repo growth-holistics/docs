@@ -9,7 +9,7 @@ image: "https://cdn.holistics.io/product/embedded-og-image-20240916-284.png"
 :::tip Knowledge Checkpoint
 This documentation assumes you have gone through the following documentation:
 - [Drill-Through](/docs/interactions/drill-through)
-- [How to embed your Holistics Dashboard](/docs/embedded-analytics)
+- [How to embed your Holistics Dashboard](/embedded)
 :::
 
 ## Introduction

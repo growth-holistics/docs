@@ -1,6 +1,6 @@
 ---
 title: "Embedded Analytics"
-slug: /docs/embedded-analytics
+slug: /embedded
 image: "https://cdn.holistics.io/product/embedded-og-image-20240916-284.png"
 description: "This page will guide you through embedding your Holistics dashboard into your own application or website"
 ---
@@ -51,14 +51,14 @@ Holistics provides **two distinct approaches** to embedded analytics, each desig
 
 Embed a mini BI application within your application where users can explore data, create dashboards, and collaborate with their teams. Think of it as **embedding an entire BI application** with full self-service capabilities.
 
-**[→ Overview](/docs/embedded-analytics/embed-portal/)** | **[→ Getting Started](/docs/embedded-analytics/embed-portal/getting-started)** | **[→ Interactive Embedding ](/docs/embedded-analytics/embed-portal/interactive-embedding)**
+**[→ Overview](/embedded/embed-portal/)** | **[→ Getting Started](/embedded/embed-portal/getting-started)** | **[→ Interactive Embedding ](/embedded/embed-portal/interactive-embedding)**
 
 ### 📊 Single Dashboard
 **Quick integration for targeted dashboard embedding**
 
 Targeted embedding of specific dashboards using secure iframes. Think of it as **embedding individual views** exactly where you need them in your existing workflows. Perfect for quick implementation and specific use cases.
 
-**[→ Overview](/docs/embedded-analytics/single-dashboard/)** | **[→ Getting Started](/docs/embedded-analytics/single-dashboard/#high-level-mechanism)** | **[→ Settings & Configuration](/docs/embedded-analytics/single-dashboard/basic-settings)**
+**[→ Overview](/embedded/single-dashboard/)** | **[→ Getting Started](/embedded/single-dashboard/#high-level-mechanism)** | **[→ Settings & Configuration](/embedded/single-dashboard/basic-settings)**
 
 ### Key Differences
 
@@ -77,8 +77,8 @@ By default, the Embedded Analytics feature is not enabled in your account. To en
 
 You can configure:
 
-- **Basic features** - [Single Dashboard embedding](/docs/embedded-analytics/single-dashboard/) for quick, targeted dashboard integration
-- **Advanced features** - [Embed Portal](/docs/embedded-analytics/embed-portal/) for full self-service analytics capabilities
+- **Basic features** - [Single Dashboard embedding](/embedded/single-dashboard/) for quick, targeted dashboard integration
+- **Advanced features** - [Embed Portal](/embedded/embed-portal/) for full self-service analytics capabilities
 
-Each feature can be set to **Off**, **Trial**, or **On**. Enable [Trial mode](/docs/embedded-analytics/embed-workers#embed-preview-mode) to try out embedding features without worrying about cost changes. You can also configure the number of [embed workers](/docs/embedded-analytics/embed-workers) to handle your embedded content load.
+Each feature can be set to **Off**, **Trial**, or **On**. Enable [Trial mode](/embedded/embed-workers#embed-preview-mode) to try out embedding features without worrying about cost changes. You can also configure the number of [embed workers](/embedded/embed-workers) to handle your embedded content load.
 

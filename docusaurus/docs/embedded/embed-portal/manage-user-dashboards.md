@@ -60,7 +60,7 @@ UGDs are organized in a specific hierarchy within your AML codebase:
 When `embed_org_id` is empty, personal dashboards will be stored in `modules/embedding/org_*DEFAULT*ORG_/personal_workspace/user_${user_id}/`. This special organization only supports personal workspace (no shared workspace available).
 
 **Important Storage Principle:**
-Users belong to organizations, so personal workspace folders are nested within the organization structure. This ensures proper data isolation between different organizations. For detailed security architecture explanation, see [Getting Started - Workspace Security Isolation](/docs/embedded-analytics/embed-portal/getting-started#understanding-workspace-security-isolation).
+Users belong to organizations, so personal workspace folders are nested within the organization structure. This ensures proper data isolation between different organizations. For detailed security architecture explanation, see [Getting Started - Workspace Security Isolation](/embedded/embed-portal/getting-started#understanding-workspace-security-isolation).
 
 
 ### Dashboard File Naming Conventions

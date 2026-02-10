@@ -48,7 +48,7 @@ Shared Workspace lets users share their personal dashboards with teammates and w
 
 ## How-to/Technical Setup
 
-Enable shared workspace by adding organization identification to your embed payload. See [Getting Started](/docs/embedded-analytics/embed-portal/getting-started) for portal creation and integration details.
+Enable shared workspace by adding organization identification to your embed payload. See [Getting Started](/embedded/embed-portal/getting-started) for portal creation and integration details.
 
 ```javascript
 const embed_payload = {
@@ -72,7 +72,7 @@ const embed_payload = {
 
 **Security Model**: Shared workspaces maintain strict organizational boundaries - users can only collaborate within their organization and cannot share data across organizations.
 
-For detailed security architecture explanation, see [Getting Started - Workspace Security Isolation](/docs/embedded-analytics/embed-portal/getting-started#understanding-workspace-security-isolation).
+For detailed security architecture explanation, see [Getting Started - Workspace Security Isolation](/embedded/embed-portal/getting-started#understanding-workspace-security-isolation).
 
 ### Shared Workspace Implementation Best Practices
 

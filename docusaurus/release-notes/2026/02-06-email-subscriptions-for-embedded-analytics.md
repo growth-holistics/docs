@@ -29,5 +29,5 @@ We're excited to announce **Email Subscriptions**—a feature that allows your e
 3. **Reports are delivered** on their chosen schedule with their preferred filters applied
 
 :::info
-📖 **Full documentation**: [Email Subscriptions for Embed Users](/docs/embedded-analytics/email-subscriptions)
+📖 **Full documentation**: [Email Subscriptions for Embed Users](/embedded/email-subscriptions)
 :::

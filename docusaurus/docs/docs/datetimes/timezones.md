@@ -60,7 +60,7 @@ To prevent unnecessary dashboard loading when users initially open it, we advise
 
 ### 3. Embedded Analytics Timezone
 
-For timezone settings for Embedded dashboards, please visit [Embedded Analytics Timezone Settings](/docs/embedded-analytics/single-dashboard/basic-settings#timezone-settings) doc.
+For timezone settings for Embedded dashboards, please visit [Embedded Analytics Timezone Settings](/embedded/single-dashboard/basic-settings#timezone-settings) doc.
 
 :::caution
 Our Timezone Settings are not applied to **Adhoc Query** and **Transform Model Creation View:**

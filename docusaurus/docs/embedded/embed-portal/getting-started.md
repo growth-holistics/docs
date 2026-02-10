@@ -141,7 +141,7 @@ async function loadPortal(userId, orgId) {
 
 Once you have your basic embed working, explore these capabilities:
 
-- **[Parameters Reference](/docs/embedded-analytics/embed-portal/parameters-reference)** - Complete reference for all payload and URL parameters
-- **[Row-level Permission](/docs/embedded-analytics/embed-portal/permission-settings)** - Control which data each user can access
-- **[Identity & Workspace Settings](/docs/embedded-analytics/embed-portal/identity-workspace-settings)** - Set up user identities and workspaces
-- **[Interactive Embedding](/docs/embedded-analytics/embed-portal/interactive-embedding)** - Enable data exploration and drill-through
+- **[Parameters Reference](/embedded/embed-portal/parameters-reference)** - Complete reference for all payload and URL parameters
+- **[Row-level Permission](/embedded/embed-portal/permission-settings)** - Control which data each user can access
+- **[Identity & Workspace Settings](/embedded/embed-portal/identity-workspace-settings)** - Set up user identities and workspaces
+- **[Interactive Embedding](/embedded/embed-portal/interactive-embedding)** - Enable data exploration and drill-through

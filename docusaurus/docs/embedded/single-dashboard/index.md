@@ -2,7 +2,7 @@
 title: "Embed a Single Dashboard"
 sidebar_label: "Embed Single Dashboard"
 image: "https://cdn.holistics.io/product/embedded-og-image-20240916-284.png"
-slug: "/docs/embedded-analytics/single-dashboard/"
+slug: "/embedded/single-dashboard/"
 description: "Embed a single Holistics dashboard into your own web application."
 ---
 
@@ -26,7 +26,7 @@ On the front-end side, the Holistics dashboard is embedded into your application
 
 On the backend side, you need to generate the `token` based on the settings of your dashboards, the permissions that you want to grant to your logged-in user, the filters that you want them to use... With our Embedded Sandbox, you can interactively produce the backend code to generate the token.
 
-For more advanced use cases, such as embedding multiple dashboards or enabling self-service analytics for your users, please refer to our [Embed Portal (Beta) documentation](/docs/embedded-analytics/embed-portal/).
+For more advanced use cases, such as embedding multiple dashboards or enabling self-service analytics for your users, please refer to our [Embed Portal (Beta) documentation](/embedded/embed-portal/).
 
 
 ## High-level mechanism
@@ -47,7 +47,7 @@ We will use **Ruby** in this guide, but the basic concepts will be the same no m
 
 ### 0. Enable Embedded Analytics
 
-First, make sure you have enabled Single Dashboard embedding (Basic features) in your account. See [Enable Embedded Analytics](/docs/embedded-analytics#enable-embedded-analytics) for instructions.
+First, make sure you have enabled Single Dashboard embedding (Basic features) in your account. See [Enable Embedded Analytics](/embedded#enable-embedded-analytics) for instructions.
 
 <VideoPlayer src="https://media.holistics.io/482fb8f3-enable-embed.mp4" />
 
@@ -80,8 +80,8 @@ The **Embedded Analytics Sandbox** is where you can interactively generate the b
 
 In the Embed Settings section, you can toggle and add various configurations to the embedded dashboard. Please refer to the dedicated documentation for details on these settings:
 
-- [Permission Settings](/docs/embedded-analytics/single-dashboard/permission-settings): to set row-based permission for your data
-- [Control Setting](/docs/embedded-analytics/single-dashboard/basic-settings#control-settings): to override default behaviors of filters
+- [Permission Settings](/embedded/single-dashboard/permission-settings): to set row-based permission for your data
+- [Control Setting](/embedded/single-dashboard/basic-settings#control-settings): to override default behaviors of filters
 
 Your configuration here will be reflected in the script in the **Embed code** section. 
 
@@ -311,10 +311,10 @@ permissions = {
 
 Now that you have your dashboard embedded, you can enhance it with additional features:
 
-- **[→ Basic Settings](/docs/embedded-analytics/single-dashboard/basic-settings)** - Configure dashboard behavior, appearance, and user controls
-- **[→ Permission Settings](/docs/embedded-analytics/single-dashboard/permission-settings)** - Set up advanced row-level data access and security
-- **[→ Drill-Through](/docs/embedded-analytics/single-dashboard/drill-through-embed)** - Enable interactive data exploration and drill-down capabilities
+- **[→ Basic Settings](/embedded/single-dashboard/basic-settings)** - Configure dashboard behavior, appearance, and user controls
+- **[→ Permission Settings](/embedded/single-dashboard/permission-settings)** - Set up advanced row-level data access and security
+- **[→ Drill-Through](/embedded/single-dashboard/drill-through-embed)** - Enable interactive data exploration and drill-down capabilities
 
 ---
 
-**Need help?** Check our [FAQs](/docs/embedded-analytics/faqs) or contact support for assistance with your implementation.
+**Need help?** Check our [FAQs](/embedded/faqs) or contact support for assistance with your implementation.

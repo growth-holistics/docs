@@ -68,7 +68,7 @@ The code above defines a `regional_access` permission, which ensures that embed 
 For more details, please refer to our doc about [**row-level permission as-code**](/docs/access-control/row-level-permission-as-code)
 
 
-### 3. Pass user attributes from the backend via the [embed payload](/docs/embedded-analytics/embed-portal/getting-started#step-3-backend-token-generation)
+### 3. Pass user attributes from the backend via the [embed payload](/embedded/embed-portal/getting-started#step-3-backend-token-generation)
 
 When generating embed tokens, include user-specific attribute values to enforce the row-level permissions you've configured.
 

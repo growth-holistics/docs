@@ -52,7 +52,7 @@ Personal Workspace lets users save their exploration results as personal dashboa
 
 ## How-to/Technical Setup
 
-Enable personal workspace by adding user identification to your embed payload. See [Getting Started](/docs/embedded-analytics/embed-portal/getting-started) for portal creation and integration details.
+Enable personal workspace by adding user identification to your embed payload. See [Getting Started](/embedded/embed-portal/getting-started) for portal creation and integration details.
 
 ```javascript
 const embed_payload = {
@@ -79,7 +79,7 @@ const embed_payload = {
 
 **Security Model**: Personal workspaces are isolated by `embed_user_id` + `embed_org_id` combination. This prevents data breaches and ensures users cannot share personal content across organizations. 
 
-For detailed security architecture explanation, see [Getting Started - Workspace Security Isolation](/docs/embedded-analytics/embed-portal/getting-started#understanding-workspace-security-isolation).
+For detailed security architecture explanation, see [Getting Started - Workspace Security Isolation](/embedded/embed-portal/getting-started#understanding-workspace-security-isolation).
 
 ### Personal Workspace Implementation Best Practices
 
