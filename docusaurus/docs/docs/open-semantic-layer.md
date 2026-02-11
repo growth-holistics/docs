@@ -71,5 +71,5 @@ With programmatic access to your Holistics datasets, you can extend your metrics
 ## Related capabilities
 
 - **[MCP Server](/docs/ai/mcp-server)** - Let AI agents query your semantic layer directly
-- **[Embedded Analytics](/docs/embedded-analytics/)** - Embed full dashboards in your product
+- **[Embedded Analytics](/embedded/)** - Embed full dashboards in your product
 - **[Validation API](/docs/continuous-integration/validation-api)** - Validate AML changes in CI/CD pipelines

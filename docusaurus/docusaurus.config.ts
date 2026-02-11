@@ -28,12 +28,6 @@ const config: Config = {
   ],
   i18n: { defaultLocale: 'en', locales: ['en'], },
 
-  markdown: {
-    hooks: {
-      onBrokenMarkdownLinks: 'warn',
-    },
-  },
-
   presets: [
     // Classic (Docs)
     [
