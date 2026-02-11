@@ -124,8 +124,10 @@ Dataset sales {
 
 [System User Attributes](/docs/user-attributes#system-user-attributes) are provided by Holistics, prefixed with `h_`, and cannot be modified by any users.
 
-* `H.current_user.h_email` → email of the current user account
-* `H.current_user.h_role` → role of the current user account (admin, analyst, explorer, viewer)
+| Attribute | Description |
+|---|---|
+| `H.current_user.h_email` | The email of the current user account. |
+| `H.current_user.h_role` | The role of the current user account (e.g., `admin`, `analyst`, `explorer`, `viewer`). |
 
 In this example, admins connect to the production database while other roles are routed to a restricted data source:
 
