@@ -106,13 +106,49 @@ While not exhaustive, here are some common system variables you can use:
 
 ### User Attributes
 
-* `H.current_user.data_source` → this will return the `data_source` user attribute value of the current user. You can use this to set data source dynamically by the user's viewing the dashboard.
-* Currently, only `H.current_user.data_source` attribute is supported. We plan to support more attributes in the future.
-* Note that you need to define this user attribute first in the [**Users Management**](https://docs.holistics.io/docs/user-attributes#add-new-user-attributes) (/manage/users) before you can use it.
+You can use `H.current_user.<attribute_name>` to access any [custom user attribute](/docs/user-attributes) of the current user. For example, `H.current_user.data_source` will return the `data_source` user attribute value, which you can use to dynamically switch the database connection based on who's viewing the dashboard.
+
+Note that you need to define your user attributes first in [**User Attributes Management**](/docs/user-attributes#add-new-user-attributes) before you can use them in your AML code.
+
+In this example, each user has a `data_source` attribute set to their respective database name. The dataset will automatically connect to the correct database based on who's viewing the dashboard:
+
+```aml
+Dataset sales {
+  // highlight-next-line
+  data_source_name: H.current_user.data_source
+  models: [ orders ]
+}
+```
+
+### System User Attributes
+
+System User Attributes are provided by Holistics, prefixed with `h_`, and cannot be modified by any users.
+
+* `H.current_user.h_email` → email of the current user account
+* `H.current_user.h_role` → role of the current user account (admin, analyst, explorer, viewer)
+
+In this example, admins connect to the production database while other roles are routed to a restricted data source:
+
+```aml
+Dataset sales {
+  // highlight-start
+  data_source_name:
+    if (H.current_user.h_role == 'admin') {
+      'production_data_source'
+    } else {
+      'restricted_data_source'
+    }
+  // highlight-end
+  models: [ orders ]
+}
+```
 
 ### Holistics built-in variables
-* `H.git.current_branch`  → this will return the name of the current branch
-* `H.git.is_production`  → this will return `true` when in Reporting tab, or in Development workspace with production mode enabled.
+
+These are environment variables that help you set up dynamic data sources easily based on branch or dev/prod environment.
+
+* `H.git.current_branch`  → returns the name of the current branch
+* `H.git.is_production`  → returns `true` when in Reporting tab, or in Development workspace with production mode enabled.
 
 <br />
 
