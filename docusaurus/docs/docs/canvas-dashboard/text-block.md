@@ -14,6 +14,8 @@ Text blocks allow you to incorporate context and information into your Canvas Da
 
 <img alt="reporting-intro-to-blocks-text-blocks" title="reporting-intro-to-blocks-text-blocks" src="https://cdn.holistics.io/product/reporting-intro-to-blocks-text-blocks-20241011-316.png" width="2000" height="1000" />
 
+<img src="https://media.holistics.io/afdfd6cd-dynamic-content-samples.png" alt="Dynamic Content Block samples" />
+
 ## Static Content
 
 Text blocks support Markdown, a markup language for formatting text in a plain text editor. You can use markdown to format text, insert links, add images, and embed external content to your dashboard.
@@ -129,8 +131,12 @@ Dynamic Content Blocks combine your data with HTML/Markdown templates to create 
 
 ### Examples
 
-An executive summary with live metrics and conditional formatting:
+Executive summary with live metrics and conditional formatting:
 
 <img src="https://media.holistics.io/a4dc2d7f-dynamic-content-block-ex1.png" alt="Executive Insights example" width="800" />
 
-For more information, see [**Dynamic Content Blocks**](/docs/charts/dynamic-content-block).
+Product cards grid with images and live data:
+
+<img src="https://media.holistics.io/a801bd65-dynamic-content-block-ex3.png" alt="Product Cards Grid example" width="800" />
+
+For more examples and a step-by-step guide, see [**Dynamic Content Blocks**](/docs/charts/dynamic-content-block).
