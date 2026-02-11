@@ -20,7 +20,7 @@ Text blocks support Markdown, a markup language for formatting text in a plain t
 
 For more information on markdown syntax, see [this guide](https://www.markdownguide.org/cheat-sheet/).
 
-### Creating Static Text/Markdown/HTML Blocks
+### Creating A Static Text/Markdown/HTML Block
 
 To add a text block, click the "Text" button in the dashboard toolbar.
 
