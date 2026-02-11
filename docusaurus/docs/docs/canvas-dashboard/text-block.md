@@ -7,9 +7,11 @@ sidebar_label: Text, Markdown, HTML Blocks
 
 ## Introduction
 
-Text blocks allow you to incorporate context and information into your Canvas Dashboard. 
+Text blocks allow you to incorporate static context and information into your Canvas Dashboard. 
 
-In Holistics, text blocks support Markdown, a markup language for formatting text in a plain text editor. You can use markdown in text blocks to format text, insert links, add images, and embed external content to your dashboard.
+In Holistics, text blocks support Markdown, a markup language for formatting text in a plain text editor. You can use markdown to format text, insert links, add images, and embed external content to your dashboard. 
+
+To add live data or dynamic content to your Canvas Dashboard, see [Dynamic Content Blocks](#add-dynamic-data-to-your-text-blocks).
 
 For more information on markdown syntax, see [this guide](https://www.markdownguide.org/cheat-sheet/).
 
@@ -107,7 +109,7 @@ classDef purple fill:#E1BEE7,stroke:#8E24AA,stroke-width:2px;
 
 <img alt="reporting-text-block-add-mermaid-diagrams" title="reporting-text-block-add-mermaid-diagrams" src="https://cdn.holistics.io/product/reporting-text-block-add-mermaid-diagrams-20241015-324.png" width="2236" height="706" style={{ boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)' }} />
 
-## Inject Live Data to Your Text Blocks
+## Add Dynamic Data to Your Text Blocks
 
 The standard text blocks described above can be used for static content.
 
