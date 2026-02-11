@@ -15,7 +15,6 @@ const config: Config = {
   projectName: 'docs', // Usually your repo name.
 
   onBrokenLinks: 'throw',
-  onBrokenMarkdownLinks: 'warn',
 
   scripts: [ { src: '/js/tracking.js', async: false, }, ],
   stylesheets: [
@@ -28,6 +27,12 @@ const config: Config = {
     },
   ],
   i18n: { defaultLocale: 'en', locales: ['en'], },
+
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: 'warn',
+    },
+  },
 
   presets: [
     // Classic (Docs)
