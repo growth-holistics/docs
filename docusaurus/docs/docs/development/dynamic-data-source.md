@@ -147,8 +147,10 @@ Dataset sales {
 
 These are environment variables that help you set up dynamic data sources easily based on branch or dev/prod environment.
 
-* `H.git.current_branch`  → returns the name of the current branch
-* `H.git.is_production`  → returns `true` when in Reporting tab, or in Development workspace with production mode enabled.
+| Variable | Description |
+|---|---|
+| `H.git.current_branch` | Returns the name of the current Git branch. |
+| `H.git.is_production` | Returns `true` when in the Reporting tab or in the Development workspace with production mode enabled. |
 
 <br />
 
