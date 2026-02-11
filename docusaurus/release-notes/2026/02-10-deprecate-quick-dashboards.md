@@ -9,8 +9,6 @@ Starting **February 10, 2026, newly created Holistics 4.0** accounts will **no l
 
 This change applies to **new 4.0 accounts only**. Existing accounts that are already using quick dashboards are not impacted.
 
-<img src="https://media.holistics.io/35e1612d-deprecate-quick-dashboard.png" alt="Deprecate quick dashboards">
-
 ## Why we are making this change
 Previously, Holistics 4.0 offered a dual-track system of [Canvas dashboard](/docs/dashboards) and [Quick dashboard](/docs/dashboards/quick-dashboards), which often created an unnecessary hurdle for new users. Sometimes, it even led them toward legacy dashboard version by mistake.
 
