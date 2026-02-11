@@ -7,31 +7,43 @@ sidebar_label: Text, Markdown, HTML Blocks
 
 ## Introduction
 
-Text blocks allow you to incorporate context and information into your Canvas Dashboard. 
+Text blocks allow you to incorporate context and information into your Canvas Dashboard. There are two ways to use them:
 
-In Holistics, text blocks support Markdown, a markup language for formatting text in a plain text editor. You can use markdown in text blocks to format text, insert links, add images, and embed external content to your dashboard.
-
-For more information on markdown syntax, see [this guide](https://www.markdownguide.org/cheat-sheet/).
+- **[Static content](#static-content)**: Add formatted text, links, images, and embedded media using Markdown and HTML.
+- **[Dynamic content](#dynamic-content)**: Display live, data-driven content using [Dynamic Content Blocks](/docs/charts/dynamic-content-block).
 
 <img alt="reporting-intro-to-blocks-text-blocks" title="reporting-intro-to-blocks-text-blocks" src="https://cdn.holistics.io/product/reporting-intro-to-blocks-text-blocks-20241011-316.png" width="2000" height="1000" />
 
-## Using HTML
-You can use the `HTML` in the Text block to have Holistics render HTML instead of just showing plain text. Common use cases can be:
+## Static Content
+
+Text blocks support Markdown, a markup language for formatting text in a plain text editor. You can use markdown to format text, insert links, add images, and embed external content to your dashboard.
+
+For more information on markdown syntax, see [this guide](https://www.markdownguide.org/cheat-sheet/).
+
+### Creating A Static Text/Markdown/HTML Block
+
+To add a text block, click the "Text" button in the dashboard toolbar.
+
+<img src="https://media.holistics.io/245eddc0-add-text-block.png" alt="Add text block from dashboard toolbar" width="600" />
+
+### Using HTML
+
+You can use the `HTML` in the Text block to have Holistics render HTML instead of just showing plain text. Common use cases can be:
 - Use HTML to style text with in-line CSS.
-- use HTML's `img/video` tag to embed videos and images in your dashboard.
+- use HTML's `img/video` tag to embed videos and images in your dashboard.
 
 Here is an example code of how to add an image/video to the Holistics dashboard:
 
 ```markdown
 <img src="insert-link" width="50%" height="50%"/>
 
-<video width="290" height="130" controls autoplay> 
-    <controls> 
-    <source src="insert-link" type="video/mp4"> 
+<video width="290" height="130" controls autoplay>
+    <controls>
+    <source src="insert-link" type="video/mp4">
 </video>
 ```
 
-### Using Markdown inside HTML
+#### Using Markdown inside HTML
 Since our markdown engine follows the CommonMark convention if the content has markdown inside an HTML block you need to specify HTML (followed by the start condition and end condition as described [here](https://spec.commonmark.org/0.28/#html-blocks)) to ensure the content renders correctly.
 
 Here is an example of text widget content that has a markdown inside HTML:
@@ -41,19 +53,19 @@ Here is an example of text widget content that has a markdown inside HTML:
 </div>
 ```
 
-## Examples
+### Examples
 
-### Add Table of Contents
+#### Add Table of Contents
 
 ```markdown
 # Table of Contents
 - [Section 1](#block-v1)
 - [Section 2](#block-t1)
-- [Section 3](#block-uname) 
+- [Section 3](#block-uname)
 <!-- Link to the block uname -->
 ```
 
-### Add images
+#### Add images
 
 You can add **publicly hosted images** with the following syntax `![description](url)`.
 
@@ -64,7 +76,7 @@ You can add **publicly hosted images** with the following syntax `![description]
 
 <img alt="reporting-text-block-add-images" title="reporting-text-block-add-images" src="https://cdn.holistics.io/product/reporting-text-block-add-images-20241015-322.png" width="1428" height="632" style={{ boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)' }} />
 
-### Add Youtube videos
+#### Add Youtube videos
 
 ```markdown
 <iframe width="600" height="400" src="https://www.youtube.com/embed/Pj81XFRaNBM"></iframe>
@@ -73,7 +85,7 @@ You can add **publicly hosted images** with the following syntax `![description]
 <img alt="reporting-text-block-add-videos" title="reporting-text-block-add-videos" src="https://cdn.holistics.io/product/reporting-text-block-add-videos-20241015-323.png" width="1372" height="930" style={{ boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)' }} />
 
 
-### Add Mermaid diagrams
+#### Add Mermaid diagrams
 
 ````markdown
 ```mermaid
@@ -107,9 +119,7 @@ classDef purple fill:#E1BEE7,stroke:#8E24AA,stroke-width:2px;
 
 <img alt="reporting-text-block-add-mermaid-diagrams" title="reporting-text-block-add-mermaid-diagrams" src="https://cdn.holistics.io/product/reporting-text-block-add-mermaid-diagrams-20241015-324.png" width="2236" height="706" style={{ boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)' }} />
 
-## Inject Live Data to Your Text Blocks
-
-The standard text blocks described above can be used for static content.
+## Dynamic Content
 
 To display live data that updates automatically, use [**Dynamic Content Blocks**](/docs/charts/dynamic-content-block).
 
@@ -117,7 +127,9 @@ Dynamic Content Blocks combine your data with HTML/Markdown templates to create 
 
 <img src="https://media.holistics.io/6aafe97f-dynamic-content-mech.png" alt="Dynamic Content Block mechanism" width="600" />
 
-Example use case: an executive summary with live metrics and conditional formatting.
+### Examples
+
+An executive summary with live metrics and conditional formatting:
 
 <img src="https://media.holistics.io/a4dc2d7f-dynamic-content-block-ex1.png" alt="Executive Insights example" width="800" />
 

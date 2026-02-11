@@ -1,6 +1,6 @@
 ---
-title: "Embed Portal - Identity & Workspace Settings"
-sidebar_label: "Identity & Workspace Settings"
+title: "Identity & Workspace"
+sidebar_label: "Identity & Workspace"
 description: "This guide shows you how to set up identity and workspace permissions for your embed users"
 ---
 
@@ -48,7 +48,7 @@ const embed_payload = {
 }
 ```
 
-## Understanding Workspaces
+## Understanding workspaces
 
 Think of workspaces as different rooms where users can work on dashboards:
 
@@ -58,9 +58,9 @@ Think of workspaces as different rooms where users can work on dashboards:
 | **Who sees it** | Only that specific user                                             | All team members in that organization (with different permission levels) |
 | **Best for**    | When users need private analytics (like a personal expense tracker) | When teams need to work together on analytics (like a sales team dashboard) |
 
-## Setting Up Your Embed Configuration
+## Setting up your embed configuration
 
-### Option 1: Individual Users Only (B2C)
+### Option 1: Individual users only (B2C)
 
 **When to use**: Your app serves individual consumers who need private dashboards
 
@@ -83,11 +83,11 @@ const embed_payload = {
 
 **Note**: You don't need to specify an organization ID for this setup.
 
-### Option 2: Business Users with Organizations (B2B)
+### Option 2: Business users with organizations (B2B)
 
 **When to use**: Your app serves businesses with multiple users who may need to collaborate
 
-#### Setup A: Personal Workspaces Only
+#### Setup A: Personal workspaces only
 
 Users get private workspaces but stay isolated within their organization.
 
@@ -115,7 +115,7 @@ const embed_payload = {
 
 **Example use case**: A company app where each employee tracks their individual performance metrics privately.
 
-#### Setup B: Team Collaboration
+#### Setup B: Team collaboration
 
 Users can work together on shared dashboards, plus optionally have personal space.
 
@@ -143,7 +143,7 @@ const embed_payload = {
 
 **Example use case**: A project management app where team leads create departmental dashboards that team members can view and collaborate on, while also having personal project tracking spaces.
 
-### Understanding Organization Roles
+### Understanding organization roles
 
 - **`no_access`** - Can't see the shared workspace at all
 - **`viewer`** - Can view shared dashboards but can't create or edit them
@@ -154,7 +154,7 @@ const embed_payload = {
 - **Viewers**: Team members who use those dashboards for their daily work
 - **No access**: Users who only need personal analytics
 
-## 🔐 Important: How User Isolation works
+## How user isolation works
 
 **Your data stays secure through workspace isolation**
 
@@ -164,7 +164,7 @@ Personal workspaces are completely separate based on the combination of user ID 
 - **No data mixing** between organizations
 - **Clean separation** for security and privacy
 
-### Example Scenario
+### Example scenario
 
 Let's say John works for a company with multiple departments:
 

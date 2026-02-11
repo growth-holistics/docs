@@ -17,7 +17,7 @@ Basic embedding doesn’t cut it either. The moment users try to filter, customi
 - <b>Build and deploy as code</b>: Manage embed portals in Git, just like the rest of your infrastructure, with versioning and preview support. 
 
 
-Learn more about this feature here: [Embed Portal | Bring Self-Service Analytics to Your Customers](/docs/embedded-analytics/embed-portal/)
+Learn more about this feature here: [Embed Portal | Bring Self-Service Analytics to Your Customers](/embedded/embed-portal/)
 
 
 <figure class='video-container'>

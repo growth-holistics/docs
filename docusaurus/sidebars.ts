@@ -836,47 +836,6 @@ const sidebars = {
 
 
 
-    // ===== Embedded Analytics =====
-    { type: "category",
-      label: "Embedded Analytics",
-      collapsible: false,
-      items: [
-        { type: "doc", id: "docs/embedded-analytics/index", },
-        {
-          type: "category",
-          label: "Embed Dashboard",
-          link: { type: "doc", id: "docs/embedded-analytics/single-dashboard/index" },
-          items: [
-            { type: "doc", id: "docs/embedded-analytics/single-dashboard/index", },
-            { type: "doc", id: "docs/embedded-analytics/single-dashboard/basic-settings", },
-            { type: "doc", id: "docs/embedded-analytics/single-dashboard/permission-settings", },
-            { type: "doc", id: "docs/embedded-analytics/single-dashboard/drill-through-embed", },
-          ]
-        },
-        {
-          type: "category",
-          label: "Embed Portal",
-          link: { type: "doc", id: "docs/embedded-analytics/embed-portal/index" },
-          items: [
-            { type: "doc", id: "docs/embedded-analytics/embed-portal/index", },
-            { type: "doc", id: "docs/embedded-analytics/embed-portal/getting-started", },
-            { type: "doc", id: "docs/embedded-analytics/embed-portal/parameters-reference", },
-            { type: "doc", id: "docs/embedded-analytics/embed-portal/permission-settings", },
-            { type: "doc", id: "docs/embedded-analytics/embed-portal/interactive-embedding", },
-            { type: "doc", id: "docs/embedded-analytics/embed-portal/identity-workspace-settings", },
-            { type: "doc", id: "docs/embedded-analytics/embed-portal/manage-user-dashboards", },
-          ]
-        },
-        { type: "doc", id: "docs/embedded-analytics/ask-ai", },
-        { type: "doc", id: "docs/embedded-analytics/email-subscriptions", },
-        { type: "doc", id: "docs/embedded-analytics/dynamic-data-sources", },
-        { type: "doc", id: "docs/embedded-analytics/multi-environment", },
-        { type: "doc", id: "docs/embedded-analytics/embed-workers", },
-        { type: "doc", id: "docs/embedded-analytics/security", label: "Security", },
-        { type: "doc", id: "docs/embedded-analytics/faqs", },
-      ]
-    },
-
 
     // ===== Security & Compliance =====
     {
@@ -1418,6 +1377,73 @@ link: {
       ],
     },
 
+  ],
+
+  embedded: [
+    {
+      type: "category",
+      label: "Getting Started",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "embedded/index", },
+        { type: "doc", id: "embedded/quickstart", },
+        {
+          type: "category",
+          label: "Single Dashboard",
+          link: { type: "doc", id: "embedded/single-dashboard/index" },
+          items: [
+            { type: "doc", id: "embedded/single-dashboard/index", },
+            { type: "doc", id: "embedded/single-dashboard/basic-settings", },
+            { type: "doc", id: "embedded/single-dashboard/permission-settings", },
+            { type: "doc", id: "embedded/single-dashboard/drill-through-embed", },
+          ]
+        },
+        {
+          type: "category",
+          label: "Embed Portal",
+          link: { type: "doc", id: "embedded/embed-portal/index" },
+          items: [
+            { type: "doc", id: "embedded/embed-portal/index", },
+            { type: "doc", id: "embedded/embed-portal/getting-started", },
+            { type: "doc", id: "embedded/embed-portal/parameters-reference", },
+            { type: "doc", id: "embedded/embed-portal/permission-settings", },
+            { type: "doc", id: "embedded/embed-portal/interactive-embedding", },
+            { type: "doc", id: "embedded/embed-portal/identity-workspace-settings", },
+            { type: "doc", id: "embedded/embed-portal/manage-user-dashboards", },
+          ]
+        },
+      ]
+    },
+    {
+      type: "category",
+      label: "Features",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "embedded/ask-ai", },
+        { type: "doc", id: "embedded/email-subscriptions", },
+        { type: "doc", id: "embedded/dynamic-data-sources", },
+      ]
+    },
+    {
+      type: "category",
+      label: "Operations & Security",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "embedded/embed-workers", },
+        { type: "doc", id: "embedded/multi-environment", },
+        { type: "doc", id: "embedded/security", label: "Security", },
+      ]
+    },
+    {
+      type: "category",
+      label: "Use Cases & FAQs",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "embedded/role-based-portal-access", },
+        { type: "doc", id: "embedded/saas-tiered-plans", },
+        { type: "doc", id: "embedded/faqs", },
+      ]
+    },
   ],
 };
 

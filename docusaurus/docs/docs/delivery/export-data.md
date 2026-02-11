@@ -61,7 +61,7 @@ Learn more: [Public Embedding](/docs/delivery/public-embedding)
 ### Embedded Analytics
 Integrate Holistics dashboards seamlessly into your own applications for a white-labeled experience.
 
-Learn more: [Embedded Analytics](/docs/embedded-analytics)
+Learn more: [Embedded Analytics](/embedded)
 
 ---
 

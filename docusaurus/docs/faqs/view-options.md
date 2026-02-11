@@ -20,7 +20,7 @@ There are 4 ways you can grant read access to your reports with Holistics, each 
 - You can schedule dashboards to be exported outside of the Holistics platform via email (with a range of attachment file types), Slack, and Google Sheets.
 - These will be snapshots at the scheduled time of the report using the freshest data available.
 
-## 4. [Embedded Dashboards](/docs/embedded-analytics)
+## 4. [Embedded Dashboards](/embedded)
 - If you have a web application that your users can log into, you can consider embedding Holistics reports into it. It will allow your members to view dashboards and have permissions automatically applied to them based on how your engineers define their viewing rights. They will also not need paid users to log into Holistics.
 - Embedded dashboards do not cost additional objects. However, you will have to enable [embed workers](/docs/job-queues-and-workers) to allow embedded dashboards to function. These workers will handle all the operations required by your embedded dashboards and are shared across all active embedded dashboards.
 - You must have a minimum of 3 workers in order to use embedded dashboards. You can increase the number of embed workers as the usage scaled and you find that embed dashboard job queues are being clogged with too many simultaneous logins.
