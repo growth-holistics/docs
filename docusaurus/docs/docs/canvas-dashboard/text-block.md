@@ -20,6 +20,10 @@ Text blocks support Markdown, a markup language for formatting text in a plain t
 
 For more information on markdown syntax, see [this guide](https://www.markdownguide.org/cheat-sheet/).
 
+To add a text block, click the "Text" button in the dashboard toolbar.
+
+<img src="https://media.holistics.io/245eddc0-add-text-block.png" alt="Add text block from dashboard toolbar" width="600" />
+
 ### Using HTML
 
 You can use the `HTML` in the Text block to have Holistics render HTML instead of just showing plain text. Common use cases can be:
