@@ -52,7 +52,7 @@ Build a query specifying the dimensions and metrics you want, then POST it to on
 | Endpoint | Returns |
 |----------|---------|
 | `/data_sets/{id}/submit_query` | Executes the query and returns data as JSON |
-| `/data_sets/{id}/generate_sql` | Returns the generated SQL without executing |
+| `/data_sets/{id}/generate_sql` | Returns the generated SQL |
 
 Both endpoints accept the same request body:
 
@@ -144,7 +144,7 @@ Returns the query results as JSON:
 
 #### generate_sql response
 
-Returns the generated SQL without executing it. Use this to audit query logic, debug joins, or run the SQL directly in your data warehouse.
+Returns the generated SQL from the API call. Use this to audit query logic, debug joins, or run the SQL directly in your data warehouse.
 
 <img src="https://media.holistics.io/e7bd3fbc-api-generated-sql.png" alt="api-generated-sql.png" />
 
