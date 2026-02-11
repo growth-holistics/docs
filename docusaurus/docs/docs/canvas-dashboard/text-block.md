@@ -20,6 +20,8 @@ Text blocks support Markdown, a markup language for formatting text in a plain t
 
 For more information on markdown syntax, see [this guide](https://www.markdownguide.org/cheat-sheet/).
 
+### Creating Static Text/Markdown/HTML Blocks
+
 To add a text block, click the "Text" button in the dashboard toolbar.
 
 <img src="https://media.holistics.io/245eddc0-add-text-block.png" alt="Add text block from dashboard toolbar" width="600" />
