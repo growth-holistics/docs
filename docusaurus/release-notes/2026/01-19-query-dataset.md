@@ -10,9 +10,7 @@ Your Holistics semantic layer is now **open**. You can query Holistics datasets 
 
 That means the same governed metrics your dashboards use can power notebooks, internal tools, automations, and more - without rebuilding logic in every tool.
 
-<figure class='video-container'>
-  <iframe width="560" height="315" src="https://www.youtube.com/embed/dZ-GqtS1w7c?si=RMJ8wou_FCD8KVRM&autoplay=1&mute=1&loop=1&playlist=dZ-GqtS1w7c" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</figure>
+<VideoPlayer src="https://media.holistics.io/e1191356-query-data-api.mp4" />
 
 ## Key benefits
 
