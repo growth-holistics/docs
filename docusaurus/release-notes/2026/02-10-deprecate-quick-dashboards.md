@@ -1,26 +1,20 @@
 ---
 slug: 2026-02-10-deprecate-quick-dashboards
 date: 2026-02-10
-title: ":no_entry_sign: [Notice] Deprecate quick dashboards for new 4.0 accounts"
+title: "🚫 [Notice] Deprecate quick dashboards for new 4.0 accounts"
 description: "Quick dashboards are deprecated for newly created Holistics 4.0 accounts from February 10, 2026."
-sidebar_label: ":no_entry_sign: [Notice] Deprecate quick dashboards"
 ---
 
 Starting **February 10, 2026**, newly created **Holistics 4.0** accounts will no longer have access to **quick dashboards** by default.
-
 This change applies to **new 4.0 accounts only**. Existing accounts that are already using quick dashboards are not impacted.
+**Recommendation**: If you’re an existing user, consider using canvas for any new dashboard work to take advantage of our latest capabilities.
 
-## What this means
-
-- New 4.0 accounts will use **canvas dashboards** as the default dashboard experience.
-- Existing accounts can continue using quick dashboards while planning migration.
+[](https://media.holistics.io/35e1612d-deprecate-quick-dashboard.png)
 
 ## Why we are making this change
+Previously, Holistics 4.0 offered a dual-track system of Canvas dashboard and Quick dashboard, which often created an unnecessary hurdle for new users. Sometimes, it even led them toward legacy dashboard version by mistake.
+By deprecating the old dashboard, we’re ensuring that everyone experiences the full potential of our modern dashboarding capabilities such as version control, flexible layout and customization, etc. from day one.
 
-Canvas dashboards are now the primary dashboarding experience in Holistics 4.0, with stronger flexibility and a better long-term foundation for future improvements.
-
-## For existing users
-
-There is currently **no finalized deprecation date** for quick dashboards in existing accounts.
-
-The earliest potential timeframe is the **end of 2026**, and we will provide at least a **six-month advance notice** before any deprecation takes effect.
+For more information on these two dashboard types, refer to our public docs:
+- [Canvas dashboard](/docs/dashboards)
+- [Quick dashboard](/docs/dashboards/quick-dashboards)
