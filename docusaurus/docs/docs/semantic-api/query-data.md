@@ -5,19 +5,17 @@ description: "Step-by-step guide to querying your metrics and dimensions program
 slug: "/docs/semantic-api/query-data"
 ---
 
-This guide shows you how to query your metrics and dimensions programmatically. For background on why this matters, see [Open Semantic Layer](/docs/open-semantic-layer).
+This guide shows you how to query your metrics and dimensions programmatically. You can either execute queries and get results as JSON, or retrieve the generated SQL to run elsewhere. For background on why this matters, see [Open Semantic Layer](/docs/open-semantic-layer).
 
 ## How it works
 
-You specify which dimensions and metrics you want. Holistics executes the query against your data warehouse and returns the aggregated results as JSON.
+You specify which dimensions and metrics you want. Holistics executes the query against your data warehouse and returns the aggregated results.
 
-<img alt="A diagram showing the flow of querying data via API from an external tool. An external app sends an API request with a query to Holistics, which returns the data as JSON." title="Query data flow" src="https://media.holistics.io/ac3cf193-query-dataset-api-howto.png" />
+<img src="https://media.holistics.io/11b6e2b0-query-data-api-demo-bg.png" alt="A diagram showing the flow of querying data via API from an external tool. An external app sends an API request with a query to Holistics, which returns the data and generated SQL" />
 
 The API handles all the complexity: joining tables, applying aggregations, respecting relationships, and enforcing permissions. Your external application just receives clean, governed data.
 
-<figure class='video-container'>
-  <iframe width="560" height="315" src="https://www.youtube.com/embed/dZ-GqtS1w7c?si=RMJ8wou_FCD8KVRM&autoplay=1&mute=1&loop=1&playlist=dZ-GqtS1w7c" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</figure>
+<VideoPlayer src="https://media.holistics.io/e1191356-query-data-api.mp4" />
 
 ## Quick start
 
@@ -47,27 +45,36 @@ List all datasets you have access to:
 GET /api/v2/data_sets
 ```
 
-### 3. Build your query
+### 3. Build and send your query
 
-Send a POST request specifying the dimensions and metrics you want:
+Build a query specifying the dimensions and metrics you want, then POST it to one of two endpoints:
 
-```
-POST /api/v2/data_sets/{id}/submit_query
-```
+| Endpoint | Returns |
+|----------|---------|
+| `/data_sets/{id}/submit_query` | Executes the query and returns data as JSON |
+| `/data_sets/{id}/generate_sql` | Returns the generated SQL without executing |
 
-The request body specifies what data you want:
+Both endpoints accept the same request body:
 
 ```json
 {
   "query": {
     "dimensions": [{"field": "model_name.field_name"}],
-    "metrics": [{"field": "metric_name"}]
+    "metrics": [{"field": "metric_name"}],
+    "filters": [
+      {
+        "field": "model_name.field_name",
+        "operator": "operator_name",
+        "values": [...]
+      }
+    ]
   }
 }
 ```
 
 - **dimensions**: Fields to group by (e.g., `countries.name`, `products.category`)
 - **metrics**: Aggregated measures to calculate (e.g., `gmv`, `order_count`)
+- **filters**: Apply filter to your query (e.g., `countries.continent_name is Asia`)
 
 <details>
 <summary>Example: curl</summary>
@@ -115,7 +122,13 @@ data = response.json()
 
 ### 4. Get results
 
-The API returns JSON with field names and row values:
+The response format depends on which endpoint you called.
+
+#### submit_query response
+
+Returns the query results as JSON:
+
+<img src="https://media.holistics.io/ba3ed002-api-return-result.png" alt="api-return-result.png" />
 
 ```json
 {
@@ -123,11 +136,21 @@ The API returns JSON with field names and row values:
   "values": [
     ["United States", "1341997"],
     ["India", "1181929"],
-    ["Australia", "1241734"],
-    ["United Kingdom", "1182956"],
-    ["Germany", "1238578"]
+    ["Australia", "1241734"]
   ],
   "meta": {"page": 1, "page_size": -1, "num_rows": 10}
+}
+```
+
+#### generate_sql response
+
+Returns the generated SQL without executing it. Use this to audit query logic, debug joins, or run the SQL directly in your data warehouse.
+
+<img src="https://media.holistics.io/e7bd3fbc-api-generated-sql.png" alt="api-generated-sql.png" />
+
+```json
+{
+  "sql": "SELECT \"ecommerce_countries\".\"name\", SUM(\"order_items\".\"quantity\" * \"order_items\".\"price\") AS \"gmv\" FROM ..."
 }
 ```
 
@@ -139,7 +162,8 @@ The API returns JSON with field names and row values:
 |----------|--------|-------------|
 | `/data_sets` | GET | List available datasets |
 | `/data_sets/{id}` | GET | Get available dimensions and metrics |
-| `/data_sets/{id}/submit_query` | POST | Query data |
+| `/data_sets/{id}/submit_query` | POST | Query data and return results |
+| `/data_sets/{id}/generate_sql` | POST | Get generated SQL without executing |
 
 ### Query object
 
@@ -243,14 +267,24 @@ Get top 10 results:
 | Operator | Description | Example value |
 |----------|-------------|---------------|
 | `is` | Equals any of the values | `["USA", "UK"]` |
-| `isNot` | Not equal to any of the values | `["Unknown"]` |
-| `contains` | Contains substring | `["phone"]` |
-| `notContains` | Does not contain substring | `["test"]` |
-| `greaterThan` | Greater than | `[100]` |
-| `lessThan` | Less than | `[1000]` |
+| `is_not` | Not equal to any of the values | `["Unknown"]` |
+| `is_null` | Value is null | `[]` |
+| `not_null` | Value is not null | `[]` |
+| `greater_than` | Greater than | `[100]` |
+| `less_than` | Less than | `[1000]` |
 | `between` | Between two values (inclusive) | `["2025-01-01", "2025-12-31"]` |
-| `isNull` | Value is null | `[]` |
-| `isNotNull` | Value is not null | `[]` |
+| `contains` | Contains substring | `["phone"]` |
+| `does_not_contain` | Does not contain substring | `["test"]` |
+| `starts_with` | Starts with substring | `["John"]` |
+| `ends_with` | Ends with substring | `[".com"]` |
+| `is_true` | Boolean is true | `[]` |
+| `is_false` | Boolean is false | `[]` |
+| `last` | Within last N periods | `[7, "day"]` |
+| `next` | Within next N periods | `[30, "day"]` |
+| `before` | Before a date | `["2025-01-01"]` |
+| `after` | After a date | `["2025-01-01"]` |
+| `matches` | Matches regex pattern | `["^test.*"]` |
+| `matches_user_attribute` | Matches current user's attribute | `["department"]` |
 
 ### Regional endpoints
 
@@ -266,7 +300,7 @@ Check the URL when you log into Holistics (`secure.holistics.io` is APAC, `us.ho
 
 ### Authentication
 
-Include your API key in the `X-Holistics-Key` header with every request. See the [Quick start examples](#3-build-your-query) above for curl and Python implementations.
+Include your API key in the `X-Holistics-Key` header with every request. See the [Quick start examples](#3-build-and-send-your-query) above for curl and Python implementations.
 
 ## Next steps
 
