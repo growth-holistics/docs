@@ -14,7 +14,7 @@ Text blocks allow you to incorporate context and information into your Canvas Da
 
 <img alt="reporting-intro-to-blocks-text-blocks" title="reporting-intro-to-blocks-text-blocks" src="https://cdn.holistics.io/product/reporting-intro-to-blocks-text-blocks-20241011-316.png" width="2000" height="1000" />
 
-<img src="https://media.holistics.io/254a65e8-dynamic-content-hero-official.png" alt="Dynamic Content Block overview" />
+<img src="https://media.holistics.io/afdfd6cd-dynamic-content-samples.png" alt="Dynamic Content Block samples" />
 
 ## Static Content
 
