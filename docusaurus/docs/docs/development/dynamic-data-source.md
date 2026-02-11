@@ -132,11 +132,11 @@ Dataset sales {
 }
 ```
 
-## Example: Dynamical Data Source at User Level {#client-dashboarding}
+## Example: Dynamic Data Source at User Level {#client-dashboarding}
 
 Suppose you have many different customers who want the same set of reports. You maintain different data source for each customer. You want each customer when logging in to Holistics will be able to see the same reports but pointing to their respective database.
 
-Here's how you can utilize user attributes in Holistics to achive that.
+Here's how you can utilize user attributes in Holistics to achieve that.
 
 ![dynamic data source high-level solutions](https://cdn.holistics.io/product/modeling-dynamic-source-high-level-20240830-214.png)
 
@@ -146,7 +146,7 @@ First, **[connect](/docs/connect/)** to all of your customers' databases.
 
 ### 2. Define new user attribute & set values for each user
 
-Go to Users (or Group Management) in Holistics, define a new attribute name `data_source`. You can do this either at the user level, or usergroup's level.
+Go to Users (or Group Management) in Holistics, define a new attribute named `data_source` (or any name you prefer — the attribute name just needs to match what you reference in your AML code). You can do this either at the user level or user group level.
 
 ![user attributes setup](https://cdn.holistics.io/product/modeling-user-attribute-setup-20240830-215.png)
 
