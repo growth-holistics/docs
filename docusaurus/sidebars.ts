@@ -1397,7 +1397,7 @@ link: {
         {
           type: 'link',
           label: 'Demo Playground',
-          href: 'https://playground.holistics.io/play',
+          href: 'https://hooli.getholistics.com/',
         },
         {
           type: "category",
