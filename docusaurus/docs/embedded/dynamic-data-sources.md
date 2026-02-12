@@ -35,7 +35,7 @@ For a deeper understanding of the underlying mechanism and all available variabl
 
 ## Dynamic data source implementation
 
-Follow these five steps to configure dynamic database connections for your embedded dashboards.
+Follow these steps to configure dynamic database connections for your embedded dashboards.
 
 ### Step 1: Connect your client databases
 
@@ -73,7 +73,29 @@ Setting a fallback value (like `'default_data_source'`) is recommended. If you f
 You can name the file and variable anything you like, as long as the file ends with `.aml` and the variable name is valid AML syntax.
 :::
 
-### Step 4: Update your dataset configuration
+### Step 4 (Optional): Test in embed sandbox
+
+Before wiring everything together, you can use the sandbox to verify your configuration so far. Test with different user attribute values (e.g., `data_source`, `schema`, or any custom attribute) and confirm that queries route to the expected databases.
+
+Depending on which embedding method you're using, follow the appropriate section below:
+
+#### Single Dashboard Embedding
+
+Use the [Embedded Analytics Sandbox](/embedded/single-dashboard/basic-settings) to test your dynamic data source configuration.
+
+![dynamic schema sandbox](https://media.holistics.io/0de5b964-dynamic-schema-in-sandbox.jpg)
+
+#### Embed Portal
+
+You can test your embed portal's dynamic data source configuration in two ways:
+
+- [Preview in Development](/embedded/embed-portal/getting-started#preview-in-development) — test directly from the Development tab
+- **Embed Portal Sandbox** — available in **Tools > Embedded Analytics**
+
+![embed portal sandbox](https://media.holistics.io/9a3447f1-embed-portal-dynamic-ds.jpg)
+
+
+### Step 5: Update your dataset configuration
 
 Modify the dataset that powers your embedded dashboard to use the dynamic variable:
 
@@ -89,7 +111,7 @@ Dataset dynamic_client_dataset {
 
 Now the dataset will connect to whichever data source is specified in the embed payload.
 
-### Step 5: Pass user attributes in your embed payload
+### Step 6: Pass user attributes in your embed payload
 
 Finally, when generating the embed token on your backend, include the user attributes that your AML code references:
 
@@ -107,12 +129,6 @@ embedded_payload = {
 Each attribute value is an **array of strings** — even when you're passing a single value. These values become accessible in your AML code via `H.current_user.<attribute_name>` (e.g., `H.current_user.data_source`, `H.current_user.region`).
 
 Your backend logic should determine the correct attribute values based on your customer identification system.
-
-## Testing in embed sandbox
-
-Before deploying to production, use the Embed Sandbox to verify your configuration works correctly. You can test with different user attribute values (e.g., `data_source`, `schema`, or any custom attribute) and confirm that queries route to the expected databases.
-
-![dynamic schema sandbox](https://media.holistics.io/0de5b964-dynamic-schema-in-sandbox.jpg)
 
 ## Alternative: Dynamic schema
 
