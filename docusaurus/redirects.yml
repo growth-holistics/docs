@@ -1456,7 +1456,7 @@ redirects:
   # Nov 21, 2025: Revamp AI doc structure and content
   - src: /docs/ai/modes/explore-data
     dst: /docs/ai/ask-ai
-  - src: /docs/ai/modes/search-docs
+  - src: /docs/ai/explore-dashboards-with-ai
     dst: /docs/ai/ask-ai
   - src: /docs/ai/modes/perform-ai-queries
     dst: /docs/ai/run-ai-queries

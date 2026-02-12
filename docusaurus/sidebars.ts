@@ -581,6 +581,7 @@ const sidebars = {
       label: "Holistics AI",
       items: [
         "docs/ai/index",
+        "docs/ai/architecture",
         {
           type: "category",
           collapsible: true,
@@ -594,6 +595,15 @@ const sidebars = {
         {
           type: "category",
           collapsible: true,
+          label: "MCP Server",
+          items: [
+            "docs/ai/mcp-server",
+            "docs/ai/guides/running-a-self-hosted-slack-bot",
+          ]
+        },
+        {
+          type: "category",
+          collapsible: true,
           label: "Enrich Context for AI",
           items: [
             "docs/ai/context/context-sources",
@@ -601,20 +611,17 @@ const sidebars = {
             "docs/ai/context/best-practices",
           ]
         },
-        "docs/ai/mcp-server",
-        "docs/ai/ai-settings",
-        "docs/ai/custom-ai-providers",
-        "docs/ai/architecture",
-        "docs/ai/data-policy",
-        "docs/ai/feature-roadmap",
         {
           type: "category",
           collapsible: true,
-          label: "Guides",
+          label: "Settings",
           items: [
-            "docs/ai/guides/running-a-self-hosted-slack-bot",
+            "docs/ai/ai-settings",
+            "docs/ai/custom-ai-providers",
           ]
         },
+        "docs/ai/data-policy",
+        "docs/ai/feature-roadmap",
       ],
     },
     { type: "category",
@@ -1387,6 +1394,11 @@ link: {
       items: [
         { type: "doc", id: "embedded/index", },
         { type: "doc", id: "embedded/quickstart", },
+        {
+          type: 'link',
+          label: 'Demo Playground',
+          href: 'https://playground.holistics.io/play',
+        },
         {
           type: "category",
           label: "Single Dashboard",

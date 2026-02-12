@@ -1,6 +1,6 @@
 ---
-title: "Running a self-hosted Slack bot"
-sidebar_label: "Running a self-hosted Slack bot"
+title: "Building an analytics Slack chatbot (using Holistics MCP)"
+sidebar_label: "Guide: Build Slack Chatbot"
 description: "Run your own Slack bot to chat with Holistics data"
 ---
 
