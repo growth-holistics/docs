@@ -13,7 +13,7 @@ This is a beta feature. The documentation and feature may change rapidly. You ca
 
 Embed Portal allows developers to embed a mini BI application within their application. Developers can distribute multiple dashboards to embed users, as well as allow embed users to self-serve and customize their own dashboards.
 
-![Embed Portal](https://media.holistics.io/a7215f21-embed-portal.png)
+![A screenshot of the Holistics Embed Portal interface, showing a customizable dashboard with various charts and metrics integrated within a host application](https://media.holistics.io/a7215f21-embed-portal.png)
 <!-- https://www.figma.com/board/L6HcRuuV2SVLcZFWY75W0O/Diagrams-for-Docs--Figjam-?node-id=81-693&t=t8LMZTldeDel2Fih-4 -->
 
 <figure class='video-container'>

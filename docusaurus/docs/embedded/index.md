@@ -72,7 +72,7 @@ Holistics offers two ways to embed analytics: **Single Dashboard** and **Embed P
 
 **Do your users need to create their own dashboards or explore data freely?**
 - **Yes** → Use [Embed Portal](/embedded/embed-portal/index.md)
-- **No** → Use [Single Dashboard](/embedded//single-dashboard/index.md)
+- **No** → Use [Single Dashboard](/embedded/single-dashboard/index.md)
 
 :::tip Not sure which to pick?
 Start with **Single Dashboard** — it takes about 5 minutes to set up. You can upgrade to Embed Portal later without losing any work.
