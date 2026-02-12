@@ -16,9 +16,6 @@ Embed Portal allows developers to **embed a mini BI application within their app
 ![A screenshot of the Holistics Embed Portal interface, showing a customizable dashboard with various charts and metrics integrated within a host application](https://media.holistics.io/a7215f21-embed-portal.png)
 <!-- https://www.figma.com/board/L6HcRuuV2SVLcZFWY75W0O/Diagrams-for-Docs--Figjam-?node-id=81-693&t=t8LMZTldeDel2Fih-4 -->
 
-<figure class='video-container'>
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/5C0FH87xcRU?si=ZFqua9FPzp127den&autoplay=1&loop=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</figure>
 
 Benefits:
 - **Easy Content Management**: Add or remove embedded dashboards and datasets through a simple interface. Your analysts can manage embedded content directly without involving your engineering team.
@@ -52,6 +49,8 @@ Before using Embed Portal, make sure you have:
 
 ## Getting started
 
+<VideoPlayer src="https://media.holistics.io/fc4f6cf7-embed-portal-intro.mp4" />
+
 Creating an Embed Portal involves four main steps:
 
 **Setup in Holistics** <br/>
@@ -62,9 +61,9 @@ Creating an Embed Portal involves four main steps:
 **3. Backend** Token Generation <br/>
 **4. Frontend** Iframe Presentation <br/>
 
-### Step 1: Define your portal
+## Step 1: Define your portal
 
-#### Create your portal file
+### Create your portal file
 
 * Create a new file in your Development tab with the naming convention: `*.embed.aml`
 * Add dashboards and datasets that you want to embed into the Embed Portal
@@ -82,13 +81,13 @@ EmbedPortal sales_portal { // object with a unique name
 }
 ```
 
-#### Choosing what to embed
+### Choosing what to embed
 
 - **Dashboards**: Deliver instant, actionable insights through pre-built reports—no configuration required.
 
 - **Datasets**: Enable powerful data exploration—let users slice and dice data to create custom visualizations on demand.
 
-#### Preview in development
+### Preview in development
 
 You can preview your embed portal before publishing to production by navigating to the **Preview** tab. It helps you validate changes, catch errors, and test configurations in development.
 
@@ -100,14 +99,14 @@ You can preview your embed portal before publishing to production by navigating 
 />
 
 
-#### Publish to production
+### Publish to production
 
 Once you're satisfied with the preview, publish your portal to make it available for embedding.
 
 For more information, please refer to [**publishing to production**](/docs/development/dev-prod-mode#publishing-to-production-go-live).
 
 
-### Step 2: Generate embed credentials
+## Step 2: Generate embed credentials
 
 1. Navigate to **Tools → Embedded Analytics**
 2. Find your published portal in the list
@@ -118,7 +117,7 @@ For more information, please refer to [**publishing to production**](/docs/devel
 You only need to generate embed credentials once; the same credentials can be used for all your embedded portals.
 :::
 
-### Step 3: Backend token generation
+## Step 3: Backend token generation
 
 To embed your portal into your application, you need to generate secure tokens on your backend.
 
@@ -138,16 +137,16 @@ const embed_payload = {
 const token = jwt.sign(embed_payload, embed_secret, { algorithm: 'HS256' });
 ```
 
-### Step 4: Frontend integration
+## Step 4: Frontend integration
 
-#### Basic iframe implementation
+### Basic iframe implementation
 
 ```html
 <!-- Generate this URL in your backend -->
 <iframe  src="https://holistics.io/embed/{embed_key_id}?token={generated_token}"  width="100%"  height="600"  frameborder="0"></iframe>
 ```
 
-#### Optional: Call API to generate embedded URL (or embedded token)
+### Optional: Call API to generate embedded URL (or embedded token)
 
 ```js
 // Frontend JavaScript example
