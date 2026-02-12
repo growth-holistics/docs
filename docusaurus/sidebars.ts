@@ -1402,7 +1402,6 @@ link: {
           link: { type: "doc", id: "embedded/embed-portal/index" },
           items: [
             { type: "doc", id: "embedded/embed-portal/index", },
-            { type: "doc", id: "embedded/embed-portal/getting-started", },
             { type: "doc", id: "embedded/embed-portal/parameters-reference", },
             { type: "doc", id: "embedded/embed-portal/permission-settings", },
             { type: "doc", id: "embedded/embed-portal/interactive-embedding", },

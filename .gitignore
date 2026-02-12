@@ -32,3 +32,4 @@ yarn-error.log*
 temp_docs/
 *.local.md
 .claude/settings.local.json
+.yarn/

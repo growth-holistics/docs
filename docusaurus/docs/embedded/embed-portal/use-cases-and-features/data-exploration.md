@@ -52,7 +52,7 @@ Instead of waiting for custom dashboards, users can immediately investigate thei
 
 ## How-to/Technical Setup
 
-Add datasets to your portal to enable exploration. See [Getting Started](/embedded/embed-portal/getting-started) for portal creation and integration details.
+Add datasets to your portal to enable exploration. See [Embed Portal](/embedded/embed-portal/) for portal creation and integration details.
 
 ```js
 EmbedPortal interactive_portal {
@@ -93,7 +93,7 @@ embed_payload = {
 };
 ```
 
-For detailed setup of row-level permissions and user attributes, see [Getting Started](/embedded/embed-portal/getting-started).
+For detailed setup of row-level permissions and user attributes, see [Embed Portal](/embedded/embed-portal/).
 
 
 ## Feature Ecosystem Position

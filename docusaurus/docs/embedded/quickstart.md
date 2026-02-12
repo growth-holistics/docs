@@ -7,7 +7,7 @@ description: "Get your first Holistics dashboard embedded in ~10 minutes"
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-In this guide, you'll embed a live Holistics dashboard into your web app. We'll start with the simplest approach — **Single Dashboard** embedding — so you can see results fast. At the end, we'll point you toward **Embed Portal** for when you need multi-dashboard navigation and self-service analytics.
+In this guide, you'll embed a live Holistics dashboard into your web app using **Single Dashboard** embedding — the fastest way to get started. (Not sure which approach fits your use case? See [Two approaches to embedding](/embedded#two-approaches-to-embedding).)
 
 ## Prerequisites
 
@@ -16,7 +16,7 @@ Before you begin, make sure you have:
 - A Holistics account with at least one dashboard built
 - A web app to embed into (any stack — Rails, Express, Django, etc.)
 
-### Enable Embedded Analytics
+## Enable Embedded Analytics
 
 By default, Embedded Analytics is not enabled. To turn it on, go to **Tools → Embedded Analytics** and enable the features you need:
 
@@ -169,11 +169,11 @@ EmbedPortal my_portal {
 
 The backend/frontend pattern is similar — generate a JWT token and load it in an iframe. The key difference is that the payload references your portal object instead of a single dashboard.
 
-For the full walkthrough (including preview, publishing, and credential generation), head to the **[Embed Portal Getting Started](/embedded/embed-portal/getting-started)** guide.
+For the full walkthrough (including preview, publishing, and credential generation), head to the **[Embed Portal](/embedded/embed-portal/#getting-started)** guide.
 
 ## Next steps
 
 - [Single Dashboard Settings](/embedded/single-dashboard/basic-settings) — customize dashboard behavior and appearance
-- [Embed Portal Deep Dive](/embedded/embed-portal/getting-started) — full guide for multi-dashboard self-service embedding
+- [Embed Portal Deep Dive](/embedded/embed-portal/) — full guide for multi-dashboard self-service embedding
 - [Security](/embedded/security) — understand token expiry, data isolation, and best practices
 - [FAQs](/embedded/faqs) — common questions and troubleshooting tips
