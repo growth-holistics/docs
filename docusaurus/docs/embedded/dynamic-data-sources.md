@@ -9,7 +9,9 @@ image: "https://media.holistics.io/ae3d740d-embed-dynamic-dw.png"
 
 When implementing embedded analytics, you often need to **serve customers who each have their own separate databases**. Rather than creating duplicate dashboards for every customer, you can configure a single embedded dashboard that **dynamically connects to the appropriate database** based on which customer is viewing it.
 
-This guide walks you through setting up [Dynamic Data Sources](/docs/development/dynamic-data-source.md) for embedded analytics. You'll learn how to pass a data source identifier in your embed payload and have Holistics automatically route queries to the correct database.
+This guide walks you through setting up [Dynamic Data Sources](/docs/development/dynamic-data-source.md) for embedded analytics. You'll learn how to pass [user attributes](/docs/user-attributes) in your embed payload and have Holistics automatically route queries to the correct database.
+
+You can pass **any user attribute** in the embed payload — not just `data_source`. This means you can use user attributes to control data sources, schemas, row-level permissions, and any other dynamic behavior in your AML code.
 
 ## How it works
 
@@ -22,13 +24,13 @@ Before diving into implementation, here's how the dynamic data source mechanism 
 The flow works like this:
 
 1. **Your backend identifies the customer** - When a user accesses your embedded dashboard, your application determines which database they should connect to
-2. **You pass the data source in the embed payload** - Your backend includes a `data_source` user attribute in the signed embed token
-3. **Holistics routes the query** - When the dashboard loads, Holistics reads the `data_source` attribute and directs all queries to the specified database connection
+2. **You pass user attributes in the embed payload** - Your backend includes user attributes (e.g., `data_source`, `schema`, or any custom attribute) in the signed embed token
+3. **Holistics routes the query** - When the dashboard loads, Holistics reads the user attributes and uses them to evaluate dynamic expressions in your AML code (e.g., routing queries to the correct database)
 
 This approach lets you maintain a single dashboard definition while serving data from multiple customer databases.
 
 :::tip
-For a deeper understanding of the underlying mechanism, see [Dynamic Data Source](/docs/development/dynamic-data-source.md) in the Development documentation.
+For a deeper understanding of the underlying mechanism and all available variables (user attributes, system attributes, built-in variables), see [Dynamic Data Source](/docs/development/dynamic-data-source.md).
 :::
 
 ## Dynamic data source implementation
@@ -151,23 +153,8 @@ embedded_payload = {
 }
 ```
 
-## Supported variables reference
+## See also
 
-Holistics provides two built-in user attribute variables for dynamic database connections:
-
-| Variable | Purpose | Use in |
-|----------|---------|--------|
-| `H.current_user.data_source` | Switch between different database connections | Dataset's `data_source_name` |
-| `H.current_user.schema` | Switch between schemas within the same database | Model's `table_name` or `query` |
-
-You can use both variables together if your architecture requires switching both data sources and schemas:
-
-```tsx
-embedded_payload = {
-  permissions: {},
-  user_attributes: {
-    data_source: ['customer_acme'],
-    schema: ['production']
-  }
-}
-```
+- [Dynamic Data Sources](/docs/development/dynamic-data-source.md) — full reference including available variables, system user attributes, and built-in variables like `H.git.is_production`
+- [Dynamic Schemas](/docs/development/dynamic-schema.md) — switch schemas within the same database
+- [User Attributes](/docs/user-attributes) — managing user attributes in Holistics
