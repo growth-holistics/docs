@@ -1546,7 +1546,12 @@ redirects:
     dst: /embedded/security
   - src: /docs/embedded-analytics/faqs
     dst: /embedded/faqs
-
+  # Feb 2026: Reposition Query Dataset via API to Programmatic Access section
+  - src: /docs/data-exploration/query-dataset-via-api
+    dst: /docs/semantic-api/query-data
+  # Feb 2026: Move Open Semantic Layer to How Holistics Works section
+  - src: /docs/semantic-api/open-semantic-layer
+    dst: /docs/open-semantic-layer
   # Feb 2026: Merge Embed Portal getting-started into index
   - src: /embedded/embed-portal/getting-started
     dst: /embedded/embed-portal/

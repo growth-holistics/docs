@@ -401,7 +401,6 @@ const sidebars = {
             },
             "docs/actions",
             { type: "doc", id: "docs/data-format" },
-            { type: "doc", id: "docs/data-exploration/query-dataset", label: "Query Dataset via API" },
           ],
         },
         {
@@ -667,10 +666,9 @@ const sidebars = {
     },
     {
       type: "category",
-      label: "Development Workflow",
+      label: "Developer Workflow",
       collapsible: false,
       items: [
-        // Version Control - NO CHANGE
         {
           type: "category",
           label: "Version Control (Git)",
@@ -713,8 +711,14 @@ const sidebars = {
           ]
         },
 
-
-        // CLI - NO CHANGE
+        {
+          type: "category",
+          label: "Semantic API",
+          items: [
+            "docs/open-semantic-layer",
+            { type: "doc", id: "docs/semantic-api/query-data" },
+          ],
+        },
         {
           type: "category",
           label: "CLI",
@@ -725,8 +729,6 @@ const sidebars = {
             "docs/cli/dbt",
           ],
         },
-
-        // dbt Integration - NO CHANGE
         {
           type: "category",
           label: "dbt Integration",
