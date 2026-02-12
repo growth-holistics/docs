@@ -1,6 +1,6 @@
 ---
 title: "Query data via API"
-sidebar_label: "Query data via API"
+sidebar_label: "Query Data via API"
 description: "Step-by-step guide to querying your metrics and dimensions programmatically via REST API."
 slug: "/docs/semantic-api/query-data"
 ---
