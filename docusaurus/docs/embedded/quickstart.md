@@ -169,11 +169,11 @@ EmbedPortal my_portal {
 
 The backend/frontend pattern is similar — generate a JWT token and load it in an iframe. The key difference is that the payload references your portal object instead of a single dashboard.
 
-For the full walkthrough (including preview, publishing, and credential generation), head to the **[Embed Portal Getting Started](/embedded/embed-portal/getting-started)** guide.
+For the full walkthrough (including preview, publishing, and credential generation), head to the **[Embed Portal](/embedded/embed-portal/#getting-started)** guide.
 
 ## Next steps
 
 - [Single Dashboard Settings](/embedded/single-dashboard/basic-settings) — customize dashboard behavior and appearance
-- [Embed Portal Deep Dive](/embedded/embed-portal/getting-started) — full guide for multi-dashboard self-service embedding
+- [Embed Portal Deep Dive](/embedded/embed-portal/) — full guide for multi-dashboard self-service embedding
 - [Security](/embedded/security) — understand token expiry, data isolation, and best practices
 - [FAQs](/embedded/faqs) — common questions and troubleshooting tips

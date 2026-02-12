@@ -247,7 +247,7 @@ Here are common scenarios showing how to combine URL paths and query parameters:
 
 ## Related documentation
 
-- [Getting Started](/embedded/embed-portal/getting-started) - Basic setup and integration
+- [Embed Portal](/embedded/embed-portal/) - Overview and getting started guide
 - [Row-level Permission](/embedded/embed-portal/permission-settings) - Configure data access
 - [Identity & Workspace Settings](/embedded/embed-portal/identity-workspace-settings) - User and organization setup
 - [Ask AI](/embedded/ask-ai) - Enable AI features

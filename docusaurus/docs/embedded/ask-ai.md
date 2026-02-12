@@ -43,7 +43,7 @@ Ask AI can only query and return data the current embed user is permitted to see
 
 #### Dataset access
 
-Ask AI can query only [datasets included in your Embed Portal](/embedded/embed-portal/getting-started#choosing-what-to-embed). If a dataset isn't added to the portal, Ask AI won't be able to use it.
+Ask AI can query only [datasets included in your Embed Portal](/embedded/embed-portal/#choosing-what-to-embed). If a dataset isn't added to the portal, Ask AI won't be able to use it.
 
 ```aml title="sales_portal.embed.aml"
 EmbedPortal sales_portal {
