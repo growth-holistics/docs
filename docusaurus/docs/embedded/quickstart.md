@@ -16,7 +16,7 @@ Before you begin, make sure you have:
 - A Holistics account with at least one dashboard built
 - A web app to embed into (any stack — Rails, Express, Django, etc.)
 
-### Enable Embedded Analytics
+## Enable Embedded Analytics
 
 By default, Embedded Analytics is not enabled. To turn it on, go to **Tools → Embedded Analytics** and enable the features you need:
 
