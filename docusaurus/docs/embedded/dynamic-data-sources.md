@@ -60,14 +60,14 @@ Next, create an AML variable that reads the user attribute and provides a fallba
 Go to the **Development** tab, create a new file (e.g., `embedded_variables.aml`), and add:
 
 ```aml
-const client_data_source = if (H.current_user.data_source) {
-                            H.current_user.data_source
-                          } else {
-                            'default_data_source'
-                          }
+const ds_name = if (H.current_user.data_source) {
+                  H.current_user.data_source
+                } else {
+                  'default_data_source'
+                }
 ```
 
-The fallback value (`'default_data_source'`) is used when no `data_source` attribute is provided - useful for testing or default behavior.
+Setting a fallback value (like `'default_data_source'`) is recommended. If you forget to pass the user attribute in your embed payload, the fallback ensures your embedded dashboard still loads instead of showing an error.
 
 :::tip
 You can name the file and variable anything you like, as long as the file ends with `.aml` and the variable name is valid AML syntax.
@@ -81,7 +81,7 @@ Modify the dataset that powers your embedded dashboard to use the dynamic variab
 Dataset dynamic_client_dataset {
   label: 'Dynamic Client Dataset'
   // highlight-next-line
-  data_source_name: client_data_source
+  data_source_name: ds_name
   models: [orders]
   relationships: []
 }
@@ -122,7 +122,7 @@ Instead of setting `data_source_name` at the **dataset** level, you interpolate 
 
 ```aml
 // Define the variable (same pattern as data_source)
-const client_schema = if (H.current_user.schema) {
+const schema_name = if (H.current_user.schema) {
                         H.current_user.schema
                       } else {
                         'default_schema'
@@ -133,7 +133,7 @@ Model dynamic_model {
   type: 'table'
   data_source_name: 'my_wh'
   // highlight-next-line
-  table_name: '${client_schema}.cities'
+  table_name: '${schema_name}.cities'
 }
 
 // Or in QueryModel
@@ -142,7 +142,7 @@ Model dynamic_query_model {
   data_source_name: 'my_wh'
   query: @sql
     // highlight-next-line
-    select * from ${client_schema}.cities
+    select * from ${schema_name}.cities
   ;;
 }
 ```
