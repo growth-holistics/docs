@@ -131,7 +131,7 @@ To convert a quick dashboard to a canvas dashboard, ensure the following:
 
 **How to generate**:
 
-- Click the **Generate canvas dashboard** button on your quick dashboard.
+- Click the :arrow_up: button on your quick dashboard.
 - Choose the saving folder in:
   - [**Public workspace**](/docs/workspaces#public-workspace): You can only choose folders where you have **create & edit child** or **edit** permission.
   - [**Personal workspace**](/docs/workspaces#personal-workspace-old-private-workspace): You can save to any folder.
