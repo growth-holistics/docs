@@ -1,5 +1,5 @@
 ---
-title: "Single Dashboard Embedding"
+title: "Single-dashboard embedding"
 sidebar_label: "Overview"
 image: "https://cdn.holistics.io/product/embedded-og-image-20240916-284.png"
 slug: "/embedded/single-dashboard/"
@@ -8,23 +8,20 @@ description: "Embed a single Holistics dashboard into your own web application."
 
 ## Introduction
 
-<img alt="Embedded Dashboard" title="" src="https://cdn.holistics.io/product/embedded-og-image-20240916-284.png" />
+Single Dashboard embedding lets you **embed a single Holistics dashboard** into your web application via an iframe. Your users see the dashboard directly inside your app — no separate login required. You control what data each viewer can access through row-level permissions.
 
-**Single Dashboard embedding** lets you integrate a Holistics dashboard into your own web application — so it looks and feels like a native part of your product. It's a popular choice for B2B companies that need to deliver analytics to their customers.
+If you need to embed multiple dashboards or enable self-service analytics for your users, check out [Embed Portal](/embedded/embed-portal/).
 
-- **Skip building from scratch** — embed a fully-featured dashboard without custom development
-- **Seamless experience** — your users see their data inside your app, no separate Holistics login needed
-- **Data security built in** — viewers only see the data you allow through row-level permissions
-- **White-labeling** — remove Holistics branding to keep your UI consistent
-
+![Embedding a single dashboard using Holistics](https://media.holistics.io/c093d29e-embed-single-dashboard.png)
 
 ## How it works
-
-<img alt="Embed architecture diagram" title="" src="https://cdn.holistics.io/product/embedded-doc-how-it-works-20241007-305.png" width="3510" height="1740" />
 
 On the **frontend**, the dashboard is loaded in an **iframe**. The iframe URL contains two pieces of information: an `embed_code` that identifies the dashboard, and a time-sensitive `token` that controls what the viewer can see.
 
 On the **backend**, your server generates the `token` using a secret key. The token is a JWT that encodes dashboard settings, filter defaults, and row-level permissions for the current user.
+
+<img alt="Embed architecture diagram" title="" src="https://cdn.holistics.io/product/embedded-doc-how-it-works-20241007-305.png" width="3510" height="1740" />
+
 
 Here's the high-level flow:
 
@@ -35,8 +32,6 @@ Here's the high-level flow:
 :::tip Ready to implement?
 Head to the **[Quickstart](/embedded/quickstart)** for a full walkthrough with code examples in JavaScript, Python, and Ruby.
 :::
-
-For more advanced use cases — like embedding multiple dashboards or enabling self-service analytics — check out [Embed Portal (Beta)](/embedded/embed-portal/).
 
 
 ## Next Steps

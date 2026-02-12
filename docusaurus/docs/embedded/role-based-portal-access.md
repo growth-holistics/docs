@@ -31,7 +31,7 @@ User logs in → Backend checks role → Selects portal → User sees their dash
 
 ### Step 1: Define a portal for each role
 
-Create a separate `.embed.aml` file for each role. Each portal includes only the dashboards and datasets that role needs. (See [Define your portal](/embedded/embed-portal/getting-started#step-1-define-your-portal) for the basics.)
+Create a separate `.embed.aml` file for each role. Each portal includes only the dashboards and datasets that role needs. (See [Define your portal](/embedded/embed-portal/#step-1-define-your-portal) for the basics.)
 
 ```aml title="seller_portal.embed.aml"
 EmbedPortal seller_portal {
@@ -60,7 +60,7 @@ EmbedPortal buyer_portal {
 
 ### Step 2: Select the portal in your backend
 
-In your backend, map each user role to the corresponding portal name, and use that when [generating the embed token](/embedded/embed-portal/getting-started#step-3-backend-token-generation).
+In your backend, map each user role to the corresponding portal name, and use that when [generating the embed token](/embedded/embed-portal/#step-3-backend-token-generation).
 
 ```javascript
 // Map roles to portal names
@@ -89,7 +89,7 @@ function generateEmbedUrl(user) {
 ```
 
 :::info
-Portal selection happens inside the [embed payload](/embedded/embed-portal/getting-started#step-3-backend-token-generation), which is [encrypted](/embedded/security#why-json-web-token-jwt). Users can't switch to a different portal by modifying the URL, they only see what your backend assigns to them.
+Portal selection happens inside the [embed payload](/embedded/embed-portal/#step-3-backend-token-generation), which is [encrypted](/embedded/security#why-json-web-token-jwt). Users can't switch to a different portal by modifying the URL, they only see what your backend assigns to them.
 :::
 
 

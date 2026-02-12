@@ -1,52 +1,80 @@
 ---
 title: "Embedded Analytics"
 slug: /embedded
+sidebar_label: "Introduction"
 image: "https://cdn.holistics.io/product/embedded-og-image-20240916-284.png"
 description: "This page will guide you through embedding your Holistics dashboard into your own application or website"
 ---
 
-## Introduction
+With **Embedded Analytics**, you can embed specific dashboards (or a full
+analytics portal) directly into your own application. Your users get analytics
+that look and feel like a native part of your product, without ever leaving your app.
 
+Under the hood, it works by generating a signed URL that you load in an iframe. The
+URL identifies the content, the viewer, and their permissions — so each user only
+sees the data they're allowed to.
 
-**Embedded Analytics** helps you **integrate sophisticated data analytics directly into your applications**, making analytics feel like a native part of your product rather than a separate tool.
+Think: customer usage dashboards in your SaaS app, per-client reports filtered to
+each organization's data, or internal operational dashboards for your team. Here's
+what you get out of the box:
 
-Whether you're a B2B SaaS platform serving thousands of customers or an internal team needing targeted dashboards, Holistics embedded analytics provides the flexibility and power to deliver exactly the analytics experience your users need.
+- **No build from scratch** — embed pre-built dashboards instead of writing custom analytics code
+- **Your app, your brand** — white-label the look, domain, and experience to match your product
+- **Secure multi-tenancy** — row-level permissions filter each report to the viewer's own data, mapped to your existing user system
+- **Self-service exploration** — let users build their own dashboards and explore data
+- **Developer friendly** — define portals as code, with Git integration, sandbox testing, and preview environments
 
-<img alt="Embedded Dashboard" title="" src="https://cdn.holistics.io/product/embedded-og-image-20240916-284.png" />
+## Two approaches to embedding
 
-**Key Benefits:**
-- **No custom development required** — your engineers don't need to build analytics from scratch
-- **Seamless user experience** — viewers access their data from your app without logging into Holistics
-- **Secure multi-tenancy** — strict data boundaries between organizations, with users identified through your existing user system
-- **Self-service analytics** — users can explore data, build dashboards, and collaborate within your app
-- **Complete white-labeling** — customize appearance, domain, and branding to match your application
-- **Developer friendly** — define portals as code with Git integration, sandbox testing, and preview environments
+Holistics offers two ways to embed analytics: **Single Dashboard** and **Embed Portal**.
 
-## Two approaches to Embedded Analytics
+<table style={{width: '100%', tableLayout: 'fixed'}}>
+<colgroup>
+  <col style={{width: '20%'}} />
+  <col style={{width: '40%'}} />
+  <col style={{width: '40%'}} />
+</colgroup>
+<thead>
+  <tr>
+    <th></th>
+    <th><strong>Single Dashboard</strong></th>
+    <th><strong>Embed Portal</strong></th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td><strong>What it is</strong></td>
+    <td>Embed a single dashboard</td>
+    <td>Embed a mini BI app with multiple dashboards.</td>
+  </tr>
+  <tr>
+    <td><strong>Setup time</strong></td>
+    <td>~5 minutes</td>
+    <td>~15-20 minutes</td>
+  </tr>
+  <tr>
+    <td><strong>User can</strong></td>
+    <td>View, filter, export static dashboards</td>
+    <td>Basic (single dashboards) + Explore, create, collaborate with others</td>
+  </tr>
+  <tr>
+    <td><strong>Best for</strong></td>
+    <td>Static reporting, quick wins</td>
+    <td>Self-service analytics, more advanced functionalities</td>
+  </tr>
+  <tr>
+    <td><strong>Navigation</strong></td>
+    <td>Handled by your dev team, more flexible</td>
+    <td>Provided by embed portal</td>
+  </tr>
+</tbody>
+</table>
 
-Holistics provides **two distinct approaches** to embedded analytics, each designed for different business objectives and user requirements:
+**Do your users need to create their own dashboards or explore data freely?**
+- **Yes** → Use [Embed Portal](/embedded/embed-portal/index.md)
+- **No** → Use [Single Dashboard](/embedded/single-dashboard/index.md)
 
-### 🚀 Embed Portal (Beta)
-**Complete analytics platform for SaaS and customer-facing applications**
+:::tip Not sure which to pick?
+Start with **Single Dashboard** — it takes about 5 minutes to set up. You can upgrade to Embed Portal later without losing any work.
+:::
 
-Embed a mini BI application within your application where users can explore data, create dashboards, and collaborate with their teams. Think of it as **embedding an entire BI application** with full self-service capabilities.
-
-**[→ Overview](/embedded/embed-portal/)** | **[→ Getting Started](/embedded/embed-portal/getting-started)** | **[→ Interactive Embedding ](/embedded/embed-portal/interactive-embedding)**
-
-### 📊 Single Dashboard
-**Quick integration for targeted dashboard embedding**
-
-Targeted embedding of specific dashboards using secure iframes. Think of it as **embedding individual views** exactly where you need them in your existing workflows. Perfect for quick implementation and specific use cases.
-
-**[→ Overview](/embedded/single-dashboard/)** | **[→ Getting Started](/embedded/quickstart)** | **[→ Settings & Configuration](/embedded/single-dashboard/basic-settings)**
-
-### Key differences
-
-| **Aspect** | **Single Dashboard** | **Embed Portal (Beta)** |
-|------------|---------------------|------------------|
-| **User Experience** | Single dashboard view only | Multi-dashboard navigation with built-in UI |
-| **User Capabilities** | View and filter only | View, filter, create, explore, and collaborate |
-| **Development Approach** | Fast setup with minimal configuration | As-code approach following software development best practices |
-| **Best For** | Static reporting without self-service requirements | Self-service analytics where users create their own dashboards |
-
-Ready to get started? Head to the [Quickstart](/embedded/quickstart) to embed your first dashboard in minutes.
