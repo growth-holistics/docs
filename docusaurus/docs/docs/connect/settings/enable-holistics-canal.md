@@ -138,7 +138,7 @@ Note that the query itself takes < 300ms to run in the database.
 * When using Holistics Canal, your BigQuery queries on Holistics will always use [**GoogleSQL**](https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax) (formerly known as **StandardSQL**) instead of BigQuery's [legacy syntax](https://cloud.google.com/bigquery/docs/reference/legacy-sql).
 * See [Number precision](#number-precision) below.
 #### Mysql
-* Holistics Canal might still work with older versions like MySQL 5.7, but it is not guaranteed because those versions are end-of-life ([ref](https://www.postgresql.org/support/versioning/)).
+* Holistics Canal might still work with older versions like MySQL 5.7, but it is not guaranteed because those versions are end-of-life ([ref](https://endoflife.date/mysql)).
     * For example, MySQL 5.7 may typically have TLS/SSL issues.
 * See [Number precision](#number-precision) below.
 #### SQL Server
