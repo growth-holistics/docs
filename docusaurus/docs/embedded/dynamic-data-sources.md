@@ -43,13 +43,15 @@ First, [connect](/docs/connect/) all of your customers' databases to Holistics.
 
 When naming each data source, use a unique and meaningful identifier (e.g., `customer_acme`, `customer_globex`). You'll reference these names in your embed payload to specify which database to use.
 
-### Step 2: Create the `data_source` user attribute
+### Step 2: Create user attributes
 
-Before you can pass the `data_source` value in your embed payload, you need to define it as a user attribute in Holistics.
+Before you can pass user attributes in your embed payload, you need to define them in Holistics. For dynamic data sources, you'll typically create an attribute named `data_source` (or any name you prefer — the name just needs to match what you reference in your AML code).
 
-Navigate to **Settings > User Attributes** and create a new attribute named `data_source`. See [User Attributes Documentation](/docs/user-attributes#add-new-user-attributes) for detailed instructions.
+Navigate to **Settings > User Attributes** and create the attributes you need. See [User Attributes Documentation](/docs/user-attributes#add-new-user-attributes) for detailed instructions.
 
 ![data_source user attribute](https://media.holistics.io/3301aeec-dynamic-datasource-user-attribute.png)
+
+You can use `H.current_user.<attribute_name>` in your AML code to access any user attribute passed through the embed payload. This works with any custom attribute, not just `data_source`.
 
 ### Step 3: Create a dynamic variable in AML
 
