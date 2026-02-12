@@ -89,25 +89,28 @@ Dataset dynamic_client_dataset {
 
 Now the dataset will connect to whichever data source is specified in the embed payload.
 
-### Step 5: Pass data source in your embed payload
+### Step 5: Pass user attributes in your embed payload
 
-Finally, when generating the embed token on your backend, include the appropriate data source name based on the logged-in customer:
+Finally, when generating the embed token on your backend, include the user attributes that your AML code references:
 
 ```tsx
 // Embedded payload
 embedded_payload = {
   permissions: {},
   user_attributes: {
-    data_source: ['customer_acme']  // Replace with the customer's data source name
+    data_source: ['customer_acme'],   // Routes queries to the right database
+    region: ['us-west'],              // Any custom attribute your AML code references
   }
 }
 ```
 
-Your backend logic should determine the correct data source name based on your customer identification system.
+Each attribute value is an **array of strings** — even when you're passing a single value. These values become accessible in your AML code via `H.current_user.<attribute_name>` (e.g., `H.current_user.data_source`, `H.current_user.region`).
+
+Your backend logic should determine the correct attribute values based on your customer identification system.
 
 ## Testing in embed sandbox
 
-Before deploying to production, use the Embed Sandbox to verify your dynamic data source configuration works correctly. You can test different `data_source` values and confirm that queries route to the expected databases.
+Before deploying to production, use the Embed Sandbox to verify your configuration works correctly. You can test with different user attribute values (e.g., `data_source`, `schema`, or any custom attribute) and confirm that queries route to the expected databases.
 
 ![dynamic schema sandbox](https://media.holistics.io/0de5b964-dynamic-schema-in-sandbox.jpg)
 
