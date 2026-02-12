@@ -107,7 +107,7 @@ Use the [Embedded Analytics Sandbox](/embedded/single-dashboard/basic-settings) 
 You can test your embed portal's dynamic data source configuration in two ways:
 
 - [Preview in Development](/embedded/embed-portal/getting-started#preview-in-development) — test directly from the Development tab
-- **Embed Portal Sandbox** — available in **Tools > Embedded Analytics**
+- **Embed Portal Sandbox** — available in **Tools > Embedded Analytics** after you published your changes
 
 ![embed portal sandbox](https://media.holistics.io/8657bcaa-embed-portal-dynamic-ds.jpg)
 
