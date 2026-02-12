@@ -7,7 +7,7 @@ description: "Get your first Holistics dashboard embedded in ~10 minutes"
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-In this guide, you'll embed a live Holistics dashboard into your web app. We'll start with the simplest approach — **Single Dashboard** embedding — so you can see results fast. At the end, we'll point you toward **Embed Portal** for when you need multi-dashboard navigation and self-service analytics.
+In this guide, you'll embed a live Holistics dashboard into your web app using **Single Dashboard** embedding — the fastest way to get started. (Not sure which approach fits your use case? See [Two approaches to embedding](/embedded#two-approaches-to-embedding).)
 
 ## Prerequisites
 
