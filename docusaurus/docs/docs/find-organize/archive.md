@@ -59,8 +59,8 @@ Deleting an archived item removes it completely from all locations in the applic
 Archive recommendations identify inactive objects suitable for archival. Admins and analysts can access the **Archive recommendations** panel on the **Archive** page to review and archive them.
 
 An object is recommended for archival if it has shown no activity for 30 days or more:
-- **Dashboard:** No views, including views originating from Reporting, sharable links, and embedded links.
-- **Dataset:** No direct views or related dashboards have been opened. (Any view that counts toward a dashboard will also count as usage for the underlying dataset).
+- **Dashboard:** No views, including internal views (on Reporting) or external views (shareable links, embedded links).
+- **Dataset:** No direct dataset views, and no views on its child canvas dashboards. . Any view that counts toward a dashboard will also count as usage for the underlying dataset.
 - **Data model, widget, field:** To be supported
 
 You can safely inspect any item on the recommendation list before deciding to archive it, as these views don't count toward usage metrics.
