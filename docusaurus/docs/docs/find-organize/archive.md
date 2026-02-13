@@ -58,7 +58,7 @@ Deleting an archived item removes it completely from all locations in the applic
 
 Archive recommendations identify inactive objects suitable for archival. Admins and analysts can access the **Archive recommendations** panel on the **Archive** page to review and archive them.
 
-An object is recommended for archival if it has shown no activity on Reporting for **30 days or more**:
+Holistics recommends an object for archival if it has shown no activity on Reporting for **30 days or more**:
 - **Dashboard:** No internal or external views (shareable links, embedded links).
 - **Dataset:** No direct dataset views, and no views on canvas dashboards that use this dataset.
 - **Data model, widget, field:** To be supported
