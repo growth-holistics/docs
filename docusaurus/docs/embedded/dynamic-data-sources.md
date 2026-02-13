@@ -11,8 +11,6 @@ When implementing embedded analytics, you often need to **serve customers who ea
 
 This guide walks you through setting up [Dynamic Data Sources](/docs/development/dynamic-data-source.md) for embedded analytics. You'll learn how to pass [user attributes](/docs/user-attributes) in your embed payload and have Holistics automatically route queries to the correct database.
 
-You can pass **any user attribute** in the embed payload — not just `data_source`. This means you can use user attributes to control data sources, schemas, row-level permissions, and any other dynamic behavior in your AML code. This guide uses `data_source` as the running example, but the same pattern applies to any user attribute you define.
-
 ## How it works
 
 Before diving into implementation, here's how the dynamic data source mechanism works at a high level:
