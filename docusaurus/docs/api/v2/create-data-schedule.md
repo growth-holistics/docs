@@ -1,13 +1,7 @@
 ---
 title: "Create Email Schedules using API"
+sidebar_label: "Create Email Schedules"
 ---
-
-<!-- Deprecated -->
-
-<head>
-   <meta name="robots" content="noindex, nofollow"/>
-</head>
-
 
 ## Introduction
 

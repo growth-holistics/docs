@@ -1370,23 +1370,41 @@ link: {
   api: [
     {
       type: "category",
+      label: "Getting Started",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "api/index", label: "Introduction" },
+      ],
+    },
+    {
+      type: "category",
+      label: "Tutorials",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "api/v2/get-data", label: "Get Reporting Data via API" },
+        { type: "doc", id: "api/v2/create-data-schedule", label: "Create Email Schedules via API" },
+        { type: "doc", id: "api/v2/create-data-alert", label: "Create Data Alerts via API" },
+      ],
+    },
+    {
+      type: "category",
       label: "API V2 Reference",
       link: {
-        type: "generated-index",
-        title: "Holistics API V2",
-        slug: "/api",
+        type: "doc",
+        id: "api/v2/reference/holistics-api",
       },
       // @ts-expect-error - generated sidebar file
       items: require("./docs/api/v2/reference/sidebar.ts").default,
     },
     {
       type: "category",
-      label: "API V1 Docs (Deprecated)",
+      label: "Legacy (Deprecated)",
+      collapsed: true,
       items: [
-        "api/index",
-        "api/v2/migrating-v1-to-v2",
-        "api/v1/user-api",
-        "api/v1/group-api",
+        { type: "doc", id: "api/v2/migrating-v1-to-v2", label: "Migrating V1 to V2" },
+        { type: "doc", id: "api/v1/user-api", label: "V1 User API" },
+        { type: "doc", id: "api/v1/group-api", label: "V1 Group API" },
+        { type: "doc", id: "api/jobs", label: "Jobs API" },
       ],
     },
   ],

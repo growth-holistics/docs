@@ -1,13 +1,7 @@
 ---
 title: "Create Data Alerts using API"
+sidebar_label: "Create Data Alerts"
 ---
-
-<!-- Deprecated -->
-
-<head>
-   <meta name="robots" content="noindex, nofollow"/>
-</head>
-
 
 ## Introduction
 

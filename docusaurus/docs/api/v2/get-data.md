@@ -1,13 +1,7 @@
 ---
 title: "Get Reporting Data via API"
+sidebar_label: "Get Reporting Data"
 ---
-
-<!-- Deprecated -->
-
-<head>
-   <meta name="robots" content="noindex, nofollow"/>
-</head>
-
 
 ## Introduction
 

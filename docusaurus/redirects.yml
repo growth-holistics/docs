@@ -1555,3 +1555,7 @@ redirects:
   # Feb 2026: Merge Embed Portal getting-started into index
   - src: /embedded/embed-portal/getting-started
     dst: /embedded/embed-portal/
+
+  # Feb 2026: API restructure - redirect old v1 intro slug
+  - src: /api/v1
+    dst: /api/index
