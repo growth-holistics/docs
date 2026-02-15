@@ -965,3 +965,16 @@ li.api-method.patch > a.menu__link::before {
   color: var(--color-purple-400);
 }
 
+/* Fix API endpoint URL text visibility */
+.openapi__method-endpoint {
+  background-color: var(--ifm-background-surface-color);
+}
+
+.openapi__method-endpoint-path {
+  color: var(--ifm-font-color-base);
+}
+
+.openapi-explorer__server-url {
+  color: var(--ifm-font-color-base);
+}
+
