@@ -1,6 +1,6 @@
 ---
-title: "Get Reporting Data via API"
-sidebar_label: "Get Reporting Data"
+title: "Export Widget Data via API"
+sidebar_label: "Export Widget Data"
 ---
 
 ## Introduction

@@ -1,6 +1,6 @@
 ---
-title: "Query Data via API"
-sidebar_label: "Query Data via API"
+title: "Query Datasets via API"
+sidebar_label: "Query Datasets"
 description: "Step-by-step guide to querying your metrics and dimensions programmatically via REST API."
 ---
 

@@ -1364,10 +1364,10 @@ link: {
       label: "Tutorials",
       collapsible: false,
       items: [
-        { type: "doc", id: "api/v2/get-data", label: "Get Reporting Data via API" },
+        { type: "doc", id: "api/v2/get-data", label: "Export Widget Data" },
         { type: "doc", id: "api/v2/create-data-schedule", label: "Create Email Schedules via API" },
         { type: "doc", id: "api/v2/create-data-alert", label: "Create Data Alerts via API" },
-        { type: "doc", id: "api/v2/query-data", label: "Query Data via API" },
+        { type: "doc", id: "api/v2/query-data", label: "Query Datasets" },
       ],
     },
     {
