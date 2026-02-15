@@ -64,6 +64,28 @@ const config: Config = {
       disableSwitch: false,
       respectPrefersColorScheme: false,
     },
+    languageTabs: [
+      {
+        highlight: "bash",
+        language: "curl",
+        logoClass: "bash",
+      },
+      {
+        highlight: "python",
+        language: "python",
+        logoClass: "python",
+      },
+      {
+        highlight: "javascript",
+        language: "nodejs",
+        logoClass: "nodejs",
+      },
+      {
+        highlight: "php",
+        language: "php",
+        logoClass: "php",
+      },
+    ],
     hubspot: {
       accountId: 7231626,
     },

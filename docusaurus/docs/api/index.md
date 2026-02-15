@@ -10,6 +10,10 @@ At Holistics, we treat API interface as a first-class citizen. Our goal is to al
 
 We do this by trying to design an extensive, easy to use API coupled with readily available libraries.
 
+:::tip OpenAPI Specification
+Download the [OpenAPI spec (YAML)](/api/v2.yml) to use with API clients, code generators, or AI agents.
+:::
+
 :::caution
 **Holistics API version does not correlate with Holistics feature version**. For example, Holistics API v2 can support operations on Holistics 2.0, 2.7 and 3.0.
 

@@ -3977,7 +3977,7 @@ paths:
         conditions, or default filter conditions if not submitted) and storing
         the widgets' results into Holistics cache.
 
-        <br>Read more about Data Caching at
+        <br />Read more about Data Caching at
         https://docs.holistics.io/docs/data-caching.
       tags:
         - Dashboards
@@ -4649,12 +4649,12 @@ paths:
       operationId: DataSources_BustExplorationCache
       summary: Bust Exploration Cache (Beta)
       description: >-
-        <i>This feature is currently in Beta.</i> </br> </br> Bust (invalidate)
+        <i>This feature is currently in Beta.</i> <br /> <br /> Bust (invalidate)
         all exploration/report <a
         href='https://docs.holistics.io/docs/data-caching'
         target='_blank'>cache</a> of the specified Data Source. After a
         successful busting, all <b>explorations/reports</b> running on the
-        <b>specified Data Source</b> will return <b>fresh</b> data.</br> </br>
+        <b>specified Data Source</b> will return <b>fresh</b> data.<br /> <br />
         Please note that this does <b>not</b> bust or trigger the Data Source's
         <a href='https://docs.holistics.io/docs/storage-settings'
         target='_blank'>Model Storages</a>. Hence, even after calling this API,
@@ -6423,23 +6423,23 @@ tags:
 
 
       If a request is blocked because of it exceed the limit quota, status code
-      is set to <span style="color:red">429: Too Many Requests</span><br>
+      is set to <span style="color:red">429: Too Many Requests</span><br />
 
 
       Every API request returns header contains the following fields:
 
 
       <span style="color:red">RateLimit-Limit</span>:
-      <em>your_limit_quota_of_endpoint</em><br>
+      <em>your_limit_quota_of_endpoint</em><br />
 
       <span style="color:red">RateLimit-Remaining</span>:
-      <em>remaining_requests_until_reset</em><br>
+      <em>remaining_requests_until_reset</em><br />
 
       <span style="color:red">RateLimit-Reset</span>:
-      <em>next_reset_time</em><br>
+      <em>next_reset_time</em><br />
 
       <span style="color:red">Retry-After</span>: <em>next_reset_time(only
-      available when status code is 429)</em><br>
+      available when status code is 429)</em><br />
   - name: Tutorials
     description: >
       Step-by-step guides for common API use cases. For detailed tutorials with
