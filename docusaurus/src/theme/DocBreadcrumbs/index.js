@@ -59,6 +59,11 @@ const SECTION_BREADCRUMBS = [
     label: 'Embedding',
     href: '/embedded/',
   },
+  {
+    pathPrefix: '/api',
+    label: 'API',
+    href: '/api/',
+  },
 ];
 
 function getCustomBreadcrumb(pathname) {
