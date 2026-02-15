@@ -16,6 +16,7 @@ const sidebars = {
             "docs/key-concepts",
             "docs/difference",
             "docs/how-holistics-fits-data-stack",
+            "docs/open-semantic-layer",
           ],
         },
         {
@@ -1366,14 +1367,6 @@ link: {
         { type: "doc", id: "api/v2/get-data", label: "Get Reporting Data via API" },
         { type: "doc", id: "api/v2/create-data-schedule", label: "Create Email Schedules via API" },
         { type: "doc", id: "api/v2/create-data-alert", label: "Create Data Alerts via API" },
-      ],
-    },
-    {
-      type: "category",
-      label: "Semantic API",
-      link: { type: "doc", id: "docs/open-semantic-layer" },
-      items: [
-        { type: "doc", id: "docs/open-semantic-layer", label: "Open Semantic Layer" },
         { type: "doc", id: "docs/semantic-api/query-data", label: "Query Data via API" },
       ],
     },
