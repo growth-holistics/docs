@@ -879,3 +879,89 @@ mark {
   box-shadow: 0 -1px 0 0 var(--color-gray-300);
 }
 
+/* ==========================================================================
+   API Method Badges in Sidebar
+   Colored labels for HTTP methods (GET, POST, PUT, DELETE, PATCH)
+
+   Note: className is applied to the <li> element, not the <a>.
+   We override .menu__link::before which is normally used for hover background.
+   ========================================================================== */
+
+/* Override the default ::before (hover background) for api-method items */
+li.api-method > a.menu__link::before {
+  /* Reset all inherited styles from the default .menu__link::before */
+  all: unset;
+  /* Badge styles */
+  display: inline;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 2px 5px;
+  border-radius: 3px;
+  margin-right: 6px;
+  font-family: var(--ifm-font-family-monospace);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* GET - Blue */
+li.api-method.get > a.menu__link::before {
+  content: "GET";
+  background-color: var(--color-blue-100);
+  color: var(--color-blue-700);
+}
+
+/* POST - Green */
+li.api-method.post > a.menu__link::before {
+  content: "POST";
+  background-color: var(--color-green-100);
+  color: var(--color-green-700);
+}
+
+/* PUT - Orange */
+li.api-method.put > a.menu__link::before {
+  content: "PUT";
+  background-color: var(--color-orange-100);
+  color: var(--color-orange-700);
+}
+
+/* DELETE - Red */
+li.api-method.delete > a.menu__link::before {
+  content: "DEL";
+  background-color: var(--color-red-100);
+  color: var(--color-red-700);
+}
+
+/* PATCH - Purple */
+li.api-method.patch > a.menu__link::before {
+  content: "PATCH";
+  background-color: var(--color-purple-100);
+  color: var(--color-purple-700);
+}
+
+/* Dark mode */
+[data-theme='dark'] li.api-method.get > a.menu__link::before {
+  background-color: color-mix(in srgb, var(--color-blue-600) 30%, transparent);
+  color: var(--color-blue-400);
+}
+
+[data-theme='dark'] li.api-method.post > a.menu__link::before {
+  background-color: color-mix(in srgb, var(--color-green-600) 30%, transparent);
+  color: var(--color-green-400);
+}
+
+[data-theme='dark'] li.api-method.put > a.menu__link::before {
+  background-color: color-mix(in srgb, var(--color-orange-600) 30%, transparent);
+  color: var(--color-orange-400);
+}
+
+[data-theme='dark'] li.api-method.delete > a.menu__link::before {
+  background-color: color-mix(in srgb, var(--color-red-600) 30%, transparent);
+  color: var(--color-red-400);
+}
+
+[data-theme='dark'] li.api-method.patch > a.menu__link::before {
+  background-color: color-mix(in srgb, var(--color-purple-600) 30%, transparent);
+  color: var(--color-purple-400);
+}
+
