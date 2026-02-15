@@ -122,6 +122,12 @@ const config: Config = {
           position: 'left',
         },
         {
+          to: '/api/',
+          label: 'API',
+          activeBasePath: 'api',
+          position: 'left',
+        },
+        {
           to: '/embedded/',
           label: 'Embedding',
           activeBasePath: 'embedded',
@@ -131,12 +137,6 @@ const config: Config = {
           to: '/docs/visualizations/',
           activeBaseRegex: 'docs/(charts|visualizations)',
           label: 'Visualizations',
-          position: 'left',
-        },
-        {
-          to: '/api/',
-          label: 'API',
-          activeBasePath: 'api',
           position: 'left',
         },
         { 
