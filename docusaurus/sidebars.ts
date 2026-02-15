@@ -1373,6 +1373,7 @@ link: {
     {
       type: "category",
       label: "CLI",
+      collapsible: false,
       link: { type: "doc", id: "docs/cli/index" },
       items: [
         { type: "doc", id: "docs/cli/index", label: "CLI Overview" },
