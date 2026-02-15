@@ -355,7 +355,6 @@ h1, h1.docTitle_1Lrw, h1.docTitle_node_modules-\@docusaurus-theme-classic-lib-th
 }
 
 .markdown table td {
-  /* Override custom style redoc */
   border: var(--ifm-table-border-width) solid var(--ifm-table-border-color);
 }
 
@@ -433,66 +432,6 @@ div.docItemContainer_node_modules-\@docusaurus-theme-classic-lib-next-theme-DocI
 .docMainContainer_r8cw,
 .docMainContainer_node_modules-\@docusaurus-theme-classic-lib-next-theme-DocPage-styles-module {
   padding-right: calc((100% - 1480px) / 2);
-}
-
-/* Redocusaurus restyling */
-.redocusaurus * {
-  font-family: var(--ifm-font-family-base) !important;
-}
-
-.redoc-wrap {
-  max-width: 1440px;
-  margin: 0 auto;
-}
-
-.redocusaurus .menu-content label:hover,
-.redocusaurus .menu-content label.active,
-.redocusaurus .api-content h1,
-.redocusaurus .api-content a,
-.redocusaurus .api-content a:visited {
-  color: var(--ifm-navbar-link-hover-color);
-}
-.redocusaurus .api-content a:hover {
-  color: var(--ifm-navbar-link-hover-color);
-  text-decoration: underline;
-}
-.redocusaurus .api-content table {
-  overflow: visible;
-  font-size: 14px;
-}
-.redocusaurus .api-content table tr {
-  background-color: transparent;
-  border-bottom: 1px solid var(--color-gray-300);
-}
-.redocusaurus .scrollbar-container ul[role="navigation"] + div {
-  visibility: hidden;
-}
-.redocusaurus .api-content .hhpGmh  {
-  color: var(--ifm-color-primary);
-}
-
-
-.redocusaurus h1,
-.redocusaurus h2,
-.redocusaurus h3,
-.redocusaurus h4,
-.redocusaurus h5,
-.redocusaurus h6 {
-  font-weight: var(--font-weight-semibold);
-  line-height: 1.25;
-  scroll-margin-top: 70px;
-}
-
-.redocusaurus h1 {
-  font-size: 2em;
-}
-
-.redocusaurus h2 {
-  font-size: 1.5em;
-}
-
-.redocusaurus h3 {
-  font-size: 1.25em;
 }
 
 span[class^="material-icons"] {
@@ -613,20 +552,6 @@ h4 {
   display: inline-block;
   font-size: 16px;
   cursor: pointer;
-}
-
-/**
-* Prevent redocusaurus from displaying html before its styles are fully
-* loaded. This prevents large icons from being displayed before they
-* properly styled.
-* https://github.com/rohit-gohri/redocusaurus/issues/215#issuecomment-1307557779
-*/
-.redocusaurus {
-  display: none;
-}
-
-body[data-rh] .redocusaurus {
-  display: block;
 }
 
 div.theme-code-block {

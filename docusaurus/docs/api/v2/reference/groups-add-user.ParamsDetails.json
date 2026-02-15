@@ -1,0 +1,1 @@
+{"parameters":[{"name":"id","in":"path","description":"Resource id with type integer","required":true,"schema":{"type":"integer"}},{"in":"path","name":"user_id","description":"User id.","required":true,"schema":{"type":"integer"}}]}

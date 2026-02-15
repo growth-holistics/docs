@@ -1,0 +1,75 @@
+---
+id: jobs-get-result
+title: "Get Job result"
+description: "Fetch the result data of a Job."
+sidebar_label: "Get Job result"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "get api-method"
+info_path: api/v2/reference/holistics-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Get Job result"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/jobs/{id}/result"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Fetch the result data of a Job.
+<br/>
+<br/>
+Notes:
+* To check job info and status, use <a href='#tag/Jobs/operation/Jobs_Get'>GET /jobs/\{id\} </a>.
+* To download the result of an export job, use <a href='#tag/Exports/operation/Exports_Download'>GET /exports/download</a>.
+
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./jobs-get-result.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./jobs-get-result.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./jobs-get-result.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

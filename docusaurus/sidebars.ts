@@ -1369,9 +1369,15 @@ link: {
 
   api: [
     {
-      type: "link",
-      label: "API V2 Docs",
-      href: "/api",
+      type: "category",
+      label: "API V2 Reference",
+      link: {
+        type: "generated-index",
+        title: "Holistics API V2",
+        slug: "/api",
+      },
+      // @ts-expect-error - generated sidebar file
+      items: require("./docs/api/v2/reference/sidebar.ts").default,
     },
     {
       type: "category",
@@ -1383,7 +1389,6 @@ link: {
         "api/v1/group-api",
       ],
     },
-
   ],
 
   embedded: [

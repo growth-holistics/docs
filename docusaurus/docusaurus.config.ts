@@ -38,6 +38,7 @@ const config: Config = {
           routeBasePath: '/',
           remarkPlugins: [remarkMath],
           rehypePlugins: [rehypeKatex],
+          docItemComponent: "@theme/ApiItem",
         },
 
         theme: {
@@ -52,25 +53,9 @@ const config: Config = {
         // },
       } satisfies Preset.Options,
     ],
-
-    // Redoc (API)
-    [
-      'redocusaurus',
-      {
-        specs: [
-          {
-            route: "/api",
-            spec: require.resolve('./static/api/v2.yml'),
-          },
-        ],
-        theme: {
-          redocOptions: {
-            hideDownloadButton: false,
-          },
-        },
-      },
-    ],
   ],
+
+  themes: ["docusaurus-theme-openapi-docs"],
 
   themeConfig: {
     // image: 'https://cdn.holistics.io/landing/home/og-img-23.png',
@@ -190,6 +175,23 @@ const config: Config = {
   plugins: [
     process.env.NODE_ENV === 'development' && require.resolve('./plugins/dev-redirects'),
     path.resolve(__dirname, 'plugins', 'docusaurus-video-player'),
+    [
+      'docusaurus-plugin-openapi-docs',
+      {
+        id: "api",
+        docsPluginId: "classic",
+        config: {
+          holisticsApi: {
+            specPath: "static/api/v2.yml",
+            outputDir: "docs/api/v2/reference",
+            sidebarOptions: {
+              groupPathsBy: "tag",
+              categoryLinkSource: "tag",
+            },
+          },
+        },
+      },
+    ],
     [
       './plugins/changelog/index.ts',
       {

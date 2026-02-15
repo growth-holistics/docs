@@ -1,0 +1,1 @@
+{"title":"Body","body":{"content":{"application/json":{"schema":{"type":"object","properties":{"object_mapping":{"type":"object","description":"associate an deploying object with an orphan reporting object","properties":{"datasets":{"type":"object","description":"{ \"\\<dataset_id\\>\": \"\\<dataset_uname\\>\" }"}}}}}}}}}

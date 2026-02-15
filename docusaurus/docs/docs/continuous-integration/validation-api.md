@@ -63,7 +63,7 @@ jobs:
 To submit and retrieve the result of the Validation API
 
 1. Submit the Validation API and receive a Job.
-2. Poll the Job result using [Job API](/api/#tag/Jobs) until finished.
+2. Poll the Job result using [Job API](/api/v2/reference/jobs) until finished.
 
 ![](https://cdn.holistics.io/product/modeling-validation-flow-20241112-397.png)
 

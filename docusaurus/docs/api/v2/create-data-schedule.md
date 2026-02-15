@@ -13,7 +13,7 @@ title: "Create Email Schedules using API"
 
 In Holistics, you can set up schedules sending reports or dashboards to a group of recipients via email, Slack, SFTP, or Azure Blob. This concept is called **Data Schedule**.
 
-Holistics offers a [set of public API endpoints](/api#tag/Data-Schedules) allowing clients to work with Data Schedule. This tutorial shows you how to use the API to create these data schedules programmatically.
+Holistics offers a [set of public API endpoints](/api/v2/reference/data-schedules) allowing clients to work with Data Schedule. This tutorial shows you how to use the API to create these data schedules programmatically.
 
 ## The Use Case
 
@@ -27,7 +27,7 @@ Let's walk through how we can solve this problem using Holistics API.
 
 ## High-level Approach
 
-We will use the API to create email reports. Specifically, we'll send a POST request to [Holistics' create email schedule API](/api#operation/DataSchedules_Create).
+We will use the API to create email reports. Specifically, we'll send a POST request to [Holistics' create email schedule API](/api/v2/reference/data-schedules-create).
 
 Before that, we need to prepare the following:
 

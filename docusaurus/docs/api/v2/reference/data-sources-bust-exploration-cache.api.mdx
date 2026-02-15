@@ -1,0 +1,77 @@
+---
+id: data-sources-bust-exploration-cache
+title: "Bust Exploration Cache (Beta)"
+description: "*This feature is currently in Beta.*
+
+Bust (invalidate) all exploration/report [cache](https://docs.holistics.io/docs/data-caching) of the specified Data Source. After a successful busting, all **explorations/reports** running on the **specified Data Source** will return **fresh** data.
+
+Please note that this does **not** bust or trigger the Data Source's [Model Storages](https://docs.holistics.io/docs/storage-settings). Hence, even after calling this API, the explorations/reports can only be as fresh as the data persisted in the Model Storages."
+sidebar_label: "Bust Exploration Cache (Beta)"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "post api-method"
+info_path: api/v2/reference/holistics-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Bust Exploration Cache (Beta)"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/data_sources/{id}/bust_exploration_cache"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+*This feature is currently in Beta.*
+
+Bust (invalidate) all exploration/report [cache](https://docs.holistics.io/docs/data-caching) of the specified Data Source. After a successful busting, all **explorations/reports** running on the **specified Data Source** will return **fresh** data.
+
+Please note that this does **not** bust or trigger the Data Source's [Model Storages](https://docs.holistics.io/docs/storage-settings). Hence, even after calling this API, the explorations/reports can only be as fresh as the data persisted in the Model Storages.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./data-sources-bust-exploration-cache.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./data-sources-bust-exploration-cache.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./data-sources-bust-exploration-cache.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

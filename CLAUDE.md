@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 This is the Holistics documentation repository built with Docusaurus 3.x. It contains documentation for Holistics, a self-service BI platform.
 
 **Tech Stack:**
-- Docusaurus 3.8.1 - React-based static site generator
+- Docusaurus 3.9.x - React-based static site generator
 - TypeScript for configuration files
 - MDX for documentation content
 - Node.js 22+
@@ -15,6 +15,7 @@ This is the Holistics documentation repository built with Docusaurus 3.x. It con
 - Mise for development environment management
 - Docker + Nginx for production deployment
 - Github Actions for CI/CD
+- docusaurus-openapi-docs - API reference generation from OpenAPI spec
 
 ## Writing Styles
 
@@ -91,6 +92,35 @@ yarn build && yarn serve
 2. **Image Zoom** (`plugins/docusaurus-image-zoom/`) - Click-to-zoom on images
 3. **Changelog** (`plugins/changelog/`) - Custom release notes functionality
 4. **Scroll to Active** - Auto-scrolls sidebar to active item
+5. **OpenAPI Docs** (`docusaurus-plugin-openapi-docs`) - Generates API reference from OpenAPI spec
+
+### API Documentation
+
+The API reference at `/api/` is auto-generated from the OpenAPI spec at `static/api/v2.yml` using `docusaurus-plugin-openapi-docs`.
+
+**When the OpenAPI spec changes, regenerate the API docs:**
+
+```bash
+cd docusaurus
+eval "$(mise activate bash)"
+
+# Regenerate API docs (overwrites existing)
+yarn docusaurus gen-api-docs holisticsApi
+
+# Or clean first, then regenerate
+yarn docusaurus clean-api-docs holisticsApi
+yarn docusaurus gen-api-docs holisticsApi
+```
+
+**Important notes:**
+- Generated files go to `docs/api/v2/reference/`
+- The sidebar is auto-generated at `docs/api/v2/reference/sidebar.ts`
+- If the spec contains HTML tags (like `<br>`, `<i>`, `<a>`), convert them to markdown-compatible syntax or self-closing tags (`<br />`) for MDX v3 compliance
+- After regenerating, run `yarn build` to verify no MDX syntax errors
+
+**URL structure:**
+- API endpoints are available at `/api/v2/reference/[endpoint-name]`
+- Example: `/api/v2/reference/users-list`, `/api/v2/reference/dashboards-get`
 
 ### Custom MDX Components
 - `<VideoPlayer src="/path/to/video.mp4" />` - Expandable video player
@@ -182,7 +212,7 @@ Github Actions runs 4 jobs on every commit:
 
 ## Important Notes
 
-- **Docusaurus v3.8.1** - Latest stable version with MDX v3 support
+- **Docusaurus v3.9.x** - Latest stable version with MDX v3 support
 - **TypeScript configs** - All configuration files use TypeScript
 - **No test framework** - Rely on build verification
 - **No ESLint/Prettier** - Follow existing code style

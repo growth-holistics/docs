@@ -60,23 +60,22 @@ info:
 
     # Authentication
 
-    <SecurityDefinition />
+    All API requests require authentication using an API key passed in the
+    `X-Holistics-Key` header.
 
-    <h3> Allow user API access </h3>
+
+    ### Allow user API access
 
     In order for a user to use API key, they must be allowed to use API access
-    in <a href="https://secure.holistics.io/manage/users"> User Management</a>.
-    Edit the User and tick the checkbox <strong>Allow API access</strong>:
+    in [User Management](https://secure.holistics.io/manage/users).
+    Edit the User and tick the checkbox **Allow API access**.
 
-    <video style="width: 100%;" autoplay controls muted>
-      <source src="https://cdn.holistics.io/docs/api/enable-user-api-access.mp4" type="video/mp4">
-    </video>
+    See the [video tutorial](https://cdn.holistics.io/docs/api/enable-user-api-access.mp4) for enabling API access.
 
 
-    <h3> API Key </h3>
+    ### API Key
 
-    The allowed user can then visit <a href=
-    "https://secure.holistics.io/users/settings">User Settings</a> and generate
+    The allowed user can then visit [User Settings](https://secure.holistics.io/users/settings) and generate
     a new API key.
 
 

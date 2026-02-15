@@ -1,0 +1,69 @@
+---
+id: git-webhooks-github-event
+title: "Process GitHub webhook events"
+description: "Endpoint for receiving GitHub webhook events related to pull requests and push events. Used for AmlStudio PR workflow integration."
+sidebar_label: "Process GitHub webhook events"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "post api-method"
+info_path: api/v2/reference/holistics-api
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Process GitHub webhook events"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/git_webhooks/github_event"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Endpoint for receiving GitHub webhook events related to pull requests and push events. Used for AmlStudio PR workflow integration.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./git-webhooks-github-event.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./git-webhooks-github-event.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./git-webhooks-github-event.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

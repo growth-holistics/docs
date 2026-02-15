@@ -1,0 +1,1 @@
+{"parameters":[{"in":"header","name":"X-Gitlab-Event","required":true,"schema":{"type":"string","enum":["Merge Request Hook","Push Hook","System Hook"]},"description":"The type of event that triggered the webhook"},{"in":"header","name":"X-Gitlab-Token","required":true,"schema":{"type":"string"},"description":"The secret token used for webhook verification"}]}

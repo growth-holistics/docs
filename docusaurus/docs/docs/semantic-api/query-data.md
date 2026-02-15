@@ -304,4 +304,4 @@ Include your API key in the `X-Holistics-Key` header with every request. See the
 
 ## Next steps
 
-- **Full API reference**: Explore all endpoints in the [API documentation](/api/#tag/Data-Sets)
+- **Full API reference**: Explore all endpoints in the [API documentation](/api/)

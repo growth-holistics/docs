@@ -1,0 +1,1 @@
+{"parameters":[{"in":"path","name":"hashcode","required":true,"schema":{"type":"string"},"description":"The embed code of the dashboard for shortening the token."}]}
