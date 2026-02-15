@@ -1382,6 +1382,16 @@ link: {
     },
     {
       type: "category",
+      label: "Reference",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "api/v2/rate-limiting", label: "Rate Limiting" },
+        { type: "doc", id: "api/v2/errors", label: "Error Handling" },
+        { type: "doc", id: "api/v2/faqs", label: "FAQs" },
+      ],
+    },
+    {
+      type: "category",
       label: "API V2 Reference",
       link: {
         type: "doc",
