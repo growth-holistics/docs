@@ -33,7 +33,7 @@ Before that, we need to prepare the following:
 
 - A dashboard with relevant reports. This dashboard will be emailed to the customer.
 - The dashboard should have a "Customer" filter to filter down the data for a particular customer.
-- Holistics API Key: We need to setup the API key. Refer to [this guide](/api#section/Authentication) for info.
+- Holistics API Key: We need to setup the API key. Refer to [this guide](/api/v2/reference/holistics-api#authentication) for info.
 
 ## Step 1: Preparing the Dashboard
 
@@ -49,7 +49,7 @@ If you are not sure on how to create dashboards and filters, refer to [Dashboard
 
 ## Step 2: Making the API Call
 
-We'll be using the following [endpoint](/api#operation/DataSchedules_Create):
+We'll be using the following [endpoint](/api/v2/reference/data-schedules-create):
 
 ```
 POST https://secure.holistics.io/api/v2/data_schedules
@@ -62,7 +62,7 @@ There are some notable configuration options in this request:
 - `dest`: Specify configurations regarding recipients' information.
     - Remember to set `dest.type` to "EmailDest"
 
-Below is a sample request body. Refer to [Holistics API docs](/api#operation/DataSchedules_Create) for more information on these fields.
+Below is a sample request body. Refer to [Holistics API docs](/api/v2/reference/data-schedules-create) for more information on these fields.
 
 ![Sample Request Body](https://cdn.holistics.io/docs/guides/data-schedule-API/samplereq.png)
 
@@ -88,11 +88,11 @@ Below is a sample request body. Refer to [Holistics API docs](/api#operation/Dat
 
 `dynamic-filter-presets` is where you define your filter presets here. 
 
-`dynamic_filter_id` (integer): To get your `filter_id`, send a GET request to [Dashboards#Get API](/api#operation/Dashboards_Get) to get the dashboard info.
+`dynamic_filter_id` (integer): To get your `filter_id`, send a GET request to [Dashboards#Get API](/api/v2/reference/dashboards-get) to get the dashboard info.
 
 `preset_conditions` (object): Let's go through our example to better illustrate this field.
 
-We want to set a value for the filter by setting a preset condition. **A preset condition consists of an operator and a list of values.** Holistics supports various operators and provides several examples [here](/api#section/DataModelingCondition).
+We want to set a value for the filter by setting a preset condition. **A preset condition consists of an operator and a list of values.** Holistics supports various operators and provides several examples in the [Data Schedules API](/api/v2/reference/data-schedules-create).
 
 In this case, we want to use operator `is` and set values to `customer_id`. By this, we mean the filter's default value equals exactly to `customer_id`.
 

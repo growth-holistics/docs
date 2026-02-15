@@ -970,7 +970,7 @@ redirects:
     dst: /docs/faqs/how-holistics-handle-joins
 
   - src: /docs/holistics-cli
-    dst: /api/#section/Holistics-CLI
+    dst: /docs/cli/
 
   - src: /faqs/flow-based-scheduling-with-airflow
     dst: /as-code/persistence#flow-based-cascading-persistence

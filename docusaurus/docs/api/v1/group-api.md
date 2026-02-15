@@ -12,7 +12,7 @@ These API endpoints allows the admin to manage their groups programmatically.
 
 ### Obtain API Key 
 
-Before using the API, please obtain the API key by following the instructions [here](/api#section/Authentication).
+Before using the API, please obtain the API key by following the instructions [here](/api/v2/reference/holistics-api#authentication).
 
 ### Send API requests to Holistics
 

@@ -1822,8 +1822,8 @@ components:
               description: >
                 The ID of another existing Pending/Starting/Running job.
 
-                For more information, see [Job
-                duplication](https://docs.holistics.io/docs/api/jobs#job-duplication).
+                For more information, see [Jobs
+                API](https://docs.holistics.io/docs/api/jobs).
 
 
                 Note: Only available for Jobs with status `already_existed`.

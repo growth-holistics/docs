@@ -95,7 +95,7 @@ Then, append **dashboard_filter_conditions** in your request body.
 
 - **dynamic_filter_id** is the Filter ID from step 3.
 - **condition:**
-    - **operator:** refer to [Data Modeling Condition](/api#section/DataModelingCondition) for all available operators.
+    - **operator:** refer to [Data Schedules API](/api/v2/reference/data-schedules-create) for all available operators.
     - **values:** is an array of strings or integers that go with the operator.
 
 For example, assuming that you have completed step 3, to apply a **Date Filter** that filters data from 2 months ago to the export, simply include this snippet to your request.
