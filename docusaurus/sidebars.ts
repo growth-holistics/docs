@@ -728,16 +728,6 @@ const sidebars = {
         },
         {
           type: "category",
-          label: "CLI",
-          link: { type: "doc", id: "docs/cli/index" },
-          items: [
-            "docs/cli/index",
-            "docs/cli/aml",
-            "docs/cli/dbt",
-          ],
-        },
-        {
-          type: "category",
           label: "dbt Integration",
           link: { type: "doc", id: "docs/dbt-integration/index" },
           items: [
@@ -1388,6 +1378,16 @@ link: {
     },
     {
       type: "category",
+      label: "CLI",
+      link: { type: "doc", id: "docs/cli/index" },
+      items: [
+        { type: "doc", id: "docs/cli/index", label: "CLI Overview" },
+        { type: "doc", id: "docs/cli/aml", label: "AML Commands" },
+        { type: "doc", id: "docs/cli/dbt", label: "dbt Commands" },
+      ],
+    },
+    {
+      type: "category",
       label: "API V2 Reference",
       link: {
         type: "doc",
@@ -1405,6 +1405,7 @@ link: {
         { type: "doc", id: "api/v1/user-api", label: "V1 User API" },
         { type: "doc", id: "api/v1/group-api", label: "V1 Group API" },
         { type: "doc", id: "api/jobs", label: "Jobs API" },
+        { type: "doc", id: "docs/cli/v1", label: "CLI v1" },
       ],
     },
   ],
