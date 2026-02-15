@@ -1546,9 +1546,9 @@ redirects:
     dst: /embedded/security
   - src: /docs/embedded-analytics/faqs
     dst: /embedded/faqs
-  # Feb 2026: Reposition Query Dataset via API to Programmatic Access section
+  # Feb 2026: Reposition Query Dataset via API to API tutorials section
   - src: /docs/data-exploration/query-dataset-via-api
-    dst: /docs/semantic-api/query-data
+    dst: /api/v2/query-data
   # Feb 2026: Move Open Semantic Layer to How Holistics Works section
   - src: /docs/semantic-api/open-semantic-layer
     dst: /docs/open-semantic-layer
@@ -1559,3 +1559,7 @@ redirects:
   # Feb 2026: API restructure - redirect old v1 intro slug
   - src: /api/v1
     dst: /api/index
+
+  # Feb 2026: Move Query Data via API to API tutorials section
+  - src: /docs/semantic-api/query-data
+    dst: /api/v2/query-data

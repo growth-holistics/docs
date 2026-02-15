@@ -36,7 +36,7 @@ Because your semantic layer is code, you get the full power of [Git version cont
 
 ### Programmatically accessible
 
-Query your metrics from anywhere via [API](/docs/semantic-api/query-data) and [CLI](/docs/cli):
+Query your metrics from anywhere via [API](/api/v2/query-data) and [CLI](/docs/cli):
 
 - **API** - HTTP endpoints let any application fetch governed metrics
 - **CLI** - Local development tools integrate with your existing workflows
@@ -66,7 +66,7 @@ With programmatic access to your Holistics datasets, you can extend your metrics
 | **Unit test metrics in CI/CD** | Validate metric definitions programmatically before deploying changes |
 | **Enable AI agents** | Feed governed metrics to LLMs and AI assistants using the [MCP Server](/docs/ai/mcp-server) |
 
-**[Get started with the API tutorial →](/docs/semantic-api/query-data)**
+**[Get started with the API tutorial →](/api/v2/query-data)**
 
 ## Related capabilities
 
