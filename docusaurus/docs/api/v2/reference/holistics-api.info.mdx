@@ -1,7 +1,7 @@
 ---
 id: holistics-api
 title: "Holistics API"
-description: "# Introduction"
+description: "This is the API V2 endpoint reference. Browse the endpoints below to see request/response schemas and try out API calls."
 sidebar_label: Introduction
 sidebar_position: 0
 hide_title: true
@@ -29,53 +29,13 @@ import Export from "@theme/ApiExplorer/Export";
 
 
 
-# Introduction
-Using these APIs, you are able to programmatically work with Holistics. For example:
+This is the API V2 endpoint reference. Browse the endpoints below to see request/response schemas and try out API calls.
 
-- You can programmatically retrieve CSV, XLSX, etc. data from any Holistics report.
-- You can use our API to trigger execution of an data schedule, transform or data import.
-etc...
-
-This is useful especially if you need to pass live data to your other applications.
-For example, you may want to feed a live CSV endpoint of your user segmentation list into your email marketing application so that you can always get fresh data upon retrieving them.
-
-**NOTE**: Please note that Holistics **API version** does not correlate with Holistics **feature version**.
-For example, Holistics API v2 can support operations on all Holistics 2.0, 2.7 and 3.0.
-
-# Data center regions
-API data is limited to specific regions. For example, if your want to access data from the US region, you need to use the subdomain https://us.holistics.io.
-Below is the API subdomain corresponding with data center's region.
-
-|Region                | URL                                |
-|----------------------|------------------------------------|
-|Asia-Pacific (APAC)   | https://secure.holistics.io/api/v2 |
-|Europe (EU)           | https://eu.holistics.io/api/v2     |
-|United States (US)    | https://us.holistics.io/api/v2     |
-
-If you do not know which data center your Holistics' account is currently on, check out this [docs](https://docs.holistics.io/docs/data-centers#how-do-i-know-which-data-center-im-on).
-
-# Authentication
-All API requests require authentication using an API key passed in the `X-Holistics-Key` header.
-
-### Allow user API access
-In order for a user to use API key, they must be allowed to use API access in [User Management](https://secure.holistics.io/manage/users). Edit the User and tick the checkbox **Allow API access**.
-See the [video tutorial](https://cdn.holistics.io/docs/api/enable-user-api-access.mp4) for enabling API access.
-
-### API Key
-The allowed user can then visit [User Settings](https://secure.holistics.io/users/settings) and generate a new API key.
-
-![Retrieve API key](https://cdn.holistics.io/docs-images/new_api_key.png)
-
-Then, they can set the API key in the request header when calling Holistics APIs.
-### API Request Authorization
-Set the HTTP header `X-Holistics-Key` to your API key. Example:
-```bash
-curl -X GET \
-  -H "Accept:application/json" \
-  -H "Content-Type:application/json" \
-  -H "X-Holistics-Key:$your_api_key" \
-  https://secure.holistics.io/api/v2/users/me
-```
+For getting started guides, see:
+- [API Introduction](/api/) - Authentication, data center regions
+- [Tutorials](/api/v2/get-data) - Step-by-step guides
+- [Rate Limiting](/api/v2/rate-limiting) - Request quotas and limits
+- [Error Handling](/api/v2/errors) - HTTP codes and error types
 
 
 <div
