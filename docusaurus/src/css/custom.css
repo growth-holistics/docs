@@ -978,3 +978,149 @@ li.api-method.patch > a.menu__link::before {
   color: var(--ifm-font-color-base);
 }
 
+/* ==========================================================================
+   OpenAPI Right Panel Styling - Light Background for Better Legibility
+   Override the dark backgrounds with light ones for readable text
+   ========================================================================== */
+
+/* Override OpenAPI CSS variables for the right panel */
+.openapi-right-panel__container {
+  --ifm-pre-background: var(--color-gray-100) !important;
+  --ifm-pre-color: var(--color-gray-800) !important;
+  --openapi-card-background-color: var(--color-gray-100) !important;
+}
+
+/* Authorization/Security section */
+.openapi-security__details {
+  background-color: var(--color-gray-100) !important;
+}
+
+.openapi-security__summary-container {
+  background-color: var(--color-gray-100) !important;
+  color: var(--color-gray-800) !important;
+}
+
+.openapi-security__summary-container pre {
+  background: var(--color-gray-100) !important;
+  color: var(--color-gray-800) !important;
+}
+
+.openapi-security__summary-header {
+  color: var(--color-gray-800) !important;
+}
+
+/* Request form panel */
+.openapi-explorer__request-form {
+  background-color: var(--color-gray-100) !important;
+  color: var(--color-gray-800) !important;
+}
+
+.openapi-explorer__request-header-container {
+  color: var(--color-gray-700) !important;
+  border-bottom-color: var(--color-gray-300) !important;
+}
+
+.openapi-explorer__request-title,
+.openapi-explorer__expand-details-btn {
+  color: var(--color-gray-700) !important;
+}
+
+/* Details sections (Base URL, Auth, Parameters) */
+.openapi-explorer__details-summary {
+  color: var(--color-gray-800) !important;
+}
+
+.openapi-explorer__details-summary::before {
+  filter: none !important;
+}
+
+.openapi-explorer__server-url {
+  color: var(--color-gray-700) !important;
+}
+
+/* Form elements */
+.openapi-explorer__form-item-label {
+  color: var(--color-gray-800) !important;
+}
+
+.openapi-explorer__form-item span {
+  color: var(--color-gray-600) !important;
+}
+
+.openapi-explorer__form-item-input,
+.openapi-explorer__select-input {
+  background-color: var(--color-white) !important;
+  color: var(--color-gray-800) !important;
+  border-color: var(--color-gray-300) !important;
+}
+
+.openapi-explorer__thin-btn,
+.openapi-explorer__show-more-btn {
+  color: var(--color-green-600) !important;
+}
+
+.openapi-explorer__floating-btn button {
+  color: var(--color-green-600) !important;
+  background-color: var(--color-gray-200) !important;
+}
+
+/* Response section */
+.openapi-explorer__response-container {
+  background-color: var(--color-gray-100) !important;
+  color: var(--color-gray-800) !important;
+}
+
+.openapi-explorer__response-title,
+.openapi-explorer__response-clear-btn {
+  color: var(--color-gray-700) !important;
+}
+
+.openapi-explorer__response-placeholder-message {
+  color: var(--color-gray-600) !important;
+}
+
+/* Code blocks - light background to match the rest of the panel */
+.openapi-explorer__code-block-container {
+  --prism-background-color: var(--color-gray-200) !important;
+  --prism-color: var(--color-gray-800) !important;
+  background-color: var(--color-gray-200) !important;
+}
+
+.openapi-tabs__code-container:not(.openapi-tabs__code-container-inner) {
+  background-color: var(--color-gray-100) !important;
+  border: 1px solid var(--color-gray-300) !important;
+}
+
+/* Fix code text color - dark text on light background */
+.openapi-explorer__code-block code,
+.openapi-explorer__code-block pre,
+.openapi-explorer__code-block .token-line,
+.openapi-explorer__code-block-code-line,
+.openapi-explorer__code-block-code-line-content,
+.openapi-explorer__code-block .token,
+.openapi-explorer__code-block .token.plain {
+  color: var(--color-gray-800) !important;
+}
+
+.openapi-explorer__code-block pre {
+  background-color: var(--color-gray-200) !important;
+}
+
+/* Code tab labels - dark text on light background */
+.openapi-tabs__code-item span {
+  color: var(--color-gray-700) !important;
+}
+
+.openapi-tabs__code-item.active span {
+  color: var(--color-gray-900) !important;
+}
+
+/* Code block buttons */
+.openapi-explorer__code-block-btn-group button {
+  color: var(--color-gray-600) !important;
+}
+
+.openapi-explorer__code-block-btn-group button:hover {
+  color: var(--color-gray-800) !important;
+}
+
