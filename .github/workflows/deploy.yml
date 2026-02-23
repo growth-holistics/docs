@@ -29,11 +29,17 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '24.3.0'
-          cache: 'yarn'
-          cache-dependency-path: 'docusaurus/yarn.lock'
 
       - name: Enable Corepack
         run: corepack enable
+
+      - name: Cache dependencies
+        uses: actions/cache@v4
+        with:
+          path: docusaurus/node_modules
+          key: yarn-docusaurus-${{ runner.os }}-${{ hashFiles('docusaurus/yarn.lock') }}
+          restore-keys: |
+            yarn-docusaurus-${{ runner.os }}-
 
       - name: Install dependencies
         run: yarn install
