@@ -33,14 +33,10 @@ jobs:
       - name: Enable Corepack
         run: corepack enable
 
-      - name: Get Yarn cache dir
-        id: yarn-cache
-        run: echo "dir=$(yarn config get cacheFolder)" >> $GITHUB_OUTPUT
-
       - name: Cache dependencies
         uses: actions/cache@v4
         with:
-          path: ${{ steps.yarn-cache.outputs.dir }}
+          path: docusaurus/node_modules
           key: yarn-docusaurus-${{ runner.os }}-${{ hashFiles('docusaurus/yarn.lock') }}
           restore-keys: |
             yarn-docusaurus-${{ runner.os }}-
