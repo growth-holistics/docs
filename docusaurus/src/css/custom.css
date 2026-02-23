@@ -965,6 +965,46 @@ li.api-method.patch > a.menu__link::before {
   color: var(--color-purple-400);
 }
 
+/* Restore hover/active states for api-method items using ::after
+   Since ::before is used for badges, we use ::after for the background effects */
+li.api-method > a.menu__link::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(-8px - var(--menu-indent, 0px));
+  right: -8px;
+  border-radius: 6px;
+  background: transparent;
+  transition: background 0.15s ease;
+  z-index: -1;
+}
+
+li.api-method > a.menu__link:hover::after {
+  background: var(--ifm-menu-color-background-hover);
+}
+
+html[data-theme="dark"] li.api-method > a.menu__link:hover::after {
+  background: color-mix(in srgb, var(--color-gray-600) 20%, transparent);
+}
+
+/* Active state with green indicator line for api-method items */
+/* Only apply to nested items (level 2+) where the gray border exists */
+.menu__list .menu__list li.api-method > a.menu__link--active::after {
+  z-index: 0;
+  background:
+    /* Vertical green line at the position of the gray border */
+    linear-gradient(
+      to right,
+      transparent calc(var(--menu-indent, 12px) - 5px),
+      var(--color-green-600) calc(var(--menu-indent, 12px) - 5px),
+      var(--color-green-600) calc(var(--menu-indent, 12px) - 4px),
+      transparent calc(var(--menu-indent, 12px) - 4px)
+    ),
+    /* Green tint background */
+    color-mix(in srgb, var(--color-green-600) 10%, transparent);
+}
+
 /* Fix API endpoint URL text visibility */
 .openapi__method-endpoint {
   background-color: var(--ifm-background-surface-color);
