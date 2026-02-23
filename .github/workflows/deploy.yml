@@ -32,6 +32,9 @@ jobs:
           cache: 'yarn'
           cache-dependency-path: 'docusaurus/yarn.lock'
 
+      - name: Enable Corepack
+        run: corepack enable
+
       - name: Install dependencies
         run: yarn install
         working-directory: ./docusaurus

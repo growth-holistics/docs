@@ -7,7 +7,8 @@ WORKDIR /app
 # Copy package files and Yarn config
 COPY docusaurus/yarn.lock docusaurus/package.json docusaurus/.yarnrc.yml ./docusaurus/
 
-RUN cd docusaurus && yarn install
+# Enable Corepack (provides Yarn 4 from packageManager) and install dependencies
+RUN corepack enable && cd docusaurus && yarn install
 
 # Copy the rest of the application
 COPY . .
