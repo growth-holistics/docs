@@ -110,4 +110,4 @@ Now that you're set up, explore these tutorials:
 - [Create Data Alerts](/api/v2/create-data-alert) - Set up automated alerts
 - [Query Datasets](/api/v2/query-data) - Run queries against your datasets
 
-Or browse the full [API Reference](/api/v2/reference/holistics-api) for all available endpoints.
+Or browse the [API Reference](/api/v2/reference/jobs) for all available endpoints.

@@ -27,7 +27,7 @@ We will use the API to create email data alerts. Specifically, we'll send a POST
 Before that, we need to prepare the following:
 
 - A dashboard widget with relevant report
-- Holistics API Key: We need to setup the API key. Refer to [this guide](/api/v2/reference/holistics-api#authentication) for more info.
+- Holistics API Key: We need to setup the API key. Refer to the [Getting Started guide](/api/v2/getting-started) for setup instructions.
 
 ## How to Create a Data Alert via API
 

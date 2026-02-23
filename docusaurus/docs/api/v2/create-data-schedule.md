@@ -27,7 +27,7 @@ Before that, we need to prepare the following:
 
 - A dashboard with relevant reports. This dashboard will be emailed to the customer.
 - The dashboard should have a "Customer" filter to filter down the data for a particular customer.
-- Holistics API Key: We need to setup the API key. Refer to [this guide](/api/v2/reference/holistics-api#authentication) for info.
+- Holistics API Key: We need to setup the API key. Refer to the [Getting Started guide](/api/v2/getting-started) for setup instructions.
 
 ## Step 1: Preparing the Dashboard
 
