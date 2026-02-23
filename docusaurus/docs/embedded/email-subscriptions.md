@@ -31,9 +31,7 @@ Users can view, edit, pause, or delete their subscriptions from the subscription
 
 Email subscriptions are only available when you embed using [Embed Portal](/embedded/embed-portal/).
 
-Setting up Email Subscriptions requires just a few key fields in your embed payload. The essential components are user identity, an email address for delivery, and the appropriate permissions to enable subscription features.
-
-To enable Email Subscriptions, you need to provide [user identity](/embedded/embed-portal/identity-workspace-settings) and user email, then enable dashboard export and data subscription permissions. See the sample code below for details.
+To enable Email Subscriptions, include [user identity](/embedded/embed-portal/identity-workspace-settings) and email address in your embed payload, then enable the dashboard export and data subscription permissions. See the sample code below for implementation details.
 
 ### Full setup (recommended)
 
