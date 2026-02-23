@@ -10,9 +10,8 @@ This is the Holistics documentation repository built with Docusaurus 3.x. It con
 - Docusaurus 3.9.x - React-based static site generator
 - TypeScript for configuration files
 - MDX for documentation content
-- Node.js 22+
-- Yarn package manager
-- Mise for development environment management
+- Node.js 22+ (managed via Mise)
+- Yarn 4+ package manager (managed via Corepack)
 - Docker + Nginx for production deployment
 - Github Actions for CI/CD
 - docusaurus-openapi-docs - API reference generation from OpenAPI spec
@@ -30,6 +29,7 @@ This is the Holistics documentation repository built with Docusaurus 3.x. It con
 ```bash
 cd docusaurus
 eval "$(mise activate bash)"  # Activate mise to load correct Node.js version
+corepack enable               # Enable corepack for Yarn 4+
 yarn install        # Install dependencies
 yarn start         # Start dev server on port 3000 with hot reload
 yarn build         # Build production-ready static files
@@ -102,7 +102,8 @@ The API reference at `/api/` is auto-generated from the OpenAPI spec at `static/
 
 ```bash
 cd docusaurus
-eval "$(mise activate bash)"
+eval "$(mise activate bash)"  # Activate mise for Node.js
+corepack enable               # Enable corepack for Yarn 4+
 
 # Regenerate API docs (overwrites existing)
 yarn docusaurus gen-api-docs holisticsApi
