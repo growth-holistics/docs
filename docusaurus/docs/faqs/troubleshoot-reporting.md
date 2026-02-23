@@ -15,7 +15,7 @@ The result might have been cached and you are seeing an old result. Read more ab
 ### 2. Check if the Executed Query matches your expectation.
 You can find the Executed Query in the bottom section of an expanded widget, or in your Job Logs.  
 If the Executed Query does not match your expectation, you should
-1. Review the Filter settings on the Dashboards (if any) and check whether they have been correctly mapped to your Report. Read more [here](/docs/filters#adding-a-dashboard-filter).
+1. Review the Filter settings on the Dashboards (if any) and check whether they have been correctly mapped to your Report. Read more [here](/docs/filters#setting-up-filter-controls).
 2. Review the Visualization settings in the Report, check whether you have the correct fields selected.
 3. Review the Data Models and Relationships definitions/configs in the Dataset of your Report. Common problems:
 	* The Link Type of the Relationships (many-to-one/one-to-many/one-to-one) was incorrectly set. Read more about Relationships [here](/docs/relationships).

@@ -72,7 +72,7 @@ In the <a href="/docs/settings#how-to-access-administration-settings" target="_b
 Disable Dashboard Auto-run also helps avoid spawning unnecessary Jobs.
 
 :::info
-Please refer to [Disable Dashboard Auto-run](/docs/dashboards#disable-dashboard-auto-runs).
+Please refer to [Disable Dashboard Auto-run](/docs/dashboards/settings#disable-dashboard-auto-run).
 :::
 
 ## Increase your default slots for specific Job Queues

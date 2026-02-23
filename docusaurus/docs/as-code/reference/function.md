@@ -57,7 +57,7 @@ Aggregation functions group values of multiple rows into a single summary value.
 | --- | --- | --- |
 | [count](/as-code/reference/aggregator-functions#count) | `count(field)` | Counts the total number of items in a group, not including NULL values |
 | [count_if](/as-code/reference/aggregator-functions#count) | `count_if(condition)` | Count total rows from one table that are satisfied the condition |
-| [count_distinct](/as-code/reference/aggregator-functions#countdistinct) | `count_distinct(field)` | Counts the total number of distinct items in a group, not including NULL values. |
+| [count_distinct](/as-code/reference/aggregator-functions#count_distinct) | `count_distinct(field)` | Counts the total number of distinct items in a group, not including NULL values. |
 | [average](/as-code/reference/aggregator-functions#average) | `average(field)` | Averages the values of items in a group, not including NULL values. |
 | [min](/as-code/reference/aggregator-functions#min) | `min(field)` | Computes the item in the group with the smallest numeric value. |
 | [max](/as-code/reference/aggregator-functions#max) | `max(field)` | Computes the item in the group with the largest numeric value. |
@@ -99,13 +99,13 @@ Time intelligence functions process date/time value such as truncating a timesta
 | [date_format](/as-code/reference/time-intelligence-functions#date_format) | `date_format(datetime, format)`       | Formats a date according to the specified format string                                                   |
 | [from_unixtime](/as-code/reference/time-intelligence-functions#from_unixtime) | `from_unixtime(number)`               | Converts a Unix timestamp to a datetime value                                                             |
 | [last_day](/as-code/reference/time-intelligence-functions#last_day)     | `last_day(datetime, date_part)`       | Returns the last day of the period for a given date                                                       |
-| [day](/as-code/reference/time-intelligence-functions#day)               | `day()`                               | Truncate a datetime to the day granularity                                                                |
-| [month](/as-code/reference/time-intelligence-functions#month)           | `month()`                             | Truncate a datetime to the month granularity                                                              |
-| [year](/as-code/reference/time-intelligence-functions#year)             | `year()`                              | Truncate a datetime to the year granularity                                                               |
-| [quarter](/as-code/reference/time-intelligence-functions#quarter)       | `quarter()`                           | Truncate a datetime to the quarter granularity                                                            |
-| [week](/as-code/reference/time-intelligence-functions#week)             | `week()`                              | Truncate a datetime to the week granularity                                                               |
-| [hour](/as-code/reference/time-intelligence-functions#hour)             | `hour()`                              | Truncate a datetime to the hour granularity                                                               |
-| [minute](/as-code/reference/time-intelligence-functions#nminute)        | `minute()`                            | Truncate a datetime to the minute granularity                                                             |
+| [day](/as-code/reference/time-intelligence-functions#date_trunc)               | `day()`                               | Truncate a datetime to the day granularity                                                                |
+| [month](/as-code/reference/time-intelligence-functions#date_trunc)           | `month()`                             | Truncate a datetime to the month granularity                                                              |
+| [year](/as-code/reference/time-intelligence-functions#date_trunc)             | `year()`                              | Truncate a datetime to the year granularity                                                               |
+| [quarter](/as-code/reference/time-intelligence-functions#date_trunc)       | `quarter()`                           | Truncate a datetime to the quarter granularity                                                            |
+| [week](/as-code/reference/time-intelligence-functions#date_trunc)             | `week()`                              | Truncate a datetime to the week granularity                                                               |
+| [hour](/as-code/reference/time-intelligence-functions#date_trunc)             | `hour()`                              | Truncate a datetime to the hour granularity                                                               |
+| [minute](/as-code/reference/time-intelligence-functions#date_trunc)        | `minute()`                            | Truncate a datetime to the minute granularity                                                             |
 
 ### [Null/Zero Handling Functions](/as-code/reference/null-and-zero-functions)
 Null/Zero handling functions make working with null and zero values easier.
@@ -149,7 +149,7 @@ AI functions are **only available on Databricks and Snowflake** data platforms.
 
 | Function | Syntax | Purpose |
 | --- | --- | --- |
-| [ai_complete](/as-code/reference/ai-functions#ai_query) | `ai_complete(model, prompt)` | Queries an AI model with a text prompt and returns the generated response. |
+| [ai_complete](/as-code/reference/ai-functions#ai_complete) | `ai_complete(model, prompt)` | Queries an AI model with a text prompt and returns the generated response. |
 | [ai_similarity](/as-code/reference/ai-functions#ai_similarity) | `ai_similarity(text1, text2)` | Calculates the semantic similarity between two text strings. |
 | [ai_classify](/as-code/reference/ai-functions#ai_classify) | `ai_classify(text, ...categories)` | Classifies text into one of the provided categories using AI. |
 | [ai_summarize](/as-code/reference/ai-functions#ai_summarize) | `ai_summarize(content)` | Generates a concise summary of the provided text content using AI. |

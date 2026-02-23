@@ -32,7 +32,7 @@ In Holistics, a map comprises two components:
 In Holistics we support these types of Geo Map:
 
 - [Filled Map](/guides/map/create-filled-map)
-- [Choropleth Map](/guides/map/create-filled-map#choropleth-map-beta)
+- [Choropleth Map](/guides/map/create-filled-map#choropleth-map)
 - [Distribution Map (Incoming)](/guides/map/create-filled-map#distribution-map-coming-soon)
 - [Point Map](/guides/map/create-point-map)
 - [Heatmap](/docs/charts/geo-heatmap)

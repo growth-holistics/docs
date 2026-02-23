@@ -112,7 +112,7 @@ const schedules = [
 | object         | required    | Object containing the PreAggregates<br/>(Currently, can only be a Dataset)                                                          |
 | pre_aggregates | optional    | List of PreAggregate names (in the `object`) to persist.<br/>Omit or leave this empty to persist all PreAggregates in the `object`. |
 
-Sample content of a `schedules.aml` file for scheduling [Pre-Aggregate Persistences](/docs/aggregate-awareness/quick-start#persisting-the-aggregated-tables):
+Sample content of a `schedules.aml` file for scheduling [Pre-Aggregate Persistences](/docs/aggregate-awareness/quick-start#define-the-pre-aggregate):
 ```aml
 const schedules = [
   // Schedule for specific PreAggregates in a Dataset

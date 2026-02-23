@@ -91,7 +91,7 @@ Each level allows for the definition of its associated properties. (See [Syntax 
     </tr>
     <tr>
       <td><b>Block theme</b></td>
-      <td>Control the styling of [analytics blocks](/docs/dashboards/#analytics-blocks-in-canvas-dashboard).</td>
+      <td>Control the styling of [analytics blocks](/docs/dashboards/#block).</td>
       <td>
         <ul>
           <li>Label (block title)</li>

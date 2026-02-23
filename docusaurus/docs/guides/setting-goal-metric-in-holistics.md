@@ -91,7 +91,7 @@ If you just want to display the goal metric as a single value, Metric KPI is wha
 
 The result will look something like this:
 <img alt="" title="" src="https://cdn.holistics.io/guides/setting-goal-metric-kpi-result.png" width="1392" height="540" />
-Metric KPI also has different styling options for your preference. Please refer to the [Metric KPI docs](/docs/charts/metric-kpi#styling-options) for more information. 
+Metric KPI also has different styling options for your preference. Please refer to the [Metric KPI docs](/docs/charts/metric-kpi#general-styling) for more information. 
 
 Result:
 <img alt="" title="" src="https://cdn.holistics.io/guides/setting-goal-metric-kpi-styling-options.png" width="2000" height="1000" />

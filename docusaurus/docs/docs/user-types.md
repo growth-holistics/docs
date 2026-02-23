@@ -16,7 +16,7 @@ There are four user roles in Holistics:
 - **Explorer**: Can view and explore datasets & dashboards that are shared with them. Explorers can create and edit dashboard when granted appropriate permission or in private workspace.
 - **Viewer (Business User)**: Can only view reports and dashboards that are shared with them.
 
-For more information on the difference between these roles, [please click here](/docs/permission-system#roles-and-resource-permissions-matrix).
+For more information on the difference between these roles, [please click here](#role-permissions-matrix).
 
 ## Role Permissions Matrix
 

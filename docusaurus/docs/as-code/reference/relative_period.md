@@ -4,7 +4,7 @@ description: "AQL Function: A function to calculate a metric in the active time-
 ---
 
 :::tip
-  Holistics has also supported Period Comparison on UI via [Dashboard-level Period Comparison](/docs/period-comparison#when-working-with-dashboards) and [widget-level Period Comparison](/docs/period-comparison#when-exploring-datasets) which use `exact_period()` and `relative_period()` behind the scenes.
+  Holistics has also supported Period Comparison on UI via [Dashboard-level Period Comparison](/docs/period-comparison#when-building-a-dashboard) and [widget-level Period Comparison](/docs/period-comparison#when-exploring-a-dataset-or-building-a-visualization) which use `exact_period()` and `relative_period()` behind the scenes.
 :::
 ## Definition
 Calculates a metric in the **active time-range** shifted by a specified interval. The active time-range can be the time range specified in a filter (if no time dimension is active) or the time period in each row of a time dimension.
