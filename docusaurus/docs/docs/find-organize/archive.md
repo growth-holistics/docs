@@ -22,8 +22,8 @@ Once archived, the following will happen:
 :::
 
 For **dashboards** specifically, once archived:
-  - [Data schedules](/docs/delivery/export-data#scheduled-delivery) and [data alerts](/docs/delivery/data-alert) are paused.
-  - [Auto-run for dashboards](/docs/interactions/interact-with-canvas-dashboard#disable-dashboard-auto-run) is disabled.
+  - [Data schedules](/docs/delivery/export-data#scheduled-export-to-email--slack--google-sheets--sftp) and [data alerts](/docs/delivery/data-alert) are paused.
+  - [Auto-run for dashboards](/docs/dashboards/settings#disable-dashboard-auto-run) is disabled.
   - [Shareable links](/docs/delivery/shareable-links) and [embedded links](/docs/delivery/public-embedding) continue working as usual.
 
 ## Set up

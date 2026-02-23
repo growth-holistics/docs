@@ -14,7 +14,7 @@ In Holistics, you can embed various external resources, such as Google Slides, G
 
 ## How it works
 
-Canvas Dashboard allows you to embed external content directly into your dashboards using [Text Blocks](/docs/dashboards/#text-block) and iframes. To embed external content in your Canvas Dashboard, follow these steps:
+Canvas Dashboard allows you to embed external content directly into your dashboards using [Text Blocks](/docs/canvas-dashboard/text-block) and iframes. To embed external content in your Canvas Dashboard, follow these steps:
 
 * Add a TextBlock to your dashboard.
 * Use HTML iframe syntax within the TextBlock to embed the external content.

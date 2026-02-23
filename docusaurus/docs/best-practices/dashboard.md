@@ -69,12 +69,12 @@ See:
 * [Preload Dashboard API](/api#tag/Dashboards/operation/Dashboards_SubmitPreload)
 
 #### Disable Dashboard Auto-run
-See [Disable Dashboard Auto-run](/docs/dashboards#disable-dashboard-auto-runs)
+See [Disable Dashboard Auto-run](/docs/dashboards/settings#disable-dashboard-auto-run)
 
 ## Other Tips
 
 - Your viewers can hide/unhide items on the chart by clicking on the legends
-- In addition to customizing click behavior, you can use [Text widgets](/docs/dashboards#widget-types) to provide additional context, links to related dashboards, questions, or other relevant sites. Moreover, let’s use the `HTML` in the Text widget to embed videos and images to your dashboard or just create some inline CSS to style the text.
+- In addition to customizing click behavior, you can use [Text widgets](/docs/canvas-dashboard/text-block) to provide additional context, links to related dashboards, questions, or other relevant sites. Moreover, let’s use the `HTML` in the Text widget to embed videos and images to your dashboard or just create some inline CSS to style the text.
 
 ## Common challenges
 

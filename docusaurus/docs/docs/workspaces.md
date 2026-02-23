@@ -10,7 +10,7 @@ Every user when login to Holistics will have a **Personal Workspace** and **Shar
 <img alt="Holistics workspaces view showing Public, Shared With Me, and Personal workspaces" title="" src="https://media.holistics.io/83cd4ff1-workspaces.png" />
 
 ### Public Workspace
-This is your company's shared workspace where [certain accounts](permission-system.md#roles-groups) within your tenant/organization have access to.
+This is your company's shared workspace where [certain accounts](/docs/user-types#role-permissions-matrix) within your tenant/organization have access to.
 
 ### Shared With Me
 Personal folders, dashboards, and reports shared with you by other users appear in this section.

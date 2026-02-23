@@ -37,7 +37,7 @@ Dashboard Period Comparison supports two types of comparison:
 
 #### 1. Previous period Comparison
 
-Similar to Widget-level Period Comparison’s [mechanism](/docs/period-comparison#mechanism), Dashboard Period Comparison will generate an additional data series, which is similar to the original one but shifted back by the chosen period. These two series will then be overlaid on top of each other in the chart.
+Similar to Widget-level Period Comparison’s [mechanism](/docs/period-comparison#how-it-works), Dashboard Period Comparison will generate an additional data series, which is similar to the original one but shifted back by the chosen period. These two series will then be overlaid on top of each other in the chart.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/dashboard-pop/pop-comparison-mech.png" width="1920" height="2522" />
 
@@ -77,7 +77,7 @@ You can set up a Dashboard Period Comparison following these steps:
     - Each widget can be mapped to only one Dashboard Period Comparison at the same time
     - If a widget already has Period Comparison in its settings, Dashboard Period Comparison will override it
 - Databases & Visualization types that Dashboard Period Comparison is supported for:
-    - More information in [Period Comparison](/docs/period-comparison#important-notes)
+    - More information in [Period Comparison](/docs/period-comparison#other-notes)
 - When you save an exploration as a dashboard widget, any Dashboard Period Comparison at the moment will be retained as Widget Period Comparison.
 
 ## FAQ
@@ -86,7 +86,7 @@ You can set up a Dashboard Period Comparison following these steps:
 
 - Previous period Comparison
     - For non-time-series charts, you need to set a filter on the Period Comparison's Date Field to narrow down the range. Without a filtering condition, two periods will return the same result.
-    - More information in: [Period | Applying date filter for non-time-series charts](/docs/period-comparison#applying-date-filter-for-non-time-series-charts).
+    - More information in: [Period | Applying date filter for non-time-series charts](/docs/period-comparison#for-non-time-series-charts).
 - Custom period Comparison
     - You can perform Period Comparison Custom period on non-time-series charts, since Holistics already requests you to determine a comparison period beforehand.
 

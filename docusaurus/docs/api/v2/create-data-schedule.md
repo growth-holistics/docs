@@ -76,7 +76,7 @@ Below is a sample request body. Refer to [Holistics API docs](/api#operation/Dat
 - `id` (integer): This is used to uniquely identified your object. Holistics automatically generates an id for you if you don't specify this.
 - `source_id` (integer): This tells Holistics which dashboard you want to send email to. To determine this value, view your dashboard link. For example, the link [`https://secure.holistics.io/dashboards/v3/16076-demo-my-beautiful-dashboard`](https://secure.holistics.io/dashboards/v3/16076-demo-my-beautiful-dashboard) will have the `source_id` of 16076.
 - `dest`: Specify the information regarding the recipients
-    - `title` (string): Note that Holistics support [dynamic variables](/docs/delivery/email-schedules#dynamic-variables-support) in email title. For example, the title `Sales report for {{$today}}` sent on 29/09/2021 will be rendered as `Sales report for 2021-09-29 Wed`.
+    - `title` (string): Note that Holistics support [dynamic variables](/docs/delivery/email-schedules#data-schedule-dynamic-variables-support) in email title. For example, the title `Sales report for {{$today}}` sent on 29/09/2021 will be rendered as `Sales report for 2021-09-29 Wed`.
 
 ### Schedule frequency
 

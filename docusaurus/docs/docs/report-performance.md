@@ -21,7 +21,7 @@ As a result, if there are many jobs filing to the system at the same time (more 
 
 <img alt="" title="" src="https://cdn.holistics.io/job-queue-management/job-queue-indicator.png" width="2136" height="564" />
 
-To troubleshoot, go to your [Jobs Monitoring](/docs/job-monitoring) dashboard and use the [Status Filter](/docs/job-monitoring#job-status-filter). `All unfinished statuses` and check the jobs which fall under that category.
+To troubleshoot, go to your [Jobs Monitoring](/docs/job-monitoring) dashboard and use the [Status Filter](/docs/job-monitoring#filtering). `All unfinished statuses` and check the jobs which fall under that category.
 
 
 :::info 

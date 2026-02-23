@@ -40,7 +40,7 @@ To create an invitation for one or more new member(s), from **User Management Da
 1. Click *Invite User*.
 2. Fill in the **Invite User** prompt with the following information of the new member(s):
     - **Email Addreses**: You are allowed to invite at most **50** new members by adding their emails into this field.
-    - **Role:** If you are unsure of the differences between Holistics roles, please refer to [this document](/docs/permission-system#roles-and-resource-permissions-matrix).
+    - **Role:** If you are unsure of the differences between Holistics roles, please refer to [this document](/docs/user-types#role-permissions-matrix).
     - **Allow API access:** Whether the new member is authorised to have API access. For more information on this feature, please refer to [this document](/docs/cli).
     - **Allow export data:** Whether the new member is authorised to export data. For more information on this feature, please refer to [this document](/docs/user-management#security-complianceenterprise-feature-allowdisallow-exporting-data).
     - **Custom Message:** An optional custom welcome message with the invitation email.

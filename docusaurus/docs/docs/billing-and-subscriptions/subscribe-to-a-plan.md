@@ -32,7 +32,7 @@ From the [billing page](https://secure.holistics.io/manage/billing):
 
    - **Entry Plan:** you can purchase 100 reports at a time by purchasing 100 object increments. 1 object = 1 report.
 
-   - **Standard Plan:** Reports are free. You can purchase 1 embedded worker at a time by purchasing 100 object increments. 100 objects is equal to 1 [embedded worker](/docs/job-queues-and-workers#concurrent-workers).
+   - **Standard Plan:** Reports are free. You can purchase 1 embedded worker at a time by purchasing 100 object increments. 100 objects is equal to 1 [embedded worker](/docs/job-queues-and-workers#what-is-a-workerconcurrent-worker).
   
 3. **(Optional) Purchase adds-on**
    

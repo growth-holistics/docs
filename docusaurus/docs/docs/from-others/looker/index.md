@@ -59,6 +59,6 @@ Holistics previously had a feature similar to [Looker table calculation](https:/
 
 ### Embedded analytics
 
-Both Holistics and Looker provide secure embedded analytics insider customers' own applications using iframes. Holistics' approach [uses JWT](/embedded/#mechanism), and is similar to Looker's [signed embedding](https://cloud.google.com/looker/docs/signed-embedding).
+Both Holistics and Looker provide secure embedded analytics insider customers' own applications using iframes. Holistics' approach [uses JWT](/embedded/security#mechanism), and is similar to Looker's [signed embedding](https://cloud.google.com/looker/docs/signed-embedding).
 
 Currently Holistics hasn't yet supported programmable interaction between the host application and the embedded iframes while Looker has support for this feature through [JavaScript event](https://cloud.google.com/looker/docs/embedded-javascript-events) or [Looker Embed SDK](https://cloud.google.com/looker/docs/embed-sdk-intro).

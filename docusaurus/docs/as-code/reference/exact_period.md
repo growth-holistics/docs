@@ -4,7 +4,7 @@ description: "AQL Function: Calculate a metric within a custom period, it can be
 ---
 
 :::tip
-  Holistics has also supported Period-Comparison on UI via [dashboard-level Period Comparison](/docs/period-comparison#when-working-with-dashboards) and [widget-level Period Comparison](/docs/period-comparison#when-exploring-datasets) which use `exact_period()` and `relative_period()` behind the scenes
+  Holistics has also supported Period-Comparison on UI via [dashboard-level Period Comparison](/docs/period-comparison#when-building-a-dashboard) and [widget-level Period Comparison](/docs/period-comparison#when-exploring-a-dataset-or-building-a-visualization) which use `exact_period()` and `relative_period()` behind the scenes
 :::
 
 ## Definition
@@ -43,7 +43,7 @@ When combining with categorical dimension, `exact_period()` is similar to the `w
 
 **Time dimension**
 
-Similar to [Dashboard custom period comparison](/docs/period-comparison#2-custom-period-comparison-beta), when combining with another time dimension, `exact_period()` will add the equivalent period specified  in `time_range` argument alongside to the other measures of that time dimension
+Similar to [Dashboard custom period comparison](/docs/period-comparison#custom-period-comparison), when combining with another time dimension, `exact_period()` will add the equivalent period specified  in `time_range` argument alongside to the other measures of that time dimension
 
 <div style={{textAlign: 'center'}}>
   <img src="https://cdn.holistics.io/docs/as-code/exact-period-example-1.png" width="520" height="132" />

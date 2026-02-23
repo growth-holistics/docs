@@ -21,7 +21,7 @@ Try to narrow down to symptom B, C, E, F, or G.
 1. Validate the cause using [Blocked Jobs Analysis](https://community.holistics.io/t/closed-beta-job-performance-analytics-dashboard/1793/3) of Job Performance Analytics
 2. Possible optimizations:
     * Optimize slow Jobs (see symptom C) to free up Report workers
-    * [Disable Dashboard Auto-run](/docs/dashboards#disable-dashboard-auto-runs)
+    * [Disable Dashboard Auto-run](/docs/dashboards/settings#disable-dashboard-auto-run)
     * Increase the [Per-user Report Job Limit](/docs/jobs/job-controls#limit-number-of-report-jobs-run-per-user)
     * Request to [increase your Report Workers](/docs/jobs/job-controls#increase-your-default-slots-for-specific-job-queues)
     * Adjust [Unused Job Timeout](/docs/jobs/job-controls#automatically-cancel-unused-jobs)
