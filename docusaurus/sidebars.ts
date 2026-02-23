@@ -1,3 +1,5 @@
+import apiV2ReferenceSidebar from "./docs/api/v2/reference/sidebar";
+
 const sidebars = {
   docs: [
     // ===== Welcome =====
@@ -1389,7 +1391,7 @@ link: {
       type: "category",
       label: "API v2",
       collapsible: false,
-      items: require("./docs/api/v2/reference/sidebar.ts").default,
+      items: apiV2ReferenceSidebar,
     },
     {
       type: "category",
