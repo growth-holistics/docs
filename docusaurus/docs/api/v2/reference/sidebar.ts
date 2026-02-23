@@ -3,10 +3,6 @@ import type { SidebarsConfig } from "@docusaurus/plugin-content-docs";
 const sidebar: SidebarsConfig = {
   apisidebar: [
     {
-      type: "doc",
-      id: "api/v2/reference/holistics-api",
-    },
-    {
       type: "category",
       label: "Jobs",
       link: {

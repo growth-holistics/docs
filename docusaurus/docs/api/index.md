@@ -58,22 +58,6 @@ See [Data Centers](/docs/data-centers#how-do-i-know-which-data-center-im-on) for
 
 All API requests require authentication using an API key passed in the `X-Holistics-Key` header.
 
-### 1. Enable API Access
-
-First, you need to grant user permission to access API in User Management. Edit the User and tick the checkbox **Allow API access**.
-
-<VideoPlayer src="https://cdn.holistics.io/docs/api/enable-user-api.mp4" />
-
-### 2. Generate API Key
-
-The allowed user can then visit [User Settings](https://secure.holistics.io/users/settings) and generate a new API key.
-
-![Create a new API key in User Settings](https://cdn.holistics.io/docs/api/new_api_key.png)
-
-### 3. Make API Requests
-
-Set the `X-Holistics-Key` header to your API key in every request:
-
 ```bash
 curl -X GET \
   -H "Accept: application/json" \
@@ -81,3 +65,5 @@ curl -X GET \
   -H "X-Holistics-Key: YOUR_API_KEY" \
   https://secure.holistics.io/api/v2/users/me
 ```
+
+For step-by-step instructions on enabling API access, generating your API key, and making your first call, see the [Getting Started guide](/api/v2/getting-started).

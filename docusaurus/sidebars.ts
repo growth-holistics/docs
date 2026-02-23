@@ -1357,6 +1357,10 @@ link: {
       collapsible: false,
       items: [
         { type: "doc", id: "api/index", label: "Introduction" },
+        { type: "doc", id: "api/v2/getting-started", label: "Getting Started" },
+        { type: "doc", id: "api/v2/rate-limiting", label: "Rate Limiting" },
+        { type: "doc", id: "api/v2/errors", label: "Error Handling" },
+        { type: "doc", id: "api/v2/faqs", label: "FAQs" },
       ],
     },
     {
@@ -1383,27 +1387,13 @@ link: {
     },
     {
       type: "category",
-      label: "Reference",
+      label: "API v2",
       collapsible: false,
-      items: [
-        { type: "doc", id: "api/v2/rate-limiting", label: "Rate Limiting" },
-        { type: "doc", id: "api/v2/errors", label: "Error Handling" },
-        { type: "doc", id: "api/v2/faqs", label: "FAQs" },
-      ],
-    },
-    {
-      type: "category",
-      label: "API V2 Reference",
-      link: {
-        type: "doc",
-        id: "api/v2/reference/holistics-api",
-      },
-      // @ts-expect-error - generated sidebar file
       items: require("./docs/api/v2/reference/sidebar.ts").default,
     },
     {
       type: "category",
-      label: "Legacy (Deprecated)",
+      label: "API v1 (Deprecated)",
       collapsed: true,
       items: [
         { type: "doc", id: "api/v2/migrating-v1-to-v2", label: "Migrating V1 to V2" },
