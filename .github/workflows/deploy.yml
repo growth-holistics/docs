@@ -30,6 +30,17 @@ jobs:
         with:
           node-version: '24.3.0'
 
+      - name: Set Corepack home
+        run: echo "COREPACK_HOME=$HOME/.cache/corepack" >> $GITHUB_ENV
+
+      - name: Cache Corepack
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.COREPACK_HOME }}
+          key: corepack-${{ runner.os }}-${{ hashFiles('docusaurus/package.json') }}
+          restore-keys: |
+            corepack-${{ runner.os }}-
+
       - name: Enable Corepack
         run: corepack enable
 
