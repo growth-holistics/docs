@@ -43,6 +43,10 @@ The template will be saved as a `.page.tpl.aml` file in **library > dashboard_te
         }
     ```
 
+:::info
+A template file can only contain a single `Dashboard{}`. Any other objects, such as `PageTheme{}`, will be ignored during template generation.
+:::
+
 ### Step 2: Set as default
 Once your template is created, set it as the default for all new dashboards. 
 - **GUI**: Go to **Project Settings** > **Dashboard Settings** > **Default template** and select your template from the dropdown
