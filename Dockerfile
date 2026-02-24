@@ -4,11 +4,11 @@ FROM node:24-alpine AS builder
 # Set working directory
 WORKDIR /app
 
-# Copy package files
-COPY docusaurus/yarn.lock docusaurus/package.json ./docusaurus/
+# Copy package files and Yarn config
+COPY docusaurus/yarn.lock docusaurus/package.json docusaurus/.yarnrc.yml ./docusaurus/
 
-# Install dependencies
-RUN cd docusaurus && yarn install
+# Enable Corepack (provides Yarn 4 from packageManager) and install dependencies
+RUN corepack enable && cd docusaurus && yarn install --immutable
 
 # Copy the rest of the application
 COPY . .
