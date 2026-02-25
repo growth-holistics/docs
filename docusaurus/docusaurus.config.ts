@@ -245,6 +245,22 @@ const config: Config = {
 
     [ path.resolve(__dirname, 'plugins', 'docusaurus-gtm-plugin'), { id: 'GTM-P8VLLZP', } ],
     path.resolve(__dirname, 'plugins', 'docusaurus-image-zoom'),
+    // Patch openapi-theme schema.js to add null guards for allof-merge bug
+    function patchOpenapiThemeSchema() {
+      return {
+        name: 'patch-openapi-theme-schema',
+        configureWebpack() {
+          return {
+            resolve: {
+              alias: {
+                'docusaurus-theme-openapi-docs/lib/markdown/schema':
+                  path.resolve(__dirname, 'src/patches/openapi-theme-schema.js'),
+              },
+            },
+          };
+        },
+      };
+    },
     async function scrollSidebarIntoView(context, options) {
       return {
         name: 'scroll-sidebar-into-view',
