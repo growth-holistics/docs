@@ -69,21 +69,25 @@ const config: Config = {
         highlight: "bash",
         language: "curl",
         logoClass: "bash",
+        label: "cURL",
       },
       {
         highlight: "python",
         language: "python",
         logoClass: "python",
+        label: "Python",
       },
       {
         highlight: "javascript",
         language: "nodejs",
         logoClass: "nodejs",
+        label: "Node.js",
       },
       {
         highlight: "php",
         language: "php",
         logoClass: "php",
+        label: "PHP",
       },
     ],
     hubspot: {

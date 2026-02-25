@@ -1008,6 +1008,7 @@ html[data-theme="dark"] li.api-method > a.menu__link:hover::after {
 /* Fix API endpoint URL text visibility */
 .openapi__method-endpoint {
   background-color: var(--ifm-background-surface-color);
+  width: 100% !important;
 }
 
 .openapi__method-endpoint-path {
@@ -1058,6 +1059,7 @@ html[data-theme="dark"] li.api-method > a.menu__link:hover::after {
 .openapi-explorer__request-header-container {
   color: var(--color-gray-700) !important;
   border-bottom-color: var(--color-gray-300) !important;
+  text-transform: none !important;
 }
 
 .openapi-explorer__request-title,
@@ -1104,10 +1106,57 @@ html[data-theme="dark"] li.api-method > a.menu__link:hover::after {
   background-color: var(--color-gray-200) !important;
 }
 
+/* Send API Request button */
+.openapi-explorer__request-btn {
+  text-transform: none !important;
+  background-color: var(--color-green-600) !important;
+  color: var(--color-white) !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  padding: 0.5rem 1.25rem !important;
+  border-radius: var(--ifm-global-radius) !important;
+  border: none !important;
+  cursor: pointer;
+  transition: background-color 200ms ease !important;
+}
+
+.openapi-explorer__request-btn:hover {
+  background-color: var(--color-green-700) !important;
+}
+
+/* Add item button */
+.openapi-explorer__thin-btn {
+  text-transform: none !important;
+  background-color: transparent !important;
+  color: var(--color-green-600) !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  padding: 0.375rem 0.75rem !important;
+  border: 1px solid var(--color-green-600) !important;
+  border-radius: var(--ifm-global-radius) !important;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease !important;
+}
+
+.openapi-explorer__thin-btn:hover {
+  background-color: var(--color-green-50) !important;
+  color: var(--color-green-700) !important;
+  border-color: var(--color-green-700) !important;
+}
+
+/* Loading spinner - use theme color instead of hardcoded hex */
+.openapi-response__lds-ring div {
+  border-color: var(--color-green-500) transparent transparent transparent !important;
+}
+
 /* Response section */
 .openapi-explorer__response-container {
   background-color: var(--color-gray-100) !important;
   color: var(--color-gray-800) !important;
+}
+
+.openapi-explorer__response-title-container {
+  text-transform: none !important;
 }
 
 .openapi-explorer__response-title,
@@ -1146,13 +1195,72 @@ html[data-theme="dark"] li.api-method > a.menu__link:hover::after {
   background-color: var(--color-gray-200) !important;
 }
 
-/* Code tab labels - dark text on light background */
-.openapi-tabs__code-item span {
-  color: var(--color-gray-700) !important;
+/* Code tab items - default state */
+.openapi-tabs__code-container .openapi-tabs__code-item.tabs__item, .openapi-tabs__code-container .openapi-tabs__code-item--variant.tabs__item, .openapi-tabs__code-container .openapi-tabs__code-item--sample.tabs__item {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 0.375rem !important;
+  flex: unset !important;
+  align-items: center !important;
+  background-color: transparent !important;
+  border: 1px solid var(--color-gray-300) !important;
+  border-radius: var(--ifm-global-radius) !important;
+  box-shadow: none !important;
+  padding: 0.5rem 1rem !important;
+  transition: background-color 200ms ease, border-color 200ms ease !important;
 }
 
-.openapi-tabs__code-item.active span {
-  color: var(--color-gray-900) !important;
+.openapi-tabs__code-container .openapi-tabs__code-item.tabs__item::after {
+  width: 18px !important;
+  height: 18px !important;
+  margin: 0 !important;
+}
+
+.openapi-tabs__code-container .openapi-tabs__code-item.tabs__item span {
+  color: var(--color-gray-600) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  padding: 0 !important;
+}
+
+/* Code tab items - hover state */
+.openapi-tabs__code-container .openapi-tabs__code-item.tabs__item:not(.active):hover {
+  background-color: var(--color-gray-200) !important;
+  border-color: var(--color-gray-400) !important;
+}
+
+.openapi-tabs__code-container .openapi-tabs__code-item.tabs__item:not(.active):hover span {
+  color: var(--color-gray-800) !important;
+}
+
+/* Code tab items - active state */
+.openapi-tabs__code-container .openapi-tabs__code-item.tabs__item.active {
+  background-color: var(--color-green-50) !important;
+  border-color: var(--color-green-600) !important;
+  box-shadow: none !important;
+}
+
+.openapi-tabs__code-container .openapi-tabs__code-item.tabs__item.active span {
+  color: var(--color-green-700) !important;
+  font-weight: 600 !important;
+}
+
+/* Variant/sample sub-tabs */
+.openapi-tabs__code-container .openapi-tabs__code-item--variant.tabs__item,
+.openapi-tabs__code-container .openapi-tabs__code-item--sample.tabs__item {
+  padding: 0.375rem 0.75rem !important;
+}
+
+.openapi-tabs__code-item--variant.active,
+.openapi-tabs__code-item--sample.active {
+  background-color: var(--color-green-50) !important;
+  border-color: var(--color-green-600) !important;
+  box-shadow: none !important;
+}
+
+.openapi-tabs__code-item--variant.active span,
+.openapi-tabs__code-item--sample.active span {
+  color: var(--color-green-700) !important;
 }
 
 /* Code block buttons */
@@ -1162,5 +1270,157 @@ html[data-theme="dark"] li.api-method > a.menu__link:hover::after {
 
 .openapi-explorer__code-block-btn-group button:hover {
   color: var(--color-gray-800) !important;
+}
+
+
+
+/* ==========================================================================
+   Scrollbar Styling - Using Infima defaults with custom colors
+   Maintains original design with proper dark mode support
+   ========================================================================== */
+
+/* Override Infima scrollbar variables using theme colors */
+:root {
+  --ifm-scrollbar-size: 7px;
+  --ifm-scrollbar-track-background-color: var(--color-gray-100);
+  --ifm-scrollbar-thumb-background-color: var(--color-gray-400);
+  --ifm-scrollbar-thumb-hover-background-color: var(--color-gray-600);
+}
+
+html[data-theme='dark'] {
+  --ifm-scrollbar-track-background-color: var(--color-gray-800);
+  --ifm-scrollbar-thumb-background-color: var(--color-gray-600);
+  --ifm-scrollbar-thumb-hover-background-color: var(--color-gray-500);
+}
+
+/* Scrollbar styling for all scrollable areas */
+@media (pointer: fine) {
+  html, body, .thin-scrollbar,
+  [class*="docMainContainer"] {
+    scrollbar-width: thin;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  .thin-scrollbar::-webkit-scrollbar,
+  [class*="docMainContainer"]::-webkit-scrollbar {
+    height: var(--ifm-scrollbar-size);
+    width: var(--ifm-scrollbar-size);
+  }
+
+  html::-webkit-scrollbar-track,
+  body::-webkit-scrollbar-track,
+  .thin-scrollbar::-webkit-scrollbar-track,
+  [class*="docMainContainer"]::-webkit-scrollbar-track {
+    background: var(--ifm-scrollbar-track-background-color);
+    border-radius: 10px;
+  }
+
+  html::-webkit-scrollbar-thumb,
+  body::-webkit-scrollbar-thumb,
+  .thin-scrollbar::-webkit-scrollbar-thumb,
+  [class*="docMainContainer"]::-webkit-scrollbar-thumb {
+    background: var(--ifm-scrollbar-thumb-background-color);
+    border-radius: 10px;
+    border: 1px solid var(--color-gray-300);
+  }
+
+  html::-webkit-scrollbar-thumb:hover,
+  body::-webkit-scrollbar-thumb:hover,
+  .thin-scrollbar::-webkit-scrollbar-thumb:hover,
+  [class*="docMainContainer"]::-webkit-scrollbar-thumb:hover {
+    background: var(--ifm-scrollbar-thumb-hover-background-color);
+  }
+}
+
+/* ==========================================================================
+   Page Layout - Header fixed, footer fixed, only content scrolls
+   ========================================================================== */
+
+html, body {
+  height: 100%;
+}
+
+/* Main Docusaurus container */
+#__docusaurus {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Navbar stays fixed on top */
+nav.navbar {
+  flex-shrink: 0;
+  z-index: 100;
+}
+
+/* Main content area scrolls */
+.docLayout_mkm0 {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Footer stays fixed at bottom */
+.footer {
+  flex-shrink: 0;
+}
+
+/* Main doc container takes available space and scrolls */
+.docMainContainer_TBSr {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* TOC sticky offset: since docMainContainer scrolls independently
+   (already below the navbar), remove the navbar height from the top offset */
+.docMainContainer_TBSr .theme-doc-toc-desktop {
+  top: 1rem;
+  max-height: calc(100% - 2rem);
+}
+
+/* ==========================================================================
+   OpenAPI Explorer - Remove internal scrollbars
+   Let page handle all scrolling instead of nested containers
+   ========================================================================== */
+
+/* Remove flex constraints that create scrollbars */
+.openapi-explorer__container,
+.openapi-right-panel__container {
+  display: block !important;
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+  flex: none !important;
+}
+
+/* Allow form sections to expand naturally */
+.openapi-explorer__request-form,
+.openapi-explorer__response-container {
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+/* Code blocks should scroll horizontally if needed, not vertically */
+.openapi-tabs__code-container {
+  max-height: none !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+}
+
+/* Schema and parameter lists should flow naturally */
+.openapi-schema__details,
+.openapi-params__list {
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* Body inputs and response bodies */
+.openapi-explorer__body-input,
+.openapi-explorer__response-body {
+  max-height: none !important;
+  overflow: visible !important;
 }
 
