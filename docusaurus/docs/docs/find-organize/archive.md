@@ -10,9 +10,10 @@ toc_max_heading_level: 3
 **Content Archiving** provides a way to hide outdated objects without permanently deleting them. This helps maintain a clean analytics environment while preserving access to historical content when needed.
 
 Once archived, the following will happen:
-  - Archived objects will have special indicator for their archival status
+  - Archived objects will have a special indicator for their archival status
   - On Reporting, they are hidden in folders/search (unless **Show archived items** is enabled)
   - They are also listed in the [Archive page](/docs/find-organize/archive#manage-archived-objects) to centralize management
+  - They are deprioritized by [Holistics AI answers](/docs/ai/context/best-practices#use-tags-to-flag-trusted-data), ensuring AI-generated answers avoid stale content
 
 <VideoPlayer src="https://media.holistics.io/c885d285-docs-intro-video.mp4" autoplay loop muted />
 
