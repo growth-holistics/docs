@@ -9,7 +9,8 @@
     "build": "docusaurus build",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
-    "serve": "docusaurus serve"
+    "serve": "docusaurus serve",
+    "postinstall": "node script/fix-openapi-theme-null-guard.js"
   },
   "dependencies": {
     "@docusaurus/core": "^3.9.2",
