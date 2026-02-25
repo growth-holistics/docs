@@ -44,7 +44,7 @@ The template will be saved as a `.page.tpl.aml` file in **library > dashboard_te
     ```
 
 :::info
-A template file can only contain a single `Dashboard{}`. Any other objects, such as `PageTheme{}`, will be ignored during template generation.
+Your template file can only contain a single `Dashboard{}`. Holistics will ignore any other objects, such as `PageTheme{}`, during template generation.
 :::
 
 ### Step 2: Set as default
