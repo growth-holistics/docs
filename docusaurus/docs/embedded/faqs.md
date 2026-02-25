@@ -52,7 +52,7 @@ Yes, we offer a mobile-responsive view for embedded dashboards.
 
 This error occurs when the URI exceeds the browser's length limit. In Embedded Analytics, it usually happens if the token settings are too large, such as when using permission rules with many values in the `is` condition.
 
-To resolve this issue, Holistics provides you with an [API to shorten your embed token](/api#tag/Embed/operation/Embed_ShortenToken) as follows:
+To resolve this issue, Holistics provides you with an [API to shorten your embed token](/api/v2/reference/embed-shorten-token) as follows:
 
 ### Step 1: Obtain a Shortened Token
 

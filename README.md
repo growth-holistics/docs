@@ -5,7 +5,7 @@ This repository contains the documentation site for Holistics, including setup i
 
 ## Setup
 
-Requirements: Node v22 (or above), yarn.
+Requirements: Node v22 (or above), yarn 4.
 
 ### Option 1: Using mise (recommended)
 
@@ -18,6 +18,11 @@ Then ask mise to auto set up env. This will automatically set up the correct Nod
 ```bash
 cd docusaurus
 mise install
+```
+
+```
+corepack enable
+corepack prepare yarn@stable --activate
 ```
 
 Then install dependencies and start server with:

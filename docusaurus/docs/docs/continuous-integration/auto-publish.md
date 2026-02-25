@@ -85,7 +85,7 @@ This API triggers the publishing process at the **latest commit** on your **`mas
 }
 ```
 
-[*See API doc*](/api/#tag/AML-Studio/operation/AmlStudioProjects_SubmitDeploy)
+[*See API doc*](/api/v2/reference/aml-studio-projects-submit-deploy)
 
 ### Poll for job completion
 
@@ -95,7 +95,7 @@ Retrieve the publishing results via the Job API. Keep polling until the job fini
 GET `jobs/<job_id>/result`
 :::
 
-[*See API doc*](/api/#tag/Jobs/operation/Jobs_GetResult)
+[*See API doc*](/api/v2/reference/jobs-get-result)
 
 While the job is running:
 

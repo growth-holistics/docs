@@ -53,7 +53,7 @@ Use a prefix (e.g., `dept/finance`) to group related tags.
 
 ### Combine with an automation workflow
 
-Enhance your workflow by auto-adding or removing tags with the [Tagging System API](/api/#tag/Tagging-System). Some of the example use cases that you can reference:
+Enhance your workflow by auto-adding or removing tags with the [Tagging System API](/api/v2/reference/tagging-system). Some of the example use cases that you can reference:
 
 **Use case 1: Mark broken dashboards/datasets**
 

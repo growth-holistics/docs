@@ -1,3 +1,5 @@
+import apiV2ReferenceSidebar from "./docs/api/v2/reference/sidebar";
+
 const sidebars = {
   docs: [
     // ===== Welcome =====
@@ -16,6 +18,7 @@ const sidebars = {
             "docs/key-concepts",
             "docs/difference",
             "docs/how-holistics-fits-data-stack",
+            "docs/open-semantic-layer",
           ],
         },
         {
@@ -720,24 +723,6 @@ const sidebars = {
 
         {
           type: "category",
-          label: "Semantic API",
-          items: [
-            "docs/open-semantic-layer",
-            { type: "doc", id: "docs/semantic-api/query-data" },
-          ],
-        },
-        {
-          type: "category",
-          label: "CLI",
-          link: { type: "doc", id: "docs/cli/index" },
-          items: [
-            "docs/cli/index",
-            "docs/cli/aml",
-            "docs/cli/dbt",
-          ],
-        },
-        {
-          type: "category",
           label: "dbt Integration",
           link: { type: "doc", id: "docs/dbt-integration/index" },
           items: [
@@ -1369,21 +1354,57 @@ link: {
 
   api: [
     {
-      type: "link",
-      label: "API V2 Docs",
-      href: "/api",
+      type: "category",
+      label: "Getting Started",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "api/index", label: "Introduction" },
+        { type: "doc", id: "api/v2/getting-started", label: "Getting Started" },
+        { type: "doc", id: "api/v2/rate-limiting", label: "Rate Limiting" },
+        { type: "doc", id: "api/v2/errors", label: "Error Handling" },
+        { type: "doc", id: "api/v2/faqs", label: "FAQs" },
+      ],
     },
     {
       type: "category",
-      label: "API V1 Docs (Deprecated)",
+      label: "Tutorials",
+      collapsible: false,
       items: [
-        "api/index",
-        "api/v2/migrating-v1-to-v2",
-        "api/v1/user-api",
-        "api/v1/group-api",
+        { type: "doc", id: "api/v2/get-data", label: "Export Widget Data" },
+        { type: "doc", id: "api/v2/create-data-schedule", label: "Create Email Schedules via API" },
+        { type: "doc", id: "api/v2/create-data-alert", label: "Create Data Alerts via API" },
+        { type: "doc", id: "api/v2/query-data", label: "Query Datasets" },
       ],
     },
-
+    {
+      type: "category",
+      label: "CLI",
+      collapsible: false,
+      link: { type: "doc", id: "docs/cli/index" },
+      items: [
+        { type: "doc", id: "docs/cli/index", label: "CLI Overview" },
+        { type: "doc", id: "docs/cli/aml", label: "AML Commands" },
+        { type: "doc", id: "docs/cli/dbt", label: "dbt Commands" },
+      ],
+    },
+    {
+      type: "category",
+      label: "API v2",
+      collapsible: false,
+      items: apiV2ReferenceSidebar,
+    },
+    {
+      type: "category",
+      label: "API v1 (Deprecated)",
+      collapsed: true,
+      items: [
+        { type: "doc", id: "api/v2/migrating-v1-to-v2", label: "Migrating V1 to V2" },
+        { type: "doc", id: "api/v1/user-api", label: "V1 User API" },
+        { type: "doc", id: "api/v1/group-api", label: "V1 Group API" },
+        { type: "doc", id: "api/jobs", label: "Jobs API" },
+        { type: "doc", id: "docs/cli/v1", label: "CLI v1" },
+      ],
+    },
   ],
 
   embedded: [

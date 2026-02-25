@@ -1,8 +1,7 @@
 ---
-title: "Query data via API"
-sidebar_label: "Query Data via API"
+title: "Query Datasets via API"
+sidebar_label: "Query Datasets"
 description: "Step-by-step guide to querying your metrics and dimensions programmatically via REST API."
-slug: "/docs/semantic-api/query-data"
 ---
 
 This guide shows you how to query your metrics and dimensions programmatically. You can either execute queries and get results as JSON, or retrieve the generated SQL to run elsewhere. For background on why this matters, see [Open Semantic Layer](/docs/open-semantic-layer).
@@ -304,4 +303,4 @@ Include your API key in the `X-Holistics-Key` header with every request. See the
 
 ## Next steps
 
-- **Full API reference**: Explore all endpoints in the [API documentation](/api/#tag/Data-Sets)
+- **Full API reference**: Explore all endpoints in the [API documentation](/api/)

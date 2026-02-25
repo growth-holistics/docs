@@ -1,13 +1,7 @@
 ---
-title: "Get Reporting Data via API"
+title: "Export Widget Data via API"
+sidebar_label: "Export Widget Data"
 ---
-
-<!-- Deprecated -->
-
-<head>
-   <meta name="robots" content="noindex, nofollow"/>
-</head>
-
 
 ## Introduction
 
@@ -25,8 +19,8 @@ Since Holistics uses a async job queuing system to process job, you can't make a
 
 
 **API Endpoints used:**
-- [Export a Dashboard Widget](/api#tag/Dashboard-Widgets/operation/DashboardWidgets_SubmitExport)
-- [Download an exported job](/api#tag/Exports/operation/Exports_Download)
+- [Export a Dashboard Widget](/api/v2/reference/dashboard-widgets-submit-export)
+- [Download an exported file](/api/v2/reference/exports-download)
 
 ## Steps
 
@@ -67,7 +61,7 @@ Supposed that your dashboard has a sets of filters like the one below. Let's get
 
 ![Dashboard filters](https://cdn.holistics.io/docs/dynamic-filter/filters.png)
 
-We will use [Get Dashboard API](/api#tag/Dashboards/operation/Dashboards_Get) for this purpose. Let's call the API with the Dashboard ID from step 1.
+We will use [Get Dashboard API](/api/v2/reference/dashboards-get) for this purpose. Let's call the API with the Dashboard ID from step 1.
 
 ```ruby
 curl --location --request GET 'https://secure.holistics.io/api/v2/dashboards/{your_dashboard_id}' \
@@ -95,7 +89,7 @@ Then, append **dashboard_filter_conditions** in your request body.
 
 - **dynamic_filter_id** is the Filter ID from step 3.
 - **condition:**
-    - **operator:** refer to [Data Modeling Condition](/api#section/DataModelingCondition) for all available operators.
+    - **operator:** refer to [Data Schedules API](/api/v2/reference/data-schedules-create) for all available operators.
     - **values:** is an array of strings or integers that go with the operator.
 
 For example, assuming that you have completed step 3, to apply a **Date Filter** that filters data from 2 months ago to the export, simply include this snippet to your request.

@@ -66,7 +66,7 @@ We wrote an article on Best practices to [improve Holistics reporting performanc
 
 #### Preload Dashboard
 See:
-* [Preload Dashboard API](/api#tag/Dashboards/operation/Dashboards_SubmitPreload)
+* [Preload Dashboard API](/api/v2/reference/dashboards-submit-preload)
 
 #### Disable Dashboard Auto-run
 See [Disable Dashboard Auto-run](/docs/dashboards/settings#disable-dashboard-auto-run)

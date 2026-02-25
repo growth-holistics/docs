@@ -1,0 +1,1 @@
+{"parameters":[{"in":"query","name":"include_users","description":"Whether to include Users information.","schema":{"type":"boolean"}},{"name":"id","in":"path","description":"Resource id with type integer","required":true,"schema":{"type":"integer"}}]}

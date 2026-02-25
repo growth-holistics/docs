@@ -38,6 +38,7 @@ const config: Config = {
           routeBasePath: '/',
           remarkPlugins: [remarkMath],
           rehypePlugins: [rehypeKatex],
+          docItemComponent: "@theme/ApiItem",
         },
 
         theme: {
@@ -52,25 +53,9 @@ const config: Config = {
         // },
       } satisfies Preset.Options,
     ],
-
-    // Redoc (API)
-    [
-      'redocusaurus',
-      {
-        specs: [
-          {
-            route: "/api",
-            spec: require.resolve('./static/api/v2.yml'),
-          },
-        ],
-        theme: {
-          redocOptions: {
-            hideDownloadButton: false,
-          },
-        },
-      },
-    ],
   ],
+
+  themes: ["docusaurus-theme-openapi-docs"],
 
   themeConfig: {
     // image: 'https://cdn.holistics.io/landing/home/og-img-23.png',
@@ -79,6 +64,32 @@ const config: Config = {
       disableSwitch: false,
       respectPrefersColorScheme: false,
     },
+    languageTabs: [
+      {
+        highlight: "bash",
+        language: "curl",
+        logoClass: "bash",
+        label: "cURL",
+      },
+      {
+        highlight: "python",
+        language: "python",
+        logoClass: "python",
+        label: "Python",
+      },
+      {
+        highlight: "javascript",
+        language: "nodejs",
+        logoClass: "nodejs",
+        label: "Node.js",
+      },
+      {
+        highlight: "php",
+        language: "php",
+        logoClass: "php",
+        label: "PHP",
+      },
+    ],
     hubspot: {
       accountId: 7231626,
     },
@@ -137,6 +148,12 @@ const config: Config = {
           position: 'left',
         },
         {
+          to: '/api/',
+          label: 'API',
+          activeBasePath: 'api',
+          position: 'left',
+        },
+        {
           to: '/embedded/',
           label: 'Embedding',
           activeBasePath: 'embedded',
@@ -146,12 +163,6 @@ const config: Config = {
           to: '/docs/visualizations/',
           activeBaseRegex: 'docs/(charts|visualizations)',
           label: 'Visualizations',
-          position: 'left',
-        },
-        {
-          to: '/api/',
-          label: 'API',
-          activeBasePath: 'api',
           position: 'left',
         },
         { 
@@ -190,6 +201,23 @@ const config: Config = {
   plugins: [
     process.env.NODE_ENV === 'development' && require.resolve('./plugins/dev-redirects'),
     path.resolve(__dirname, 'plugins', 'docusaurus-video-player'),
+    [
+      'docusaurus-plugin-openapi-docs',
+      {
+        id: "api",
+        docsPluginId: "classic",
+        config: {
+          holisticsApi: {
+            specPath: "static/api/v2.yml",
+            outputDir: "docs/api/v2/reference",
+            sidebarOptions: {
+              groupPathsBy: "tag",
+              categoryLinkSource: "tag",
+            },
+          },
+        },
+      },
+    ],
     [
       './plugins/changelog/index.ts',
       {

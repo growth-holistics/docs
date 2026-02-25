@@ -21,5 +21,5 @@ That means the same governed metrics your dashboards use can power notebooks, in
 - **Works with any tool.** Jupyter/Python, terminal (curl), internal services, automation workflows. If it can make HTTP requests, it can query your Holistics dataset.
 
 :::info
-📖 **Documentation**: [Open semantic layer](/docs/open-semantic-layer) | [Query dataset via API](/docs/semantic-api/query-data)
+📖 **Documentation**: [Open semantic layer](/docs/open-semantic-layer) | [Query dataset via API](/api/v2/query-data)
 :::

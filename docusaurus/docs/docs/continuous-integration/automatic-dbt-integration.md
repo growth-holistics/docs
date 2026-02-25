@@ -21,7 +21,7 @@ To automate this process, we can integrate it as part of a CI/CD workflow such a
 
 - We will assume that you are already familiar with the tools mentioned in this guide. Refer to `Knowledge Checkpoint` box at the top of the guide for the list of necessary concepts/ tools.
 - You must already have a working dbt project, with valid database credentials. In this guide, we will use BigQuery, but the approach remains the same with other databases
-- You must already have a Holistics API Token. If you are unsure how, please refer to [this document](/api#section/Authentication). 
+- You must already have a Holistics API Token. If you are unsure how, please refer to the [Getting Started guide](/api/v2/getting-started). 
 
 ## Outcome
 
@@ -60,7 +60,7 @@ To use sensitive data like credentials in a workflow, the recommended way is to 
 Below is the list of credentials required for this workflow: 
 
 - Your data-warehouse credentials.
-- Holistics API Token. This is used to authenticate your requests to Holistics. Read more about them [here](/api#section/Introduction).
+- Holistics API Token. This is used to authenticate your requests to Holistics. Read more about them in the [Getting Started guide](/api/v2/getting-started).
 
 ![GitHub Action Secret](https://cdn.holistics.io/product/modeling-github-action-secret-20240920-295.png)
 

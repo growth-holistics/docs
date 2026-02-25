@@ -183,7 +183,7 @@ Currently, we support the following operators:
 
 If you generate filtered dashboards URLs programmatically, you can also use our API endpoint. The resulting URL will contain a single `_fstate` value, this parameter stores information about the applied controls and filters.
 
-For detailed information, refer to the API documentation: [Build a Dashboard URL with preset filter states](/api#tag/Dashboards/operation/Dashboards_BuildUrl)
+For detailed information, refer to the API documentation: [Build a Dashboard URL with preset filter states](/api/v2/reference/dashboards-build-url)
 
 ![](https://cdn.holistics.io/docs/url-control/url_parameter_3.png)
 

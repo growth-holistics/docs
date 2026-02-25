@@ -170,7 +170,7 @@ a.menu__link:hover::before,
 
 /* Green border on active links - positioned to align with parent's gray border */
 /* z-index: 0 to render above parent's gray border */
-.menu__list .menu__list .menu__link--active:not([class*="categoryLink"]):not(.menu__link--sublist)::before,
+.menu__list .menu__list :not(.api-method) > .menu__link--active:not([class*="categoryLink"]):not(.menu__link--sublist)::before,
 .menu__list .menu__list .menu__link--sublist.menu__link--active[aria-current="page"]::before,
 .menu__list .menu__list .menu__link--active[class*="categoryLink"][aria-current="page"]::before {
   z-index: 0;

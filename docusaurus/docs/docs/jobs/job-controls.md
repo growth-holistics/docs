@@ -65,7 +65,7 @@ In the <a href="/docs/settings#how-to-access-administration-settings" target="_b
     * Implicitly keeping the Jobs running makes it hard to control the resources.
     * Thus, if it's really necessary, please advise your users to do these instead:
         * Run Holistics in multiple browser tabs
-        * Use [Dashboard Preload](/api/#tag/Dashboards/operation/Dashboards_SubmitPreload)
+        * Use [Dashboard Preload](/api/v2/reference/dashboards-submit-preload)
         * Use [Scheduled Deliveries](/docs/delivery/external)
 
 ## Disable Dashboard Auto-run
