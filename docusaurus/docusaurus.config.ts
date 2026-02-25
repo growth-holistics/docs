@@ -191,13 +191,6 @@ const config: Config = {
     process.env.NODE_ENV === 'development' && require.resolve('./plugins/dev-redirects'),
     path.resolve(__dirname, 'plugins', 'docusaurus-video-player'),
     [
-      './plugins/docusaurus-markdown-source/index.ts',
-      {
-        include: ['docs'],
-        outputPath: 'md',
-      },
-    ],
-    [
       './plugins/changelog/index.ts',
       {
         blogTitle: 'Release Notes',
