@@ -199,6 +199,12 @@ pre code,
   -o-tab-size: 2;
 }
 
+/* Prevent code from rendering sequences like != or >= into a single combined symbol */
+code {
+  font-variant-ligatures: none !important;
+  font-family: Consolas, monospace;
+}
+
 .admonition-icon {
   margin-right: 0.5em;
 }
