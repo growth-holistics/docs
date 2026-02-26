@@ -174,41 +174,57 @@ Inside `{% map(values) %}`, use `` value.`Metric Name` `` to access specific met
 
 ### Accessing Pivot Total Values
 
-When working with pivot tables, you can access aggregated totals for columns, rows, and the entire dataset.
+When working with pivot tables, you can access aggregated totals at three levels: per column, per row, and for the entire dataset (grand total). These are useful for rendering summary rows or footer totals in your template.
 
 **Column Totals**
 
-Access the total values for each column using `col_totals`:
+Use `col_totals` to access the total values for each pivot column. You specify the column value first, then the metric name:
 
 ```aml
-{{ col_totals.`Total Revenue` }}
-{{ col_totals.`Average Order Value` }}
+// All column totals
+{{ col_totals }}
+
+// Total for a specific column
+{{ col_totals.`cancelled`.`Revenue` }}
 ```
 
 You can also iterate through all column totals:
 
 ```html
 {% map(col_totals) %}
-  <p>{{ value.`Total Revenue` }}</p>
+  <td>{{ value.`Revenue` }}</td>
 {% end %}
 ```
 
 Note: `col_totals` is a key-value object, not an array, so you must use ``{{ value.`Field Name` }}`` inside the map.
 
-**Row Totals** *(Coming Soon)*
+**Row Totals**
 
-Access the total values for each row:
+Access the total across all columns for a specific row using `row_total` on that row:
 
 ```aml
-{{ row_totals[0].`Total Revenue` }}
+{{ rows.0.`row_total`.`Revenue` }}
 ```
 
-**Grand Totals** *(Coming Soon)*
+Inside a `map(rows)` loop, you can access the row total directly:
+
+```html
+{% map(rows) %}
+  <tr>
+    {% map(values) %}
+      <td>{{ value.`Revenue` }}</td>
+    {% end %}
+    <td><strong>{{ `row_total`.`Revenue` }}</strong></td>
+  </tr>
+{% end %}
+```
+
+**Grand Totals**
 
 Access the grand total for the entire dataset:
 
 ```aml
-{{ grand_totals.`Total Revenue` }}
+{{ grand_totals.`Revenue` }}
 ```
 
 ## Interactive Elements
