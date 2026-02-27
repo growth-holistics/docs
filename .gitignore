@@ -33,3 +33,7 @@ temp_docs/
 *.local.md
 .claude/settings.local.json
 .yarn/
+
+.playwright-mcp/
+
+holistics/
