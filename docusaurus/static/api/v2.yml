@@ -8,7 +8,7 @@ info:
 
 
     For setup instructions, see the [Getting Started
-    guide](https://docs.holistics.io/api/v2/getting-started).
+    guide](/api/v2/getting-started).
   contact:
     name: Holistics Support
     email: support@holistics.io
@@ -575,8 +575,8 @@ components:
               nullable: true
               description: >-
                 Email subject. In default, source title will be used if title is
-                not available. Dynamic title:
-                https://docs.holistics.io/docs/delivery/email-schedules/#dynamic-variables.
+                not available. Dynamic title: [Dynamic
+                Variables](/docs/delivery/email-schedules/#dynamic-variables).
             recipients:
               type: array
               items:
@@ -1736,7 +1736,7 @@ components:
                 The ID of another existing Pending/Starting/Running job.
 
                 For more information, see [Job
-                duplication](https://docs.holistics.io/docs/api/jobs#job-duplication).
+                duplication](/docs/api/jobs#job-duplication).
 
 
                 Note: Only available for Jobs with status `already_existed`.
@@ -2118,8 +2118,8 @@ components:
               type: string
               description: >-
                 Email subject. In default, source title will be used if title is
-                not available. Dynamic title:
-                https://docs.holistics.io/docs/delivery/email-schedules/#dynamic-variables.
+                not available. Dynamic title: [Dynamic
+                Variables](/docs/delivery/email-schedules/#dynamic-variables).
             recipients:
               type: array
               items:
@@ -4075,8 +4075,7 @@ paths:
         conditions, or default filter conditions if not submitted) and storing
         the widgets' results into Holistics cache.
 
-        Read more about Data Caching at
-        https://docs.holistics.io/docs/data-caching.
+        Read more about [Data Caching](/docs/data-caching).
       tags:
         - Dashboards
       requestBody:
@@ -4290,8 +4289,8 @@ paths:
       summary: Export a Dashboard Widget
       description: >-
         See more details on how to export a widget at [Get
-        Data](https://docs.holistics.io/api/v2/get-data). When the Job is
-        finished, you can download the exported file using the [download export
+        Data](/api/v2/get-data). When the Job is finished, you can download the
+        exported file using the [download export
         API](/api/v2/reference/exports-download).
       tags:
         - Dashboard Widgets
@@ -4746,16 +4745,16 @@ paths:
         *This feature is currently in Beta.*
 
 
-        Bust (invalidate) all exploration/report
-        [cache](https://docs.holistics.io/docs/data-caching) of the specified
-        Data Source. After a successful busting, all explorations/reports
-        running on the specified Data Source will return fresh data.
+        Bust (invalidate) all exploration/report [cache](/docs/data-caching) of
+        the specified Data Source. After a successful busting, all
+        explorations/reports running on the specified Data Source will return
+        fresh data.
 
 
         Please note that this does not bust or trigger the Data Source's [Model
-        Storages](https://docs.holistics.io/docs/storage-settings). Hence, even
-        after calling this API, the explorations/reports can only be as fresh as
-        the data persisted in the Model Storages.
+        Storages](/docs/storage-settings). Hence, even after calling this API,
+        the explorations/reports can only be as fresh as the data persisted in
+        the Model Storages.
       tags:
         - Data Sources
       responses:
@@ -5140,7 +5139,7 @@ paths:
                     enable_export_data:
                       description: >-
                         [(Enterprise feature) Allow/disallow exporting
-                        data](https://docs.holistics.io/docs/user-management#enterprise-feature-allowdisallow-exporting-data).
+                        data](/docs/user-management#enterprise-feature-allowdisallow-exporting-data).
                       type: boolean
                     group_ids:
                       description: List of new Group ids that the User will be assigned to.
@@ -5213,7 +5212,7 @@ paths:
                 enable_export_data:
                   description: >-
                     [(Enterprise feature) Allow/disallow exporting
-                    data](https://docs.holistics.io/docs/user-management#enterprise-feature-allowdisallow-exporting-data).
+                    data](/docs/user-management#enterprise-feature-allowdisallow-exporting-data).
                   type: boolean
                 group_ids:
                   description: List of Group ids that the Users will be assigned to.
@@ -5345,9 +5344,8 @@ paths:
       operationId: UserAttributes_List
       summary: List User Attributes
       description: >-
-        List [User Attributes](https://docs.holistics.io/docs/user-attributes)
-        including [System
-        Attributes](https://docs.holistics.io/docs/user-attributes#system-user-attributes)
+        List [User Attributes](/docs/user-attributes) including [System
+        Attributes](/docs/user-attributes#system-user-attributes)
       tags:
         - User Attributes
       parameters:
