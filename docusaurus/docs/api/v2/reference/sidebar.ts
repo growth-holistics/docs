@@ -3,6 +3,10 @@ import type { SidebarsConfig } from "@docusaurus/plugin-content-docs";
 const sidebar: SidebarsConfig = {
   apisidebar: [
     {
+      type: "doc",
+      id: "api/v2/reference/holistics-api",
+    },
+    {
       type: "category",
       label: "Jobs",
       link: {
@@ -154,15 +158,15 @@ const sidebar: SidebarsConfig = {
       items: [
         {
           type: "doc",
-          id: "api/v2/reference/data-schedules-create",
-          label: "Create a Data Schedule",
-          className: "api-method post",
-        },
-        {
-          type: "doc",
           id: "api/v2/reference/data-schedules-list",
           label: "List Data Schedules",
           className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/v2/reference/data-schedules-create",
+          label: "Create a Data Schedule",
+          className: "api-method post",
         },
         {
           type: "doc",
@@ -206,15 +210,15 @@ const sidebar: SidebarsConfig = {
       items: [
         {
           type: "doc",
-          id: "api/v2/reference/data-alerts-create",
-          label: "Create a Data Alert",
-          className: "api-method post",
-        },
-        {
-          type: "doc",
           id: "api/v2/reference/data-alerts-list",
           label: "List Data Alerts",
           className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/v2/reference/data-alerts-create",
+          label: "Create a Data Alert",
+          className: "api-method post",
         },
         {
           type: "doc",
@@ -327,7 +331,7 @@ const sidebar: SidebarsConfig = {
         {
           type: "doc",
           id: "api/v2/reference/users-revoke-authentication-token",
-          label: "Revoke User API key.",
+          label: "Revoke User API Key",
           className: "api-method post",
         },
         {
@@ -354,15 +358,15 @@ const sidebar: SidebarsConfig = {
       items: [
         {
           type: "doc",
-          id: "api/v2/reference/groups-create",
-          label: "Create a Group",
-          className: "api-method post",
-        },
-        {
-          type: "doc",
           id: "api/v2/reference/groups-list",
           label: "List Groups",
           className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/v2/reference/groups-create",
+          label: "Create a Group",
+          className: "api-method post",
         },
         {
           type: "doc",
@@ -517,7 +521,7 @@ const sidebar: SidebarsConfig = {
         {
           type: "doc",
           id: "api/v2/reference/data-sets-delete",
-          label: "Delete a Data Set.",
+          label: "Delete a Data Set",
           className: "api-method delete",
         },
       ],
@@ -552,15 +556,15 @@ const sidebar: SidebarsConfig = {
       items: [
         {
           type: "doc",
-          id: "api/v2/reference/user-attributes-create",
-          label: "Create a User Attribute",
-          className: "api-method post",
-        },
-        {
-          type: "doc",
           id: "api/v2/reference/user-attributes-list",
           label: "List User Attributes",
           className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/v2/reference/user-attributes-create",
+          label: "Create a User Attribute",
+          className: "api-method post",
         },
         {
           type: "doc",
@@ -600,15 +604,15 @@ const sidebar: SidebarsConfig = {
       items: [
         {
           type: "doc",
-          id: "api/v2/reference/shareable-links-create",
-          label: "Create a Shareable Link",
-          className: "api-method post",
-        },
-        {
-          type: "doc",
           id: "api/v2/reference/shareable-links-list",
           label: "List Shareable Links",
           className: "api-method get",
+        },
+        {
+          type: "doc",
+          id: "api/v2/reference/shareable-links-create",
+          label: "Create a Shareable Link",
+          className: "api-method post",
         },
         {
           type: "doc",
