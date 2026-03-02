@@ -1,11 +1,11 @@
 ---
-title: "Compare Metrics Across Multiple Time Periods"
+title: "Compare metrics across multiple time periods"
 description: "Build a pivot report to compare key business metrics (like GMV, AOV, and Total Orders) across multiple time windows like Week, MTD, and YTD."
 sidebar_label: "Metric Time Comparison"
 slug: "/as-code/guides/aql-metric-time-comparison"
 ---
 
-:::tip Knowledge Checkpoint
+:::tip Knowledge checkpoint
 A grasp of these concepts will help you understand this documentation better:
 
 - [Logical Functions (case)](/as-code/reference/logical-functions)
@@ -28,7 +28,7 @@ This pattern works for any type of metric, whether it's a monetary sum like GMV,
 
 In this guide, we will walk you through how to build this kind of report in Holistics by combining a standalone query model, conditional metrics, and a [Pivot Table](/docs/charts/pivot-table).
 
-## High-level Flow
+## High-level flow
 
 Here is how the pieces fit together:
 
@@ -298,7 +298,7 @@ Dataset ecommerce {
 As you can see, the `case()` structure is identical across all metrics, only the base metric reference and `format` change. This makes it easy to add new metrics to your scorecard: just duplicate the pattern and swap the base metric.
 :::
 
-### Step 4: Build the Pivot Table
+### Step 4: Build the pivot table
 
 With the model and metrics in place, create an exploration and set up the visualization:
 
@@ -310,7 +310,7 @@ With the model and metrics in place, create an exploration and set up the visual
 <img src="https://media.holistics.io/67662f2c-explore-ui-metric-time-compare.png" alt="explore-ui-metric-time-compare.png" />
 
 
-## Customization Ideas
+## Customization ideas
 
 This pattern is flexible. Here are some ways you can adapt it:
 
