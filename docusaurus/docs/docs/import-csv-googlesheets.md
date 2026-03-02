@@ -88,6 +88,8 @@ ProjectSettings project_settings {
 }
 ```
 
+<img alt="The schema will be the default option in the Schema Selection dropdown" title="schema-selection-ui" src="https://media.holistics.io/b94c7418-default-import-schema-ui.png"/>
+
 Notes:
 - This setting only specifies the default option. You can still change the schema when importing.
 - This setting is global for all data sources.
