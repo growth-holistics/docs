@@ -257,6 +257,7 @@ Dataset ecommerce {
   metric aov_time_compare: time_compare('aov', 'AOV', '[$]#,###0')
   metric total_orders_time_compare: time_compare('total_orders', 'Total Orders', '#,###')
   metric total_delivered_orders_time_compare: time_compare('total_delivered_orders', 'Total Delivered Orders', '#,###')
+  metric total_cancelled_orders_time_compare: time_compare('total_cancelled_orders', 'Total Cancelled Orders', '#,###')
   metric cancelled_order_ratio_time_compare: time_compare('cancelled_order_ratio', 'Cancelled Order Ratio', '#,###0.00%')
 }
 ```
