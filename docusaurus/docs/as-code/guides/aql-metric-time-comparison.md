@@ -212,7 +212,7 @@ As you add more metrics, this **copy-paste pattern quickly becomes hard to maint
 
 #### Reduce repetition with AML Func
 
-Instead of duplicating this block for every metric, we can use an [AML Function](/as-code/aml/func) with [string interpolation](/as-code/aml/string-interpolation) to extract the pattern into a reusable function. Instead of copy-pasting this block for every metric, we can use an [AML Function](/as-code/aml/func) with [string interpolation](/as-code/aml/string-interpolation) to extract the pattern into a reusable function.
+Instead of duplicating this block for every metric, we can use an [AML Function](/as-code/aml/func) with [string interpolation](/as-code/aml/string-interpolation) to extract the pattern into a reusable function.
 
 Define the function in a separate file (or at the top of your dataset file):
 
