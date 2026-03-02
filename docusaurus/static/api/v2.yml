@@ -6515,7 +6515,14 @@ tags:
       certain conditions
   - name: Exports
   - name: Data Modeling
-    description: Data modeling APIs for working with models and datasets.
+    description: >-
+      ## DataModelingCondition
+
+      Condition that can be applied on the Data Modeling layer to filter your
+      data. See the examples in the Example panel.
+
+      <SchemaDefinition schemaRef="#/components/schemas/_DataModelingCondition"
+      />
   - name: Dependencies
     description: >-
       ## Downstream dependencies
