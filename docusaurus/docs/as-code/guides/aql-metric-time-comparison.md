@@ -13,6 +13,8 @@ A grasp of these concepts will help you understand this documentation better:
 - [relative_period](/as-code/reference/relative_period)
 - [Natural Time Expressions](/docs/datetimes/relative-dates)
 - [Query Model](/docs/query-models)
+- [AML Function](/as-code/aml/func)
+- [String Interpolation](/as-code/aml/string-interpolation)
 :::
 
 ## Introduction
@@ -157,9 +159,7 @@ Here is what each branch does:
 | `4. YTD` | `@(this year to today)` | Start of current year through today |
 | `5. YTD LY` | `relative_period` + `@(this year to today)` | Same year-to-date window, shifted 1 year back |
 
-#### GMV (sum-based monetary metric)
-
-Let's start with GMV. This is the most straightforward example. We take the base `gmv` metric and wrap it with the time-period `case()` logic:
+Here are two examples (`GMV` and `Total Orders`), showing how the pattern works:
 
 ```aml title="ecommerce.dataset.aml"
 Dataset ecommerce {
@@ -183,120 +183,85 @@ Dataset ecommerce {
       format: "[$]#,###0"
   }
 
+  metric total_orders_time_compare {
+      label: 'Total Orders (time compare)'
+      type: 'number'
+      definition: @aql case(
+          when: time_type.time_type == "1. Week"
+          , then: total_orders | where(date_dim.date_key match @(this week))
+          , when: time_type.time_type == "2. MTD"
+          , then: total_orders | where(date_dim.date_key match @(this month to today))
+          , when: time_type.time_type == "3. MTD LY"
+          , then: total_orders | relative_period(date_dim.date_key, interval(-1 year)) | where(date_dim.date_key match @(this month to today))
+          , when: time_type.time_type == "4. YTD"
+          , then: total_orders | where(date_dim.date_key match @(this year to today))
+          , when: time_type.time_type == "5. YTD LY"
+          , then: total_orders | relative_period(date_dim.date_key, interval(-1 year)) | where(date_dim.date_key match @(this year to today))
+      ) ;;
+      format: "#,###"
+  }
+
+  // ... same pattern for nmv, aov, total_delivered_orders, cancelled_order_ratio, etc.
+
 }
 ```
 
-Notice the pattern for "last year" branches: we apply `relative_period(date_dim.date_key, interval(-1 year))` first to shift the time window, then `where()` to filter the date range.
+Notice how the two metrics are nearly identical, only the base metric name (`gmv` vs `total_orders`), the label, and the format differ. The `case()` structure and the `relative_period()` / `where()` logic are exactly the same. For "last year" branches, we apply `relative_period(date_dim.date_key, interval(-1 year))` first to shift the time window, then `where()` to filter the date range.
 
-#### More metric examples
+As you add more metrics, this **copy-paste pattern quickly becomes hard to maintain**.
 
-The same pattern applies to every other metric. Just swap the base metric reference — whether it's a count, a ratio, or a derived metric:
+#### Reduce repetition with AML Func
+
+Instead of duplicating this block for every metric, we can use an [AML Function](/as-code/aml/func) with [string interpolation](/as-code/aml/string-interpolation) to extract the pattern into a reusable function. Instead of copy-pasting this block for every metric, we can use an [AML Function](/as-code/aml/func) with [string interpolation](/as-code/aml/string-interpolation) to extract the pattern into a reusable function.
+
+Define the function in a separate file (or at the top of your dataset file):
+
+```aml title="time_compare_func.aml"
+Func time_compare(metric_name: String, metric_label: String, format: String) {
+  Metric {
+    label: '${metric_label} (time compare)'
+    type: 'number'
+    definition: @aql case(
+        when: time_type.time_type == "1. Week"
+        , then: ${metric_name} | where(date_dim.date_key match @(this week))
+        , when: time_type.time_type == "2. MTD"
+        , then: ${metric_name} | where(date_dim.date_key match @(this month to today))
+        , when: time_type.time_type == "3. MTD LY"
+        , then: ${metric_name} | relative_period(date_dim.date_key, interval(-1 year)) | where(date_dim.date_key match @(this month to today))
+        , when: time_type.time_type == "4. YTD"
+        , then: ${metric_name} | where(date_dim.date_key match @(this year to today))
+        , when: time_type.time_type == "5. YTD LY"
+        , then: ${metric_name} | relative_period(date_dim.date_key, interval(-1 year)) | where(date_dim.date_key match @(this year to today))
+      )  ;;
+    format: format
+  }
+}
+```
+
+The function takes three parameters:
+- `metric_name`: the name of the base metric to wrap (e.g., `'gmv'`, `'total_orders'`)
+- `metric_label`: the display label (e.g., `'GMV'`, `'Total Orders'`)
+- `format`: the number format string
+
+Inside the function, `${metric_name}` and `${metric_label}` are injected into the metric definition via [string interpolation](/as-code/aml/string-interpolation).
+
+Now each metric declaration becomes a single line:
 
 ```aml title="ecommerce.dataset.aml"
 Dataset ecommerce {
   ...
 
-  // NMV — net merchandise value (sum-based, with a pre-filter on order status)
-  metric nmv_time_compare {
-    label: 'NMV (time compare)'
-    type: 'number'
-    definition: @aql case(
-      when: time_type.time_type == "1. Week"
-      , then: nmv | where(date_dim.date_key match @(this week))
-      , when: time_type.time_type == "2. MTD"
-      , then: nmv | where(date_dim.date_key match @(this month to today))
-      , when: time_type.time_type == "3. MTD LY"
-      , then: nmv | relative_period(date_dim.date_key, interval(-1 year)) | where(date_dim.date_key match @(this month to today))
-      , when: time_type.time_type == "4. YTD"
-      , then: nmv | where(date_dim.date_key match @(this year to today))
-      , when: time_type.time_type == "5. YTD LY"
-      , then: nmv | relative_period(date_dim.date_key, interval(-1 year)) | where(date_dim.date_key match @(this year to today))
-    ) ;;
-    format: "[$]#,###0"
-  }
-
-  // AOV — average order value (ratio metric: gmv / total_orders)
-  metric aov_time_compare {
-    label: 'AOV (time compare)'
-    type: 'number'
-    definition: @aql case(
-      when: time_type.time_type == "1. Week"
-      , then: aov | where(date_dim.date_key match @(this week))
-      , when: time_type.time_type == "2. MTD"
-      , then: aov | where(date_dim.date_key match @(this month to today))
-      , when: time_type.time_type == "3. MTD LY"
-      , then: aov | relative_period(date_dim.date_key, interval(-1 year)) | where(date_dim.date_key match @(this month to today))
-      , when: time_type.time_type == "4. YTD"
-      , then: aov | where(date_dim.date_key match @(this year to today))
-      , when: time_type.time_type == "5. YTD LY"
-      , then: aov | relative_period(date_dim.date_key, interval(-1 year)) | where(date_dim.date_key match @(this year to today))
-    ) ;;
-    format: "[$]#,###0"
-  }
-
-  // Total Orders — count metric
-  metric total_orders_time_compare {
-    label: 'Total Orders (time compare)'
-    type: 'number'
-    definition: @aql case(
-      when: time_type.time_type == "1. Week"
-      , then: total_orders | where(date_dim.date_key match @(this week))
-      , when: time_type.time_type == "2. MTD"
-      , then: total_orders | where(date_dim.date_key match @(this month to today))
-      , when: time_type.time_type == "3. MTD LY"
-      , then: total_orders | relative_period(date_dim.date_key, interval(-1 year)) | where(date_dim.date_key match @(this month to today))
-      , when: time_type.time_type == "4. YTD"
-      , then: total_orders | where(date_dim.date_key match @(this year to today))
-      , when: time_type.time_type == "5. YTD LY"
-      , then: total_orders | relative_period(date_dim.date_key, interval(-1 year)) | where(date_dim.date_key match @(this year to today))
-    ) ;;
-    format: "#,###"
-  }
-
-  // Total Delivered Orders — count metric with a pre-filter
-  metric total_delivered_orders_time_compare {
-    label: 'Total Delivered Orders (time compare)'
-    type: 'number'
-    definition: @aql case(
-      when: time_type.time_type == "1. Week"
-      , then: total_delivered_orders | where(date_dim.date_key match @(this week))
-      , when: time_type.time_type == "2. MTD"
-      , then: total_delivered_orders | where(date_dim.date_key match @(this month to today))
-      , when: time_type.time_type == "3. MTD LY"
-      , then: total_delivered_orders | relative_period(date_dim.date_key, interval(-1 year)) | where(date_dim.date_key match @(this month to today))
-      , when: time_type.time_type == "4. YTD"
-      , then: total_delivered_orders | where(date_dim.date_key match @(this year to today))
-      , when: time_type.time_type == "5. YTD LY"
-      , then: total_delivered_orders | relative_period(date_dim.date_key, interval(-1 year)) | where(date_dim.date_key match @(this year to today))
-    ) ;;
-    format: "#,###"
-  }
-
-  // Cancelled Order Ratio — percentage metric
-  metric cancelled_order_ratio_time_compare {
-    label: 'Cancelled Order Ratio (time compare)'
-    type: 'number'
-    definition: @aql case(
-      when: time_type.time_type == "1. Week"
-      , then: cancelled_order_ratio | where(date_dim.date_key match @(this week))
-      , when: time_type.time_type == "2. MTD"
-      , then: cancelled_order_ratio | where(date_dim.date_key match @(this month to today))
-      , when: time_type.time_type == "3. MTD LY"
-      , then: cancelled_order_ratio | relative_period(date_dim.date_key, interval(-1 year)) | where(date_dim.date_key match @(this month to today))
-      , when: time_type.time_type == "4. YTD"
-      , then: cancelled_order_ratio | where(date_dim.date_key match @(this year to today))
-      , when: time_type.time_type == "5. YTD LY"
-      , then: cancelled_order_ratio | relative_period(date_dim.date_key, interval(-1 year)) | where(date_dim.date_key match @(this year to today))
-    ) ;;
-    format: "#,###0.00%"
-  }
-
+  // time comparison metrics
+  metric gmv_time_compare: time_compare('gmv', 'GMV', '[$]#,###0')
+  metric nmv_time_compare: time_compare('nmv', 'NMV', '[$]#,###0')
+  metric aov_time_compare: time_compare('aov', 'AOV', '[$]#,###0')
+  metric total_orders_time_compare: time_compare('total_orders', 'Total Orders', '#,###')
+  metric total_delivered_orders_time_compare: time_compare('total_delivered_orders', 'Total Delivered Orders', '#,###')
+  metric cancelled_order_ratio_time_compare: time_compare('cancelled_order_ratio', 'Cancelled Order Ratio', '#,###0.00%')
 }
 ```
 
-:::tip
-As you can see, the `case()` structure is identical across all metrics, only the base metric reference and `format` change. This makes it easy to add new metrics to your scorecard: just duplicate the pattern and swap the base metric.
-:::
+Adding a new metric to the scorecard is now a one-liner, no more copy-pasting 15 lines of `case()` logic.
 
 ### Step 4: Build the pivot table
 
