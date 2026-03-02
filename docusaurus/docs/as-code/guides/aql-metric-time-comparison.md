@@ -1,6 +1,8 @@
 ---
 title: "Compare Metrics Across Multiple Time Periods"
-description: "Build a pivot report showing metrics like GMV, AOV, Total Orders, and Cancelled Order Ratio across Week, MTD, YTD, and their last-year comparisons — all in one table."
+description: "Build a pivot report to compare key business metrics (like GMV, AOV, and Total Orders) across multiple time windows like Week, MTD, and YTD."
+sidebar_label: "Metric Time Comparison"
+slug: "/as-code/guides/aql-metric-time-comparison"
 ---
 
 :::tip Knowledge Checkpoint
