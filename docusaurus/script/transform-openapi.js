@@ -5,7 +5,7 @@
  * Redoc format:  #tag/Jobs/operation/Jobs_Get
  * Docusaurus:    /api/v2/reference/jobs-get
  *
- * Usage: node scripts/transform-openapi.js <input.yml> <output.yml>
+ * Usage: node script/transform-openapi.js <input.yml> <output.yml>
  */
 
 const fs = require('fs');

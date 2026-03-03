@@ -71,7 +71,6 @@ Make sure you run `yarn build` to test the changes. This makes sure internal lin
 See [OPENAPI.MD](./OPENAPI.md)
 
 
-
 ## How to setup redirects for docs
 
 Add your redirects in [the redirect file](docusaurus/redirects.yml). You can use `yarn build` and then `yarn serve` to test if the redirect works before deploying it.
