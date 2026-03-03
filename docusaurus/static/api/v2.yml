@@ -6203,7 +6203,49 @@ paths:
           $ref: '#/components/responses/AsyncResult'
         '403':
           $ref: '#/components/responses/PermissionDeniedError'
-  /tags/submit_remove_object_tags: {}
+  /tags/submit_remove_object_tags:
+    post:
+      operationId: TaggingSystem_SubmitRemoveObjectTags
+      summary: Remove tags from an object
+      tags:
+        - Tagging System
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                object_params:
+                  type: object
+                  properties:
+                    uname:
+                      type: string
+                    type:
+                      type: string
+                      enum:
+                        - dataset
+                        - dashboard
+                tags:
+                  type: array
+                  items:
+                    type: string
+                  description: >-
+                    List of tags to remove from the object. Pass in an empty
+                    array to remove all tags.
+                project_id:
+                  type: number
+                  nullable: true
+                  description: >-
+                    AML Project Id. If not provided, default to user's first
+                    project.
+              required:
+                - object_params
+                - tags
+      responses:
+        '200':
+          $ref: '#/components/responses/AsyncResult'
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
   /tags/recommend_archivable_objects:
     get:
       operationId: TaggingSystem_RecommendArchivableObjects
@@ -6266,48 +6308,6 @@ paths:
           $ref: '#/components/responses/PermissionDeniedError'
         '404':
           $ref: '#/components/responses/NotFoundError'
-    post:
-      operationId: TaggingSystem_SubmitRemoveObjectTags
-      summary: Remove tags from an object
-      tags:
-        - Tagging System
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                object_params:
-                  type: object
-                  properties:
-                    uname:
-                      type: string
-                    type:
-                      type: string
-                      enum:
-                        - dataset
-                        - dashboard
-                tags:
-                  type: array
-                  items:
-                    type: string
-                  description: >-
-                    List of tags to remove from the object. Pass in an empty
-                    array to remove all tags.
-                project_id:
-                  type: number
-                  nullable: true
-                  description: >-
-                    AML Project Id. If not provided, default to user's first
-                    project.
-              required:
-                - object_params
-                - tags
-      responses:
-        '200':
-          $ref: '#/components/responses/AsyncResult'
-        '403':
-          $ref: '#/components/responses/PermissionDeniedError'
   /git_webhooks/github_event:
     post:
       operationId: GitWebhooks_GithubEvent

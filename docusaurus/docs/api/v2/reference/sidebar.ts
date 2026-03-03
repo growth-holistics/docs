@@ -454,6 +454,12 @@ const sidebar: SidebarsConfig = {
           label: "Remove tags from an object",
           className: "api-method post",
         },
+        {
+          type: "doc",
+          id: "api/v2/reference/tagging-system-recommend-archivable-objects",
+          label: "Get all AML objects that are recommended to be archived",
+          className: "api-method get",
+        },
       ],
     },
     {
