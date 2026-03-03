@@ -1564,6 +1564,10 @@ redirects:
   - src: /docs/semantic-api/query-data
     dst: /api/v2/query-data
 
+  # Mar 2026: Rename CSV/Google Sheets Import release note slug
+  - src: /release-notes/2025-12-csv-google-sheets-import
+    dst: /release-notes/2025-12-10-csv-google-sheets-import
+
   # Mar 2026: Rename metric time comparison guide
   - src: /as-code/guides/aql-metric-time-comparison
     dst: /as-code/guides/aql-multi-period-kpi-summary
