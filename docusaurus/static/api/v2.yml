@@ -6203,7 +6203,7 @@ paths:
           $ref: '#/components/responses/AsyncResult'
         '403':
           $ref: '#/components/responses/PermissionDeniedError'
-  /tags/submit_remove_object_tags:
+  /tags/submit_remove_object_tags: {}
   /tags/recommend_archivable_objects:
     get:
       operationId: TaggingSystem_RecommendArchivableObjects
