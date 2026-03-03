@@ -86,6 +86,7 @@ components:
         is_archived:
           type: boolean
           description: The schedule is paused because the associated dashboard is archived.
+          readOnly: true
       required:
         - repeat
         - paused
@@ -6245,7 +6246,68 @@ paths:
           $ref: '#/components/responses/AsyncResult'
         '403':
           $ref: '#/components/responses/PermissionDeniedError'
-  /tags/recommend_archived_objects: {}
+  /tags/recommend_archivable_objects:
+    get:
+      operationId: TaggingSystem_RecommendArchivableObjects
+      summary: Get all AML objects that are recommended to be archived
+      tags:
+        - Tagging System
+      description: >-
+        Return a list of AML dashboards and datasets which have not been viewed
+        for more than 30 days
+      responses:
+        '200':
+          description: AML objects that are recommended to be archived.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  archivable_objects:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        title:
+                          type: string
+                        type:
+                          type: string
+                        description:
+                          type: string
+                          nullable: true
+                        tags:
+                          type: array
+                          nullable: true
+                          items:
+                            type: string
+                        uname:
+                          type: string
+                        owner_name:
+                          type: string
+                        project_id:
+                          type: integer
+                        permissions:
+                          type: object
+                          properties:
+                            can_live_update:
+                              type: boolean
+                            can_edit:
+                              type: boolean
+                        last_viewed_at:
+                          type: string
+                          nullable: true
+                        email_schedules_count:
+                          type: integer
+                          nullable: true
+                        data_alerts_count:
+                          type: integer
+                          nullable: true
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
   /git_webhooks/github_event:
     post:
       operationId: GitWebhooks_GithubEvent
