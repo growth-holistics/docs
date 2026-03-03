@@ -1563,3 +1563,7 @@ redirects:
   # Feb 2026: Move Query Data via API to API tutorials section
   - src: /docs/semantic-api/query-data
     dst: /api/v2/query-data
+
+  # Mar 2026: Rename metric time comparison guide
+  - src: /as-code/guides/aql-metric-time-comparison
+    dst: /as-code/guides/aql-multi-period-kpi-summary
