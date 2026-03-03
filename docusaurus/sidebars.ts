@@ -1053,6 +1053,7 @@ const sidebars = {
             { type: "doc", id: "docs/charts/dynamic-content-blocks/gallery/product-cards", label: "Product Cards Grid" },
             { type: "doc", id: "docs/charts/dynamic-content-blocks/gallery/user-profile", label: "User Profile Card" },
             { type: "doc", id: "docs/charts/dynamic-content-blocks/gallery/control-buttons", label: "Control Buttons" },
+            { type: "doc", id: "docs/charts/dynamic-content-blocks/gallery/retention-heatmap", label: "Retention Heatmap" },
           ],
         },
       ]
