@@ -1,8 +1,8 @@
 ---
-title: "Compare metrics across multiple time periods"
-description: "Build a pivot report to compare key business metrics (like GMV, AOV, and Total Orders) across multiple time windows like Week, MTD, and YTD."
-sidebar_label: "Metric Time Comparison"
-slug: "/as-code/guides/aql-metric-time-comparison"
+title: "Build a multi-period KPI summary"
+description: "Build report showing key business metrics (like GMV, AOV, and Total Orders) across time windows like Week, MTD, and YTD — all in one summary table."
+sidebar_label: "Multi-Period KPI Summary"
+slug: "/as-code/guides/aql-multi-period-kpi-summary"
 ---
 
 :::tip Knowledge checkpoint

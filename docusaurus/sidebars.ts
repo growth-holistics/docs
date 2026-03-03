@@ -535,7 +535,7 @@ const sidebars = {
                 "as-code/guides/aql-period-comparison",
                 "as-code/guides/aql-cohort-retention",
                 "as-code/guides/aql-cumulative-metrics",
-                "as-code/guides/aql-metric-time-comparison",
+                "as-code/guides/aql-multi-period-kpi-summary",
                 // "guides/point-in-time-report",
               ]
             },
