@@ -28,14 +28,14 @@ Interactive embedding goes beyond just displaying static dashboards in your app.
 
 ## How to set up interactive features
 
-:::info 
+:::info
 What interactive features are available?
-* [Drill through](#feature-1-drill-through)
-* [Data exploration](#feature-2-data-exploration)
-* [Create and manage dashboards](#feature-3-save-functionality)
+* [Drill through](#drill-through)
+* [Data exploration, view underlying data, and drill down](#data-exploration-view-underlying-data-and-drill-down)
+* [Create and manage dashboards](#save-functionality)
 :::
 
-### Feature 1: Drill through
+### Drill through
 
 Drill through lets users navigate between related dashboards to explore data in more detail.
 
@@ -57,7 +57,7 @@ Add every dashboard in your drill-through chain to the embed portal.
 
 **Why**: Users can only drill through to dashboards that are available in their embed portal
 
-```ts title="your_embed_portal.embed.aml"
+```javascript title="your_embed_portal.embed.aml"
 EmbedPortal ecommerce_portal {
   objects: [
     sales_overview_dashboard,     // Starting point
@@ -77,42 +77,43 @@ EmbedPortal ecommerce_portal {
 1. **Publish** your embed portal in Holistics
 2. **Integrate** it into your application using the embed code
 
-### Feature 2: Data exploration
+### Data exploration, view underlying data, and drill down
 
-Data exploration lets users modify and interact with individual charts and visualizations. For more details, see our [data exploration guide](/docs/data-exploration)
+These three features all share the same setup: include the underlying datasets of the visualizations you want to enable in your embed portal.
+
+```javascript title="your_embed_portal.embed.aml"
+EmbedPortal ecommerce_portal {
+  objects: [
+    sales_dashboard,        // The dashboard users will see
+    sales_dataset,          // Underlying dataset used by the dashboard
+  ],
+}
+```
+
+Once the datasets are included, your users get access to the following features:
+
+#### Data exploration
+
+Data exploration lets users modify and interact with individual charts and visualizations — change visualization types, add or modify filters, group data differently, and adjust time ranges. For more details, see our [data exploration guide](/docs/data-exploration).
 
 <figure class='video-container'>
     <iframe width="560" height="315" src="https://www.youtube.com/embed/P4cWNLTzSUE?si=8d-uMRE9EYVTza3w" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </figure>
 
-#### Step 1: Understand what's needed
+#### View underlying data
 
-For users to explore a chart, they need access to the underlying dataset that powers it.
+View underlying data lets your users click on any data point and instantly see the detailed records behind it. Instead of just seeing a number, they can explore "what makes up this value" at the row level. For more details, see our [view underlying data guide](/docs/interactions/view-underlying-data).
 
-#### Step 2: Add datasets to your embed portal
+<VideoPlayer src="https://media.holistics.io/e8a09846-embed-portal-vud.mp4" />
 
-Include the datasets used by any visualizations in your dashboards you want users to explore.
+#### Drill down & break down
 
-```ts title="your_embed_portal.embed.aml"
-EmbedPortal ecommerce_portal {
-  objects: [
-    sales_dashboard,        // The dashboard users will see
-    sales_dataset,          // The data behind the visualizations in dashboards 
-    customer_dataset        // Another dataset for exploration
-  ],
-}
-```
+Drill down and break down give your users instant analytical depth without leaving the embedded dashboard. They can split any metric by different dimensions (break down) or click a specific data point to filter and break it down further (drill down). For more details, see our [drill down & break down guide](/docs/interactions/drill-down).
 
-#### Step 3: Test the exploration features
-
-Your users will now be able to:
-- Change visualization types (bar chart → line chart)
-- Add or modify filters
-- Group data differently
-- Adjust time ranges
+<VideoPlayer src="https://media.holistics.io/40b6c907-embed-portal-drilldown.mp4" />
 
 
-### Feature 3: Save functionality
+### Save functionality
 
 If you want users to save their custom explorations, they need a workspace to save them to.
 
