@@ -21,29 +21,41 @@ docs/
     └── static/api/v2.yml             # Where spec gets copied
 ```
 
-## Regenerating API docs
+## Commands
 
-Make sure you have the symlink set up.
+All commands should be run from the `docusaurus/` directory.
+
+| Command | Description |
+|---------|-------------|
+| `yarn api-docs:sync` | Sync spec from holistics repo to `static/api/v2.yml`. Requires symlink or `HOLISTICS_REPO` env var. |
+| `yarn api-docs:gen` | Generate MDX files from `static/api/v2.yml`. Can run standalone. |
+| `yarn api-docs:sync-and-gen` | Run both sync and gen (full regeneration). |
+
+### Full regeneration (requires holistics repo)
 
 After changes to the OpenAPI spec in holistics repo:
 
 ```bash
-# 1. Build the spec (in holistics repo)
-(cd holistics && pnpm api-docs:build)
-
-# 2. Transform and copy the built spec to docs repo
-# The transform script converts Redoc hash-based links to Docusaurus paths
-node docusaurus/script/transform-openapi.js \
-  holistics/dist/openapi/current.public.yml \
-  ./docusaurus/static/api/v2.yml
-
-# 3. Regenerate API docs (in docs repo)
 cd docusaurus
-yarn docusaurus clean-api-docs holisticsApi && yarn docusaurus gen-api-docs holisticsApi
+yarn api-docs:sync-and-gen
 
-# 4. Verify build
+# Verify build
 yarn build
 ```
+
+### Regenerate from existing spec (no holistics repo needed)
+
+If you already have an updated `static/api/v2.yml`:
+
+```bash
+cd docusaurus
+yarn api-docs:gen
+
+# Verify build
+yarn build
+```
+
+This is useful in CI/CD pipelines where the spec file is committed directly.
 
 ## Why the transform script?
 

@@ -62,13 +62,16 @@ yarn install
 yarn start
 ```
 
+## OpenAPI / API Reference
+
+Holistics uses OpenAPI to render the `/api` docs.
+
+See [OPENAPI.MD](./OPENAPI.md)
+
+
 ## Running `yarn build` to test the changes
 
 Make sure you run `yarn build` to test the changes. This makes sure internal links are working.
-
-## OpenAPI / API Reference
-
-See [OPENAPI.MD](./OPENAPI.md)
 
 
 ## How to setup redirects for docs
