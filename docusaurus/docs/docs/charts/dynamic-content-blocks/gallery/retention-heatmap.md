@@ -192,20 +192,41 @@ Since `--percentage` comes from a normalized field in your query (`value / max_v
 
 ### Preparing the `Heat Intensity` Field
 
-The `Heat Intensity` field drives the color scale. It should be a value between 0 and 1, where 1 = the maximum in your current data. A common approach:
+The `Heat Intensity` field drives the color scale. It should be a value between 0 and 1, where 1 = the maximum in your current data.
 
-```sql
--- Retention rate normalized to 0-1
-retention_count / cohort_size
+In AML, you can create a calculated measure using `window_max` to normalize against the current maximum:
+
+```aml
+calculation heat_intensity {
+  label: 'Heat Intensity'
+  formula: @aql case(
+    when: window_max(total_users) == 0,
+    then: null,
+    else: (total_users * 1.0) / window_max(total_users)
+  );;
+  calc_type: 'measure'
+  data_type: 'number'
+}
 ```
 
-Or, if you want the intensity relative to the max value in the entire table:
+This divides each cell's value by the maximum value across the entire grid. Since `window_max` recalculates when filters change, the color scale automatically adjusts when users switch time filters or other dashboard filters.
 
-```sql
-(retention_count / cohort_size) / MAX(retention_count / cohort_size) OVER ()
+### Preparing the `Users Cohort Size` Field
+
+To repeat the cohort size for each row, use `dimensionalize` to turn a measure into a row-level dimension:
+
+```aml
+calculation users_cohort_size {
+  label: 'Users Cohort Size'
+  formula: @aql dimensionalize(
+    total_users,
+    ecommerce_users.cohort_month
+  );;
+  calc_type: 'dimension'
+  data_type: 'number'
+  model: ecommerce_users
+}
 ```
-
-This ensures the cell with the highest retention rate always gets the darkest color, and everything else scales proportionally.
 
 ## Customization Tips
 
@@ -228,6 +249,28 @@ The lightness formula `calc(95 - var(--percentage) * 50)` means:
 - **50** = the range of lightness variation
 
 To make the contrast more dramatic, increase the range (e.g., `* 60`). To make it subtler, decrease it (e.g., `* 30`).
+
+### Display retention percentage instead of raw counts
+
+The template displays `Total Users` (raw count) in each cell, but you can also add a retention percentage measure and display that instead. Create a calculated measure using `of_all`:
+
+```aml
+calculation total_users_retention {
+  label: 'Retention Rate'
+  formula: @aql (total_users * 1.0)
+    / (total_users | of_all(ecommerce_orders.month_number, keep_filters: true));;
+  calc_type: 'measure'
+  data_type: 'number'
+}
+```
+
+Then swap the displayed value in the template:
+
+```html
+<td class="percentage-cell" style="--percentage: {{ value.`Heat Intensity`.raw }};">
+  {{ value.`Retention Rate` }}
+</td>
+```
 
 ### Add row/column totals
 
