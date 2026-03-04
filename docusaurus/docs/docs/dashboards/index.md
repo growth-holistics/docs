@@ -122,12 +122,8 @@ However, if you'd like to simplify your workspace and go canvas-only, you can co
 
 **What changes if you request deprecation:**
 
-- Your existing quick dashboards remain accessible — you can view and edit them, but cannot create new ones.
-- You can still add new widgets by opening an existing quick dashboard and creating them directly inside it. The following will *no longer be possible*:
-  - Save a dataset exploration result to an existing quick dashboard
-  - Explore a widget inside a dashboard and save it to an existing quick dashboard
-  - Create a new report (outside of a dashboard) and save it to an existing quick dashboard
-  - Copy or move a widget to an existing quick dashboard
+- Can view, edit, and delete existing quick dashboards
+- Can't create new quick dashboard
 
 #### 4. How to generate a canvas dashboard from a quick dashboard?
 
