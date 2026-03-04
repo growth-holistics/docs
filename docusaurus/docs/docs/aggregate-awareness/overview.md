@@ -6,7 +6,7 @@ slug: "/docs/aggregate-awareness"
 image: "https://cdn.holistics.io/product/performance-aggregate-awareness-thumbnail-20240823-200.png"
 ---
 
-:::info Open Beta
+:::info Info
 [Read the announcement blog post](https://www.holistics.io/blog/aggregate-awareness/).
 :::
 
