@@ -120,7 +120,7 @@ Quick dashboards have already been deprecated for all new accounts created after
 
 However, if you'd like to simplify your workspace and go canvas-only, you can contact us to request to disable quick dashboards on your account at any time.
 
-**What changes if you request deprecation:**
+**Behavior after deprecation:**
 
 - Can view, edit, and delete existing quick dashboards
 - Can't create new quick dashboard
