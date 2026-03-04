@@ -1,5 +1,5 @@
 ---
-title: "[Beta] Controlling Which Dimensions Can Be Used With a Metric"
+title: "[Upcoming] Controlling Which Dimensions Can Be Used With a Metric"
 description: Control how filters and aggregations flow between models in relationships
 ---
 
