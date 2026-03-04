@@ -47,6 +47,7 @@ The **first time** you schedule an export to Google Sheets, you will be prompted
 ## Caveats
 
 - The maximum number of records that are pushed to Google Sheets is 15,000 per execution. This is a limit imposed to prevent timeout and over-exceeding quota on Google Sheets API.
+- Google Sheets has a **50,000 character limit per cell**. If any cell in your data exceeds this limit, the export will fail with an "invalid request" error. Consider truncating long text columns in your query.
 - At the moment, only the underlying data behind the charts/widgets will be exported. No charts or pivot tables will be exported.
 
 ## FAQs
@@ -60,6 +61,21 @@ No. Each schedule will export data from a single chart widget into a single shee
     
     Kindly specify the new limit you would like to have, and kindly note that higher limits might negatively affect the performance and reliability of the exporting. But we can still adjust later if there is any issue.
     
+
+#### My Google Sheets export fails with "Invalid Request" error, what should I do?
+
+This is often caused by a cell value exceeding Google Sheets’ **50,000 character limit per cell**. When any single cell in your exported data contains more than 50,000 characters, the entire export will fail with an “invalid request” error — even if the row count is well under the 15,000 row limit.
+
+To fix this, identify the column with long text values and truncate it in your query. For example:
+
+```sql
+select left(long_text_column, 50000) as long_text_column
+from your_table
+```
+
+Alternatively, you can split the long column into multiple columns or remove it from the export if it’s not essential.
+
+For more details on Google Sheets limits, refer to [Google’s documentation](https://support.google.com/drive/answer/37603).
 
 #### I face a “Google Authentication Permission Error”, what should I do?
 If you encounter any permission issues (For example the `forbidden: the caller does not have permission` error which means you do not have permission to access the Google spreadsheet,  `The API developer key is invalid` error or the OAuth flow fails with a `400 error` stating the request is malformed and shouldn't be retried), please simply open the [**Edit**](#editdeletepauserun-your-schedule) schedule dialog and click **refresh the token.**
