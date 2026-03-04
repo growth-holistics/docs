@@ -7,19 +7,20 @@ description: "Existing Holistics 4.0 tenants can now request to disable quick da
 
 We’re excited to announce the next step in our canvas dashboard transition: **existing Holistics 4.0 tenants can now request to disable quick dashboards** on their account.
 
-## ✨ What’s new
+### ✨ What’s new
 Existing 4.0 tenants can now choose one of two paths:
 - Continue running both dashboard types in parallel, or
 - Request to disable quick dashboards.
 
-### Behavior after deprecation
-- Existing quick dashboards are not affected. Users can still **view, edit, and delete** them.
-- Users **cannot create new quick dashboards**.
+### ⚙️ What happens after deprecation
+If you choose to deprecate the quick dashboard:
+- Your existing quick dashboards remain accessible — you can view, edit, and delete them
+- You cannot create new quick dashboards
 
-## 💡 Why this update
-- **Clear path from day one:** Teams can standardize on canvas dashboards and immediately benefit from version control, flexible layouts, modern visualizations, and upcoming features.
-- **Opt-in deprecation (upcoming):** Organizations can proactively deprecate quick dashboards on their own timeline — with no forced cutoff and no last-minute migration scramble.
-
-## 📋 How to deprecate
+### 📋 How to deprecate
 - **🚀 Phase 2.1 (Live now):** Manual process — contact our support team to disable quick dashboards.
 - **⚒️ Phase 2.2 (Coming soon):** Self-serve process — disable quick dashboards directly from admin settings.
+
+### 💡 Why you should deprecate the quick dashboard
+- For 4.0 accounts created before 10 Feb 2026, having two dashboard types could confuse your end-users.
+- By deprecating the quick dashboard, your organization can go all-in on canvas dashboards with full capabilities and future improvements: version control, flexible layouts, modern visualizations, and more.
