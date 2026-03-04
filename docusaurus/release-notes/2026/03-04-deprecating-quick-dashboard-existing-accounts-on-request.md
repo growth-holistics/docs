@@ -1,11 +1,11 @@
 ---
 slug: 2026-03-04-deprecating-quick-dashboard-existing-accounts-on-request
 date: 2026-03-04
-title: "🚫 [Notice] Deprecating Quick Dashboard for Existing 4.0 Accounts (On Request)"
+title: "🚫 [Notice] Deprecating quick dashboard for existing 4.0 accounts (on request)"
 description: "Existing Holistics 4.0 tenants can now request to disable quick dashboards while keeping access to existing quick dashboards."
 ---
 
-We’re excited to announce the next step in our canvas dashboard transition: **existing Holistics 4.0 tenants can now request to disable quick dashboards** on their account.
+For existing Holistics 4.0 tenants, you can now request to disable quick dashboards, which is the next step in the canvas dashboard transition.
 
 ### ✨ What’s new
 Existing 4.0 tenants can now choose one of two paths:
@@ -18,8 +18,8 @@ If you choose to deprecate the quick dashboard:
 - You cannot create new quick dashboards
 
 ### 📋 How to deprecate
-- **🚀 Phase 2.1 (Live now):** Manual process — contact our support team to disable quick dashboards.
-- **⚒️ Phase 2.2 (Coming soon):** Self-serve process — disable quick dashboards directly from admin settings.
+- Phase 2.1 (Live now): Manual process — contact our support team to disable quick dashboards.
+- Phase 2.2 (Coming soon): Self-serve process — disable quick dashboards directly from admin settings.
 
 ### 💡 Why you should deprecate the quick dashboard
 - For 4.0 accounts created before 10 Feb 2026, having two dashboard types could confuse your end-users.
