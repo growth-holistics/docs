@@ -10,7 +10,10 @@
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "serve": "docusaurus serve",
-    "postinstall": "node script/fix-openapi-theme-null-guard.js"
+    "postinstall": "node script/fix-openapi-theme-null-guard.js",
+    "api-docs:sync": "./script/sync-openapi-spec.sh",
+    "api-docs:gen": "docusaurus clean-api-docs holisticsApi && docusaurus gen-api-docs holisticsApi",
+    "api-docs:sync-and-gen": "yarn api-docs:sync && yarn api-docs:gen"
   },
   "dependencies": {
     "@docusaurus/core": "^3.9.2",

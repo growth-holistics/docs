@@ -98,20 +98,34 @@ yarn build && yarn serve
 
 The API reference at `/api/` is auto-generated from the OpenAPI spec at `static/api/v2.yml` using `docusaurus-plugin-openapi-docs`.
 
-**When the OpenAPI spec changes, regenerate the API docs:**
+**Updating API docs workflow:**
 
-```bash
-cd docusaurus
-eval "$(mise activate bash)"  # Activate mise for Node.js
-corepack enable               # Enable corepack for Yarn 4+
+The OpenAPI spec source lives in the [holistics repo](https://github.com/holistics/holistics) at `openapi/`. When the spec changes:
 
-# Regenerate API docs (overwrites existing)
-yarn docusaurus gen-api-docs holisticsApi
+1. **Build the spec** (in holistics repo):
+   ```bash
+   cd holistics
+   pnpm api-docs:build
+   ```
 
-# Or clean first, then regenerate
-yarn docusaurus clean-api-docs holisticsApi
-yarn docusaurus gen-api-docs holisticsApi
-```
+2. **Copy to docs repo**:
+   ```bash
+   cp holistics/dist/openapi/current.public.yml docs/docusaurus/static/api/v2.yml
+   ```
+
+3. **Regenerate API docs** (in docs repo):
+   ```bash
+   cd docusaurus
+   eval "$(mise activate bash)"  # Activate mise for Node.js
+   corepack enable               # Enable corepack for Yarn 4+
+
+   yarn docusaurus gen-api-docs holisticsApi
+   ```
+
+4. **Verify the build**:
+   ```bash
+   yarn build
+   ```
 
 **Important notes:**
 - Generated files go to `docs/api/v2/reference/`

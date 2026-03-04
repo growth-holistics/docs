@@ -3,19 +3,12 @@ info:
   title: Holistics API
   version: '2.0'
   description: >
-    This is the API V2 endpoint reference. Browse the endpoints below to see
-    request/response schemas and try out API calls.
+    Using these APIs, you can programmatically work with Holistics - retrieve
+    report data, trigger schedules, manage users, and more.
 
 
-    For getting started guides, see:
-
-    - [API Introduction](/api/) - Authentication, data center regions
-
-    - [Tutorials](/api/v2/get-data) - Step-by-step guides
-
-    - [Rate Limiting](/api/v2/rate-limiting) - Request quotas and limits
-
-    - [Error Handling](/api/v2/errors) - HTTP codes and error types
+    For setup instructions, see the [Getting Started
+    guide](/api/v2/getting-started).
   contact:
     name: Holistics Support
     email: support@holistics.io
@@ -101,9 +94,6 @@ components:
       description: >-
         Condition that can be applied on the Data Modeling layer to filter your
         data.
-
-
-        [Examples](#section/DataModelingCondition)
       properties:
         modifier:
           type: string
@@ -585,8 +575,8 @@ components:
               nullable: true
               description: >-
                 Email subject. In default, source title will be used if title is
-                not available. Dynamic title:
-                https://docs.holistics.io/docs/delivery/email-schedules/#dynamic-variables.
+                not available. Dynamic title: [Dynamic
+                Variables](/docs/delivery/email-schedules/#dynamic-variables).
             recipients:
               type: array
               items:
@@ -1212,6 +1202,33 @@ components:
         personal_item:
           $ref: '#/components/schemas/PersonalItem'
           x-holistics-internal: true
+    Viz:
+      type: object
+      properties:
+        dataset_id:
+          type: number
+        viz_setting:
+          $ref: '#/components/schemas/VizSetting'
+      required:
+        - dataset_id
+        - viz_setting
+    VizBlock:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - VizBlock
+        uname:
+          type: string
+        label:
+          nullable: true
+          type: string
+        description:
+          nullable: true
+          type: string
+        viz:
+          $ref: '#/components/schemas/Viz'
     DashboardWidget:
       type: object
       properties:
@@ -1256,38 +1273,14 @@ components:
           $ref: '#/components/schemas/Dashboard'
         query_report:
           $ref: '#/components/schemas/QueryReport'
+        viz_block_definition:
+          x-holistics-internal: true
+          $ref: '#/components/schemas/VizBlock'
       required:
         - id
         - source_id
         - source_type
         - permissions
-    Viz:
-      type: object
-      properties:
-        dataset_id:
-          type: number
-        viz_setting:
-          $ref: '#/components/schemas/VizSetting'
-      required:
-        - dataset_id
-        - viz_setting
-    VizBlock:
-      type: object
-      properties:
-        type:
-          type: string
-          enum:
-            - VizBlock
-        uname:
-          type: string
-        label:
-          nullable: true
-          type: string
-        description:
-          nullable: true
-          type: string
-        viz:
-          $ref: '#/components/schemas/Viz'
     label:
       type: string
     filter_type:
@@ -1742,8 +1735,8 @@ components:
               description: >
                 The ID of another existing Pending/Starting/Running job.
 
-                For more information, see [Jobs
-                API](https://docs.holistics.io/docs/api/jobs).
+                For more information, see [Job
+                duplication](/docs/api/jobs#job-duplication).
 
 
                 Note: Only available for Jobs with status `already_existed`.
@@ -2125,8 +2118,8 @@ components:
               type: string
               description: >-
                 Email subject. In default, source title will be used if title is
-                not available. Dynamic title:
-                https://docs.holistics.io/docs/delivery/email-schedules/#dynamic-variables.
+                not available. Dynamic title: [Dynamic
+                Variables](/docs/delivery/email-schedules/#dynamic-variables).
             recipients:
               type: array
               items:
@@ -3335,6 +3328,61 @@ components:
           nullable: true
       required:
         - answer
+    Conversation:
+      type: object
+      properties:
+        id:
+          type: string
+        tenant_id:
+          type: integer
+        user_id:
+          type: integer
+        created_at:
+          type: string
+        updated_at:
+          type: string
+        title:
+          type: string
+    UserChatLog:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - user
+        message:
+          type: string
+        start_timestamp:
+          type: string
+        end_timestamp:
+          type: string
+        pinned_contexts:
+          type: array
+          items:
+            type: string
+        tenant_id:
+          type: integer
+        user_id:
+          type: integer
+    BotChatLog:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - bot
+        query:
+          type: string
+        answer:
+          type: string
+        start_timestamp:
+          type: string
+        end_timestamp:
+          type: string
+        tenant_id:
+          type: integer
+        user_id:
+          type: integer
     SecretProvider:
       type: string
       enum:
@@ -3412,6 +3460,15 @@ components:
         default: 20
         minimum: 1
         maximum: 100
+    Page:
+      name: page
+      in: query
+      description: >-
+        Page number for offset-based pagination (1-indexed). When provided,
+        cursor-based pagination (before/after) is ignored.
+      schema:
+        type: integer
+        minimum: 1
     SearchTerm:
       name: search_term
       in: query
@@ -3473,10 +3530,10 @@ components:
             $ref: '#/components/schemas/BaseError'
     AsyncResult:
       description: >-
-        Async result.  
+        Async result.
 
         The operation will be executed asynchronously in a Job. You can check
-        Job status using [Jobs APIs](#tag/Jobs). 
+        Job status using [Jobs APIs](/api/v2/reference/jobs). 
       content:
         application/json:
           schema:
@@ -3629,6 +3686,111 @@ components:
             separator: ','
 paths:
   /data_schedules:
+    get:
+      operationId: DataSchedules_List
+      summary: List Data Schedules
+      tags:
+        - Data Schedules
+      parameters:
+        - $ref: '#/components/parameters/Before'
+        - $ref: '#/components/parameters/After'
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/SearchTerm'
+        - name: sort
+          in: query
+          description: Sort order for the records.
+          schema:
+            type: string
+            enum:
+              - id_asc
+              - id_desc
+              - title_asc
+              - title_desc
+              - destination_asc
+              - destination_desc
+              - source_title_asc
+              - source_title_desc
+              - last_run_asc
+              - last_run_desc
+              - org_id_asc
+              - org_id_desc
+              - external_user_id_asc
+              - external_user_id_desc
+            default: id_asc
+        - name: dest_type
+          in: query
+          description: Filter by destination type.
+          schema:
+            type: string
+            enum:
+              - EmailDest
+              - SlackDest
+              - Adls2Dest
+              - SftpDest
+              - EmailSubscriptionDest
+        - name: source_type
+          in: query
+          description: Filter by source type.
+          schema:
+            type: string
+            enum:
+              - QueryReport
+              - Dashboard
+        - name: source_id
+          in: query
+          description: Filter by source id.
+          schema:
+            type: integer
+        - name: creator_roles
+          in: query
+          description: >-
+            Filter schedules by creator roles. Default includes all roles except
+            'embed'. Pass array of roles to filter by specific user roles.
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - admin
+                - growth_admin
+                - analyst
+                - user
+                - public
+                - explorer
+                - embed
+            default:
+              - admin
+              - growth_admin
+              - analyst
+              - user
+              - public
+              - explorer
+      responses:
+        '200':
+          description: List of Data Schedules.
+          content:
+            application/json:
+              schema:
+                type: object
+                allOf:
+                  - type: object
+                    properties:
+                      data_schedules:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/DataSchedule'
+                      total_count:
+                        type: integer
+                        description: >-
+                          Total number of records matching the query (before
+                          pagination).
+                    required:
+                      - data_schedules
+                      - total_count
+                  - $ref: '#/components/schemas/PaginationCursor'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
     post:
       operationId: DataSchedules_Create
       summary: Create a Data Schedule
@@ -3667,71 +3829,6 @@ paths:
           $ref: '#/components/responses/PermissionDeniedError'
         '422':
           $ref: '#/components/responses/InvalidOperationError'
-    get:
-      operationId: DataSchedules_List
-      summary: List Data Schedules
-      tags:
-        - Data Schedules
-      parameters:
-        - $ref: '#/components/parameters/Before'
-        - $ref: '#/components/parameters/After'
-        - $ref: '#/components/parameters/Limit'
-        - $ref: '#/components/parameters/SearchTerm'
-        - name: sort
-          in: query
-          description: Sort order for the records.
-          schema:
-            type: string
-            enum:
-              - id_asc
-              - id_desc
-              - title_asc
-              - title_desc
-              - destination_asc
-              - destination_desc
-            default: id_asc
-        - name: dest_type
-          in: query
-          description: Filter by destination type.
-          schema:
-            type: string
-            enum:
-              - EmailDest
-              - SlackDest
-              - Adls2Dest
-              - SftpDest
-        - name: source_type
-          in: query
-          description: Filter by source type.
-          schema:
-            type: string
-            enum:
-              - QueryReport
-              - Dashboard
-        - name: source_id
-          in: query
-          description: Filter by source id.
-          schema:
-            type: integer
-      responses:
-        '200':
-          description: List of Data Schedules.
-          content:
-            application/json:
-              schema:
-                type: object
-                allOf:
-                  - type: object
-                    properties:
-                      data_schedules:
-                        type: array
-                        items:
-                          $ref: '#/components/schemas/DataSchedule'
-                    required:
-                      - data_schedules
-                  - $ref: '#/components/schemas/PaginationCursor'
-        '401':
-          $ref: '#/components/responses/UnauthorizedError'
   /data_schedules/{id}:
     parameters:
       - $ref: '#/components/parameters/IntResourceId'
@@ -3978,8 +4075,7 @@ paths:
         conditions, or default filter conditions if not submitted) and storing
         the widgets' results into Holistics cache.
 
-        <br />Read more about Data Caching at
-        https://docs.holistics.io/docs/data-caching.
+        Read more about [Data Caching](/docs/data-caching).
       tags:
         - Dashboards
       requestBody:
@@ -4131,7 +4227,7 @@ paths:
           $ref: '#/components/responses/InvalidOperationError'
   /dashboard_widgets/{id}:
     parameters:
-      - $ref: '#/components/parameters/IntResourceId'
+      - $ref: '#/components/parameters/ResourceId'
     get:
       operationId: DashboardWidgets_Get
       summary: Get a Dashboard Widget
@@ -4193,9 +4289,9 @@ paths:
       summary: Export a Dashboard Widget
       description: >-
         See more details on how to export a widget at [Get
-        Data](#section/Get-Reporting-Data-via-API). When the Job is finished,
-        you can download the exported file using the [download export
-        API](#tag/Exports/operation/Exports_Download).
+        Data](/api/v2/get-data). When the Job is finished, you can download the
+        exported file using the [download export
+        API](/api/v2/reference/exports-download).
       tags:
         - Dashboard Widgets
       requestBody:
@@ -4331,18 +4427,14 @@ paths:
       description: >
         Fetch the result data of a Job.
 
-        <br/>
-
-        <br/>
 
         Notes:
 
-        * To check job info and status, use <a
-        href='#tag/Jobs/operation/Jobs_Get'>GET /jobs/{id} </a>.
+        * To check job info and status, use [GET
+        /jobs/{id}](/api/v2/reference/jobs-get).
 
-        * To download the result of an export job, use <a
-        href='#tag/Exports/operation/Exports_Download'>GET
-        /exports/download</a>.
+        * To download the result of an export job, use [GET
+        /exports/download](/api/v2/reference/exports-download).
       x-holistics-internal: false
       tags:
         - Jobs
@@ -4378,39 +4470,6 @@ paths:
         '422':
           $ref: '#/components/responses/ExportJobNotReady'
   /data_alerts:
-    post:
-      operationId: DataAlerts_Create
-      summary: Create a Data Alert
-      tags:
-        - Data Alerts
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                data_alert:
-                  $ref: '#/components/schemas/DataAlert'
-              required:
-                - data_alert
-      responses:
-        '201':
-          description: Data Alert was created successfully.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data_alert:
-                    $ref: '#/components/schemas/DataAlert'
-                required:
-                  - data_alert
-        '400':
-          $ref: '#/components/responses/InvalidParametersError'
-        '403':
-          $ref: '#/components/responses/PermissionDeniedError'
-        '422':
-          $ref: '#/components/responses/InvalidOperationError'
     get:
       operationId: DataAlerts_List
       summary: List Data Alerts
@@ -4463,6 +4522,39 @@ paths:
                   - data_alerts
         '401':
           $ref: '#/components/responses/UnauthorizedError'
+    post:
+      operationId: DataAlerts_Create
+      summary: Create a Data Alert
+      tags:
+        - Data Alerts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data_alert:
+                  $ref: '#/components/schemas/DataAlert'
+              required:
+                - data_alert
+      responses:
+        '201':
+          description: Data Alert was created successfully.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data_alert:
+                    $ref: '#/components/schemas/DataAlert'
+                required:
+                  - data_alert
+        '400':
+          $ref: '#/components/responses/InvalidParametersError'
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
+        '422':
+          $ref: '#/components/responses/InvalidOperationError'
   /data_alerts/{id}:
     parameters:
       - $ref: '#/components/parameters/IntResourceId'
@@ -4649,16 +4741,18 @@ paths:
     post:
       operationId: DataSources_BustExplorationCache
       summary: Bust Exploration Cache (Beta)
-      description: >-
-        <i>This feature is currently in Beta.</i> <br /> <br /> Bust (invalidate)
-        all exploration/report <a
-        href='https://docs.holistics.io/docs/data-caching'
-        target='_blank'>cache</a> of the specified Data Source. After a
-        successful busting, all <b>explorations/reports</b> running on the
-        <b>specified Data Source</b> will return <b>fresh</b> data.<br /> <br />
-        Please note that this does <b>not</b> bust or trigger the Data Source's
-        <a href='https://docs.holistics.io/docs/storage-settings'
-        target='_blank'>Model Storages</a>. Hence, even after calling this API,
+      description: >
+        *This feature is currently in Beta.*
+
+
+        Bust (invalidate) all exploration/report [cache](/docs/data-caching) of
+        the specified Data Source. After a successful busting, all
+        explorations/reports running on the specified Data Source will return
+        fresh data.
+
+
+        Please note that this does not bust or trigger the Data Source's [Model
+        Storages](/docs/storage-settings). Hence, even after calling this API,
         the explorations/reports can only be as fresh as the data persisted in
         the Model Storages.
       tags:
@@ -4777,7 +4871,7 @@ paths:
           $ref: '#/components/responses/RateLimitExceedError'
     delete:
       operationId: DataSets_Delete
-      summary: Delete a Data Set.
+      summary: Delete a Data Set
       description: >-
         We do not support deleting data set created from AML yet, try deleting
         it from Development. Send your request to support@holistics.io if you
@@ -5045,7 +5139,7 @@ paths:
                     enable_export_data:
                       description: >-
                         [(Enterprise feature) Allow/disallow exporting
-                        data](https://docs.holistics.io/docs/user-management#enterprise-feature-allowdisallow-exporting-data).
+                        data](/docs/user-management#enterprise-feature-allowdisallow-exporting-data).
                       type: boolean
                     group_ids:
                       description: List of new Group ids that the User will be assigned to.
@@ -5118,7 +5212,7 @@ paths:
                 enable_export_data:
                   description: >-
                     [(Enterprise feature) Allow/disallow exporting
-                    data](https://docs.holistics.io/docs/user-management#enterprise-feature-allowdisallow-exporting-data).
+                    data](/docs/user-management#enterprise-feature-allowdisallow-exporting-data).
                   type: boolean
                 group_ids:
                   description: List of Group ids that the Users will be assigned to.
@@ -5187,7 +5281,7 @@ paths:
       - $ref: '#/components/parameters/IntResourceId'
     post:
       operationId: Users_RevokeAuthenticationToken
-      summary: Revoke User API key.
+      summary: Revoke User API Key
       description: Admin can revoke all users' tokens. Users can revoke their tokens.
       tags:
         - Users
@@ -5246,6 +5340,38 @@ paths:
         '401':
           $ref: '#/components/responses/UnauthorizedError'
   /user_attributes:
+    get:
+      operationId: UserAttributes_List
+      summary: List User Attributes
+      description: >-
+        List [User Attributes](/docs/user-attributes) including [System
+        Attributes](/docs/user-attributes#system-user-attributes)
+      tags:
+        - User Attributes
+      parameters:
+        - $ref: '#/components/parameters/Before'
+        - $ref: '#/components/parameters/After'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: List of User Attributes.
+          content:
+            application/json:
+              schema:
+                type: object
+                allOf:
+                  - type: object
+                    properties:
+                      user_attributes:
+                        description: List of User Attributes, including System Attributes.
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/UserAttribute'
+                    required:
+                      - user_attributes
+                  - $ref: '#/components/schemas/PaginationCursor'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
     post:
       operationId: UserAttributes_Create
       summary: Create a User Attribute
@@ -5281,39 +5407,6 @@ paths:
           $ref: '#/components/responses/UnauthorizedError'
         '422':
           $ref: '#/components/responses/InvalidParametersError'
-    get:
-      operationId: UserAttributes_List
-      summary: List User Attributes
-      description: >-
-        List [User Attributes](https://docs.holistics.io/docs/user-attributes)
-        including [System
-        Attributes](https://docs.holistics.io/docs/user-attributes#system-user-attributes)
-      tags:
-        - User Attributes
-      parameters:
-        - $ref: '#/components/parameters/Before'
-        - $ref: '#/components/parameters/After'
-        - $ref: '#/components/parameters/Limit'
-      responses:
-        '200':
-          description: List of User Attributes.
-          content:
-            application/json:
-              schema:
-                type: object
-                allOf:
-                  - type: object
-                    properties:
-                      user_attributes:
-                        description: List of User Attributes, including System Attributes.
-                        type: array
-                        items:
-                          $ref: '#/components/schemas/UserAttribute'
-                    required:
-                      - user_attributes
-                  - $ref: '#/components/schemas/PaginationCursor'
-        '401':
-          $ref: '#/components/responses/UnauthorizedError'
   /user_attributes/{id}:
     parameters:
       - $ref: '#/components/parameters/IntResourceId'
@@ -5602,37 +5695,6 @@ paths:
         '422':
           $ref: '#/components/responses/InvalidOperationError'
   /shareable_links:
-    post:
-      operationId: ShareableLinks_Create
-      summary: Create a Shareable Link
-      tags:
-        - Shareable Links
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                shareable_link:
-                  $ref: '#/components/schemas/ShareableLink'
-              required:
-                - shareable_link
-      responses:
-        '201':
-          description: Shareable Link was created successfully.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  shareable_link:
-                    $ref: '#/components/schemas/ShareableLink'
-                required:
-                  - shareable_link
-        '403':
-          $ref: '#/components/responses/PermissionDeniedError'
-        '422':
-          $ref: '#/components/responses/InvalidParametersError'
     get:
       operationId: ShareableLinks_List
       summary: List Shareable Links
@@ -5684,6 +5746,37 @@ paths:
                   - $ref: '#/components/schemas/PaginationCursor'
         '401':
           $ref: '#/components/responses/UnauthorizedError'
+    post:
+      operationId: ShareableLinks_Create
+      summary: Create a Shareable Link
+      tags:
+        - Shareable Links
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                shareable_link:
+                  $ref: '#/components/schemas/ShareableLink'
+              required:
+                - shareable_link
+      responses:
+        '201':
+          description: Shareable Link was created successfully.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  shareable_link:
+                    $ref: '#/components/schemas/ShareableLink'
+                required:
+                  - shareable_link
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
+        '422':
+          $ref: '#/components/responses/InvalidParametersError'
   /shareable_links/{id}:
     parameters:
       - $ref: '#/components/parameters/IntResourceId'
@@ -5755,42 +5848,6 @@ paths:
           description: User doesn't have permission to delete Shareable Link.
           $ref: '#/components/responses/PermissionDeniedError'
   /groups:
-    post:
-      operationId: Groups_Create
-      summary: Create a Group
-      tags:
-        - Groups
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                group:
-                  type: object
-                  properties:
-                    name:
-                      type: string
-                  required:
-                    - name
-              required:
-                - group
-      responses:
-        '201':
-          description: Group was created successfully.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  group:
-                    $ref: '#/components/schemas/Group'
-                required:
-                  - group
-        '403':
-          $ref: '#/components/responses/PermissionDeniedError'
-        '422':
-          $ref: '#/components/responses/InvalidOperationError'
     get:
       operationId: Groups_List
       summary: List Groups
@@ -5888,6 +5945,42 @@ paths:
                   - $ref: '#/components/schemas/PaginationCursor'
         '403':
           $ref: '#/components/responses/PermissionDeniedError'
+    post:
+      operationId: Groups_Create
+      summary: Create a Group
+      tags:
+        - Groups
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                group:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                  required:
+                    - name
+              required:
+                - group
+      responses:
+        '201':
+          description: Group was created successfully.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  group:
+                    $ref: '#/components/schemas/Group'
+                required:
+                  - group
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
+        '422':
+          $ref: '#/components/responses/InvalidOperationError'
   /groups/{id}:
     parameters:
       - $ref: '#/components/parameters/IntResourceId'
@@ -6087,11 +6180,10 @@ paths:
       security: []
       operationId: Embed_ShortenToken
       summary: Create a Shortened embed token
-      description: >-
-        Use this API to <a
-        href='docs/embedded-analytics/faqs#i-received-an-error-414-request-uri-too-large-error'
-        target='_blank'>shorten the embed token</a> if the URL exceeds the
-        browser's size limit.
+      description: >
+        Use this API to [shorten the embed
+        token](/embedded/faqs#i-received-an-error-414-request-uri-too-large-error)
+        if the URL exceeds the browser's size limit.
       tags:
         - Embed
       parameters:
@@ -6133,10 +6225,9 @@ paths:
       tags:
         - Tagging System
       summary: List all production tags
-      description: >-
-        Use this API to list all tags that are available in your <a
-        href='docs/find-organize/tags#create-tags' target='_blank'>production
-        tags.aml file</a>.
+      description: >
+        Use this API to list all tags that are available in your [production
+        tags.aml file](/docs/find-organize/tags#create-tags).
       responses:
         '200':
           description: List of production tags.
@@ -6401,153 +6492,6 @@ paths:
         '422':
           $ref: '#/components/responses/InvalidOperationError'
 tags:
-  - name: Errors
-    description: >
-      |HTTP Code|Description|
-
-      ---|---
-
-      |200 - OK|Everything worked as expected.|
-
-      |400 - Bad Request|The request was unacceptable due to missing request
-      parameter or wrong request structure.|
-
-      |401 - Unauthorized|No valid API key provided.|
-
-      |403 - Forbidden|The API Key owner does not have permission to perform the
-      request.|
-
-      |404 - Not Found|The requested resource does not exist or cannot found.|
-
-      |422 - Unprocessable Entity|Cannot process the request parameter due to
-      semantic errors. See the message for more detail.|
-
-      |429 - Too Many Requests|Too many requests were sent.|
-
-      |500 - Internal Holistics Error|Something went wrong on Holistics side
-      (rarely).|
-
-
-      |Error type|Description|
-
-      ---|---
-
-      |BaseError|Base schema for all types of errors.|
-
-      |RecordError|Error when saving a record.|
-
-      |InvalidParameterError|One or more parameters are missing or do not
-      satisfy the endpoint's requirements.|
-
-      |AuthError|Could not authorize current user, typically due to missing or
-      expired authentication token.|
-
-      |MaintenanceError|Your admins has set Holistics to Maintenance mode|
-
-      |SubscriptionError|The subscription of the tenant does not have permission
-      to access the resource. |
-
-      |PermissionDeniedError|The API Key owner does not have permission to
-      access a resource.|
-
-      |InternalHolisticsError|Internal Holistics error. Please provide us the
-      `debug id` in error message so we can investigate further.|
-
-      |InvalidOperationError|Can not process your action due to system
-      constraints.|
-  - name: Rate-Limiting
-    description: >
-      ## Overview
-
-      To prevent DDoS attacks, every API request should go through our rate
-      limit layer which will throttle the request if a user exceeds limit
-      quotas. The rate limit is based on user and endpoint, quotas (per time
-      frame) which maybe different for each endpoint are divided by levels as
-      the table below:
-
-
-      |    Level      |  Quota   |                
-      Note                                    |
-
-      |---------------|----------|---------------------------------------------------------|
-
-      |   Level 1     |   120    |   At least every API request is this
-      level              |
-
-      |   Level 2     |   60     |   Request requires a lot of
-      resource                    |
-
-      |   Level 3     |   20     |   Request that heavily affect our server's
-      resources    |
-
-
-      ## Return Header And Status Code
-
-
-      If a request is blocked because of it exceed the limit quota, status code
-      is set to <span style="color:red">429: Too Many Requests</span><br />
-
-
-      Every API request returns header contains the following fields:
-
-
-      <span style="color:red">RateLimit-Limit</span>:
-      <em>your_limit_quota_of_endpoint</em><br />
-
-      <span style="color:red">RateLimit-Remaining</span>:
-      <em>remaining_requests_until_reset</em><br />
-
-      <span style="color:red">RateLimit-Reset</span>:
-      <em>next_reset_time</em><br />
-
-      <span style="color:red">Retry-After</span>: <em>next_reset_time(only
-      available when status code is 429)</em><br />
-  - name: Tutorials
-    description: >
-      Step-by-step guides for common API use cases. For detailed tutorials with
-      code examples, see the documentation links below.
-
-
-      ## Available Tutorials
-
-
-      - [Get Reporting Data via API](https://docs.holistics.io/api/v2/get-data) -
-      Export report data in CSV or Excel format
-
-      - [Create Data Alerts using API](https://docs.holistics.io/api/v2/create-data-alert) -
-      Set up automatic notifications when data meets conditions
-
-      - [Create Email Schedules using API](https://docs.holistics.io/api/v2/create-data-schedule) -
-      Programmatically create scheduled email reports
-
-      - [Holistics CLI](https://docs.holistics.io/docs/cli/v1) - Command-line
-      interface for data preparation tasks
-
-      - [Migrate API V1 to V2](https://docs.holistics.io/api/v2/migrating-v1-to-v2) -
-      Guide for transitioning from legacy API
-  - name: FAQs
-    description: >
-      ## How to submit Array query parameters?
-
-      When a **Query Parameter** has type **Array**, you need to submit the
-      parameter using the `[]` syntax:
-
-      * Append `[]` to the parameter name. E.g. if parameter name is `ids`, then
-      use `ids[]`
-
-      * Put each value of the array as a Query param.
-
-      E.g. `ids[]=1&ids[]=2` means submitting `ids` as an array of 2 items (`1`
-      and `2`)
-
-
-      Example request:
-
-      ```
-
-      GET /endpoint?ids[]=1&ids[]=2&ids[]=3&names[]=Alice&names[]=Bob&limit=10
-
-      ```
   - name: Jobs
     description: >-
       Async (asynchronous) operations are operations that are executed within a

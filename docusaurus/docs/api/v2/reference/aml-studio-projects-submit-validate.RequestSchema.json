@@ -1,1 +1,0 @@
-{"title":"Body","body":{"content":{"application/json":{"schema":{"type":"object","properties":{"branch_name":{"type":"string","description":"Branch name to run validation"},"commit_oid":{"type":"string","description":"Commit oid to run validation"}},"required":["branch_name","commit_oid"]}}}}}

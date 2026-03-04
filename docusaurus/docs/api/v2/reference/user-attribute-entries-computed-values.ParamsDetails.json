@@ -1,1 +1,0 @@
-{"parameters":[{"name":"subject_type","in":"query","description":"Subject type.","schema":{"type":"string","enum":["User","Group"]},"required":true},{"name":"subject_id","in":"query","description":"Subject Id.","schema":{"type":"number"},"required":true}]}

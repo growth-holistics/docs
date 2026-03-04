@@ -14,8 +14,8 @@ RUN corepack enable && cd docusaurus && yarn install --immutable
 # Copy the rest of the application
 COPY . .
 
-# Build the application
-RUN cd docusaurus && yarn build
+# Generate API docs and build the application
+RUN cd docusaurus && yarn api-docs:gen && yarn build
 
 # Run stage
 FROM nginx:alpine
