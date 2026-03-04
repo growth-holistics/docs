@@ -1,1 +1,0 @@
-{"parameters":[{"name":"email","in":"query","description":"Query parameter for email attribute.","schema":{"type":"string"}}]}

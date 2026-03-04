@@ -1,1 +1,0 @@
-{"parameters":[{"name":"job_id","in":"query","description":"ID of the Job that has done the exporting.","schema":{"type":"integer"},"required":true}]}

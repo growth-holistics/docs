@@ -1,1 +1,0 @@
-{"parameters":[{"in":"query","name":"id","description":"Object id.","required":true,"schema":{"type":"integer"}},{"in":"query","name":"type","description":"Object type.","required":true,"schema":{"type":"string","enum":["DataSource","DataModel","DataSet"]}}]}

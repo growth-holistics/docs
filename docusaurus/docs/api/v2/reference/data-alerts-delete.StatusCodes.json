@@ -1,1 +1,0 @@
-{"responses":{"200":{"description":"Data Alert was deleted successfully.","content":{"application/json":{"schema":{"type":"object","properties":{"message":{"type":"string"}},"required":["message"],"title":"Message"}}}}}}

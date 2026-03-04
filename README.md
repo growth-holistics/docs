@@ -25,10 +25,11 @@ corepack enable
 corepack prepare yarn@stable --activate
 ```
 
-Then install dependencies and start server with:
+Then install dependencies, generate API docs, and start server:
 
 ```
 yarn install
+yarn api-docs:gen
 yarn start
 ```
 
@@ -42,11 +43,12 @@ Then set up the development environment & start server with. This will automatic
 flox activate
 ```
 
-Install dependencies and start server:
+Install dependencies, generate API docs, and start server:
 
 ```
 cd docusaurus
 yarn install
+yarn api-docs:gen
 yarn start
 ```
 
@@ -59,6 +61,7 @@ Then
 ```bash
 cd docusaurus
 yarn install
+yarn api-docs:gen
 yarn start
 ```
 

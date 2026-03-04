@@ -2,6 +2,8 @@
 
 The API reference at `/api/v2/reference/` is auto-generated from the OpenAPI spec using `docusaurus-openapi-docs`. The spec source lives in the **holistics** repository at `openapi/`.
 
+> **Note:** The generated MDX files in `docs/api/v2/reference/` are not committed to git. They are regenerated during CI/CD from `static/api/v2.yml`. For local development, run `yarn api-docs:gen` after `yarn install`.
+
 ## Setup: Link the holistics repo (optional)
 
 Create a symlink to your local holistics repo for easier workflow below.

@@ -1,1 +1,0 @@
-{"parameters":[{"name":"include_data_set","in":"query","description":"Decide whether Data Set is included or not.","schema":{"type":"boolean"}},{"name":"id","in":"path","description":"Resource id with type integer","required":true,"schema":{"type":"integer"}}]}

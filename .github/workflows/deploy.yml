@@ -56,6 +56,10 @@ jobs:
         run: yarn install --immutable
         working-directory: ./docusaurus
 
+      - name: Generate API docs from spec
+        run: yarn api-docs:gen
+        working-directory: ./docusaurus
+
       - name: Build docs
         run: yarn build
         working-directory: ./docusaurus
