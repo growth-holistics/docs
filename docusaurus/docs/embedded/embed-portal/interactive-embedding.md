@@ -28,14 +28,16 @@ Interactive embedding goes beyond just displaying static dashboards in your app.
 
 ## How to set up interactive features
 
-:::info 
+:::info
 What interactive features are available?
-* [Drill through](#feature-1-drill-through)
-* [Data exploration](#feature-2-data-exploration)
-* [Create and manage dashboards](#feature-3-save-functionality)
+* [Drill through](#drill-through)
+* [Data exploration](#data-exploration)
+* [View underlying data](#view-underlying-data)
+* [Drill down & break down](#drill-down--break-down)
+* [Create and manage dashboards](#save-functionality)
 :::
 
-### Feature 1: Drill through
+### Drill through
 
 Drill through lets users navigate between related dashboards to explore data in more detail.
 
@@ -57,7 +59,7 @@ Add every dashboard in your drill-through chain to the embed portal.
 
 **Why**: Users can only drill through to dashboards that are available in their embed portal
 
-```ts title="your_embed_portal.embed.aml"
+```javascript title="your_embed_portal.embed.aml"
 EmbedPortal ecommerce_portal {
   objects: [
     sales_overview_dashboard,     // Starting point
@@ -77,7 +79,7 @@ EmbedPortal ecommerce_portal {
 1. **Publish** your embed portal in Holistics
 2. **Integrate** it into your application using the embed code
 
-### Feature 2: Data exploration
+### Data exploration
 
 Data exploration lets users modify and interact with individual charts and visualizations. For more details, see our [data exploration guide](/docs/data-exploration)
 
@@ -93,12 +95,11 @@ For users to explore a chart, they need access to the underlying dataset that po
 
 Include the datasets used by any visualizations in your dashboards you want users to explore.
 
-```ts title="your_embed_portal.embed.aml"
+```javascript title="your_embed_portal.embed.aml"
 EmbedPortal ecommerce_portal {
   objects: [
     sales_dashboard,        // The dashboard users will see
-    sales_dataset,          // The data behind the visualizations in dashboards 
-    customer_dataset        // Another dataset for exploration
+    sales_dataset,          // Underlying dataset used by the dashboard
   ],
 }
 ```
@@ -112,7 +113,51 @@ Your users will now be able to:
 - Adjust time ranges
 
 
-### Feature 3: Save functionality
+### View underlying data
+
+View underlying data lets your users click on any data point and instantly see the detailed records behind it. Instead of just seeing a number, they can explore "what makes up this value" at the row level. For more details, see our [view underlying data guide](/docs/interactions/view-underlying-data).
+
+<VideoPlayer src="https://media.holistics.io/e8a09846-embed-portal-vud.mp4" />
+
+#### How to enable it
+
+Just like [data exploration](#data-exploration), users need access to the underlying dataset of the visualizations you want to enable this feature for. Include those datasets in your embed portal:
+
+```javascript title="your_embed_portal.embed.aml"
+EmbedPortal ecommerce_portal {
+  objects: [
+    sales_dashboard,        // The dashboard users will see
+    sales_dataset,          // Underlying dataset
+  ],
+}
+```
+
+Once the datasets are included, your users can right-click or click on any data point in supported visualizations to view the underlying records.
+
+
+### Drill down & break down
+
+Drill down and break down give your users instant analytical depth without leaving the embedded dashboard. They can split any metric by different dimensions (break down) or click a specific data point to filter and break it down further (drill down). For more details, see our [drill down & break down guide](/docs/interactions/drill-down).
+
+<VideoPlayer src="https://media.holistics.io/40b6c907-embed-portal-drilldown.mp4" />
+
+#### How to enable it
+
+Same as the other exploration features, include the underlying datasets of the visualizations you want to enable this feature for:
+
+```javascript title="your_embed_portal.embed.aml"
+EmbedPortal ecommerce_portal {
+  objects: [
+    sales_dashboard,        // The dashboard users will see
+    sales_dataset,          // Underlying dataset
+  ],
+}
+```
+
+Once enabled, your users can right-click on charts to break down metrics by any available dimension, or drill down into specific data points for deeper analysis.
+
+
+### Save functionality
 
 If you want users to save their custom explorations, they need a workspace to save them to.
 
