@@ -5,7 +5,7 @@ sidebar_position: 8
 description: "A GitHub-style calendar heatmap that maps daily values onto a week-by-day grid with color intensity, perfect for spotting patterns across days and weeks."
 slug: /docs/charts/dynamic-content-blocks/gallery/calendar-heatmap
 sidebar_custom_props:
-  image: https://media.holistics.io/1100c655-calendar-heatmap.png
+  image: https://media.holistics.io/8b0ae182-calendar-heatmap.png
 ---
 
 A GitHub-style calendar heatmap that maps daily values onto a week-by-day grid with color intensity, perfect for spotting patterns across days and weeks.
@@ -14,7 +14,7 @@ A GitHub-style calendar heatmap that maps daily values onto a week-by-day grid w
 
 **Key techniques**: `map(rows)` loop, CSS Grid with dynamic `grid-column`/`grid-row` positioning, color buckets for intensity levels
 
-<img src="https://media.holistics.io/1100c655-calendar-heatmap.png" alt="Calendar Heatmap Example" />
+<img src="https://media.holistics.io/8b0ae182-calendar-heatmap.png" alt="Calendar Heatmap Example" />
 
 ## Template Code
 
