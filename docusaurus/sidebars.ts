@@ -1055,6 +1055,7 @@ const sidebars = {
             { type: "doc", id: "docs/charts/dynamic-content-blocks/gallery/control-buttons", label: "Control Buttons" },
             { type: "doc", id: "docs/charts/dynamic-content-blocks/gallery/retention-heatmap", label: "Retention Heatmap" },
             { type: "doc", id: "docs/charts/dynamic-content-blocks/gallery/metrics-tree", label: "Metrics Tree" },
+            { type: "doc", id: "docs/charts/dynamic-content-blocks/gallery/calendar-heatmap", label: "Calendar Heatmap" },
           ],
         },
       ]
