@@ -30,6 +30,7 @@
     "buffer": "^6.0.3",
     "clsx": "^1.1.1",
     "docusaurus-plugin-hubspot": "^1.0.1",
+    "docusaurus-plugin-llms": "^0.2.2",
     "docusaurus-plugin-openapi-docs": "^4.7.1",
     "docusaurus-theme-openapi-docs": "^4.7.1",
     "hast-util-is-element": "1.1.0",

@@ -5377,7 +5377,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"brace-expansion@npm:^2.0.1":
+"brace-expansion@npm:^2.0.1, brace-expansion@npm:^2.0.2":
   version: 2.0.2
   resolution: "brace-expansion@npm:2.0.2"
   dependencies:
@@ -6660,6 +6660,19 @@ __metadata:
   version: 1.0.1
   resolution: "docusaurus-plugin-hubspot@npm:1.0.1"
   checksum: 10c0/2c1a429f999bd72dfce865140ceb5f95b3f9e10408236960e259b1ad7a32a7d4ff3a194035617bb860dcc298fb18b54a55fa62c7b3b2c27ab335c12cb62ddb15
+  languageName: node
+  linkType: hard
+
+"docusaurus-plugin-llms@npm:^0.2.2":
+  version: 0.2.2
+  resolution: "docusaurus-plugin-llms@npm:0.2.2"
+  dependencies:
+    gray-matter: "npm:^4.0.3"
+    minimatch: "npm:^9.0.3"
+    yaml: "npm:^2.8.1"
+  peerDependencies:
+    "@docusaurus/core": ^3.0.0
+  checksum: 10c0/9fced1f053fce6ef7acc44a27837b2a44f7fc2635b4b32fc02f3980e65ec587a9d0b62ff83cdadbbad6be53bc161cd4baf904d07d1d6a15630b55592d15bf553
   languageName: node
   linkType: hard
 
@@ -8172,6 +8185,7 @@ __metadata:
     buffer: "npm:^6.0.3"
     clsx: "npm:^1.1.1"
     docusaurus-plugin-hubspot: "npm:^1.0.1"
+    docusaurus-plugin-llms: "npm:^0.2.2"
     docusaurus-plugin-openapi-docs: "npm:^4.7.1"
     docusaurus-theme-openapi-docs: "npm:^4.7.1"
     hast-util-is-element: "npm:1.1.0"
@@ -10426,6 +10440,15 @@ __metadata:
   dependencies:
     brace-expansion: "npm:^2.0.1"
   checksum: 10c0/3defdfd230914f22a8da203747c42ee3c405c39d4d37ffda284dac5e45b7e1f6c49aa8be606509002898e73091ff2a3bbfc59c2c6c71d4660609f63aa92f98e3
+  languageName: node
+  linkType: hard
+
+"minimatch@npm:^9.0.3":
+  version: 9.0.9
+  resolution: "minimatch@npm:9.0.9"
+  dependencies:
+    brace-expansion: "npm:^2.0.2"
+  checksum: 10c0/0b6a58530dbb00361745aa6c8cffaba4c90f551afe7c734830bd95fd88ebf469dd7355a027824ea1d09e37181cfeb0a797fb17df60c15ac174303ac110eb7e86
   languageName: node
   linkType: hard
 
@@ -15287,6 +15310,15 @@ __metadata:
   version: 1.10.2
   resolution: "yaml@npm:1.10.2"
   checksum: 10c0/5c28b9eb7adc46544f28d9a8d20c5b3cb1215a886609a2fd41f51628d8aaa5878ccd628b755dbcd29f6bb4921bd04ffbc6dcc370689bb96e594e2f9813d2605f
+  languageName: node
+  linkType: hard
+
+"yaml@npm:^2.8.1":
+  version: 2.8.2
+  resolution: "yaml@npm:2.8.2"
+  bin:
+    yaml: bin.mjs
+  checksum: 10c0/703e4dc1e34b324aa66876d63618dcacb9ed49f7e7fe9b70f1e703645be8d640f68ab84f12b86df8ac960bac37acf5513e115de7c970940617ce0343c8c9cd96
   languageName: node
   linkType: hard
 
