@@ -1,6 +1,7 @@
 ---
-title: "Set up Pull Request Workflow (for GitHub)"
+title: "Pull Request Workflow for GitHub"
 description: "Learn how to setup Pull Request Workflow for GitHub in Holistics"
+sidebar_label: 'Github (Pull Request)'
 ---
 
 ## Introduction

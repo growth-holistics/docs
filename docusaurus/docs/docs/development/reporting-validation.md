@@ -3,6 +3,10 @@ title: "Reporting Validation"
 description: "Validate reporting items impacted by Modeling Layer changes with Reporting Validation"
 ---
 
+:::info
+Reporting Validation only applies to [**Quick Dashboards**](/docs/dashboards/quick-dashboards). For [**Canvas Dashboards**](/docs/dashboards/), validation is [handled automatically](/release-notes/2025-08-field-ref-validation).
+:::
+
 ## Introduction
 
 In your data team’s workflow, changes to data models and datasets can disrupt active reports and dashboards, causing workflow interruptions and impacting decisions across the organization.

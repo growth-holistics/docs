@@ -684,7 +684,7 @@ redirects:
   - src: /data-transform/
     dst: /v2.0/docs/data-transforms
   - src: /embedded-analytics
-    dst: /docs/embedded-analytics/
+    dst: /embedded/
   - src: /data-manager
     dst: /docs/data-manager
   - src: /query-editor
@@ -751,7 +751,7 @@ redirects:
     dst: /docs/modeling/query-syntax
 
   - src: /docs/embedded-analytics-v2
-    dst: /docs/embedded-analytics
+    dst: /embedded
 
   # Google Spreadsheet set up redirects
   - src: /docs/google-spreadsheets-setup
@@ -889,10 +889,10 @@ redirects:
 
   # Jun 2024: Embedded Analytics section update
   - src: /docs/embedded-analytics/filter-display-settings
-    dst: /docs/embedded-analytics/controls-settings
+    dst: /embedded/single-dashboard/basic-settings#control-settings
 
   - src: /docs/how-to-embed-your-holistics-dashboard
-    dst: /docs/embedded-analytics
+    dst: /embedded
 
   # Jun 2024: Security & Legal Compliance section update
   - src: /docs/security-and-compliance
@@ -970,7 +970,7 @@ redirects:
     dst: /docs/faqs/how-holistics-handle-joins
 
   - src: /docs/holistics-cli
-    dst: /api/#section/Holistics-CLI
+    dst: /docs/cli/
 
   - src: /faqs/flow-based-scheduling-with-airflow
     dst: /as-code/persistence#flow-based-cascading-persistence
@@ -1159,20 +1159,20 @@ redirects:
 
   # Update embedded analytics docs
   - src: /docs/embedded-analytics/how-to-embed-your-holistics-dashboard
-    dst: /docs/embedded-analytics
+    dst: /embedded
 
   - src: /docs/embedded-analytics/ea-authentication
-    dst: /docs/embedded-analytics/security#authentication
+    dst: /embedded/security#authentication
 
   # Oct 01, 2024: Merge embedded analytics setting docs
   - src: /docs/embedded-analytics/other-configurations
-    dst: /docs/embedded-analytics/basic-settings#other-configurations
+    dst: /embedded/single-dashboard/basic-settings#other-configurations
 
   - src: /docs/embedded-analytics/controls-settings
-    dst: /docs/embedded-analytics/basic-settings#control-settings
+    dst: /embedded/single-dashboard/basic-settings#control-settings
 
   - src: /docs/embedded-analytics/ea-timezone-settings
-    dst: /docs/embedded-analytics/basic-settings#timezone-settings
+    dst: /embedded/single-dashboard/basic-settings#timezone-settings
 
   # Oct 08, 2024: Move db-specific faqs to docs
   - src: /faqs/unicode-character-display-error-with-mysql
@@ -1221,7 +1221,7 @@ redirects:
 
   # Nov 19, 2024: Redirect to the correct embed control settings doc
   - src: /docs/embedded-analytics/controls-settings
-    dst: /docs/embedded-analytics/basic-settings#control-settings
+    dst: /embedded/single-dashboard/basic-settings#control-settings
 
   # Dev 17, 2024: Redirect 2FA enforcement to the new link
   - src: /docs/two-factor-authentication-enforcement
@@ -1329,15 +1329,15 @@ redirects:
 
   # New Embedded Analytics Redirects
   - src: /docs/embedded-analytics/basic-settings
-    dst: /docs/embedded-analytics/single-dashboard/basic-settings
+    dst: /embedded/single-dashboard/basic-settings
   - src: /docs/embedded-analytics/permission-settings
-    dst: /docs/embedded-analytics/single-dashboard/permission-settings
+    dst: /embedded/single-dashboard/permission-settings
   - src: /docs/embedded-analytics/drill-through-embed
-    dst: /docs/embedded-analytics/single-dashboard/drill-through-embed
+    dst: /embedded/single-dashboard/drill-through-embed
   - src: /docs/embedded-analytics/single-dashboard/controls-settings
-    dst: /docs/embedded-analytics/single-dashboard/basic-settings#control-settings
+    dst: /embedded/single-dashboard/basic-settings#control-settings
   - src: /docs/embedded-analytics/single-dashboard/controls-settings#general-structure-of-permission-settings-code
-    dst: /docs/embedded-analytics/single-dashboard/basic-settings#control-settings
+    dst: /embedded/single-dashboard/basic-settings#control-settings
 
   # Jun 03, 2025: Remove filter-by-measure
   - src: /guides/filter-by-measure
@@ -1385,9 +1385,9 @@ redirects:
 
 
   - src: /docs/embedded-analytics/single-dashboard/intro
-    dst: /docs/embedded-analytics/single-dashboard/
+    dst: /embedded/single-dashboard/
   - src: /docs/embedded-analytics/embed-portal/intro
-    dst: /docs/embedded-analytics/embed-portal/
+    dst: /embedded/embed-portal/
 
   # Jun 25, 2025: Redirect AQL function files with hyphens to underscores
   - src: /as-code/reference/running-total
@@ -1456,7 +1456,7 @@ redirects:
   # Nov 21, 2025: Revamp AI doc structure and content
   - src: /docs/ai/modes/explore-data
     dst: /docs/ai/ask-ai
-  - src: /docs/ai/modes/search-docs
+  - src: /docs/ai/explore-dashboards-with-ai
     dst: /docs/ai/ask-ai
   - src: /docs/ai/modes/perform-ai-queries
     dst: /docs/ai/run-ai-queries
@@ -1496,3 +1496,78 @@ redirects:
     dst: /docs/charts/dynamic-content-blocks/gallery/user-profile
   - src: /docs/canvas-dashboard/dynamic-content-blocks/gallery/control-buttons
     dst: /docs/charts/dynamic-content-blocks/gallery/control-buttons
+
+
+  - src: /docs/embedded-analytics/embed-portal/email-subscriptions
+    dst: /embedded/email-subscriptions
+  - src: /docs/embedded-analytics/embed-portal/ask-ai
+    dst: /embedded/ask-ai
+
+  # Feb 2026: Move Embedded Analytics to its own top-level section
+  - src: /docs/embedded-analytics
+    dst: /embedded
+  - src: /docs/embedded-analytics/single-dashboard
+    dst: /embedded/single-dashboard/
+  - src: /docs/embedded-analytics/single-dashboard/basic-settings
+    dst: /embedded/single-dashboard/basic-settings
+  - src: /docs/embedded-analytics/single-dashboard/permission-settings
+    dst: /embedded/single-dashboard/permission-settings
+  - src: /docs/embedded-analytics/single-dashboard/drill-through-embed
+    dst: /embedded/single-dashboard/drill-through-embed
+  - src: /docs/embedded-analytics/embed-portal
+    dst: /embedded/embed-portal/
+  - src: /docs/embedded-analytics/embed-portal/getting-started
+    dst: /embedded/embed-portal/
+  - src: /docs/embedded-analytics/embed-portal/parameters-reference
+    dst: /embedded/embed-portal/parameters-reference
+  - src: /docs/embedded-analytics/embed-portal/permission-settings
+    dst: /embedded/embed-portal/permission-settings
+  - src: /docs/embedded-analytics/embed-portal/interactive-embedding
+    dst: /embedded/embed-portal/interactive-embedding
+  - src: /docs/embedded-analytics/embed-portal/identity-workspace-settings
+    dst: /embedded/embed-portal/identity-workspace-settings
+  - src: /docs/embedded-analytics/embed-portal/manage-user-dashboards
+    dst: /embedded/embed-portal/manage-user-dashboards
+  - src: /docs/embedded-analytics/ask-ai
+    dst: /embedded/ask-ai
+  - src: /docs/embedded-analytics/email-subscriptions
+    dst: /embedded/email-subscriptions
+  - src: /docs/embedded-analytics/dynamic-data-sources
+    dst: /embedded/dynamic-data-sources
+  - src: /docs/embedded-analytics/multi-environment
+    dst: /embedded/multi-environment
+  - src: /docs/embedded-analytics/role-based-portal-access
+    dst: /embedded/role-based-portal-access
+  - src: /docs/embedded-analytics/saas-tiered-plans
+    dst: /embedded/saas-tiered-plans
+  - src: /docs/embedded-analytics/embed-workers
+    dst: /embedded/embed-workers
+  - src: /docs/embedded-analytics/security
+    dst: /embedded/security
+  - src: /docs/embedded-analytics/faqs
+    dst: /embedded/faqs
+  # Feb 2026: Reposition Query Dataset via API to API tutorials section
+  - src: /docs/data-exploration/query-dataset-via-api
+    dst: /api/v2/query-data
+  # Feb 2026: Move Open Semantic Layer to How Holistics Works section
+  - src: /docs/semantic-api/open-semantic-layer
+    dst: /docs/open-semantic-layer
+  # Feb 2026: Merge Embed Portal getting-started into index
+  - src: /embedded/embed-portal/getting-started
+    dst: /embedded/embed-portal/
+
+  # Feb 2026: API restructure - redirect old v1 intro slug
+  - src: /api/v1
+    dst: /api/index
+
+  # Feb 2026: Move Query Data via API to API tutorials section
+  - src: /docs/semantic-api/query-data
+    dst: /api/v2/query-data
+
+  # Mar 2026: Rename CSV/Google Sheets Import release note slug
+  - src: /release-notes/2025-12-csv-google-sheets-import
+    dst: /release-notes/2025-12-10-csv-google-sheets-import
+
+  # Mar 2026: Rename metric time comparison guide
+  - src: /as-code/guides/aql-metric-time-comparison
+    dst: /as-code/guides/aql-multi-period-kpi-summary

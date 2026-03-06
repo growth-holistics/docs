@@ -4,17 +4,18 @@ FROM node:24-alpine AS builder
 # Set working directory
 WORKDIR /app
 
-# Copy package files
-COPY docusaurus/yarn.lock docusaurus/package.json ./docusaurus/
+# Copy package files, Yarn config, and postinstall script
+COPY docusaurus/yarn.lock docusaurus/package.json docusaurus/.yarnrc.yml ./docusaurus/
+COPY docusaurus/script/fix-openapi-theme-null-guard.js ./docusaurus/script/fix-openapi-theme-null-guard.js
 
-# Install dependencies
-RUN cd docusaurus && yarn install
+# Enable Corepack (provides Yarn 4 from packageManager) and install dependencies
+RUN corepack enable && cd docusaurus && yarn install --immutable
 
 # Copy the rest of the application
 COPY . .
 
-# Build the application
-RUN cd docusaurus && yarn build
+# Generate API docs and build the application
+RUN cd docusaurus && yarn api-docs:gen && yarn build
 
 # Run stage
 FROM nginx:alpine

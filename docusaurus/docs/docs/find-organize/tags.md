@@ -257,3 +257,6 @@ Revenue, costs, budgets, and forecasts.;;
 </TabItem>
 
 </Tabs>
+
+#### 3. What are some best practices for using tags?
+See [Tagging best practices](/docs/tags/tips) for tips to build your own tags.

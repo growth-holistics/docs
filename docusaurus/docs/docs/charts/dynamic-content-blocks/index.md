@@ -1,17 +1,15 @@
 ---
 title: "Dynamic Content Blocks"
 description: "Create rich, data-driven content by combining your chart data with HTML or Markdown templates in Canvas Dashboards."
-sidebar_label: Overview
+sidebar_label: Introduction
 slug: /docs/charts/dynamic-content-block
 ---
 
-:::info Get Beta Access
-This feature is available in Beta. Let us know via this **[Beta Request form](https://form.jotform.com/230511857392457/prefill/6952354f633931cd2b4ee72fa302)** if you are interested.
-:::
+## Introduction
 
 Dynamic Content Blocks let you build **custom, data-driven content** using Markdown, HTML, and CSS that **automatically updates with live data** from your models.
 
-<img src="https://media.holistics.io/f47db0ab-dynamic-content-hero.png" alt="Dynamic Content Block overview" />
+<img src="https://media.holistics.io/254a65e8-dynamic-content-hero-official.png" alt="Dynamic Content Block overview" />
 
 ## Why Use Dynamic Content Blocks?
 

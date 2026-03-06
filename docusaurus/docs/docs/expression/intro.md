@@ -100,15 +100,15 @@ Currently, Holistics only supports `epoch` function. Other functions are not ava
 | [epoch](/docs/expression/time-intelligence-functions#epoch) | epoch(date); epoch(datetime) | Returns a Unix timestamp which is the number of seconds that have elapsed since ‘1970-01-01 00:00:00’ UTC |
 | [date_trunc](/docs/expression/time-intelligence-functions#date_trunc) | date_trunc(datetime, time_col: 'year', 'quarter', 'month', 'week', 'day', 'hour', 'minute') | Truncate a TIMESTAMP on secific date part |
 | [now](/docs/expression/time-intelligence-functions#now) | now() | Returns current timestamp |
-| [day](/docs/expression/time-intelligence-functions#day) | day() | Extract the day from a given timestamp |
-| [month](/docs/expression/time-intelligence-functions#month) | month() | Extract the month from a given timestamp |
-| [year](/docs/expression/time-intelligence-functions#year) | year() | Extract the year from a given timestamp |
-| [quarter](/docs/expression/time-intelligence-functions#quarter) | quarter() | Extract the quarter from a given timestamp |
-| [week](/docs/expression/time-intelligence-functions#week) | week() | Extract the week from a given timestamp |
-| [hour](/docs/expression/time-intelligence-functions#hour) | hour() | Extract the hour from a given timestamp |
-| [minute](/docs/expression/time-intelligence-functions#nminute) | minute() | Extract the minute from a given timestamp |
-| [week_day](/docs/expression/time-intelligence-functions#week_day) | week_day() | Return the day number of a specific date (within a week) |
-| [week_num](/docs/expression/time-intelligence-functions#week_num) | week_num() | Return the week number of a specific date (within a year) |
+| day | day() | Extract the day from a given timestamp |
+| month | month() | Extract the month from a given timestamp |
+| year | year() | Extract the year from a given timestamp |
+| quarter | quarter() | Extract the quarter from a given timestamp |
+| week | week() | Extract the week from a given timestamp |
+| hour | hour() | Extract the hour from a given timestamp |
+| minute | minute() | Extract the minute from a given timestamp |
+| week_day | week_day() | Return the day number of a specific date (within a week) |
+| week_num | week_num() | Return the week number of a specific date (within a year) |
 
 Please refer to **Reference** section on the left for more information.
 <!--

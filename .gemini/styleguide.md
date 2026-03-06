@@ -295,7 +295,8 @@ pagination_prev: "previous-page"
 ### Frontmatter Standards
 
 #### Title Guidelines
-- Use title case
+- Use sentence casing for titles inside the document (h1, h2, h3)
+- Use title casing for the sidebar title
 - Be specific and descriptive
 - Include key functionality
 - Keep under 60 characters

@@ -24,9 +24,9 @@ It enables you to combine and leverage:
 
 ## How to connect
 ### Prerequisites
-1. Enable Holistics AI and MCP server in your Holistics workspace [settings](/docs/ai#settings)
+1. Enable Holistics AI and MCP server in your Holistics workspace [settings](/docs/ai/ai-settings)
 <img alt="ai-mcp-setting" title="ai-mcp-setting" src="https://cdn.holistics.io/product/ai-mcp-setting-20250910-807.png" width="2464" height="744" />
-2. Obtain a [Holistics API key](/api/#section/Authentication)
+2. Obtain a [Holistics API key](/api/v2/getting-started)
 
 ### Using remote url config
 Example supported tools:

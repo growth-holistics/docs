@@ -70,7 +70,7 @@ Model my_model {
     SELECT *
     FROM your_table
 // highlight-next-line
-    WHERE category = {% filter(my_param) %} category {% end %}
+    WHERE {% filter(my_param) %} category {% end %} -- Injects filter condition from the 'my_param' parameter
   ;;
 }
 ```

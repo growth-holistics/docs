@@ -32,7 +32,7 @@ Since&nbsp;each database has their own unique features, not all functionalities 
 
 <table style={{ fontSize: '85%' }}>
   <StickyTable style={{ width:'120%' }}>
-    <thead style={{ background: "#009F6F", color: "white" }}>
+    <thead className="db-support-header">
       <tr>
         <th colspan="2">Feature</th>
         <th>PostgreSQL</th>

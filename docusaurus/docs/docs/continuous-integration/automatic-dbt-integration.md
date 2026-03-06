@@ -21,7 +21,7 @@ To automate this process, we can integrate it as part of a CI/CD workflow such a
 
 - We will assume that you are already familiar with the tools mentioned in this guide. Refer to `Knowledge Checkpoint` box at the top of the guide for the list of necessary concepts/ tools.
 - You must already have a working dbt project, with valid database credentials. In this guide, we will use BigQuery, but the approach remains the same with other databases
-- You must already have a Holistics API Token. If you are unsure how, please refer to [this document](/api#section/Authentication). 
+- You must already have a Holistics API Token. If you are unsure how, please refer to the [Getting Started guide](/api/v2/getting-started). 
 
 ## Outcome
 
@@ -60,7 +60,7 @@ To use sensitive data like credentials in a workflow, the recommended way is to 
 Below is the list of credentials required for this workflow: 
 
 - Your data-warehouse credentials.
-- Holistics API Token. This is used to authenticate your requests to Holistics. Read more about them [here](/api#section/Introduction).
+- Holistics API Token. This is used to authenticate your requests to Holistics. Read more about them in the [Getting Started guide](/api/v2/getting-started).
 
 ![GitHub Action Secret](https://cdn.holistics.io/product/modeling-github-action-secret-20240920-295.png)
 
@@ -77,18 +77,17 @@ Below is the list of credentials required for this workflow:
 
 ```yaml
 name: Update dbt project state
-on: 
+on:
   schedule:
     - cron: '0 0 */2 * *'
   workflow_dispatch:
 jobs:
   update-project-state:
-    runs-on: ubuntu-20.04
-    env: 
+    runs-on: ubuntu-latest
+    env:
       DBT_PROFILES_DIR: ./dbt_profiles
       HOLISTICS_API_TOKEN: ${{ secrets.HOLISTICS_API_TOKEN }}
       BQ_DEV_CREDENTIAL: ${{ secrets.BQ_DEV_CREDENTIAL }}
-      ImageOS: ubuntu20 # Environment variable required by setup-ruby
 ```
 
 This part lets you define the display name of the workflow, and events that trigger it. 
@@ -100,12 +99,11 @@ In our code snippet, we have:
     - `workflow_dispatch`: This workflow will be triggered manually. For more information, check out [this documentation.](https://docs.github.com/en/actions/managing-workflow-runs/manually-running-a-workflow)
 - `jobs`: A workflow needs at least one job.
     - The job is named `updated-project-state.`
-    - `runs-on`: Its runner uses `ubuntu-20-04 OS`. To learn more about runner, click here.
+    - `runs-on`: Its runner uses `ubuntu-latest`. This ensures you always use the most recent stable Ubuntu version.
     - Under the `env` key are the environment variables:
         - **DBT_PROFILES_DIR:** In your dbt repository, there should be a directory containing the `profiles.yml` file. Specify the directory path here.
-        - **HOLISTICS_API_TOKEN:** If you have defined this credentials in Preparation task, simply reference it here with this syntax `${{ secrets.`HOLISTICS_API_TOKEN `}}`
+        - **HOLISTICS_API_TOKEN:** If you have defined this credentials in Preparation task, simply reference it here with this syntax `${{ secrets.HOLISTICS_API_TOKEN }}`
         - **BQ_DEV_CREDENTIAL:** If you have defined this credentials in Preparation task, simply reference it here with this syntax: `${{ secrets.BQ_DEV_CREDENTIAL }}`
-        - **ImageOS:** This is an environment variable required by the `setup-ruby` step. Value of this shoud match the OS of the runner.
 
 Now that we have the prerequisites, it’s time to write the job definition. 
 
@@ -119,12 +117,12 @@ A job will consist of multiple steps. Let’s go through each step one by one.
 
 ```yaml
 - name: Checkout master
-  uses: actions/checkout@v2
+  uses: actions/checkout@v4
   with:
     ref: master
 ```
 
-This action will clone the dbt code from the master branch of your repo into the runner’s workspace.
+This action will clone the dbt code from the master branch of your repo into the runner's workspace.
 
 #### Step 2: Read credentials from secret
 
@@ -141,40 +139,18 @@ In this step, we `echo` the value of the env var `BQ_DEV_CREDENTIAL` into a JSON
 - We are using [Service Account file authentication method](https://docs.getdbt.com/reference/warehouse-profiles/bigquery-profile#service-account-file) with a JSON key file. If you are configure this in a production environment, opt for [Service Account JSON](https://docs.getdbt.com/reference/warehouse-profiles/bigquery-profile#service-account-json) instead.
 - The `base 64 -d -i` command is needed because the original JSON string is encoded using `base64` before storing in secrets.
 
-#### Step 3: Setting up Ruby & Holistics CLI
+#### Step 3: Install Holistics CLI
 
-**Action:** [https://github.com/marketplace/actions/setup-ruby-jruby-and-truffleruby](https://github.com/marketplace/actions/setup-ruby-jruby-and-truffleruby)
-
-
-```yaml
-- name: Install libyaml
-  run: |
-    wget https://pyyaml.org/download/libyaml/yaml-0.2.5.tar.gz;
-    tar xzvf yaml-0.2.5.tar.gz;
-    cd yaml-0.2.5;
-    ./configure --prefix=/usr/local;
-    make;
-    sudo make install;
-  
-- name: Set up Ruby
-  uses: ruby/setup-ruby@v1
-  with:
-    ruby-version: 2.7.4
-```
-
-Before setting up Ruby, we need to install `libyaml` to the runner or the process will fail with an error:
-
-```
-warning: It seems your ruby installation is missing psych (for YAML output). To eliminate this warning, please install libyaml and reinstall your ruby.
-```
-
-After that, install Holistics gem. This step can be placed anywhere after the setup ruby step.
+The Holistics CLI is a self-contained binary that doesn't require any dependencies like Ruby or Python. You can install it directly using a simple curl command.
 
 ```yaml
 - name: Install Holistics CLI
-  run: | 
-    gem install holistics;
+  run: |
+    curl -fsSL https://raw.githubusercontent.com/holistics/holistics-cli/refs/heads/master/install.sh | bash
+    echo "$HOME/.holistics/bin" >> $GITHUB_PATH
 ```
+
+This installation script downloads the CLI binary and places it in `$HOME/.holistics/bin`. The second line adds this directory to the GitHub Actions PATH so subsequent steps can use the `holistics` command.
 
 #### Step 4: Setting up Python & dbt
 
@@ -182,8 +158,8 @@ After that, install Holistics gem. This step can be placed anywhere after the se
 
 ```yaml
 - name: Set up Python
-  uses: actions/setup-python@v2
-  with: 
+  uses: actions/setup-python@v4
+  with:
     python-version: 3.7
 ```
 
@@ -205,43 +181,50 @@ You will also need to run `dbt deps` to install packages needed in the dbt proje
 The next step is to create the `manifest.json` file and upload it to Holistics.
 
 ```yaml
-- name: Generate manifest file for prod target & upload to S3 
+- name: Generate manifest file for prod target
   shell: bash
   run: |
     dbt compile --no-version-check -t prod;
-  
-- name: Upload manifest file to staging-internal
+
+- name: Upload manifest file to Holistics
   run: |
-    holistics login $HOLISTICS_API_TOKEN
+    holistics auth <server_location> $HOLISTICS_API_TOKEN
     holistics dbt upload --file-path ./target/manifest.json --data-source=your_dbt_database_name
 ```
 
 **Notes:**
 
-- dbt’s `manifest.json` file can be generated by several [dbt’s commands](https://docs.getdbt.com/reference/artifacts/manifest-json), but `dbt compile` is the fastest and safest one to use. The command only parses the project and compiles dbt models into normal SQL files and nothing would be written to your database.
-    
+- dbt's `manifest.json` file can be generated by several [dbt's commands](https://docs.getdbt.com/reference/artifacts/manifest-json), but `dbt compile` is the fastest and safest one to use. The command only parses the project and compiles dbt models into normal SQL files and nothing would be written to your database.
+
     The manifest file will be created at path `./target/manifest.json`
-    
+
+- **Authentication with server location:** By default, `holistics auth` connects to the Asia-Pacific server. If your Holistics account is on a different server, specify it explicitly:
+    ```bash
+    holistics auth eu $HOLISTICS_API_TOKEN    # For EU server
+    holistics auth us $HOLISTICS_API_TOKEN    # For US server
+    holistics auth $HOLISTICS_API_TOKEN       # For Asia-Pacific server (default)
+    ```
+
 - It is important that the `--data-source` matches the database of the dbt target you use to generate the manifest file.
-    
+
     In this case, the `prod` target and the `your_dbt_database_name` data source both refer to the same BigQuery project. In fact, they both use the same Service Account file.
 
-### (Optional) Trigger workflow when a Pull Request is merged
+### (Optional) Trigger workflow when a pull request is merged
 
 In case you want your Holistics AML project to always be updated with the latest metadata from dbt, you can set up the workflow to be triggered when you merge a Pull Request.
 
 ```yaml
 name: Update dbt project state
-on: 
+on:
   pull_request: # Trigger workflow upon closing a PR
     types: [closed]
   workflow_dispatch:
-  
+
 jobs:
   update-project-state:
     # Run workflow only when the PR is closed after merging
-    if: github.event.pull_request.merged == true 
-    runs-on: ubuntu-20.04
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
 ```
 
 To do so, add `pull_request` as a trigger event. 
@@ -254,26 +237,25 @@ Example of a full workflow definition:
 
 ```yaml
 name: Update dbt project state
-on: 
-	schedule:
+on:
+  schedule:
     - cron: '0 0 */2 * *'
   workflow_dispatch:
-  
+
 jobs:
   update-project-state:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-latest
 
-    env: 
+    env:
       DBT_PROFILES_DIR: ./dbt_profiles
       HOLISTICS_API_TOKEN: ${{ secrets.HOLISTICS_API_TOKEN }}
       BQ_DEV_CREDENTIAL: ${{ secrets.BQ_DEV_CREDENTIAL }}
-      ImageOS: ubuntu20 # Environment variable required by setup-ruby
 
     steps:
 
       # Preparations
       - name: Checkout master
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           ref: master
 
@@ -283,23 +265,14 @@ jobs:
           echo "$BQ_DEV_CREDENTIAL" | base64 -d -i > dbt_profiles/cred.json;
         shell: bash
 
-      - name: Install libyaml
+      - name: Install Holistics CLI
         run: |
-          wget https://pyyaml.org/download/libyaml/yaml-0.2.5.tar.gz;
-          tar xzvf yaml-0.2.5.tar.gz;
-          cd yaml-0.2.5;
-          ./configure --prefix=/usr/local;
-          make;
-          sudo make install;
-      
-      - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: 2.7.4
+          curl -fsSL https://raw.githubusercontent.com/holistics/holistics-cli/refs/heads/master/install.sh | bash
+          echo "$HOME/.holistics/bin" >> $GITHUB_PATH
 
       - name: Set up Python
-        uses: actions/setup-python@v2
-        with: 
+        uses: actions/setup-python@v4
+        with:
           python-version: 3.7
 
       - name: Set up dbt
@@ -307,18 +280,14 @@ jobs:
           pip3 install dbt-bigquery;
           dbt deps;
 
-      - name: Install Holistics CLI
-        run: | 
-          gem install holistics;
-          holistics version;
-
-      - name: Generate manifest file for prod target & upload to S3
+      - name: Generate manifest file for prod target
         shell: bash
         run: |
           dbt compile --no-version-check -t prod;
-      
+
       - name: Upload manifest file to Holistics
         run: |
-          holistics login $HOLISTICS_API_TOKEN
+          # Add server location if not using Asia-Pacific: holistics auth us $HOLISTICS_API_TOKEN
+          holistics auth $HOLISTICS_API_TOKEN
           holistics dbt upload --file-path ./target/manifest.json --data-source=bigquerydw
 ```

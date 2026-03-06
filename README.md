@@ -5,7 +5,7 @@ This repository contains the documentation site for Holistics, including setup i
 
 ## Setup
 
-Requirements: Node v22 (or above), yarn.
+Requirements: Node v22 (or above), yarn 4.
 
 ### Option 1: Using mise (recommended)
 
@@ -20,10 +20,16 @@ cd docusaurus
 mise install
 ```
 
-Then install dependencies and start server with:
+```
+corepack enable
+corepack prepare yarn@stable --activate
+```
+
+Then install dependencies, generate API docs, and start server:
 
 ```
 yarn install
+yarn api-docs:gen
 yarn start
 ```
 
@@ -37,11 +43,12 @@ Then set up the development environment & start server with. This will automatic
 flox activate
 ```
 
-Install dependencies and start server:
+Install dependencies, generate API docs, and start server:
 
 ```
 cd docusaurus
 yarn install
+yarn api-docs:gen
 yarn start
 ```
 
@@ -54,20 +61,21 @@ Then
 ```bash
 cd docusaurus
 yarn install
+yarn api-docs:gen
 yarn start
 ```
+
+## OpenAPI / API Reference
+
+Holistics uses OpenAPI to render the `/api` docs.
+
+See [OPENAPI.MD](./OPENAPI.md)
+
 
 ## Running `yarn build` to test the changes
 
 Make sure you run `yarn build` to test the changes. This makes sure internal links are working.
 
-## OpenAPI
-
-OpenAPI doc is currently hosted inside **holistics** repository. Therefore, in order to modify its content, it is necessary to setup and run holistics locally.
-
-1. In Asana "Access Request" project, request access to private npm packages.
-
-2. [(To be updated) Refer to this document for the next steps](https://www.notion.so/holistics/API-framework-e0457a97a4914986bb8eae2db4e73b24#47e9c8271c0245e19690f663596a7d45)
 
 ## How to setup redirects for docs
 

@@ -1,18 +1,17 @@
 ---
-title: "Mobile Responsive Canvas Dashboard"
+title: "Mobile responsiveness in Canvas dashboard"
 sidebar_label: "Mobile Responsiveness"
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 ---
 
-## Responsive Design in Canvas Dashboard {#responsive-design}
-
-Canvas Dashboard can automatically adjust for different screen sizes across desktop and mobile devices. You can preview and control the mobile layout by enabling **Show mobile display** in Development mode.
+## Introduction
+**Mobile view** (in Canvas dashboard) automatically adjusts the dashboards for different screen sizes across desktop and mobile devices.
 
 <img alt="reporting-show-mobile-display" title="reporting-show-mobile-display" src="https://cdn.holistics.io/product/reporting-show-mobile-display-20250210-607.gif" width="800" height="450" />
 
-### Mobile Layout Modes
+## Mobile display modes
 
-The mobile layout follows a single-column structure, stacking blocks vertically. It offers three configuration modes:
+Our mobile view follows a single-column structure, stacking blocks vertically. It offers three configuration modes:
 
 * **Auto (Default)** – The mobile layout mirrors the desktop version, arranging blocks left to right, top to bottom. Changes in the desktop layout automatically reflect on mobile.
 * **Manual** – Customize the mobile layout independently. You can:
@@ -21,8 +20,13 @@ The mobile layout follows a single-column structure, stacking blocks vertically.
   * Modify block height using the height or aspect-ratio properties in the code editor.
 * **None** – The desktop layout remains unchanged on all devices.
 
-### Example
+## How to configure the mobile view
+You can preview and control the mobile view by enabling **Show mobile display** in Dashboard edit mode: 
+- **Development**: Support both Visual and Code mode
+- **Reporting**: Support Visual mode only
 
+
+## Syntax
 ```tsx
 Dashboard my_dashboard {
   ...

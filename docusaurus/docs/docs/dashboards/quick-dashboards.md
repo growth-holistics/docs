@@ -1,32 +1,33 @@
 ---
-title: "Quick Dashboards"
-description: "Quick Dashboard is the Dashboard 3.0 (Legacy) that we still maintain for tenants using the 3.0 version. This dashboard has limited functionalities compared to Canvas Dashboard, and we are in the process of deprecating Quick Dashboard, expected by the end of 2025."
+title: "Quick dashboard"
+description: "Quick dashboard is the dashboard 3.0 (Legacy) that we still maintain for tenants using the 3.0 version. This dashboard has limited functionalities compared to Canvas dashboard, and we are in the process of deprecating Quick dashboard, expected by the end of 2026."
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 toc_max_heading_level: 3
 ---
 
 :::info
-Holistics offers two dashboard types: [**Canvas Dashboards**](/docs/dashboards/) and **Quick Dashboards**.
-**We highly recommend using Canvas Dashboards**. It's our latest and most innovative version, offering the best experience while Quick Dashboards is an older, legacy version.
+Holistics offers two dashboard types:
+- **[Canvas dashboard](/docs/dashboards/)**: Our latest, most innovative dashboard. We highly recommend using canvas dashboards for the best experience and advanced customization.
+- **Quick dashboard**: Now a legacy version. This version has been deprecated for all new accounts created since **February 10, 2026**. Existing accounts can also request to disable it. [Learn more](/docs/dashboards/#3-im-using-both-canvas-dashboards-and-quick-dashboards-is-the-older-version-going-to-be-deprecated-and-when).
 
-For more details on the differences between these two dashboard types, please refer to [this section](/docs/dashboards/quick-dashboards#compare-canvas-dashboard-and-quick-dashboard).
+For more details on the differences between these two dashboard types, see [this comparison section](/docs/dashboards/quick-dashboards#compare-canvas-dashboard-and-quick-dashboard).
 :::
 
 ## Introduction
 
-Quick Dashboard is a **collection of widgets** that help you tell a story or paint a big picture of your organization. This is where you save your ad-hoc data exploration into something permanent and deliver continuous value to your end users.
+Quick dashboard is a **collection of widgets** that help you tell a story or paint a big picture of your organization. This is where you save your ad-hoc data exploration into something permanent and deliver continuous value to your end users.
 
-We are still maintaining Quick Dashboard for tenants using Holistics 3.0, but plan to deprecate it. Learn more [**here**](/docs/dashboards/#3-im-using-both-canvas-dashboards-and-quick-dashboards-is-the-older-version-going-to-be-deprecated-and-when).
+We are still maintaining quick dashboards for tenants using Holistics 3.0, but plan to deprecate it. Learn more [**here**](/docs/dashboards/#3-im-using-both-canvas-dashboards-and-quick-dashboards-is-the-older-version-going-to-be-deprecated-and-when).
 
-## Quick Dashboard editor
+## Quick dashboard editor
 
 <img alt="quick-dashboard-editor" title="quick-dashboard-editor" src="https://media.holistics.io/0d033b62-quick-dashboard-editor.png" width="2000" height="1000" style={{ boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)' }} />
 
-1. **Main Editor:** The main area to build the dashboard and apply interactive controls.
-2. **Settings & Deliver data:** Edit dashboard time zones, cache, other preferences, and deliver dashboard with export and shareable link.
-3. **Generate Canvas Dashboard:** Create another version in Canvas Dashboard. You will now have two dashboards: the original Quick Dashboard and the new Canvas Dashboard.
+1. **Main editor:** The main area to build the dashboard and apply interactive controls.
+2. **Settings & deliver data:** Edit dashboard time zones, cache, other preferences, and deliver dashboard with export and shareable link.
+3. **Generate canvas dashboard:** Create another version in canvas dashboard. You will now have two dashboards: the original quick dashboard and the new canvas dashboard.
 
-## Quick Dashboard components
+## Quick dashboard components
 
 A Quick Dashboard is composed of [**Widgets**](/docs/dashboards/quick-dashboards#widgets) and [**Filters**](/docs/dashboards/quick-dashboards#filters).
 
@@ -48,7 +49,7 @@ There are two types of widgets: **Report widget** and **Text widget**.
 
 <VideoPlayer src="https://media.holistics.io/d056867d-docs-quick-dashboard-filters.mp4" autoplay loop muted />
 
-## How to create a Quick Dashboard
+## How to create a quick dashboard
 
 ### Create a dashboard
 
@@ -68,7 +69,7 @@ After creating a dashboard, you can start adding widgets and filters directly fr
 <VideoPlayer src="https://media.holistics.io/a6ad6bdc-docs-quick-dashboard-add-widgets-filters.mp4" autoplay loop muted />
 
 
-## Compare Canvas Dashboard and Quick Dashboard
+## Compare Canvas dashboard and Quick dashboard
 <table>
   <thead style={{ backgroundColor: 'var(--ifm-color-success-contrast-background)' }}>
     <tr>

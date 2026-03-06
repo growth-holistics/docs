@@ -1,70 +1,195 @@
 .menu li.theme-doc-sidebar-item-category-level-1 {
-  margin-top: 24px; 
+  margin-top: 20px;
 }
+
 .menu li.theme-doc-sidebar-item-category-level-1:first-child {
-  margin-top: 12px;
+  margin-top: 8px;
 }
 
 .menu li.theme-doc-sidebar-item-category-level-1 > div > a.menu__link {
-  font-weight: 800;
-  font-size: 15px;
-  color: var(--ifm-menu-color) !important;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-gray-900);
+  padding-inline: 0;
 }
 
 .menu li.theme-doc-sidebar-item-category-level-1 > div.menu__list-item-collapsible {
   background: none;
 }
 
+/* Remove background from collapsible container on hover and active */
+.menu__list-item-collapsible:hover,
+.menu__list-item-collapsible--active {
+  background: none !important;
+}
+
+/* Allow ::before to overflow on collapsible items */
+.menu__list-item-collapsible,
+.menu__list-item,
+[class*="categoryLink"] {
+  overflow: visible !important;
+}
+
 nav.menu {
-  padding: 0.5rem;
+  padding-inline: var(--ifm-navbar-padding-horizontal);
+}
+
+.menu__list {
+  --menu-indent: 0px;
 }
 
 .menu__list .menu__list {
-  margin-left: 12px;
-  border-left: 1px solid #E3E7ED;
+  --menu-indent: 12px;
+  border-left: 1px solid var(--color-gray-300);
+  padding-left: 12px;
+}
+
+.menu__list .menu__list .menu__list {
+  --menu-indent: 24px;
+}
+
+.menu__list .menu__list .menu__list .menu__list {
+  --menu-indent: 36px;
+}
+
+.menu__list .menu__list .menu__list .menu__list .menu__list {
+  --menu-indent: 48px;
 }
 
 .menu {
   scroll-padding-bottom: 20%;
+  font-weight: var(--font-weight-regular);
 }
 
 .menu__link {
-  font-size: 90%;
-  line-height: 16px;
-  padding: var(--ifm-menu-link-padding-vertical);
+  padding-inline: 0;
+  font-size: .875rem;
+  line-height: 1.25rem;
+  border-radius: 6px;
+  position: relative;
+}
+
+.menu__link > span {
+  position: relative;
+  z-index: 1;
+}
+
+/* Background effect on hover */
+.menu__link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(-8px - var(--menu-indent, 0px));
+  right: -8px;
+  border-radius: 6px;
+  background: transparent;
+  transition: background 0.15s ease;
+  z-index: -1;
+}
+
+/* Extend ::before to cover sibling button caret */
+.menu__link:has(+ button.menu__caret)::before {
+  right: -32px;
+}
+
+/* Extended touch/hover area - exclude sublist items which use ::after for caret */
+.menu__link:not(.menu__link--sublist)::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: calc(-12px - var(--menu-indent, 0px));
+  right: -12px;
+  z-index: 0;
 }
 
 a.menu__link {
   transition: none !important;
-  -webkit-transition: none !important;
-  -moz-transition: none !important;
-  -o-transition: none !important;
-  transition-property: none !important;
-  -webkit-transition-property: none !important;
-  -moz-transition-property: none !important;
-  -o-transition-property: none !important;
-}
-
-.menu__link:active, .menu__link--active:not(.menu__link--sublist) {
-  font-weight: 600;
-  color: var(--ifm-color-primary);
 }
 
 .menu__link:hover {
+  background: none !important;
+}
+
+/* Only show hover state on links, excluding level-1 category headers */
+a.menu__link:hover::before,
+.menu__list-item-collapsible:has(button.menu__caret):hover a.menu__link::before {
   background: var(--ifm-menu-color-background-hover);
 }
 
-.menu__link--sublist {
-  font-weight: normal;
+/* Remove hover state from level-1 category headers (section titles) */
+.menu li.theme-doc-sidebar-item-category-level-1 > div > .menu__link:hover::before,
+.menu li.theme-doc-sidebar-item-category-level-1 > div.menu__list-item-collapsible:hover .menu__link::before {
+  background: transparent !important;
 }
 
-.menu__link--sublist[tabindex='0'] {
-  font-weight: 400;
+.menu li.theme-doc-sidebar-item-category-level-1 > div > .menu__link {
+  cursor: default;
 }
+
 .menu__link--sublist[tabindex='0'].menu__link--active {
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .menu__link--sublist:after {
   background-size: 1rem;
+}
+
+[data-theme="light"] .menu__link {
+  --ifm-menu-color: var(--color-gray-700);
+}
+[data-theme="dark"] aside.docSidebarContainer_0YBq {
+  background: var(--ifm-background-color);
+}
+
+.menu__link--active:not(.menu__link--sublist) {
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Remove background from all active links */
+.menu__link--active {
+  background: none !important;
+}
+
+/* Only show ::before background for non-category active links */
+/* Exclude both categoryLink and sublist (expandable categories) unless they're the current page */
+.menu__link--active:not([class*="categoryLink"]):not(.menu__link--sublist)::before {
+  background: color-mix(in srgb, var(--color-green-600) 10%, transparent);
+}
+
+/* Also show active state for category links that are the current page */
+.menu__link--sublist.menu__link--active[aria-current="page"]::before,
+.menu__link--active[class*="categoryLink"][aria-current="page"]::before {
+  background: color-mix(in srgb, var(--color-green-600) 10%, transparent);
+}
+
+/* Don't show active background on category link if a child link is also the current page */
+.menu__list-item:has(.menu__list .menu__link[aria-current="page"]) > .menu__list-item-collapsible .menu__link[aria-current="page"]::before {
+  background: transparent !important;
+}
+
+/* Green border on active links - positioned to align with parent's gray border */
+/* z-index: 0 to render above parent's gray border */
+.menu__list .menu__list :not(.api-method) > .menu__link--active:not([class*="categoryLink"]):not(.menu__link--sublist)::before,
+.menu__list .menu__list .menu__link--sublist.menu__link--active[aria-current="page"]::before,
+.menu__list .menu__list .menu__link--active[class*="categoryLink"][aria-current="page"]::before {
+  z-index: 0;
+  background:
+    linear-gradient(
+      to right,
+      transparent calc(var(--menu-indent, 12px) - 5px),
+      var(--color-green-600) calc(var(--menu-indent, 12px) - 5px),
+      var(--color-green-600) calc(var(--menu-indent, 12px) - 4px),
+      transparent calc(var(--menu-indent, 12px) - 4px)
+    ),
+    color-mix(in srgb, var(--color-green-600) 10%, transparent);
+}
+
+html[data-theme="dark"] .menu__link:hover {
+  color: var(--ifm-menu-color);
+}
+
+html[data-theme="dark"] a.menu__link:hover::before,
+html[data-theme="dark"] .menu__list-item-collapsible:has(button.menu__caret):hover a.menu__link::before {
+  background: color-mix(in srgb, var(--color-gray-600) 20%, transparent);
 }

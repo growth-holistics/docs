@@ -64,7 +64,7 @@ export default function ChangelogListHeader({
 }): ReactNode {
   return (
     <header className="margin-bottom--lg">
-      <Heading as="h1" style={{fontSize: '3rem'}}>
+      <Heading as="h1">
         {blogTitle}
       </Heading>
       <p>

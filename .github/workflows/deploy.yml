@@ -29,11 +29,35 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '24.3.0'
-          cache: 'yarn'
-          cache-dependency-path: 'docusaurus/yarn.lock'
+
+      - name: Set Corepack home
+        run: echo "COREPACK_HOME=$HOME/.cache/corepack" >> $GITHUB_ENV
+
+      - name: Cache Corepack
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.COREPACK_HOME }}
+          key: corepack-${{ runner.os }}-${{ hashFiles('docusaurus/package.json') }}
+          restore-keys: |
+            corepack-${{ runner.os }}-
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Cache dependencies
+        uses: actions/cache@v4
+        with:
+          path: docusaurus/node_modules
+          key: yarn-docusaurus-${{ runner.os }}-${{ hashFiles('docusaurus/yarn.lock') }}
+          restore-keys: |
+            yarn-docusaurus-${{ runner.os }}-
 
       - name: Install dependencies
-        run: yarn install
+        run: yarn install --immutable
+        working-directory: ./docusaurus
+
+      - name: Generate API docs from spec
+        run: yarn api-docs:gen
         working-directory: ./docusaurus
 
       - name: Build docs

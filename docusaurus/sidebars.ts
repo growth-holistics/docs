@@ -1,3 +1,5 @@
+import apiV2ReferenceSidebar from "./docs/api/v2/reference/sidebar";
+
 const sidebars = {
   docs: [
     // ===== Welcome =====
@@ -16,6 +18,7 @@ const sidebars = {
             "docs/key-concepts",
             "docs/difference",
             "docs/how-holistics-fits-data-stack",
+            "docs/open-semantic-layer",
           ],
         },
         {
@@ -74,6 +77,7 @@ const sidebars = {
               items: [
                 "docs/from-others/looker/index",
                 { type: "doc", id: "docs/from-others/looker/conceptual-differences" },
+                { type: "doc", id: "docs/from-others/looker/nested-aggregation", label: "Nested Aggregation: Looker vs Holistics" },
                 { type: "doc", id: "docs/from-others/looker/migration-guide", label: "Migration Quickstart" },
                 {
                   type: "category", label: "Migrating Objects",
@@ -400,7 +404,6 @@ const sidebars = {
             },
             "docs/actions",
             { type: "doc", id: "docs/data-format" },
-            { type: "doc", id: "docs/data-exploration/query-dataset", label: "Query Dataset from External Tools" },
           ],
         },
         {
@@ -532,6 +535,7 @@ const sidebars = {
                 "as-code/guides/aql-period-comparison",
                 "as-code/guides/aql-cohort-retention",
                 "as-code/guides/aql-cumulative-metrics",
+                "as-code/guides/aql-multi-period-kpi-summary",
                 // "guides/point-in-time-report",
               ]
             },
@@ -581,6 +585,7 @@ const sidebars = {
       label: "Holistics AI",
       items: [
         "docs/ai/index",
+        "docs/ai/architecture",
         {
           type: "category",
           collapsible: true,
@@ -594,6 +599,15 @@ const sidebars = {
         {
           type: "category",
           collapsible: true,
+          label: "MCP Server",
+          items: [
+            "docs/ai/mcp-server",
+            "docs/ai/guides/running-a-self-hosted-slack-bot",
+          ]
+        },
+        {
+          type: "category",
+          collapsible: true,
           label: "Enrich Context for AI",
           items: [
             "docs/ai/context/context-sources",
@@ -601,20 +615,17 @@ const sidebars = {
             "docs/ai/context/best-practices",
           ]
         },
-        "docs/ai/mcp-server",
-        "docs/ai/ai-settings",
-        "docs/ai/custom-ai-providers",
-        "docs/ai/architecture",
-        "docs/ai/data-policy",
-        "docs/ai/feature-roadmap",
         {
           type: "category",
           collapsible: true,
-          label: "Guides",
+          label: "Settings",
           items: [
-            "docs/ai/guides/running-a-self-hosted-slack-bot",
+            "docs/ai/ai-settings",
+            "docs/ai/custom-ai-providers",
           ]
         },
+        "docs/ai/data-policy",
+        "docs/ai/feature-roadmap",
       ],
     },
     { type: "category",
@@ -634,6 +645,7 @@ const sidebars = {
                 "docs/authentication/sso/index",
                 "docs/authentication/sso/okta",
                 "docs/authentication/sso/azure-active-directory",
+                "docs/authentication/sso/scim",
               ],
             },
           ],
@@ -665,12 +677,12 @@ const sidebars = {
     },
     {
       type: "category",
-      label: "Development Workflow",
+      label: "Developer Workflow",
       collapsible: false,
       items: [
         {
           type: "category",
-          label: "Version Control",
+          label: "Version Control (Git)",
           items: [
             { type: "doc", id: "docs/git-version-control/index", label: "Version Control with Git" },
             { type: "doc", id: "docs/git-version-control/external-git" },
@@ -679,59 +691,37 @@ const sidebars = {
             { type: "doc", id: "docs/git-version-control/resolve-merge-conflicts" },
           ]
         },
+        {
+          type: "category",
+          label: "Pull Request Workflow",
+          link: { type: "doc", id: "docs/continuous-integration/pr-workflow-auto-deploy" },
+          items: [
+            "docs/continuous-integration/pr-workflow-auto-deploy",
+            "docs/continuous-integration/github-pr-workflow",
+            "docs/continuous-integration/gitlab-mr-workflow",
+          ]
+        },
         { type: "doc", id: "docs/development/code-search", label: "Code Search" },
         {
           type: "category",
-          label: "Validation / Testing",
+          label: "CI/CD",
           items: [
-            { type: "doc", id: "docs/development/reporting-validation", label: "Reporting Validation" },
+            { type: "doc", id: "docs/development/dev-prod-mode", label: "Code Deployment" },
+            { type: "doc", id: "docs/continuous-integration/index", label: "CI/CD Overview" },
+            { type: "doc", id: "docs/continuous-integration/validation-api", label: "Validation API" },
+            { type: "doc", id: "docs/continuous-integration/auto-publish"},
           ]
         },
         {
           type: "category",
-          label: "Dynamic Environments",
+          label: "Multi-Environment Setup",
           items: [
             { type: "doc", id: "docs/development/dynamic-data-source", label: "Dynamic Data Sources" },
             { type: "doc", id: "docs/development/dynamic-schema", label: "Dynamic Schemas" },
             { type: "doc", id: "docs/continuous-integration/dynamic-dev-prod-environment", label: "Dynamic Environments" },
           ]
         },
-        {
-          type: "category",
-          label: "Publish to Production",
-          items: [
-            { type: "doc", id: "docs/development/dev-prod-mode", label: "Code Deployment" }
-          ]
-        },
-        {
-          type: "category",
-          label: "CI/CD",
-          items: [
-            "docs/continuous-integration/index",
-            "docs/continuous-integration/validation-api",
-            "docs/continuous-integration/auto-publish",
-            {
-              type: "category",
-              label: "Pull Request Workflow",
-              link: { type: "doc", id: "docs/continuous-integration/pr-workflow-auto-deploy" },
-              items: [
-                "docs/continuous-integration/pr-workflow-auto-deploy",
-                "docs/continuous-integration/github-pr-workflow",
-                "docs/continuous-integration/gitlab-mr-workflow",
-              ]
-            }
-          ]
-        },
-        {
-          type: "category",
-          label: "CLI",
-          link: { type: "doc", id: "docs/cli/index" },
-          items: [
-            "docs/cli/index",
-            "docs/cli/aml",
-            "docs/cli/dbt",
-          ],
-        },
+
         {
           type: "category",
           label: "dbt Integration",
@@ -838,45 +828,6 @@ const sidebars = {
     },
 
 
-
-    // ===== Embedded Analytics =====
-    { type: "category",
-      label: "Embedded Analytics",
-      collapsible: false,
-      items: [
-        { type: "doc", id: "docs/embedded-analytics/index", },
-        {
-          type: "category",
-          label: "Embed Dashboard",
-          link: { type: "doc", id: "docs/embedded-analytics/single-dashboard/index" },
-          items: [
-            { type: "doc", id: "docs/embedded-analytics/single-dashboard/index", },
-            { type: "doc", id: "docs/embedded-analytics/single-dashboard/basic-settings", },
-            { type: "doc", id: "docs/embedded-analytics/single-dashboard/permission-settings", },
-            { type: "doc", id: "docs/embedded-analytics/single-dashboard/drill-through-embed", },
-          ]
-        },
-        {
-          type: "category",
-          label: "Embed Portal",
-          link: { type: "doc", id: "docs/embedded-analytics/embed-portal/index" },
-          items: [
-            { type: "doc", id: "docs/embedded-analytics/embed-portal/index", },
-            { type: "doc", id: "docs/embedded-analytics/embed-portal/getting-started", },
-            { type: "doc", id: "docs/embedded-analytics/embed-portal/permission-settings", },
-            { type: "doc", id: "docs/embedded-analytics/embed-portal/interactive-embedding", },
-            { type: "doc", id: "docs/embedded-analytics/embed-portal/identity-workspace-settings", },
-            { type: "doc", id: "docs/embedded-analytics/embed-portal/manage-user-dashboards", },
-            { type: "doc", id: "docs/embedded-analytics/embed-portal/email-subscriptions", },
-          ]
-        },
-        { type: "doc", id: "docs/embedded-analytics/embed-portal/ask-ai", },
-        { type: "doc", id: "docs/embedded-analytics/dynamic-data-sources", },
-        { type: "doc", id: "docs/embedded-analytics/embed-workers", },
-        { type: "doc", id: "docs/embedded-analytics/security", label: "Security", },
-        { type: "doc", id: "docs/embedded-analytics/faqs", },
-      ]
-    },
 
 
     // ===== Security & Compliance =====
@@ -1102,6 +1053,9 @@ const sidebars = {
             { type: "doc", id: "docs/charts/dynamic-content-blocks/gallery/product-cards", label: "Product Cards Grid" },
             { type: "doc", id: "docs/charts/dynamic-content-blocks/gallery/user-profile", label: "User Profile Card" },
             { type: "doc", id: "docs/charts/dynamic-content-blocks/gallery/control-buttons", label: "Control Buttons" },
+            { type: "doc", id: "docs/charts/dynamic-content-blocks/gallery/retention-heatmap", label: "Retention Heatmap" },
+            { type: "doc", id: "docs/charts/dynamic-content-blocks/gallery/metrics-tree", label: "Metrics Tree" },
+            { type: "doc", id: "docs/charts/dynamic-content-blocks/gallery/calendar-heatmap", label: "Calendar Heatmap" },
           ],
         },
       ]
@@ -1404,21 +1358,128 @@ link: {
 
   api: [
     {
-      type: "link",
-      label: "API V2 Docs",
-      href: "/api",
+      type: "category",
+      label: "Getting Started",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "api/index", label: "Introduction" },
+        { type: "doc", id: "api/v2/getting-started", label: "Getting Started" },
+        { type: "doc", id: "api/v2/rate-limiting", label: "Rate Limiting" },
+        { type: "doc", id: "api/v2/errors", label: "Error Handling" },
+        { type: "doc", id: "api/v2/faqs", label: "FAQs" },
+      ],
     },
     {
       type: "category",
-      label: "API V1 Docs (Deprecated)",
+      label: "Tutorials",
+      collapsible: false,
       items: [
-        "api/index",
-        "api/v2/migrating-v1-to-v2",
-        "api/v1/user-api",
-        "api/v1/group-api",
+        { type: "doc", id: "api/v2/get-data", label: "Export Widget Data" },
+        { type: "doc", id: "api/v2/create-data-schedule", label: "Create Email Schedules via API" },
+        { type: "doc", id: "api/v2/create-data-alert", label: "Create Data Alerts via API" },
+        { type: "doc", id: "api/v2/query-data", label: "Query Datasets" },
       ],
     },
+    {
+      type: "category",
+      label: "CLI",
+      collapsible: false,
+      link: { type: "doc", id: "docs/cli/index" },
+      items: [
+        { type: "doc", id: "docs/cli/index", label: "CLI Overview" },
+        { type: "doc", id: "docs/cli/aml", label: "AML Commands" },
+        { type: "doc", id: "docs/cli/dbt", label: "dbt Commands" },
+      ],
+    },
+    {
+      type: "category",
+      label: "API v2",
+      collapsible: false,
+      items: apiV2ReferenceSidebar,
+    },
+    {
+      type: "category",
+      label: "API v1 (Deprecated)",
+      collapsed: true,
+      items: [
+        { type: "doc", id: "api/v2/migrating-v1-to-v2", label: "Migrating V1 to V2" },
+        { type: "doc", id: "api/v1/user-api", label: "V1 User API" },
+        { type: "doc", id: "api/v1/group-api", label: "V1 Group API" },
+        { type: "doc", id: "api/jobs", label: "Jobs API" },
+        { type: "doc", id: "docs/cli/v1", label: "CLI v1" },
+      ],
+    },
+  ],
 
+  embedded: [
+    {
+      type: "category",
+      label: "Getting Started",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "embedded/index", },
+        { type: "doc", id: "embedded/quickstart", },
+        {
+          type: 'link',
+          label: 'Demo Playground',
+          href: 'https://hooli.getholistics.com/',
+        },
+        {
+          type: "category",
+          label: "Single Dashboard",
+          link: { type: "doc", id: "embedded/single-dashboard/index" },
+          items: [
+            { type: "doc", id: "embedded/single-dashboard/index", },
+            { type: "doc", id: "embedded/single-dashboard/basic-settings", },
+            { type: "doc", id: "embedded/single-dashboard/permission-settings", },
+            { type: "doc", id: "embedded/single-dashboard/drill-through-embed", },
+          ]
+        },
+        {
+          type: "category",
+          label: "Embed Portal",
+          link: { type: "doc", id: "embedded/embed-portal/index" },
+          items: [
+            { type: "doc", id: "embedded/embed-portal/index", },
+            { type: "doc", id: "embedded/embed-portal/parameters-reference", },
+            { type: "doc", id: "embedded/embed-portal/permission-settings", },
+            { type: "doc", id: "embedded/embed-portal/interactive-embedding", },
+            { type: "doc", id: "embedded/embed-portal/identity-workspace-settings", },
+            { type: "doc", id: "embedded/embed-portal/manage-user-dashboards", },
+          ]
+        },
+      ]
+    },
+    {
+      type: "category",
+      label: "Features",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "embedded/ask-ai", },
+        { type: "doc", id: "embedded/email-subscriptions", },
+        { type: "doc", id: "embedded/dynamic-data-sources", },
+      ]
+    },
+    {
+      type: "category",
+      label: "Operations & Security",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "embedded/embed-workers", },
+        { type: "doc", id: "embedded/multi-environment", },
+        { type: "doc", id: "embedded/security", label: "Security", },
+      ]
+    },
+    {
+      type: "category",
+      label: "Use Cases & FAQs",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "embedded/role-based-portal-access", },
+        { type: "doc", id: "embedded/saas-tiered-plans", },
+        { type: "doc", id: "embedded/faqs", },
+      ]
+    },
   ],
 };
 

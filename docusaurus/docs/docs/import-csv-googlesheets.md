@@ -4,14 +4,12 @@ description: "Create data models from importing a CSV file or Google Sheets"
 ---
 
 :::tip Feature Availability
-- **CSV Import** is now available in closed beta!
-- **Google Sheets Import** is under development and will be released soon.
-
-If you'd like to participate in the CSV Import beta or be in the waitlist for Google Sheets Import early access, contact us via this **[Beta Request form](https://form.jotform.com/230511857392457/prefill/68763709323636a3f73b9dc4abce)**.
+- ✅ **CSV Import** is now available for everyone!
+- ⚒️ **Google Sheets Import** is under development, and will be released soon. If you want to join the waitlist for Google Sheets Import early access, contact us via this **[Beta Request form](https://form.jotform.com/230511857392457/prefill/68763709323636a3f73b9dc4abce)**.
 :::
 
 :::info
-Upon release, only **Admins** and **Data Analysts** can import CSV and Google Sheets data in the Development workspace. 
+At the moment, only **Admins** and **Data Analysts** can import CSV and Google Sheets data in the Development workspace. 
 
 In the future, we will work to support this capability for **Viewers** and **Explorers**.
 :::
@@ -68,7 +66,7 @@ Holistics currently supports importing data to the following databases:
 - PrestoDB
 - Amazon AWS Athena
 - Snowflake
-- Clickhouse
+- ClickHouse
 
 This feature is not yet available for other databases, such as Databricks or MotherDuck.
 
@@ -92,12 +90,4 @@ Notes:
 - This setting only specifies the default option. You can still change the schema when importing.
 - This setting is global for all data sources.
 
-<!--
-<img alt="" title="default-schema-option-global" src="https://cdn.holistics.io/product/modeling-write-schema-global-20251020-825.png"/>
-
-```
- ImportSettings {
-   default_schema: 'public' //<--Your destination schema goes here.
- }
-```
--->
+<img alt="The schema will be the default option in the Schema Selection dropdown" title="schema-selection-ui" src="https://media.holistics.io/b94c7418-default-import-schema-ui.png"/>

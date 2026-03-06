@@ -10,9 +10,10 @@ toc_max_heading_level: 3
 **Content Archiving** provides a way to hide outdated objects without permanently deleting them. This helps maintain a clean analytics environment while preserving access to historical content when needed.
 
 Once archived, the following will happen:
-  - Archived objects will have special indicator for their archival status
+  - Archived objects will have a special indicator for their archival status
   - On Reporting, they are hidden in folders/search (unless **Show archived items** is enabled)
   - They are also listed in the [Archive page](/docs/find-organize/archive#manage-archived-objects) to centralize management
+  - [Holistics AI](/docs/ai/context/best-practices#use-tags-to-flag-trusted-data) deprioritizes archived objects to ensure its answers avoid stale content.
 
 <VideoPlayer src="https://media.holistics.io/c885d285-docs-intro-video.mp4" autoplay loop muted />
 
@@ -22,8 +23,8 @@ Once archived, the following will happen:
 :::
 
 For **dashboards** specifically, once archived:
-  - [Data schedules](/docs/delivery/export-data#scheduled-delivery) and [data alerts](/docs/delivery/data-alert) are paused.
-  - [Auto-run for dashboards](/docs/interactions/interact-with-canvas-dashboard#disable-dashboard-auto-run) is disabled.
+  - [Data schedules](/docs/delivery/export-data#scheduled-export-to-email--slack--google-sheets--sftp) and [data alerts](/docs/delivery/data-alert) are paused.
+  - [Auto-run for dashboards](/docs/dashboards/settings#disable-dashboard-auto-run) is disabled.
   - [Shareable links](/docs/delivery/shareable-links) and [embedded links](/docs/delivery/public-embedding) continue working as usual.
 
 ## Set up
@@ -58,9 +59,9 @@ Deleting an archived item removes it completely from all locations in the applic
 
 Archive recommendations identify inactive objects suitable for archival. Admins and analysts can access the **Archive recommendations** panel on the **Archive** page to review and archive them.
 
-An object is recommended for archival if it has shown no activity for 30 days or more:
-- **Dashboard:** No views, including views originating from Reporting, sharable links, and embedded links.
-- **Dataset:** No direct views or related dashboards have been opened. (Any view that counts toward a dashboard will also count as usage for the underlying dataset).
+Holistics recommends an object for archival if it has shown no activity on Reporting for **30 days or more**:
+- **Dashboard:** No internal or external views (shareable links, embedded links).
+- **Dataset:** No direct dataset views, and no views on canvas dashboards that use this dataset.
 - **Data model, widget, field:** To be supported
 
 You can safely inspect any item on the recommendation list before deciding to archive it, as these views don't count toward usage metrics.

@@ -1,0 +1,13 @@
+:root {
+  --font-weight-regular: 400;
+  --font-weight-medium: 510;
+  --font-weight-semibold: 590;
+  --font-size-h1:  clamp(2.5rem, 3.306vw + 1.645rem, 4rem);
+  --line-height-h1: clamp(3rem, 3.614vw + 2.065rem, 4.64rem);
+  --font-size-h2: clamp(2rem, 2.204vw + 1.43rem, 3rem);
+  --line-height-h2: clamp(2.4rem, 2.38vw + 1.784rem, 3.48rem);
+  --font-size-h3: clamp(1.5rem, 1rem + 2.5vw, 2rem);
+  --line-height-h3: clamp(1.8rem, 1.2rem + 3vw, 2.4rem);
+  --font-size-h4: clamp(1.375rem, -0.275vw + 1.571rem, 1.5rem);
+  --line-height-h4: clamp(1.65rem, -0.198vw + 1.791rem, 1.74rem);
+}

@@ -3,101 +3,12 @@ info:
   title: Holistics API
   version: '2.0'
   description: >
-    # Introduction
-
-    Using these APIs, you are able to programmatically work with Holistics. For
-    example:
+    Using these APIs, you can programmatically work with Holistics - retrieve
+    report data, trigger schedules, manage users, and more.
 
 
-    - You can programmatically retrieve CSV, XLSX, etc. data from any Holistics
-    report.
-
-    - You can use our API to trigger execution of an data schedule, transform or
-    data import.
-
-    etc...
-
-
-    This is useful especially if you need to pass live data to your other
-    applications.
-
-    For example, you may want to feed a live CSV endpoint of your user
-    segmentation list into your email marketing application so that you can
-    always get fresh data upon retrieving them.
-
-
-    **NOTE**: Please note that Holistics **API version** does not correlate with
-    Holistics **feature version**.
-
-    For example, Holistics API v2 can support operations on all Holistics 2.0,
-    2.7 and 3.0.
-
-
-    # Data center regions
-
-    API data is limited to specific regions. For example, if your want to access
-    data from the US region, you need to use the subdomain
-    https://us.holistics.io.
-
-    Below is the API subdomain corresponding with data center's region.
-
-
-    |Region                | URL                                |
-
-    |----------------------|------------------------------------|
-
-    |Asia-Pacific (APAC)   | https://secure.holistics.io/api/v2 |
-
-    |Europe (EU)           | https://eu.holistics.io/api/v2     |
-
-    |United States (US)    | https://us.holistics.io/api/v2     |
-
-
-    If you do not know which data center your Holistics' account is currently
-    on, check out this
-    [docs](https://docs.holistics.io/docs/data-centers#how-do-i-know-which-data-center-im-on).
-
-
-    # Authentication
-
-    <SecurityDefinition />
-
-    <h3> Allow user API access </h3>
-
-    In order for a user to use API key, they must be allowed to use API access
-    in <a href="https://secure.holistics.io/manage/users"> User Management</a>.
-    Edit the User and tick the checkbox <strong>Allow API access</strong>:
-
-    <video style="width: 100%;" autoplay controls muted>
-      <source src="https://cdn.holistics.io/docs/api/enable-user-api-access.mp4" type="video/mp4">
-    </video>
-
-
-    <h3> API Key </h3>
-
-    The allowed user can then visit <a href=
-    "https://secure.holistics.io/users/settings">User Settings</a> and generate
-    a new API key.
-
-
-    ![Retrieve API key](https://cdn.holistics.io/docs-images/new_api_key.png)
-
-
-    Then, they can set the API key in the request header when calling Holistics
-    APIs.
-
-    ### API Request Authorization
-
-    Set the HTTP header `X-Holistics-Key` to your API key. Example:
-
-    ```bash
-
-    curl -X GET \
-      -H "Accept:application/json" \
-      -H "Content-Type:application/json" \
-      -H "X-Holistics-Key:$your_api_key" \
-      https://secure.holistics.io/api/v2/users/me
-    ```
+    For setup instructions, see the [Getting Started
+    guide](/api/v2/getting-started).
   contact:
     name: Holistics Support
     email: support@holistics.io
@@ -168,6 +79,7 @@ components:
         is_archived:
           type: boolean
           description: The schedule is paused because the associated dashboard is archived.
+          readOnly: true
       required:
         - repeat
         - paused
@@ -182,9 +94,6 @@ components:
       description: >-
         Condition that can be applied on the Data Modeling layer to filter your
         data.
-
-
-        [Examples](#section/DataModelingCondition)
       properties:
         modifier:
           type: string
@@ -666,8 +575,8 @@ components:
               nullable: true
               description: >-
                 Email subject. In default, source title will be used if title is
-                not available. Dynamic title:
-                https://docs.holistics.io/docs/delivery/email-schedules/#dynamic-variables.
+                not available. Dynamic title: [Dynamic
+                Variables](/docs/delivery/email-schedules/#dynamic-variables).
             recipients:
               type: array
               items:
@@ -1293,6 +1202,33 @@ components:
         personal_item:
           $ref: '#/components/schemas/PersonalItem'
           x-holistics-internal: true
+    Viz:
+      type: object
+      properties:
+        dataset_id:
+          type: number
+        viz_setting:
+          $ref: '#/components/schemas/VizSetting'
+      required:
+        - dataset_id
+        - viz_setting
+    VizBlock:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - VizBlock
+        uname:
+          type: string
+        label:
+          nullable: true
+          type: string
+        description:
+          nullable: true
+          type: string
+        viz:
+          $ref: '#/components/schemas/Viz'
     DashboardWidget:
       type: object
       properties:
@@ -1337,38 +1273,14 @@ components:
           $ref: '#/components/schemas/Dashboard'
         query_report:
           $ref: '#/components/schemas/QueryReport'
+        viz_block_definition:
+          x-holistics-internal: true
+          $ref: '#/components/schemas/VizBlock'
       required:
         - id
         - source_id
         - source_type
         - permissions
-    Viz:
-      type: object
-      properties:
-        dataset_id:
-          type: number
-        viz_setting:
-          $ref: '#/components/schemas/VizSetting'
-      required:
-        - dataset_id
-        - viz_setting
-    VizBlock:
-      type: object
-      properties:
-        type:
-          type: string
-          enum:
-            - VizBlock
-        uname:
-          type: string
-        label:
-          nullable: true
-          type: string
-        description:
-          nullable: true
-          type: string
-        viz:
-          $ref: '#/components/schemas/Viz'
     label:
       type: string
     filter_type:
@@ -1824,7 +1736,7 @@ components:
                 The ID of another existing Pending/Starting/Running job.
 
                 For more information, see [Job
-                duplication](https://docs.holistics.io/docs/api/jobs#job-duplication).
+                duplication](/docs/api/jobs#job-duplication).
 
 
                 Note: Only available for Jobs with status `already_existed`.
@@ -2206,8 +2118,8 @@ components:
               type: string
               description: >-
                 Email subject. In default, source title will be used if title is
-                not available. Dynamic title:
-                https://docs.holistics.io/docs/delivery/email-schedules/#dynamic-variables.
+                not available. Dynamic title: [Dynamic
+                Variables](/docs/delivery/email-schedules/#dynamic-variables).
             recipients:
               type: array
               items:
@@ -3416,6 +3328,61 @@ components:
           nullable: true
       required:
         - answer
+    Conversation:
+      type: object
+      properties:
+        id:
+          type: string
+        tenant_id:
+          type: integer
+        user_id:
+          type: integer
+        created_at:
+          type: string
+        updated_at:
+          type: string
+        title:
+          type: string
+    UserChatLog:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - user
+        message:
+          type: string
+        start_timestamp:
+          type: string
+        end_timestamp:
+          type: string
+        pinned_contexts:
+          type: array
+          items:
+            type: string
+        tenant_id:
+          type: integer
+        user_id:
+          type: integer
+    BotChatLog:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - bot
+        query:
+          type: string
+        answer:
+          type: string
+        start_timestamp:
+          type: string
+        end_timestamp:
+          type: string
+        tenant_id:
+          type: integer
+        user_id:
+          type: integer
     SecretProvider:
       type: string
       enum:
@@ -3493,6 +3460,15 @@ components:
         default: 20
         minimum: 1
         maximum: 100
+    Page:
+      name: page
+      in: query
+      description: >-
+        Page number for offset-based pagination (1-indexed). When provided,
+        cursor-based pagination (before/after) is ignored.
+      schema:
+        type: integer
+        minimum: 1
     SearchTerm:
       name: search_term
       in: query
@@ -3554,10 +3530,10 @@ components:
             $ref: '#/components/schemas/BaseError'
     AsyncResult:
       description: >-
-        Async result.  
+        Async result.
 
         The operation will be executed asynchronously in a Job. You can check
-        Job status using [Jobs APIs](#tag/Jobs). 
+        Job status using [Jobs APIs](/api/v2/reference/jobs). 
       content:
         application/json:
           schema:
@@ -3710,6 +3686,111 @@ components:
             separator: ','
 paths:
   /data_schedules:
+    get:
+      operationId: DataSchedules_List
+      summary: List Data Schedules
+      tags:
+        - Data Schedules
+      parameters:
+        - $ref: '#/components/parameters/Before'
+        - $ref: '#/components/parameters/After'
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/SearchTerm'
+        - name: sort
+          in: query
+          description: Sort order for the records.
+          schema:
+            type: string
+            enum:
+              - id_asc
+              - id_desc
+              - title_asc
+              - title_desc
+              - destination_asc
+              - destination_desc
+              - source_title_asc
+              - source_title_desc
+              - last_run_asc
+              - last_run_desc
+              - org_id_asc
+              - org_id_desc
+              - external_user_id_asc
+              - external_user_id_desc
+            default: id_asc
+        - name: dest_type
+          in: query
+          description: Filter by destination type.
+          schema:
+            type: string
+            enum:
+              - EmailDest
+              - SlackDest
+              - Adls2Dest
+              - SftpDest
+              - EmailSubscriptionDest
+        - name: source_type
+          in: query
+          description: Filter by source type.
+          schema:
+            type: string
+            enum:
+              - QueryReport
+              - Dashboard
+        - name: source_id
+          in: query
+          description: Filter by source id.
+          schema:
+            type: integer
+        - name: creator_roles
+          in: query
+          description: >-
+            Filter schedules by creator roles. Default includes all roles except
+            'embed'. Pass array of roles to filter by specific user roles.
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - admin
+                - growth_admin
+                - analyst
+                - user
+                - public
+                - explorer
+                - embed
+            default:
+              - admin
+              - growth_admin
+              - analyst
+              - user
+              - public
+              - explorer
+      responses:
+        '200':
+          description: List of Data Schedules.
+          content:
+            application/json:
+              schema:
+                type: object
+                allOf:
+                  - type: object
+                    properties:
+                      data_schedules:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/DataSchedule'
+                      total_count:
+                        type: integer
+                        description: >-
+                          Total number of records matching the query (before
+                          pagination).
+                    required:
+                      - data_schedules
+                      - total_count
+                  - $ref: '#/components/schemas/PaginationCursor'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
     post:
       operationId: DataSchedules_Create
       summary: Create a Data Schedule
@@ -3748,71 +3829,6 @@ paths:
           $ref: '#/components/responses/PermissionDeniedError'
         '422':
           $ref: '#/components/responses/InvalidOperationError'
-    get:
-      operationId: DataSchedules_List
-      summary: List Data Schedules
-      tags:
-        - Data Schedules
-      parameters:
-        - $ref: '#/components/parameters/Before'
-        - $ref: '#/components/parameters/After'
-        - $ref: '#/components/parameters/Limit'
-        - $ref: '#/components/parameters/SearchTerm'
-        - name: sort
-          in: query
-          description: Sort order for the records.
-          schema:
-            type: string
-            enum:
-              - id_asc
-              - id_desc
-              - title_asc
-              - title_desc
-              - destination_asc
-              - destination_desc
-            default: id_asc
-        - name: dest_type
-          in: query
-          description: Filter by destination type.
-          schema:
-            type: string
-            enum:
-              - EmailDest
-              - SlackDest
-              - Adls2Dest
-              - SftpDest
-        - name: source_type
-          in: query
-          description: Filter by source type.
-          schema:
-            type: string
-            enum:
-              - QueryReport
-              - Dashboard
-        - name: source_id
-          in: query
-          description: Filter by source id.
-          schema:
-            type: integer
-      responses:
-        '200':
-          description: List of Data Schedules.
-          content:
-            application/json:
-              schema:
-                type: object
-                allOf:
-                  - type: object
-                    properties:
-                      data_schedules:
-                        type: array
-                        items:
-                          $ref: '#/components/schemas/DataSchedule'
-                    required:
-                      - data_schedules
-                  - $ref: '#/components/schemas/PaginationCursor'
-        '401':
-          $ref: '#/components/responses/UnauthorizedError'
   /data_schedules/{id}:
     parameters:
       - $ref: '#/components/parameters/IntResourceId'
@@ -4059,8 +4075,7 @@ paths:
         conditions, or default filter conditions if not submitted) and storing
         the widgets' results into Holistics cache.
 
-        <br>Read more about Data Caching at
-        https://docs.holistics.io/docs/data-caching.
+        Read more about [Data Caching](/docs/data-caching).
       tags:
         - Dashboards
       requestBody:
@@ -4212,7 +4227,7 @@ paths:
           $ref: '#/components/responses/InvalidOperationError'
   /dashboard_widgets/{id}:
     parameters:
-      - $ref: '#/components/parameters/IntResourceId'
+      - $ref: '#/components/parameters/ResourceId'
     get:
       operationId: DashboardWidgets_Get
       summary: Get a Dashboard Widget
@@ -4274,9 +4289,9 @@ paths:
       summary: Export a Dashboard Widget
       description: >-
         See more details on how to export a widget at [Get
-        Data](#section/Get-Reporting-Data-via-API). When the Job is finished,
-        you can download the exported file using the [download export
-        API](#tag/Exports/operation/Exports_Download).
+        Data](/api/v2/get-data). When the Job is finished, you can download the
+        exported file using the [download export
+        API](/api/v2/reference/exports-download).
       tags:
         - Dashboard Widgets
       requestBody:
@@ -4412,18 +4427,14 @@ paths:
       description: >
         Fetch the result data of a Job.
 
-        <br/>
-
-        <br/>
 
         Notes:
 
-        * To check job info and status, use <a
-        href='#tag/Jobs/operation/Jobs_Get'>GET /jobs/{id} </a>.
+        * To check job info and status, use [GET
+        /jobs/{id}](/api/v2/reference/jobs-get).
 
-        * To download the result of an export job, use <a
-        href='#tag/Exports/operation/Exports_Download'>GET
-        /exports/download</a>.
+        * To download the result of an export job, use [GET
+        /exports/download](/api/v2/reference/exports-download).
       x-holistics-internal: false
       tags:
         - Jobs
@@ -4459,39 +4470,6 @@ paths:
         '422':
           $ref: '#/components/responses/ExportJobNotReady'
   /data_alerts:
-    post:
-      operationId: DataAlerts_Create
-      summary: Create a Data Alert
-      tags:
-        - Data Alerts
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                data_alert:
-                  $ref: '#/components/schemas/DataAlert'
-              required:
-                - data_alert
-      responses:
-        '201':
-          description: Data Alert was created successfully.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data_alert:
-                    $ref: '#/components/schemas/DataAlert'
-                required:
-                  - data_alert
-        '400':
-          $ref: '#/components/responses/InvalidParametersError'
-        '403':
-          $ref: '#/components/responses/PermissionDeniedError'
-        '422':
-          $ref: '#/components/responses/InvalidOperationError'
     get:
       operationId: DataAlerts_List
       summary: List Data Alerts
@@ -4544,6 +4522,39 @@ paths:
                   - data_alerts
         '401':
           $ref: '#/components/responses/UnauthorizedError'
+    post:
+      operationId: DataAlerts_Create
+      summary: Create a Data Alert
+      tags:
+        - Data Alerts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data_alert:
+                  $ref: '#/components/schemas/DataAlert'
+              required:
+                - data_alert
+      responses:
+        '201':
+          description: Data Alert was created successfully.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data_alert:
+                    $ref: '#/components/schemas/DataAlert'
+                required:
+                  - data_alert
+        '400':
+          $ref: '#/components/responses/InvalidParametersError'
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
+        '422':
+          $ref: '#/components/responses/InvalidOperationError'
   /data_alerts/{id}:
     parameters:
       - $ref: '#/components/parameters/IntResourceId'
@@ -4730,16 +4741,18 @@ paths:
     post:
       operationId: DataSources_BustExplorationCache
       summary: Bust Exploration Cache (Beta)
-      description: >-
-        <i>This feature is currently in Beta.</i> </br> </br> Bust (invalidate)
-        all exploration/report <a
-        href='https://docs.holistics.io/docs/data-caching'
-        target='_blank'>cache</a> of the specified Data Source. After a
-        successful busting, all <b>explorations/reports</b> running on the
-        <b>specified Data Source</b> will return <b>fresh</b> data.</br> </br>
-        Please note that this does <b>not</b> bust or trigger the Data Source's
-        <a href='https://docs.holistics.io/docs/storage-settings'
-        target='_blank'>Model Storages</a>. Hence, even after calling this API,
+      description: >
+        *This feature is currently in Beta.*
+
+
+        Bust (invalidate) all exploration/report [cache](/docs/data-caching) of
+        the specified Data Source. After a successful busting, all
+        explorations/reports running on the specified Data Source will return
+        fresh data.
+
+
+        Please note that this does not bust or trigger the Data Source's [Model
+        Storages](/docs/storage-settings). Hence, even after calling this API,
         the explorations/reports can only be as fresh as the data persisted in
         the Model Storages.
       tags:
@@ -4858,7 +4871,7 @@ paths:
           $ref: '#/components/responses/RateLimitExceedError'
     delete:
       operationId: DataSets_Delete
-      summary: Delete a Data Set.
+      summary: Delete a Data Set
       description: >-
         We do not support deleting data set created from AML yet, try deleting
         it from Development. Send your request to support@holistics.io if you
@@ -5126,7 +5139,7 @@ paths:
                     enable_export_data:
                       description: >-
                         [(Enterprise feature) Allow/disallow exporting
-                        data](https://docs.holistics.io/docs/user-management#enterprise-feature-allowdisallow-exporting-data).
+                        data](/docs/user-management#enterprise-feature-allowdisallow-exporting-data).
                       type: boolean
                     group_ids:
                       description: List of new Group ids that the User will be assigned to.
@@ -5199,7 +5212,7 @@ paths:
                 enable_export_data:
                   description: >-
                     [(Enterprise feature) Allow/disallow exporting
-                    data](https://docs.holistics.io/docs/user-management#enterprise-feature-allowdisallow-exporting-data).
+                    data](/docs/user-management#enterprise-feature-allowdisallow-exporting-data).
                   type: boolean
                 group_ids:
                   description: List of Group ids that the Users will be assigned to.
@@ -5268,7 +5281,7 @@ paths:
       - $ref: '#/components/parameters/IntResourceId'
     post:
       operationId: Users_RevokeAuthenticationToken
-      summary: Revoke User API key.
+      summary: Revoke User API Key
       description: Admin can revoke all users' tokens. Users can revoke their tokens.
       tags:
         - Users
@@ -5327,6 +5340,38 @@ paths:
         '401':
           $ref: '#/components/responses/UnauthorizedError'
   /user_attributes:
+    get:
+      operationId: UserAttributes_List
+      summary: List User Attributes
+      description: >-
+        List [User Attributes](/docs/user-attributes) including [System
+        Attributes](/docs/user-attributes#system-user-attributes)
+      tags:
+        - User Attributes
+      parameters:
+        - $ref: '#/components/parameters/Before'
+        - $ref: '#/components/parameters/After'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: List of User Attributes.
+          content:
+            application/json:
+              schema:
+                type: object
+                allOf:
+                  - type: object
+                    properties:
+                      user_attributes:
+                        description: List of User Attributes, including System Attributes.
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/UserAttribute'
+                    required:
+                      - user_attributes
+                  - $ref: '#/components/schemas/PaginationCursor'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
     post:
       operationId: UserAttributes_Create
       summary: Create a User Attribute
@@ -5362,39 +5407,6 @@ paths:
           $ref: '#/components/responses/UnauthorizedError'
         '422':
           $ref: '#/components/responses/InvalidParametersError'
-    get:
-      operationId: UserAttributes_List
-      summary: List User Attributes
-      description: >-
-        List [User Attributes](https://docs.holistics.io/docs/user-attributes)
-        including [System
-        Attributes](https://docs.holistics.io/docs/user-attributes#system-user-attributes)
-      tags:
-        - User Attributes
-      parameters:
-        - $ref: '#/components/parameters/Before'
-        - $ref: '#/components/parameters/After'
-        - $ref: '#/components/parameters/Limit'
-      responses:
-        '200':
-          description: List of User Attributes.
-          content:
-            application/json:
-              schema:
-                type: object
-                allOf:
-                  - type: object
-                    properties:
-                      user_attributes:
-                        description: List of User Attributes, including System Attributes.
-                        type: array
-                        items:
-                          $ref: '#/components/schemas/UserAttribute'
-                    required:
-                      - user_attributes
-                  - $ref: '#/components/schemas/PaginationCursor'
-        '401':
-          $ref: '#/components/responses/UnauthorizedError'
   /user_attributes/{id}:
     parameters:
       - $ref: '#/components/parameters/IntResourceId'
@@ -5683,37 +5695,6 @@ paths:
         '422':
           $ref: '#/components/responses/InvalidOperationError'
   /shareable_links:
-    post:
-      operationId: ShareableLinks_Create
-      summary: Create a Shareable Link
-      tags:
-        - Shareable Links
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                shareable_link:
-                  $ref: '#/components/schemas/ShareableLink'
-              required:
-                - shareable_link
-      responses:
-        '201':
-          description: Shareable Link was created successfully.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  shareable_link:
-                    $ref: '#/components/schemas/ShareableLink'
-                required:
-                  - shareable_link
-        '403':
-          $ref: '#/components/responses/PermissionDeniedError'
-        '422':
-          $ref: '#/components/responses/InvalidParametersError'
     get:
       operationId: ShareableLinks_List
       summary: List Shareable Links
@@ -5765,6 +5746,37 @@ paths:
                   - $ref: '#/components/schemas/PaginationCursor'
         '401':
           $ref: '#/components/responses/UnauthorizedError'
+    post:
+      operationId: ShareableLinks_Create
+      summary: Create a Shareable Link
+      tags:
+        - Shareable Links
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                shareable_link:
+                  $ref: '#/components/schemas/ShareableLink'
+              required:
+                - shareable_link
+      responses:
+        '201':
+          description: Shareable Link was created successfully.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  shareable_link:
+                    $ref: '#/components/schemas/ShareableLink'
+                required:
+                  - shareable_link
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
+        '422':
+          $ref: '#/components/responses/InvalidParametersError'
   /shareable_links/{id}:
     parameters:
       - $ref: '#/components/parameters/IntResourceId'
@@ -5836,42 +5848,6 @@ paths:
           description: User doesn't have permission to delete Shareable Link.
           $ref: '#/components/responses/PermissionDeniedError'
   /groups:
-    post:
-      operationId: Groups_Create
-      summary: Create a Group
-      tags:
-        - Groups
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                group:
-                  type: object
-                  properties:
-                    name:
-                      type: string
-                  required:
-                    - name
-              required:
-                - group
-      responses:
-        '201':
-          description: Group was created successfully.
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  group:
-                    $ref: '#/components/schemas/Group'
-                required:
-                  - group
-        '403':
-          $ref: '#/components/responses/PermissionDeniedError'
-        '422':
-          $ref: '#/components/responses/InvalidOperationError'
     get:
       operationId: Groups_List
       summary: List Groups
@@ -5969,6 +5945,42 @@ paths:
                   - $ref: '#/components/schemas/PaginationCursor'
         '403':
           $ref: '#/components/responses/PermissionDeniedError'
+    post:
+      operationId: Groups_Create
+      summary: Create a Group
+      tags:
+        - Groups
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                group:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                  required:
+                    - name
+              required:
+                - group
+      responses:
+        '201':
+          description: Group was created successfully.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  group:
+                    $ref: '#/components/schemas/Group'
+                required:
+                  - group
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
+        '422':
+          $ref: '#/components/responses/InvalidOperationError'
   /groups/{id}:
     parameters:
       - $ref: '#/components/parameters/IntResourceId'
@@ -6168,11 +6180,10 @@ paths:
       security: []
       operationId: Embed_ShortenToken
       summary: Create a Shortened embed token
-      description: >-
-        Use this API to <a
-        href='docs/embedded-analytics/faqs#i-received-an-error-414-request-uri-too-large-error'
-        target='_blank'>shorten the embed token</a> if the URL exceeds the
-        browser's size limit.
+      description: >
+        Use this API to [shorten the embed
+        token](/embedded/faqs#i-received-an-error-414-request-uri-too-large-error)
+        if the URL exceeds the browser's size limit.
       tags:
         - Embed
       parameters:
@@ -6214,10 +6225,9 @@ paths:
       tags:
         - Tagging System
       summary: List all production tags
-      description: >-
-        Use this API to list all tags that are available in your <a
-        href='docs/find-organize/tags#create-tags' target='_blank'>production
-        tags.aml file</a>.
+      description: >
+        Use this API to list all tags that are available in your [production
+        tags.aml file](/docs/find-organize/tags#create-tags).
       responses:
         '200':
           description: List of production tags.
@@ -6327,7 +6337,68 @@ paths:
           $ref: '#/components/responses/AsyncResult'
         '403':
           $ref: '#/components/responses/PermissionDeniedError'
-  /tags/recommend_archived_objects: {}
+  /tags/recommend_archivable_objects:
+    get:
+      operationId: TaggingSystem_RecommendArchivableObjects
+      summary: Get all AML objects that are recommended to be archived
+      tags:
+        - Tagging System
+      description: >-
+        Return a list of AML dashboards and datasets which have not been viewed
+        for more than 30 days
+      responses:
+        '200':
+          description: AML objects that are recommended to be archived.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  archivable_objects:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        title:
+                          type: string
+                        type:
+                          type: string
+                        description:
+                          type: string
+                          nullable: true
+                        tags:
+                          type: array
+                          nullable: true
+                          items:
+                            type: string
+                        uname:
+                          type: string
+                        owner_name:
+                          type: string
+                        project_id:
+                          type: integer
+                        permissions:
+                          type: object
+                          properties:
+                            can_live_update:
+                              type: boolean
+                            can_edit:
+                              type: boolean
+                        last_viewed_at:
+                          type: string
+                          nullable: true
+                        email_schedules_count:
+                          type: integer
+                          nullable: true
+                        data_alerts_count:
+                          type: integer
+                          nullable: true
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
   /git_webhooks/github_event:
     post:
       operationId: GitWebhooks_GithubEvent
@@ -6421,152 +6492,6 @@ paths:
         '422':
           $ref: '#/components/responses/InvalidOperationError'
 tags:
-  - name: Errors
-    description: >
-      |HTTP Code|Description|
-
-      ---|---
-
-      |200 - OK|Everything worked as expected.|
-
-      |400 - Bad Request|The request was unacceptable due to missing request
-      parameter or wrong request structure.|
-
-      |401 - Unauthorized|No valid API key provided.|
-
-      |403 - Forbidden|The API Key owner does not have permission to perform the
-      request.|
-
-      |404 - Not Found|The requested resource does not exist or cannot found.|
-
-      |422 - Unprocessable Entity|Cannot process the request parameter due to
-      semantic errors. See the message for more detail.|
-
-      |429 - Too Many Requests|Too many requests were sent.|
-
-      |500 - Internal Holistics Error|Something went wrong on Holistics side
-      (rarely).|
-
-
-      |Error type|Description|
-
-      ---|---
-
-      |BaseError|Base schema for all types of errors.|
-
-      |RecordError|Error when saving a record.|
-
-      |InvalidParameterError|One or more parameters are missing or do not
-      satisfy the endpoint's requirements.|
-
-      |AuthError|Could not authorize current user, typically due to missing or
-      expired authentication token.|
-
-      |MaintenanceError|Your admins has set Holistics to Maintenance mode|
-
-      |SubscriptionError|The subscription of the tenant does not have permission
-      to access the resource. |
-
-      |PermissionDeniedError|The API Key owner does not have permission to
-      access a resource.|
-
-      |InternalHolisticsError|Internal Holistics error. Please provide us the
-      `debug id` in error message so we can investigate further.|
-
-      |InvalidOperationError|Can not process your action due to system
-      constraints.
-
-
-      ### Base Error (All errors inherit from this):
-
-
-      <SchemaDefinition schemaRef="#/components/schemas/_BaseError" />
-
-
-      ### Record Error:
-
-
-      <SchemaDefinition schemaRef="#/components/schemas/_RecordError" />
-  - name: Rate-Limiting
-    description: >
-      ## Overview
-
-      To prevent DDoS attacks, every API request should go through our rate
-      limit layer which will throttle the request if a user exceeds limit
-      quotas. The rate limit is based on user and endpoint, quotas (per time
-      frame) which maybe different for each endpoint are divided by levels as
-      the table below:
-
-
-      |    Level      |  Quota   |                
-      Note                                    |
-
-      |---------------|----------|---------------------------------------------------------|
-
-      |   Level 1     |   120    |   At least every API request is this
-      level              |
-
-      |   Level 2     |   60     |   Request requires a lot of
-      resource                    |
-
-      |   Level 3     |   20     |   Request that heavily affect our server's
-      resources    |
-
-
-      ## Return Header And Status Code
-
-
-      If a request is blocked because of it exceed the limit quota, status code
-      is set to <span style="color:red">429: Too Many Requests</span><br>
-
-
-      Every API request returns header contains the following fields:
-
-
-      <span style="color:red">RateLimit-Limit</span>:
-      <em>your_limit_quota_of_endpoint</em><br>
-
-      <span style="color:red">RateLimit-Remaining</span>:
-      <em>remaining_requests_until_reset</em><br>
-
-      <span style="color:red">RateLimit-Reset</span>:
-      <em>next_reset_time</em><br>
-
-      <span style="color:red">Retry-After</span>: <em>next_reset_time(only
-      available when status code is 429)</em><br>
-  - name: Tutorials
-    description: "# Get Reporting Data via API\n\n\n## Introduction\n\nThis short tutorial shows you how to use the Holistics APIs to get report data in raw tabular form (CSV, Excel).\n\nThis tutorial uses Ruby, but you can easily use any other language for it.\n\n> ⓘ **INFO**\n>\n> We'll be working on client libraries wrapper around our API. Once done, using the APIs will be simpler by just making a few function calls.\n\n## Mechanism\n\nSince Holistics uses a async job queuing system to process job, you can't make a single API call to retrieve the results. We need to submit an 'export request', then wait for the export job to finish, and then make an API call to download the results.\n\n\n**API Endpoints used:**\n- [Export a Dashboard Widget](#tag/Dashboard-Widgets/operation/DashboardWidgets_SubmitExport)\n- [Download an exported job](#tag/Exports/operation/Exports_Download)\n\n## Steps\n\nLet's go through the steps here.\n\n### 1. Setting Up API Key\n\nPlease see [guide](/api/index.md) to set up and retrieve your API key.\n\n### 2. Initial code structure\n\nTo make things simple and reusable, we'll wrap our code around a `HolisticsAPI` class. We'll also use the [httprb](https://github.com/httprb/http) gem to handle making HTTP calls.\n\n```ruby\nrequire 'http'\nclass HolisticsAPI\n  def initialize(api_key, host: 'secure.holistics.io')\n    @api_key = api_key\n    @api_url = \"https://#{host}/api/v2\"\n    @http = HTTP.headers({'X-Holistics-Key' => @api_key})\n  end\nend\n```\n\n### 3. (Optional) Get Filters ID for your Dashboard Export\n\nIf you want to include **Filters** in your export, you will need to get their Filter IDs. Please follow these steps to obtain them:\n\n**1. Get your Dashboard ID**\n\nThe Dashboard ID can be retrieved by looking at its URL in the browser. In this sample URL below, the Dashboard ID would be 16076.\n\n<img src=\"https://cdn.holistics.io/docs/dynamic-filter/dashboard.png\"/>\n\n**2. Get Filter ID**\n\nSupposed that your dashboard has a sets of filters like the one below. Let's get the ID of the **Date filter** to include it in our export.\n\n<img src=\"https://cdn.holistics.io/docs/dynamic-filter/filters.png\"/>\n\nWe will use [Get Dashboard API](#operation/Dashboards_Get) for this purpose. Let's call the API with the Dashboard ID from step 1.\n\n```ruby\ncurl --location --request GET 'https://secure.holistics.io/api/v2/dashboards/{your_dashboard_id}' \\\n--header 'X-Holistics-Key: your_API_key' \\\n--header 'Content-Type: application/json' \\\n```\nThe response would be quite lengthy, but you just need to find the **dynamic_filters** field to get the **Filter ID**.\n\n<img src=\"https://cdn.holistics.io/docs/dynamic-filter/api-response.png\" width=\"500\" height=\"500\"/>\n\nYou can then use this Filter ID in the next step.\n\n\n### 4. Submit widget export request\n\nMake sure you have the DashboardWidget ID in hand. The widget ID can be retrieved by opening up the widget in the dashboard, and look at the `_e` parameter in the URL. For example, 4175 is the widget ID of the below.\n\n```\nhttps://secure.holistics.io/dashboards/v3/12345-some-dashboard/?_e=4175\n```\n> ⓘ **INFO**\n>\n> (Optional) Include filter conditions in your export\n> If you wish to include a filter condition in your export, first refer to [step 3](#3-optional-include-filters-in-your-dashboard-export) to get your desired **Filter ID**.\n>\n> Then, append **dashboard_filter_conditions** in your request body.\n>\n> - **dynamic_filter_id** is the Filter ID from step 3.\n> - **condition:**\n>     - **operator:** refer to [Data Modeling Condition](#tag/Data-Modeling/DataModelingCondition) for all available operators.\n>     - **values:** is an array of strings or integers that go with the operator.\n>\n> For example, assuming that you have completed step 3, to apply a **Date Filter** that filters data from 2 months ago to the export, simply include this snippet to your request.\n>\n> ```ruby\n> {\n>   \"dashboard_filter_conditions\": [\n>     {\n>       \"dynamic_filter_id\": 2335,\n>       \"condition\": {\n>         \"operator\": \"matches\",\n>         \"values\": [\n>           \"2 months ago\"\n>         ]\n>       }\n>     }\n>   ]\n> }\n> ```\n\nThen we make the call to submit widget export:\n\n```ruby\nclass HolisticsAPI\n  # ...\n\n  # output: 'csv' or 'excel'\n  def submit_report(widget_id, output: 'csv')\n    url = @api_url + \"/dashboard_widgets/\" + widget_id.to_s + \"/submit_export\"\n\n    response = @http.post(url, json: {output: output})\n    res = JSON.parse(response.to_s)\n\n    if response.code == 200\n      res['job']['id']\n    else\n      raise StandardError.new(res['message'])\n    end\n  end\nend\n\n```\n\nIf successful, this method returns the job ID of the job created.\n\n### 5. Waiting for job to complete\n\nThe job will the go to the queue system waiting to be processed. This method below will continuously poll the job's metadata until it is either success, or failure.\n\n\n```ruby\nclass HolisticsAPI\n  # ...\n\n  def wait_for_job_status(job_id)\n    url = @api_url + \"/jobs/\" + job_id.to_s\n\n    while true do\n      response = @http.get(url)\n      res = JSON.parse(response.to_s)\n\n      raise StandardError.new(res['message']) if response.code != 200\n\n      status = res['job']['status']\n      puts \"===> status: #{status}\"\n\n      unless ['created', 'running', 'queued'].include?(status)\n        return status\n      end\n\n      # Wait a while before pinging again\n      sleep 2\n    end\n  end\nend\n```\n\n### 6. Downloading the results\n\nOnce the job finishes, we make one final API call to\n\n```ruby\nclass HolisticsAPI\n  # ...\n\n  def download_export(job_id)\n    url = @api_url + \"/exports/download\"\n    response = @http.follow.get(url, params: {job_id: job_id})\n\n    raise StandardError.new(JSON.parse(response.to_s['message'])) if response.code != 200\n\n    response.to_s\n  end\nend\n\n```\n\n### 7. Putting things together\n\nOnce the above class is defined, let's put in a short code to perform all 3 steps to get the data.\n\n\n```ruby\nAPI_KEY = 'your_api_key'\nWIDGET_ID = 1234 # your widget\n\napi = HolisticsAPI.new(API_KEY)\n\njob_id = api.submit_report(WIDGET_ID)\nputs \"===> job_id: #{job_id}\"\n\njob_status = api.wait_for_job_status(job_id)\nputs \"===> job_status: #{job_status}\"\n\nif job_status == 'success'\n  csv_data = api.download_export(job_id)\n  puts csv_data # your CSV-formatted data here!\nend\n\n```\n\n### 7. Profit!\n\nSave the data into CSV, convert them into array, or feed them to other applications. The potentials are limitless!\n\n\n# Create Data Alerts using API\n\n## Introduction\n\n---\n\nIn Holistics, you can set up a system that sends you automatic notifications when data meets certain criteria, allowing you to make timely and strategic business decisions. This concept is called as <a href=\"https://docs.holistics.io/docs/delivery/data-alert\" target=\"_blank\"> **Data Alert.** </a>\n\nHolistics offers a\_[set of public API endpoints](#tag/Data-Alerts)\_allowing clients to work with Data Alert. This tutorial shows you how to programmatically create these data alerts using the API.\n\n## The Use case\n\n---\n\nAssuming you are an e-commerce company that wants to track the number and status of orders placed on your platform. You can set up data alerts that trigger notifications when certain conditions are met, such as:\n\n1. **A number of orders placed in a specific time period exceed a certain threshold.**\n2. **A certain percentage of orders are canceled or marked as \"canceled\".**\n\nYou can receive these alerts through email or slack, and they can use this information to quickly respond to any issues or to make informed decisions about adjusting inventory or shipping processes.\n\nLet's walk through how we can create a data alert to **track your number of orders using Holistics API**.\n\n## High-level Approach\n\n---\n\nWe will use the API to create email data alerts. Specifically, we'll send a POST request to\_[Holistics create data alert API](#operation/DataAlerts_Create).\n\nBefore that, we need to prepare the following:\n\n- A dashboard widget with relevant report\n- Holistics API Key: We need to setup the API key. Refer to\_[this guide](#section/Authentication)\_for more info.\n\n## How to create a data alert via API\n\n---\n\n### Step **1. Preparing the dashboard widget**\n\nYou will need to create a dashboard widget containing the data of interest to you. In this example, I used this simple report that counts the total number of orders.\n\n![Untitled](https://cdn.holistics.io/docs/dashboards/dashboard.png)\n\n### Step 2: Making the API Call\n\nWe'll be using the following [endpoint](#tag/Data-Alerts/operation/DataAlerts_Create):\n\n```jsx\nPOST https://secure.holistics.io/api/v2/data_alerts\n```\n\nThere are some notable configuration options in this request:\n\n- `schedule`: Specify how frequently the email schedule should be\n- `viz_conditions`: Specify what alert condition should be check on the report result. By configuring this, we can customize the alert for each alerting use case.\n- `dest`: Specify configurations regarding the alert delivery destination, e.g. the recipients' information.\n- `dynamic_filter_presets`: Specify what dynamic filters should be applied to the report. By configuring this, we can customize the report for each recipient.\n\nBelow is a sample request body. Refer to\_[Holistics API docs](#tag/Data-Alerts/operation/DataAlerts_Create)\_for more information on these fields.\n\n![Untitled](https://cdn.holistics.io/docs/data-alert/samplereq.png)\n\n#### Dest field\n\n- `dest`:  Specify configurations regarding recipients' information\n    - `title`\_(string): Note that Holistics support\_[dynamic variables](https://docs.holistics.io/docs/delivery/email-schedules#dynamic-variables-support)\_in email title. For example, the title\_`Sales report for {{$today}}`\_sent on 29/09/2021 will be rendered as\_`Sales report for 2021-09-29 Wed`.\n    - `type`: This tells Holistics you want to receive notification via email: `EmailDest`  or Slack: `SlackDest`\n        - If you choose `SlackDest`, you will need to [get the id and the name of your slack channel](https://help.socialintents.com/article/148-how-to-find-your-slack-team-id-and-slack-channel-id#:~:text=the%20Team%20ID.-,Open%20any%20web%20browser%20and%20log%20in%20to%20your%20Slack,represents%20your%20Slack%20Channel%20ID.) for the `slack_channels` field\n\n#### Viz conditions\n\n- `viz_conditions`: Coming to the core of the alert, the condition to set data alert\n    - `field_path`: This is used to extract from a specific data model\n        - `field_name`: field name of the field in the data model you want to apply the condition.\n        - `model_id`: The id of the data model associated with the `field_name`\n        - You can get the `field_name` and `model_id` by following these steps\n            - From the widget id → [Get a dashboard widget](#tag/Dashboard-Widgets/operation/DashboardWidgets_Get) (include_report=true) then extract `query_report.viz_settings.fields`, you can find the field you want to add condition then extract path`_hash` to get `model_id` and `field_name`\n    - `aggregation`: The aggregation that will be applied on the field when processing the condition.\n    - `transformation`: The transformation that will be applied on the field when processing the condition.\n    - `condition`: be applied on the Data Modeling layer to filter your data. Check out our document [here](#tag/Data-Modeling/DataModelingCondition) for more details.\n    - Example: you have a field `id` and want to check whether the number of it is greater than 35000\n\n      ```json\n      {\n        \"field_path\": {\n          \"field_name\": \"id\",\n          \"model_id\": 1\n        },\n        \"aggregation\": \"count\",\n        \"transformation\": null,\n        \"condition\": {\n          \"operator\": \"greater_than\",\n          \"modifier\": null,\n          \"values\": [35000],\n        },\n      }\n\n      ```\n\n\n#### Schedule\n\n`schedule`:\_This field is used to specify the schedule for your email schedule.\n\n`repeat`\_(string): You will need to input a\_[crontab expression](https://crontab.guru/) to let Holistics know how frequently you want your email schedule to run.\n\n#### Dashboard Filters\n\n`dynamic-filter-presets`\_is where you define your filter presets.\n\n`dynamic_filter_id`: To get your\_`filter_id`, send a request to\_[Dashboards#Get API](#operation/Dashboards_Get)\_to get the dashboard info.\n\n`preset_conditions`: Let's go through our example to better illustrate this field.\n\nWe want to set a value for the filter by setting a preset condition.\_**A preset condition consists of an operator and a list of values.**\_Holistics supports various operators and provides several examples\_[here](#tag/Data-Modeling/DataModelingCondition).\n\nIn this case, we want to use operator\_`is`\_and set values to\_`customer_id`. By this, we mean the filter's default value equals exactly to\_`customer_id`.\n\nFinally, we also want to set up another dynamic filter preset to filter data to the whole of last week. Fortunately, Holistics allows a list of dynamic filter presets. For the Date Range filter, we similarly want to use operator\_`is`\_and set values to\_`\"last 7 days\"`.\n\nOur final\_`dynamic_filter_presets`\_object will look like this.\n\n```js\ndynamic_filter_presets = [\n  {\n    \"dynamic_filter_id\": MY_CUSTOMER_FILTER_ID,\n    \"preset_condition\": {\n      \"operator\": \"is\",\n      \"values\": [\n        customer_id\n      ]\n    }\n  },\n  {\n    \"dynamic_filter_id\": MY_DATE_RANGE_FILTER_ID,\n    \"preset_condition\": {\n      \"operator\": \"is\",\n      \"values\": [\n        \"last 7 days\"\n      ]\n    }\n  }\n]\n\n```\n\n\n### **Step 3: Verify to see if your data alert is created[](https://docs.holistics.io/api/v2/create-data-schedule#step-3-double-check-to-see-if-your-email-schedule-is-created)**\n\nThe request should now be ready. After sending it to Holistics, the server will respond with a\_[HTTP status response code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status)\_to indicate whether the request was successful / failed.\n\nLastly, be sure to head over to the Holistics page to see if your data alert is created.\n\n![Untitled](https://cdn.holistics.io/docs/data-alert/doublecheck.png)\n\n### **Example script[](https://docs.holistics.io/api/v2/create-data-schedule#example-script)**\n\n---\n\nAn example script to send requests written in Ruby is available here:\n\n```ruby\n# install the neccessary dependencies for this script to work\nrequire \"bundler/inline\"\nrequire \"net/http\"\nrequire \"json\"\n\ngemfile do\n  source \"https://rubygems.org\"\n  gem \"net-http\"\nend\n\n# this the Holisitics API endpoint that we need to send our POST request to\nDATA_ALERT_ENDPOINT = URI(\"https://secure.holistics.io/api/v2/data_alerts\")\n\n# Step 1: Create a POST request to the endpoint below\nrequest = Net::HTTP::Post.new(DATA_ALERT_ENDPOINT)\n\n# Step 2: Provide your authentication information\nrequest[\"X-Holistics-Key\"] = \"mysecretAPIkey\"\n\n# Step 2.1: This line helps the system know that we are sending a JSON request\nrequest.content_type = \"application/json\"\n\n# Step 3: Provide information for your data alert in the request body\nrequest.body = {\n  \"data_alert\": {\n    \"title\": \"Tracking number of orders\",\n    \"source_id\": 41,\n    \"source_type\": \"DashboardWidget\",\n    # Conditions for the Alert to be Triggered\n    \"viz_conditions\": [\n      {\n        \"field_path\": {\n          \"field_name\": \"id\",\n          \"model_id\": 12\n        },\n        \"aggregation\": \"count\",\n        \"transformation\": null,\n        \"condition\": {\n          \"operator\": \"greater_than\",\n          \"modifier\": null,\n          \"values\": [35000]\n        }\n      }\n    ],\n    # Destination for the Alert\n    \"dest\": {\n      \"type\": \"EmailDest\",\n      \"title\": \"The number of orders has just exceeded than 35000\",\n      \"recipients\": [\n        \"admin@domain.com\"\n      ],\n      \"options\": {\n        \"body_text\": null\n      }\n    },\n    # Schedule for the Alert to be Triggered\n    \"schedule\": {\n      # Repeat Everyday at 7:00 AM\n      \"repeat\": \"0 7 * * *\",\n      \"paused\": false\n    },\n    # Dynamic Filter Presets for the Alert\n    \"dynamic_filter_presets\": [\n      {\n        \"preset_condition\": {\n          \"operator\": \"is\",\n          \"modifier\": null,\n          \"values\": [\"VN\", \"SG\"],\n        },\n        \"dynamic_filter_id\": 1\n      },\n      {\n        \"preset_condition\": {\n          \"operator\": \"is\",\n          \"modifier\": null,\n          \"values\": [\n              \"Male\"\n          ],\n        },\n        \"dynamic_filter_id\": 2\n      }\n    ]\n  }\n}.to_json\n\n# Step 4: Send the request to Holistics!\nresponse = Net::HTTP.start(\n  DATA_ALERT_ENDPOINT.hostname,\n  DATA_ALERT_ENDPOINT.port,\n  :use_ssl => DATA_ALERT_ENDPOINT.scheme == \"https\",\n) do |https|\n  https.request(request)\nend\n\n# Optional: Output the result into the terminal\nputs [response.code,response.message].join(' ')\n```\n\n# Create Email Schedules using API\n\n## Introduction\n\nIn Holistics, you can set up schedules sending reports or dashboards to a group of recipients via email, Slack, SFTP, or Azure Blob. This concept is called **Data Schedule**.\n\nHolistics offers a [set of public API endpoints](#tag/Data-Schedules) allowing clients to work with Data Schedule. This tutorial shows you how to use the API to create these data schedules programmatically.\n\n## The Use Case\n\nSuppose you are a B2B SaaS company that has a feature to email usage statistics to your customers every week. You want to set it up such that:\n\n- When a new customer onboards to your platform, you want **Holistics to send a weekly email report** to that customer.\n- The weekly email reports **should be customised to display information regarding the usage data of that customer only**\n\nLet's walk through how we can solve this problem using Holistics API.\n\n\n## High-level Approach\n\nWe will use the API to create email reports. Specifically, we'll send a POST request to [Holistics' create email schedule API](#operation/DataSchedules_Create).\n\nBefore that, we need to prepare the following:\n\n- A dashboard with relevant reports. This dashboard will be emailed to the customer.\n- The dashboard should have a \"Customer\" filter to filter down the data for a particular customer.\n- Holistics API Key: We need to setup the API key. Refer to [this guide](#section/Authentication) for info.\n\n## Step 1: Preparing the Dashboard\n\nYou will need to create a master dashboard that contains the reports you want to send to the customers. In this example, we have a `Customer Usage Data` dashboard which showcases the statistics of jobs that Holistics customers execute in our platform. We also have two filters in this dashboard, `Date Range` and `Customer`. \n\n- The **Customer ID filter** accepts a customer ID,  then passes it to the report within the dashboard. The report then replaces the ID with its placeholder in a prepared SQL query, reruns the query, and fetches only data that belongs to that customer. In other words, this filter helps **filter down to the usage data of that customer only**.\n- Similarly, the **Date Range filter**'s value accepts `\"last 7 days\"`, `\"last 14 days\"`, `\"last 30 days\"`, or `\"any time\"`. This filter helps **filter usage data by a date range**. Note that this filter can be optional.\n\nIf you are not sure on how to create dashboards and filters, refer to [Dashboard Docs](https://docs.holistics.io/docs/dashboards).\n\n![](https://cdn.holistics.io/docs/guides/data-schedule-API/pic1.png)\n\n\n## Step 2: Making the API Call\n\nWe'll be using the following [endpoint](#operation/DataSchedules_Create):\n\n```jsx\nPOST https://secure.holistics.io/api/v2/data_schedules\n```\n\nThere are some notable configuration options in this request:\n\n- `schedule`: Specify how frequent the email schedule should be\n- `dynamic_filter_presets`: Specify what dynamic filters should be applied to the reports. By configuring this, we can customise the report for each recipient.\n- `dest`: Specify configurations regarding recipients' information.\n    - Remember to set `dest.type` to \"EmailDest\"\n\nBelow is a sample request body. Refer to [Holistics API docs](#operation/DataSchedules_Create) for more information on these fields.\n\n![](https://cdn.holistics.io/docs/guides/data-schedule-API/samplereq.png)\n\n> ⓘ **INFO**\n>\n> 💡 Most of the fields are straightforward which means that you can fill them out by reading our API docs. Refer to this section below for notes on trickier fields.\n\n\n### Common fields\n\n- `id` (integer): This is used to uniquely identified your object. Holistics automatically generates an id for you if you don't specify this.\n- `source_id` (integer): This tells Holistics which dashboard you want to send email to. To determine this value, view your dashboard link. For example, the link [`https://secure.holistics.io/dashboards/v3/16076-demo-my-beautiful-dashboard`](https://secure.holistics.io/dashboards/v3/16076-demo-my-beautiful-dashboard) will have the `source_id` of 16076.\n- `dest`: Specify the information regarding the recipients\n    - `title` (string): Note that Holistics support [dynamic variables](https://docs.holistics.io/docs/delivery/email-schedules#dynamic-variables-support) in email title. For example, the title `Sales report for {{$today}}` sent on 29/09/2021 will be rendered as `Sales report for 2021-09-29 Wed`.\n\n### Schedule frequency\n\n`schedule` is used to specify the schedule for your email schedule.\n\n`repeat` (string): You will need to input a `crontab expression` here to let Holistics how frequent you want to your email schedule to run. \n\n### Dynamic filter values\n\n`dynamic-filter-presets` is where you define your filter presets here. \n\n`dynamic_filter_id` (integer): To get your `filter_id`, send a GET request to [Dashboards#Get API](#operation/Dashboards_Get) to get the dashboard info.\n\n`preset_conditions` (object): Let's go through our example to better illustrate this field.\n\nWe want to set a value for the filter by setting a preset condition. **A preset condition consists of an operator and a list of values.** Holistics supports various operators and provides several examples [here](#tag/Data-Modeling/DataModelingCondition).\n\nIn this case, we want to use operator `is` and set values to `customer_id`. By this, we mean the filter's default value equals exactly to `customer_id`.\n\nFinally, we also want to set up another dynamic filter preset to filter data to the whole of last week. Fortunately, Holistics allows a list of dynamic filter presets. For the Date Range filter, we similarly want to use operator `is` and set values to `\"last 7 days\"`.\n\nOur final `dynamic_filter_presets` object will look like this.\n\n```json\ndynamic_filter_presets = [\n  {\n    \"dynamic_filter_id\": MY_CUSTOMER_FILTER_ID,\n      \"preset_condition\": {\n        \"operator\": \"is\",\n        \"values\": [\n          customer_id\n      ]\n    }\n  },\n\t{\n    \"dynamic_filter_id\": MY_DATE_RANGE_FILTER_ID,\n      \"preset_condition\": {\n        \"operator\": \"is\",\n        \"values\": [\n          \"last 7 days\"\n      ]\n    }\n  }\n]\n```\n\n## Step 3: Double-check to see if your email schedule is created\n\nThe request should now be ready. After sending it to Holistics, the server will respond with a [HTTP status response code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) to indicate whether the request was successful / failed. \n\nLastly, be sure to head over to Holistics page to see if your email schedule is created.\n\n![](https://cdn.holistics.io/docs/guides/data-schedule-API/double-check.png)\n\n## Example script \n\nAn example script to send requests written in Ruby is available here:\n\n```ruby\n# install the neccessary dependencies for this script to work\nrequire \"bundler/inline\"\nrequire \"net/http\"\nrequire \"json\"\n\ngemfile do\n  source \"https://rubygems.org\"\n  gem \"net-http\"\nend\n\n# this the Holisitics API endpoint that we need to send our POST request to\nEMAIL_SCHEDULE_ENDPOINT = URI(\"https://secure.holistics.io/api/v2/data_schedules\")\n\n# Step 1: Create a POST request to the endpoint below\nrequest = Net::HTTP::Post.new(EMAIL_SCHEDULE_ENDPOINT)\n\n# Step 2: Provide your authentication information \nrequest[\"X-Holistics-Key\"] = \"mysecretAPIkey\"\n\n# Step 2.1: This line helps the system know that we are sending a JSON request\nrequest.content_type = \"application/json\"\n\n# Step 3: Provide information for your email schedule in the request body\nrequest.body =\n  {\n    \"data_schedule\": {\n      \"source_type\": \"Dashboard\",\n      \"source_id\": 16076,\n      \"schedule\": {\n        \"repeat\": \"* * * * *\",\n        \"paused\": false,\n      },\n      \"dest\": {\n        \"type\": \"EmailDest\",\n        \"title\": \"Sale report for {{$today}}\",\n        \"recipients\": [\n          \"abc@gmail.com\",\n        ],\n      },\n    },\n  }.to_json\n\n# Step 4: Send the request to Holistics!\nresponse = Net::HTTP.start(\n  EMAIL_SCHEDULE_ENDPOINT.hostname,\n  EMAIL_SCHEDULE_ENDPOINT.port,\n  :use_ssl => EMAIL_SCHEDULE_ENDPOINT.scheme == \"https\",\n) do |https|\n  https.request(request)\nend\n\n# Optional: Output the result into the terminal\nputs [response.code,response.message].join(' ')\n```\n\n# Holistics CLI\n\n>💡 **NOTE**\n>\n> The current Holistics CLI version is: 0.4.0.\n>\n> Requirements:\n>  -  Ruby 2.7\n\nHolistics CLI is an interface to Holistics Data Preparation module (like data transport, data transform, import). \n\n\n## Setting Up\n\n### Linux/Mac OSX\nIf you are using Linux/Mac OSX, we suggest you install Ruby with a **Ruby Version Manager** such as [rbenv](https://github.com/rbenv/rbenv) or [asdf](https://asdf-vm.com/guide/getting-started.html). \n\nPlease follow the instructions in your RVM of choice to **install Ruby 2.7.4**:\n- rbenv: https://github.com/rbenv/rbenv#installation. \n- asdf: https://asdf-vm.com/guide/getting-started.html.\n\nAfter you have Ruby installed on your computer, run:\n\n```bash\ngem install holistics -v 0.4.0\n```\n\n### Windows\nIf you are using Windows, head over to: [Official Ruby Download Page](https://rubyinstaller.org/downloads).\n\nAnd download Ruby 2.7.4 installer. Remember to select the `Devkit` option for your installer so that you \ncan run the `gem install` command in the next step from your command line. \n\nAfter you have Ruby installed on your computer, run:\n\n```bash\ngem install holistics -v 0.4.0\n```\n\n## Authentication (done once)\n\nThe next step is authentication. You first need to be granted permissions to have an API authentication token. If you are not sure how, visit: [API Authentication](#section/Authentication).\n\n\nAssuming that the above step is successful, you can access your token by going to ⚙️\nMy Account -> API Key. After that, run this in your command line to authenticate yourself.\n\n```\n$ holistics login <my_authentication_token>\nAuthenticating token...\nAuthentication successful. Info:\n- ID: 1\n- Email: admin@you.com\n```\n\n> ⓘ **IMPORTANT - INVALID AUTHENTICATION TOKEN ERROR**\n>\n> By default, the CLI connects to the Asia-Pacific servers. If your account is in another server (EU or US), you will have to specify the `HOLISTICS_HOST` > environment variable in your authentication command.\n>\n> 👉 If you are not sure what server you are on, please follow [this guide](https://docs.holistics.io/docs/data-centers#how-do-i-know-which-data-center-im-on) to find out.\n>\n> Assuming you are in EU server (https://eu.holistics.io), the command will now become:\n>\n> ```bash\n> HOLISTICS_HOST=https://eu.holistics.io holistics login\n> ```\n>\n> You will need to prepend every command with `HOLISTICS_HOST=https://eu.holistics.io`.\n>\n> Alternatively, specify it only once as a **global variable** by running:\n>\n> ```bash\n> export HOLISTICS_HOST=https://eu.holistics.io\n> ```\n>\n> And you can run the commands without prepending the host everytime.\n\n\n## CLI Commands\n\n### Help Command\n\nFor general help or a list of command, run:\n\n```\n$ holistics help\n```\nHere is a list of some Holistics CLI commands you can run:\n[![Holistics CLI commands](https://cdn.holistics.io/docs-images/cli-commands.png)](https://cdn.holistics.io/docs-images/cli-commands.png)\n\n# Migrate API V1 to V2\n\n## Introduction\nThis documentation will guide you through the process of transitioning from API V1 to the new API V2. It will also provide information about the migration plan and outline what you can expect in our new API version. Our primary goal is to assist you in achieving a smooth and successful transition to Holistics’s latest API version.\n\n## Why it is time to move to API V2\nFor the past few months, we have considered API V1 as our legacy API. While it is still functional, it is not actively maintained. Meanwhile, we have been developing API V2 as a more powerful, flexible, and well-structured version of V1.\n\nNow that API V2 has surpassed its predecessor in both functionality and experience, we are deprecating V1 and are here to assist you in migrating your applications to V2.\n\n## Our deprecation plan for API V1\n\n> ⓘ **INFO**\n>\n> The entire API V1 will cease to function by **November 20th, 2023**.\n\nThis deprecation includes all functionalities available in these two V1 kits:\n\n- [Users API](https://docs.holistics.io/api/v1/user-api)\n- [Group API](https://docs.holistics.io/api/v1/group-api)\n\nBe assured that we have supported all of these functionalities API in V2.\n\nNext steps, you will need to manually update your applications that are utilizing V1 to switch them to V2.\n\n## Equivalent functions between API V1 & API V2\n\n<table>\n    <thead>\n        <tr>\n            <td><b>API V1</b></td>\n            <td><b>API V2</b></td>\n            <td><b>Changes</b></td>\n        </tr>\n    </thead>\n    <tbody>\n        <tr>\n            <td><a href=\"https://docs.holistics.io/api/v1/user-api#get-all-users-in-a-tenant-with-full-information\"> [User] Get all users in a tenant with full information</a></td>\n            <td><a href=\"#tag/Users/operation/Users_List\">GET - List users</a></td>\n            <td>\n                <ul>\n                    <li>Groups are in a different list, not included in each user</li>\n                    <li>V2 applies pagination, you have to query page by page</li>\n                    <li>V2 has user counter information</li>\n                </ul>\n            </td>\n        </tr>\n        <tr>\n            <td><a href=\"https://docs.holistics.io/api/v1/user-api#invite-a-new-user-to-holistics\">[User] Invite a new user to Holistics</a></td>\n            <td><a href=\"#tag/Users/operation/Users_Invite\">POST - Invite Multiple Users</a></td>\n            <td>V2 allows inviting multiple emails with additional user settings, including API usage, group IDs, and data export permissions</td>\n        </tr>\n        <tr>\n            <td><a href=\"https://docs.holistics.io/api/v1/user-api#resend-invitation-to-user\">[User] Resend invitation to user</a></td>\n            <td><a href=\"#tag/Users/operation/Users_ResendInvite\">POST - Resend invitation to user</a></td>\n            <td>\n                <ul>\n                    <li>We introduced inviting multiple users API in API V2</li>\n                    <li>In order to make invite multiple users and resend invitation user consistent, we return the job info of created job</li>\n                </ul>\n            </td>\n        </tr>\n        <tr>\n            <td><a href=\"https://docs.holistics.io/api/v1/user-api#soft-delete-a-user\">[User] Soft-delete a user</a></td>\n            <td><a href=\"#tag/Users/operation/Users_Delete\">DEL - Delete a user</a></td>\n            <td></td>\n        </tr>\n        <tr>\n            <td><a href=\"https://docs.holistics.io/api/v1/user-api#restore-a-deleted-user\">[User] Restore a deleted user</a></td>\n            <td><a href=\"#tag/Users/operation/Users_Restore\">POST - Restore a deleted user</a></td>\n            <td></td>\n        </tr>\n        <tr>\n            <td><a href=\"https://docs.holistics.io/api/v1/user-api#allow-revoke-a-users-api-access\">[User] Allow/ Revoke a user's API access</a></td>\n            <td><a href=\"#tag/Users/operation/Users_Update\">PUT - Update user</a></td>\n            <td>By setting attribute: allow_authentication_token: boolean</td>\n        </tr>\n        <tr>\n            <td><a href=\"https://docs.holistics.io/api/v1/user-api#revoke-authentication-token-from-a-user\">[User] Revoke Authentication Token from a user</a></td>\n            <td><p>PUT - Update user (Upcoming)</p>\n            </td>\n            <td></td>\n        </tr>\n        <tr>\n            <td><a href=\"https://docs.holistics.io/api/v1/user-api#check-whether-email-address-is-already-used-for-a-user-in-holistics\">[User] Check whether email address is already used for a user in Holistics</a></td>\n            <td><a href=\"#tag/Users/operation/Users_CheckHolisticsUser\">GET - Check whether an email address is already used for a user in your Holistics workspace</a></td>\n            <td></td>\n        </tr>\n        <tr>\n            <td><a href=\"https://docs.holistics.io/api/v1/user-api#change-user-role-in-holistics\">[User] Change user role in Holistics</a></td>\n            <td><a href=\"#tag/Users/operation/Users_Update\">PUT - Update user</a></td>\n            <td>By setting attribute: “role”: enum remove_groups: passing empty group_ids</td>\n        </tr>\n        <tr>\n            <td><a href=\"https://docs.holistics.io/api/v1/group-api#get-all-groups-in-a-tenant\">[Group] Get all groups in a tenant</a></td>\n            <td><a href=\"#tag/Groups/operation/Groups_List\">GET - List Groups</a></td>\n            <td>\n                <ul>\n                    <li>V2 applies pagination, you have to query page by page</li>\n                    <li>V2 includes all users’s id instead of num_user in V1</li>\n                    <li>V2 supports include_users</li>\n                </ul>\n            </td>\n        </tr>\n        <tr>\n            <td><a href=\"https://docs.holistics.io/api/v1/group-api#create-a-new-group\">[Group] Create a new group</a></td>\n            <td><a href=\"#tag/Groups/operation/Groups_Create\">POST - Create Group</a></td>\n            <td>Response’s structure change</td>\n        </tr>\n        <tr>\n            <td><a href=\"https://docs.holistics.io/api/v1/group-api#update-information-of-an-existing-group\">[Group] Update information of an existing group</a></td>\n            <td><a href=\"#tag/Groups/operation/Groups_Update\">PUT - Update a Group</a></td>\n            <td>Now included user_ids in groups</td>\n        </tr>\n        <tr>\n            <td><a href=\"https://docs.holistics.io/api/v1/group-api#delete-an-existing-group\">[Group] Delete an existing group</a></td>\n            <td><a href=\"#tag/Groups/operation/Groups_Delete\">DEL - Delete a Group</a></td>\n            <td></td>\n        </tr>\n        <tr>\n            <td><a href=\"https://docs.holistics.io/api/v1/group-api#add-a-user-into-a-group\">[Group] Add a user into a group</a></td>\n            <td><a href=\"#tag/Groups/operation/Groups_AddUser\">POST - Add User to Group</a></td>\n            <td></td>\n        </tr>\n        <tr>\n            <td><a href=\"https://docs.holistics.io/api/v1/group-api#remove-a-user-from-a-group\">[Group] Remove a user from a group</a></td>\n            <td><a href=\"#tag/Groups/operation/Groups_RemoveUser\">POST - Remove User from Group</a></td>\n            <td></td>\n        </tr>\n    </tbody>\n</table>\n\n\n## FAQ\n### How will the migration affect existing applications that are utilizing API V1?\n- We expect no interference in your automation workflow after the migration since all functionalities of V1 are completely covered by V2\n- However, since there will be some differences in the data schema (or response structure) between the two versions, you would need to follow our documents to set up precisely\n\n### Should I do anything prior to this migration?\nWe suggest you check which applications will be affected by such an update, and inform your team that they will not be available during that time.\n\n### What do I do if I encounter unexpected issues?\nWe are committed to providing support throughout the migration. If you encounter any problems, please reach out to us at\_support@holistics.io\_for assistance.\n"
-  - name: FAQs
-    description: >
-      ## How to submit Array query parameters?
-
-      When a **Query Parameter** has type **Array**, you need to submit the
-      parameter using the `[]` syntax:
-
-      * Append `[]` to the parameter name. E.g. if parameter name is `ids`, then
-      use `ids[]`
-
-      * Put each value of the array as a Query param.
-
-      E.g. `ids[]=1&ids[]=2` means submitting `ids` as an array of 2 items (`1`
-      and `2`)
-
-
-      Example **Query Parameters** schema:
-
-      <SchemaDefinition
-        schemaRef="#/components/schemas/_ExampleArrayQueryParam"
-        showExample={false}
-      />
-
-
-      Example request:
-
-      ```
-
-      GET /endpoint?ids[]=1&ids[]=2&ids[]=3&names[]=Alice&names[]=Bob&limit=10
-
-      ```
   - name: Jobs
     description: >-
       Async (asynchronous) operations are operations that are executed within a

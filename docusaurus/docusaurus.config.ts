@@ -15,7 +15,6 @@ const config: Config = {
   projectName: 'docs', // Usually your repo name.
 
   onBrokenLinks: 'throw',
-  onBrokenMarkdownLinks: 'warn',
 
   scripts: [ { src: '/js/tracking.js', async: false, }, ],
   stylesheets: [
@@ -39,6 +38,7 @@ const config: Config = {
           routeBasePath: '/',
           remarkPlugins: [remarkMath],
           rehypePlugins: [rehypeKatex],
+          docItemComponent: "@theme/ApiItem",
         },
 
         theme: {
@@ -53,25 +53,9 @@ const config: Config = {
         // },
       } satisfies Preset.Options,
     ],
-
-    // Redoc (API)
-    [
-      'redocusaurus',
-      {
-        specs: [
-          {
-            route: "/api",
-            spec: require.resolve('./static/api/v2.yml'),
-          },
-        ],
-        theme: {
-          redocOptions: {
-            hideDownloadButton: false,
-          },
-        },
-      },
-    ],
   ],
+
+  themes: ["docusaurus-theme-openapi-docs"],
 
   themeConfig: {
     // image: 'https://cdn.holistics.io/landing/home/og-img-23.png',
@@ -80,6 +64,32 @@ const config: Config = {
       disableSwitch: false,
       respectPrefersColorScheme: false,
     },
+    languageTabs: [
+      {
+        highlight: "bash",
+        language: "curl",
+        logoClass: "bash",
+        label: "cURL",
+      },
+      {
+        highlight: "python",
+        language: "python",
+        logoClass: "python",
+        label: "Python",
+      },
+      {
+        highlight: "javascript",
+        language: "nodejs",
+        logoClass: "nodejs",
+        label: "Node.js",
+      },
+      {
+        highlight: "php",
+        language: "php",
+        logoClass: "php",
+        label: "PHP",
+      },
+    ],
     hubspot: {
       accountId: 7231626,
     },
@@ -117,11 +127,11 @@ const config: Config = {
       searchParameters: {},
     },
     navbar: {
-      title: 'Holistics',
       logo: {
         alt: 'Holistics',
         href: 'https://holistics.io',
-        src: 'img/logo.png',
+        src: 'img/logo.svg',
+        srcDark: 'img/logo-dark.svg',
       },
       items: [
         {
@@ -138,15 +148,21 @@ const config: Config = {
           position: 'left',
         },
         {
-          to: '/docs/visualizations/',
-          activeBaseRegex: 'docs/(charts|visualizations)',
-          label: 'Visualizations',
-          position: 'left',
-        },
-        {
           to: '/api/',
           label: 'API',
           activeBasePath: 'api',
+          position: 'left',
+        },
+        {
+          to: '/embedded/',
+          label: 'Embedding',
+          activeBasePath: 'embedded',
+          position: 'left'
+        },
+        {
+          to: '/docs/visualizations/',
+          activeBaseRegex: 'docs/(charts|visualizations)',
+          label: 'Visualizations',
           position: 'left',
         },
         { 
@@ -177,7 +193,7 @@ const config: Config = {
     //   trackingID: 'UA-47899822-3',
     // },
     footer: {
-      style: 'dark',
+      style: 'light',
       links: [],
       copyright: `Copyright © ${new Date().getFullYear()} Holistics Data.`,
     },
@@ -185,6 +201,23 @@ const config: Config = {
   plugins: [
     process.env.NODE_ENV === 'development' && require.resolve('./plugins/dev-redirects'),
     path.resolve(__dirname, 'plugins', 'docusaurus-video-player'),
+    [
+      'docusaurus-plugin-openapi-docs',
+      {
+        id: "api",
+        docsPluginId: "classic",
+        config: {
+          holisticsApi: {
+            specPath: "static/api/v2.yml",
+            outputDir: "docs/api/v2/reference",
+            sidebarOptions: {
+              groupPathsBy: "tag",
+              categoryLinkSource: "tag",
+            },
+          },
+        },
+      },
+    ],
     [
       './plugins/changelog/index.ts',
       {
@@ -212,6 +245,22 @@ const config: Config = {
 
     [ path.resolve(__dirname, 'plugins', 'docusaurus-gtm-plugin'), { id: 'GTM-P8VLLZP', } ],
     path.resolve(__dirname, 'plugins', 'docusaurus-image-zoom'),
+    // Patch openapi-theme schema.js to add null guards for allof-merge bug
+    function patchOpenapiThemeSchema() {
+      return {
+        name: 'patch-openapi-theme-schema',
+        configureWebpack() {
+          return {
+            resolve: {
+              alias: {
+                'docusaurus-theme-openapi-docs/lib/markdown/schema':
+                  path.resolve(__dirname, 'src/patches/openapi-theme-schema.js'),
+              },
+            },
+          };
+        },
+      };
+    },
     async function scrollSidebarIntoView(context, options) {
       return {
         name: 'scroll-sidebar-into-view',

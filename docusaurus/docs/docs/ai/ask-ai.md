@@ -50,3 +50,9 @@ Great data analysts don't just stop at presenting a chart. Holistics AI serves a
 Provide context — like specific datasets — to help the AI give more accurate answers. Type `@` to reference an object in a single message, or click `+ Context` to pin it for the entire conversation.
 
 <VideoPlayer src="https://cdn.holistics.io/product/ai-add-context-in-ai-chat-20251210-842.mp4" autoPlay={false} />
+
+## Synthesize dashboard insights with AI
+
+You can instantly get insights and dig deeper into any chart with Holistics AI. Hover over a chart you're curious about, click "Ask AI," then choose a suggested prompt or type your own.
+
+<VideoPlayer src="https://cdn.holistics.io/product/ai-explore-dashboards-with-ai-20250917-812.mp4" autoPlay={false} />

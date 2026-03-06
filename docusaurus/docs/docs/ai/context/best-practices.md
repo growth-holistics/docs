@@ -20,7 +20,7 @@ Use clear, descriptive names for datasets, models, metrics, dimensions, dashboar
 
 ### Use tags to flag trusted data
 
-AI uses tags to prioritize trusted and relevant items in its answers. For examples, it will prefer a `trusted` dataset and avoid an `archived` one.
+AI uses tags to prioritize trusted and relevant items in its answers. For examples, it will prefer an `endorsed` dataset and avoid an `archived` one.
 
 Refer to [Tags](/docs/find-organize/tags) on how to set these up.
 

@@ -16,7 +16,7 @@ There are four user roles in Holistics:
 - **Explorer**: Can view and explore datasets & dashboards that are shared with them. Explorers can create and edit dashboard when granted appropriate permission or in private workspace.
 - **Viewer (Business User)**: Can only view reports and dashboards that are shared with them.
 
-For more information on the difference between these roles, [please click here](/docs/permission-system#roles-and-resource-permissions-matrix).
+For more information on the difference between these roles, [please click here](#role-permissions-matrix).
 
 ## Role Permissions Matrix
 
@@ -30,18 +30,18 @@ All permissions of each role are listed below to help you decide which role to a
 
 <StickyTable height={1200}> 
    <table>
-      <thead style={{ background: "#009F6F", color: "white" }}>
+      <thead>
          <tr>
-            <th >Description</th>
-            <th>Viewer</th>
-            <th>Explorer</th>
-            <th>Analyst</th>
-            <th>Admin</th>
+            <th style={{ background: "#009F6F", color: "white" }}>Description</th>
+            <th style={{ background: "#009F6F", color: "white" }}>Viewer</th>
+            <th style={{ background: "#009F6F", color: "white" }}>Explorer</th>
+            <th style={{ background: "#009F6F", color: "white" }}>Analyst</th>
+            <th style={{ background: "#009F6F", color: "white" }}>Admin</th>
          </tr>
       </thead>
       <tbody>
          <tr>
-            <td  style={{ background: "#77dd77", textAlign: "center" }} colspan="5"><b>Data source</b></td>
+            <td  style={{ background: "#77dd77", textAlign: "center" }} colSpan="5"><b>Data source</b></td>
          </tr>
          <tr>
             <td >CRUD and manage data sources (access, connection credentials, etc.)</td>
@@ -51,7 +51,7 @@ All permissions of each role are listed below to help you decide which role to a
             <td >✅</td>
          </tr>
          <tr>
-            <td colspan="5" style={{ background: "#77dd77", textAlign: "center" }} ><b>SQL Editor</b></td>
+            <td colSpan="5" style={{ background: "#77dd77", textAlign: "center" }} ><b>SQL Editor</b></td>
          </tr>
          <tr>
             <td >Access SQL Editor and Write Adhoc Queries</td>
@@ -68,7 +68,7 @@ All permissions of each role are listed below to help you decide which role to a
             <td >✅</td>
          </tr>
           <tr>
-            <td colspan="5" style={{ background: "#77dd77", textAlign: "center" }} ><b>Data Model</b></td>
+            <td colSpan="5" style={{ background: "#77dd77", textAlign: "center" }} ><b>Data Model</b></td>
          </tr>
          <tr>
             <td>Access Development workspace</td>
@@ -93,11 +93,11 @@ All permissions of each role are listed below to help you decide which role to a
          </tr>
          <tr>
             <td>
-               <p>
-               Integrate with Git:
-               <li>Connect to new Git Repository</li>
-               <li>Disconnect the current External Git Repository</li>
-               </p>
+               <p>Integrate with Git:</p>
+               <ul>
+                  <li>Connect to new Git Repository</li>
+                  <li>Disconnect the current External Git Repository</li>
+               </ul>
             </td>
             <td >❌</td>
             <td >❌</td>
@@ -119,14 +119,16 @@ All permissions of each role are listed below to help you decide which role to a
             <td >✅</td>
          </tr>
          <tr>
-            <td colspan="5" style={{ background: "#77dd77", textAlign: "center" }} ><b>Dataset</b></td>
+            <td colSpan="5" style={{ background: "#77dd77", textAlign: "center" }} ><b>Dataset</b></td>
          </tr>
          <tr>
             <td >
-            <li>View Dataset in team workspace</li>
-            <li>Explore Dataset, and Widgets generated from this dataset</li>
-            <li>Create Widgets and Filters from this dataset</li>
-            <li>CRUD Business Calculations</li>
+            <ul>
+               <li>View Dataset in team workspace</li>
+               <li>Explore Dataset, and Widgets generated from this dataset</li>
+               <li>Create Widgets and Filters from this dataset</li>
+               <li>CRUD Business Calculations</li>
+            </ul>
             </td>
             <td  >❌</td>
             <td >✅ if dataset is shared</td>
@@ -148,7 +150,7 @@ All permissions of each role are listed below to help you decide which role to a
             <td >✅</td>
          </tr>
          <tr>
-            <td colspan="5" style={{ background: "#77dd77", textAlign: "center" }} ><b>Folder</b></td>
+            <td colSpan="5" style={{ background: "#77dd77", textAlign: "center" }} ><b>Folder</b></td>
          </tr>
          <tr>
             <td >View any folder and its child resources (folders, dashboards)</td>
@@ -166,7 +168,7 @@ All permissions of each role are listed below to help you decide which role to a
          </tr>
          <tr/>
          <tr>
-            <td colspan="5"style={{ background: "#77dd77", textAlign: "center" }}><b>Dashboard</b></td>
+            <td colSpan="5"style={{ background: "#77dd77", textAlign: "center" }}><b>Dashboard</b></td>
          </tr>
          <tr>
             <td> Create dashboard</td>
@@ -177,9 +179,11 @@ All permissions of each role are listed below to help you decide which role to a
          </tr>
          <tr>
             <td>
-            <li>View any dashboard in team workspace</li>
-            <li>Interact with Dashboard (Filter, Cross-filter, Drill, be drilled to)</li>
-            <li>Export</li>
+            <ul>
+               <li>View any dashboard in team workspace</li>
+               <li>Interact with Dashboard (Filter, Cross-filter, Drill, be drilled to)</li>
+               <li>Export</li>
+            </ul>
             </td>
             <td>✅ if the dashboard is shared</td>
             <td>✅ if the dashboard is shared</td>
@@ -271,7 +275,7 @@ All permissions of each role are listed below to help you decide which role to a
             <td >✅</td>
          </tr>
          <tr>
-            <td colspan="5" style={{ background: "#77dd77", textAlign: "center" }}><b>Admin Management</b></td>
+            <td colSpan="5" style={{ background: "#77dd77", textAlign: "center" }}><b>Admin Management</b></td>
          </tr>
          <tr>
             <td >Workspace settings, Billing, etc.</td>
@@ -295,7 +299,7 @@ All permissions of each role are listed below to help you decide which role to a
             <td >✅ <a href="log-in-as-another-user#impersonation-mode-as-analyst"> See usage notes for more details.</a></td>
          </tr>
          <tr>
-            <td colspan="5" style={{ background: "#77dd77", textAlign: "center" }}><b>Holistics As-code (4.0)</b></td>
+            <td colSpan="5" style={{ background: "#77dd77", textAlign: "center" }}><b>Holistics As-code (4.0)</b></td>
          </tr>
           <tr>
             <td> Access Data Modeling layer</td>
@@ -322,4 +326,3 @@ To edit a user's role, from **User Management Dashboard**:
 1. Click *Edit*. 
 2. Select the new role from the dropdown box.
 3. Click *Submit*. 
-

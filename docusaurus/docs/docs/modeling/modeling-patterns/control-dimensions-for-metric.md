@@ -1,11 +1,13 @@
 ---
-title: "Controlling Which Dimensions Can Be Used With a Metric"
+title: "[Upcoming] Controlling which dimensions can be used with a metric"
 description: Control how filters and aggregations flow between models in relationships
 ---
 
 ## Introduction
 
 In a well-designed analytical setup, **each metric should only be broken down by dimensions that are semantically relevant to it**. While many fields may be technically joinable, only a subset of those combinations preserve the intended meaning of a metric.
+
+<VideoPlayer src="https://media.holistics.io/1fae9f3a-controlling-dimensions-with-metric-with-sub.mp4" title="Video demonstrating how to control dimensions for metrics" />
 
 This document shows how you can **explicitly control which dimensions can be used with each metric** in Holistics.
 
@@ -27,6 +29,7 @@ For example, inventory-related metrics are not tied to individual orders or user
 
 Imagine a user asking: **"What is the total inventory quantity available by user email?"**. This question doesn't make sense, as inventory exists at the product level, not the user level. Yet with the default relationship setup, they can drag `Total Quantity Available` (from `fact_inventory`) and `User Email` (from `dim_users`) into a report, and the system will return results.
 
+<img alt="Incorrect result showing inventory quantity by user email" src="https://media.holistics.io/bcd20446-fd-incorrect.png" />
 
 The most dangerous aspect of these queries is that they fail silently. Because the query executes successfully and produces plausible-looking output, end users may assume the results are correct, even though the breakdown itself is fundamentally invalid.
 
@@ -166,6 +169,8 @@ As a result:
 * ❌ Cross-fact joins are no longer possible
 
 This turns semantic correctness into a **default guarantee**, not a guideline.
+
+<img alt="Dimension blocked from being used with metric after setting one_way filter direction" src="https://media.holistics.io/e6097415-fd-block-correct.png" />
 
 <!-- Bidirectional flow (`two_way`) is also supported, but should be used selectively. For star schemas and galaxy schemas, `one_way` provides a safe default that prevents cross-fact joins while preserving intended analytical flexibility.
 

@@ -5,7 +5,7 @@ description: "Calculate the Percent of Total to understand relative contribution
 
 :::info Feature Prerequisites
 - **4.0 Version**: If you are currently using version 3.0, you'll need to [upgrade to 4.0 version](/as-code/3.0-to-4.0-migration) to use this feature and other cool stuff.
-- **AQL-Enabled**: Once your version is upgraded to 4.0, make sure you have [enabled AQL for your datasets](/as-code/aql/getting-started#enabling-aql).
+- **AQL-Enabled**: Once your version is upgraded to 4.0, make sure you have [enabled AQL for your datasets](/as-code/aql/enabling-aql).
 :::
 
 :::tip Alternative

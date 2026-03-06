@@ -46,7 +46,7 @@ Pinning dashboards to the homepage allows admins to prominently display crucial 
 ### Permissions and visibility
 
 1. **Pinning permissions:** Currently, only users with the **Admin** role can pin and unpin dashboards to the Homepage.
-2. **Workspace restrictions:** Only dashboards located in [Public Workspace](/docs/workspaces#public-workspace) can be pinned. If you want to pin [Shared](/docs/workspaces#shared-with-me) or [Private](/docs/workspaces#private-workspace) dashboards, please move them to the Public Workspace.
+2. **Workspace restrictions:** Only dashboards located in [Public Workspace](/docs/workspaces#public-workspace) can be pinned. If you want to pin [Shared](/docs/workspaces#shared-with-me) or [Private](/docs/workspaces#personal-workspace-old-private-workspace) dashboards, please move them to the Public Workspace.
 3. **User access:** Not all users are allowed to see the pinned dashboards — it depends on their access permission. For example, if a pinned dashboard is only shared with Singapore user group, users from other region groups **won’t see it** displayed on their Homepage.
     
     If you’re pinning a dashboard that isn’t shared with all users, the system will prompt you with the **Edit User Access** modal. This allows you to adjust user permissions if necessary.

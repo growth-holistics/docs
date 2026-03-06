@@ -25,7 +25,7 @@ If you only have a single business process or your facts don't share dimensions,
 
 ## Handling Multi-path Selection
 
-When multiple facts connect to the same dimensions, there are multiple possible paths between models. Holistics <mark>automatically chooses the most analytically correct path</mark> using a [ranking algorithm](/docs/datasets/dataset-relationships#how-holistics-resolves-ambiguity-automatically) based on path tier, weight, and length.
+When multiple facts connect to the same dimensions, there are multiple possible paths between models. Holistics <mark>automatically chooses the most analytically correct path</mark> using a [ranking algorithm](/docs/datasets/dataset-relationships#path-ambiguity) based on path tier, weight, and length.
 
 **Example:** When you query "total quantity available by product", Holistics intelligently selects the direct path:
 

@@ -13,7 +13,7 @@ In some scenario, you want to **point the dashboards to different data source (d
 Thanks to its programmable nature, Holistics can support this capability natively. This will enable popular use cases such as:
 - **[Clients Dashboarding](#client-dashboarding)**: Build the same set of models/datasets/dashboards for clients but different data source for each client underneath.
 - **[Dev/Prod environment](/docs/continuous-integration/dynamic-dev-prod-environment.md)**: Dynamically switch the underlying data sources (from dev → prod and vice versa) based on the environment that analysts are working on
-- **[Dynamic data sources for embedded analytics](/docs/embedded-analytics/dynamic-data-sources.md)**: Embedded analytics but different customers use different databases.
+- **[Dynamic data sources for embedded analytics](/embedded/dynamic-data-sources.md)**: Embedded analytics but different customers use different databases.
 
 <figure class='video-container'>
   <iframe width="560" height="315" src="https://www.youtube.com/embed/_rS7fXbuS2g?si=x-HoEzUjKbMDbJ4p" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -106,13 +106,53 @@ While not exhaustive, here are some common system variables you can use:
 
 ### User Attributes
 
-* `H.current_user.data_source` → this will return the `data_source` user attribute value of the current user. You can use this to set data source dynamically by the user's viewing the dashboard.
-* Currently, only `H.current_user.data_source` attribute is supported. We plan to support more attributes in the future.
-* Note that you need to define this user attribute first in the [**Users Management**](https://docs.holistics.io/docs/user-attributes#add-new-user-attributes) (/manage/users) before you can use it.
+You can use `H.current_user.<attribute_name>` to access any [custom user attribute](/docs/user-attributes) of the current user. For example, `H.current_user.data_source` will return the `data_source` user attribute value, which you can use to dynamically switch the database connection based on who's viewing the dashboard.
+
+Note that you need to define your user attributes first in [**User Attributes Management**](/docs/user-attributes#add-new-user-attributes) before you can use them in your AML code.
+
+In this example, each user has a `data_source` attribute set to their respective database name. The dataset will automatically connect to the correct database based on who's viewing the dashboard:
+
+```aml
+Dataset sales {
+  // highlight-next-line
+  data_source_name: H.current_user.data_source
+  models: [ orders ]
+}
+```
+
+### System User Attributes
+
+[System User Attributes](/docs/user-attributes#system-user-attributes) are provided by Holistics, prefixed with `h_`, and cannot be modified by any users.
+
+| Attribute | Description |
+|---|---|
+| `H.current_user.h_email` | The email of the current user account. |
+| `H.current_user.h_role` | The role of the current user account (e.g., `admin`, `analyst`, `explorer`, `viewer`). |
+
+In this example, admins connect to the production database while other roles are routed to a restricted data source:
+
+```aml
+Dataset sales {
+  // highlight-start
+  data_source_name:
+    if (H.current_user.h_role == 'admin') {
+      'production_data_source'
+    } else {
+      'restricted_data_source'
+    }
+  // highlight-end
+  models: [ orders ]
+}
+```
 
 ### Holistics built-in variables
-* `H.git.current_branch`  → this will return the name of the current branch
-* `H.git.is_production`  → this will return `true` when in Reporting tab, or in Development workspace with production mode enabled.
+
+These are environment variables that help you set up dynamic data sources easily based on branch or dev/prod environment.
+
+| Variable | Description |
+|---|---|
+| `H.git.current_branch` | Returns the name of the current Git branch. |
+| `H.git.is_production` | Returns `true` when in the Reporting tab or in the Development workspace with production mode enabled. |
 
 <br />
 
@@ -132,11 +172,11 @@ Dataset sales {
 }
 ```
 
-## Example: Dynamical Data Source at User Level {#client-dashboarding}
+## Example: Dynamic Data Source at User Level {#client-dashboarding}
 
 Suppose you have many different customers who want the same set of reports. You maintain different data source for each customer. You want each customer when logging in to Holistics will be able to see the same reports but pointing to their respective database.
 
-Here's how you can utilize user attributes in Holistics to achive that.
+Here's how you can utilize user attributes in Holistics to achieve that.
 
 ![dynamic data source high-level solutions](https://cdn.holistics.io/product/modeling-dynamic-source-high-level-20240830-214.png)
 
@@ -146,7 +186,7 @@ First, **[connect](/docs/connect/)** to all of your customers' databases.
 
 ### 2. Define new user attribute & set values for each user
 
-Go to Users (or Group Management) in Holistics, define a new attribute name `data_source`. You can do this either at the user level, or usergroup's level.
+Go to Users (or Group Management) in Holistics, define a new attribute named `data_source` (or any name you prefer — the attribute name just needs to match what you reference in your AML code). You can do this either at the user level or user group level.
 
 ![user attributes setup](https://cdn.holistics.io/product/modeling-user-attribute-setup-20240830-215.png)
 

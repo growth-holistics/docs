@@ -7,14 +7,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 This is the Holistics documentation repository built with Docusaurus 3.x. It contains documentation for Holistics, a self-service BI platform.
 
 **Tech Stack:**
-- Docusaurus 3.8.1 - React-based static site generator
+- Docusaurus 3.9.x - React-based static site generator
 - TypeScript for configuration files
 - MDX for documentation content
-- Node.js 22+
-- Yarn package manager
-- Flox for development environment management
+- Node.js 22+ (managed via Mise)
+- Yarn 4+ package manager (managed via Corepack)
 - Docker + Nginx for production deployment
 - Github Actions for CI/CD
+- docusaurus-openapi-docs - API reference generation from OpenAPI spec
 
 ## Writing Styles
 
@@ -26,20 +26,11 @@ This is the Holistics documentation repository built with Docusaurus 3.x. It con
 
 ### Development
 
-**Using Flox (Recommended):**
 ```bash
-flox activate       # Activate flox environment with correct Node.js version
 cd docusaurus
+eval "$(mise activate bash)"  # Activate mise to load correct Node.js version
+corepack enable               # Enable corepack for Yarn 4+
 yarn install        # Install dependencies
-yarn start         # Start dev server on port 3000 with hot reload
-yarn build         # Build production-ready static files
-yarn serve         # Serve built files locally for testing
-```
-
-**Manual Setup:**
-```bash
-cd docusaurus
-yarn install        # Install dependencies (requires Node.js 16.14.2+)
 yarn start         # Start dev server on port 3000 with hot reload
 yarn build         # Build production-ready static files
 yarn serve         # Serve built files locally for testing
@@ -101,6 +92,50 @@ yarn build && yarn serve
 2. **Image Zoom** (`plugins/docusaurus-image-zoom/`) - Click-to-zoom on images
 3. **Changelog** (`plugins/changelog/`) - Custom release notes functionality
 4. **Scroll to Active** - Auto-scrolls sidebar to active item
+5. **OpenAPI Docs** (`docusaurus-plugin-openapi-docs`) - Generates API reference from OpenAPI spec
+
+### API Documentation
+
+The API reference at `/api/` is auto-generated from the OpenAPI spec at `static/api/v2.yml` using `docusaurus-plugin-openapi-docs`.
+
+**Updating API docs workflow:**
+
+The OpenAPI spec source lives in the [holistics repo](https://github.com/holistics/holistics) at `openapi/`. When the spec changes:
+
+1. **Build the spec** (in holistics repo):
+   ```bash
+   cd holistics
+   pnpm api-docs:build
+   ```
+
+2. **Copy to docs repo**:
+   ```bash
+   cp holistics/dist/openapi/current.public.yml docs/docusaurus/static/api/v2.yml
+   ```
+
+3. **Regenerate API docs** (in docs repo):
+   ```bash
+   cd docusaurus
+   eval "$(mise activate bash)"  # Activate mise for Node.js
+   corepack enable               # Enable corepack for Yarn 4+
+
+   yarn docusaurus gen-api-docs holisticsApi
+   ```
+
+4. **Verify the build**:
+   ```bash
+   yarn build
+   ```
+
+**Important notes:**
+- Generated files go to `docs/api/v2/reference/`
+- The sidebar is auto-generated at `docs/api/v2/reference/sidebar.ts`
+- If the spec contains HTML tags (like `<br>`, `<i>`, `<a>`), convert them to markdown-compatible syntax or self-closing tags (`<br />`) for MDX v3 compliance
+- After regenerating, run `yarn build` to verify no MDX syntax errors
+
+**URL structure:**
+- API endpoints are available at `/api/v2/reference/[endpoint-name]`
+- Example: `/api/v2/reference/users-list`, `/api/v2/reference/dashboards-get`
 
 ### Custom MDX Components
 - `<VideoPlayer src="/path/to/video.mp4" />` - Expandable video player
@@ -192,7 +227,7 @@ Github Actions runs 4 jobs on every commit:
 
 ## Important Notes
 
-- **Docusaurus v3.8.1** - Latest stable version with MDX v3 support
+- **Docusaurus v3.9.x** - Latest stable version with MDX v3 support
 - **TypeScript configs** - All configuration files use TypeScript
 - **No test framework** - Rely on build verification
 - **No ESLint/Prettier** - Follow existing code style

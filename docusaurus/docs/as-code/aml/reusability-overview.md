@@ -24,12 +24,12 @@ Here are the list of reusability features that AML supports:
 * [AML String Interpolation](/as-code/aml/string-interpolation): String interpolation is a feature that allows embedding variable values directly into strings.
 
 ## Use Cases
-* [Role-playing dimension](/as-code/aml/extend#role-playing-dimension)
-* [Expose data with small modifications to different teams](/as-code/aml/extend#expose-data-with-small-modifications-to-different-teams)
-* [Combining values from a base model in extending models](/as-code/aml/extend#combining-values-from-a-base-model-in-extending-models)
-* [Implementing a metric store](/as-code/aml/extend#implementing-a-metric-store)
-* [Defining new models on the fly by combining existing dimensions/measures](/as-code/aml/extend#defining-new-models-on-the-fly-by-combining-existing-dimensionsmeasures)
-* [Re-using charts & visualizations](/as-code/aml/extend#re-using-charts--visualizations)
+* [Implementing role-playing dimensions](/docs/modeling/modeling-patterns/role-playing-dimensions#approach-2-using-extend)
+* [Implement a metric store](/as-code/guides/extend-metric-store)
+* [Expose different data for different teams](/as-code/guides/extend-reuse-modify-expose-data)
+* [Reuse models but dynamically dimensions](/as-code/guides/extend-reuse-modify-values)
+* [Compose new data from existing dimensions and measure](/as-code/guides/extend-create-new-models-on-the-fly)
+* [Build Reusable Dashboards for Multiple Clients](/docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients)
 
 ## Guide
 Please refer to the [AML Reusability Guide](/as-code/aml/reusability-guide) for detailed steps on how to utilize AML's reusability features.

@@ -1,5 +1,5 @@
 ---
-title: "Pull Request Workflow in Holistics"
+title: "Pull Request Workflow"
 description: "Learn how to setup PR Workflow in Holistics"
 ---
 
