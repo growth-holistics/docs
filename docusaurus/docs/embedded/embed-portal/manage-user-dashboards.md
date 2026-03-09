@@ -12,6 +12,7 @@ This is a Beta feature. The documentation and feature may change rapidly. You ca
 
 When your embed users [create personal and shared dashboards through Embedded Analytics](/embedded/embed-portal/identity-workspace-settings), these User-Generated Dashboards (UGDs) are automatically stored in your Development environment as code files. This guide helps administrators understand, monitor, and manage these dashboards effectively.
 
+## Prerequisites
 ### Git version control setup
 
 **UGD creation requires explicit Git integration to be enabled** because all user-generated dashboards must be persisted in your Git repository.
