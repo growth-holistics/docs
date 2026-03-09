@@ -190,3 +190,11 @@ Let's say John works for a company with multiple departments:
 ```
 
 This isolation ensures that sensitive data from different departments never mix.
+
+## FAQs
+
+### How can I manage user-created dashboards?
+
+Once your users start creating dashboards through their personal or shared workspaces, these dashboards are automatically stored as code files in your Development environment. As an administrator, you can view, edit dashboards, and update field references when your data models change.
+
+For a complete guide on how UGDs are stored, organized, and what you can do with them, see [Managing user-created dashboards](/embedded/embed-portal/manage-user-dashboards).

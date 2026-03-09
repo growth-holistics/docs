@@ -10,9 +10,7 @@ This is a Beta feature. The documentation and feature may change rapidly. You ca
 
 ## Introduction
 
-When your embed users create personal and shared dashboards through Embedded Analytics, these User-Generated Dashboards (UGDs) are automatically stored in your Development environment as code files. This guide helps administrators understand, monitor, and manage these dashboards effectively.
-
-## Prerequisites
+When your embed users [create personal and shared dashboards through Embedded Analytics](/embedded/embed-portal/identity-workspace-settings), these User-Generated Dashboards (UGDs) are automatically stored in your Development environment as code files. This guide helps administrators understand, monitor, and manage these dashboards effectively.
 
 ### Git version control setup
 
@@ -28,7 +26,8 @@ When your embed users create personal and shared dashboards through Embedded Ana
 
 ### Folder structure overview
 
-UGDs are organized in a specific hierarchy within your AML codebase:
+UGDs are organized within the `modules/embedding/` directory of your AML codebase.
+
 ```
 📦 AML Studio
 ┗ 📂 modules/
@@ -39,29 +38,34 @@ UGDs are organized in a specific hierarchy within your AML codebase:
     ┃ ┗ 📂 personal_workspace/
     ┃   ┗ 📂 user_${embed_user_id}/
     ┃     ┗ 📜 ${uname_with_postfix}.page.aml
+    ┣ 📂 org__DEFAULT_ORG_
+    ┃ ┗ 📂 personal_workspace/
+    ┃   ┗ 📂 user_${embed_user_id}/
     ┗ 📂 org_${another_org_id}/
       ┣ 📂 shared_workspace/
       ┗ 📂 personal_workspace/
 ```
 
+Example:
+![UGD folder structure in AML Studio](https://media.holistics.io/9d4adcdd-embed-ugd.jpg)
+
 ### File organization details
 
 **Organization's Shared Workspace:**
-- Path: `modules/embedding/org_${org_id}/shared_workspace/`
-- Contains: Dashboards in the organization org_id's shared workspace
-- Folder is only created when users with "editor" role create dashboards in the organization's shared workspace
+- Path: `modules/embedding/org_${embed_org_id}/shared_workspace/`
+- Contains: Dashboards created by [editors](/embedded/embed-portal/identity-workspace-settings#understanding-organization-roles) in this organization's shared workspace
+- Folder is only created when users with ["editor" role](/embedded/embed-portal/identity-workspace-settings#understanding-organization-roles) create dashboards in the organization's shared workspace
 
 **Personal Workspace:**
-- Path: `modules/embedding/org_${org_id}/personal_workspace/user_${user_id}/`
-- Contains: Personal dashboards of user_id in organization org_id
+- Path: `modules/embedding/org_${embed_org_id}/personal_workspace/user_${embed_user_id}/`
+- Contains: Personal dashboards belonging to a specific user within this organization
 - Folder is only created when personal workspace is enabled and users actually create personal dashboards
 
 **Default Organization:**
-When `embed_org_id` is empty, personal dashboards will be stored in `modules/embedding/org_*DEFAULT*ORG_/personal_workspace/user_${user_id}/`. This special organization only supports personal workspace (no shared workspace available).
+When `embed_org_id` is empty, personal dashboards will be stored in `modules/embedding/org__DEFAULT_ORG_/personal_workspace/user_${embed_user_id}/`. This special organization only supports personal workspace (no shared workspace available).
 
 **Important Storage Principle:**
 Users belong to organizations, so personal workspace folders are nested within the organization structure. This ensures proper data isolation between different organizations. For detailed security architecture explanation, see [How user isolation works](/embedded/embed-portal/identity-workspace-settings#how-user-isolation-works).
-
 
 ### Dashboard file naming conventions
 
