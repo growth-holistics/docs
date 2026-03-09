@@ -9,7 +9,7 @@
     "api-docs:sync-and-gen": "yarn api-docs:sync && yarn api-docs:gen",
     "docusaurus": "docusaurus",
     "start": "docusaurus start --host 0.0.0.0",
-    "dev": "yarn api-docs:gen && docusaurus start --host 0.0.0.0",
+    "dev": "yarn api-docs:gen && yarn start",
     "build": "docusaurus build",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
