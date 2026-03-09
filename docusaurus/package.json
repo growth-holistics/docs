@@ -4,16 +4,17 @@
   "private": true,
   "packageManager": "yarn@4.12.0",
   "scripts": {
+    "api-docs:gen": "docusaurus clean-api-docs holisticsApi && docusaurus gen-api-docs holisticsApi",
+    "api-docs:sync": "./script/sync-openapi-spec.sh",
+    "api-docs:sync-and-gen": "yarn api-docs:sync && yarn api-docs:gen",
     "docusaurus": "docusaurus",
     "start": "docusaurus start --host 0.0.0.0",
+    "dev": "yarn api-docs:gen && yarn start",
     "build": "docusaurus build",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "serve": "docusaurus serve",
-    "postinstall": "node script/fix-openapi-theme-null-guard.js",
-    "api-docs:sync": "./script/sync-openapi-spec.sh",
-    "api-docs:gen": "docusaurus clean-api-docs holisticsApi && docusaurus gen-api-docs holisticsApi",
-    "api-docs:sync-and-gen": "yarn api-docs:sync && yarn api-docs:gen"
+    "postinstall": "node script/fix-openapi-theme-null-guard.js"
   },
   "dependencies": {
     "@docusaurus/core": "^3.9.2",
