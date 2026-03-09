@@ -48,7 +48,7 @@ UGDs are organized within the `modules/embedding/` directory of your AML codebas
 ```
 
 Example:
-![UGD folder structure in AML Studio](https://media.holistics.io/9d4adcdd-embed-ugd.jpg)
+![UGD folder structure in AML Studio](https://media.holistics.io/82f0e8cb-embed-portal-ugd.jpg)
 
 ### File organization details
 
