@@ -20,8 +20,8 @@ When your embed users [create personal and shared dashboards through Embedded An
 **Required Git Configuration:**
 - [Enable explicit Git integration](/docs/git-version-control) in Holistics
 - If you're using external Git, please ensure:
- - Git repository with write access
- - Disable protected branch restrictions for the branch where UGDs are stored
+  - Git repository with write access
+  - Disable protected branch restrictions for the branch where UGDs are stored
 
 ## Understanding UGD Storage
 
