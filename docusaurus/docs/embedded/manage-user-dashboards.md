@@ -77,7 +77,7 @@ Example:
 
 Each organization can have two types of workspaces where user dashboards are stored.
 
-**Shared workspace** is located at `modules/embedding/org_${embed_org_id}/shared_workspace/`. It contains dashboards created by users with the [editor role](/embedded/embed-portal/identity-workspace-settings#understanding-organization-roles) in the organization's shared workspace. This folder is only created when editors actually create dashboards.
+**Shared workspace** is located at `modules/embedding/org_${embed_org_id}/shared_workspace/`. It contains dashboards created by users with the [editor role](/embedded/identity-workspace#understanding-organization-roles) in the organization's shared workspace. This folder is only created when editors actually create dashboards.
 
 **Personal workspace** is located at `modules/embedding/org_${embed_org_id}/personal_workspace/user_${embed_user_id}/`. It contains personal dashboards belonging to a specific user within the organization. This folder is only created when personal workspace is enabled and users actually create dashboards.
 
@@ -86,7 +86,7 @@ Each organization can have two types of workspaces where user dashboards are sto
 When `embed_org_id` is empty, personal dashboards are stored in `modules/embedding/org__DEFAULT_ORG_/personal_workspace/user_${embed_user_id}/`. This special organization only supports personal workspace—no shared workspace is available.
 
 :::info Why are personal workspaces nested under organizations?
-Users belong to organizations, so personal workspace folders are nested within the organization structure. This ensures proper data isolation between different organizations. For detailed security architecture, see [How user isolation works](/embedded/embed-portal/identity-workspace-settings#how-user-isolation-works).
+Users belong to organizations, so personal workspace folders are nested within the organization structure. This ensures proper data isolation between different organizations. For detailed security architecture, see [How user isolation works](/embedded/identity-workspace#how-user-isolation-works).
 :::
 
 ### File naming conventions
@@ -96,5 +96,5 @@ User dashboard files follow a consistent naming pattern. The format is `${uname_
 ## Related resources
 
 - [Self-serve dashboard creation](/embedded/self-serve-dashboards) - Enable and configure the feature
-- [Identity and workspace settings](/embedded/embed-portal/identity-workspace-settings) - Configure user roles and workspace permissions
-- [How user isolation works](/embedded/embed-portal/identity-workspace-settings#how-user-isolation-works) - Understand the security model
+- [Identity and workspace settings](/embedded/identity-workspace) - Configure user roles and workspace permissions
+- [How user isolation works](/embedded/identity-workspace#how-user-isolation-works) - Understand the security model

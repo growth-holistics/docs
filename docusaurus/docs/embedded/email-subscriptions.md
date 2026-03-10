@@ -31,7 +31,7 @@ Users can view, edit, pause, or delete their subscriptions from the subscription
 
 Email subscriptions are only available when you embed using [Embed Portal](/embedded/embed-portal/).
 
-To enable Email Subscriptions, include [user identity](/embedded/embed-portal/identity-workspace-settings) and email address in your embed payload, then enable the dashboard export and data subscription permissions. See the sample code below for implementation details.
+To enable Email Subscriptions, include [user identity](/embedded/identity-workspace) and email address in your embed payload, then enable the dashboard export and data subscription permissions. See the sample code below for implementation details.
 
 ### Full setup (recommended)
 
@@ -106,7 +106,7 @@ When a subscription runs, Holistics uses the latest stored embed user context to
 
 ### How users are identified
 
-Holistics identifies an embed user using `embed_org_id` + `embed_user_id` (see [Identity and Workspace Settings](/embedded/embed-portal/identity-workspace-settings)).
+Holistics identifies an embed user using `embed_org_id` + `embed_user_id` (see [Identity and Workspace Settings](/embedded/identity-workspace)).
 
 ### How updates are applied
 

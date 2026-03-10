@@ -1575,3 +1575,7 @@ redirects:
   # Mar 2026: Move manage-user-dashboards out of embed-portal
   - src: /embedded/embed-portal/manage-user-dashboards
     dst: /embedded/manage-user-dashboards
+
+  # Mar 2026: Move identity-workspace-settings to embedded root
+  - src: /embedded/embed-portal/identity-workspace-settings
+    dst: /embedded/identity-workspace

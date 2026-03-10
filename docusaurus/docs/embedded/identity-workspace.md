@@ -2,6 +2,7 @@
 title: "Identity & Workspace"
 sidebar_label: "Identity & Workspace"
 description: "This guide shows you how to set up identity and workspace permissions for your embed users"
+slug: /embedded/identity-workspace
 ---
 
 :::warning BETA FEATURE
@@ -23,28 +24,31 @@ Identity & workspace settings enable two critical capabilities for embedded anal
   - **Organization tracking**: See which organization each user belongs to in the logs
   - **Activity logging**: Track user interactions and dashboard creation with proper attribution
 
+:::info Embed Portal only
+These identity and workspace features are currently only available with [Embed Portal](/embedded/embed-portal/). Single Dashboard embedding does not support user identity or workspaces yet.
+:::
 
 To **enable these capabilities**, you specify user and organization identity in your embed payload:
 
-```js 
+```js
 const embed_payload = {
-  
+
   // identify embed user
   "embed_user_id": "user_id_1",
-  
+
   // user "user_id_1" in "organization_id_1" organization
   "embed_org_id": "organization_id_1",
-  
+
   // grant them permission -> what they can do
   "permissions": {
-  
+
 	// specify role of user "user_id_1" in "organization_id_1" shared workspace
     "org_workspace_role": "no_access" | "viewer" | "editor"
-    
+
     // allow "user_id_1" to save dashboard to their personal workspace
     "enable_personal_workspace": true | false
   }
-  
+
 }
 ```
 
@@ -52,8 +56,8 @@ const embed_payload = {
 
 Think of workspaces as different rooms where users can work on dashboards:
 
-|             | Personal Workspace | Organization Shared Workspace | 
-| ----------- | -------------------------------------------------------------- | -- | 
+|             | Personal Workspace | Organization Shared Workspace |
+| ----------- | -------------------------------------------------------------- | -- |
 | **What it is**  | A private space where each user creates their own dashboards        | A shared space where team members collaborate on dashboards |
 | **Who sees it** | Only that specific user                                             | All team members in that organization (with different permission levels) |
 | **Best for**    | When users need private analytics (like a personal expense tracker) | When teams need to work together on analytics (like a sales team dashboard) |
@@ -70,12 +74,12 @@ Think of workspaces as different rooms where users can work on dashboards:
 const embed_payload = {
   "object_name": "embed_portal",
   "object_type": "EmbedPortal",
-  
+
   // Tell us who this user is
   "embed_user_id": "user_1_id",
-  
+
   // Give them permission to create personal dashboards
-  "permissions": {    
+  "permissions": {
     "enable_personal_workspace": true
   }
 }
@@ -95,18 +99,18 @@ Users get private workspaces but stay isolated within their organization.
 const embed_payload = {
   "object_name": "embed_portal",
   "object_type": "EmbedPortal",
-  
+
   // Tell us who this user is
   "embed_user_id": "user_1_id",
-  
+
   // Tell us which organization they belong to
   "embed_org_id": "department_1",
-  
+
   // Set their permissions
   "permissions": {
     // No access to shared team workspace
     "org_workspace_role": "no_access", // or "viewer" for read-only
-    
+
     // Allow personal dashboard creation
     "enable_personal_workspace": true
   }
@@ -123,18 +127,18 @@ Users can work together on shared dashboards, plus optionally have personal spac
 const embed_payload = {
   "object_name": "embed_portal",
   "object_type": "EmbedPortal",
-  
+
   // Tell us who this user is
   "embed_user_id": "team_lead_1",
-  
+
   // Tell us which organization they belong to
   "embed_org_id": "department_1",
-  
+
   // Set their permissions
   "permissions": {
     // Choose their role in the shared workspace
     "org_workspace_role": "editor", // or "viewer" or "no_access"
-    
+
     // Optionally allow personal workspace too
     "enable_personal_workspace": true // or false
   }
@@ -181,7 +185,7 @@ Let's say John works for a company with multiple departments:
 ```js
 // John moves to the Sales department
 {
-  embed_user_id: "john@company.com", 
+  embed_user_id: "john@company.com",
   embed_org_id: "sales",
   permissions: { enable_personal_workspace: true }
 }

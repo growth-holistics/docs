@@ -101,7 +101,7 @@ const embed_payload = {
 }
 ```
 
-For detailed configuration options and user isolation, see [Identity & Workspace Settings](/embedded/embed-portal/identity-workspace-settings).
+For detailed configuration options and user isolation, see [Identity & Workspace Settings](/embedded/identity-workspace).
 
 ## What users can do
 
@@ -116,6 +116,6 @@ Once configured, your users can:
 
 ## Related resources
 
-- [Identity & Workspace Settings](/embedded/embed-portal/identity-workspace-settings) - Deep dive on permissions and user isolation
+- [Identity & Workspace Settings](/embedded/identity-workspace) - Deep dive on permissions and user isolation
 - [Interactive Embedding](/embedded/embed-portal/interactive-embedding) - Enable data exploration features
 - [Managing User Dashboards](/embedded/manage-user-dashboards) - Admin guide for viewing and managing user-created dashboards

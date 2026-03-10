@@ -1444,7 +1444,6 @@ link: {
             { type: "doc", id: "embedded/embed-portal/parameters-reference", },
             { type: "doc", id: "embedded/embed-portal/permission-settings", },
             { type: "doc", id: "embedded/embed-portal/interactive-embedding", },
-            { type: "doc", id: "embedded/embed-portal/identity-workspace-settings", },
           ]
         },
       ]
@@ -1468,6 +1467,7 @@ link: {
         { type: "doc", id: "embedded/embed-workers", },
         { type: "doc", id: "embedded/multi-environment", },
         { type: "doc", id: "embedded/security", label: "Security", },
+        { type: "doc", id: "embedded/identity-workspace", },
         { type: "doc", id: "embedded/manage-user-dashboards", },
       ]
     },
