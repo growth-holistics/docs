@@ -1454,6 +1454,7 @@ link: {
       label: "Features",
       collapsible: false,
       items: [
+        { type: "doc", id: "embedded/self-serve-dashboards", },
         { type: "doc", id: "embedded/ask-ai", },
         { type: "doc", id: "embedded/email-subscriptions", },
         { type: "doc", id: "embedded/dynamic-data-sources", },
@@ -1467,7 +1468,7 @@ link: {
         { type: "doc", id: "embedded/embed-workers", },
         { type: "doc", id: "embedded/multi-environment", },
         { type: "doc", id: "embedded/security", label: "Security", },
-        { type: "doc", id: "embedded/embed-portal/manage-user-dashboards", },
+        { type: "doc", id: "embedded/manage-user-dashboards", },
       ]
     },
     {

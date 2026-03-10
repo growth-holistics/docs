@@ -32,7 +32,7 @@ Interactive embedding goes beyond just displaying static dashboards in your app.
 What interactive features are available?
 * [Drill through](#drill-through)
 * [Data exploration, view underlying data, and drill down](#data-exploration-view-underlying-data-and-drill-down)
-* [Create and manage dashboards](#save-functionality)
+* [Save explorations as dashboards](#saving-explorations-as-dashboards)
 :::
 
 ### Drill through
@@ -113,33 +113,8 @@ Drill down and break down give your users instant analytical depth without leavi
 <VideoPlayer src="https://media.holistics.io/40b6c907-embed-portal-drilldown.mp4" />
 
 
-### Save functionality
+### Saving explorations as dashboards
 
-If you want users to save their custom explorations, they need a workspace to save them to.
+Users can save their custom explorations as reusable dashboards. This requires workspace configuration and Git integration.
 
-#### What you need
-
-Users must have either:
-- **Personal workspace access** (for private saves)
-- **Shared workspace access** (for team collaboration)
-
-#### How to enable it
-
-This is configured in your embed portal permissions:
-
-```js
-const embed_payload = {
-  "embed_user_id": "user_1_id",
-  "embed_org_id": "department_1",
-  
-  "permissions": {
-    // Enable personal workspace for private saves
-    "enable_personal_workspace": true,
-    
-    // OR enable shared workspace for team saves
-    "org_workspace_role": "editor" // or "viewer"
-  }
-}
-```
-
-**Need workspace setup help?** Check our [identity and workspace settings guide](/embedded/embed-portal/identity-workspace-settings).
+See [Self-Serve Dashboard Creation](/embedded/self-serve-dashboards) to enable this feature.
