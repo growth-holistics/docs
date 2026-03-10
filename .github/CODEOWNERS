@@ -4,15 +4,16 @@
 ###
 
 # Root - To make sure all files are owned. Ownership can be transferred at lower folder/file level
-* @nvquanghuy @9diov @hoanghapham
+* @nvquanghuy
 
 # Docs
 ## API
 /docusaurus/docs/api @datbth
 
+/docusaurus/docs/embedded/ @nntai
 
 ## As-code
-/docusaurus/docs/as-code/ @minhthanh3145
+/docusaurus/docs/as-code/ @khaito241
 /docusaurus/docs/as-code/amql/ @danhuynhdev 
 /docusaurus/docs/as-code/aql/ @danhuynhdev @9diov
 /docusaurus/docs/as-code/guides/
