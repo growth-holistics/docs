@@ -10,28 +10,28 @@ This is a Beta feature. The documentation and feature may change rapidly. You ca
 
 ## Introduction
 
-Self-serve dashboard creation transforms your application from a static reporting tool into a powerful analytics platform. By enabling this, you empower your users to build, save, and manage their own dashboards independently, eliminating the need to wait for your team to create every report.
+Self-serve dashboard creation lets your embed users to build, save, and manage their own dashboards within your applications. Instead of waiting for your team to create every report, users can explore data and save their insights independently.
 
 ![Self-serve dashboard](https://media.holistics.io/bc8ae269-embed-portal-personal-dashboard.jpg)
 
-:::info Embed Portal only
-This feature is only available with [Embed Portal](/embedded/embed-portal/). It is not supported in Single Dashboard embedding.
-:::
+
 
 ## How it works
-The self-serve workflow provides a seamless transition from raw data exploration to persistent, version-controlled dashboards:
 1. Embed users explore data using [interactive features](/embedded/embed-portal/interactive-embedding) (data exploration, drill down, etc.)
 2. When they want to keep their work, they save it to a dashboard
 3. Dashboards are stored in their personal or shared workspace
-4. Behind the scenes, these dashboards are saved as code files in your Git repository
 
 <VideoPlayer src="https://media.holistics.io/46a63394-user-save-explore-to-personal-dashboard.mp4" />
 
 :::info Managing user dashboards
-Administrators can view, audit, or manage these user-generated dashboards. For detailed instructions, see our guide on [managing user dashboards](/embedded/manage-user-dashboards).
+Behind the scenes, these dashboards are saved as code files in your Git repository. Administrators can view, audit, or manage these user-generated dashboards. For detailed instructions, see our guide on [managing user dashboards](/embedded/manage-user-dashboards).
 :::
 
 ## Setup
+
+:::info Embed Portal only
+This feature is only available with [Embed Portal](/embedded/embed-portal/). It is not supported in Single Dashboard embedding.
+:::
 
 ### Step 1: Enable Git integration
 
