@@ -21,7 +21,7 @@ Self-serve dashboard creation lets your embed users to build, save, and manage t
 2. When they want to keep their work, they save it to a dashboard
 3. Dashboards are stored in their personal or shared workspace
 
-<VideoPlayer src="https://media.holistics.io/46a63394-user-save-explore-to-personal-dashboard.mp4" />
+<VideoPlayer src="https://media.holistics.io/bf831e67-user-save-explore-to-dashboard.mp4" />
 
 :::info Managing user dashboards
 Behind the scenes, these dashboards are saved as code files in your Git repository. Administrators can view, audit, or manage these user-generated dashboards. For detailed instructions, see our guide on [managing user dashboards](/embedded/manage-user-dashboards).
