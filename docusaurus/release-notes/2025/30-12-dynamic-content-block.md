@@ -1,6 +1,6 @@
 ---
 slug: 2025-12-dynamic-content-block
-title: "✨ [Closed Beta] Dynamic Content Block"
+title: "✨ Dynamic Content Block"
 description: "Dynamic Content Block empowers data teams to create narrative reports and custom visualizations beyond standard charts, by injecting live data directly into HTML/Markdown templates."
 date: 2025-12-30
 ---
@@ -43,7 +43,3 @@ You can even create custom controls for your dashboards, such as tailored filter
 - Docs launch with **4 starter templates**; we’ll expand the library over time.
 
 👉 For full details and setup instructions, see: [**Dynamic Content Blocks | Holistics Docs**](/docs/charts/dynamic-content-block).
-
-:::info Want early access?
-Let us know via this **[Beta Request form](https://form.jotform.com/230511857392457/prefill/6952354f633931cd2b4ee72fa302)**.
-:::
