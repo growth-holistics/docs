@@ -10,20 +10,26 @@ This is a Beta feature. The documentation and feature may change rapidly. You ca
 
 ## Introduction
 
-Self-serve dashboard creation lets your embed users build their own dashboards directly within your application. Instead of waiting for your team to create every report, users can explore data and save their insights independently.
+Self-serve dashboard creation transforms your application from a static reporting tool into a powerful analytics platform. By enabling this, you empower your users to build, save, and manage their own dashboards independently, eliminating the need to wait for your team to create every report.
+
+![Self-serve dashboard](https://media.holistics.io/bc8ae269-embed-portal-personal-dashboard.jpg)
 
 :::info Embed Portal only
 This feature is only available with [Embed Portal](/embedded/embed-portal/). It is not supported in Single Dashboard embedding.
 :::
 
 ## How it works
-
+The self-serve workflow provides a seamless transition from raw data exploration to persistent, version-controlled dashboards:
 1. Embed users explore data using [interactive features](/embedded/embed-portal/interactive-embedding) (data exploration, drill down, etc.)
-2. When they want to keep their work, they save it as a dashboard
+2. When they want to keep their work, they save it to a dashboard
 3. Dashboards are stored in their personal or shared workspace
 4. Behind the scenes, these dashboards are saved as code files in your Git repository
 
-For administrators who need to view and manage these dashboards, see [Managing user dashboards](/embedded/manage-user-dashboards).
+<VideoPlayer src="https://media.holistics.io/46a63394-user-save-explore-to-personal-dashboard.mp4" />
+
+:::info Managing user dashboards
+Administrators can view, audit, or manage these user-generated dashboards. For detailed instructions, see our guide on [managing user dashboards](/embedded/manage-user-dashboards).
+:::
 
 ## Setup
 
@@ -34,9 +40,9 @@ User dashboards are saved as code files in your Git repository. To set this up:
 1. [Enable explicit Git integration](/docs/git-version-control) in Holistics
 2. If using external Git, ensure write access and disable protected branch restrictions for the branch where dashboards are stored
 
-### Step 2: Include datasets in your embed portal
+### Step 2: Include datasets in your Embed Portal
 
-Embed users can only build dashboards from datasets they have access to. Add the datasets you want them to explore to your embed portal:
+Users can only build dashboards from datasets included in your portal. To define what they can explore and build from, add the relevant datasets to your Embed Portal:
 
 ```javascript title="your_embed_portal.embed.aml"
 EmbedPortal ecommerce_portal {
@@ -56,7 +62,7 @@ Embed users need somewhere to save their dashboards. You can give them a persona
 
 A private space where each user creates dashboards only they can see.
 
-**Best for:** Individual analytics, personal trackers, B2C applications
+**Best for:** B2C applications, individual analytics, personal trackers.
 
 ```js
 const embed_payload = {
@@ -67,12 +73,13 @@ const embed_payload = {
   }
 }
 ```
+![Personal workspace](https://media.holistics.io/14fc5ebe-embed-portal-personal-workspace.jpg)
 
 #### Shared workspace
 
 A collaborative space where team members can view and edit dashboards together.
 
-**Best for:** Team analytics, department dashboards, B2B applications
+**Best for:** B2B applications, team analytics, department dashboards.
 
 ```js
 const embed_payload = {
@@ -84,10 +91,13 @@ const embed_payload = {
   }
 }
 ```
+![Shared workspace](https://media.holistics.io/219cf6e7-embed-portal-shared-workspace.jpg)
+
 
 #### Combining both
 
 Users can have access to both personal and shared workspaces:
+
 
 ```js
 const embed_payload = {
@@ -101,18 +111,24 @@ const embed_payload = {
 }
 ```
 
+![Personal and shared workspace combined](https://media.holistics.io/cd829ce1-embed-portal-shared-and-personal-workspace.jpg)
+
+
 For detailed configuration options and user isolation, see [Identity & Workspace Settings](/embedded/identity-workspace).
 
 ## What users can do
 
-Once configured, your users can:
+Once configured, your users' capabilities are defined by their workspace access and assigned roles:
 
-| Action | Personal Workspace | Shared Workspace (Editor) | Shared Workspace (Viewer) |
-|--------|-------------------|---------------------------|---------------------------|
-| Create dashboards | Yes | Yes | No |
-| Edit their dashboards | Yes | Yes | No |
-| Delete their dashboards | Yes | Yes | No |
-| View dashboards | Yes | Yes | Yes |
+| Action scope | Personal workspace | Shared workspace (Viewer) | Shared workspace (Editor) |
+| :--- | :---: | :---: | :---: |
+| **PERSONAL WORKSPACE** | | | |
+| Create, edit, delete dashboards | ✅ | — | — |
+| **SHARED WORKSPACE** | | | |
+| View dashboards | — | ✅ | ✅ |
+| Create, edit, delete dashboards | — | ❌ | ✅ |
+
+For detailed configuration options and user isolation, see [Identity & Workspace Settings](/embedded/identity-workspace).
 
 ## Related resources
 
