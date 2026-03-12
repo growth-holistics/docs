@@ -39,7 +39,7 @@ Your external repository must be **completely empty**: no commits, no README, no
 
 2. In Holistics, navigate to the **Version Control Settings** page.
 
-   <img alt="" title="" src="https://cdn.holistics.io/docs/v4/git-integration/connect-to-git.png" width="1694" height="752" />
+<img alt="Holistics Version Control Settings page with 'Connect to Git Provider' button." title="" src="https://cdn.holistics.io/docs/v4/git-integration/connect-to-git.png" width="1694" height="752" />
 
 3. In the **Connect Git Provider** dialog, select your provider, **GitHub**, **GitLab**, or **Other** (for Bitbucket and any other SSH-compatible provider). Then enter your repository's **SSH URL** and click **Continue**.
 
