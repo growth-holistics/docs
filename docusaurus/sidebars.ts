@@ -1443,7 +1443,6 @@ link: {
             { type: "doc", id: "embedded/embed-portal/index", },
             { type: "doc", id: "embedded/embed-portal/parameters-reference", },
             { type: "doc", id: "embedded/embed-portal/permission-settings", },
-            { type: "doc", id: "embedded/embed-portal/interactive-embedding", },
           ]
         },
       ]
@@ -1453,6 +1452,7 @@ link: {
       label: "Features",
       collapsible: false,
       items: [
+        { type: "doc", id: "embedded/embed-portal/interactive-embedding", },
         { type: "doc", id: "embedded/self-serve-dashboards", },
         { type: "doc", id: "embedded/ask-ai", },
         { type: "doc", id: "embedded/email-subscriptions", },
