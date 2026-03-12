@@ -166,8 +166,8 @@ Beyond the core view/explore/AI progression, you can gate other features:
 
 | Feature | How to enable | Typical tier |
 |---------|---------------|--------------|
-| [Personal workspace](/embedded/embed-portal/identity-workspace-settings#option-1-individual-users-only-b2c) | `permissions.enable_personal_workspace: true` | Pro+ |
-| [Shared workspace](/embedded/embed-portal/identity-workspace-settings#option-2-business-users-with-organizations-b2b) | `permissions.org_workspace_role: 'editor'` | Enterprise |
+| [Personal workspace](/embedded/identity-workspace#option-1-individual-users-only-b2c) | `permissions.enable_personal_workspace: true` | Pro+ |
+| [Shared workspace](/embedded/identity-workspace#option-2-business-users-with-organizations-b2b) | `permissions.org_workspace_role: 'editor'` | Enterprise |
 | [Email subscriptions](/embedded/email-subscriptions) | `settings.allow_data_subscribe: true` | Pro+ |
 | [Data export](/embedded/embed-portal/parameters-reference) | `permissions.allow_dashboard_export: true` | Pro+ |
 

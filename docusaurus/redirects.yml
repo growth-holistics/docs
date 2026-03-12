@@ -1527,7 +1527,7 @@ redirects:
   - src: /docs/embedded-analytics/embed-portal/identity-workspace-settings
     dst: /embedded/embed-portal/identity-workspace-settings
   - src: /docs/embedded-analytics/embed-portal/manage-user-dashboards
-    dst: /embedded/embed-portal/manage-user-dashboards
+    dst: /embedded/manage-user-dashboards
   - src: /docs/embedded-analytics/ask-ai
     dst: /embedded/ask-ai
   - src: /docs/embedded-analytics/email-subscriptions
@@ -1571,3 +1571,11 @@ redirects:
   # Mar 2026: Rename metric time comparison guide
   - src: /as-code/guides/aql-metric-time-comparison
     dst: /as-code/guides/aql-multi-period-kpi-summary
+
+  # Mar 2026: Move manage-user-dashboards out of embed-portal
+  - src: /embedded/embed-portal/manage-user-dashboards
+    dst: /embedded/manage-user-dashboards
+
+  # Mar 2026: Move identity-workspace-settings to embedded root
+  - src: /embedded/embed-portal/identity-workspace-settings
+    dst: /embedded/identity-workspace

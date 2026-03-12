@@ -51,8 +51,8 @@ These parameters identify who's viewing the portal and enable personalized featu
 
 | Parameter | Type | Description | Required |
 |-----------|------|-------------|----------|
-| `embed_user_id` | string | Unique identifier for the user in your system. See [Identity & Workspace Settings](/embedded/embed-portal/identity-workspace-settings). | For SSBI features |
-| `embed_org_id` | string | Unique identifier for the user's organization. See [Identity & Workspace Settings](/embedded/embed-portal/identity-workspace-settings). | For org workspaces |
+| `embed_user_id` | string | Unique identifier for the user in your system. See [Identity & Workspace Settings](/embedded/identity-workspace). | For SSBI features |
+| `embed_org_id` | string | Unique identifier for the user's organization. See [Identity & Workspace Settings](/embedded/identity-workspace). | For org workspaces |
 | `embed_user_email` | string | User's email address for [email subscriptions](/embedded/email-subscriptions) | Required for email subscriptions |
 
 **Example:**
@@ -122,8 +122,8 @@ Define what users can create and modify within workspaces. These permissions det
 
 | Parameter | Type | Description | Default |
 |-----------|------|-------------|---------|
-| `permissions.enable_personal_workspace` | boolean | Allow user to save dashboards to [personal workspace](/embedded/embed-portal/identity-workspace-settings#option-1-individual-users-only-b2c) | `false` |
-| `permissions.org_workspace_role` | string | User's role in [organization workspace](/embedded/embed-portal/identity-workspace-settings#option-2-business-users-with-organizations-b2b): `'no_access'`, `'viewer'`, `'editor'` | `'no_access'` |
+| `permissions.enable_personal_workspace` | boolean | Allow user to save dashboards to [personal workspace](/embedded/identity-workspace#option-1-individual-users-only-b2c) | `false` |
+| `permissions.org_workspace_role` | string | User's role in [organization workspace](/embedded/identity-workspace#option-2-business-users-with-organizations-b2b): `'no_access'`, `'viewer'`, `'editor'` | `'no_access'` |
 
 **Example:**
 
@@ -249,6 +249,6 @@ Here are common scenarios showing how to combine URL paths and query parameters:
 
 - [Embed Portal](/embedded/embed-portal/) - Overview and getting started guide
 - [Row-level Permission](/embedded/embed-portal/permission-settings) - Configure data access
-- [Identity & Workspace Settings](/embedded/embed-portal/identity-workspace-settings) - User and organization setup
+- [Identity & Workspace Settings](/embedded/identity-workspace) - User and organization setup
 - [Ask AI](/embedded/ask-ai) - Enable AI features
 - [Email Subscriptions](/embedded/email-subscriptions) - Schedule email reports
