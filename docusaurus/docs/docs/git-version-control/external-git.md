@@ -39,21 +39,21 @@ Your external repository must be **completely empty**: no commits, no README, no
 
 2. In Holistics, navigate to the **Version Control Settings** page.
 
-<img alt="Holistics Version Control Settings page with 'Connect to Git Provider' button." title="" src="https://cdn.holistics.io/docs/v4/git-integration/connect-to-git.png" width="1694" height="752" />
+    <img alt="Holistics Version Control Settings page with 'Connect to Git Provider' button." title="" src="https://cdn.holistics.io/docs/v4/git-integration/connect-to-git.png" width="1694" height="752" />
 
 3. In the **Connect Git Provider** dialog, select your provider, **GitHub**, **GitLab**, or **Other** (for Bitbucket and any other SSH-compatible provider). Then enter your repository's **SSH URL** and click **Continue**.
 
 4. Holistics will generate a **Deploy Key** for your repository. Copy it and add it to your repository's settings:
 
-<img alt="Holistics 'Connect Git Provider' dialog showing the generated Deploy Key to be copied." title="" src="https://cdn.holistics.io/docs/external-git/provider.png" width="5120" height="4176" />
+    <img alt="Holistics 'Connect Git Provider' dialog showing the generated Deploy Key to be copied." title="" src="https://cdn.holistics.io/docs/external-git/provider.png" width="5120" height="4176" />
 
-   Make sure to enable **Allow write access** — Holistics needs this to sync changes back to your repo.
+    Make sure to enable **Allow write access** — Holistics needs this to sync changes back to your repo.
 
-<img alt="Git provider settings page for adding a deploy key, with the 'Allow write access' option highlighted." title="" src="https://cdn.holistics.io/docs/external-git/allow-write.png" width="5120" height="2720" />
+    <img alt="Git provider settings page for adding a deploy key, with the 'Allow write access' option highlighted." title="" src="https://cdn.holistics.io/docs/external-git/allow-write.png" width="5120" height="2720" />
 
-   :::info
-   The Deploy Key is a public key, even if exposed, it can't be used to access your repository on its own. Learn more about [how Deploy Keys are secured](#how-secure-deploy-key).
-   :::
+    :::info
+    The Deploy Key is a public key, even if exposed, it can't be used to access your repository on its own. Learn more about [how Deploy Keys are secured](#how-secure-deploy-key).
+    :::
 
 5. Navigate back to the **Version Control Settings** page and click **Test connection**.
 
