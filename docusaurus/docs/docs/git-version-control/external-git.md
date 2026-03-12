@@ -49,7 +49,7 @@ Your external repository must be **completely empty**: no commits, no README, no
 
    Make sure to enable **Allow write access** — Holistics needs this to sync changes back to your repo.
 
-   <img alt="" title="" src="https://cdn.holistics.io/docs/external-git/allow-write.png" width="5120" height="2720" />
+<img alt="Git provider settings page for adding a deploy key, with the 'Allow write access' option highlighted." title="" src="https://cdn.holistics.io/docs/external-git/allow-write.png" width="5120" height="2720" />
 
    :::info
    The Deploy Key is a public key, even if exposed, it can't be used to access your repository on its own. Learn more about [how Deploy Keys are secured](#how-secure-deploy-key).
