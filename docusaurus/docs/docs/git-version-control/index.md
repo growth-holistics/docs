@@ -61,7 +61,7 @@ In reality, the development workflow may not be so straightforward. Here are som
 The version control feature of Holistics is powered by **Git**. Behind the scenes, Holistics tracks analytics code changes with one of the following:
 
 - **Holistics (System) Repository**: A Git repository that Holistics hosts and maintains internally on the server.
-- **External Repository**: Repository that sits on customers’ servers or Git providers (like Github or Gitlab)
+- **External Repository**: Repository that sits on customers’ servers or Git providers (like GitHub, GitLab, or Bitbucket)
 
 The Holistics Repository is in use by default. However, once you have [connected to your own external Git repository](/docs/git-version-control/external-git), Holistics will only use the external one.
 
