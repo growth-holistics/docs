@@ -10,7 +10,7 @@ This is a Beta feature. The documentation and feature may change rapidly. You ca
 
 ## Introduction
 
-Self-serve dashboard creation lets your embed users to build, save, and manage their own dashboards within your applications. Instead of waiting for your team to create every report, users can explore data and save their insights independently.
+Self-serve dashboard creation **lets your embed users to build, save, and manage their own dashboards** within your applications. Instead of waiting for your team to create every report, users can explore data and save their insights independently.
 
 ![Self-serve dashboard](https://media.holistics.io/bc8ae269-embed-portal-personal-dashboard.jpg)
 
