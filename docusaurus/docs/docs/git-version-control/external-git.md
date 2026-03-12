@@ -45,7 +45,7 @@ Your external repository must be **completely empty**: no commits, no README, no
 
 4. Holistics will generate a **Deploy Key** for your repository. Copy it and add it to your repository's settings:
 
-   <img alt="" title="" src="https://cdn.holistics.io/docs/external-git/provider.png" width="5120" height="4176" />
+<img alt="Holistics 'Connect Git Provider' dialog showing the generated Deploy Key to be copied." title="" src="https://cdn.holistics.io/docs/external-git/provider.png" width="5120" height="4176" />
 
    Make sure to enable **Allow write access** — Holistics needs this to sync changes back to your repo.
 
