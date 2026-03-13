@@ -11,7 +11,7 @@ We’re excited to share that *Reusable Library* will soon be available in Repor
 Previously, dashboard editors — especially explorers — had to switch to the Development environment to use library blocks. This added unnecessary friction and completely blocked explorers, who can only work in Reporting.
 
 ## The solution
-With this features now live, you’ll be able to browse and insert existing library components directly from the Reporting dashboard editor. Blocks built by one team member will be instantly available to everyone.
+With this feature, you’ll be able to browse and insert existing library components directly from the Reporting dashboard editor. Blocks built by one team member will be instantly available to everyone.
 For more information on Reusable Library, refer to our public doc: <https://docs.holistics.io/docs/canvas-dashboard/reusable-components>
 
 ## Timeline
