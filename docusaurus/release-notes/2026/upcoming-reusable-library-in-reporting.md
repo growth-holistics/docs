@@ -16,4 +16,4 @@ With this feature, you’ll be able to browse and insert existing library compon
 For more information on Reusable Library, refer to our public doc: <https://docs.holistics.io/docs/canvas-dashboard/reusable-components>
 
 ## Timeline
-This feature is under development, and expect to be available by the end of Mar 2026.
+This feature is under development, and we expect it to be available by the end of Mar 2026.
