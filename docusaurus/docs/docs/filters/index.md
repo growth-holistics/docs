@@ -196,7 +196,7 @@ You can hide filters from dashboard viewers by dragging them outside the canvas 
 
 :::danger This is not a data security feature
 
-Hiding filters/controls is a visual feature only and does not restrict data access. Viewers can bypass hidden filters by modifying URL parameters or by inspecting the page and revealing hidden filters. For data security, we recommend using **[Row-level Permission](/docs/delivery/shareable-links#data-restriction-with-shareable-links-row-level-permission)** instead.
+Hiding filters/controls is a visual feature only and does not restrict data access. Viewers can bypass hidden filters by modifying URL parameters or by inspecting the page and revealing hidden filters. For data security, we recommend using **[Row-level Permission](/docs/access-control/row-level-permission)** instead.
 
 :::
 
