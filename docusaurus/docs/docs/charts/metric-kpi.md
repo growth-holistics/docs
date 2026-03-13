@@ -43,12 +43,11 @@ Follow these steps to create your KPI Metric chart:
 
 ## Display configurations
 
+<img alt="reporting-kpi-metric-styling-options" title="reporting-kpi-metric-styling-options" src="https://cdn.holistics.io/product/reporting-kpi-metric-styling-options-20241220-513.png" width="300" />
+
 ### General Styling
 
-<img alt="reporting-kpi-metric-styling-options" title="reporting-kpi-metric-styling-options" src="https://cdn.holistics.io/product/reporting-kpi-metric-styling-options-20241220-513.png" width="600" />
-
 In Style tab, you can start with general styling options that allow you to change the core components of KPI Metric:
-
 - **Alignment**: change the alignment of all elements inside the KPI Metric visualization.
 - **Label**: change the font size and font color of the KPI label.
 - **Metric Value**: change the font size and font color of Metric Value.
