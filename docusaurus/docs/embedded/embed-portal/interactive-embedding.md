@@ -16,9 +16,8 @@ Interactive embedding goes beyond displaying static dashboards in your app. It *
 
 A drag-and-drop interface that lets embed users modify charts or build their own visualizations on the fly — change visualization types, add filters, group data differently, and adjust time ranges.
 
-<figure class='video-container'>
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/P4cWNLTzSUE?si=8d-uMRE9EYVTza3w" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</figure>
+<VideoPlayer src="https://media.holistics.io/599b94a0-embed-portal-explore-data.mp4" />
+
 
 **How to set up:** Include the underlying datasets in your embed portal. Embed users can only explore data from datasets they have access to:
 
@@ -84,9 +83,8 @@ To learn more, see our [view underlying data guide](/docs/interactions/view-unde
 
 Navigate between related dashboards while automatically carrying over filters for a continuous data journey.
 
-<figure class='video-container'>
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/Qp0JxafRc5M?si=B4M2X4XQWbxG_wpn" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</figure>
+<VideoPlayer src="https://media.holistics.io/6e08d07b-embed-portal-drill-through.mp4" />
+
 
 **How to set up:** First, [configure drill-through paths](/docs/interactions/drill-through#set-up-drill-through-at-the-target-dashboards) between your dashboards in Holistics — define which dashboard connects to which (e.g., "Sales Overview" drills to "Product Details").
 
