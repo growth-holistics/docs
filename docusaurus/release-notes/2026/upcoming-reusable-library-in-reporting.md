@@ -6,7 +6,7 @@ date: 2026-03-06
 ---
 
 We’re excited to share that *Reusable Library* will soon be available in Reporting! Dashboard editors will be able to browse and insert shared components directly where they already work — without switching to Development.
-<img src="https://media.holistics.io/nd1byt-reusable-library.gif" alt="Reusable Library in Reporting" />
+<img src="https://media.holistics.io/nd1byt-reusable-library.gif" alt="Demonstration of browsing and inserting a shared component from the Reusable Library in Reporting." />
 
 ## The problem we’ve solved
 Previously, dashboard editors — especially explorers — had to switch to the Development environment to use library blocks. This added unnecessary friction and completely blocked explorers, who can only work in Reporting.
