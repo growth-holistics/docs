@@ -188,6 +188,18 @@ This will show all the filters available in the dashboard. You can locate the fi
 
 
 
+## Hide filters
+
+<img alt="Hide filter" title="" src="https://media.holistics.io/1425ab9d-Hide-filters.png" width="1218" height="872" />
+
+You can hide filters from dashboard viewers by dragging them outside the canvas area in **Edit mode** and saving the change. When viewers access the dashboard, these filters won't be visible.
+
+:::danger This is not a data security feature
+
+Hiding filters/controls is a visual feature only and does not restrict data access. Viewers can bypass hidden filters by modifying URL parameters or by inspecting the page and revealing hidden filters. For data security, we recommend using **[Row-level Permission](/docs/delivery/shareable-links#data-restriction-with-shareable-links-row-level-permission)** instead.
+
+:::
+
 ## FAQs
 
 ### Why doesn't the default filter value reapply after refreshing the browser page?
