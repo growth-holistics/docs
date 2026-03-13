@@ -46,25 +46,21 @@ Follow these steps to create your KPI Metric chart:
 <img alt="reporting-kpi-metric-styling-options" title="reporting-kpi-metric-styling-options" src="https://cdn.holistics.io/product/reporting-kpi-metric-styling-options-20241220-513.png" width="300" />
 
 ### General Styling
-
 In Style tab, you can start with general styling options that allow you to change the core components of KPI Metric:
 - **Alignment**: change the alignment of all elements inside the KPI Metric visualization.
 - **Label**: change the font size and font color of the KPI label.
 - **Metric Value**: change the font size and font color of Metric Value.
 
 ### Comparison Type
-
 In Comparison Type, you can specify how you want to display the Comparison Number along with Metric Value. There are four display modes to choose from:
-
-<img alt="reporting-kpi-metric-comparison-type" title="reporting-kpi-metric-comparison-type" src="https://cdn.holistics.io/product/reporting-kpi-metric-comparison-type-20241223-514.png" width="1460" height="870" />
-
 - **None:** Show only the Metric Value
 - **Compare by number:** Display the numerical difference between the Metric Value and Comparison Value.
 - **Compare by percent:** Show the difference as a percentage.
 - **Progress:** Visualize goal completion with a progress bar under the Metric Value.
 
-#### “Compare by number” and “Compare by percent”
+<img alt="reporting-kpi-metric-comparison-type" title="reporting-kpi-metric-comparison-type" src="https://cdn.holistics.io/product/reporting-kpi-metric-comparison-type-20241223-514.png" width="1460" height="870" />
 
+#### “Compare by number” and “Compare by percent”
 These modes include:
 - Font size configuration
 - **Reverse comparison color:** By default, green indicates an increase (positive) and red indicates a decrease (negative). For metrics where lower numbers are better (like churn rate or cost), you can flip the color scheme using the toggle.
@@ -72,7 +68,6 @@ These modes include:
 <img alt="Comparison options for KPI metric: Compare by number and Compare by percent" title="reporting-kpi-metric-compare" src="https://cdn.holistics.io/product/reporting-kpi-metric-compare-20241223-515.png" width="1800" />
 
 #### “Progress” display mode
-
 For this display mode, you can change the progress bar color as well as its caption font size.
 
 <img alt="Progress display mode for KPI metric" title="reporting-kpi-metric-progress" src="https://cdn.holistics.io/product/reporting-kpi-metric-progress-20241223-516.png" width="1800" />
