@@ -47,9 +47,9 @@ Follow these steps to create your KPI Metric chart:
 
 ### General Styling
 In Style tab, you can start with general styling options that allow you to change the core components of KPI Metric:
-- **Alignment**: change the alignment of all elements inside the KPI Metric visualization.
-- **Label**: change the font size and font color of the KPI label.
-- **Metric Value**: change the font size and font color of Metric Value.
+- **Alignment**: Change the alignment of all elements inside the KPI Metric visualization.
+- **Label**: Change the font size and font color of the KPI label.
+- **Metric Value**: Change the font size and font color of Metric value.
 
 :::info
 This styling is only available in [Canvas dashboard](/docs/dashboards). If you save a KPI Metric to a [quick dashboard](/docs/dashboards/quick-dashboards), this styling won't carry over — only the default styling will be applied.
