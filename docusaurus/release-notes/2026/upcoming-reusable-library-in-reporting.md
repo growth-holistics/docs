@@ -13,7 +13,7 @@ Previously, dashboard editors — especially explorers — had to switch to the 
 
 ## The solution
 With this feature, you’ll be able to browse and insert existing library components directly from the Reporting dashboard editor. Blocks built by one team member will be instantly available to everyone.
-For more information on Reusable Library, refer to our public doc: <https://docs.holistics.io/docs/canvas-dashboard/reusable-components>
+For more information on Reusable Library, refer to our public doc: [Reusable Components](/docs/canvas-dashboard/reusable-components)
 
 ## Timeline
 This feature is under development, and we expect it to be available by the end of Mar 2026.
