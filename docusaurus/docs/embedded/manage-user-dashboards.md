@@ -15,7 +15,7 @@ When you enable [user-built dashboards](/embedded/user-built-dashboards) for you
 ![Managing user-created dashboards](https://media.holistics.io/4d93591c-embedded-manage-user-dashboards.png)
 
 :::info Setup required
-This feature requires Git integration and workspace configuration. See [User-Built Dashboards](/embedded/user-built-dashboards) for setup instructions.
+This feature requires Git integration and workspace configuration. See [user-built dashboards](/embedded/user-built-dashboards) for setup instructions.
 :::
 
 ## Managing user dashboards
