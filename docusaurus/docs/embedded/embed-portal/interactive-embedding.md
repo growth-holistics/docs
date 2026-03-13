@@ -1,6 +1,7 @@
 ---
-title: "Interactive embedding"
-sidebar_label: "Interactive Embedding"
+title: "Self-serve exploration"
+sidebar_label: "Self-Serve Exploration"
+slug: /embedded/self-serve-exploration
 description: "This guide shows you how to enable interactive capabilities like data drill and exploration for your embed users"
 ---
 
@@ -119,4 +120,4 @@ All interaction results can be saved to a dashboard. Embed users can save to the
 
 <VideoPlayer src="https://media.holistics.io/bf831e67-user-save-explore-to-dashboard.mp4" />
 
-**How to set up:** This requires Git integration and additional configuration. See [Self-Serve Dashboard Creation](/embedded/self-serve-dashboards) to enable this feature.
+**How to set up:** This requires Git integration and additional configuration. See [Self-Serve Dashboard Creation](/embedded/user-built-dashboards) to enable this feature.

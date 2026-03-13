@@ -1,6 +1,7 @@
 ---
-title: "Self-Serve Dashboard Creation"
-sidebar_label: "Self-Serve Dashboards"
+title: "User-built dashboards"
+sidebar_label: "User-Built Dashboards"
+slug: /embedded/user-built-dashboards
 description: "Enable your embed users to create, save, and manage their own dashboards"
 ---
 
@@ -17,7 +18,7 @@ Self-serve dashboard creation **lets your embed users to build, save, and manage
 
 
 ## How it works
-1. Embed users explore data using [interactive features](/embedded/embed-portal/interactive-embedding) (data exploration, drill down, etc.)
+1. Embed users explore data using [interactive features](/embedded/self-serve-exploration) (data exploration, drill down, etc.)
 2. When they want to keep their work, they save it to a dashboard
 3. Dashboards are stored in their personal or shared workspace
 
@@ -133,5 +134,5 @@ For detailed configuration options and user isolation, see [Identity & Workspace
 ## Related resources
 
 - [Identity & Workspace Settings](/embedded/identity-workspace) - Deep dive on permissions and user isolation
-- [Interactive Embedding](/embedded/embed-portal/interactive-embedding) - Enable data exploration features
+- [Interactive Embedding](/embedded/self-serve-exploration) - Enable data exploration features
 - [Managing User Dashboards](/embedded/manage-user-dashboards) - Admin guide for viewing and managing user-created dashboards
