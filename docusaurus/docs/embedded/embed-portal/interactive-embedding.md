@@ -10,111 +10,113 @@ This is a Beta feature. The documentation and feature may change rapidly. You ca
 
 ## Introduction
 
-Interactive embedding goes beyond just displaying static dashboards in your app. It lets your users actively explore data, drill down into details, and discover insights on their own - just like they would in a full analytics platform.
+Interactive embedding goes beyond displaying static dashboards in your app. It **lets your embed users actively explore data, drill down into details, and discover insights on their own**. This also reduces time-consuming ad-hoc data requests for your team and lets your customers find answers faster.
 
-## Why enable interactive features?
+## Data exploration
 
-**For your users**:
-* They can answer follow-up questions without leaving your app
-* They get deeper insights by exploring data themselves
-* They can customize views to match their specific needs
+A drag-and-drop interface that lets embed users modify charts or build their own visualizations on the fly — change visualization types, add filters, group data differently, and adjust time ranges.
 
-**For your business**:
-* Reduced support requests for "Can you show me..." questions
-* Higher user engagement with your analytics
-* Users become more self-sufficient with data
+<VideoPlayer src="https://media.holistics.io/599b94a0-embed-portal-explore-data.mp4" />
 
 
-
-## How to set up interactive features
-
-:::info
-What interactive features are available?
-* [Drill through](#drill-through)
-* [Data exploration, view underlying data, and drill down](#data-exploration-view-underlying-data-and-drill-down)
-* [Save explorations as dashboards](#saving-explorations-as-dashboards)
-:::
-
-### Drill through
-
-Drill through lets users navigate between related dashboards to explore data in more detail.
-
-<figure class='video-container'>
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/Qp0JxafRc5M?si=B4M2X4XQWbxG_wpn" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</figure>
-
-#### Step 1: Configure drill through in Holistics
-
-Before your embedded users can drill through data, you need to set up the drill paths in your Holistics workspace.
-
-**What this means**: Define which dashboard connects to which (e.g., "Sales Overview" drills to "Product Details")
-
-**Need help?** Check our [drill through setup guide](/docs/interactions/drill-through) for detailed instructions.
-
-#### Step 2: Include all connected dashboards
-
-Add every dashboard in your drill-through chain to the embed portal.
-
-**Why**: Users can only drill through to dashboards that are available in their embed portal
+**How to set up:** Include the underlying datasets in your embed portal. Embed users can only explore data from datasets they have access to:
 
 ```javascript title="your_embed_portal.embed.aml"
 EmbedPortal ecommerce_portal {
   objects: [
-    sales_overview_dashboard,     // Starting point
-    product_details_dashboard,    // Drill target
-    customer_analysis_dashboard   // Another drill target
+    sales_dashboard,
+    // highlight-start
+    // Users can explore data from this dataset
+    sales_dataset,
+    // highlight-end
   ],
 }
 ```
 
-**Real-world example**: 
-- Main dashboard: "Company Sales Overview"
-- Drill targets: "Regional Sales Details", "Product Performance", "Customer Segments"
-- Result: Users can start with the overview and drill into any specific area
+To learn more, see our [data exploration guide](/docs/data-exploration).
 
-#### Step 3: Deploy your setup
+## Drill-down & break down
 
-1. **Publish** your embed portal in Holistics
-2. **Integrate** it into your application using the embed code
-
-### Data exploration, view underlying data, and drill down
-
-These three features all share the same setup: include the underlying datasets of the visualizations you want to enable in your embed portal.
-
-```javascript title="your_embed_portal.embed.aml"
-EmbedPortal ecommerce_portal {
-  objects: [
-    sales_dashboard,        // The dashboard users will see
-    sales_dataset,          // Underlying dataset used by the dashboard
-  ],
-}
-```
-
-Once the datasets are included, your users get access to the following features:
-
-#### Data exploration
-
-Data exploration lets users modify and interact with individual charts and visualizations — change visualization types, add or modify filters, group data differently, and adjust time ranges. For more details, see our [data exploration guide](/docs/data-exploration).
-
-<figure class='video-container'>
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/P4cWNLTzSUE?si=8d-uMRE9EYVTza3w" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</figure>
-
-#### View underlying data
-
-View underlying data lets your users click on any data point and instantly see the detailed records behind it. Instead of just seeing a number, they can explore "what makes up this value" at the row level. For more details, see our [view underlying data guide](/docs/interactions/view-underlying-data).
-
-<VideoPlayer src="https://media.holistics.io/e8a09846-embed-portal-vud.mp4" />
-
-#### Drill down & break down
-
-Drill down and break down give your users instant analytical depth without leaving the embedded dashboard. They can split any metric by different dimensions (break down) or click a specific data point to filter and break it down further (drill down). For more details, see our [drill down & break down guide](/docs/interactions/drill-down).
+Click any data point to "slice" it by a different dimension and see exactly what is driving the numbers. Split any metric by different dimensions (break down) or click a specific data point to filter and dig deeper (drill down).
 
 <VideoPlayer src="https://media.holistics.io/40b6c907-embed-portal-drilldown.mp4" />
 
+**How to set up:** Include the underlying datasets in your embed portal. Embed users can only explore data from datasets they have access to:
 
-### Saving explorations as dashboards
+```javascript title="your_embed_portal.embed.aml"
+EmbedPortal ecommerce_portal {
+  objects: [
+    sales_dashboard,
+    // highlight-start
+    // Users can drill down and break down behind any chart from this dataset
+    sales_dataset,
+    // highlight-end
+  ],
+}
+```
 
-Users can save their custom explorations as reusable dashboards. This requires workspace configuration and Git integration.
+To learn more, see our [drill down & break down guide](/docs/interactions/drill-down).
 
-See [Self-Serve Dashboard Creation](/embedded/self-serve-dashboards) to enable this feature.
+## View underlying data
+
+Instantly inspect the raw row-level records behind any chart. Instead of just seeing a number, embed users can explore "what makes up this value" at the most granular level.
+
+<VideoPlayer src="https://media.holistics.io/e8a09846-embed-portal-vud.mp4" />
+
+**How to set up:** Include the underlying datasets in your embed portal. Embed users can only explore data from datasets they have access to:
+
+```javascript title="your_embed_portal.embed.aml"
+EmbedPortal ecommerce_portal {
+  objects: [
+    sales_dashboard,
+    // highlight-start
+    // Users can view the raw records behind any chart from this dataset
+    sales_dataset,
+    // highlight-end
+  ],
+}
+```
+
+To learn more, see our [view underlying data guide](/docs/interactions/view-underlying-data).
+
+## Drill-through
+
+Navigate between related dashboards while automatically carrying over filters for a continuous data journey.
+
+<VideoPlayer src="https://media.holistics.io/6e08d07b-embed-portal-drill-through.mp4" />
+
+
+**How to set up:** First, [configure drill-through paths](/docs/interactions/drill-through#set-up-drill-through-at-the-target-dashboards) between your dashboards in Holistics — define which dashboard connects to which (e.g., "Sales Overview" drills to "Product Details").
+
+Then include all connected dashboards in your embed portal:
+
+```javascript title="your_embed_portal.embed.aml"
+EmbedPortal ecommerce_portal {
+  objects: [
+    // highlight-start
+    // All dashboards in the drill-through chain must be included
+    sales_overview_dashboard,     // Starting point
+    product_details_dashboard,    // Drill target
+    customer_analysis_dashboard   // Another drill target
+    // highlight-end
+  ],
+}
+```
+
+To learn more, see our [drill-through guide](/docs/interactions/drill-through).
+
+## Ask AI & analyze
+
+Ask questions in plain English to generate insights instantly or use AI to summarize complex chart trends.
+
+<VideoPlayer src="https://media.holistics.io/5f2c8c77-ask-ai-embedded-analytics.mp4" />
+
+**How to set up:** See our [Ask AI embedding guide](/embedded/ask-ai) for setup instructions.
+
+## Save explorations to dashboards
+
+All interaction results can be saved to a dashboard. Embed users can save to their personal workspace for private use, or to a shared workspace to collaborate with others.
+
+<VideoPlayer src="https://media.holistics.io/bf831e67-user-save-explore-to-dashboard.mp4" />
+
+**How to set up:** This requires Git integration and additional configuration. See [Self-Serve Dashboard Creation](/embedded/self-serve-dashboards) to enable this feature.
