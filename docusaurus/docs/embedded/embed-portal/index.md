@@ -173,4 +173,4 @@ Once you have your basic embed working, explore these capabilities:
 - **[Parameters Reference](/embedded/embed-portal/parameters-reference)** - Complete reference for all payload and URL parameters
 - **[Row-level Permission](/embedded/embed-portal/permission-settings)** - Control which data each user can access
 - **[Identity & Workspace Settings](/embedded/identity-workspace)** - Set up user identities and workspaces
-- **[Interactive Embedding](/embedded/self-serve-exploration)** - Enable data exploration and drill-through
+- **[Self-Serve Exploration](/embedded/self-serve-exploration)** - Enable data exploration and drill-through
