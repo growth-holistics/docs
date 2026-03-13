@@ -51,6 +51,10 @@ In Style tab, you can start with general styling options that allow you to chang
 - **Label**: change the font size and font color of the KPI label.
 - **Metric Value**: change the font size and font color of Metric Value.
 
+:::info
+This styling is only available in [Canvas dashboard](/docs/dashboards). If you save a KPI Metric to a [quick dashboard](/docs/dashboards/quick-dashboards), this styling won't carry over — only the default styling will be applied.
+:::
+
 ### Comparison Type
 In Comparison Type, you can specify how you want to display the Comparison Number along with Metric Value. There are four display modes to choose from:
 - **None:** Show only the Metric Value
