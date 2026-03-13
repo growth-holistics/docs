@@ -200,6 +200,6 @@ function generateEmbedUrl(user) {
 ## Related guides
 
 - [Role-based portal access](/embedded/role-based-portal-access) — Show different dashboards to different user roles
-- [Interactive embedding](/embedded/self-serve-exploration) — Enable data exploration features
+- [Self-serve exploration](/embedded/self-serve-exploration) — Enable data exploration features
 - [Ask AI](/embedded/ask-ai) — Set up AI-powered analytics
 - [Parameters reference](/embedded/embed-portal/parameters-reference) — Full list of embed payload options

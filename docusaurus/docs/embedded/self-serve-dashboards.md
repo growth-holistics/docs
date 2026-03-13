@@ -134,5 +134,5 @@ For detailed configuration options and user isolation, see [Identity & Workspace
 ## Related resources
 
 - [Identity & Workspace Settings](/embedded/identity-workspace) - Deep dive on permissions and user isolation
-- [Interactive Embedding](/embedded/self-serve-exploration) - Enable data exploration features
+- [Self-Serve Exploration](/embedded/self-serve-exploration) - Enable data exploration features
 - [Managing User Dashboards](/embedded/manage-user-dashboards) - Admin guide for viewing and managing user-created dashboards

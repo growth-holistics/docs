@@ -120,4 +120,4 @@ All interaction results can be saved to a dashboard. Embed users can save to the
 
 <VideoPlayer src="https://media.holistics.io/bf831e67-user-save-explore-to-dashboard.mp4" />
 
-**How to set up:** This requires Git integration and additional configuration. See [Self-Serve Dashboard Creation](/embedded/user-built-dashboards) to enable this feature.
+**How to set up:** This requires Git integration and additional configuration. See [User-Built Dashboards](/embedded/user-built-dashboards) to enable this feature.
