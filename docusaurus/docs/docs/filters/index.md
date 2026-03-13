@@ -190,7 +190,7 @@ This will show all the filters available in the dashboard. You can locate the fi
 
 ## Hide filters
 
-<img alt="Hide filter" title="" src="https://media.holistics.io/1425ab9d-Hide-filters.png" width="1218" height="872" />
+<img alt="Dragging a filter control outside the dashboard canvas in Edit mode to hide it." title="" src="https://media.holistics.io/1425ab9d-Hide-filters.png" width="1218" height="872" />
 
 You can hide filters from dashboard viewers by dragging them outside the canvas area in **Edit mode** and saving the change. When viewers access the dashboard, these filters won't be visible.
 
