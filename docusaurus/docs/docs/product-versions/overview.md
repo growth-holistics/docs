@@ -72,6 +72,13 @@ To differentiate these three main versions in details, please take a glance at t
     <td>Build reports by drag-and-drop & natural language querying (AI)</td>
   </tr>
   <tr>
+    <td><p><strong>Holistics AI</strong></p></td>
+    <td>AI capabilities that support analytics workflows, including natural language querying for report creation.</td>
+    <td>❌</td>
+    <td>❌</td>
+    <td>✅</td>
+  </tr>
+  <tr>
     <td><p><strong>Analytics As-Code</strong></p></td>
     <td>The ability to do analytics work using Holistics's code language (AMQL)</td>
     <td>❌</td>
