@@ -235,7 +235,7 @@ All permissions of each role are listed below to help you decide which role to a
          <tr>
             <td >Share access with other users</td>
             <td >❌</td>
-            <td >✅ in personal workspace</td>
+            <td >✅ in personal workspace only</td>
             <td >✅</td>
             <td >✅</td>
          </tr>
