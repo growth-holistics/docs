@@ -13,7 +13,7 @@ There are four user roles in Holistics:
 
 - **Admin**: Has all privileges of other roles, plus the ability to manage users, data sources, billing,... and impersonate other users.
 - **Analyst**: Can create & edit reports, dashboards, data models and datasets on the data sources shared with them. Analysts cannot manage users, or connect new data sources.
-- **Explorer**: Can view and explore datasets & dashboards that are shared with them. Explorers can create and edit dashboard when granted appropriate permission or in private workspace.
+- **Explorer**: Can view and explore datasets & dashboards that are shared with them. Explorers can create and edit dashboard when granted appropriate permission or in personal workspace.
 - **Viewer (Business User)**: Can only view reports and dashboards that are shared with them.
 
 For more information on the difference between these roles, [please click here](#role-permissions-matrix).
@@ -173,7 +173,7 @@ All permissions of each role are listed below to help you decide which role to a
          <tr>
             <td> Create dashboard</td>
             <td> ❌ </td>
-            <td> ✅ in private workspace, or folder is shared with Edit permission</td>
+            <td> ✅ in personal workspace, or folder is shared with Edit permission</td>
             <td> ✅</td>
             <td> ✅</td>
          </tr>
@@ -221,9 +221,9 @@ All permissions of each role are listed below to help you decide which role to a
          <tr>
             <td >Copy &amp; Move dashboard/widget</td>
             <td >❌</td>
-            <td >✅ in private workspace only, or shared Edit permission on dashboard & destination folder </td>
-            <td >✅ between private and team workspace</td>
-            <td >✅ between private and team workspace</td>
+            <td >✅ in personal workspace only, or shared Edit permission on dashboard & destination folder </td>
+            <td >✅ between personal and team workspace</td>
+            <td >✅ between personal and team workspace</td>
          </tr>
          <tr>
             <td >Explore a widget</td>
@@ -235,7 +235,7 @@ All permissions of each role are listed below to help you decide which role to a
          <tr>
             <td >Share access with other users</td>
             <td >❌</td>
-            <td >✅ in private workspace</td>
+            <td >✅ in personal workspace only</td>
             <td >✅</td>
             <td >✅</td>
          </tr>
