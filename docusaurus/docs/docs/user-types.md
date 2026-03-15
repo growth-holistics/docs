@@ -235,7 +235,7 @@ All permissions of each role are listed below to help you decide which role to a
          <tr>
             <td >Share access with other users</td>
             <td >❌</td>
-            <td >✅ if user is dashboard owner</td>
+            <td >✅ in private workspace</td>
             <td >✅</td>
             <td >✅</td>
          </tr>
