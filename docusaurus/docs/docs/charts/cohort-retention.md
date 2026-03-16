@@ -91,7 +91,7 @@ Model cohort_dfn {
 
 Create a new query model `cohort_size (cohort_month, total_users)` to count how many users are in each cohort.
 
-```sql
+```aml
 // Cohort size defined by number of users in the cohort
 // Output: cohort_month, total_users
 
