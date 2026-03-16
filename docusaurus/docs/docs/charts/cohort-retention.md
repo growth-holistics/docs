@@ -55,7 +55,7 @@ Then, we transform it into a table with these columns:
 - **Month number**: How many months have passed since the user's first purchase (0 = first month, 1 = next month, etc.)
 - **Number of users**: How many users from that cohort came back in that specific month
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/guides/cohort-retention/cohort-transformdata.png" width="1440" height="527" />
+<img alt="Example of transformed data for cohort retention analysis" title="" src="https://cdn.holistics.io/docs/guides/cohort-retention/cohort-transformdata.png" width="1440" height="527" />
 
 
 Here's a diagram of the transformation process — we need to build 4 query models that feed into each other:
