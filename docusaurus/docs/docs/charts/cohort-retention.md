@@ -60,7 +60,7 @@ Then, we transform it into a table with these columns:
 
 Here's a diagram of the transformation process — we need to build 4 query models that feed into each other:
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/guides/cohort-retention/cohort_diagram.png" width="1589" height="668" />
+<img alt="Diagram of the 4 query models for cohort retention" title="" src="https://cdn.holistics.io/docs/guides/cohort-retention/cohort_diagram.png" width="1589" height="668" />
 
 #### Step 1: Define cohorts
 
