@@ -159,7 +159,7 @@ Model retention_by_user_by_month {
 
 From the data in step 3, aggregate them and build the 4th query model `cohort_retention (cohort_month, month_number, num_users)`. This indicates how many users in cohort X make purchases in month number Y.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/guides/cohort-retention/cohort_outputdata.png" width="1074" height="527" />
+<img alt="Example of final aggregated retention data" title="" src="https://cdn.holistics.io/docs/guides/cohort-retention/cohort_outputdata.png" width="1074" height="527" />
 
 ```sql
 // cohort_month, month_number, num_users
