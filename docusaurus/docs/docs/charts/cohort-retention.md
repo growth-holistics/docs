@@ -66,7 +66,7 @@ Here's a diagram of the transformation process — we need to build 4 query mode
 
 Create a [query model](/docs/query-models) `cohort_dfn (user_id, cohort_month)` to group our cohorts based on the month in which they made their first purchase.
 
-```sql
+```aml
 // Cohort defined by first order => Output: user_id, cohort_month
 
 Model cohort_dfn {
