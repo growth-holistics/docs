@@ -41,7 +41,7 @@ To enforce what data your users can access, use [**Permission Settings**](/embed
 :::
 
 
-The **Control Settings** section lets you control what data is initially displayed when the dashboard loads by overriding the default settings of your dashboard filters. This is useful when you want to:
+The **Control Settings** section lets you control what data is initially displayed by overriding the default settings of your dashboard filters. This is useful when you want to:
 
 - **Show contextual data on load:** For example, if a user clicks "Europe" in your application, you can set the region filter to default to "Europe" — so they see relevant data right away.
 - **Improve performance:** By narrowing default filter values, you reduce the amount of data loaded initially, resulting in faster dashboard load times.
