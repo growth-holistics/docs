@@ -31,7 +31,7 @@ We support multiple ways to build a retention heatmap. Here's a quick comparison
 
 The most common way to visualize this is a heatmap — rows represent cohorts, columns represent time elapsed, and cell colors reflect retention rates, making it easy to spot trends at a glance.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/77f0f82-retention_heatmap.png" width="1514" height="706" />
+<img alt="Example of a cohort retention heatmap" title="" src="https://cdn.holistics.io/docs/readme/77f0f82-retention_heatmap.png" width="1514" height="706" />
 
 
 ## Create a built-in retention heatmap
