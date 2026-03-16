@@ -8,6 +8,18 @@ sidebar_custom_props:
   image: https://media.holistics.io/6efd521d-dynamic-color-intensity-cohort.png
 ---
 
+:::info Options to build a retention heatmap in Holistics
+We support multiple ways to build a retention heatmap. Here's a quick comparison to help you pick the right one:
+
+| Option | Custom colors | Auto color scale* | Maintenance |
+|--------|---------------|-------------------|-------------|
+| [Built-in, legacy Retention Heatmap](/docs/charts/cohort-retention) | No | Yes | Low — built-in visualization |
+| [Pivot Table](/as-code/guides/aql-cohort-retention) with conditional formatting *(recommended)* | Yes | Coming soon | Low — built-in visualization |
+| **Dynamic Content Block** *(this page)* | Yes | Yes | Higher — you maintain the HTML/CSS yourself |
+
+**(*) Auto color scale**: Color intensity adjusts automatically to the current data range. Without it, a heatmap built for a max of 1,000 will look washed out when a user's data only goes up to 80, or when a time filter reduces the range.
+:::
+
 A cohort retention heatmap where the color intensity dynamically adjusts based on actual data values, and you have full control over the color scheme — combining the best of both built-in options.
 
 **Best for**: Cohort retention analysis, user engagement tracking, subscription churn monitoring
@@ -16,24 +28,14 @@ A cohort retention heatmap where the color intensity dynamically adjusts based o
 
 <img src="https://media.holistics.io/6efd521d-dynamic-color-intensity-cohort.png" alt="Retention Heatmap with Dynamic Color Intensity" />
 
-## Why Use This Over Built-in Options?
+## How this template handles auto color scale
 
-Holistics already offers two ways to visualize cohort retention, but each comes with a trade-off:
+A fixed color scale causes problems when your data range varies — either across different users or different time filters:
 
-| Approach | Custom Colors | Dynamic Color Scale | Maintenance |
-|----------|:---:|:---:|:---:|
-| [Pivot Table](/docs/charts/cohort-retention) with Conditional Formatting | Yes | No | Low — built-in visualization |
-| [Built-in Retention Heatmap](/docs/charts/cohort-retention#when-to-use-retention-heatmap) | No | Yes | Low — built-in visualization |
-| **Dynamic Content Block** (this template) | **Yes** | **Yes** | Higher — you maintain the HTML/CSS yourself |
+- **Across different users**: If your color scale is fixed at max = 1,000, Client A with max = 1,000 looks great. But Client B with max = 80 sees a washed-out heatmap because the scale wasn't built for their data range.
+- **Across different time filters**: With a "last year" filter, max = 1,000 fills the darkest color. Switch to "last month" and max drops to 200 — but it renders as a pale shade because the scale was designed for 1,000.
 
-**The trade-off:** Since this is a custom HTML/CSS template, you're responsible for maintaining the structure and styling yourself. It won't automatically stay consistent with other built-in visualizations if Holistics updates its UI. Use this approach when the built-in options don't meet your needs. Otherwise, stick with the built-in Retention Heatmap or Pivot Table.
-
-**What "dynamic color scale" means:** The color intensity adjusts automatically based on the values currently in the table. Without it, you run into problems:
-
-- **Across different users**: You set the darkest color for max = 1000. Client A's max is 1000 and looks great. Client B's max is only 80 — their entire heatmap appears washed out.
-- **Across different time filters**: Same user, same dashboard. With a "last year" filter, max = 1000 shows the darkest color. Switch to "last month", max drops to 200, but it's displayed in a pale shade because the scale was designed for 1000.
-
-This template solves both by using a CSS-calculated color scale driven by a `Heat Intensity` field that you normalize in your data query (0 to 1 range), so the darkest color always maps to your current maximum.
+This template solves both by adding a `Heat Intensity` field to your data query, normalized to a 0–1 range. The CSS then maps this value to color intensity, so the darkest color always reflects your current maximum.
 
 ## Template Code
 

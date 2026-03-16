@@ -11,6 +11,18 @@ A grasp of these concepts will help you understand this documentation better:
 
 :::
 
+:::info Options to build a retention heatmap in Holistics
+We support multiple ways to build a retention heatmap. Here's a quick comparison to help you pick the right one:
+
+| Option | Custom colors | Auto color scale* | Maintenance |
+|--------|---------------|-------------------|-------------|
+| [Built-in, legacy Retention Heatmap](/docs/charts/cohort-retention) | No | Yes | Low — built-in visualization |
+| **Pivot Table** with conditional formatting *(this page, recommended)* | Yes | Coming soon | Low — built-in visualization |
+| [Dynamic Content Block](/docs/charts/dynamic-content-blocks/gallery/retention-heatmap) | Yes | Yes | Higher — you maintain the HTML/CSS yourself |
+
+**(*) Auto color scale**: Color intensity adjusts automatically to the current data range. Without it, a heatmap built for a max of 1,000 will look washed out when a user's data only goes up to 80, or when a time filter reduces the range.
+:::
+
 ## Introduction
 
 **Cohort Retention Analysis** analyzes the continued engagement of specific user groups over time, helping businesses understand and improve customer loyalty and long-term user activity.
