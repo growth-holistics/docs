@@ -192,7 +192,7 @@ Create a new [dataset](/docs/datasets) `cohort` that joins `cohort_size` and `co
 
 <img alt="Cohort models relationship" title="" src="https://cdn.holistics.io/docs/guides/cohort-retention/relationship.png" width="630" height="195" />
 
-```sql
+```aml
 import '../models/cohort/cohort_retention.model.aml' {
   cohort_retention
 }
