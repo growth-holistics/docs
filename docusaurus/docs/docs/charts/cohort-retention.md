@@ -132,7 +132,7 @@ A sample table would look like:
 | Bob  | 2            |
 ```
 
-```sql
+```aml
 // Months between the user's acquisition date and their order date
 // Output: user_id, month_number
 
