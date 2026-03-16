@@ -35,15 +35,15 @@ For more details, see [Timezone Settings](/docs/datetimes/timezones).
 
 :::danger This is not a data security feature
 
-Hiding filters and overriding default values are only convenience features to customize the look and feel of your dashboard. **No data restriction is implemented.**
+Overriding filter default values is only a convenience feature. Your users can still change filter values freely on the embedded dashboard — **no data restriction is enforced**.
 
-If you want to enforce data access restriction, use [**Permission Settings**](/embedded/single-dashboard/permission-settings) instead. You can find more details about the difference in the [Security](/embedded/security#enforcing-data-access-control-the-right-way) documentation.
+To control what data your users can access, use [**Permission Settings**](/embedded/single-dashboard/permission-settings) instead. See the [Security](/embedded/security#enforcing-data-access-control-the-right-way) documentation for more details on the difference.
 :::
 
 
 The **Control Settings** section lets you override the default settings of your dashboard filters, in case you want to present the embedded dashboard differently from how it looks in Holistics.
 
-<VideoPlayer src="https://cdn.holistics.io/assets/videos/Guide-embed3.0-filter.mp4" />
+<VideoPlayer src="https://media.holistics.io/e6c70e38-single-dashboard-embedding-control-settings.mp4" />
 
 When you change the default values and operators in the graphical filter list, your choices are reflected in the embedding code.
 
