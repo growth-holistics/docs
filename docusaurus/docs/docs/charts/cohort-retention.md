@@ -214,7 +214,7 @@ Dataset cohort {
 
 Go to Reporting, choose the Retention Heatmap visualization, and drag the fields into each slot.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/9c441fe-Selection_493.png" width="1523" height="705" />
+<img alt="Configuring the retention heatmap visualization fields" title="" src="https://cdn.holistics.io/docs/readme/9c441fe-Selection_493.png" width="1523" height="705" />
 
 ## Order your Duration column
 
