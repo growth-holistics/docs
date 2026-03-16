@@ -35,15 +35,18 @@ For more details, see [Timezone Settings](/docs/datetimes/timezones).
 
 :::danger This is not a data security feature
 
-Hiding filters and overriding default values are only convenience features to customize the look and feel of your dashboard. **No data restriction is implemented.**
+Overriding filter default values is only a convenience feature. Your users can still change filter values freely on the embedded dashboard — **no data restriction is enforced**.
 
-If you want to enforce data access restriction, use [**Permission Settings**](/embedded/single-dashboard/permission-settings) instead. You can find more details about the difference in the [Security](/embedded/security#enforcing-data-access-control-the-right-way) documentation.
+To enforce what data your users can access, use [**Permission Settings**](/embedded/single-dashboard/permission-settings) instead. See the [Security](/embedded/security#enforcing-data-access-control-the-right-way) documentation for more details on the difference.
 :::
 
 
-The **Control Settings** section lets you override the default settings of your dashboard filters, in case you want to present the embedded dashboard differently from how it looks in Holistics.
+The **Control Settings** section lets you control what data is initially displayed by overriding the default settings of your dashboard filters. This is useful when you want to:
 
-<VideoPlayer src="https://cdn.holistics.io/assets/videos/Guide-embed3.0-filter.mp4" />
+- **Show contextual data on load:** For example, if a user clicks "Europe" in your application, you can set the region filter to default to "Europe" — so they see relevant data right away.
+- **Improve performance:** By narrowing default filter values, you reduce the amount of data loaded initially, resulting in faster dashboard load times.
+
+<VideoPlayer src="https://media.holistics.io/e6c70e38-single-dashboard-embedding-control-settings.mp4" />
 
 When you change the default values and operators in the graphical filter list, your choices are reflected in the embedding code.
 
@@ -63,10 +66,39 @@ filters = {
 }
 ```
 
-Explanations:
+**Explanations**:
 
 - **filter_uname:** defines which filter you want to override in the embedded dashboard. This value is auto-generated.
-- **default_condition**: contains the default configurations for this filter, including:
-  - **operator**: the operator used in the filter
-  - **values:** the value you want to apply to this filter in the embedded dashboard
-  - **modifier (optional):** only available for some of the operators in the Date filter (for example, next, last X days/months/years.)
+- **default_condition:** contains the default configuration for this filter, including:
+  - **operator:** the operator used in the filter (e.g., `matches`, `is`, `is not`). See [Supported Field Types and Operators](/docs/filters/#supported-field-types-and-operators) for the full list.
+  - **values:** the values you want to apply to this filter in the embedded dashboard.
+  - **modifier (optional):** only available for some operators in the [Date filter](/docs/filters/date-filters#introduction) (e.g., `next`/`last` X days/months/years). The modifier value specifies the time unit, such as `day`, `month`, or `year`.
+
+**Examples:**
+
+Set the default value of date filter `f1` to "*last 6 months*" (including the current period):
+
+```js
+"f1": {
+  "default_condition": {
+    "operator": "last",
+    "values": ["6"],
+    "modifier": "month",
+    "options": {
+      "include_current_period": true
+    }
+  }
+}
+```
+
+Set the default value of field filter `f3` to "*is Asia*":
+
+```js
+"f3": {
+  "default_condition": {
+    "operator": "is",
+    "values": ["Asia"],
+    "modifier": null
+  }
+}
+```
