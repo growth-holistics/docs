@@ -37,7 +37,7 @@ For more details, see [Timezone Settings](/docs/datetimes/timezones).
 
 Overriding filter default values is only a convenience feature. Your users can still change filter values freely on the embedded dashboard — **no data restriction is enforced**.
 
-To control what data your users can access, use [**Permission Settings**](/embedded/single-dashboard/permission-settings) instead. See the [Security](/embedded/security#enforcing-data-access-control-the-right-way) documentation for more details on the difference.
+To enforce what data your users can access, use [**Permission Settings**](/embedded/single-dashboard/permission-settings) instead. See the [Security](/embedded/security#enforcing-data-access-control-the-right-way) documentation for more details on the difference.
 :::
 
 
