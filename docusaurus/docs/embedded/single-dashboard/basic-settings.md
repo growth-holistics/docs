@@ -63,10 +63,39 @@ filters = {
 }
 ```
 
-Explanations:
+**Explanations**:
 
 - **filter_uname:** defines which filter you want to override in the embedded dashboard. This value is auto-generated.
-- **default_condition**: contains the default configurations for this filter, including:
-  - **operator**: the operator used in the filter
-  - **values:** the value you want to apply to this filter in the embedded dashboard
-  - **modifier (optional):** only available for some of the operators in the Date filter (for example, next, last X days/months/years.)
+- **default_condition:** contains the default configuration for this filter, including:
+  - **operator:** the operator used in the filter (e.g., `matches`, `is`, `is not`). See [Supported Field Types and Operators](/docs/filters/#supported-field-types-and-operators) for the full list.
+  - **values:** the values you want to apply to this filter in the embedded dashboard.
+  - **modifier (optional):** only available for some operators in the [Date filter](/docs/filters/date-filters#introduction) (e.g., `next`/`last` X days/months/years). The modifier value specifies the time unit, such as `day`, `month`, or `year`.
+
+**Examples:**
+
+Set the default value of date filter `f1` to "*last 6 months*" (including the current period):
+
+```js
+"f1": {
+  "default_condition": {
+    "operator": "last",
+    "values": ["6"],
+    "modifier": "month",
+    "options": {
+      "include_current_period": true
+    }
+  }
+}
+```
+
+Set the default value of field filter `f3` to "*is Asia*":
+
+```js
+"f3": {
+  "default_condition": {
+    "operator": "is",
+    "values": ["Asia"],
+    "modifier": null
+  }
+}
+```
