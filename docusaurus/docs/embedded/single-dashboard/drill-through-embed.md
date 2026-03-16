@@ -68,24 +68,15 @@ You can get the dashboard ID from its URL:
 
 <img alt="get dashboard id" title="" src="https://cdn.holistics.io/v3/embedded-analytics/drill-through/get-url.png" width="1206" height="844" />
 
-### Edit filter display in your destination dashboard (optional)
+### Override default filter values in your destination dashboard (optional)
 
-If you want to hide or overwrite the default filter value for your destination dashboard, add a `filters` value nested under the destination dashboard_id with the filter names you want to customize.
+If you want to overwrite the default filter values for your destination dashboard, add a `filters` value nested under the destination dashboard_id with the filter names you want to customize.
 
 ```ruby
 drillthroughs = {
 	"123": {
 		filters: {
-			city_name: {
-				hidden: true,
-				default_condition: {
-					operator: "is",
-					values: [],
-					modifier: null
-				}
-			},
 			country: {
-				hidden: true,
 				default_condition: {
 					operator: "is",
 					values: ['Vietnam'],
@@ -103,4 +94,4 @@ drillthroughs = {
 }
 ```
 
-In the example above, we hide both the city and country filters in the destination dashboard and set the default country value to Vietnam by changing **hidden** to `true` and updating the **default_condition** values.
+In the example above, we set the default country value to "Vietnam" in the destination dashboard by updating the **default_condition** values. Users can still change the filter to other values when interacting with the dashboard.
