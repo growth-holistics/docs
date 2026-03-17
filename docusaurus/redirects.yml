@@ -1579,3 +1579,9 @@ redirects:
   # Mar 2026: Move identity-workspace-settings to embedded root
   - src: /embedded/embed-portal/identity-workspace-settings
     dst: /embedded/identity-workspace
+
+  # Mar 2026: Rename interactive embedding and self-serve dashboards
+  - src: /embedded/embed-portal/interactive-embedding
+    dst: /embedded/self-serve-exploration
+  - src: /embedded/self-serve-dashboards
+    dst: /embedded/user-built-dashboards
