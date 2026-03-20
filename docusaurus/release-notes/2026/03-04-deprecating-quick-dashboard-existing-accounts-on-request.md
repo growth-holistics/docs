@@ -12,7 +12,7 @@ We're announcing the official plan for deprecating the quick dashboard for exist
 
 You can now choose between two paths:
 - Continue running both dashboard types in parallel, or
-- Request to disable quick dashboards.
+- Disable the quick dashboard via the Administration settings.
 
 ## What happens after deprecation
 If you choose to deprecate the quick dashboard:
@@ -20,8 +20,10 @@ If you choose to deprecate the quick dashboard:
 - You **cannot create new** quick dashboards
 
 ## How to deprecate
-- **Now:** Contact our support team to disable quick dashboards.
-- **Coming soon:** Admin can disable quick dashboards directly from admin settings, no need to contact our support.
+- Access the **Administration settings > Settings > Legacy features**
+- Choose to disable the quick dashboard
+
+![Disable quick dashboard in Administration settings](https://media.holistics.io/73ceba63-docs-admin-settings-disable-quick-dashboard.png)
 
 ## Why you should deprecate the quick dashboard
 - For 4.0 accounts created before 10 Feb 2026, having two dashboard types could confuse your end-users.
