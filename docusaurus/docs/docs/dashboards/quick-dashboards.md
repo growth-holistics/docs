@@ -5,6 +5,10 @@ image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 toc_max_heading_level: 3
 ---
 
+:::warning
+This is a legacy dashboard. For all new dashboards, use **[Canvas dashboard](/docs/dashboards/)**.
+:::
+
 :::info
 Holistics offers two dashboard types:
 - **[Canvas dashboard](/docs/dashboards/)**: Our latest, most innovative dashboard. We highly recommend using canvas dashboards for the best experience and advanced customization.
