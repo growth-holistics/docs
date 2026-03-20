@@ -320,13 +320,6 @@ To perform Dataset Mapping, use:
 
 ## Troubleshooting
 
-### 404 errors when calling the API
-
-This is typically caused by one of two issues:
-
-- **Using a custom domain** instead of a regional URL. See [Prerequisites](#prerequisites) for the correct regional URLs.
-- **Using the wrong endpoint path**. Make sure you're calling `submit_publish`, not `submit_deploy`.
-
 ### Syntax error: Duplicated AML object names
 
 A `SyntaxError` with a "Duplicated name" message usually means the same AML file exists at multiple paths in your Git repository. This can happen when you reorganize files (e.g., move them into a subfolder) but the original copies remain tracked in Git.
