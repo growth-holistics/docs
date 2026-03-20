@@ -20,18 +20,6 @@ If you connect your Holistics project to your own Git repository and make change
 
 To use our Publish API or GitHub Action, you need to set up the Holistics API first. See [Holistics API](/api) for setup instructions.
 
-:::warning Use regional URLs, not custom domains
-Custom domains (e.g., `yourcompany.holistics.io`) **do not** support API endpoints. You must use the standard regional base URL for your instance:
-
-| Region | Base URL                      |
-| ------ | ----------------------------- |
-| APAC   | `https://secure.holistics.io` |
-| US     | `https://us.holistics.io`     |
-| EU     | `https://eu.holistics.io`     |
-
-Using a custom domain will result in a `404` error.
-:::
-
 ## Option 1: GitHub Action
 
 We offer a [GitHub Action](https://github.com/holistics/publish-aml) that simplifies integrating the publishing process into your workflow.
