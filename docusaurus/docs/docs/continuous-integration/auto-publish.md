@@ -317,9 +317,3 @@ To perform Dataset Mapping, use:
 ```
 
 </details>
-
-## Troubleshooting
-
-### Publish takes too long or times out
-
-Complex projects may take over a minute to publish. If you're using a custom script, make sure your polling loop has enough retries. We recommend polling every 5 seconds for at least 30 attempts before timing out.
