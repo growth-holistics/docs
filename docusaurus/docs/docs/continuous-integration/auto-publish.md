@@ -320,22 +320,6 @@ To perform Dataset Mapping, use:
 
 ## Troubleshooting
 
-### Syntax error: Duplicated AML object names
-
-A `SyntaxError` with a "Duplicated name" message usually means the same AML file exists at multiple paths in your Git repository. This can happen when you reorganize files (e.g., move them into a subfolder) but the original copies remain tracked in Git.
-
-To fix this:
-
-1. Check for duplicates:
-   ```bash
-   git ls-files | sort
-   ```
-2. Remove the stale files:
-   ```bash
-   git rm <old_file_path>
-   ```
-3. Commit, push, and re-trigger the publish.
-
 ### Publish takes too long or times out
 
 Complex projects may take over a minute to publish. If you're using a custom script, make sure your polling loop has enough retries. We recommend polling every 5 seconds for at least 30 attempts before timing out.
