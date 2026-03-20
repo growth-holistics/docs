@@ -30,7 +30,7 @@ However, you can only create **at most 100 Table Models in one selection.**
 
 Below is a sample of how the Table Model syntax will look like. All of these codes will be generated when you create the model using the graphical UI, but you can also create the table model manually by writing from scratch:
 
-```aml
+```aml title="model_name.model.aml"
 Model model_name {
   type: 'table'
   label: "Model Label"
@@ -43,9 +43,9 @@ Model model_name {
   dimension dimension_name_1 {
     // dimension 1 definition
     label: 'Dimension Label 1'
-    type: 'text | number | date | datetime | truefalse'
+    type: 'text' | 'number' | 'date' | 'datetime' | 'truefalse'
     description: 'Field Description'
-    hidden: true|false
+    hidden: true | false
     definition: @sql {{#SOURCE.column_name}};;
   }
 
@@ -56,9 +56,8 @@ Model model_name {
   measure measure_name_1 {
     // measure 1 definition
     label: 'Measure Name 1'
-    type: 'number | date | datetime'
-    definition: @sql {{#SOURCE.column_name}};;
-    aggregation_type: 'count | count distinct | sum | avg'
+    type: 'number'
+    definition: @aql count(model_name.dimension_name) ;;
   }
 
 }

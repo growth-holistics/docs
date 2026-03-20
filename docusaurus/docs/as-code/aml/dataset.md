@@ -26,7 +26,6 @@ The following section will list all current dataset parameters.
 
 Parameter name                              | Description
 --------------                              | ------------
- import                                      | Add other files to the current dataset file (Deprecated in AML 2.0)
 dataset                                     | Specify the dataset's unique name in the workspace
 label                                       | Specifies how the dataset will appear in the Ready-to-explore Dataset
 description                                 | Add dataset description
@@ -37,16 +36,22 @@ data_source_name                            | Specify the database that Holistic
 [view](/docs/datasets/custom-views)                  | Define how models and fields are displayed in Preview / Dataset Exploration
 [dimension](/as-code/aml/dataset-field#dimension)   | Define cross-model dimensions in the dataset |
 [metric](/as-code/aml/dataset-field#metric)        | Define metrics to be used in the dataset
+context                                            | Configure analysis interactions for the dataset, including [breakdown dimension lists](/docs/interactions/drill-down#customize-at-dataset-level) and [underlying data views](/docs/interactions/view-underlying-data#in-dataset)
+settings                                           | Configure dataset-level settings, such as [enabling or disabling analysis interactions](/docs/interactions/drill-down#disable-the-feature)
+[pre_aggregates](/docs/aggregate-awareness/persistence) | Define pre-aggregated tables for [Aggregate Awareness](/docs/aggregate-awareness), with built-in or external persistence
+[permission](/docs/access-control/row-level-permission-as-code) | Define row-level permission rules to filter data based on user attributes. *(Coming soon)*
 
 
-## Dataset syntax example
+## Dataset syntax examples
 
-Below is a sample dataset with all parameters filled out:
+### Core: metadata, models, and relationships
+
+Every dataset starts with metadata and declares which models and relationships to include:
 
 ```aml
-Dataset simple_dataset {
+Dataset ecommerce {
   label: '[Demo] Ecommerce'
-  description: 'Demo dataset for E-commerce use cases test'
+  description: 'Demo dataset for E-commerce use cases'
   owner: 'demo@holistics.io'
   data_source_name: 'demodb'
 
@@ -64,47 +69,61 @@ Dataset simple_dataset {
     relationship(ecommerce_order_items.product_id > ecommerce_products.id, true),
     relationship(ecommerce_products.category_id > ecommerce_categories.id, true)
   ]
+}
+```
 
-  // Dimensions definition
+### Dimensions and metrics
+
+You can define cross-model dimensions and metrics directly in the dataset using [AQL](/as-code/aql/) expressions. For full details, see [Dataset Fields](/as-code/aml/dataset-field).
+
+```aml
+Dataset ecommerce {
+  // ... models and relationships omitted
+
+  // Cross-model dimension
   dimension full_name {
-    model: users 
+    model: ecommerce_users
     type: 'text'
-    label: 'Full name'
-    definition: @aql concat(users.first_name, ' ', users.last_name);;
+    label: 'Full Name'
+    definition: @aql concat(ecommerce_users.first_name, ' ', ecommerce_users.last_name);;
   }
 
-  dimension age_by_year {
-    model: users 
-    type: 'text'
-    label: 'Full name'
-    definition: @aql date_diff('day', users.birth_date, @now) / 365;;
-  }  
-
-  // Metrics definition
+  // Simple aggregation
   metric count_orders {
     label: 'Count Orders'
     type: 'number'
-    definition: @aql ecommerce_orders.id | count() ;;
+    definition: @aql count(ecommerce_orders.id) ;;
   }
 
+  // Cross-model aggregation
   metric sum_order_value {
     label: 'Sum Order Values'
     type: 'number'
-    definition: @aql ecommerce_order_items | sum(ecommerce_order_items.quantity * ecommerce_products.price) ;;
+    definition: @aql sum(ecommerce_order_items, ecommerce_order_items.quantity * ecommerce_products.price) ;;
   }
 
+  // Derived metric referencing other metrics
   metric average_order_value {
     label: 'Average Order Value'
     type: 'number'
     definition: @aql sum_order_value / count_orders;;
   }
+}
+```
 
-  // View definition
+### View, context, and settings
+
+Use `view` to organize how models and fields appear in the exploration UI. Use `context` to configure [drill-down and break-down](/docs/interactions/drill-down) dimension lists and [underlying data views](/docs/interactions/view-underlying-data). Use `settings` to enable or disable analysis interactions.
+
+```aml
+Dataset ecommerce {
+  // ... models, relationships, dimensions, metrics omitted
+
+  // Organize the exploration UI
   view {
     model ecommerce_orders { }
     model ecommerce_users { }
 
-    // Create group "Order Master" containing two models Orders and Dates 
     group relevant_models {
       model ecommerce_products { }
       model ecommerce_categories { }
@@ -115,11 +134,85 @@ Dataset simple_dataset {
       metric average_order_value
     }
   }
+
+  // Configure analysis interactions
+  context {
+    analysis {
+      // Breakdown dimension groups for drill-down
+      breakdown {
+        group location {
+          label: 'Locations'
+          fields: [
+            r(ecommerce_users.country),
+            r(ecommerce_users.city),
+          ]
+        }
+
+        group product {
+          label: 'Products'
+          fields: [
+            r(ecommerce_products.category),
+            r(ecommerce_products.name),
+          ]
+        }
+      }
+
+      // Underlying data views
+      underlying_data {
+        metric count_orders {
+          view list_of_orders {
+            label: 'List of Orders'
+            fields: [
+              r(ecommerce_orders.id),
+              r(ecommerce_orders.created_date),
+              r(ecommerce_orders.status),
+              r(ecommerce_users.full_name),
+            ]
+          }
+        }
+      }
+    }
+  }
+
+  // Dataset-level settings
+  settings {
+    analysis_interactions {
+      breakdown {
+        enabled: true
+      }
+      view_underlying_data {
+        enabled: true
+      }
+    }
+  }
+
+  // Pre-aggregated table for Aggregate Awareness
+  pre_aggregates: {
+    agg_orders: PreAggregate {
+      dimension created_at_day {
+        for: r(ecommerce_orders.created_at)
+        time_granularity: "day"
+      }
+      dimension status {
+        for: r(ecommerce_orders.status)
+      }
+
+      measure count_orders {
+        for: r(ecommerce_orders.id)
+        aggregation_type: 'count'
+      }
+
+      persistence: FullPersistence {
+        schema: 'persisted'
+      }
+    }
+  }
+
+  // Row-level permission (coming soon)
+  permission regional_access {
+    field: r(ecommerce_orders.region)
+    operator: 'matches_user_attribute'
+    value: 'region'
+  }
 }
-
 ```
-**Example dataset UI**
-
-![Dataset AML](https://cdn.holistics.io/docs/dataset/dataset-aml.png)
-
-
