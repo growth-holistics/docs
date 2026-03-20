@@ -38,6 +38,7 @@ data_source_name                            | Specify the database that Holistic
 [metric](/as-code/aml/dataset-field#metric)        | Define metrics to be used in the dataset
 context                                            | Configure analysis interactions for the dataset, including [breakdown dimension lists](/docs/interactions/drill-down#customize-at-dataset-level) and [underlying data views](/docs/interactions/view-underlying-data#in-dataset)
 settings                                           | Configure dataset-level settings, such as [enabling or disabling analysis interactions](/docs/interactions/drill-down#disable-the-feature)
+[pre_aggregates](/docs/aggregate-awareness/persistence) | Define pre-aggregated tables for [Aggregate Awareness](/docs/aggregate-awareness), with built-in or external persistence
 [permission](/docs/access-control/row-level-permission-as-code) | Define row-level permission rules to filter data based on user attributes. *(Coming soon)*
 
 
@@ -181,6 +182,28 @@ Dataset ecommerce {
       }
       view_underlying_data {
         enabled: true
+      }
+    }
+  }
+
+  // Pre-aggregated table for Aggregate Awareness
+  pre_aggregates: {
+    agg_orders: PreAggregate {
+      dimension created_at_day {
+        for: r(ecommerce_orders.created_at)
+        time_granularity: "day"
+      }
+      dimension status {
+        for: r(ecommerce_orders.status)
+      }
+
+      measure count_orders {
+        for: r(ecommerce_orders.id)
+        aggregation_type: 'count'
+      }
+
+      persistence: FullPersistence {
+        schema: 'persisted'
       }
     }
   }
