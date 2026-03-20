@@ -8,7 +8,7 @@ description: "Existing Holistics 4.0 tenants can now request to disable quick da
 
 ![thumbnail_deprecate-quick-dashboard-phase-2.png](https://media.holistics.io/3ebaa94d-thumbnail-deprecate-quick-dashboard-phase-2.png)
 
-We're announcing the official plan for deprecating the quick dashboard for existing 4.0 tenants on request.
+We're announcing the official plan for deprecating the quick dashboard for existing 4.0 tenants (via Administration settings).
 
 You can now choose between two paths:
 - Continue running both dashboard types in parallel, or
