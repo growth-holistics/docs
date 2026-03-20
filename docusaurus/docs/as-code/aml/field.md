@@ -90,7 +90,7 @@ Measure represents an aggregation operation in a model.
 Parameter name      | Description
 --------------      | ------------
 label               | Specifies how the measure will appear in the Ready-to-explore Dataset
-type                | Specifies the data type of the measure. Possible values: `’number’`, `’date’`, `’datetime’`
+type                | Specifies the data type of the measure. Possible values: `'text'`, `'number'`, `'date'`, `'datetime'`, `'truefalse'`
 description         | Describes the semantic of the measure
 hidden              | Hides measure from the Exploration interface of Dataset and Report. This is **not a Security Feature** ([Reason](/as-code/aml/field#should-i-use-the-hidden-property-in-dimensionmeasure-for-data-restriction-purposes))
 definition          | Determines how the measure will be calculated using [AQL](/as-code/aql/) expressions. Learn more below.
@@ -107,8 +107,8 @@ AQL provides built-in aggregation functions such as `count()`, `sum()`, `avg()`,
 
     ```aml
     measure total_orders {
-      label: ‘Total Orders’
-      type: ‘number’
+      label: 'Total Orders'
+      type: 'number'
       definition: @aql count(orders.id) ;;
     }
     ```
@@ -117,8 +117,8 @@ AQL provides built-in aggregation functions such as `count()`, `sum()`, `avg()`,
 
     ```aml
     measure total_orders {
-      label: ‘Total Orders’
-      type: ‘number’
+      label: 'Total Orders'
+      type: 'number'
       definition: @aql orders.id | count() ;;
     }
     ```
@@ -129,8 +129,8 @@ Both produce the same result — use whichever feels more natural.
 
 ```aml
 measure average_order_value {
-  label: ‘Average Order Value’
-  type: ‘number’
+  label: 'Average Order Value'
+  type: 'number'
   definition: @aql total_revenue / total_orders ;;
 }
 ```
@@ -142,41 +142,41 @@ You **cannot** use dimensions directly in a measure definition without wrapping 
 ### Example of measure syntax
 ```aml
 Model orders {
-  type: ‘table’
+  type: 'table'
   label: "Orders"
-  table_name: ‘ecommerce.orders’
-  data_source_name: ‘demodb’
+  table_name: 'ecommerce.orders'
+  data_source_name: 'demodb'
 
   dimension id {
-    label: ‘Order ID’
-    type: ‘number’
+    label: 'Order ID'
+    type: 'number'
     primary_key: true
     definition: @sql {{ #SOURCE.id }};;
   }
 
   dimension amount {
-    label: ‘Amount’
-    type: ‘number’
+    label: 'Amount'
+    type: 'number'
   }
 
   // Simple count aggregation
   measure total_orders {
-    label: ‘Total Orders’
-    type: ‘number’
+    label: 'Total Orders'
+    type: 'number'
     definition: @aql count(orders.id) ;;
   }
 
   // Sum aggregation
   measure total_revenue {
-    label: ‘Total Revenue’
-    type: ‘number’
+    label: 'Total Revenue'
+    type: 'number'
     definition: @aql sum(orders.amount) ;;
   }
 
   // Derived measure referencing other measures
   measure average_order_value {
-    label: ‘Average Order Value’
-    type: ‘number’
+    label: 'Average Order Value'
+    type: 'number'
     definition: @aql total_revenue / total_orders ;;
   }
 }
@@ -184,7 +184,7 @@ Model orders {
 
 ## FAQs
 
-### Should I use the ‘hidden’ property in dimension/measure for data restriction purposes? 
+### Should I use the 'hidden' property in dimension/measure for data restriction purposes? 
 
 The short answer is: **you should not**. The proper way to set up permission control is via **[Column-level Permission](/docs/access-control/column-level-permission)**.
 

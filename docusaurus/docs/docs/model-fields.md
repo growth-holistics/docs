@@ -48,16 +48,16 @@ Model  model_name {
     label: 'Dimension Label'
     type: 'text' | 'number' | 'date' | 'datetime' | 'truefalse'
     description: 'Field Description'
-    hidden: true|false
+    hidden: true | false
     definition: @sql {{ dimension }};;
   }
 
   // AQL based dimension
-  dimension dimension_name {
+  dimension aql_dimension_name {
     label: 'Dimension Label'
     type: 'text' | 'number' | 'date' | 'datetime' | 'truefalse'
     description: 'Field Description'
-    hidden: true|false
+    hidden: true | false
     definition: @aql aql_expression ;;
   }
 
