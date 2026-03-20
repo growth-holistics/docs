@@ -1,5 +1,5 @@
 ---
-title: "Auto Deploy on Merge"
+title: "Auto Publish on Merge"
 sidebar_label: "Auto-publish on Merge"
 description: "Learn how to leverage Holistics Publish API to set up Auto Publish in CI/CD Workflow"
 ---
@@ -139,7 +139,7 @@ The publishing process completed successfully. Go to the Reporting page to see y
   "error": null,
   "result": {
     // result of the publishing process
-    "type": "Deploy",
+    "type": "Publish",
     "data": {
       "status": "success", // publish status
       "data": {
@@ -182,7 +182,7 @@ There is a syntax error in your project. Correct it and try publishing again.
   "error": null,
   "result": {
     // result of the publishing process
-    "type": "Deploy",
+    "type": "Publish",
     "data": {
       "status": "error", // publish status
       "error_type": "syntax_error",
@@ -219,7 +219,7 @@ This error occurs when attempting to delete a Dashboard with dependencies (such 
   "error": null,
   "result": {
     // result of the publishing process
-    "type": "Deploy",
+    "type": "Publish",
     "data": {
       "status": "error", // publish status
       "error_type": "dashboard_mapping",
@@ -261,12 +261,12 @@ This error occurs when attempting to delete a dataset that is currently in use b
   "error": null,
   "result": {
     // result of the publishing process
-    "type": "Deploy",
+    "type": "Publish",
     "data": {
       "status": "error", // publish status
       "error_type": "dataset_mapping",
       "error_details": {
-        "message": "Failed to deploy: Need to map production dataset to deploying dataset",
+        "message": "Failed to Publish: Need to map production dataset to publising dataset",
         "is_orphaned": true,
         "orphaned_dataset": [
           {
@@ -282,7 +282,7 @@ This error occurs when attempting to delete a dataset that is currently in use b
             ]
           }
         ],
-        "deploying_datasets": [
+        "publishing_datasets": [
           // list of publishing dataset
           "ecommerce_rename"
         ]
@@ -310,7 +310,7 @@ To perform Dataset Mapping, use:
   "status": "failure",
   "error": "Dashboard \"ecommerce_dashboard\": Block \"v1\": Field !fields[0]: Referencing to an invalid field (email_error) of data model ecommerce_users in dataset ecommerce",
   "result": {
-    "type": "Deploy",
+    "type": "Publish",
     "data": null
   }
 }
