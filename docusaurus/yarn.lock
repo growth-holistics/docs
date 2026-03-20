@@ -6656,6 +6656,19 @@ __metadata:
   languageName: node
   linkType: hard
 
+"docusaurus-markdown-source-plugin@npm:^2.2.4":
+  version: 2.2.4
+  resolution: "docusaurus-markdown-source-plugin@npm:2.2.4"
+  dependencies:
+    fs-extra: "npm:^11.0.0"
+  peerDependencies:
+    "@docusaurus/core": ^3.0.0
+    react: ^18.0.0 || ^19.0.0
+    react-dom: ^18.0.0 || ^19.0.0
+  checksum: 10c0/3f2142da2653caf6c781f514b944609e57c5a03a2aa408bf135f016610c36eb548bee34b490f81210a3f9615d66dc0567888c0c7ec560223bad6fdedcc2d0c78
+  languageName: node
+  linkType: hard
+
 "docusaurus-plugin-hubspot@npm:^1.0.1":
   version: 1.0.1
   resolution: "docusaurus-plugin-hubspot@npm:1.0.1"
@@ -7595,6 +7608,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"fs-extra@npm:^11.0.0":
+  version: 11.3.4
+  resolution: "fs-extra@npm:11.3.4"
+  dependencies:
+    graceful-fs: "npm:^4.2.0"
+    jsonfile: "npm:^6.0.1"
+    universalify: "npm:^2.0.0"
+  checksum: 10c0/e08276f767a62496ae97d711aaa692c6a478177f24a85979b6a2881c9db9c68b8c2ad5da0bcf92c0b2a474cea6e935ec245656441527958fd8372cb647087df0
+  languageName: node
+  linkType: hard
+
 "fs-extra@npm:^11.1.1, fs-extra@npm:^11.2.0, fs-extra@npm:^11.3.0":
   version: 11.3.3
   resolution: "fs-extra@npm:11.3.3"
@@ -8184,6 +8208,7 @@ __metadata:
     browserify-zlib: "npm:^0.2.0"
     buffer: "npm:^6.0.3"
     clsx: "npm:^1.1.1"
+    docusaurus-markdown-source-plugin: "npm:^2.2.4"
     docusaurus-plugin-hubspot: "npm:^1.0.1"
     docusaurus-plugin-llms: "npm:^0.2.2"
     docusaurus-plugin-openapi-docs: "npm:^4.7.1"
