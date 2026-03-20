@@ -6,7 +6,7 @@ toc_max_heading_level: 3
 ---
 
 :::warning
-This is a legacy dashboard. We recommend using **[Canvas dashboard](/docs/dashboards/)** for all new dashboards.
+This is a legacy dashboard. For all new dashboards, use **[Canvas dashboard](/docs/dashboards/)**.
 :::
 
 :::info
