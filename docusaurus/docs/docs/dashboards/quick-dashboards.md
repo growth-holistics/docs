@@ -12,7 +12,7 @@ This is a legacy dashboard. For all new dashboards, use **[Canvas dashboard](/do
 :::info
 Holistics offers two dashboard types:
 - **[Canvas dashboard](/docs/dashboards/)**: Our latest, most innovative dashboard. We highly recommend using canvas dashboards for the best experience and advanced customization.
-- **Quick dashboard**: Now a legacy version. This version has been deprecated for all new accounts created since **February 10, 2026**. Existing accounts can also request to disable it. [Learn more](/docs/dashboards/#3-im-using-both-canvas-dashboards-and-quick-dashboards-is-the-older-version-going-to-be-deprecated-and-when).
+- **Quick dashboard**: Now a legacy version. This version has been deprecated for all new accounts created since **February 10, 2026**. Existing accounts can disable it via the Administration settings. [Learn more](#how-to-deprecate-the-quick-dashboard).
 
 For more details on the differences between these two dashboard types, see [this comparison section](/docs/dashboards/quick-dashboards#compare-canvas-dashboard-and-quick-dashboard).
 :::
@@ -168,3 +168,19 @@ After creating a dashboard, you can start adding widgets and filters directly fr
     </tr>
   </tbody>
 </table>
+
+## FAQ
+
+### How to deprecate the quick dashboard
+
+**Behavior after deprecation:**
+
+- Can view, edit, and delete existing quick dashboards
+- Can't create new quick dashboard
+
+**How to deprecate:**
+
+- Access the **Administration settings > Settings > Legacy features**
+- Choose to disable the quick dashboard
+
+<img alt="Disable quick dashboard in legacy features" title="Disable quick dashboard in legacy features" src="https://media.holistics.io/73ceba63-docs-admin-settings-disable-quick-dashboard.png" width="2000" height="1000" style={{ boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)' }} />
