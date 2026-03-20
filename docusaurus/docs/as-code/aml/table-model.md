@@ -73,8 +73,8 @@ measure             | Define a measure.
 Model users {
   type: 'table'
   label: "Users"
-  data_source_name: 'bigquery_dw'
-  table_name: 'users'
+  data_source_name: 'your_datasource_name'
+  table_name: 'ecommerce.users' // underlying table of the model
 
   dimension id {
     label: 'ID'
@@ -93,7 +93,7 @@ Model users {
   measure user_count {
     type: 'number'
     label: 'Count Users'
-    definition: @sql count({{#SOURCE.id}});;
+    definition: @aql count(users.id);;
   }
 }
 ```

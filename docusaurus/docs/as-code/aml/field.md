@@ -12,7 +12,7 @@ A grasp of these concepts will help you understand this documentation better:
 
 Dimension represents a column in a table or a calculation. You can combine dimensions in the current model into a new dimension.
 
-### Parameter Definition
+### Parameter definition
 
 Parameter name      | Description
 --------------      | ------------
@@ -23,19 +23,28 @@ hidden              | Hides dimension from the Exploration interface of Dataset 
 definition          | Determines how the dimension will be calculated using SQL-based syntax or [AQL](/as-code/aql/) syntax.
 primary_key         | Marks this dimension as the primary key of the model. This enables query optimization and supports [Single Model Conditions](/as-code/reference/where#single-model-condition) in AQL. Only one dimension per model should have `primary_key: true`.
 
-### SQL Definition of Dimension
+### Definition of dimension
 
-The concept of `definition: @sql {{ }};;` refers to the way you specify how each dimension’s values should be retrieved or calculated based on SQL queries.
+You can define dimensions using either `@sql` or `@aql` syntax. As a rule of thumb:
 
-**References:** There are two ways to reference columns or dimensions within the SQL definition:
+- Use **`@sql`** when referencing underlying table columns directly.
+- Use **`@aql`** for calculations or transformations based on existing dimensions in the model — it provides better syntax suggestions, typechecking, and validation.
 
-- `@sql {{ #SOURCE.column_name }};;` : This references a column in the table connected to the current model.
-- `@sql {{ dimension_name }};;` : This references another dimension defined within the same model.
+#### SQL definition
 
-**Default Behavior**: If the SQL definition for a dimension is **not explicitly provided**, Holistics assumes that there is a column in the underlying table with the same name as the dimension. This is useful for cases where the dimension's name matches a column name, and you want to use that column as the dimension's source.
+- `@sql {{ #SOURCE.column_name }};;` : References a column in the table connected to the current model.
+- `@sql {{ dimension_name }};;` : References another dimension defined within the same model.
+
+**Default behavior**: If the definition for a dimension is **not explicitly provided**, Holistics assumes that there is a column in the underlying table with the same name as the dimension.
+
+#### AQL definition
+
+- `@aql` definitions can reference existing dimensions in the current model using the `model.dimension_name` syntax.
+- Unlike `@sql`, AQL definitions **cannot** reference underlying table columns directly — only dimensions that are already defined in the model.
 
 
-### Example of Dimension Syntax
+### Example of dimension syntax
+
 ```aml
 Model orders {
   type: 'table'
@@ -63,11 +72,11 @@ Model orders {
     type: 'datetime'
   }
 
+  // AQL definition: references the existing "created_at" dimension
   dimension created_at_year {
     label: 'Created At Year'
     type: 'number'
-    //to calculate the year from the "created_at" dimension
-    definition: @sql extract(year from{{ created_at }});;
+    definition: @aql date_part('year', orders.created_at) ;;
   }
 }
 ```
@@ -76,137 +85,106 @@ Model orders {
 
 Measure represents an aggregation operation in a model.
 
-### Parameter Definition
+### Parameter definition
 
 Parameter name      | Description
 --------------      | ------------
 label               | Specifies how the measure will appear in the Ready-to-explore Dataset
-type                | Specifies the data type you want to apply to the dimension. Possible values: `'number'`, `'date'`, `'datetime'`
+type                | Specifies the data type of the measure. Possible values: `’number’`, `’date’`, `’datetime’`
 description         | Describes the semantic of the measure
 hidden              | Hides measure from the Exploration interface of Dataset and Report. This is **not a Security Feature** ([Reason](/as-code/aml/field#should-i-use-the-hidden-property-in-dimensionmeasure-for-data-restriction-purposes))
-aggregation_type    | Specify the aggregate function of the Measure. Supported functions: **count, count distinct, sum, avg, max, min, max, median, stdev, stdevp, var, varp, custom** (for when the expression in `definition` is not already an aggregation). This is optional.
-definition          | Determines how the measure will be calculated using SQL or AQL expressions. Learn more about the definition parameter below.
+definition          | Determines how the measure will be calculated using [AQL](/as-code/aql/) expressions. Learn more below.
 
-### SQL Definition of Measure
+### AQL definition of measure
 
-**Forms:** There are two primary forms that definition for measures can take:
+You can use either `@sql` or `@aql` to define measures, but we recommend using `@aql` for most cases as it provides better syntax suggestions, typechecking, and validation.
 
-1. **Native Holistics Aggregation Type**: Use aggregation type that Holistics natively supports such as sum, count, count distinct, avg, etc.. For example:
+AQL provides built-in aggregation functions such as `count()`, `sum()`, `avg()`, `min()`, `max()`, `count_distinct()`, `median()`, and more. For a full list, see the [Aggregation Functions](/as-code/reference/aggregator-functions) reference.
+
+**Syntax forms:** There are two equivalent ways to write an AQL aggregation:
+
+1. **Function call form** (most common):
 
     ```aml
-    measure total_users {
-      label: 'Total Users'
-      type: 'number'
-      // The definition here is the inner expression of the aggregation
-      definition: @sql {{ user_id }};;
-      aggregation_type: 'count'
+    measure total_orders {
+      label: ‘Total Orders’
+      type: ‘number’
+      definition: @aql count(orders.id) ;;
     }
     ```
 
-    When used in an explore, this measure will be treated as `COUNT({{ user_id }})`
-
-2. **Custom Aggregation Form** (`aggregation_type: 'custom'` - this is the default when aggregation_type is not specified): The entire definition is used as the aggregation expression. This allows you to use aggregation functions from the source database that are not supported by Holistics (e.g. PERCENTILE_CONT from Redshift).
+2. **Pipe form:**
 
     ```aml
-    measure percentile {
-      label: 'percentile'
-      type: 'number'
-      // must be valid aggregation expression that can be run in
-      // aggregation position of a query
-      definition: @sql percentile_cont(0.6) within group (order by {{ profit }});;
-      aggregation_type: 'custom'
+    measure total_orders {
+      label: ‘Total Orders’
+      type: ‘number’
+      definition: @aql orders.id | count() ;;
     }
     ```
 
-    ```aml
-    SELECT
-      col,
-      -- ...other group by columns
-      COUNT(*) -- The definition of custom aggregation must be an expression
-                -- that can be placed here
-    FROM orders
-    GROUP BY
-      1
-      -- , ...other group by columns
-    ```
+Both produce the same result — use whichever feels more natural.
 
-  Additionally, you can write a custom measure with calculations between measures:
+**Referencing other measures:** You can create derived measures by referencing other measures in the same model:
 
-    ```aml
-    measure profit {
-      label: 'Profit'
-      type: 'number'
-      // must be valid aggregation expression that can be run in
-      // aggregation position of a query
-      definition: @sql {{ measure_revenue }} - {{ measure_cost }} + sum({{ dimension_discount }});;
-      aggregation_type: 'custom'
-    }
-    ```
-
-    However, it's important to note that you **cannot** directly use dimensions without aggregation in a custom measure. For example:
-
-    ```aml
-    measure profit {
-      label: 'Profit'
-      type: 'number'
-      // top level must be aggregated
-      definition: @sql {{ measure_revenue }} - {{ measure_cost }} + {{ dimension_discount }};;
-      aggregation_type: 'custom'
-    }
-    ```
-
-
-### Example of Measure Syntax
 ```aml
-Model users {
-  type: 'table'
-  label: "Users"
-  description: "This is the AML Users Model"
-  table_name: '"ecommerce"."users"'
-  data_source_name: 'demodb'
+measure average_order_value {
+  label: ‘Average Order Value’
+  type: ‘number’
+  definition: @aql total_revenue / total_orders ;;
+}
+```
 
-  measure total_users {
-    label: 'Total Users'
-    type: 'number'
-    definition: @sql count({{#SOURCE.id}});;
-    aggregation_type: 'custom'
+:::caution
+You **cannot** use dimensions directly in a measure definition without wrapping them in an aggregation function. Every measure must produce an aggregated value.
+:::
+
+### Example of measure syntax
+```aml
+Model orders {
+  type: ‘table’
+  label: "Orders"
+  table_name: ‘ecommerce.orders’
+  data_source_name: ‘demodb’
+
+  dimension id {
+    label: ‘Order ID’
+    type: ‘number’
+    primary_key: true
+    definition: @sql {{ #SOURCE.id }};;
+  }
+
+  dimension amount {
+    label: ‘Amount’
+    type: ‘number’
+  }
+
+  // Simple count aggregation
+  measure total_orders {
+    label: ‘Total Orders’
+    type: ‘number’
+    definition: @aql count(orders.id) ;;
+  }
+
+  // Sum aggregation
+  measure total_revenue {
+    label: ‘Total Revenue’
+    type: ‘number’
+    definition: @aql sum(orders.amount) ;;
+  }
+
+  // Derived measure referencing other measures
+  measure average_order_value {
+    label: ‘Average Order Value’
+    type: ‘number’
+    definition: @aql total_revenue / total_orders ;;
   }
 }
 ```
+
 ## FAQs
 
-### How should I define aggregate functions for measures, and what are the important considerations?
-
-- Choose between using `aggregation_type` parameter or using aggregation functions from the database within `definition: @sql ;;` parameter. It’s important to note that you **should not** define an aggregate function in both parameters.
-    - If you define an aggregate function using the `aggregation_type`, the `definition: @sql ;;` parameter **must not contain** any aggregate functions.
-
-        ```aml
-        //What you should write:
-        measure measure_1 {
-          ...
-          definition: @sql {{ user_id }};;
-          aggregation_type: 'count'
-        }
-        ---------------------------
-        //What you should NOT write
-        measure measure_1 {
-          ...
-          definition: @sql count{{ user_id }};;
-          aggregation_type: 'count'
-        }
-        ```
-
-    - If you define the aggregate function within the `definition: @sql ;;` parameter, make sure to set the `aggregation_type` to `custom`.
-
-        ```aml
-        //What you should write:
-        measure measure_2 {
-          ...
-          definition: @sql sum({{#SOURCE.id}});;
-          aggregation_type: 'custom'
-        }
-
-### Should I use the 'Hidden' Property in Dimension/Measure for Data Restriction Purposes? 
+### Should I use the ‘hidden’ property in dimension/measure for data restriction purposes? 
 
 The short answer is: **you should not**. The proper way to set up permission control is via **[Column-level Permission](/docs/access-control/column-level-permission)**.
 
@@ -226,8 +204,5 @@ However, this method should not be applied as a means to restrict others from us
 Despite being hidden, these dimensions/measures remain accessible through [Dashboard Filters](/docs/filters/field-filters), [Dataset Relationship](/docs/datasets/dataset-relationships), or [AQL Expression](/as-code/aql/getting-started/). 
 
 Therefore, using the 'hidden' property **primarily serves to declutter the Dimensions/Measures list in your Dataset**.
-
-![Hidden Fields not security feature](https://cdn.holistics.io/docs/v4/fields/hidden_field_security.png)
-
 
 Therefore, if you want to restrict access control and disallow certain users to see certain Dimensions/Measures, **you should use [Column-level Permission](/docs/access-control/column-level-permission)** instead.
