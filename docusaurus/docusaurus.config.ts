@@ -271,9 +271,6 @@ const config: Config = {
         }
       };
     },
-    ['docusaurus-markdown-source-plugin', {
-      docsPath: '/',
-    }],
     ['docusaurus-plugin-llms', {
       generateMarkdownFiles: true,
       preserveDirectoryStructure: true,
