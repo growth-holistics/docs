@@ -271,7 +271,12 @@ const config: Config = {
         }
       };
     },
-    'docusaurus-plugin-llms',
+    ['docusaurus-plugin-llms', {
+      generateMarkdownFiles: true,
+      preserveDirectoryStructure: true,
+      excludeImports: true,
+      removeDuplicateHeadings: true,
+    }],
   ].filter(Boolean),
 };
 
