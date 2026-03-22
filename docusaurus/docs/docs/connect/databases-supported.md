@@ -1,6 +1,6 @@
 ---
 title: "Supported Databases (Data Sources)"
-description: "View the list of SQL databases that Holistics currently support: PostgreSQL, MySQL, SQL Server, BigQuery, Redshift, Snowflake, Presto, Clickhouse, AWS Athena."
+description: "View the list of SQL databases that Holistics currently support: PostgreSQL, BigQuery, Snowflake, Databricks, Redshift, Azure, SQL Server, MySQL, Presto, Clickhouse, AWS Athena."
 sidebar_label: "Supported Databases"
 ---
 
@@ -9,244 +9,126 @@ import StickyTable from "react-sticky-table-thead"
 
 ## SQL-supported databases
 
-Holistics currently support the following SQL databases/ data sources:
+Holistics currently supports the following SQL databases and data sources:
 
-- [Amazon Athena](/docs/connect/databases/amazon-athena.md)
-- Amazon Redshift
-- [Clickhouse](/docs/connect/databases/clickhouse.md)
-- [Databricks](/docs/connect/databases/databricks.md)
-- [Google BigQuery](/docs/connect/databases/bigquery.md)
-- [Microsoft SQL Server](/docs/connect/databases/sql-server.md)
-- [MotherDuck](/docs/connect/databases/motherduck.md)
-- [Azure DB via Microsoft SQL Server](/docs/connect/databases/azure-mssql.md)
-- MySQL
 - PostgreSQL (version 9.3 or above recommended)
-- Presto
+- [Google BigQuery](/docs/connect/databases/bigquery.md)
 - [Snowflake](/docs/connect/databases/snowflake.md)
+- [Databricks](/docs/connect/databases/databricks.md)
+- Amazon Redshift
+- [Azure DB via Microsoft SQL Server](/docs/connect/databases/azure-mssql.md)
+- [Microsoft SQL Server](/docs/connect/databases/sql-server.md)
+- MySQL
+- Presto
+- [Amazon Athena](/docs/connect/databases/amazon-athena.md)
+- [Clickhouse](/docs/connect/databases/clickhouse.md)
+- [MotherDuck](/docs/connect/databases/motherduck.md)
 
 :::info
-Please note that while you can connect to PostgreSQL versions older than 9.3, we cannot guarantee full backward compatibility in those cases.
+While you can connect to PostgreSQL versions older than 9.3, we cannot guarantee full backward compatibility in those cases.
 :::
-Since&nbsp;each database has their own unique features, not all functionalities in Holistics are supported across all databases. Below is the matrix table of what we support for each database.
 
+## Universal features
+
+All supported databases include the following capabilities:
+
+- **Modeling:** Create Table Models and SQL Models
+- **Modeling:** Define Relationships between models
+- **Modeling:** Create Custom Dimensions and Measures
+- **Datasets:** Build Single-model and Dynamic-model Datasets
+- **Reporting:** Create Dataset-based reports with full filter support
+
+## Feature comparison
+
+The table below highlights features that vary by database. Use this to understand what works best with your data warehouse.
 
 <table style={{ fontSize: '85%' }}>
   <StickyTable style={{ width:'120%' }}>
     <thead className="db-support-header">
       <tr>
-        <th colspan="2">Feature</th>
+        <th colSpan="2">Feature</th>
         <th>PostgreSQL</th>
+        <th>BigQuery</th>
+        <th>Snowflake</th>
+        <th>Databricks</th>
+        <th>Redshift</th>
+        <th>Azure&nbsp;SQL</th>
         <th>SQL&nbsp;Server</th>
         <th>MySQL</th>
         <th>Presto</th>
-        <th>BigQuery</th>
-        <th>Redshift</th>
-        <th>Snowflake</th>
-        <th>AWS&nbsp;Athena</th>
+        <th>Athena</th>
         <th>Clickhouse</th>
-        <th>Databricks</th>
         <th>MotherDuck</th>
-      </tr>	</thead>
-      <tbody>
-        <tr>
-          <td colspan="2"><b>Table Model: Create</b></td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-        </tr>
-        <tr>
-          <td colspan="2"><b>SQL Model: Create</b></td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-        </tr>
-        <tr>
-          <td colspan="2"><b>Persistence: Full mode</b></td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>❌No</td>
-          <td>❌No</td>
-        </tr>
-        <tr>
-          <td colspan="2"><b>Persistence: Append mode</b></td>
-          <td>❌No</td>
-          <td>❌No</td>
-          <td>❌No</td>
-          <td>❌No</td>
-          <td>❌No</td>
-          <td>❌No</td>
-          <td>❌No</td>
-          <td>❌No</td>
-          <td>❌No</td>
-          <td>❌No</td>
-          <td>❌No</td>
-        </tr>
-        <tr>
-          <td colspan="2"><b>Persistence: Incremental mode</b></td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>📅On the Roadmap</td>
-          <td>📅On the Roadmap</td>
-          <td>✅Yes</td>
-          <td>❌No</td>
-          <td>❌No</td>
-        </tr>
-        <tr>
-          <td colspan="2"><b>Persistence: Upsert mode</b></td>
-          <td>✅Yes</td>
-          <td>📅On the Roadmap</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>📅On the Roadmap</td>
-          <td>📅On the Roadmap</td>
-          <td>✅Yes</td>
-          <td>❌No</td>
-          <td>❌No</td>
-        </tr>
-        <tr>
-          <td colspan="2"><b>Persistence: Delete persistence</b></td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>❌No</td>
-          <td>❌No</td>
-        </tr>
-        <tr>
-          <td colspan="2"><b>Modeling: Define Relationship</b></td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-        </tr>
-        <tr>
-          <td colspan="2"><b>Modeling: Create Custom Dimension</b></td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-        </tr>
-        <tr>
-          <td colspan="2"><b>Modeling: Create Measure</b></td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-        </tr>
-        <tr>
-          <td colspan="2"><b>Dataset: Single-model Dataset</b></td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-        </tr>
-        <tr>
-          <td colspan="2"><b>Dataset: Dynamic models Dataset</b></td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-        </tr>
-        <tr>
-          <td colspan="2"><b>Create Dataset-based report</b></td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-        </tr>
-        <tr>
-          <td colspan="2"><b>Use 3.0 filters (all data types)</b></td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-          <td>✅Yes</td>
-        </tr>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td colSpan="2"><b>Passthrough Authentication</b></td>
+        <td>❌</td>
+        <td>❌</td>
+        <td>📅Coming soon</td>
+        <td>✅</td>
+        <td>❌</td>
+        <td>❌</td>
+        <td>❌</td>
+        <td>❌</td>
+        <td>❌</td>
+        <td>❌</td>
+        <td>❌</td>
+        <td>❌</td>
+      </tr>
+      <tr>
+        <td colSpan="2"><b>Persistence: Full mode</b></td>
+        <td>✅</td>
+        <td>✅</td>
+        <td>✅</td>
+        <td>❌</td>
+        <td>✅</td>
+        <td>✅</td>
+        <td>✅</td>
+        <td>✅</td>
+        <td>✅</td>
+        <td>✅</td>
+        <td>✅</td>
+        <td>❌</td>
+      </tr>
+      <tr>
+        <td colSpan="2"><b>Persistence: Incremental mode</b></td>
+        <td>✅</td>
+        <td>✅</td>
+        <td>📅Roadmap</td>
+        <td>❌</td>
+        <td>✅</td>
+        <td>✅</td>
+        <td>✅</td>
+        <td>✅</td>
+        <td>✅</td>
+        <td>📅Roadmap</td>
+        <td>✅</td>
+        <td>❌</td>
+      </tr>
+      <tr>
+        <td colSpan="2"><b>Persistence: Upsert mode</b></td>
+        <td>✅</td>
+        <td>✅</td>
+        <td>📅Roadmap</td>
+        <td>❌</td>
+        <td>✅</td>
+        <td>📅Roadmap</td>
+        <td>📅Roadmap</td>
+        <td>✅</td>
+        <td>✅</td>
+        <td>📅Roadmap</td>
+        <td>✅</td>
+        <td>❌</td>
+      </tr>
     </tbody>
   </StickyTable>
 </table>
+
+:::note Persistence on Databricks and MotherDuck
+Databricks and MotherDuck do not currently support Holistics persistence features (Full, Incremental, or Upsert modes). For these databases, you can use native transformation tools or external orchestration to manage data transformations.
+:::
 
 <!-- ## Support for spreadsheets sources
 
