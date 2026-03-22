@@ -30,13 +30,7 @@ While you can connect to PostgreSQL versions older than 9.3, we cannot guarantee
 
 ## Universal features
 
-All supported databases include the following capabilities:
-
-- **Modeling:** Create Table Models and SQL Models
-- **Modeling:** Define Relationships between models
-- **Modeling:** Create Custom Dimensions and Measures
-- **Datasets:** Build Single-model and Dynamic-model Datasets
-- **Reporting:** Create Dataset-based reports with full filter support
+All supported databases include Holistics' core capabilities: creating Table and SQL Models, defining relationships, building datasets, and creating reports with full filter support.
 
 ## Feature comparison
 
