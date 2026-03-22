@@ -130,6 +130,10 @@ The table below highlights features that vary by database. Use this to understan
 Databricks and MotherDuck do not currently support Holistics persistence features (Full, Incremental, or Upsert modes). For these databases, you can use native transformation tools or external orchestration to manage data transformations.
 :::
 
+:::note Clickhouse limitations
+Clickhouse has some feature limitations compared to other databases. See [Clickhouse Limitations](/docs/connect/faqs/clickhouse-limitations) for details. Notably, [Running Total](/docs/running-total) is not supported for Clickhouse.
+:::
+
 <!-- ## Support for spreadsheets sources
 
 Besides the SQL connectors, Holistics also support a few non-SQL data sources: **CSV/Excel files**, **Google Spreadsheets**.
