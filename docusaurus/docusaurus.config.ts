@@ -221,7 +221,7 @@ const config: Config = {
     [
       './plugins/changelog/index.ts',
       {
-        blogTitle: 'Release Notes',
+        blogTitle: "What's New",
         blogDescription: 'Release Notes of Holistics.io',
         blogSidebarCount: 'ALL',
         blogSidebarTitle: 'Release Notes',

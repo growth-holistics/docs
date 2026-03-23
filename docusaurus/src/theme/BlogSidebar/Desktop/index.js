@@ -14,9 +14,9 @@ export default function BlogSidebarDesktop({sidebar}) {
           message: 'Blog recent posts navigation',
           description: 'The ARIA label for recent posts in the blog sidebar',
         })}>
-        <div className={clsx(styles.sidebarItemTitle, 'margin-bottom--md')}>
+        <Link to="/release-notes" className={clsx(styles.sidebarItemTitle, 'margin-bottom--md')} style={{display: 'block'}}>
           {sidebar.title}
-        </div>
+        </Link>
         <ul className={clsx(styles.sidebarItemList, 'clean-list')}>
           {/* BEGIN SWIZZLE */}
           {sidebar.groups && sidebar.groups.map((group) => (

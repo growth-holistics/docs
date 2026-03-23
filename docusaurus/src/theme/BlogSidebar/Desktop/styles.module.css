@@ -6,8 +6,15 @@
 }
 
 .sidebarItemTitle {
-  font-size: var(--ifm-h3-font-size);
+  font-size: 1.1rem;
+  padding: 0 0.35rem;
   font-weight: var(--ifm-font-weight-bold);
+  color: var(--ifm-font-color-base);
+}
+
+.sidebarItemTitle:hover {
+  text-decoration: none;
+  color: var(--ifm-color-primary);
 }
 
 .sidebarItemList {
@@ -21,14 +28,19 @@
 .sidebarItemLink {
   color: var(--ifm-font-color-base);
   display: block;
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.25rem;
 }
 
 .sidebarItemLink:hover {
   text-decoration: none;
+  background-color: var(--ifm-menu-color-background-hover);
 }
 
 .sidebarItemLinkActive {
-  color: var(--ifm-color-primary) !important;
+  color: var(--ifm-menu-color-active) !important;
+  background-color: var(--ifm-menu-color-background-active);
+  font-weight: 600;
 }
 
 @media (max-width: 996px) {
