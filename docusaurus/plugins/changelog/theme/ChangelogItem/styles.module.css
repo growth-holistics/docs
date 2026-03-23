@@ -10,9 +10,16 @@
   padding-right: 0;
   padding-bottom: 3rem;
   margin-bottom: 3rem;
-  border-bottom: 1px solid rgba(0,0,0,0.2);
+  border-bottom: 0.5px solid rgba(0,0,0,0.2);
 }
 
-.changelogItemContainer :global(h2) {
-  font-size: 1.25rem;
+.changelogItemContainer :global(.markdown img) {
+  margin-bottom: 1rem;
+}
+
+.changelogItemContainer :global(.markdown h2) {
+  font-size: 1.1rem;
+  border-bottom: none;
+  margin-bottom: 4px;
+  margin-top: 24px;
 }

@@ -7,13 +7,15 @@ sidebar_label: "🛡️ Prevent Invalid Metric Breakdowns"
 tags: [enhancement]
 ---
 
+
+
+<VideoPlayer src="https://media.holistics.io/1fae9f3a-controlling-dimensions-with-metric-with-sub.mp4" title="Video explaining how to prevent invalid metric breakdowns using filter_direction" />
+
 In complex data models, users can create metric breakdowns that are **technically valid but analytically wrong**. 
 
 These queries run successfully and return plausible numbers, but the results are meaningless. This silent failure undermines trust and hurts self-service.
 
 Now you can **control which dimensions can be used with each metric** using the `filter_direction` property on relationships.
-
-<VideoPlayer src="https://media.holistics.io/1fae9f3a-controlling-dimensions-with-metric-with-sub.mp4" title="Video explaining how to prevent invalid metric breakdowns using filter_direction" />
 
 ## Why this matters
 
