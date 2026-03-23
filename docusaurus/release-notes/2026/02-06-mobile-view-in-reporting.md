@@ -2,6 +2,7 @@
 slug: 2026-02-06-mobile-view-in-reporting
 title: "📱 Configure Mobile view in Reporting"
 date: 2026-02-06
+tags: [new-feature]
 ---
 
 We’re excited to share that **Mobile view configuration** is now available in Reporting! Dashboard editors can now set up responsive mobile layout directly where they already work — without switching to Development.

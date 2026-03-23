@@ -1,5 +1,6 @@
 ---
 slug: 2025-05-motherduck-connector
+tags: [new-feature]
 ---
 # 🦆 MotherDuck connector
 

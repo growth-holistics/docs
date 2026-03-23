@@ -1,6 +1,7 @@
 ---
 slug: 2025-03-code-search
 date: 2025-03-04
+tags: [new-feature]
 ---
 
 # 🔎 [Open Beta] Project-wide Code Search for Lineage Tracking & Refactoring

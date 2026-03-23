@@ -1,6 +1,7 @@
 ---
 slug: 2025-03-18-aql-error-system-improvement
 date: 2025-03-18
+tags: [enhancement]
 ---
 
 # 🧨 AQL Error System Improvement

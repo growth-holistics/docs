@@ -3,6 +3,7 @@ slug: upcoming-reusable-library-in-reporting
 title: 🗄️ Reusable Library in Reporting
 description: "Announcing the upcoming Reusable Library in Reporting, allowing dashboard editors to browse and insert shared components without switching to Development."
 date: 2026-03-06
+tags: [new-feature, enhancement]
 ---
 
 We’re excited to share that **Reusable Library** will soon be available in Reporting! Dashboard editors will be able to browse and insert shared components directly where they already work — without switching to Development.

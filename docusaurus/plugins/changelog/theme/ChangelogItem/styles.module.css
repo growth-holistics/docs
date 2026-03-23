@@ -6,8 +6,13 @@
  */
 
 .changelogItemContainer {
+  padding-left: 0;
+  padding-right: 0;
   padding-bottom: 3rem;
   margin-bottom: 3rem;
   border-bottom: 1px solid rgba(0,0,0,0.2);
+}
 
+.changelogItemContainer :global(h2) {
+  font-size: 1.25rem;
 }

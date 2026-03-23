@@ -4,6 +4,7 @@ date: 2026-01-19
 title: "⬇️ Open semantic layer: Query datasets via API"
 description: "Your Holistics semantic layer is now open. Query datasets via API and get results as JSON - use the same governed metrics from your dashboards in notebooks, internal tools, and automations."
 sidebar_label: "⬇️ Open semantic layer"
+tags: [new-feature]
 ---
 
 Your Holistics semantic layer is now **open**. You can query Holistics datasets (dimensions + metrics) outside of Holistics via API and get results back as JSON.

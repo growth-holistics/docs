@@ -4,6 +4,7 @@ title: "📧 Email Subscriptions for Embedded Analytics"
 sidebar_label: "Email Subscriptions for Embedded Analytics"
 description: "Enable your embed users to schedule and receive dashboard data via email automatically."
 date: 2026-02-06
+tags: [new-feature]
 ---
 
 We know that **keeping end-users engaged with data** is one of the biggest challenges in embedded analytics. For many of your customers, logging into a dashboard every day isn't part of their routine.

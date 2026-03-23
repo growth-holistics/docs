@@ -3,6 +3,7 @@ slug: 2026-03-06-dashboard-themes-in-reporting
 title: "🎨 Configure Dashboard themes in Reporting"
 description: "Dashboard editors can now configure and apply themes directly within the Reporting environment."
 date: 2026-03-06
+tags: [new-feature]
 ---
 
 We’re excited to share that **Dashboard themes configuration** is now available in Reporting! Dashboard editors can now apply themes directly when building dashboards in Reporting — without switching to Development.

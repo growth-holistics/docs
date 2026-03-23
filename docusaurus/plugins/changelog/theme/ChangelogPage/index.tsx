@@ -27,8 +27,8 @@ function BackToIndexLink() {
   // @ts-expect-error: we injected this
   const {listPageLink} = metadata;
   return (
-    <Link to={listPageLink}>
-      <Translate id="changelog.backLink">← Back to index page</Translate>
+    <Link to={listPageLink} style={{display: 'inline-block', marginBottom: '1rem'}}>
+      <Translate id="changelog.backLink">← Back to all release notes</Translate>
     </Link>
   );
 }

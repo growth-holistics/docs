@@ -3,6 +3,7 @@ slug: 2026-01-15-simplified-field-description
 title: "📝 Simplified Field Description"
 description: "A cleaner way to display information of a field"
 date: 2026-01-15
+tags: [enhancement]
 ---
 
 # 📝 Simplified Field Description

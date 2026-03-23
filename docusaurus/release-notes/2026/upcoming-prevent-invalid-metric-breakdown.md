@@ -4,6 +4,7 @@ date: 2026-02-04
 title: "🛡️ [Upcoming] Prevent invalid metric breakdowns in multi-fact schemas"
 description: "Control which dimensions can be used with each metric using filter_direction, preventing silent data correctness issues in complex models."
 sidebar_label: "🛡️ [Upcoming] Prevent Invalid Metric Breakdowns"
+tags: [enhancement]
 ---
 
 In complex data models, users can create metric breakdowns that are **technically valid but analytically wrong**. 

@@ -1,9 +1,10 @@
 ---
 slug: 2026-03-04-deprecating-quick-dashboard-existing-accounts-on-request
 date: 2026-03-04
-title: "🚫 [Notice] Deprecate Quick Dashboard for existing 4.0 accounts (via Administration settings)"
-sidebar_label: "🚫 [Notice] Deprecate Quick Dashboard for existing 4.0 accounts (via Administration settings)"
+title: "⚠️ Deprecate Quick Dashboard for existing 4.0 accounts (via Admin settings)"
+sidebar_label: "⚠️ Deprecate Quick Dashboard for existing 4.0 accounts (via Admin settings)"
 description: "Existing Holistics 4.0 tenants can now request to disable quick dashboards while keeping access to existing quick dashboards."
+tags: [update]
 ---
 
 ![thumbnail_deprecate-quick-dashboard-phase-2.png](https://media.holistics.io/3ebaa94d-thumbnail-deprecate-quick-dashboard-phase-2.png)

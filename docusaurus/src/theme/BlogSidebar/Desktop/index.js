@@ -23,11 +23,11 @@ export default function BlogSidebarDesktop({sidebar}) {
             <div key={group.title}>
               <div
                 className={styles.sidebarItemLink}
-                style={{ color: 'var(--docsearch-muted-color)' }}
+                style={{ color: 'var(--docsearch-muted-color)', marginTop: 24, fontWeight: 600 }}
               >
                 {group.title}
               </div>
-              <div style={{ paddingLeft: 16, paddingRight: 8, marginBottom: 16 }}>
+              <div style={{paddingRight: 8, marginBottom: 16 }}>
                 {group.items.map((item) => (
                   <li key={item.permalink} className={styles.sidebarItem}>
                     <Link
