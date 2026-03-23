@@ -51,9 +51,18 @@ function ChangelogTitle() {
 }
 
 export default function ChangelogItemHeader(): ReactNode {
+  const {metadata} = useBlogPost();
+  const isFutureDate = new Date(metadata.date) > new Date();
+
   return (
     <header>
-      <BlogPostItemHeaderInfo />
+      {isFutureDate ? (
+        <div className="margin-vert--md" style={{fontSize: '0.9rem'}}>
+          Upcoming
+        </div>
+      ) : (
+        <BlogPostItemHeaderInfo />
+      )}
       <ChangelogTitle />
       <ChangelogLabels />
       <ChangelogItemHeaderAuthors />

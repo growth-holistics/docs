@@ -1,9 +1,9 @@
 ---
-slug: upcoming-prevent-invalid-metric-breakdown
-date: 2026-02-04
-title: "🛡️ [Upcoming] Prevent invalid metric breakdowns in multi-fact schemas"
+slug: prevent-invalid-metric-breakdown
+date: 2027-03-03
+title: "🛡️ Prevent invalid metric breakdowns in multi-fact schemas"
 description: "Control which dimensions can be used with each metric using filter_direction, preventing silent data correctness issues in complex models."
-sidebar_label: "🛡️ [Upcoming] Prevent Invalid Metric Breakdowns"
+sidebar_label: "🛡️ Prevent Invalid Metric Breakdowns"
 tags: [enhancement]
 ---
 
