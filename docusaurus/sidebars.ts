@@ -646,6 +646,7 @@ const sidebars = {
                 "docs/authentication/sso/okta",
                 "docs/authentication/sso/azure-active-directory",
                 "docs/authentication/sso/scim",
+                "docs/authentication/sso/scim-okta",
               ],
             },
           ],
