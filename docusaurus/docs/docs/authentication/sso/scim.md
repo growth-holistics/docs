@@ -55,7 +55,7 @@ Similarly, [groups](/docs/user-management#group-management) can be synced or man
 - **Synced groups** come from your identity provider and cannot be edited in Holistics.
 - **Manual groups** are created directly in Holistics and remain fully editable.
 
-<img src="https://media.holistics.io/e19459a4-scim-group-page.png" alt="scim-group-page.png" />
+<img src="https://media.holistics.io/e19459a4-scim-group-page.png" alt="Group management page in Holistics showing synced and manual groups." />
 
 ## Set up SCIM in Holistics
 
