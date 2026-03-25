@@ -107,8 +107,6 @@ Groups help you manage permissions at scale. Instead of assigning access to indi
 
 The group and its members will be synced to Holistics.
 
-<img src="https://media.holistics.io/51fca6e7-scim-push-groups.png" alt="scim-push-groups.png" />
-
 :::warning
 
 Users in pushed groups must also be assigned to the Holistics app. Pushing a group alone does not assign its members — make sure each user is individually assigned or assigned through a group in the **Assignments** tab.
