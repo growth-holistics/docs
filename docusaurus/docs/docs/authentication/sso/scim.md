@@ -82,7 +82,7 @@ Configure group-to-role mapping **before** syncing users from your identity prov
 
 By default, all synced users get the Viewer role (least permissions). To assign different roles based on group membership, map your IdP groups to Holistics roles in the **Group to role mapping** section.
 
-<img src="https://media.holistics.io/84a34803-group-to-role-mapping-config.png" alt="group-to-role-mapping-config.png" />
+<img src="https://media.holistics.io/84a34803-group-to-role-mapping-config.png" alt="Group-to-role mapping configuration in Holistics, showing IdP groups being mapped to Holistics roles like Admin, Analyst, and Explorer." />
 
 For example:
 - `HOLISTICS_ADMIN` → Admin role
