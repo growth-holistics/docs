@@ -42,7 +42,7 @@ Once SCIM is enabled, you'll have two types of [users](/docs/user-management) in
 
 - **Manually-created users** are users you create directly in Holistics. You can still add users manually if needed. If a user with the same email is later synced from your identity provider, they become a synced user.
 
-<img src="https://media.holistics.io/c0f8ed2a-users-management-scim.png" alt="User management page in Holistics showing a table of users with a 'Source' column indicating whether they are 'Synced' or 'Manual'." />
+<img src="https://media.holistics.io/83c92098-scim-users-page.png" alt="scim-users-page.png" />
 
 You can identify the user type by checking the **Source** column in the User Management page.
 
@@ -55,6 +55,8 @@ Similarly, [groups](/docs/user-management#group-management) can be synced or man
 - **Synced groups** come from your identity provider and cannot be edited in Holistics.
 - **Manual groups** are created directly in Holistics and remain fully editable.
 
+<img src="https://media.holistics.io/e19459a4-scim-group-page.png" alt="Group management page in Holistics showing synced and manual groups." />
+
 ## Set up SCIM in Holistics
 
 Follow these steps to enable SCIM provisioning for your organization.
@@ -65,10 +67,10 @@ Follow these steps to enable SCIM provisioning for your organization.
 2. Toggle **Enable SCIM Provisioning** to on.
 3. Once enabled, you'll see:
    - **SCIM Base URL**: The endpoint for your identity provider
-   - **Certificate**: Required by your identity provider to authenticate SCIM requests
+   - **SCIM API Token**: Required by your identity provider to authenticate SCIM requests
    - **Group to role mapping**: Configure role assignments for synced users
 
-<img src="https://media.holistics.io/aa98c5e1-scim-enablement.png" alt="SCIM provisioning settings in Holistics, showing the toggle to enable it, the SCIM Base URL, and the Certificate." />
+<img src="https://media.holistics.io/f49cb361-scim-enablement.png" alt="SCIM provisioning settings in Holistics, showing the toggle to enable it, the SCIM Base URL, and the SCIM API Token." />
 
 ### Step 2: Configure group-to-role mapping
 
@@ -80,13 +82,12 @@ Configure group-to-role mapping **before** syncing users from your identity prov
 
 By default, all synced users get the Viewer role (least permissions). To assign different roles based on group membership, map your IdP groups to Holistics roles in the **Group to role mapping** section.
 
-<img src="https://media.holistics.io/d4cf9f82-role-to-group.png" alt="Group-to-role mapping configuration in Holistics, showing IdP groups being mapped to Holistics roles like Admin, Analyst, and Explorer." />
+<img src="https://media.holistics.io/84a34803-group-to-role-mapping-config.png" alt="Group-to-role mapping configuration in Holistics, showing IdP groups being mapped to Holistics roles like Admin, Analyst, and Explorer." />
 
 For example:
 - `HOLISTICS_ADMIN` → Admin role
 - `HOLISTICS_ANALYST` → Analyst role
 - `HOLISTICS_EXPLORER` → Explorer role
-- `BUSINESS_USER` → Viewer role
 
 **Available roles (from least to most privileged):** Viewer < Explorer < Analyst < Admin
 
@@ -98,23 +99,22 @@ If a user belongs to multiple mapped groups, they receive the **least privileged
 
 ### Step 3: Configure your identity provider
 
-Now configure SCIM provisioning in your identity provider using the **SCIM Base URL** and **Certificate** from Holistics.
+Now configure SCIM provisioning in your identity provider using the **SCIM Base URL** and **SCIM API Token** from Holistics. Follow the guide for your identity provider:
 
-**For Okta:**
-1. In your Okta admin console, go to your Holistics application.
-2. Navigate to the **Provisioning** tab and click **Configure API Integration**.
-3. Enter the SCIM Base URL and Certificate from Holistics.
-4. Enable the provisioning features you need (Create Users, Update User Attributes, Deactivate Users).
-5. Configure attribute mappings and push groups as needed.
+:::info Setup Guides
 
-**For Microsoft Entra ID (Azure AD):**
+**Okta** — [Set up SCIM with Okta](/docs/authentication/sso/scim-okta)
+
+**Microsoft Entra ID (Azure AD):**
 1. In the Azure portal, go to your Holistics enterprise application.
 2. Navigate to **Provisioning** and set the mode to **Automatic**.
-3. Enter the SCIM Base URL as the Tenant URL and the Certificate as the Secret Token.
+3. Enter the SCIM Base URL as the Tenant URL and the SCIM API Token as the Secret Token.
 4. Test the connection and save.
 5. Configure attribute mappings and enable provisioning.
 
-For other identity providers, refer to your provider's SCIM documentation using the SCIM Base URL and Certificate from Holistics.
+:::
+
+For other identity providers, refer to your provider's SCIM documentation using the SCIM Base URL and SCIM API Token from Holistics.
 
 ## Transitioning existing organizations
 
