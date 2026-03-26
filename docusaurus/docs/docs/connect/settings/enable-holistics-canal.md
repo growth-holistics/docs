@@ -177,13 +177,13 @@ With the above goals in mind, below are some special data type handlings in Cana
       * Numbers that have more than 29 whole digits _will raise an error_ in Canal.
       * Numbers that have more than 9 fractional digits _will be rounded_ to 9 fractional digits.
   * For **BigQuery**:
-    * `BIGDECIMAL` and `BIGNUMERIC` data are _cached_ and _post-processed_ as `text`, meaning they can still be computed on your Data Warehouse and displayed to end-users, but Holistics won't be able to apply visual-level calculations to them.
-  * For **Mysql**:
-    * **Decimal/Numeric** data with precision **> 38** is _cached_ and _post-processed_ as `text`, meaning it can still be computed on your Data Warehouse and displayed to end-users, but Holistics won't be able to apply visual-level calculations to it.
+    * `BIGDECIMAL` and `BIGNUMERIC` data are _cached_ and _post-processed_ as `double` (aka. `float64`), meaning it can still be computed on your Data Warehouse and displayed to end-users, but with floating-point precision instead of fixed precision.
+  * For **Mysql** and **ClickHouse**:
+    * **Decimal/Numeric** data with precision **> 38** is _cached_ and _post-processed_ as `double` (aka. `float64`), meaning it can still be computed on your Data Warehouse and displayed to end-users, but with floating-point precision instead of fixed precision.
   * Workarounds for decimals that are larger than `decimal(38, 9)`:
     * Truncate/round to make them smaller: For example, instead of processing in meters, convert your data into kilometers. Canal only operates on the _result_ of your data, so you can still perform big computations first, then convert the result to smaller numbers later before returning the query result.
     * Convert into `text` -> cannot apply numeric calculations but can still display them.
-    * Convert into `double` (i.e. 64-bit float) -> lose some precision but can still display and apply numeric calculations.
+    * Convert into `double` (i.e. 64-bit float) -> lose fixed precision but can still display and apply numeric calculations with floating-point precision.
 * For **Motherduck**:
   * **HUGEINT** data is _cached_ and _post-processed_ as `text`, meaning it can still be computed on your Data Warehouse and displayed to end-users, but Holistics won't be able to apply visual-level calculations to it.
 
