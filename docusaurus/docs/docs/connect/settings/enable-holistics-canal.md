@@ -8,9 +8,9 @@ description: "Enable Canal - Fast Connector and Caching Engine - for your Data C
 To learn about **Holistics Canal**, please head to this [doc](/docs/performance/canal-engine).
 :::
 
-## Supported Databases
+## Supported databases
 
-| Database | Status | Supported Version | Connection Pooling | Parallel Download |
+| Database | Status | Supported version | Connection pooling | Parallel download |
 |----------|--------|-------------------|-------------------|-------------------|
 | PostgreSQL | ✅ Stable | PostgreSQL >= 12 (not end-of-life) | ✅ Yes | ❌ No |
 | Redshift | ✅ Stable | | ✅ Yes | ❌ No |
@@ -26,11 +26,11 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
 
 ### Sub-features
 
-#### Connection Pooling
+#### Connection pooling
 When a "canal" (or connection) has been constructed between Holistics and your Data Warehouse, Holistics will try to re-use that same connection for multiple queries.
 [Learn more](/docs/performance/canal-engine#connection-pooling)
 
-#### Parallel Download
+#### Parallel download
 Some databases provide a mechanism to download the result of a single query in multiple parts in parallel.  
 Note that this feature typically only makes a difference when your resultset has more than 5,000 rows.
 
@@ -64,7 +64,7 @@ Note that the query itself takes < 300ms to run in the database.
 
 <img alt="performance-canal-demo" title="performance-canal-demo" src="https://cdn.holistics.io/product/performance-canal-demo-20241030-352.gif" width="2166" height="1254" />
 
-### Database-specific Notes
+### Database-specific notes
 #### PostgreSQL and Redshift
 * Holistics Canal might still work with PostgreSQL < 12, but it is not guaranteed because PostgreSQL versions below 12 are end-of-life ([ref](https://www.postgresql.org/support/versioning/)).
 * See [Number precision](#number-precision) below.
@@ -91,10 +91,10 @@ Note that the query itself takes < 300ms to run in the database.
 #### Databricks
 * Holistics uses [Databricks Cloud Fetch](https://www.databricks.com/blog/2021/08/11/how-we-achieved-high-bandwidth-connectivity-with-bi-tools.html) to enable high-bandwidth data transfer (aka. the _Parallel Download_ feature).
 
-#### Unsupported Databases:
+#### Unsupported databases
 * If you are using another database that is [supported by Holistics](/docs/connect/databases-supported) but has not been supported by Holistics **Canal**, please let us know via this [form](https://form.jotform.com/230511857392457/prefill/66fcc4dc303765e102d717984267).
 
-### Data Type Handling
+### Data type handling
 #### Goals
 The Goals of Canal Data Type Handling are:
 * **Precise**: Data precision should be preserved as much as possible.
