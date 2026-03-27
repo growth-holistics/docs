@@ -16,11 +16,11 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
 | Redshift | ✅ Stable | | ✅ Yes | ❌ No |
 | BigQuery | ✅ Stable | | ✅ Yes | ❌ No |
 | Snowflake | ✅ Stable | | ✅ Yes | ✅ Yes |
-| Mysql | ✅ Stable | Mysql 8.0, 8.4, 9.1 (not end-of-life) | ✅ Yes | ❌ No |
+| MySQL | ✅ Stable | MySQL 8.0, 8.4, 9.1 (not end-of-life) | ✅ Yes | ❌ No |
 | Amazon Athena | ✅ Stable | | ✅ Yes | ❌ No |
 | Microsoft SQL Server | ✅ Stable | SQL Server 2016 or later (not end-of-life) | ✅ Yes | ❌ No |
 | ClickHouse | 🆕 Beta | See [Supported Versions](https://github.com/ClickHouse/ClickHouse/blob/master/SECURITY.md) | ✅ Yes | ❌ No |
-| Motherduck | 🆕 Beta | | ✅ Yes | ❌ No |
+| MotherDuck | 🆕 Beta | | ✅ Yes | ❌ No |
 | Databricks | 🆕 Beta | | ✅ Yes | ✅ Yes |
 | Presto | 🚧 Coming soon | | | |
 
@@ -71,7 +71,7 @@ Note that the query itself takes < 300ms to run in the database.
 #### BigQuery
 * When using Holistics Canal, your BigQuery queries on Holistics will always use [**GoogleSQL**](https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax) (formerly known as **StandardSQL**) instead of BigQuery's [legacy syntax](https://cloud.google.com/bigquery/docs/reference/legacy-sql).
 * See [Number precision](#number-precision) below.
-#### Mysql
+#### MySQL
 * Holistics Canal might still work with older versions like MySQL 5.7, but it is not guaranteed because those versions are end-of-life ([ref](https://endoflife.date/mysql)).
     * For example, MySQL 5.7 may typically have TLS/SSL issues.
 * See [Number precision](#number-precision) below.
@@ -80,8 +80,8 @@ Note that the query itself takes < 300ms to run in the database.
 #### ClickHouse
 * Holistics Canal connects to ClickHouse using its **native protocol**, which is accessible at **port 9000** (without SSL/TLS) or **port 9440** (with SSL/TLS) [by default](https://clickhouse.com/docs/en/guides/sre/network-ports).
 * Holistics Canal does **not** support using [`FORMAT` clause](https://clickhouse.com/docs/en/sql-reference/statements/select/format). Using `FORMAT` clause in your queries would result in errors.
-#### Motherduck
-* Motherduck Data Sources **always** use Canal
+#### MotherDuck
+* MotherDuck Data Sources **always** use Canal
 * Unsupported data types:
   * UNION
   * BIT
@@ -112,13 +112,13 @@ With the above goals in mind, below are some special data type handlings in Cana
       * Numbers that have more than 9 fractional digits _will be rounded_ to 9 fractional digits.
   * For **BigQuery**:
     * `BIGDECIMAL` and `BIGNUMERIC` data are _cached_ and _post-processed_ as `double` (aka. `float64`), meaning it can still be computed on your Data Warehouse and displayed to end-users, but with floating-point precision instead of fixed precision.
-  * For **Mysql** and **ClickHouse**:
+  * For **MySQL** and **ClickHouse**:
     * **Decimal/Numeric** data with precision **> 38** is _cached_ and _post-processed_ as `double` (aka. `float64`), meaning it can still be computed on your Data Warehouse and displayed to end-users, but with floating-point precision instead of fixed precision.
   * Workarounds for decimals that are larger than `decimal(38, 9)`:
     * Truncate/round to make them smaller: For example, instead of processing in meters, convert your data into kilometers. Canal only operates on the _result_ of your data, so you can still perform big computations first, then convert the result to smaller numbers later before returning the query result.
     * Convert into `text` -> cannot apply numeric calculations but can still display them.
     * Convert into `double` (i.e. 64-bit float) -> lose fixed precision but can still display and apply numeric calculations with floating-point precision.
-* For **Motherduck**:
+* For **MotherDuck**:
   * **HUGEINT** data is _cached_ and _post-processed_ as `text`, meaning it can still be computed on your Data Warehouse and displayed to end-users, but Holistics won't be able to apply visual-level calculations to it.
 
 #### Time precision
