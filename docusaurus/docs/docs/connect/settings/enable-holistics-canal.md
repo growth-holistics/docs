@@ -10,19 +10,96 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
 
 ## Supported databases
 
-| Database | Status | Supported version | Connection pooling | Parallel download |
-|----------|--------|-------------------|-------------------|-------------------|
-| PostgreSQL | ✅ Stable | PostgreSQL >= 12 (not end-of-life) | ✅ Yes | ❌ No |
-| Redshift | ✅ Stable | | ✅ Yes | ❌ No |
-| BigQuery | ✅ Stable | | ✅ Yes | ❌ No |
-| Snowflake | ✅ Stable | | ✅ Yes | ✅ Yes |
-| MySQL | ✅ Stable | MySQL 8.0, 8.4, 9.1 (not end-of-life) | ✅ Yes | ❌ No |
-| Amazon Athena | ✅ Stable | | ✅ Yes | ❌ No |
-| Microsoft SQL Server | ✅ Stable | SQL Server 2016 or later (not end-of-life) | ✅ Yes | ❌ No |
-| ClickHouse | 🆕 Beta | See [Supported Versions](https://github.com/ClickHouse/ClickHouse/blob/master/SECURITY.md) | ✅ Yes | ❌ No |
-| MotherDuck | 🆕 Beta | | ✅ Yes | ❌ No |
-| Databricks | 🆕 Beta | | ✅ Yes | ✅ Yes |
-| Presto | 🚧 To be supported | | | |
+<table style={{ fontSize: '85%' }}>
+  <thead>
+    <tr>
+      <th>Database</th>
+      <th>Status</th>
+      <th>Supported version</th>
+      <th>Connection pooling</th>
+      <th>Parallel download</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PostgreSQL</td>
+      <td>✅ Stable</td>
+      <td>PostgreSQL &gt;= 12 (not end-of-life)</td>
+      <td>✅ Yes</td>
+      <td>❌ No</td>
+    </tr>
+    <tr>
+      <td>Redshift</td>
+      <td>✅ Stable</td>
+      <td></td>
+      <td>✅ Yes</td>
+      <td>❌ No</td>
+    </tr>
+    <tr>
+      <td>BigQuery</td>
+      <td>✅ Stable</td>
+      <td></td>
+      <td>✅ Yes</td>
+      <td>❌ No</td>
+    </tr>
+    <tr>
+      <td>Snowflake</td>
+      <td>✅ Stable</td>
+      <td></td>
+      <td>✅ Yes</td>
+      <td>✅ Yes</td>
+    </tr>
+    <tr>
+      <td>MySQL</td>
+      <td>✅ Stable</td>
+      <td>MySQL 8.0, 8.4, 9.1 (not end-of-life)</td>
+      <td>✅ Yes</td>
+      <td>❌ No</td>
+    </tr>
+    <tr>
+      <td>Amazon Athena</td>
+      <td>✅ Stable</td>
+      <td></td>
+      <td>✅ Yes</td>
+      <td>❌ No</td>
+    </tr>
+    <tr>
+      <td>Microsoft SQL Server</td>
+      <td>✅ Stable</td>
+      <td>SQL Server 2016 or later (not end-of-life)</td>
+      <td>✅ Yes</td>
+      <td>❌ No</td>
+    </tr>
+    <tr>
+      <td>ClickHouse</td>
+      <td>🆕 Beta</td>
+      <td>See <a href="https://github.com/ClickHouse/ClickHouse/blob/master/SECURITY.md">Supported Versions</a></td>
+      <td>✅ Yes</td>
+      <td>❌ No</td>
+    </tr>
+    <tr>
+      <td>MotherDuck</td>
+      <td>🆕 Beta</td>
+      <td></td>
+      <td>✅ Yes</td>
+      <td>❌ No</td>
+    </tr>
+    <tr>
+      <td>Databricks</td>
+      <td>🆕 Beta</td>
+      <td></td>
+      <td>✅ Yes</td>
+      <td>✅ Yes</td>
+    </tr>
+    <tr>
+      <td>Presto</td>
+      <td>🚧 To be supported</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
 
 **Connection pooling** means Holistics will try to re-use the same connection for multiple queries. [Learn more](/docs/performance/canal-engine#connection-pooling)
 
