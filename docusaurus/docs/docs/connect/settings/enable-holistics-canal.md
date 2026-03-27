@@ -4,91 +4,25 @@ id: enable-holistics-canal
 description: "Enable Canal - Fast Connector and Caching Engine - for your Data Connection"
 ---
 
-import StickyTable from "react-sticky-table-thead"
-
 :::tip Knowledge Checkpoint
 To learn about **Holistics Canal**, please head to this [doc](/docs/performance/canal-engine).
 :::
 
 ## Supported Databases
-<StickyTable style={{ width:'100%' }}>
-  <table>
-    <thead style={{ background: "#009F6F", color: "white" }}>
-      <tr>
-        <th>&nbsp;</th>
-        <th style={{ 'min-width': 150 }}>PostgreSQL</th>
-        <th style={{ 'min-width': 150 }}>Redshift</th>
-        <th style={{ 'min-width': 150 }}>BigQuery</th>
-        <th style={{ 'min-width': 150 }}>Snowflake</th>
-        <th style={{ 'min-width': 150 }}>Mysql</th>
-        <th style={{ 'min-width': 150 }}>Amazon Athena</th>
-        <th style={{ 'min-width': 150 }}>Microsoft SQL Server</th>
-        <th style={{ 'min-width': 150 }}>ClickHouse</th>
-        <th style={{ 'min-width': 150 }}>Motherduck</th>
-        <th style={{ 'min-width': 150 }}>Databricks</th>
-        <th style={{ 'min-width': 150 }}>Presto</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><b>Status</b></td>
-        <td>✅ Stable</td>
-        <td>✅ Stable</td>
-        <td>✅ Stable</td>
-        <td>✅ Stable</td>
-        <td>✅ Stable</td>
-        <td>✅ Stable</td>
-        <td>✅ Stable</td>
-        <td>🆕 Beta</td>
-        <td>🆕 Beta</td>
-        <td>🆕 Beta</td>
-        <td>🚧 Coming soon</td>
-      </tr>
-      <tr>
-        <td><b>Officially Supported Version</b></td>
-        <td>PostgreSQL &gt;= 12<br/>(not end-of-life)</td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td>Mysql 8.0, 8.4, 9.1<br/>(not end-of-life)</td>
-        <td></td>
-        <td>SQL Server 2016 or later<br/>(not end-of-life)</td>
-        <td>See ClickHouse's<br/><a href="https://github.com/ClickHouse/ClickHouse/blob/master/SECURITY.md" target="_blank">Supported Versions</a></td>
-        <td></td>
-        <td></td>
-        <td></td>
-      </tr>
-      <tr>
-        <td><b>Connection Pooling</b></td>
-        <td>✅ Yes</td>
-        <td>✅ Yes</td>
-        <td>✅ Yes</td>
-        <td>✅ Yes</td>
-        <td>✅ Yes</td>
-        <td>✅ Yes</td>
-        <td>✅ Yes</td>
-        <td>✅ Yes</td>
-        <td>✅ Yes</td>
-        <td>✅ Yes</td>
-        <td></td>
-      </tr>
-      <tr>
-        <td><b>Parallel Download</b></td>
-        <td>❌ No</td>
-        <td>❌ No</td>
-        <td>❌ No</td>
-        <td>✅ Yes</td>
-        <td>❌ No</td>
-        <td>❌ No</td>
-        <td>❌ No</td>
-        <td>❌ No</td>
-        <td>❌ No</td>
-        <td>✅ Yes</td>
-        <td></td>
-      </tr>
-    </tbody>
-  </table>
-</StickyTable>
+
+| Database | Status | Supported Version | Connection Pooling | Parallel Download |
+|----------|--------|-------------------|-------------------|-------------------|
+| PostgreSQL | ✅ Stable | PostgreSQL >= 12 (not end-of-life) | ✅ Yes | ❌ No |
+| Redshift | ✅ Stable | | ✅ Yes | ❌ No |
+| BigQuery | ✅ Stable | | ✅ Yes | ❌ No |
+| Snowflake | ✅ Stable | | ✅ Yes | ✅ Yes |
+| Mysql | ✅ Stable | Mysql 8.0, 8.4, 9.1 (not end-of-life) | ✅ Yes | ❌ No |
+| Amazon Athena | ✅ Stable | | ✅ Yes | ❌ No |
+| Microsoft SQL Server | ✅ Stable | SQL Server 2016 or later (not end-of-life) | ✅ Yes | ❌ No |
+| ClickHouse | 🆕 Beta | See [Supported Versions](https://github.com/ClickHouse/ClickHouse/blob/master/SECURITY.md) | ✅ Yes | ❌ No |
+| Motherduck | 🆕 Beta | | ✅ Yes | ❌ No |
+| Databricks | 🆕 Beta | | ✅ Yes | ✅ Yes |
+| Presto | 🚧 Coming soon | | | |
 
 ### Sub-features
 
