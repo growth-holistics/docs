@@ -25,7 +25,7 @@ It enables you to combine and leverage:
 ## Protocol
 Holistics MCP server supports:
 * **Transport**: **Streamable HTTP**
-  * **Addresses**: (choose the correct region according to your [data center](/docs/data-centers#how-do-i-know-which-data-center-im-on))
+  * **Addresses**: Choose the correct one according to your [data center](/docs/data-centers#how-do-i-know-which-data-center-im-on) and use it as `<MCP_SERVER_ADDRESS>`
     * APAC: https://mcp-apac.holistics.io/mcp
     * US: https://mcp-us.holistics.io/mcp
     * EU: https://mcp-eu.holistics.io/mcp
@@ -53,7 +53,7 @@ Please refer to their linked docs for more details on how to configure.
 {
   "mcpServers": {
     "holistics": {
-      "url": "https://mcp-<REGION>.holistics.io/mcp",
+      "url": "<MCP_SERVER_ADDRESS>",
       "headers": {
         "X-Holistics-Key": "<YOUR_HOLISTICS_API_KEY>"
       }
@@ -79,7 +79,7 @@ Please refer to their linked docs for more details on how to configure.
       "args": [
         "-y",
         "mcp-remote",
-        "https://mcp-<REGION>.holistics.io/mcp",
+        "<MCP_SERVER_ADDRESS>",
         "--header",
         "X-Holistics-Key:<YOUR_HOLISTICS_API_KEY>"
       ]
@@ -119,7 +119,7 @@ async function chat(input: ResponseInput) {
       {
         type: "mcp",
         server_label: "holistics_mcp",
-        server_url: "https://mcp-<REGION>.holistics.io/mcp",
+        server_url: "<MCP_SERVER_ADDRESS>",
         server_description: 'Holistics MCP to access my BI and business data',
         headers: {
           "X-Holistics-Key": "<YOUR_HOLISTICS_API_KEY>",
@@ -150,7 +150,7 @@ Steps:
     * MCP Inspector will be automatically opened in your browser
 2. Configure Holistics MCP:
     1. Choose **Transport Type**: `Streamable HTTP`
-    2. Enter **URL**: `https://mcp-<REGION>.holistics.io/mcp`
+    2. Enter **URL**: `<MCP_SERVER_ADDRESS>`
     3. Configure **Authentication** > **API Token Authentication**
         * **Header Name**: `X-Holistics-Key`
         * **Bearer Token**: `<YOUR_HOLISTICS_API_KEY>`
