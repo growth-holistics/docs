@@ -12,4 +12,4 @@ tags: [enhancement]
 
 Previously, filters set to "any value" (show all) were ignored during drill-through — the target dashboard applied its own defaults, producing unexpectedly narrowed results. Now, "any value" selections carry through as intended, so your target dashboard shows the full dataset you expect.
 
-Learn more: [Drill-through](/docs/dashboard-drill-through)
+Learn more: [Drill-through](/docs/interactions/drill-through)
