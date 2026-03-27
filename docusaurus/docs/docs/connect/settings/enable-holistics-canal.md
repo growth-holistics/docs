@@ -22,7 +22,7 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
 | ClickHouse | 🆕 Beta | See [Supported Versions](https://github.com/ClickHouse/ClickHouse/blob/master/SECURITY.md) | ✅ Yes | ❌ No |
 | MotherDuck | 🆕 Beta | | ✅ Yes | ❌ No |
 | Databricks | 🆕 Beta | | ✅ Yes | ✅ Yes |
-| Presto | 🚧 Coming soon | | | |
+| Presto | 🚧 To be supported | | | |
 
 ### Sub-features
 
