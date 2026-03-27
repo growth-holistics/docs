@@ -10,6 +10,6 @@ tags: [enhancement]
 
 **Drill-through** now respects "any value" filter states from the source dashboard when navigating to a target dashboard.
 
-Previously, filters set to "any value" (show all) were ignored during drill-through — the target dashboard applied its own defaults, producing unexpectedly narrowed results. Now, "any value" selections carry through as intended, so your target dashboard shows the full dataset you expect.
+Previously, drill-through ignored filters set to "any value" (show all) — the target dashboard applied its own defaults, producing unexpectedly narrowed results. Now, "any value" selections carry through as intended, so your target dashboard shows the full dataset you expect.
 
 Learn more: [Drill-through](/docs/interactions/drill-through)
