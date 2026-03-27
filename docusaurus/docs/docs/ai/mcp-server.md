@@ -22,11 +22,23 @@ It enables you to combine and leverage:
     * Other "tools" that you provided to it
     * etc.
 
+## Protocol
+Holistics MCP server supports:
+* **Transport**: **Streamable HTTP**
+  * **Addresses**: (choose the correct region according to your [data center](/docs/data-centers#how-do-i-know-which-data-center-im-on))
+    * APAC: https://mcp-apac.holistics.io/mcp
+    * US: https://mcp-us.holistics.io/mcp
+    * EU: https://mcp-eu.holistics.io/mcp
+* **Authentication**:
+  * **API Key**: via `X-Holistics-Key` HTTP header
+  * OAuth: coming soon
+
 ## How to connect
 ### Prerequisites
 1. Enable Holistics AI and MCP server in your Holistics workspace [settings](/docs/ai/ai-settings)
 <img alt="ai-mcp-setting" title="ai-mcp-setting" src="https://cdn.holistics.io/product/ai-mcp-setting-20250910-807.png" width="2464" height="744" />
 2. Obtain a [Holistics API key](/api/v2/getting-started)
+3. Obtain the [MCP server address](#protocol) of your data center
 
 ### Using remote url config
 Example supported tools:
@@ -34,12 +46,14 @@ Example supported tools:
 * [Cursor](https://docs.cursor.com/en/context/mcp#configuration-locations)
 * [VS Code](https://code.visualstudio.com/docs/copilot/customization/mcp-servers#_add-an-mcp-server) (NOTE: specify `"servers"` instead of `"mcpServers"`)
 
+Please refer to their linked docs for more details on how to configure.
+
 
 ```json
 {
   "mcpServers": {
     "holistics": {
-      "url": "https://mcp-<region>.holistics.io/mcp",
+      "url": "https://mcp-<REGION>.holistics.io/mcp",
       "headers": {
         "X-Holistics-Key": "<YOUR_HOLISTICS_API_KEY>"
       }
@@ -55,6 +69,8 @@ Example supported tools:
 * [Cursor](https://docs.cursor.com/en/context/mcp#configuration-locations)
 * [VS Code](https://code.visualstudio.com/docs/copilot/customization/mcp-servers#_add-an-mcp-server) (NOTE: specify `"servers"` instead of `"mcpServers"`)
 
+Please refer to their linked docs for more details on how to configure.
+
 ```json
 {
   "mcpServers": {
@@ -63,7 +79,7 @@ Example supported tools:
       "args": [
         "-y",
         "mcp-remote",
-        "https://mcp-<region>.holistics.io/mcp",
+        "https://mcp-<REGION>.holistics.io/mcp",
         "--header",
         "X-Holistics-Key:<YOUR_HOLISTICS_API_KEY>"
       ]
@@ -74,6 +90,12 @@ Example supported tools:
 
 **Notes**:
 * Do not leave any spaces between `X-Holistics-Key:` and `<YOUR_HOLISTICS_API_KEY>`
+
+**Example: [Claude Desktop](https://modelcontextprotocol.io/docs/develop/connect-local-servers#installing-the-filesystem-server)**
+
+1. Go to Claude Desktop Settings > Developer > Edit Config <img src="https://media.holistics.io/b11471c1-claude-desktop-mcp.png" alt="claude-desktop-mcp.png" />
+2. Input the above json into the config
+
 
 ### Using OpenAI API
 ```typescript
@@ -97,7 +119,7 @@ async function chat(input: ResponseInput) {
       {
         type: "mcp",
         server_label: "holistics_mcp",
-        server_url: "https://mcp-<region>.holistics.io/mcp",
+        server_url: "https://mcp-<REGION>.holistics.io/mcp",
         server_description: 'Holistics MCP to access my BI and business data',
         headers: {
           "X-Holistics-Key": "<YOUR_HOLISTICS_API_KEY>",
@@ -117,17 +139,6 @@ async function chat(input: ResponseInput) {
 ### Using a Slack (MCP Client) bot
 See this guide [Running a self-hosted Slack bot](/docs/ai/guides/running-a-self-hosted-slack-bot).
 
-## Protocol
-Holistics MCP server supports:
-* **Transport**: **Streamable HTTP**
-  * **Addresses**: (choose the correct region according to your [data center](/docs/data-centers#how-do-i-know-which-data-center-im-on))
-    * APAC: https://mcp-apac.holistics.io/mcp
-    * US: https://mcp-us.holistics.io/mcp
-    * EU: https://mcp-eu.holistics.io/mcp
-* **Authentication**:
-  * **API Key**: via `X-Holistics-Key` HTTP header
-  * OAuth: coming soon
-
 ## Troubleshooting
 ### Verify that Holistics MCP server is enabled
 You can use [MCP Inspector](https://modelcontextprotocol.io/legacy/tools/inspector) to test your Holistics MCP server.
@@ -139,7 +150,7 @@ Steps:
     * MCP Inspector will be automatically opened in your browser
 2. Configure Holistics MCP:
     1. Choose **Transport Type**: `Streamable HTTP`
-    2. Enter **URL**: `https://mcp-<region>.holistics.io/mcp`
+    2. Enter **URL**: `https://mcp-<REGION>.holistics.io/mcp`
     3. Configure **Authentication** > **API Token Authentication**
         * **Header Name**: `X-Holistics-Key`
         * **Bearer Token**: `<YOUR_HOLISTICS_API_KEY>`
