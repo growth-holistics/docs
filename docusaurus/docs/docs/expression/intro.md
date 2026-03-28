@@ -61,7 +61,7 @@ The functions can be divided into a few basic categories:
 | Functions | Syntax | Purpose |
 | --- | --- | --- |
 | [count](aggregator-functions.md#count) | count(field) | Counts the total number of items in a group, not including NULL values |
-| [count_distinct](aggregator-functions.md#countdistinct) | count_distinct(field) | Counts the total number of distinct items in a group, not including NULL values. |
+| [count_distinct](aggregator-functions.md#count_distinct) | count_distinct(field) | Counts the total number of distinct items in a group, not including NULL values. |
 | [average](aggregator-functions.md#average) | average(field) | Averages the values of items in a group, not including NULL values. |
 | [min](aggregator-functions.md#min) | min(field) | Computes the item in the group with the smallest numeric value. |
 | [max](/docs/expression/aggregator-functions.md#max) | max(field) | Computes the item in the group with the largest numeric value. |
@@ -98,8 +98,8 @@ Currently, Holistics only supports `epoch` function. Other functions are not ava
 | Functions | Syntax | Purpose |
 | --- | --- | --- |
 | [epoch](/docs/expression/time-intelligence-functions#epoch) | epoch(date); epoch(datetime) | Returns a Unix timestamp which is the number of seconds that have elapsed since ‘1970-01-01 00:00:00’ UTC |
-| [date_trunc](/docs/expression/time-intelligence-functions#date_trunc) | date_trunc(datetime, time_col: 'year', 'quarter', 'month', 'week', 'day', 'hour', 'minute') | Truncate a TIMESTAMP on secific date part |
-| [now](/docs/expression/time-intelligence-functions#now) | now() | Returns current timestamp |
+| [date_trunc](/as-code/reference/time-intelligence-functions#date_trunc) | date_trunc(datetime, time_col: 'year', 'quarter', 'month', 'week', 'day', 'hour', 'minute') | Truncate a TIMESTAMP on specific date part |
+| now | now() | Returns current timestamp |
 | day | day() | Extract the day from a given timestamp |
 | month | month() | Extract the month from a given timestamp |
 | year | year() | Extract the year from a given timestamp |

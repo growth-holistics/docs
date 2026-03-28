@@ -130,7 +130,7 @@ Query Timeout can also help protect your Database resources from too much load.
 :::
 
 :::caution Notes
-If a query keeps timing out, it is best to [optimize the query](#optimize-slow-queriesreports) or quarantine it (e.g. by moving it to your personal workspace or deleting it)
+If a query keeps timing out, it is best to optimize the query or quarantine it (e.g. by moving it to your personal workspace or deleting it)
 to avoid unnecessary load whenever opening the Report using that query.
 :::
 

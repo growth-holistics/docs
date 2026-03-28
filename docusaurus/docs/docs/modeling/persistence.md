@@ -74,7 +74,7 @@ Model orders {
 }
 ```
 
-Currently there are two types of persistence: `FullPersistence` and `IncrementalPersistencd`. We will go into more details in the [Types of Persistence](#types-of-persistence) section.
+Currently there are two types of persistence: `FullPersistence` and `IncrementalPersistence`. We will go into more details in the [Types of Persistence](#types-of-persistence-config) section.
 
 
 ### 2. Create persistence schedule

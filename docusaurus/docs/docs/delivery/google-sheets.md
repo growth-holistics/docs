@@ -78,7 +78,7 @@ Alternatively, you can split the long column into multiple columns or remove it 
 For more details on Google Sheets limits, refer to [Google’s documentation](https://support.google.com/drive/answer/37603).
 
 #### I face a “Google Authentication Permission Error”, what should I do?
-If you encounter any permission issues (For example the `forbidden: the caller does not have permission` error which means you do not have permission to access the Google spreadsheet,  `The API developer key is invalid` error or the OAuth flow fails with a `400 error` stating the request is malformed and shouldn't be retried), please simply open the [**Edit**](#editdeletepauserun-your-schedule) schedule dialog and click **refresh the token.**
+If you encounter any permission issues (For example the `forbidden: the caller does not have permission` error which means you do not have permission to access the Google spreadsheet,  `The API developer key is invalid` error or the OAuth flow fails with a `400 error` stating the request is malformed and shouldn't be retried), please simply open the **Edit** schedule dialog and click **refresh the token.**
 <img alt="" title="" src="https://cdn.holistics.io/docs/delivery/export-ggs/faq.gif" width="1908" height="916" />
 
 :::info Note

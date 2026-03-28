@@ -101,7 +101,7 @@ For example, a `sum` PreAggregate can be used to answer queries for:
 * etc.
 
 #### What if my AQL measure composes of multiple AQL aggregations?
-**Answer**: As long as you can decompose your AQL measure into the supported [aggregation types](#measures-types-in-pre-aggregate), you can pre-aggregate it.
+**Answer**: As long as you can decompose your AQL measure into the supported [aggregation types](/docs/aggregate-awareness/metric-awareness#measures-types-in-pre-aggregate), you can pre-aggregate it.
 
 For example, if you have an AQL measure that has the formular `@aql sum(model.a) * sum(model.b)`, you can decompose it and make 2 measures in your Pre-Aggregate:
 ```aml
@@ -152,7 +152,7 @@ measure sum_x {
 ```
 
 If you aggregate within your SQL `definition` instead of setting explicit `aggegation_type`,
-**Metric awareness features won't apply and Holistics will always treat your measure as a [non-additive measure](#non-additive-measures)**:
+**Metric awareness features won't apply and Holistics will always treat your measure as a [non-additive measure](/docs/aggregate-awareness/metric-awareness#non-additive-measures)**:
 ```aml
 // in Model definition
 measure sum_x {

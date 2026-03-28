@@ -25,6 +25,8 @@ Holistics also supports defining row-level permissions directly in your dataset 
 Learn more: [**Row-level Permission (As-code)**](/docs/access-control/row-level-permission-as-code)
 :::
 
+<span id="rlp-does-not-apply-to-users-with-full-data-source-access"></span>
+
 :::warning RLP does not apply to users with full data source access
 Row-level Permission rules are **not enforced** for:
 - **Admins**
