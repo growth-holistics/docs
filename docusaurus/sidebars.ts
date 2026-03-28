@@ -572,6 +572,7 @@ const sidebars = {
             },
             "guides/setting-goal-metric-in-holistics",
             "guides/adding-annotations-to-charts",
+            "guides/filter-array-field",
             "as-code/guides/aql-customer-order-frequency",
             "docs/show-all-dim-values",
           ]
