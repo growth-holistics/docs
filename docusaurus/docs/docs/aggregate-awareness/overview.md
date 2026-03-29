@@ -58,7 +58,7 @@ Setting up Aggregate Awareness takes two steps:
 
 Once configured, Holistics inspects every query and automatically rewrites it to use the smallest table that can answer the question accurately.
 
-<img src="https://cdn.holistics.io/performance/aggregate-awareness-how-it-works-pre-aggregate-ysvfgomggfxiapcl.png" width="1600" height="1071" alt="How it works - Pre-aggregate" />
+<img src="https://media.holistics.io/edb86fc2-aggregate-awareness-how-it-works.png" width="2168" height="1097" alt="How it works - Pre-aggregate" />
 
 ### The query rewriting process
 
@@ -69,7 +69,7 @@ When a user queries the `transactions` model:
 3. It selects the smallest qualifying table
 4. It rewrites the query to use that table instead of the raw table
 
-<img src="https://cdn.holistics.io/performance/aggregate-awareness-how-it-works-query-with-pre-aggregate-zflsvtspmyewzcum.png" width="1600" height="2087" alt="How it works - Query with pre-aggregate" />
+<img src="https://media.holistics.io/73c9e074-aggregate-awareness-how-it-works-query-with-pre-aggregate.png" width="1920" height="2472" alt="How it works - Query with pre-aggregate" />
 
 **The key insight:** Analysts work with one model (`transactions`). They don't need to know about pre-aggregated tables—Holistics handles the optimization transparently.
 
