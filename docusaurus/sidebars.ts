@@ -282,7 +282,7 @@ const sidebars = {
             { type: "doc", id: "docs/modeling/modeling-patterns/control-dimensions-for-metric", label: "Controlling Which Dimensions Can Be Used With a Metric" },
           ]
         },
-        { type: "doc", id: "docs/import-csv-googlesheets" },
+        { type: "doc", id: "docs/import-csv" },
         
         {
           type: "category",
