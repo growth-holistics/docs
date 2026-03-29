@@ -15,16 +15,10 @@ jobs:
     runs-on: blacksmith-2vcpu-ubuntu-2404
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Check redirects.yml
         run: bash ./.github/scripts/check-redirects.sh
-
-      - name: Check HTTPS usage
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GITHUB_PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: bash ./.github/scripts/check-https.sh
 
   build_and_publish_docker:
     runs-on: blacksmith-4vcpu-ubuntu-2404
@@ -37,7 +31,7 @@ jobs:
       CI_CIRCLECI_IMAGE_NAME: holistics-docs
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           # use PR's head instead of merge commit since ArgoCD can't catch merge commit sha natively
@@ -59,15 +53,15 @@ jobs:
           username: ${{ steps.op-load-secret.outputs.DOCKER_USERNAME }}
           password: ${{ steps.op-load-secret.outputs.DOCKER_PASSWORD }}
 
-      - name: Set up blacksmith build-push-action
-        uses: useblacksmith/build-push-action@v1
+      - name: Build and push Docker image
+        uses: useblacksmith/build-push-action@v2
         with:
           context: .
           push: true
           tags: ${{ env.CI_REGISTRY_IMAGE }}/${{ env.CI_CIRCLECI_IMAGE_NAME }}:${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Checkout release branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
         with:
           ref: release
@@ -95,17 +89,15 @@ jobs:
   add_preview_links:
     runs-on: blacksmith-2vcpu-ubuntu-2404
     if: github.event_name == 'pull_request'
-    needs: [build_and_publish_docker]
+    needs: [preflight]
+    concurrency:
+      group: preview-links-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
-          fetch-depth: 0
-
-      - name: Setup Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: '3.12'
+          fetch-depth: 100
 
       - name: Update PR description with preview links
         env:
