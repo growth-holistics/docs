@@ -12,7 +12,7 @@ date: 2025-12-10
 - ⏳ **Google Sheets Import** is not yet available.
 :::
 
-## Why Spreadsheet Analysis Is Still A Pain
+## Why spreadsheet analysis is still a pain
 
 Picture this: It's Monday morning, and your stakeholder needs insights from that customer survey data sitting in a spreadsheet. Or maybe you want to combine your CRM export with existing metrics for a one-time analysis. In traditional BI setups, you're looking at:
 
