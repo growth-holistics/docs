@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   check_http_string:
@@ -101,3 +102,38 @@ jobs:
             git commit -m "chore: update k8s image version to ${{ github.sha }}"
             git push origin release
           fi
+
+  add_preview_links:
+    runs-on: blacksmith-2vcpu-ubuntu-2404
+    if: github.event_name == 'pull_request'
+    needs: [build_and_publish_docker]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12'
+
+      - name: Update PR description with preview links
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PR_NUMBER="${{ github.event.pull_request.number }}"
+
+          # Use temp file to avoid shell escaping issues with special characters
+          BODY_FILE=$(mktemp)
+          trap "rm -f $BODY_FILE" EXIT
+
+          gh pr view "$PR_NUMBER" --json body -q '.body' | \
+            python3 .github/scripts/generate_preview_links.py \
+              --branch "${{ github.head_ref }}" \
+              --base-ref "${{ github.base_ref }}" \
+              --pr-body-stdin \
+              --output body \
+              --limit 20 > "$BODY_FILE"
+
+          gh pr edit "$PR_NUMBER" --body-file "$BODY_FILE"
