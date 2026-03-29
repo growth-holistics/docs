@@ -23,7 +23,7 @@ Picture this: It's Monday morning, and your stakeholder needs insights from that
 
 **What if you could skip all that and go straight to insights?**
 
-## The Solution: [Import CSV Through Holistics](/docs/import-csv/)
+## The solution: [Import CSV through Holistics](/docs/import-csv/)
 
 <VideoPlayer src="https://cdn.holistics.io/product/modeling-csv-import-early-demo-20250708-789.mp4" />
 
