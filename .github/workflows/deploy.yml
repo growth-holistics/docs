@@ -99,6 +99,9 @@ jobs:
         with:
           fetch-depth: 100
 
+      - name: Fetch base branch for diff
+        run: git fetch origin ${{ github.base_ref }}
+
       - name: Update PR description with preview links
         env:
           GH_TOKEN: ${{ github.token }}
