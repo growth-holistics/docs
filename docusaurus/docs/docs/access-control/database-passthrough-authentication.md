@@ -88,7 +88,7 @@ Once configured, passthrough authentication will be used for:
 
 The following features are **not compatible** with passthrough authentication:
 - [Query Model Persistence](/docs/persistence)
-- [Import CSV & Google Sheets](/docs/import-csv-googlesheets)
+- [Import CSV](/docs/import-csv)
 
 ## Frequently Asked Questions
 
