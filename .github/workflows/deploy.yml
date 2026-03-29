@@ -1,4 +1,4 @@
-name: Lint, Build, and Deploy Pipeline
+name: Build and Deploy
 
 on:
   push:
@@ -11,38 +11,27 @@ permissions:
   pull-requests: write
 
 jobs:
-  check_http_string:
+  preflight:
     runs-on: blacksmith-2vcpu-ubuntu-2404
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Check HTTP string
-        run: bash ./docusaurus/script/check_http_string.sh
+      - name: Check redirects.yml
+        run: bash ./.github/scripts/check-redirects.sh
 
-  lint:
-    runs-on: blacksmith-2vcpu-ubuntu-2404
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: '3.12'
-
-      - name: Install yamllint
-        run: pip3 install yamllint~=1.25.0
-
-      - name: Check rewrite rules
-        run: yamllint ./docusaurus/redirects.yml
+      - name: Check HTTPS usage
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: bash ./.github/scripts/check-https.sh
 
   build_and_publish_docker:
     runs-on: blacksmith-4vcpu-ubuntu-2404
     concurrency:
       group: docs-build-and-publish-docker-${{ github.ref }}
       cancel-in-progress: true
-    needs: [lint, check_http_string]
+    needs: [preflight]
     env:
       CI_REGISTRY_IMAGE: registry.gitlab.com/holistics/holistics-docs
       CI_CIRCLECI_IMAGE_NAME: holistics-docs
