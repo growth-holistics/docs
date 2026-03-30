@@ -59,23 +59,26 @@ sequenceDiagram
     Repo-->>H: Auto-publish or manual deploy
 ```
 
-- **One-time Setup:**
+How it works:
+
+- **One-time setup:**
   - [Connect your Holistics project to an external Git repo](/docs/git-version-control/external-git)
   - Clone and create a branch
-- **Local → Remote → Holistics:**
-  - Edit AML files in your IDE, validate with the CLI, then commit and push
-  - Holistics syncs your changes automatically
-- **Holistics → Remote → Local:**
-  - Make changes directly in Holistics (for example, reposition dashboard widgets)
-  - Commit in Holistics
-  - `git pull` locally
+- **2 ways to develop:**
+  - **Local → Remote → Holistics:**
+    - Edit AML files in your IDE, validate with the CLI, then commit and push
+    - Holistics syncs your changes automatically
+  - **Holistics → Remote → Local:**
+    - Make changes directly in Holistics (for example, reposition dashboard widgets)
+    - Commit in Holistics
+    - `git pull` locally
 - **Ship:**
   - Create a pull request
   - Review and merge
   - Publish via the UI or [API](/docs/continuous-integration/auto-publish)
 
-:::tip Bidirectional workflow
-Unlike purely local-first tools, Holistics supports making changes in both the web UI and your local IDE. Some tasks like repositioning dashboard widgets are easier in the UI. Just commit in Holistics, it will automatically sync to remote repository, and from there you can pull locally.
+:::tip
+Unlike purely local-first tools, Holistics supports **making changes in both the UI and your local IDE** because **some tasks like repositioning dashboard widgets are easier in the UI**. Just commit in Holistics, it will automatically sync to remote repository, and from there you can pull locally.
 :::
 
 ### 1. Clone your repository
@@ -196,8 +199,6 @@ AML files are plain text, so any IDE works for editing. Popular choices include:
 Use AI coding tools like Claude Code or Cursor with Holistics' [MCP Server](/docs/ai/mcp-server) to:
 
 - Query your data using natural language
-- Get AI-powered suggestions for AML code
-- Validate and debug your models interactively
 
 ## Troubleshooting
 
