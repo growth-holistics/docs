@@ -6,7 +6,7 @@ description: "Develop Holistics analytics code locally using VS Code, Cursor, or
 
 ## Introduction
 
-Holistics is built for development outside the UI. Everything in Holistics — models, datasets, metrics, and dashboards — is defined as code, version controlled in Git, and can be managed through CLI and API.
+Holistics is built for development outside the UI. Everything in Holistics (models, datasets, metrics, dashboards) is defined as code, version controlled in Git, and can be managed through CLI and API.
 
 This guide walks you through a typical local development workflow using your preferred IDE.
 
@@ -16,11 +16,70 @@ Before you begin, make sure you have:
 
 - A Holistics project [connected to an external Git repository](/docs/git-version-control/external-git) (GitHub, GitLab, Bitbucket, etc.)
 - Git installed on your local machine
-- An IDE of your choice (VS Code, Cursor, etc.)
+- An IDE of your choice (VSCode, Cursor, etc.)
+- _(Optional)_ [Holistics CLI](/docs/cli) installed
+  - Not required, but helpful for validating AML code locally when switching between the Holistics UI and your editor
 
 ## Development workflow
 
 Here's the typical workflow for developing Holistics analytics code locally:
+
+```mermaid
+sequenceDiagram
+    actor Dev as Developer
+    participant IDE as Local IDE
+    participant Repo as Remote Repository<br/>(GitHub/GitLab/Bitbucket)
+    participant H as Holistics
+
+    Note over IDE,H: One-time Setup
+    H->>Repo: Connect project to external Git
+    Repo->>IDE: git clone
+    IDE->>IDE: git checkout -b feature/branch
+
+    rect rgb(240, 248, 255)
+    Note over IDE,H: Local → Remote → Holistics
+        IDE->>IDE: Edit AML files
+        IDE->>IDE: Validate (holistics aml validate)
+        IDE->>Repo: git commit & push
+        Repo-->>H: Sync changes
+        Dev->>H: Switch to branch & refresh
+    end
+
+    rect rgb(255, 245, 238)
+    Note over IDE,H: Holistics → Remote → Local
+        Dev->>H: Make changes in UI<br/>(e.g. reposition dashboard widgets)
+        Dev->>H: Commit changes in Holistics
+        H->>Repo: Auto-push to branch
+        Repo->>IDE: git pull
+    end
+
+    Note over IDE,H: Ship
+    IDE->>Repo: Create Pull Request
+    Repo->>Repo: Review & merge
+    Repo-->>H: Auto-publish or manual deploy
+```
+
+How it works:
+
+- **One-time setup:**
+  - [Connect your Holistics project to an external Git repo](/docs/git-version-control/external-git)
+  - Clone and create a branch
+- **2 ways to develop:**
+  - **Local → Remote → Holistics:**
+    - Edit AML files in your IDE, validate with the CLI, then commit and push
+    - Holistics syncs your changes automatically
+  - **Holistics → Remote → Local:**
+    - Make changes directly in Holistics (for example, reposition dashboard widgets)
+    - Commit in Holistics
+    - `git pull` locally
+- **Ship:**
+  - Create a pull request
+  - Review and merge
+  - Publish via the UI or [API](/docs/continuous-integration/auto-publish)
+
+:::tip
+Unlike purely local-first tools, Holistics supports **making changes in both the UI and your local IDE** because **some tasks like repositioning dashboard widgets are easier in the UI**. Just commit in Holistics, it will automatically sync to remote repository, and from there you can pull locally.
+:::
 
 ### 1. Clone your repository
 
@@ -54,7 +113,30 @@ your-holistics-repo/
     └── sales_overview.page.aml
 ```
 
-### 4. Push and preview
+### 4. (Optional) Validate your code
+
+Before pushing, validate your changes using one of these methods:
+
+- **[CLI validation](/docs/cli/aml#validate)** for local validation:
+
+  ```bash
+  holistics aml validate
+  ```
+
+- **[Validation API](/docs/continuous-integration/validation-api)** for project-level validation in CI/CD pipelines:
+
+  ```bash
+  curl -X POST https://<holistics domain>/api/v2/aml_studio/projects/submit_validate \
+    -H "X-Holistics-Key: $HOLISTICS_API_KEY" \
+    -d '{
+      "branch": "feature/add-new-dashboard"
+      "commit-oid": "abc123def456",
+    }'
+  ```
+
+Both approaches integrate cleanly into CI/CD workflows. For example, you can set up a GitHub Action to run `holistics aml validate` on every push to ensure code quality before merging.
+
+### 5. Push and preview
 
 Push your changes to your branch:
 
@@ -64,35 +146,27 @@ git commit -m "Add new sales dashboard"
 git push -u origin feature/add-new-dashboard
 ```
 
-In the Holistics web UI, switch to your branch to preview your changes before merging.
-
-### 5. Validate your code
-
-Validate your changes using one of these methods:
-
-- **[CLI validation](/docs/cli/aml#validate)** for local validation:
-  ```bash
-  holistics aml validate
-  ```
-
-- **[Validation API](/docs/continuous-integration/validation-api)** for project-level validation in CI/CD pipelines
-
-Both integrate cleanly into CI/CD workflows — for example, a GitHub PR workflow that validates on every commit.
+In the Holistics web UI, switch to your branch to preview your changes.
 
 ### 6. Create a pull request
 
 Create a pull request either:
+
 - Locally via your Git tooling (`gh pr create`, GitLab CLI, etc.)
+- Through your Git hosting provider's web UI (GitHub, GitLab, etc.)
 - Through the [Holistics web UI](/docs/continuous-integration/github-pr-workflow)
 
 ### 7. Code review and merge
 
-Have your team review the changes. Once approved, merge to your main branch.
+Have your team review the changes. Once approved, merge to your master branch.
 
-### 8. Deploy
+### 8. Publish
 
-Deploy using the Holistics web UI, or set up a GitHub workflow to [auto-publish via the Publish API](/docs/continuous-integration/auto-publish).
+Publish either:
 
+- Manually through the Holistics UI
+- Set up a GitHub Action to auto-publish on merge using the [Publish API](/docs/continuous-integration/auto-publish)
+- Call the Publish API locally
 
 ## IDE tooling
 
@@ -115,12 +189,32 @@ code --install-extension holistics.holistics-aml-vscode-ext
 
 AML files are plain text, so any IDE works for editing. Popular choices include:
 
-- **Cursor** — AI-powered IDE with good support for custom languages
-- **JetBrains IDEs** — IntelliJ, WebStorm, etc.
-- **Vim/Neovim** — For terminal-based workflows
+- **Cursor**
+- **JetBrains IDEs**
+- **Vim/Neovim**
+- **Zed**
 
-For AI-assisted development with tools like Claude Code or Cursor, see [MCP Server for AI Agents](/docs/ai/mcp-server).
+### AI-assisted development
 
+Use AI coding tools like Claude Code or Cursor with Holistics' [MCP Server](/docs/ai/mcp-server) to:
+
+- Query your data using natural language
+
+## Troubleshooting
+
+### Changes not appearing in Holistics
+
+- Make sure you've pushed to the correct branch
+- In the Holistics UI, switch to your branch and click refresh
+
+### Validation errors
+
+- Run `holistics aml validate` locally before pushing
+- Check the [AML reference](/as-code/aml) for syntax details
+
+### Merge conflicts
+
+- If both local and UI changes were made on the same branch, resolve conflicts locally with `git pull` before pushing
 
 ## What's next
 
