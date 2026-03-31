@@ -1,8 +1,7 @@
 ---
----
-title: "Use the external theme builder"
-description: "Build dashboard themes with Holistics Theme Builder and apply them in Holistics"
-sidebar_label: Use the External Theme Builder
+title: "Build Themes with external Theme Builder"
+description: "Build dashboard themes with external Theme Builder and apply them in Holistics"
+sidebar_label: Build Themes with external Theme Builder
 slug: "/docs/canvas-dashboard/guides/use-external-theme-builder"
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 ---

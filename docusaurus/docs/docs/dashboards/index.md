@@ -1,5 +1,5 @@
 ---
-title: "Canvas dashboard"
+title: "Canvas Dashboard"
 description: "Canvas dashboard is our latest dashboard version that helps you create your data story from interactive visualizations, leveraging software development best practices like defining your dashboard as code and using standard version control."
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 slug: "/docs/dashboards/"
