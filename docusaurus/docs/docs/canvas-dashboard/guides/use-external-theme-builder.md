@@ -54,7 +54,7 @@ You can't use AI generation if the AI usage has run out.
 
 If you want full control, use the GUI editor directly and customize every property yourself.
 
-## Step 2: Customize your theme in the GUI Editor
+## Step 2: Customize your theme in the GUI editor
 
 After selecting or generating a base theme, refine it in the GUI editor.
 
