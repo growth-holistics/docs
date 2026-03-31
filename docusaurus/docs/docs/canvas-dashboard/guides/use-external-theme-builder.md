@@ -1,9 +1,10 @@
 ---
-title: "Use the External Theme Builder"
-description: "Build dashboard themes with external Theme Builder and apply them in Holistics"
-sidebar_label: Use External Theme Builder
-image: "https://media.holistics.io/be4417e5-theme-builder-guide-4.png"
-toc_max_heading_level: 3
+---
+title: "Use the external theme builder"
+description: "Build dashboard themes with Holistics Theme Builder and apply them in Holistics"
+sidebar_label: Use the External Theme Builder
+slug: "/docs/canvas-dashboard/guides/use-external-theme-builder"
+image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 ---
 
 Building [dashboard themes](/docs/dashboards/themes) in AML code is often a "blind" process without a native live preview. To simplify this, use our **[external Theme Builder](https://holistics.h-theme-builder.pages.dev/theme-builder)** - an interactive sandbox to design and preview your themes in real-time, then simply copy the generated AML code back into Holistics. 
