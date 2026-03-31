@@ -9,8 +9,12 @@ from pathlib import Path
 from typing import Optional, Tuple, List
 
 
-def extract_slug_from_frontmatter(file_path: Path) -> Optional[str]:
-    """Extract slug from YAML frontmatter if present."""
+def extract_slug_from_frontmatter(file_path: Path, original_path: str) -> Optional[str]:
+    """Extract slug from YAML frontmatter if present.
+
+    For release notes, slugs in frontmatter are relative to /release-notes/,
+    so we need to prepend the base path.
+    """
     try:
         content = file_path.read_text()
         # Match YAML frontmatter between --- markers
@@ -22,7 +26,13 @@ def extract_slug_from_frontmatter(file_path: Path) -> Optional[str]:
             if slug_match:
                 slug = slug_match.group(1).strip()
                 # Ensure slug starts with /
-                return slug if slug.startswith('/') else f'/{slug}'
+                if not slug.startswith('/'):
+                    slug = f'/{slug}'
+                # For release notes, slugs are relative to /release-notes/
+                # Prepend base path if not already absolute
+                if 'release-notes/' in original_path and not slug.startswith('/release-notes'):
+                    slug = f'/release-notes{slug}'
+                return slug
     except Exception as e:
         print(f"Warning: Failed to read frontmatter from {file_path}: {e}", file=sys.stderr)
     return None
@@ -88,7 +98,7 @@ def generate_preview_links(base_url: str, numstat_lines: List[str], limit: int =
             continue
 
         # Try to extract slug from frontmatter
-        slug = extract_slug_from_frontmatter(path)
+        slug = extract_slug_from_frontmatter(path, filepath)
         url_path = slug if slug else file_path_to_url(filepath)
 
         # Use full relative path as display name (without leading slash)
