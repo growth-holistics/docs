@@ -519,7 +519,7 @@ const sidebars = {
             {
               type: "doc",
               id: "docs/dashboards/index",
-              label: "Canvas Dashboards",
+              label: "Canvas Dashboard",
             },
             "docs/dashboards/tabs",
             // TODO: Revisit
@@ -646,6 +646,7 @@ const sidebars = {
               label: "Guides",
               items: [
                 "docs/canvas-dashboard/guides/embed-external-content",
+                "docs/canvas-dashboard/guides/use-external-theme-builder",
                 "docs/canvas-dashboard/build-similar-dashboards",
                 "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
               ],
