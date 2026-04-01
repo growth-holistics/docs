@@ -1,6 +1,6 @@
 ---
-title: "Embed Events"
-sidebar_label: "Embed Events"
+title: "Bidirectional Messaging Between Host Application & Embedded Iframe"
+sidebar_label: "App & Embed Communication"
 description: "Use JavaScript events to enable two-way communication between your application and embedded Holistics dashboards"
 ---
 
