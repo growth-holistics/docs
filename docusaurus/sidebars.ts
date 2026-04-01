@@ -782,6 +782,7 @@ const sidebars = {
             "docs/ai/context/best-practices",
           ],
         },
+        "docs/ai/skills",
         {
           type: "category",
           collapsible: true,
