@@ -6,9 +6,9 @@ date: 2026-04-01
 tags: [enhancement]
 ---
 
-We've redesigned the **Explore settings panel** with an improved visual hierarchy, making it easier to configure your visualizations.
-
 <img alt="Viz Setting Panel - Before and After" title="Viz Setting Panel - Before and After" src="https://media.holistics.io/7fde09d1-Viz-setting-panel---Before---After---Op2.png" />
+
+We've redesigned the **Explore settings panel** with an improved visual hierarchy, making it easier to configure your visualizations.
 
 Previously, the settings panel used older styling that made it harder to scan and find the options you needed. Now you get clearer spacing, better typography, and enhanced contrast - all aligned with the Holistics UI refresh from December 2025.
 
