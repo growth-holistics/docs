@@ -23,11 +23,11 @@ Communication flows in two directions between your application (the host) and th
 │         YOUR APPLICATION        │       │       HOLISTICS IFRAME          │
 │           (host app)            │       │     (embedded dashboard)        │
 │                                 │       │                                 │
-│  Send commands via              │  Host │  Receive & execute              │
-│  iframe.postMessage()     ──────┼──to───┼─> (navigate, update filter)     │
+│  Send commands via              │ host  │   Receive & execute             │
+│  iframe.postMessage()     ──────┼──to───┼─> (e.g,navigate, update filter) │
 │                                 │ iframe│                                 │
 │                                 │       │                                 │
-│  Listen for events via          │iframe │  Emit status & data via         │
+│  Listen for events via          │iframe │   Emit status & data via        │
 │  window.addEventListener  <─────┼──to───┼── parent.postMessage()          │
 │                                 │ host  │                                 │
 └─────────────────────────────────┘       └─────────────────────────────────┘
