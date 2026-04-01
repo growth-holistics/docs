@@ -60,6 +60,8 @@ The embedded dashboard emits these events to notify your app:
 
 | Event | Description |
 |---|---|
+| `embed_loaded` | Fires when the embed is ready; provide information about available dashboards and datasets in the embed portal |
+| `dashboard_loaded` | Fires when a dashboard finishes loading; provide information about dashboard height and width so your app can adjust the iframe size (useful for preventing double scrollbars) |
 | `object_changed` | Confirms navigation succeeded; echoes back `requestId` so the host can track which action completed |
 | `filter_changed` | Notifies the host when a user changes a filter inside the embedded dashboard |
 | `embed_error` | Reports errors back to the host (e.g., invalid object name, permission denied, token expired) |
