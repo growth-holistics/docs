@@ -18,7 +18,7 @@ There are four user roles in Holistics:
 
 For more information on the difference between these roles, [please click here](#role-permissions-matrix).
 
-## Role Permissions Matrix
+## Role permissions matrix
 
 All permissions of each role are listed below to help you decide which role to assign.
 
@@ -317,7 +317,7 @@ All permissions of each role are listed below to help you decide which role to a
 </ReactTooltip>
 
 
-## Edit User Role
+## Edit user role
 
 To edit a user's role, from **User Management Dashboard**:
 
