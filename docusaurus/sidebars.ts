@@ -633,6 +633,7 @@ const sidebars = {
               label: "Custom Styling",
               items: [
                 "docs/dashboards/themes/index",
+                "docs/canvas-dashboard/guides/use-external-theme-builder",
                 "docs/dashboards/themes/use-custom-fonts",
                 "docs/dashboards/themes/custom-css",
               ],
@@ -646,7 +647,6 @@ const sidebars = {
               label: "Guides",
               items: [
                 "docs/canvas-dashboard/guides/embed-external-content",
-                "docs/canvas-dashboard/guides/use-external-theme-builder",
                 "docs/canvas-dashboard/build-similar-dashboards",
                 "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
               ],
