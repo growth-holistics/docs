@@ -143,8 +143,9 @@ def clean_pr_body(body: str) -> str:
 
 
 def build_new_body(clean_body: str, preview_links: str, base_url: str) -> str:
-    """Build new PR body with preview section prepended."""
-    preview_section = f"""<!-- PREVIEW_LINKS_START -->
+    """Build new PR body with preview section appended at the end."""
+    preview_section = f"""
+<!-- PREVIEW_LINKS_START -->
 ## Preview links
 
 {base_url}
@@ -152,10 +153,8 @@ def build_new_body(clean_body: str, preview_links: str, base_url: str) -> str:
 {preview_links}
 
 *This section is updated automatically upon new commits. Above links expire after PR is merged.*
-<!-- PREVIEW_LINKS_END -->
-
-"""
-    return preview_section + clean_body
+<!-- PREVIEW_LINKS_END -->"""
+    return clean_body + preview_section
 
 
 def main():
