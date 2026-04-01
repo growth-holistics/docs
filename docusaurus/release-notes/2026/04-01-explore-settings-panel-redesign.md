@@ -6,7 +6,7 @@ date: 2026-04-01
 tags: [enhancement]
 ---
 
-**Explore settings panel** has been redesigned with improved visual hierarchy, making it easier to configure your visualizations.
+We've redesigned the **Explore settings panel** with an improved visual hierarchy, making it easier to configure your visualizations.
 
 <img alt="Viz Setting Panel - Before and After" title="Viz Setting Panel - Before and After" src="https://media.holistics.io/7fde09d1-Viz-setting-panel---Before---After---Op2.png" />
 
