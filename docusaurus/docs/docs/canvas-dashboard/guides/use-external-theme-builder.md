@@ -1,5 +1,5 @@
 ---
-title: "Build Themes with Theme Builder Sandbox"
+title: "Build themes with Theme Builder Sandbox"
 description: "Build dashboard themes with Theme Builder Sandbox and apply them in Holistics"
 sidebar_label: Build Themes with Theme Builder Sandbox
 slug: "/docs/canvas-dashboard/guides/use-external-theme-builder"
