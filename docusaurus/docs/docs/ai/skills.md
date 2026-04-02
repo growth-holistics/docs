@@ -10,7 +10,7 @@ AI Skills is coming soon. Reach out to us via support@holistics.io if you're int
 
 ## Overview
 
-If you've used Claude's custom skills, you'll get the idea. **AI Skills** brings the same concept to Holistics AI: instead of cramming everything into a single `context.aml` file, Analysts can define multiple skill definitions right in AML, each scoped to specific teams with its own instructions, data references, and access controls.
+If you've used custom skills in AI assistants (like Claude, ChatGPT, or Copilot), you'll get the idea. **AI Skills** brings the same concept to Holistics AI: instead of cramming everything into a single `context.aml` file, Analysts can define multiple skill definitions right in AML, each scoped to specific teams with its own instructions, data references, and access controls.
 
 ## Key capabilities
 
