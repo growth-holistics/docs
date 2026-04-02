@@ -1,12 +1,14 @@
 ---
 slug: customize-ask-ai-embedded
-title: "🎨 Customize Ask AI Experience in Embedded Analytics"
-description: "Brand your Ask AI welcome page with custom logos, headlines, assistant names, and prompt placeholders in embedded portals."
+title: "🎨 Customize Ask AI Interface in Embedded Analytics"
+description: "Turn Ask AI into a seamless part of your product with full branding control over logos, messages, and naming"
 date: 2026-04-02
-tags: [new-feature]
+tags: [upcoming]
 ---
 
-**Customize Ask AI Experience** lets Ask AI be a native part of your product. Define customizations directly in your embed portal code - no UI configuration needed.
+![Customize Ask AI Welcome Page in Embedded Analytics](https://media.holistics.io/d07b81fc-embed-ask-ai-customization.jpg)
+
+**Customize Ask AI Experience** lets Ask AI be a native part of your product. 
 
 Previously, every embedded portal showed the same default Holistics Ask AI welcome page. Now you can customize:
 
