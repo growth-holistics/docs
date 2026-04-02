@@ -1,12 +1,12 @@
 ---
-title: "Build Themes with external Theme Builder"
-description: "Build dashboard themes with external Theme Builder and apply them in Holistics"
-sidebar_label: Build Themes with external Theme Builder
+title: "Build themes with Theme Builder Sandbox"
+description: "Build dashboard themes with Theme Builder Sandbox and apply them in Holistics"
+sidebar_label: Build Themes with Theme Builder Sandbox
 slug: "/docs/canvas-dashboard/guides/use-external-theme-builder"
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 ---
 
-Building [dashboard themes](/docs/dashboards/themes) in AML code is often a "blind" process without a native live preview. To simplify this, use our **[external Theme Builder](https://holistics.h-theme-builder.pages.dev/theme-builder)** - an interactive sandbox to design and preview your themes in real-time, then simply copy the generated AML code back into Holistics. 
+Building [dashboard themes](/docs/dashboards/themes) in AML code is often a "blind" process without a native live preview. To simplify this, use our **[Theme Builder Sandbox](https://theme-builder.holistics.io/theme-builder)** - an interactive sandbox to design and preview your themes in real-time, then simply copy the generated AML code back into Holistics. 
 
 Think of it as your design sandbox while we validate the concept before bringing it fully into the app.
 
@@ -22,7 +22,7 @@ You will get the most out of this guide if you are familiar with:
 
 ## Step 1: Open Theme Builder and choose a starting point
 
-Open [Holistics Theme Builder](https://holistics.h-theme-builder.pages.dev/theme-builder) (no login required).
+Open [Holistics Theme Builder Sandbox](https://theme-builder.holistics.io/theme-builder) (no login required).
 
 You can start in one of three ways:
 
@@ -44,10 +44,6 @@ Example prompts:
 You can also provide your company website so AI can align with your brand.
 
 ![theme-builder-guide-5.png](https://media.holistics.io/bb02568f-theme-builder-guide-5.png)
-
-:::info
-You can't use AI generation if the AI usage has run out.
-:::
 
 ### Option C: Start from scratch
 
