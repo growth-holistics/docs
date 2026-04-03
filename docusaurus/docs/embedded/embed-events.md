@@ -4,6 +4,10 @@ sidebar_label: "App & Embed Communication"
 description: "Use JavaScript events to enable two-way communication between your application and embedded Holistics dashboards"
 ---
 
+:::info Upcoming Feature
+This feature is under development and will be coming soon!
+:::
+
 ## Introduction
 
 When you embed a Holistics dashboard, it lives inside an iframe -- a separate browsing context from your application. By default, these two worlds can't talk to each other.
