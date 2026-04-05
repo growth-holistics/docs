@@ -1,56 +1,45 @@
 ---
-title: "Holistics AI"
-sidebar_label: "Introduction"
+title: "What is Holistics AI"
+sidebar_label: "What is Holistics AI"
 description: "Your thought partner for self-service analytics"
 slug: "/docs/ai"
 image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
 ---
 
-:::info Early Access
-Holistics AI is now in Beta! [Request access](https://www.jotform.com/230511857392457?betaFeature=Holistics%20AI) to be among the first to try it.
-
-Disclaimer: Holistics AI is only available in Holistics 4.0. See [Migrating to 4.0](/as-code/3.0-to-4.0-migration).
+:::info
+Don't see AI in your workspace? [Request access](https://www.jotform.com/230511857392457?betaFeature=Holistics%20AI) to get it enabled.
 :::
 
-## Overview
+Holistics AI helps you work with data faster using natural language. You can ask questions, explore and visualize data, understand charts and dashboards, and build analytics assets — all through conversation. It works in both **Reporting** and **Development** environments.
 
-Holistics AI is your thought partner for self-service analytics. Instead of writing code, dragging and dropping fields, or waiting for an analyst, you can simply chat with your data using natural language to explore insights and build visualizations.
+Because Holistics AI is built on top of your organization's [semantic layer](/docs/ai/architecture), results stay accurate, consistent, and aligned with your business definitions.
 
-Built on top of our [architecture](/docs/ai/architecture), which includes a governed semantic layer and composable query language, Holistics AI is designed to help teams explore data through conversation while staying grounded in trusted, curated datasets.
+<VideoPlayer src="https://cdn.holistics.io/product/ai-explore-data-20260401-857.mp4" autoPlay={false} />
 
-<VideoPlayer src="https://media.holistics.io/842a620d-holistics-ai-sneak-peak.mp4" />
+## What you can do
 
-## Core capabilities
+Holistics AI supports a wide range of capabilities across both environments — from exploring data and summarizing dashboards to building datasets and generating descriptions. See the full list in [What you can do with Holistics AI](/docs/ai/capabilities).
 
-Holistics AI allows you to:
+## How AI stays reliable
 
-- [Ask AI in natural language](/docs/ai/ask-ai) - Type your question and receive a table or visualization. Get insights. Inspect how results are formed. Go deeper with guided analysis.
-- [Streamline development workflow](/docs/ai/streamline-workflow) - Automate repetitive tasks like drafting commit messages or PR descriptions.
-- [Run AI queries](/docs/ai/run-ai-queries) - Use AI functions to analyze and enhance your data directly in your data warehouse.
+AI answers are grounded in your semantic layer, not raw database tables. Every query goes through the same permission controls as normal Holistics usage. Learn more in [Why Holistics AI is reliable](/docs/ai/architecture).
 
-You can also use [MCP Server](/docs/ai/mcp-server) to connect Holistics AI with your own AI Agents (e.g., Claude Desktop, Cursor, Slack bot).
+## Context and customization
+
+The quality of AI answers depends on context. You can improve results by enriching your [semantic and reporting layers](/docs/ai/context/semantic-and-reporting-layers), defining [custom context](/docs/ai/context/custom-context) for your organization, or adding [conversation context](/docs/ai/context/conversation-context) on the fly. See [What AI uses for context](/docs/ai/context/overview) for an overview.
 
 ## Data security
 
-Holistics uses OpenAI. Alternatively, you can set up your own key for better control. Refer to our [Data Policy](/docs/ai/data-policy) to learn more about how your data is handled in our AI features.
+Your data is protected by design. Holistics AI uses OpenAI with Zero Data Retention enabled, no data sharing, and no API call logging. All queries go through your existing permission controls. You can also [bring your own LLM](/docs/ai/bring-your-own-llm) for full control. See [Data access & policy](/docs/ai/data-access-and-policy) for details.
 
+## Setup
 
-## Getting started
+Admins can enable AI, control user access, configure data sharing, and connect custom LLM providers from [AI Settings](/docs/ai/ai-settings).
 
-Holistics AI is currently in Beta. If you're interested in trying it out:
+## Extensibility
 
-1. Please fill out this [form](https://www.jotform.com/230511857392457?betaFeature=Holistics%20AI). We'll contact you when access becomes available
-2. Request your Admin to enable Holistics AI features in workspace settings
+Connect Holistics AI to your own tools using the [MCP Server](/docs/ai/mcp-server), or use [AI functions directly in your data warehouse](/docs/ai/run-ai-functions).
 
-Please note that Holistics AI is only available in Holistics 4.0. See [Migrating to 4.0](/as-code/3.0-to-4.0-migration).
+## Roadmap
 
-
-## Improving AI results
-
-To improve AI results and customize AI experience, you can:
-- Learn [what AI uses for context](/docs/ai/context/context-sources) and document them clearly by following these [best practices](/docs/ai/context/best-practices)
-- Add [organization-level contex](/docs/ai/context/organization-level) such as business background for more relevant answers
-
-## Feature roadmap
-
-Our AI features are undergoing rapid development. See what's coming next in our [roadmap](/docs/ai/feature-roadmap).
+See what's coming next in our [roadmap](/docs/ai/roadmap).

@@ -16,7 +16,7 @@ Here is a demo where Claude Desktop uses Holistics MCP to build a business repor
 It enables you to combine and leverage:
 * **Holistics** resources and features
   * Data analytics resources: datasets, dashboards, etc.
-  * Holistics features: [Explore Data AI](/docs/ai/ask-ai), create dashboards, export data, etc.
+  * Holistics features: [Explore Data AI](/docs/ai/capabilities), create dashboards, export data, etc.
 * **Your own AI agent tool** (e.g. Claude Desktop, Cursor, Slack bot) with:
     * Its reasoning and research capabilities
     * Other "tools" that you provided to it

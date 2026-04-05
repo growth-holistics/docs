@@ -1588,3 +1588,29 @@ redirects:
     dst: /embedded/self-serve-exploration
   - src: /embedded/self-serve-dashboards
     dst: /embedded/user-built-dashboards
+
+  # Apr 2026: AI docs restructure - rename files
+  - src: /docs/ai/ask-ai
+    dst: /docs/ai/capabilities
+  - src: /docs/ai/context/context-sources
+    dst: /docs/ai/context/overview
+  - src: /docs/ai/context/best-practices
+    dst: /docs/ai/context/semantic-and-reporting-layers
+  - src: /docs/ai/context/organization-level
+    dst: /docs/ai/context/custom-context
+  - src: /docs/ai/context/add-context-to-conversation
+    dst: /docs/ai/context/conversation-context
+  - src: /docs/ai/data-policy
+    dst: /docs/ai/data-access-and-policy
+  - src: /docs/ai/custom-ai-providers
+    dst: /docs/ai/bring-your-own-llm
+  - src: /docs/ai/run-ai-queries
+    dst: /docs/ai/run-ai-functions
+  - src: /docs/ai/feature-roadmap
+    dst: /docs/ai/roadmap
+
+  # Apr 2026: AI docs restructure - remove unused pages
+  - src: /docs/ai/faq
+    dst: /docs/ai
+  - src: /docs/ai/streamline-workflow
+    dst: /docs/ai
