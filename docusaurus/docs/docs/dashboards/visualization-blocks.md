@@ -17,7 +17,7 @@ You have three ways to create visualization blocks:
 
 **[Save from Dataset exploration](/docs/data-exploration)**: Explore your dataset first, build your chart, then save it to a dashboard. 
 
-**[Save from AI conversation](/docs/ai/ask-ai)**: Ask questions about your data using the AI chat, generate visualizations, then save them to your dashboard. 
+**[Save from AI conversation](/docs/ai/capabilities)**: Ask questions about your data using the AI chat, generate visualizations, then save them to your dashboard. 
 
 ## Using Visualization Blocks
 

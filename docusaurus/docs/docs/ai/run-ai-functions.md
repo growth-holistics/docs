@@ -1,7 +1,7 @@
 ---
-title: "Run AI Queries in Your Data Warehouse"
-sidebar_label: "Run AI Queries"
-description: "Use AI functions to analyze and enhance your data directly within queries"
+title: "Run AI Functions in Your Data Warehouse"
+sidebar_label: "Run AI Functions in Your Data Warehouse"
+description: "Use AI functions supported by your data warehouse to analyze and enhance your data directly within queries"
 image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
 ---
 
@@ -327,7 +327,7 @@ Model intelligent_tickets {
 ```
 
 ## Using AI to generate AI queries
-Holistics' [Explore Data](/docs/ai/ask-ai) AI is also capable of leveraging Data Warehouse AI functions!
+Holistics' [Explore Data](/docs/ai/capabilities) AI is also capable of leveraging Data Warehouse AI functions!
 
 ### Example 1
 

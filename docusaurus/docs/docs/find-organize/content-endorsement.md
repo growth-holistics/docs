@@ -13,7 +13,7 @@ toc_max_heading_level: 3
 
 ## High-level mechanism
 
-Once a tag is marked as endorsed, all objects associated with that tag will have a ✅ icon next to it. Endorsed items are prioritized over normal items in Reporting Search and in [Holistics AI answers](/docs/ai/context/best-practices#use-tags-to-flag-trusted-data), given the same keywords.
+Once a tag is marked as endorsed, all objects associated with that tag will have a ✅ icon next to it. Endorsed items are prioritized over normal items in Reporting Search and in [Holistics AI answers](/docs/ai/context/semantic-and-reporting-layers#use-tags-to-signal-trust), given the same keywords.
 
 <img src="https://media.holistics.io/9dd8c586-docs-content-endorsement-indicator.png" alt = "Endorsement indicator" />
 

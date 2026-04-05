@@ -72,7 +72,7 @@ Control which data each user can see by passing attributes that filter queries a
 
 | Parameter | Type | Description | Required |
 |-----------|------|-------------|----------|
-| `user_attributes` | object | Key-value pairs to control data access via [row-level permissions](/embedded/embed-portal/permission-settings). Values must be arrays (e.g., `region: ['US']`). <br/>Also serves as [Ask AI context](/docs/ai/context/organization-level) for [Embeddable Ask AI](/embedded/ask-ai). | If using row-level permissions or Ask AI |
+| `user_attributes` | object | Key-value pairs to control data access via [row-level permissions](/embedded/embed-portal/permission-settings). Values must be arrays (e.g., `region: ['US']`). <br/>Also serves as [Ask AI context](/docs/ai/context/custom-context) for [Embeddable Ask AI](/embedded/ask-ai). | If using row-level permissions or Ask AI |
 
 **Example:**
 
