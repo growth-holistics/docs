@@ -9,8 +9,17 @@ from pathlib import Path
 from typing import Optional, Tuple, List
 
 
-def extract_slug_from_frontmatter(file_path: Path) -> Optional[str]:
-    """Extract slug from YAML frontmatter if present."""
+def extract_frontmatter(file_path: Path, original_path: str) -> Tuple[Optional[str], Optional[str]]:
+    """Extract slug and title from YAML frontmatter if present.
+
+    For release notes, slugs in frontmatter are relative to /release-notes/,
+    so we need to prepend the base path.
+
+    Returns:
+        Tuple of (slug, title), either may be None if not found.
+    """
+    slug = None
+    title = None
     try:
         content = file_path.read_text()
         # Match YAML frontmatter between --- markers
@@ -22,10 +31,19 @@ def extract_slug_from_frontmatter(file_path: Path) -> Optional[str]:
             if slug_match:
                 slug = slug_match.group(1).strip()
                 # Ensure slug starts with /
-                return slug if slug.startswith('/') else f'/{slug}'
+                if not slug.startswith('/'):
+                    slug = f'/{slug}'
+                # For release notes, slugs are relative to /release-notes/
+                # Prepend base path if not already absolute
+                if 'release-notes/' in original_path and not slug.startswith('/release-notes'):
+                    slug = f'/release-notes{slug}'
+            # Extract title field
+            title_match = re.search(r'^title:\s*["\']?([^"\'\n]+)["\']?', frontmatter, re.MULTILINE)
+            if title_match:
+                title = title_match.group(1).strip()
     except Exception as e:
         print(f"Warning: Failed to read frontmatter from {file_path}: {e}", file=sys.stderr)
-    return None
+    return slug, title
 
 
 def file_path_to_url(file_path: str) -> str:
@@ -87,8 +105,8 @@ def generate_preview_links(base_url: str, numstat_lines: List[str], limit: int =
         if not path.exists():
             continue
 
-        # Try to extract slug from frontmatter
-        slug = extract_slug_from_frontmatter(path)
+        # Extract slug and title from frontmatter
+        slug, title = extract_frontmatter(path, filepath)
         url_path = slug if slug else file_path_to_url(filepath)
 
         # Use full relative path as display name (without leading slash)
@@ -96,17 +114,20 @@ def generate_preview_links(base_url: str, numstat_lines: List[str], limit: int =
         full_url = f'{base_url}{url_path}'
 
         total_changes = added + removed
-        files_with_stats.append((display_name, full_url, added, removed, total_changes))
+        files_with_stats.append((display_name, full_url, title, added, removed, total_changes))
 
     # Sort by total changes (descending), then limit
-    files_with_stats.sort(key=lambda x: x[4], reverse=True)
+    files_with_stats.sort(key=lambda x: x[5], reverse=True)
     files_with_stats = files_with_stats[:limit]
 
     # Generate links with stats
     links = []
-    for display_name, full_url, added, removed, _ in files_with_stats:
+    for display_name, full_url, title, added, removed, _ in files_with_stats:
         stats = f'(+{added}, -{removed})'
-        links.append(f'- [{display_name}]({full_url}) {stats}')
+        if title:
+            links.append(f'- [{display_name}]({full_url}) — **{title}** {stats}')
+        else:
+            links.append(f'- [{display_name}]({full_url}) {stats}')
 
     return '\n'.join(links)
 
@@ -121,13 +142,17 @@ def clean_pr_body(body: str) -> str:
     ).rstrip()
 
 
-def build_new_body(clean_body: str, preview_links: str) -> str:
-    """Build new PR body with preview links appended."""
+def build_new_body(clean_body: str, preview_links: str, base_url: str) -> str:
+    """Build new PR body with preview section appended at the end."""
     preview_section = f"""
 <!-- PREVIEW_LINKS_START -->
-## Preview Links
+## Preview links
+
+{base_url}
 
 {preview_links}
+
+*This section is updated automatically upon new commits. Above links expire after PR is merged.*
 <!-- PREVIEW_LINKS_END -->"""
     return clean_body + preview_section
 
@@ -168,9 +193,9 @@ def main():
     if args.output == 'links':
         print(links)
     else:
-        # Output full body with links appended
+        # Output full body with links prepended
         clean_body = clean_pr_body(pr_body)
-        new_body = build_new_body(clean_body, links)
+        new_body = build_new_body(clean_body, links, base_url)
         print(new_body)
 
 
