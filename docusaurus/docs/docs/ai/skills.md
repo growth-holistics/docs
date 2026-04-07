@@ -26,8 +26,8 @@ Skills are defined as an AML type in the data model:
 
 ```aml
 Skill finance_analysis {
-  label: 'Finance Analysis'
-  disabled: H.current_user.team != 'Finance'
+  label: "Finance Analysis"
+  disabled: H.current_user.team != "Finance"
   description: @md Specialized AI skill for finance team queries;;
   content: @md Use ${finance_metrics} for all queries;;
 }
