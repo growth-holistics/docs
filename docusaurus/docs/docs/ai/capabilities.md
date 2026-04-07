@@ -5,16 +5,16 @@ description: "Explore data, build dashboards, generate descriptions, and more wi
 image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
 ---
 
-export const Reporting = () => <span class="badge--env-reporting">Reporting Ask AI</span>;
-export const Development = () => <span class="badge--env-development">Development Copilot</span>;
+export const ReportingAskAI = () => <span class="badge--env-reporting">Reporting Ask AI</span>;
+export const DevelopmentCopilot = () => <span class="badge--env-development">Development Copilot</span>;
 
 Holistics AI helps you work with data faster using natural language. You can ask questions, explore and visualize data, understand charts and dashboards, and build analytics assets. Because it works on your organization’s semantic layer, results are more accurate, consistent, and aligned with your business definitions.
 
-Most core capabilities are available in both <Reporting /> and <Development />. Some capabilities are only available in <Development />, where AI can edit assets in the semantic layer.
+Most core capabilities are available in both <ReportingAskAI /> and <DevelopmentCopilot />. Some capabilities are only available in <DevelopmentCopilot />, where AI can edit assets in the semantic layer.
 
 ## Explore data
 
-<Reporting /> <Development />
+<ReportingAskAI /> <DevelopmentCopilot />
 
 Ask questions in natural language to query and analyze your data, including complex calculations, comparisons, and analytical reasoning.
 
@@ -24,7 +24,7 @@ Holistics AI can both search through existing curated dashboards and generate ne
 
 ## Visualize data
 
-<Reporting /> <Development />
+<ReportingAskAI /> <DevelopmentCopilot />
 
 Create and refine charts using natural language. For example, you can ask AI to "use a line chart," "update the number format," or "change the color to green."
 
@@ -32,7 +32,7 @@ Create and refine charts using natural language. For example, you can ask AI to 
 
 ## Summarize dashboards
 
-<Reporting /> <Development />
+<ReportingAskAI /> <DevelopmentCopilot />
 
 Get a high-level summary of a dashboard, including important trends, changes, and notable insights across multiple charts.
 
@@ -40,7 +40,7 @@ Get a high-level summary of a dashboard, including important trends, changes, an
 
 ## Get explanations or insights
 
-<Reporting /> <Development />
+<ReportingAskAI /> <DevelopmentCopilot />
 
 Understand what a chart shows, or identify trends and key takeaways from a chart, to quickly understand what's happening in the data. 
 
@@ -49,7 +49,7 @@ Understand what a chart shows, or identify trends and key takeaways from a chart
 
 ## Build datasets
 
-<Development />
+<DevelopmentCopilot />
 
 Create and modify datasets using natural language, including auto-suggesting relationships, defining metrics, dimensions, and configurations such as drill-down and underlying data.
 
@@ -58,7 +58,7 @@ Create and modify datasets using natural language, including auto-suggesting rel
 
 ## Build dashboards
 
-<Development />
+<DevelopmentCopilot />
 
 Generate dashboards by creating multiple visualizations, filters, and controls, and arranging them into a cohesive layout.
 
@@ -66,7 +66,7 @@ Generate dashboards by creating multiple visualizations, filters, and controls, 
 
 ## Generate object descriptions
 
-<Development />
+<DevelopmentCopilot />
 
 Automatically generate descriptions for data model fields, dataset and tags using existing names, labels, and logic.
 
@@ -75,7 +75,7 @@ Automatically generate descriptions for data model fields, dataset and tags usin
 
 ## Generate commit and PR descriptions
 
-<Development />
+<DevelopmentCopilot />
 
 Automatically generate commit messages and pull request descriptions based on the current changes and your PR template.
 
@@ -84,7 +84,7 @@ Automatically generate commit messages and pull request descriptions based on th
 
 ## Get instructions
 
-<Reporting /> <Development />
+<ReportingAskAI /> <DevelopmentCopilot />
 
 Ask how-to questions and get step-by-step guidance based on Holistics documentation. For example, you can ask "How do I create a data alert?" or "How do I drill down?"
 
