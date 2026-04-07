@@ -1487,7 +1487,7 @@ nav.navbar {
 
 /* AI Environment Badges */
 .badge--env-reporting {
-  background-color: var(--color-green-100);
+  background-color: var(--color-green-50);
   color: var(--color-green-800);
   border: 1px solid var(--color-green-200);
   border-radius: 999px;
@@ -1499,9 +1499,9 @@ nav.navbar {
 }
 
 .badge--env-development {
-  background-color: var(--color-orange-100);
-  color: var(--color-orange-800);
-  border: 1px solid var(--color-orange-200);
+  background-color: var(--color-blue-50);
+  color: var(--color-blue-800);
+  border: 1px solid var(--color-blue-200);
   border-radius: 999px;
   padding: 2px 12px;
   font-size: 0.85rem;
