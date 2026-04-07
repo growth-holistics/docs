@@ -10,7 +10,7 @@ export const DevelopmentCopilot = () => <span class="badge--env-development">Dev
 
 Holistics AI helps you work with data faster using natural language. You can ask questions, explore and visualize data, understand charts and dashboards, and build analytics assets. Because it works on your organization’s semantic layer, results are more accurate, consistent, and aligned with your business definitions.
 
-Most core capabilities are available in both <ReportingAskAI /> and <DevelopmentCopilot />. Some capabilities are only available in Development Copilot, where AI can edit assets in the semantic layer.
+Most core capabilities are available in both <ReportingAskAI /> and <DevelopmentCopilot />. Some capabilities are only available in <DevelopmentCopilot />, where AI can edit assets in the semantic layer.
 
 ## Explore data
 
