@@ -5,12 +5,13 @@ description: "Explore data, build dashboards, generate descriptions, and more wi
 image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
 ---
 
-export const Reporting = () => <span class="badge--env-reporting">Reporting</span>;
-export const Development = () => <span class="badge--env-development">Development</span>;
+export const Reporting = () => <span class="badge--env-reporting">Reporting Ask AI</span>;
+export const Development = () => <span class="badge--env-development">Development Copilot</span>;
 
 Holistics AI helps you work with data faster using natural language. You can ask questions, explore and visualize data, understand charts and dashboards, and build analytics assets. Because it works on your organization’s semantic layer, results are more accurate, consistent, and aligned with your business definitions.
 
-Most core capabilities are available in both <Reporting /> and <Development />. Some capabilities are only available in Development, where AI can edit assets in the semantic layer.
+Most core capabilities are available in both <Reporting /> and <Development />. Some capabilities are only available in Development Copilot, where AI can edit assets in the semantic layer.
+
 ## Explore data
 
 <Reporting /> <Development />
