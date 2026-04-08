@@ -14,15 +14,15 @@ menu </span> Menu -> Settings.
 <img alt="" title="" src="https://cdn.holistics.io/docs/settings.png" width="1892" height="602" />
 
 
-## General Settings
+## General settings
 
 <img alt="General Settings page in Holistics Administration" title="" src="https://media.holistics.io/869ca04b-general-settings.png"/>
 
 
-### Organization Timezone
+### Organization timezone
 Check out [Timezone](/docs/datetimes/timezones) for more information.
 
-### Week Start Day
+### Week start day
 Check out [Week Start Day](/docs/datetimes/week-start-day) for more information.
 
 ### Enable using Gravatar
@@ -30,21 +30,21 @@ By default, Holistics displays users' initials as avatars. When enabled, users c
 
 Learn more in [Personalize your Information](/docs/account-setting#personalize-your-information).
 
-### Show Metadata
+### Show metadata
 This setting controls whether users can view [dataset and dashboard metadata](/docs/interactions/interact-with-canvas-dashboard#dashboard-metadata) in Reporting. 
 Admins may want to disable this option for security reasons, especially when using Holistics account for multiple clients. 
 
-### Special Delights
+### Special delights
 When enabled, Holistics displays special animations and celebrations during special events like Christmas, New Year, and other holidays. This adds a festive touch to your workspace.
 
 Disable this option if you prefer a consistent interface year-round.
 
-### Friendly Loading Message
+### Friendly loading message
 By default, Holistics displays friendly loading messages when a dashboard or report is being loaded. Disable it if you prefer a more minimalistic interface.
 
 <img alt="Example of a friendly loading message in Holistics" title="" src="https://cdn.holistics.io/docs/readme/2ef80d2-funnyLoading.gif" width="1364" height="768" />
 
-## Data Delivery Settings
+## Data delivery settings
 
 <img alt="Data Delivery Settings in Holistics Administration" title="" src="https://media.holistics.io/0f9d0161-data-delivery-settings.png"/>
 
@@ -53,7 +53,7 @@ This setting allows you to:
 - **Configure who receives failure notifications when data delivery fails**. Learn more in [Global Failure Recipients List](/docs/delivery/notify-failed-deliveries#global).
 
 ## Colors 
-### Chart Color Palettes
+### Chart color palettes
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/color-settings.png" width="2392" height="770" />
 
@@ -61,9 +61,9 @@ Please refer to [Color Palettes](/docs/charts/themes-and-colors#color-palettes) 
 
 
 
-## Chart Visualization Settings
+## Chart visualization settings
 
-### Set Limit on Visualization Records
+### Set limit on visualization records
 
 This setting allows you to set a cap on maximum records to be rendered into visualizations. This prevents users' browsers from crashing due to fetching too many records. 
 
@@ -72,7 +72,7 @@ By default, the limit is 5000 records.
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/c4f5956-Screenshot_2.png" width="527" height="167" />
 
 
-## Cache Settings
+## Cache settings
 
 :::caution
 **Bust Cache** is a legacy feature. It is available for **Holistics 2.0** tenants only.
@@ -83,22 +83,22 @@ By default, the limit is 5000 records.
 
 In this setting, users could bust all cache stored (in reports, filters) by clicking **Bust Cache**. This will help them quickly get updated data without having to manually refresh each and every cache of all the reports, filters, etc. -->
 
-### Default Cache Duration Settings
+### Default cache duration settings
 
 You can set a default cache duration for your reports and dashboards. There are a range of pre-defined values to choose from. You can also define your custom values.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/cache-settings.png" width="2252" height="768" />
 
-## Persistence Settings
+## Persistence settings
 * [Pre-Aggregate Persistence TTL](/docs/aggregate-awareness/persistence#cleanup-for-persisted-tables)
 
-## Job Queuing Settings
+## Job queuing settings
 In the **Job Queuing** section, you can find these Job Control settings:
 * [Unused Job Timeout](/docs/jobs/job-controls#automatically-cancel-unused-jobs)
 * [Report Jobs Per User Limit](/docs/jobs/job-controls#limit-number-of-report-jobs-run-per-user)
 
 
-## Maintenance Mode
+## Maintenance mode
 
 Maintenance Mode is useful when you need to temporarily block non-admin members from accessing your Holistics workspace. 
 
@@ -116,24 +116,24 @@ Non-admin members will see a maintenance notice upon logging in.
 
 
 
-## Security Settings
+## Security settings
 
 <img alt="Security Settings" title="" src="https://cdn.holistics.io/product/settings-security-settings-20241210-474.png" width="861" height="393" />
 
-### Login Mechanism 
+### Login mechanism 
 
 You can choose to allow password-based login and/ or (just) Google login by selecting the corresponding option.
 
-### Allow Support Impersonation
+### Allow support impersonation
 
 Check the tickbox to enable Support Impersonation for Holistics agents. To learn more about this feature, please refer to [Support Impersonation doc](customer-support/support-impersonation).
 
-### Enforce Two-factor Authentication (2FA)
+### Enforce two-factor authentication (2FA)
 
 Admins can enforce 2FA for password-based authentication across the entire organization by requiring all users to set it up. Learn more in the [Two-factor Authentication Enforcement doc](/docs/two-factor-authentication#enforcement).
 
 
-## Single Sign On 
+## Single sign-on 
 
 This setting is only available in our Professional plan.
 
@@ -142,7 +142,7 @@ This setting is only available in our Professional plan.
 Toggle this option on to enable Single Sign On for your team. 
 
 
-## IP Whitelisting
+## IP whitelisting
 
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/f319f18-Screenshot_6.png" width="995" height="523" />

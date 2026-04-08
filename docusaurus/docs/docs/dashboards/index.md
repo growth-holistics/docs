@@ -1,5 +1,5 @@
 ---
-title: "Canvas dashboard"
+title: "Canvas Dashboard"
 description: "Canvas dashboard is our latest dashboard version that helps you create your data story from interactive visualizations, leveraging software development best practices like defining your dashboard as code and using standard version control."
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 slug: "/docs/dashboards/"
@@ -33,9 +33,9 @@ Key features of Holistics canvas dashboards:
 Canvas dashboards combine two key concepts: **[Block](#block)**, and **[Layout](#layout)**.
 
 ### Block
-A canvas dashboard is composed of modular units called **analytics blocks**. Think of it like constructing a LEGO castle from individual bricks — each block serves a specific purpose and can be combined in countless ways. 
-  
-Holistics provides a wide range of blocks: 
+A canvas dashboard is composed of modular units called **analytics blocks**. Think of it like constructing a LEGO castle from individual bricks — each block serves a specific purpose and can be combined in countless ways.
+
+Holistics provides a wide range of blocks:
 - **[Text block](/docs/canvas-dashboard/text-block):** To incorporate context and information into your dashboards. They support Markdown, images, and embedded videos. 
   <img alt="reporting-intro-to-blocks-text-blocks" title="reporting-intro-to-blocks-text-blocks" src="https://cdn.holistics.io/product/reporting-intro-to-blocks-text-blocks-20241011-316.png" width="2000" height="1000" style={{ boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)' }} />
 

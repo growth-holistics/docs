@@ -25,6 +25,20 @@ Holistics also supports defining row-level permissions directly in your dataset 
 Learn more: [**Row-level Permission (As-code)**](/docs/access-control/row-level-permission-as-code)
 :::
 
+<span id="rlp-does-not-apply-to-users-with-full-data-source-access"></span>
+
+:::warning RLP does not apply to users with full data source access
+Row-level Permission rules are **not enforced** for:
+- **Admins**
+- **Analysts with data source access**
+
+These users can query raw data directly via the [SQL Editor](/docs/query-editor), so restricting their dashboard view would be inconsistent — they'd see filtered data in dashboards but full data in SQL Editor.
+
+RLP rules **are enforced** for: Explorers, Viewers, Analysts without data source access, and embedded users.
+
+To test your RLP setup, use a Viewer or Explorer account. See [User Types](/docs/user-types) for details.
+:::
+
 ## High-level Mechanism
 
 For Holistics to know what row-level access each user has, your users will need to have some distinct attributes associated with their accounts. We’ll then use these attributes as the basis for filtering. For that, Holistics introduces a concept called 'User Attributes'. You can define an attribute at the user level, and assign unique values for each user.
@@ -36,10 +50,8 @@ Now, whenever the user views a dashboard or explores a dataset, the permission r
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/row-level-permission/rlp-mechanism.png" width="762" height="437" />
 
-:::info 
-Please note that **Permission Rules**:
-- applies to: explorers, viewers, and analysts without data source access
-- does NOT apply to: admins and analysts with data source access
+:::caution
+**Permission Rules** do not apply to Admins or Analysts with data source access. See the [warning above](#rlp-does-not-apply-to-users-with-full-data-source-access) for details.
 :::
 
 ## Implementation
@@ -99,11 +111,6 @@ Map ``Country Code`` from Data Model **Countries** to User Attribute `country_ac
 
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/5ba9b5f-add-permission-rules.gif" width="1918" height="984" />
-
-:::info 
-Please note that **Permission Rules** can be only applied to explorers and business users**,** not admins, and analysts who have access to the dataset's data warehouse.
-:::
-
 
 ### 3. Making sure that it works as expected
 
@@ -179,6 +186,15 @@ Once that is set up, now every time the dataset is viewed, the data will be filt
 No, the Permission Rule is set up 1 time at the dataset level and will be applied to all models belonged that dataset. 
 
 After setting it correctly, all the reports created from the dataset that you have set up the permission will function as expected.
+
+### Why are my RLP rules not working?
+
+The most common cause is that you are testing with an **Admin** or **Analyst who has data source access**. RLP rules are not enforced for these roles because they can already query raw data via the SQL Editor.
+
+To verify:
+- Create or use a **Viewer** or **Explorer** account (e.g. `yourname+viewer@company.com`)
+- Assign the relevant user attribute values to that account
+- Go to **Organization Settings > View and Edit as** and switch to that account to test
 
 ### How do multiple permission rules apply to your dataset?
 

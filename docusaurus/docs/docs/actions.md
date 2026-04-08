@@ -16,7 +16,7 @@ import Admonition from '@theme/Admonition';
 
 ## Introduction
 
-When viewing Data Table reports, Holistics allows Report Builders to define specific actions that users can perform at the individual row level.
+Actions enable interactive workflows directly from your reports. When viewing Data Table reports, Holistics allows Report Builders to define specific actions that users can perform at the individual row level.
 
 ![Action Background](https://cdn.holistics.io/product/modeling-holistics-actions-background-20240826-201.png)
 

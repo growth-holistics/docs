@@ -324,7 +324,7 @@ metric revenue {
 
 **When using group(), always follow with select() or filter()**
 
-While aggregate functions can follow `group()` directly, this triggers a warning ([WARN-300](/as-code/reference/error-reference#err-300)) and is less readable. Always use `select()` or `filter()` after `group()` to maintain clear, grouped table structures.
+While aggregate functions can follow `group()` directly, this triggers a warning ([WARN-300](/as-code/reference/error-reference#ERR-300)) and is less readable. Always use `select()` or `filter()` after `group()` to maintain clear, grouped table structures.
 
 ```aml
 // ✅ Good - using select() after group()

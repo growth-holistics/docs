@@ -178,7 +178,7 @@ Note that the most restrictive configuration applies. In other words, for "Drill
 
 The breakdown groups you configure aren't just for end users—they also help Holistics AI provide smarter suggestions. When you define meaningful dimension groups, the AI uses this context to better understand your data model and deliver more relevant recommendations.
 
-Learn more about [Context for AI](/docs/ai/context/context-sources).
+Learn more about [Context for AI](/docs/ai/context/overview).
 
 ## Supported visualizations
 

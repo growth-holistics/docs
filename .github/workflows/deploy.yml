@@ -1,4 +1,4 @@
-name: Lint, Build, and Deploy Pipeline
+name: Build and Deploy
 
 on:
   push:
@@ -8,91 +8,30 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
-  check_http_string:
+  preflight:
     runs-on: blacksmith-2vcpu-ubuntu-2404
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      - name: Check HTTP string
-        run: bash ./docusaurus/script/check_http_string.sh
-
-  build:
-    runs-on: blacksmith-4vcpu-ubuntu-2404
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '24.3.0'
-
-      - name: Set Corepack home
-        run: echo "COREPACK_HOME=$HOME/.cache/corepack" >> $GITHUB_ENV
-
-      - name: Cache Corepack
-        uses: actions/cache@v4
-        with:
-          path: ${{ env.COREPACK_HOME }}
-          key: corepack-${{ runner.os }}-${{ hashFiles('docusaurus/package.json') }}
-          restore-keys: |
-            corepack-${{ runner.os }}-
-
-      - name: Enable Corepack
-        run: corepack enable
-
-      - name: Cache dependencies
-        uses: actions/cache@v4
-        with:
-          path: docusaurus/node_modules
-          key: yarn-docusaurus-${{ runner.os }}-${{ hashFiles('docusaurus/yarn.lock') }}
-          restore-keys: |
-            yarn-docusaurus-${{ runner.os }}-
-
-      - name: Install dependencies
-        run: yarn install --immutable
-        working-directory: ./docusaurus
-
-      - name: Generate API docs from spec
-        run: yarn api-docs:gen
-        working-directory: ./docusaurus
-
-      - name: Build docs
-        run: yarn build
-        working-directory: ./docusaurus
-
-  lint:
-    runs-on: blacksmith-2vcpu-ubuntu-2404
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: '3.12'
-
-      - name: Install yamllint
-        run: pip3 install yamllint~=1.25.0
-
-      - name: Check rewrite rules
-        run: yamllint ./docusaurus/redirects.yml
+      - name: Check redirects.yml
+        run: bash ./.github/scripts/check-redirects.sh
 
   build_and_publish_docker:
     runs-on: blacksmith-4vcpu-ubuntu-2404
     concurrency:
       group: docs-build-and-publish-docker-${{ github.ref }}
       cancel-in-progress: true
-    needs: [build, lint, check_http_string]
+    needs: [preflight]
     env:
       CI_REGISTRY_IMAGE: registry.gitlab.com/holistics/holistics-docs
       CI_CIRCLECI_IMAGE_NAME: holistics-docs
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           # use PR's head instead of merge commit since ArgoCD can't catch merge commit sha natively
@@ -114,15 +53,15 @@ jobs:
           username: ${{ steps.op-load-secret.outputs.DOCKER_USERNAME }}
           password: ${{ steps.op-load-secret.outputs.DOCKER_PASSWORD }}
 
-      - name: Set up blacksmith build-push-action
-        uses: useblacksmith/build-push-action@v1
+      - name: Build and push Docker image
+        uses: useblacksmith/build-push-action@v2
         with:
           context: .
           push: true
           tags: ${{ env.CI_REGISTRY_IMAGE }}/${{ env.CI_CIRCLECI_IMAGE_NAME }}:${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Checkout release branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main'
         with:
           ref: release
@@ -146,3 +85,39 @@ jobs:
             git commit -m "chore: update k8s image version to ${{ github.sha }}"
             git push origin release
           fi
+
+  add_preview_links:
+    runs-on: blacksmith-2vcpu-ubuntu-2404
+    if: github.event_name == 'pull_request'
+    needs: [preflight]
+    concurrency:
+      group: preview-links-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 100
+
+      - name: Fetch base branch for diff
+        run: git fetch origin ${{ github.base_ref }}
+
+      - name: Update PR description with preview links
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PR_NUMBER="${{ github.event.pull_request.number }}"
+
+          # Use temp file to avoid shell escaping issues with special characters
+          BODY_FILE=$(mktemp)
+          trap "rm -f $BODY_FILE" EXIT
+
+          gh pr view "$PR_NUMBER" --json body -q '.body' | \
+            python3 .github/scripts/generate_preview_links.py \
+              --branch "${{ github.head_ref }}" \
+              --base-ref "${{ github.base_ref }}" \
+              --pr-body-stdin \
+              --output body \
+              --limit 20 > "$BODY_FILE"
+
+          gh pr edit "$PR_NUMBER" --body-file "$BODY_FILE"

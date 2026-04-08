@@ -123,17 +123,22 @@ PageTheme classic {
 
 These classes are guaranteed to remain stable across Holistics updates:
 
-| Class Name | Description |
-|-----------|-------------|
-| `dac-canvas` | Dashboard Canvas |
-| `dac-viz-block` | Visualization Container |
-| `dac-viz-block-label` | Visualization Title |
-| `h-kpi-metric-kpi` | KPI Metric Value |
-| `h-kpi-metric-label` | KPI Metric Label |
-| `h-kpi-metric-diff` | KPI Metric Difference |
-| `dac-ic-block` | Filter Container |
-| `dac-ic-block-label` | Filter Title |
-| `dac-text-block` | Text Block |
+| Class Name                      | Description                                                      |
+| ------------------------------- | ---------------------------------------------------------------- |
+| `dac-canvas`                    | Main dashboard canvas container                                  |
+| `h-dac-toolbar`                 | Top toolbar of the dashboard                                     |
+| `h-dac-toolbar-left`            | Left section of the toolbar (includes tab selector)              |
+| `h-dac-toolbar-right`           | Right section of the toolbar (includes controls, timezone, etc.) |
+| `dac-viz-block`                 | Container for a visualization block                              |
+| `dac-viz-block-label-container` | Container for the visualization title                            |
+| `dac-viz-block-label`           | Visualization title text                                         |
+| `h-kpi-metric-kpi`              | KPI value display                                                |
+| `h-kpi-metric-label`            | KPI label text                                                   |
+| `h-kpi-metric-diff`             | KPI difference indicator                                         |
+| `dac-ic-block`                  | Filter block container                                           |
+| `dac-ic-block-label`            | Filter title text                                                |
+| `dac-text-block`                | Text content block                                               |
+
 
 
 ### 3. Direct Element Classes (Use with Caution)

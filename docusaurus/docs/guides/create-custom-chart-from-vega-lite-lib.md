@@ -88,7 +88,7 @@ template: @vgl {
 } ;;
 ```
 
-The Template is where you write the Vega specifications that render the final visualizations. To learn more about Template visit [Custom chart documentation | Template](/docs/charts/custom-chart-properties#template).
+The Template is where you write the Vega specifications that render the final visualizations. To learn more about Template visit [Custom chart documentation | Vega-lite properties](/docs/charts/custom-chart-properties#vega-lite-properties).
 
 In this example, the Vega specifications are already written by the Vega team, so we can reuse them. 
 
@@ -96,7 +96,7 @@ In this example, the Vega specifications are already written by the Vega team, s
     
     <img alt="" title="" src="https://cdn.holistics.io/docs/v3/custom-charts/how-to/13_write_template.png" width="1120" height="828" />
     
-- Modify the required template properties using string interpolation (learn more about [string interpolation in Custom Chart here](/docs/charts/custom-chart-properties#string-interpolation)
+- Modify the required template properties using string interpolation (learn more about [string interpolation in Custom Chart here](/docs/charts/custom-chart-properties#runtime-data)
     
     Our final code will look like below. You can customize your charts to your business needs by following [Vega-Lite documentations](https://vega.github.io/vega-lite/docs/).
     

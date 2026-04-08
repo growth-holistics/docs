@@ -127,8 +127,8 @@ Each level allows for the definition of its associated properties. (See [Syntax 
 
 ## How-to
 
-:::info Note
- Themes feature is only available when [building dashboards in Development](https://docs.holistics.io/docs/canvas-dashboard/create-edit-canvas-dashboard/in-development). It won't be visible in [Reporting edit mode](https://docs.holistics.io/docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting).
+:::tip Use the Theme Builder
+Themes are currently configured in AML code with no built-in visual editor. To make this easier, use the **[external Theme Builder](/docs/canvas-dashboard/guides/use-external-theme-builder)** — an interactive sandbox to design and preview your theme visually, then copy the generated AML code into Holistics.
 :::
 
 ### Apply pre-built themes
@@ -141,7 +141,7 @@ You can apply pre-built themes to your Canvas Dashboard using either the GUI or 
 <img alt="themes-panel" title="Themes panel" src="https://media.holistics.io/j63m1k-theme-panel.png"/>
 
 **Code Method:**
-Reference the theme directly in your dashboard code using the following syntax:
+Reference the theme directly in your dashboard code in Development mode using the following syntax:
 
 ```tsx
 Dashboard ecommerce_dashboard {

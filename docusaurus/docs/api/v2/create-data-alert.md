@@ -59,7 +59,7 @@ Below is a sample request body. Refer to [Holistics API docs](/api/v2/reference/
 #### Dest field
 
 - `dest`: Specify configurations regarding recipients' information
-    - `title` (string): Note that Holistics support [dynamic variables](/docs/delivery/email-schedules#dynamic-variables-support) in email title. For example, the title `Sales report for {{$today}}` sent on 29/09/2021 will be rendered as `Sales report for 2021-09-29 Wed`.
+    - `title` (string): Note that Holistics support [dynamic variables](/docs/delivery/email-schedules#data-schedule-dynamic-variables-support) in email title. For example, the title `Sales report for {{$today}}` sent on 29/09/2021 will be rendered as `Sales report for 2021-09-29 Wed`.
     - `type`: This tells Holistics you want to receive notification via email: `EmailDest` or Slack: `SlackDest`
         - If you choose `SlackDest`, you will need to [get the id and the name of your slack channel](https://help.socialintents.com/article/148-how-to-find-your-slack-team-id-and-slack-channel-id) for the `slack_channels` field
 

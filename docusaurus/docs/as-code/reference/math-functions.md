@@ -390,7 +390,6 @@ atan2(y, x)
 ```aml title="Examples"
 atan2(2, pi()) // => 0.6366197723675814
 ```
-```
 
 **Description**
 

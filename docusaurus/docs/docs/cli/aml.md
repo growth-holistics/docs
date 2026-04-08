@@ -15,7 +15,7 @@ In order to use AML-related commands, the current working directory must be the 
 Compiles AML files listed in `<files...>` to JSON objects.
 
 ```bash
-$ holistics aml compile <files...> [-o|--out-dir <output_dir>]
+holistics aml compile <files...> [-o|--out-dir <output_dir>]
 ```
 - `<files...>`: The AML files to compile.
 - `-o, --out-dir <output_dir>`: The output directory for the compiled JSON objects.
@@ -109,13 +109,13 @@ The compiled JSON files will be saved in the following format:
 Similar to the `compile` command but only a dry run will be performed, and no JSON objects will be generated.
 
 ```bash
-$ holistics aml validate <files...>
+holistics aml validate <files...>
 ```
 - `<files...>`: The AML files to validate.
 
 The exit code will be `0` if the validation passes, and `1` if the validation fails.
 
 
-```bash title="Example: Validate all AML files in the current directory"
-$ holistics aml validate **/*.model.aml
+```bash title="Example: Validate all model files in the current directory"
+holistics aml validate **/*.model.aml
 ```

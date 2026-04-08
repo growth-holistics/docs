@@ -224,4 +224,4 @@ Note that the most restrictive configuration applies. In other words, for "View 
 
 ## Underlying views as context for AI
 
-Holistics AI uses `context` to enhance its capabilities. We encourage you to configure the underlying views, as this benefits both end users and the AI, rather than relying on the default settings. Learn more about [Context for AI](/docs/ai/context/context-sources).
+Holistics AI uses `context` to enhance its capabilities. We encourage you to configure the underlying views, as this benefits both end users and the AI, rather than relying on the default settings. Learn more about [Context for AI](/docs/ai/context/overview).

@@ -1,17 +1,17 @@
 ---
 title: "AI Settings"
 sidebar_label: "AI Settings"
-description: ""
+description: "Manage AI features, user access, data sharing, and LLM providers for your organization"
 ---
 
-## AI Settings
+AI Settings is the control center for Holistics AI at the organization level. Only admins can access and modify these settings.
 
-In Holistics, on the top right corner, select **Your Tenant name** > **Organization Settings** > **More Settings**.  
-At the Settings screen, navigate to **AI Settings**.
+Where to find it: Your tenant name -> Organization settings -> AI settings.
 
-<img alt="ai-ai-settings" title="ai-ai-settings" src="https://cdn.holistics.io/product/ai-ai-settings-20250910-808.png" width="2344" height="2425" />
+In AI settings, you can:
+* [Enable/disable AI](/docs/ai/enable-ai)
+* [Configure user access](/docs/ai/user-access)
+* [Configure data access](/docs/ai/data-access-and-policy)
+* [Connect your own LLM](/docs/ai/bring-your-own-llm)
 
-On this page, you can control workspace-level settings:
-* Enable/disable **AI entirely**
-* Enable/disable specific **data provided to AI**. [Learn more](/docs/ai/data-policy)
-* Enable/disable specific **AI features**
+<VideoPlayer src="https://cdn.holistics.io/product/ai-ai-settings-20260403-863.mp4" autoPlay={false} />

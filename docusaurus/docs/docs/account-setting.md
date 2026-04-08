@@ -2,7 +2,7 @@
 title: Account Setting
 description: "Learn how you can customize your personal information in Holistics"
 ---
-The **My Account** page in Holistics allows you to manage your personal information. 
+The **My Account** page in Holistics allows you to manage your personal information and preferences. 
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/account-setting/my-account.gif" width="1920" height="1080" />
 

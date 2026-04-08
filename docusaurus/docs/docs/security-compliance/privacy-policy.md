@@ -32,9 +32,9 @@ In this Privacy Policy, we will refer to the Holistics Data Platform and related
 
 &emsp;[As a Processor of Personal Information](#as-a-processor-of-personal-information)
 
-[How We Use Personal Information Personal](#how-we-use-personal-information-personal)
+[How We Use Personal Information](#how-we-use-personal-information)
 
-[Information Sharing Information security and storage](#information-sharing-information-security-and-storage)
+[Information security and storage](#information-security-and-storage)
 
 [Cross-border data transfers](#cross-border-data-transfers)
 

@@ -13,7 +13,7 @@ Once archived, the following will happen:
   - Archived objects will have a special indicator for their archival status
   - On Reporting, they are hidden in folders/search (unless **Show archived items** is enabled)
   - They are also listed in the [Archive page](/docs/find-organize/archive#manage-archived-objects) to centralize management
-  - [Holistics AI](/docs/ai/context/best-practices#use-tags-to-flag-trusted-data) deprioritizes archived objects to ensure its answers avoid stale content.
+  - [Holistics AI](/docs/ai/context/semantic-and-reporting-layers#use-tags-to-signal-trust) deprioritizes archived objects to ensure its answers avoid stale content.
 
 <VideoPlayer src="https://media.holistics.io/c885d285-docs-intro-video.mp4" autoplay loop muted />
 
@@ -23,7 +23,7 @@ Once archived, the following will happen:
 :::
 
 For **dashboards** specifically, once archived:
-  - [Data schedules](/docs/delivery/export-data#scheduled-export-to-email--slack--google-sheets--sftp) and [data alerts](/docs/delivery/data-alert) are paused.
+  - [Data schedules](/docs/delivery/export-data#export-to-email--slack--google-sheets--sftp--telegram) and [data alerts](/docs/delivery/data-alert) are paused.
   - [Auto-run for dashboards](/docs/dashboards/settings#disable-dashboard-auto-run) is disabled.
   - [Shareable links](/docs/delivery/shareable-links) and [embedded links](/docs/delivery/public-embedding) continue working as usual.
 
