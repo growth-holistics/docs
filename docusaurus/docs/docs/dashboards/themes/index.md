@@ -583,6 +583,22 @@ Hover over `PageTheme`, `BlockTheme` or `VizTheme` in the code editor to see sug
       <td><code>"normal"</code>, <code>"italic"</code></td>
     </tr>
     <tr>
+      <td><code>block.label.letter_spacing</code></td>
+      <td>Set the letter spacing for block labels/titles</td>
+      <td>Any valid <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/letter-spacing" target="_blank">CSS <code>letter-spacing</code> values</a>
+          <br /> e.g. <code>1</code>, <code>"1px"</code>, <code>"0.05em"</code> </td>
+    </tr>
+    <tr>
+      <td><code>block.label.text_decoration</code></td>
+      <td>Set the text decoration for block labels/titles</td>
+      <td><code>"underline"</code>, <code>"overline"</code>, <code>"line-through"</code></td>
+    </tr>
+    <tr>
+      <td><code>block.label.text_transform</code></td>
+      <td>Set the text transform for block labels/titles</td>
+      <td><code>"uppercase"</code>, <code>"lowercase"</code>, <code>"capitalize"</code></td>
+    </tr>
+    <tr>
       <td><code>block.text.font_family</code></td>
       <td>Set the font family for block text content</td>
       <td>Web-safe fonts or Custom fonts. <a href="/docs/dashboards/themes/use-custom-fonts">Learn more</a> 
@@ -609,6 +625,22 @@ Hover over `PageTheme`, `BlockTheme` or `VizTheme` in the code editor to see sug
       <td><code>block.text.font_style</code></td>
       <td>Set the font style for block text content</td>
       <td><code>"normal"</code>, <code>"italic"</code></td>
+    </tr>
+    <tr>
+      <td><code>block.text.letter_spacing</code></td>
+      <td>Set the letter spacing for block text content</td>
+      <td>Any valid <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/letter-spacing" target="_blank">CSS <code>letter-spacing</code> values</a>
+          <br /> e.g. <code>1</code>, <code>"1px"</code>, <code>"0.05em"</code> </td>
+    </tr>
+    <tr>
+      <td><code>block.text.text_decoration</code></td>
+      <td>Set the text decoration for block text content</td>
+      <td><code>"underline"</code>, <code>"overline"</code>, <code>"line-through"</code></td>
+    </tr>
+    <tr>
+      <td><code>block.text.text_transform</code></td>
+      <td>Set the text transform for block text content</td>
+      <td><code>"uppercase"</code>, <code>"lowercase"</code>, <code>"capitalize"</code></td>
     </tr>
     <tr>
       <td><code>block.border.border_width</code></td>
