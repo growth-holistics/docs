@@ -1,6 +1,6 @@
 ---
 slug: 2026-04-03-chart-styling-in-reporting
-title: "📊 Chart Styling in Reporting"
+title: "📊 Chart styling in Reporting"
 sidebar_label: "📊 Chart Styling in Reporting"
 description: "Chart styling for KPI Metric, Data Table, Pivot Table, and Metric Sheet is now available in Reporting — configure styles directly from Dataset Explore and the Report creation flow."
 date: 2026-04-03
