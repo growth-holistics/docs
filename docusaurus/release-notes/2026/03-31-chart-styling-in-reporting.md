@@ -11,7 +11,7 @@ tags: [enhancement]
 
 <img src="https://media.holistics.io/aae0087d-thumbnail-table-styling.png" alt="Table styling in Reporting" />
 
-**Chart styling** is coming to Reporting — configure styles for **KPI Metric**, **Data Table**, **Pivot Table**, and **Metric Sheet** directly from Dataset Explore and the Report creation flow, no need to switch to Development.
+**Chart styling** is now available in Reporting — configure styles for **KPI Metric**, **Data Table**, **Pivot Table**, and **Metric Sheet** directly from Dataset Explore and the Report creation flow, no need to switch to Development.
 
 Previously, chart styling was only accessible in Development or the canvas dashboard editor. This added friction and blocked explorers entirely. Now you can do it right in Reporting.
 
