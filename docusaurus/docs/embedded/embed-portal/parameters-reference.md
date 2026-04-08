@@ -9,7 +9,7 @@ This reference covers all parameters for your embed portal. Use them to control 
 
 **How parameters work:**
 
-![Embed Portal Parameters](https://media.holistics.io/7d629862-embed-portal-params.jpg)
+![Embed Portal Parameters](https://media.holistics.io/98441d29-embed-params.png)
 
 Embed Portal supports two types of parameters:
 
