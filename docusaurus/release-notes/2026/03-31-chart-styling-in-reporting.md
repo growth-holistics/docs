@@ -7,7 +7,7 @@ date: 2026-04-03
 tags: [enhancement]
 ---
 
-<img src="https://media.holistics.io/2da19d70-thumbnail-kpi-styling.png" alt="KPI metric styling in Reporting" />
+<img alt="KPI metric styling in Reporting" src="https://media.holistics.io/2da19d70-thumbnail-kpi-styling.png" width="800" height="600" />
 
 <img alt="Table styling in Reporting" src="https://media.holistics.io/aae0087d-thumbnail-table-styling.png" width="800" height="600" />
 
