@@ -9,7 +9,7 @@ tags: [enhancement]
 
 <img src="https://media.holistics.io/2da19d70-thumbnail-kpi-styling.png" alt="KPI metric styling in Reporting" />
 
-<img src="https://media.holistics.io/aae0087d-thumbnail-table-styling.png" alt="Table styling in Reporting" />
+<img alt="Table styling in Reporting" src="https://media.holistics.io/aae0087d-thumbnail-table-styling.png" width="800" height="600" />
 
 **Chart styling** is now available in Reporting — configure styles for **KPI Metric**, **Data Table**, **Pivot Table**, and **Metric Sheet** directly from Dataset Explore and the Report creation flow, no need to switch to Development.
 
