@@ -95,6 +95,21 @@ This works in two directions:
 
 **App to dashboard:** Your app pushes filter values into the iframe when the user interacts with your UI.
 
+```js
+// Push filters back into the iframe
+const iframe = document.getElementById("holistics-embed");
+
+iframe.contentWindow.postMessage(
+  {
+    type: "update_filter",
+    payload: {
+      filters: { building_id: "123", date_range: "last_30_days" }
+    }
+  },
+  "https://your-holistics-domain.com"
+);
+```
+
 **Dashboard to app:** The iframe emits a `filter_changed` event when the user changes a filter inside the dashboard, and your app listens and updates its own state.
 
 ```js
@@ -110,20 +125,7 @@ window.addEventListener("message", (event) => {
 });
 ```
 
-```js
-// Push filters back into the iframe
-const iframe = document.getElementById("holistics-embed");
 
-iframe.contentWindow.postMessage(
-  {
-    type: "update_filter",
-    payload: {
-      filters: { building_id: "123", date_range: "last_30_days" }
-    }
-  },
-  "https://your-holistics-domain.com"
-);
-```
 
 ### Navigate between dashboards without reloading the iframe
 
