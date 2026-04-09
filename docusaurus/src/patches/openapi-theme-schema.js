@@ -53,7 +53,7 @@ function getSchemaName(schema, circular) {
     return prettyName(schema, circular) ?? "";
 }
 function getQualifierMessage(schema) {
-    if (!schema) {
+    if (!schema || typeof schema === 'string') {
         return undefined;
     }
     if (schema.items &&
