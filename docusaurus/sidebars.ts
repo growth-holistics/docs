@@ -1775,6 +1775,7 @@ const sidebars = {
         { type: "doc", id: "embedded/self-serve-dashboards" },
         { type: "doc", id: "embedded/ask-ai" },
         { type: "doc", id: "embedded/email-subscriptions" },
+        { type: "doc", id: "embedded/customization-and-styling", },
         { type: "doc", id: "embedded/dynamic-data-sources" },
         { type: "doc", id: "embedded/embed-events" },
       ],
