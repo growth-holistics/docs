@@ -265,6 +265,9 @@ PageTheme classic_blue {
       font_color: "#1357A0"
       font_weight: "medium"
       font_style: "normal"
+      letter_spacing: "0.04em"
+      text_decoration: "underline"
+      text_transform: "uppercase"
     }
     text {
       font_family: "Inter"
@@ -272,6 +275,9 @@ PageTheme classic_blue {
       font_color: "#1357A0"
       font_weight: "normal"
       font_style: "normal"
+      letter_spacing: "0.02em"
+      text_decoration: "overline"
+      text_transform: "capitalize"
     }
     border {
       border_width: 1
