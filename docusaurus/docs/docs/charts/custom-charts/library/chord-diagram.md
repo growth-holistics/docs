@@ -24,4 +24,4 @@ https://github.com/holistics/custom-chart-library/tree/main/chord_diagram
 
 :::
 
-<img alt="reporting-custom-chart/chord-diagram" title="reporting-custom-chart/chord-diagram" src="https://cdn.holistics.io/product/reporting-chord-diagram-20260413-869.png" width="900" height="600" />
+<img alt="reporting-custom-chart/chord-diagram" title="reporting-custom-chart/chord-diagram" src="https://cdn.holistics.io/product/reporting-chord-diagram-20260413-870.png" width="900" height="600" />
