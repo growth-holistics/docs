@@ -50,7 +50,7 @@ export default function ChangelogListHeader({
 }): ReactNode {
   return (
     <header style={{borderBottom: '0.5px solid rgba(0,0,0,0.2)', paddingBottom: '1.5rem', marginBottom: '3rem'}}>
-      <img src="https://media.holistics.io/bc0ce935-Reading.png" alt="" style={{width: 88, height: 88, marginBottom: 8, transform: 'rotate(-5deg)'}} />
+      <img src="https://media.holistics.io/ee65cb5e-hai-reading.gif" alt="" style={{width: 88, height: 88, marginBottom: 8, transform: 'rotate(-5deg)'}} />
       <Heading as="h1">
         {blogTitle}
       </Heading>
