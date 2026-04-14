@@ -110,6 +110,16 @@ This feature is not yet available. We'll update this page when it launches.
 
 You can customize the Ask AI interface in your embed portal to match your product's branding. Customization is defined in the embed portal code (AML), giving you version control and per-portal flexibility.
 
+### Default vs. customized
+
+**Default** - embedded Ask AI shows Holistics branding:
+
+<img alt="Default Ask AI page" title="Default Ask AI page" src="https://media.holistics.io/0f42f282-ask-ai-default.png" />
+
+**Customized** - make it match your application:
+
+<img alt="Customized Ask AI page" title="Customized Ask AI page" src="https://media.holistics.io/aa4f2106-ask-ai-customized.png" />
+
 ### What you can customize
 
 - **Logo** - set a global icon or override per UI location (chat page, toolbar, left panel)
@@ -117,9 +127,11 @@ You can customize the Ask AI interface in your embed portal to match your produc
 - **Intro headline and body** - set your own welcome message on the chat page
 - **Prompt placeholder** - guide users with contextual example prompts
 
-### Syntax
+### Full syntax
 
-Add an `ai` block to your `EmbedPortal` definition:
+<img alt="Customize Ask AI interface in Embedded Analytics" title="Customize Ask AI interface" src="https://media.holistics.io/231033dc-ask-ai-customization.png" />
+
+Customize Ask AI via the `ai` attribute in your `EmbedPortal` definition:
 
 ```aml title="sales_portal.embed.aml"
 EmbedPortal sales_portal {
@@ -155,28 +167,71 @@ EmbedPortal sales_portal {
 
 ### Available properties
 
+#### Full syntax
+
+All properties are optional. Only set the ones you need:
+
 | Section | Property | Type | Description |
 |---------|----------|------|-------------|
-| `global` | `icon` | String (URL) | AI assistant avatar displayed globally |
+| `global` | `icon` | String (URL) | Default AI assistant icon |
 | | `assistant_name` | String | Custom name for the AI assistant |
-| `chat_page` | `icon` | String (URL) | Icon on the chat page |
+| `chat_page` | `icon` | String (URL) | Override AI assistant icon for the chat page |
 | | `intro.header` | String | Chat intro header text |
 | | `intro.body` | String | Chat intro body text |
 | | `prompt_placeholder` | String or String[] | Placeholder text in the prompt input |
-| `toolbar` | `icon` | String (URL) | AI button icon in toolbar |
-| `left_panel` | `icon` | String (URL) | AI icon in the left sidebar |
+| `toolbar` | `icon` | String (URL) | Override AI assistant icon for the toolbar button |
+| `left_panel` | `icon` | String (URL) | Override AI assistant icon for the sidebar |
 
-All fields are optional and fall back to defaults when omitted.
+#### Icon resolution
 
-### Icon resolution
+You can set a custom icon in four places in the syntax:
 
-Each UI location resolves its icon with a simple fallback:
+| Property | Where it appears |
+|----------|-----------------|
+| `global.icon` | Default icon for all UI locations |
+| `chat_page.icon` | AI page, dashboard chat panel, Explore Data chat panel |
+| `toolbar.icon` | AI button in dashboard, dataset, and widget toolbars |
+| `left_panel.icon` | Sidebar navigation |
 
-1. Use the **per-section icon** if set (e.g., `chat_page.icon`, `toolbar.icon`, `left_panel.icon`)
-2. Otherwise, fall back to **`global.icon`**
-3. If neither is set, use the default Holistics AI icon
+Each UI location resolves its icon with a fallback: per-section icon > `global.icon` > default Holistics AI icon. This lets you set one icon globally and override specific locations as needed.
 
-This lets you set one icon globally and override specific locations as needed.
+For example, with this configuration:
+
+```aml
+global {
+  icon: 'https://cdn.example.com/logo.png'
+}
+chat_page {
+  icon: 'https://cdn.example.com/chat-icon.png'
+}
+```
+
+- **Chat page** uses `chat-icon.png` (per-section override)
+- **Toolbar** and **left panel** use `logo.png` (fallback to `global.icon`)
+
+### What customizations appear
+
+#### Chat page
+
+The chat page is accessible from the dedicated AI page, dashboards, and Explore Data. Customize the icon, welcome message (header and body), and prompt placeholder text.
+
+<img alt="Chat page on AI page" title="Chat page on AI page" src="https://media.holistics.io/b6ff1bac-chat-page-ai-page.png" />
+
+<img alt="Chat page on dashboard" title="Chat page on dashboard" src="https://media.holistics.io/500b3b06-chat-page-dashboard.png" />
+
+<img alt="Chat page on Explore Data" title="Chat page on Explore Data" src="https://media.holistics.io/df543b4c-chat-page-explore-data.png" />
+
+#### Toolbar
+
+The AI button appears across dashboards, datasets, and widgets. You can replace its icon with your own.
+
+<img alt="Toolbar icon" title="Toolbar icon" src="https://media.holistics.io/b2cc8fde-ask-ai-toolbar-icon.png" />
+
+#### Left panel
+
+The AI icon and assistant name appear in the sidebar navigation. You can replace the icon with your own.
+
+<img alt="Left panel icon" title="Left panel icon" src="https://media.holistics.io/4f932eb9-ask-ai-left-panel-icon.png" />
 
 ## Learn more
 
