@@ -14,7 +14,7 @@ Previously, exporting a chart after applying ad-hoc changes would revert to the 
 
 This applies to all supported ad-hoc interactions on the widget: 
 - Block-level filters
-- Date drill
-- Change breakdown dimension
+- Date Drill
+- Breakdown dimension changes
 
 Both data exports (CSV/Excel) and image exports (PNG/JPEG/SVG/PDF) are covered. No UI changes - same export action, correct output.
