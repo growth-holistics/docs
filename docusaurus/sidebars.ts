@@ -766,6 +766,7 @@ const sidebars = {
           ],
         },
         "docs/ai/skills",
+        "docs/ai/chat-history",
         {
           type: "category",
           collapsible: true,
