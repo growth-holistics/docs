@@ -96,7 +96,7 @@ Ad-hoc fields can be created using two views: **Calculation Builder** or **Formu
     <tr><td>List</td></tr>
 
     <tr>
-      <td rowspan="3">Date Transformation</td>
+      <td rowspan="2">Date Transformation</td>
       <td>Date difference</td>
     </tr>
     <tr><td>Date add</td></tr>
