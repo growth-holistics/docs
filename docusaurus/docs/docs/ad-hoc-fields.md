@@ -42,7 +42,6 @@ Ad-hoc fields can be created using two views: **Calculation Builder** or **Formu
 
 
 #### Supported calculations
-The calculation builder is currently in beta; more calculations and capabilities are coming soon.
 
 <table>
   <thead>
@@ -97,10 +96,18 @@ The calculation builder is currently in beta; more calculations and capabilities
     <tr><td>List</td></tr>
 
     <tr>
-      <td rowspan="3">Date Transformation</td>
+      <td rowspan="2">Date Transformation</td>
       <td>Date difference</td>
     </tr>
     <tr><td>Date add</td></tr>
+
+    <tr>
+      <td rowspan="4">Arithmetic</td>
+      <td>Add (+)</td>
+    </tr>
+    <tr><td>Subtract (-)</td></tr>
+    <tr><td>Multiply (×)</td></tr>
+    <tr><td>Divide (÷)</td></tr>
   </tbody>
 </table>
 
