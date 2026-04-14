@@ -102,6 +102,82 @@ This option overrides the initial object defined in your embed definition, allow
 
 For more URL customization options, see the [Parameters Reference](/embedded/embed-portal/parameters-reference#url-parameters-not-signed).
 
+## Customize Ask AI interface
+
+:::info Coming Soon
+This feature is not yet available. We'll update this page when it launches.
+:::
+
+You can customize the Ask AI interface in your embed portal to match your product's branding. Customization is defined in the embed portal code (AML), giving you version control and per-portal flexibility.
+
+### What you can customize
+
+- **Logo** - set a global icon or override per UI location (chat page, toolbar, left panel)
+- **Assistant name** - rename "Ask AI" to match your product (shown in the sidebar and top-left corner)
+- **Intro headline and body** - set your own welcome message on the chat page
+- **Prompt placeholder** - guide users with contextual example prompts
+
+### Syntax
+
+Add an `ai` block to your `EmbedPortal` definition:
+
+```aml title="sales_portal.embed.aml"
+EmbedPortal sales_portal {
+  objects: [
+    sales_dashboard,
+    ecom_dataset,
+  ]
+
+  ai {
+    customization: EmbedPortalAiCustomization {
+      global {
+        icon: 'https://cdn.example.com/logo.png'
+        assistant_name: 'Ask Hooli'
+      }
+      chat_page {
+        icon: 'https://cdn.example.com/chat-icon.png'
+        intro {
+          header: 'Hi, what would you like to know?'
+          body: 'Ask questions about your data in natural language.'
+        }
+        prompt_placeholder: 'Ask me anything, eg: Top 5 products by revenue'
+      }
+      toolbar {
+        icon: 'https://cdn.example.com/toolbar-icon.png'
+      }
+      left_panel {
+        icon: 'https://cdn.example.com/panel-icon.png'
+      }
+    }
+  }
+}
+```
+
+### Available properties
+
+| Section | Property | Type | Description |
+|---------|----------|------|-------------|
+| `global` | `icon` | String (URL) | AI assistant avatar displayed globally |
+| | `assistant_name` | String | Custom name for the AI assistant |
+| `chat_page` | `icon` | String (URL) | Icon on the chat page |
+| | `intro.header` | String | Chat intro header text |
+| | `intro.body` | String | Chat intro body text |
+| | `prompt_placeholder` | String or String[] | Placeholder text in the prompt input |
+| `toolbar` | `icon` | String (URL) | AI button icon in toolbar |
+| `left_panel` | `icon` | String (URL) | AI icon in the left sidebar |
+
+All fields are optional and fall back to defaults when omitted.
+
+### Icon resolution
+
+Each UI location resolves its icon with a simple fallback:
+
+1. Use the **per-section icon** if set (e.g., `chat_page.icon`, `toolbar.icon`, `left_panel.icon`)
+2. Otherwise, fall back to **`global.icon`**
+3. If neither is set, use the default Holistics AI icon
+
+This lets you set one icon globally and override specific locations as needed.
+
 ## Learn more
 
 For more information about the underlying AI capabilities, see:
