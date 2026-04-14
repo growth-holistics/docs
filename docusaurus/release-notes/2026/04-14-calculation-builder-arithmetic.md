@@ -8,8 +8,15 @@ tags: [new-feature]
 
 <img alt="Arithmetic calculations in Calculation Builder" title="Calculation Builder: Arithmetic" src="https://media.holistics.io/bc6f2fcb-arithmetic-calculation.png" />
 
-**Arithmetic calculations** are now available in the Calculation Builder. You can create calculations using basic math operators (+, -, ×, ÷) directly in the GUI - without writing AQL.
+**Arithmetic calculations** (+, -, ×, ÷) are now available in the Calculation Builder!
 
-For example, you can calculate profit (`Revenue - Cost`), total order value (`Price × Quantity`), conversion rate (`Converted Users ÷ Total Users`), or total amount with tax (`Revenue + Tax`) - all with just a few clicks.
+You can now perform basic math operations on your fields directly in the GUI:
 
-Like other GUI calculations, arithmetic calculations can be composed with existing metrics, or converted to AQL at any time for further customization.
+- **Add (+)** - e.g., Revenue + Tax
+- **Subtract (-)** - e.g., Revenue - Cost = Gross Profit
+- **Multiply (×)** - e.g., Price × Quantity = Total Order Value
+- **Divide (÷)** - e.g., Converted Users ÷ Total Users = Conversion Rate
+
+Like other GUI calculations, you can compose these with existing metrics, or convert to AQL for further customization.
+
+Learn more: [Ad-hoc Fields](/docs/ad-hoc-fields)
