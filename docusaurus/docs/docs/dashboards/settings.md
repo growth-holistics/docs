@@ -49,11 +49,12 @@ To make a canvas dashboard always open at a specific zoom level:
 <img alt="General Dashboard Settings showing the Filters auto-apply toggle in the Preferences menu" src="https://media.holistics.io/cfbe33a0-dashboard-setings.png" width="800" />
 
 :::info
-These settings are only available in Reporting environment: [User Access](#user-access), [Data Schedules](#data-schedules), [Shareable Links](#shareable-links), [Embedded Analytics](#embedded-analytics).
+These settings are only available in Reporting environment: [User access](#user-access), [Data schedules](#data-schedules), [Shareable links](#shareable-links), [Embedded analytics](#embedded-analytics).
 :::
 
 ### Enable filters auto-apply
 By default, any changes to filters and controls require users to click **Apply** to update the dashboard. You can enable auto-apply to re-run the dashboard automatically whenever a filter or control value changes.
+
 However, this triggers a query on every change, which can be costly on dashboards with many charts, intensive queries, or when users need to set multiple filters before running.
 
 To enable filters auto-apply:
