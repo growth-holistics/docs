@@ -48,3 +48,4 @@ EmbedPortal ecommerce_portal {
 
 Icons resolve per UI location: per-section icons take priority, falling back to global.icon and then the default Holistics AI icon. All fields are optional.
 
+You can also set Ask AI as the initial landing page with `initial_object: 'ai'`.

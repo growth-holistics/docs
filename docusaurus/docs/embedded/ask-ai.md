@@ -108,7 +108,7 @@ For more URL customization options, see the [Parameters Reference](/embedded/emb
 This feature is not yet available. We'll update this page when it launches.
 :::
 
-You can customize the Ask AI interface in your embed portal to match your product's branding. Customization is defined in the embed portal code (AML), giving you version control and per-portal flexibility.
+You can customize the Ask AI interface in your embed portal to match your product's branding. Define customization in the embed portal code (AML) to gain version control and per-portal flexibility.
 
 ### Default vs. customized
 
@@ -152,7 +152,7 @@ EmbedPortal sales_portal {
           header: 'Hi, what would you like to know?'
           body: 'Ask questions about your data in natural language.'
         }
-        prompt_placeholder: 'Ask me anything, eg: Top 5 products by revenue'
+        prompt_placeholder: ['Ask me anything, eg: Top 5 products by revenue', 'Try: Show monthly revenue trend', 'Try: Which region has the highest sales?']
       }
       toolbar {
         icon: 'https://cdn.example.com/toolbar-icon.png'
@@ -178,7 +178,7 @@ All properties are optional. Only set the ones you need:
 | `chat_page` | `icon` | String (URL) | Override AI assistant icon for the chat page |
 | | `intro.header` | String | Chat intro header text |
 | | `intro.body` | String | Chat intro body text |
-| | `prompt_placeholder` | String or String[] | Placeholder text in the prompt input |
+| | `prompt_placeholder` | String or String[] | Placeholder text in the prompt input. When multiple values are provided, they rotate every 3 seconds |
 | `toolbar` | `icon` | String (URL) | Override AI assistant icon for the toolbar button |
 | `left_panel` | `icon` | String (URL) | Override AI assistant icon for the sidebar |
 
