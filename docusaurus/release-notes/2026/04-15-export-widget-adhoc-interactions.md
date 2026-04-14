@@ -12,7 +12,7 @@ tags: [enhancement]
 
 Previously, exporting a chart after applying ad-hoc changes would revert to the original unmodified data. To get an accurate export, users had to switch to Explore mode and manually reapply every interaction. Now the export captures the current on-screen state directly - no workaround needed.
 
-This applies to all supported ad-hoc interactions on widget: 
+This applies to all supported ad-hoc interactions on the widget: 
 - Block-level filters
 - Date drill
 - Change breakdown dimension
