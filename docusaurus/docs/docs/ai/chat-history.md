@@ -20,4 +20,4 @@ Only you can see your chat history. Your organization admins can also view your 
 
 ## Retention
 
-Chats are automatically deleted after **30 days** for security reasons. If you need to preserve specific insights, save them to a dashboard or export them before they expire.
+Holistics automatically deletes chats after **30 days** for security reasons. If you need to preserve specific insights, save them to a dashboard or export them before they expire.
