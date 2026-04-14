@@ -12,7 +12,7 @@ Holistics automatically saves every conversation, so you can pick up where you l
 
 You can search conversations by title, rename them for easier reference, or delete ones you no longer need.
 
-Chat history in Reporting and Development are kept separate. Conversations you start in Reporting won't appear in Development, and vice versa.
+Holistics keeps chat history in Reporting and Development separate. Conversations you start in Reporting won't appear in Development, and vice versa.
 
 ## Who can view your chats
 
