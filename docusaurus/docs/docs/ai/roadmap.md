@@ -7,14 +7,6 @@ slug: "/docs/ai/roadmap"
 
 Here's what we're building for Holistics AI over the next 1–2 quarters. Priorities may shift based on customer feedback and usage patterns.
 
-## Chat experience
-
-### Chat history
-
-Access your previous AI conversations anytime. Pick up where you left off without losing context or repeating questions. 
-
-<VideoPlayer src="https://cdn.holistics.io/product/ai-chat-history-20251121-827.mp4" autoPlay={false} />
-
 ## Dashboard intelligence
 
 ### AI-powered dashboard summaries
