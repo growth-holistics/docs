@@ -4,7 +4,7 @@ sidebar_label: "Chat History"
 description: "Access your previous AI conversations anytime"
 ---
 
-Every conversation is automatically saved, so you can pick up where you left off — whether you closed your browser, switched tabs, or came back the next day.
+Holistics automatically saves every conversation, so you can pick up where you left off — whether you closed your browser, switched tabs, or came back the next day.
 
 <VideoPlayer src="https://cdn.holistics.io/product/ai-chat-history-20260414-872.mp4" autoPlay={false} />
 
