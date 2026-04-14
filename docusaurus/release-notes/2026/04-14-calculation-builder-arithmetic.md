@@ -18,5 +18,3 @@ You can now perform basic math operations on your fields directly in the GUI:
 - **Divide (÷)** - e.g., Converted Users ÷ Total Users = Conversion Rate
 
 Like other GUI calculations, you can compose these with existing metrics, or convert to AQL for further customization.
-
-Learn more: [Ad-hoc Fields](/docs/ad-hoc-fields)
