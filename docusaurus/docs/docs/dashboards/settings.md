@@ -46,11 +46,28 @@ To make a canvas dashboard always open at a specific zoom level:
 
 ## General Dashboard Settings
 
-![](https://media.holistics.io/92fb5eca-general-dashboard-settings.png)
+![](https://media.holistics.io/cfbe33a0-dashboard-setings.png)
 
 :::info
 These settings are only available in Reporting environment: [User Access](#user-access), [Data Schedules](#data-schedules), [Shareable Links](#shareable-links), [Embedded Analytics](#embedded-analytics).
 :::
+
+### Enable Filters auto-apply
+By default, filter changes are auto-applied, so widgets refresh immediately when users adjust filter values.
+
+When this setting is turned off, users can stage multiple filter changes first, then run once by clicking **Apply filters**.
+
+#### Benefits of disabling auto-apply
+- Reduce unnecessary reruns when users need to update multiple filters at once
+- Improve performance on heavy dashboards by running queries in fewer batches
+- Give users more control over exactly when dashboard data refreshes
+
+#### How to configure Filters auto-apply
+1. Go to **Dashboard Preferences** > **General**
+2. Toggle **Filters auto-apply** on or off, then save your change
+3. Apply the change:
+   - If editing in **Development**: Publish your changes to Production
+   - If editing in **Reporting**: Reload the page
 
 ### Disable Dashboard Auto-run
 By default, dashboards auto-run all widgets upon opening, but you can turn this feature off.
