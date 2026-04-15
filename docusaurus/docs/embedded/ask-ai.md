@@ -108,11 +108,11 @@ For more URL customization options, see the [Parameters Reference](/embedded/emb
 This feature is not yet available. We'll update this page when it launches.
 :::
 
-You can customize the Ask AI interface in your embed portal to match your product's branding. Define customization in the embed portal code (AML) to gain version control and per-portal flexibility.
+Once your embed portal is set up, you can optionally customize the Ask AI interface to match your application's look and feel. Define customization in your embed portal code (AML) so it stays version-controlled and can differ per portal.
 
 ### Default vs. customized
 
-**Default** - embedded Ask AI shows Holistics branding:
+**Default** - shows the default UI, which may not match your application's look & feel:
 
 <img alt="Default Ask AI page" title="Default Ask AI page" src="https://media.holistics.io/0f42f282-ask-ai-default.png" />
 
@@ -126,10 +126,10 @@ You can customize the Ask AI interface in your embed portal to match your produc
 - **Assistant name** - rename "Ask AI" to match your product (shown in the sidebar and top-left corner)
 - **Intro headline and body** - set your own welcome message on the chat page
 - **Prompt placeholder** - guide users with contextual example prompts
+<img alt="Customize Ask AI interface in Embedded Analytics" title="Customize Ask AI interface" src="https://media.holistics.io/231033dc-ask-ai-customization.png" />
 
 ### Full syntax
 
-<img alt="Customize Ask AI interface in Embedded Analytics" title="Customize Ask AI interface" src="https://media.holistics.io/231033dc-ask-ai-customization.png" />
 
 Customize Ask AI via the `ai` attribute in your `EmbedPortal` definition:
 
@@ -209,7 +209,7 @@ chat_page {
 - **Chat page** uses `chat-icon.png` (per-section override)
 - **Toolbar** and **left panel** use `logo.png` (fallback to `global.icon`)
 
-### What customizations appear
+### Where customizations appear
 
 #### Chat page
 
