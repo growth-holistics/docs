@@ -10,5 +10,5 @@ By default, **all Admins have access to AI.** This access cannot be removed.
 
 To manage AI access for other users, go to **Organization settings → AI settings → User access.**
 
-<VideoPlayer src="https://cdn.holistics.io/product/ai-user-access-20260415-873.mp4" autoPlay={false} />
+<VideoPlayer src="https://cdn.holistics.io/product/ai-ai-user-access-20260415-874.mp4" autoPlay={false} />
 
