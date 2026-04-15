@@ -1455,6 +1455,7 @@ const sidebars = {
       collapsible: false,
       items: [
         "as-code/aql/overview",
+        "as-code/aql/better-than-sql",
         {
           type: "category",
           label: "Getting Started",
