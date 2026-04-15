@@ -6,7 +6,7 @@ date: 2026-03-31
 tags: [new-feature]
 ---
 
-<img alt="Theme Builder Sandbox interface" title="Theme Builder Sandbox" src="https://media.holistics.io/be4417e5-theme-builder-guide-4.png" />
+<img alt="Theme Builder Sandbox interface" title="Theme Builder Sandbox" src="https://media.holistics.io/be4417e5-theme-builder-guide-4.png" width="800" height="600" />
 
 **Theme Builder Sandbox** is now available as a standalone tool to design dashboard themes visually.
 
