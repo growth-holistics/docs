@@ -105,7 +105,7 @@ For more URL customization options, see the [Parameters Reference](/embedded/emb
 ## Customize Ask AI interface
 
 :::info Coming Soon
-This feature is not yet available. We'll update this page when it launches.
+This feature is under development and expected to release in April 2026.
 :::
 
 Once your embed portal is set up, you can optionally customize the Ask AI interface to match your application's look and feel. Define customization in your embed portal code (AML) so it stays version-controlled and can differ per portal.
