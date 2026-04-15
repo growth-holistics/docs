@@ -64,7 +64,7 @@ To enable filters auto-apply:
    - If editing in **Development**: Publish your changes to Production
    - If editing in **Reporting**: Reload the page
   
-<VideoPlayer src="https://media.holistics.io/7403e878-filter-auto-apply.mp4" />
+<VideoPlayer src="https://media.holistics.io/7403e878-filter-auto-apply.mp4" muted />
 
 ### Disable dashboard auto-run
 By default, dashboards auto-run all widgets upon opening, but you can turn this feature off.
