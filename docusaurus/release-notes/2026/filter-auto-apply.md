@@ -1,7 +1,7 @@
 ---
 slug: filter-auto-apply
 title: "⚡ Filter auto-apply"
-sidebar_label: "Filter Auto-apply"
+sidebar_label: "⚡ Filter Auto-apply"
 description: "Coming soon: enable auto-apply to re-run your dashboard automatically whenever a filter or control value changes — no Apply button required."
 date: 2026-04-29
 tags: [new-feature]
