@@ -106,7 +106,7 @@ In the dashboard filter, you can use `Measure Selector` Parameter Field to dynam
 
 ## Advanced: Metrics selection at Dataset level
 
-If your metrics are defined at the Dataset level, we recommend **creating a dedicated model to store your param** fields. While you can technically place params in any existing model, having a dedicated model gives you a single, predictable place to manage them.
+If your metrics are defined at the dataset level, we recommend **creating a dedicated model to store your parameter fields**. While you can technically place parameter fields in any existing model, having a dedicated model gives you a single, predictable place to manage them.
 
 1. **Create a separate model to contain the `param`**
 
