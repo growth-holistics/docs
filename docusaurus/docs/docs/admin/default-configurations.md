@@ -15,6 +15,8 @@ To avoid stressing load on your database and better user experience, Holistics i
 - For **viewing & exporting data**: The maximum number of rows you can explore/export is **1 million rows**.
 - For **[Google Sheet Export](/docs/delivery/google-sheets)**: We impose a limit of **15,000 rows** per export. However you can request us to increase this limit, please follow the instructions [here](/docs/delivery/google-sheets#how-can-i-export-more-than-15000-rows-on-google-sheet-export).
 
+**Note:** Exports are limited by the **Row Limit** set on each chart (found under the **'Run'** button). Increase this value if your export is capped.
+
 ## Data Modeling Preview
 
 By default, **Data Modeling Preview** will load the first **100,000 rows**.
@@ -30,5 +32,3 @@ Read more about [Slack-scheduled Reports](/docs/delivery/slack-schedules).
 :::
 
 The reports sent to Slack channel will be expired after **a week**.
-
-
