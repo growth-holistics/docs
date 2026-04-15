@@ -11,5 +11,5 @@ Control who can use AI in your organization. This helps you roll out AI graduall
 
 Learn more: [Holistics AI | User Access](/docs/ai/user-access)
 
-<VideoPlayer src="https://cdn.holistics.io/product/ai-user-access-20260415-873.mp4" autoPlay={false} />
+<VideoPlayer src="https://cdn.holistics.io/product/ai-ai-user-access-20260415-874.mp4" autoPlay={false} />
 
