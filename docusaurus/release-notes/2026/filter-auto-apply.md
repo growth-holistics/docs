@@ -21,4 +21,4 @@ Today, every filter change requires a manual Apply click to update the dashboard
 
 **Note:** Auto-apply triggers a query on every filter change. For dashboards with many charts or intensive queries, keep manual Apply to avoid unnecessary query costs.
 
-Learn more: [Enable filter auto-apply](/docs/filter-auto-apply)
+Learn more: [Enable filter auto-apply](/docs/dashboards/settings#enable-filter-auto-apply)
