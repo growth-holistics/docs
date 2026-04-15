@@ -37,6 +37,14 @@
   background-color: var(--ifm-menu-color-background-hover);
 }
 
+.sidebarGroupTitle {
+  color: var(--docsearch-muted-color);
+  display: block;
+  padding: 0.15rem 0.35rem;
+  margin-top: 24px;
+  font-weight: 600;
+}
+
 .sidebarItemLinkActive {
   color: var(--ifm-menu-color-active) !important;
   background-color: var(--ifm-menu-color-background-active);

@@ -21,10 +21,7 @@ export default function BlogSidebarDesktop({sidebar}) {
           {/* BEGIN SWIZZLE */}
           {sidebar.groups && sidebar.groups.map((group) => (
             <div key={group.title}>
-              <div
-                className={styles.sidebarItemLink}
-                style={{ color: 'var(--docsearch-muted-color)', marginTop: 24, fontWeight: 600 }}
-              >
+              <div className={styles.sidebarGroupTitle}>
                 {group.title}
               </div>
               <div style={{paddingRight: 8, marginBottom: 16 }}>

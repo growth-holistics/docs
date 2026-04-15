@@ -6,7 +6,7 @@ import BlogSidebarMobile from '@theme/BlogSidebar/Mobile';
 /** BEGIN SWIZZLE */
 function groupSidebarByMonth(sidebar) {
 
-  const UPCOMING_LABEL = "Upcoming / Experimental";
+  const UPCOMING_LABEL = "Upcoming";
 
   const groups = {};
   groups[UPCOMING_LABEL] = [];
