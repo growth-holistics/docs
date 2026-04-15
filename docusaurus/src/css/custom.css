@@ -1011,6 +1011,102 @@ html[data-theme="dark"] li.api-method > a.menu__link:hover::after {
     color-mix(in srgb, var(--color-green-600) 10%, transparent);
 }
 
+/* ==========================================================================
+   API Method Badges in Main Content - Match Sidebar Colors
+   Override Docusaurus badge variants to match the sidebar pill colors
+   ========================================================================== */
+
+/* GET - Blue (badge--primary) */
+.openapi__method-endpoint .badge--primary {
+  background-color: var(--color-blue-100);
+  color: var(--color-blue-700);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-family: var(--ifm-font-family-monospace);
+  letter-spacing: 0.02em;
+}
+
+/* POST - Green (badge--success) */
+.openapi__method-endpoint .badge--success {
+  background-color: var(--color-green-100);
+  color: var(--color-green-700);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-family: var(--ifm-font-family-monospace);
+  letter-spacing: 0.02em;
+}
+
+/* PUT - Orange (badge--info) - Override default cyan/blue */
+.openapi__method-endpoint .badge--info {
+  background-color: var(--color-orange-100);
+  color: var(--color-orange-700);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-family: var(--ifm-font-family-monospace);
+  letter-spacing: 0.02em;
+}
+
+/* DELETE - Red (badge--danger) */
+.openapi__method-endpoint .badge--danger {
+  background-color: var(--color-red-100);
+  color: var(--color-red-700);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-family: var(--ifm-font-family-monospace);
+  letter-spacing: 0.02em;
+}
+
+/* PATCH - Purple (badge--warning) - Override default yellow/orange */
+.openapi__method-endpoint .badge--warning {
+  background-color: var(--color-purple-100);
+  color: var(--color-purple-700);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-family: var(--ifm-font-family-monospace);
+  letter-spacing: 0.02em;
+}
+
+/* Dark mode */
+[data-theme='dark'] .openapi__method-endpoint .badge--primary {
+  background-color: color-mix(in srgb, var(--color-blue-600) 30%, transparent);
+  color: var(--color-blue-400);
+}
+
+[data-theme='dark'] .openapi__method-endpoint .badge--success {
+  background-color: color-mix(in srgb, var(--color-green-600) 30%, transparent);
+  color: var(--color-green-400);
+}
+
+[data-theme='dark'] .openapi__method-endpoint .badge--info {
+  background-color: color-mix(in srgb, var(--color-orange-600) 30%, transparent);
+  color: var(--color-orange-400);
+}
+
+[data-theme='dark'] .openapi__method-endpoint .badge--danger {
+  background-color: color-mix(in srgb, var(--color-red-600) 30%, transparent);
+  color: var(--color-red-400);
+}
+
+[data-theme='dark'] .openapi__method-endpoint .badge--warning {
+  background-color: color-mix(in srgb, var(--color-purple-600) 30%, transparent);
+  color: var(--color-purple-400);
+}
+
 /* Fix API endpoint URL text visibility */
 .openapi__method-endpoint {
   background-color: var(--ifm-background-surface-color);
