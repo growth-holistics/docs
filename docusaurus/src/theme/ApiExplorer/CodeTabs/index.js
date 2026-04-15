@@ -10,7 +10,8 @@ import React, { cloneElement, useEffect, useRef } from "react";
 import {
   sanitizeTabsChildren,
   useScrollPositionBlocker,
-  useTabs,
+  useTabsContextValue,
+  TabsProvider,
 } from "@docusaurus/theme-common/internal";
 import useIsBrowser from "@docusaurus/useIsBrowser";
 import clsx from "clsx";
@@ -191,16 +192,18 @@ function TabContent({
 }
 
 function TabsComponent(props) {
-  const tabs = useTabs(props);
+  const tabs = useTabsContextValue(props);
   const { className } = props;
 
   return (
-    <div
-      className={clsx("tabs-container openapi-tabs__code-container", className)}
-    >
-      <TabList {...props} {...tabs} />
-      <TabContent {...props} {...tabs} />
-    </div>
+    <TabsProvider value={tabs}>
+      <div
+        className={clsx("tabs-container openapi-tabs__code-container", className)}
+      >
+        <TabList {...props} {...tabs} />
+        <TabContent {...props} {...tabs} />
+      </div>
+    </TabsProvider>
   );
 }
 

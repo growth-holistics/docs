@@ -34,8 +34,8 @@ const config: Config = {
       swcJsMinimizer: true,        // Use SWC to minify JS (instead of Terser)
       swcHtmlMinimizer: true,      // Use SWC to minify HTML
       lightningCssMinimizer: true, // Use Lightning CSS to minify CSS
-      rspackBundler: true,         // Use Rspack to bundle (instead of webpack)
-      mdxCrossCompilerCache: true, // Compile MDX once for browser/Node.js
+      rspackBundler: true,         // Re-enabled after fixing CodeTabs component
+      mdxCrossCompilerCache: true, // Re-enabled after fixing CodeTabs component
     },
   },
 
