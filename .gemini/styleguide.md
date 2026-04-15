@@ -313,6 +313,8 @@ pagination_prev: "previous-page"
 - Be consistent with existing patterns
 - Avoid special characters
 
+**Exception — Release notes:** Slugs in `/docusaurus/release-notes/` use the feature name only (e.g., `slug: feature-name`), without the date prefix. The older pattern `yyyy-mm-feature-name` is deprecated — do not flag existing files using it, but new release notes should follow the `feature-name` convention.
+
 ## Review Checklist
 
 ### Content Review
