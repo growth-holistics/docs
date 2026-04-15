@@ -934,7 +934,6 @@ const sidebars = {
             "docs/dbt-integration/core",
             "docs/dbt-integration/cloud",
             "docs/dbt-integration/when-to-model-in-dbt-vs-holistics",
-            "docs/continuous-integration/dbt-holistics-validation",
             "docs/continuous-integration/automatic-dbt-integration",
           ],
         },

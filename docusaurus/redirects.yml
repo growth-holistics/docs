@@ -1614,3 +1614,7 @@ redirects:
     dst: /docs/ai
   - src: /docs/ai/streamline-workflow
     dst: /docs/ai
+
+  # Apr 2026: Removed unreleased dbt-holistics-validation doc
+  - src: /docs/continuous-integration/dbt-holistics-validation
+    dst: /docs/dbt-integration/
