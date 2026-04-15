@@ -32,6 +32,9 @@ Holistics MCP server supports:
 * **Authentication**:
   * **API Key**: via `X-Holistics-Key` HTTP header
   * OAuth: coming soon
+* **Environment** (`X-Holistics-Env`):
+  * `reporting` (default): Let your AI work with **published** Holistics objects (i.e. objects on your Holistics **Reporting** tab)
+  * `development`: Let your AI work with **unpublished** Holistics objects in your current AMQL project branch (i.e. objects on your Holistics **Development** tab)
 
 ## How to connect
 ### Prerequisites
@@ -55,7 +58,8 @@ Please refer to their linked docs for more details on how to configure.
     "holistics": {
       "url": "<MCP_SERVER_ADDRESS>",
       "headers": {
-        "X-Holistics-Key": "<YOUR_HOLISTICS_API_KEY>"
+        "X-Holistics-Key": "<YOUR_HOLISTICS_API_KEY>",
+        "X-Holistics-Env": "<YOUR_HOLISTICS_ENV>"
       }
     }
   }
@@ -81,7 +85,8 @@ Please refer to their linked docs for more details on how to configure.
         "mcp-remote",
         "<MCP_SERVER_ADDRESS>",
         "--header",
-        "X-Holistics-Key:<YOUR_HOLISTICS_API_KEY>"
+        "X-Holistics-Key:<YOUR_HOLISTICS_API_KEY>",
+        "X-Holistics-Env:<YOUR_HOLISTICS_ENV>"
       ]
     }
   }
@@ -90,6 +95,7 @@ Please refer to their linked docs for more details on how to configure.
 
 **Notes**:
 * Do not leave any spaces between `X-Holistics-Key:` and `<YOUR_HOLISTICS_API_KEY>`
+* Do not leave any spaces between `X-Holistics-Env:` and `<YOUR_HOLISTICS_ENV>`
 
 **Example: [Claude Desktop](https://modelcontextprotocol.io/docs/develop/connect-local-servers#installing-the-filesystem-server)**
 
@@ -123,6 +129,7 @@ async function chat(input: ResponseInput) {
         server_description: 'Holistics MCP to access my BI and business data',
         headers: {
           "X-Holistics-Key": "<YOUR_HOLISTICS_API_KEY>",
+          "X-Holistics-Env": "<YOUR_HOLISTICS_ENV>",
         },
         require_approval: "never", // optional
       },
