@@ -15,6 +15,6 @@ Previously, creating a theme required writing AML code by hand — a tedious pro
 **How it works:**
 1. Open the [Theme Builder Sandbox](https://theme-builder.holistics.io/)
 2. Customize colors, fonts, and layout visually
-3. Export the AML code and paste it into your Holistics theme config
+3. Copy the AML code and paste it into your Holistics **theme.aml** file
 
-Learn more: [Dashboard Themes](/docs/dashboard-themes)
+Learn more: [Dashboard Themes](/docs/dashboards/themes)
