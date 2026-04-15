@@ -1,7 +1,7 @@
 ---
 slug: ai-chat-history
 title: "💬 AI chat history"
-sidebar_label: "AI Chat History"
+sidebar_label: "💬 AI Chat History"
 description: "Your AI conversations are now saved automatically. Revisit, search, and continue past analyses anytime."
 date: 2026-04-07
 tags: [new-feature]
