@@ -28,6 +28,17 @@ const config: Config = {
   ],
   i18n: { defaultLocale: 'en', locales: ['en'], },
 
+  future: {
+    faster: {
+      swcJsLoader: true,           // Use SWC to transpile JS (instead of Babel)
+      swcJsMinimizer: true,        // Use SWC to minify JS (instead of Terser)
+      swcHtmlMinimizer: true,      // Use SWC to minify HTML
+      lightningCssMinimizer: true, // Use Lightning CSS to minify CSS
+      rspackBundler: true,         // Use Rspack to bundle (instead of webpack)
+      mdxCrossCompilerCache: true, // Compile MDX once for browser/Node.js
+    },
+  },
+
   presets: [
     // Classic (Docs)
     [
@@ -40,6 +51,8 @@ const config: Config = {
           rehypePlugins: [rehypeKatex],
           docItemComponent: "@theme/ApiItem",
         },
+
+        blog: false, // Disable blog plugin
 
         theme: {
           customCss: [
