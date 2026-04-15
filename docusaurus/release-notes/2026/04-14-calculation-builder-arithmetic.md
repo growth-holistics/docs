@@ -6,7 +6,7 @@ date: 2026-04-14
 tags: [new-feature]
 ---
 
-<img alt="Arithmetic calculations in Calculation Builder" title="Calculation Builder: Arithmetic" src="https://media.holistics.io/bc6f2fcb-arithmetic-calculation.png" width="1920" height="1080" />
+<img alt="Arithmetic calculations in Calculation Builder" title="Calculation Builder: Arithmetic" src="https://media.holistics.io/7fef5fbc-arithmetic-calculation.png" width="1920" height="1080" />
 
 **Arithmetic calculations** (+, -, ×, ÷) are now available in the Calculation Builder!
 
