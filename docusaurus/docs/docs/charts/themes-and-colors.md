@@ -40,7 +40,7 @@ Once you create a color palette, it is available in the Edit or Explore modal. T
 
 Within a palette, you can tie a specific color to a data value — so that value always shows up in the same color. This is useful for brand colors or values that need to be instantly recognizable.
 
-In this example, let's try to always showing **Face Treatment** in green and **Guess Jeans** in purple.
+In this example, let's try to always show **Face Treatment** in green and **Guess Jeans** in purple.
 
 To do this, follow these steps:
 - Go to the **Colors** settings, select the palette.
