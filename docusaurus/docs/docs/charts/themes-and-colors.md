@@ -47,7 +47,7 @@ To do this, follow these steps:
 - Add the color `purple` and `green`
 - In the **Series Label** section, replace the default label names with the exact data values you want to target (e.g., `Guess Jeans`, `Face Treatment`) 
 
-From that point on, those values will always render in their assigned colors across any chart using this palette.
+From that point on, those values always render in their assigned colors across any chart using this palette.
 
 <img alt="Assigning specific colors to series labels in the palette settings" title="Assign color to value" src="https://media.holistics.io/b6d04c3e-assign-color-to-value.png" width="775" style={{border: '1px solid #e0e0e0'}} />
 
