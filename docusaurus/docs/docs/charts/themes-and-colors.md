@@ -20,7 +20,7 @@ For more info, please see: [Dashboard Themes](/docs/dashboards/themes/index.md)
 With normal charts, you can set the colors of individual chart series by going to Chart Series
 section.
 
-<VideoPlayer title="Apply color palette" src="https://media.holistics.io/6860cfd5-apply-color-pallete.mp4" />
+<VideoPlayer src="https://media.holistics.io/6860cfd5-apply-color-pallete.mp4" />
 
 ## Color Palettes
 Holistics allows you to define a color palette to be used in your chart for consistency.
