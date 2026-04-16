@@ -27,7 +27,7 @@ Holistics allows you to define a color palette to be used in your chart for cons
 
 On the top right, click **Other Settings > Settings > [Colors](https://secure.holistics.io/manage/settings#manage-colors)** to start creating and using new color palettes.
 
-To use a color palette as default, click "Set as Default" (Every chart generated in your team will use this color palette as default)
+To use a color palette as default, click "Set as Default" (Every chart generated in your team uses this color palette by default)
 
 <img alt="" title="" src="https://media.holistics.io/6586ce34-new-palette-created.png" width="1153" height="682" />
 
