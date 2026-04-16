@@ -41,7 +41,7 @@ When multiple facts connect to the same dimensions, there are multiple possible 
 
 Holistics automatically selects the first path because **Tier 1 ranks higher than Tier 4**. The direct dimension-to-fact relationship follows the most common and reliable analytics pattern.
 
-For more details on how path selection works, see [Path Ambiguity in Dataset](/docs/dataset-path-ambiguity).
+For more details on how path selection works, see [Path Ambiguity in Dataset](/docs/joins/path-ambiguity).
 
 ## Step-by-Step Implementation
 
@@ -246,7 +246,7 @@ explore {
 
 - **[Snowflake Dimensions](/docs/modeling/modeling-patterns/snowflake-dimensions)** - Add dimension hierarchies
 - **[Role-Playing Dimensions](/docs/modeling/modeling-patterns/role-playing-dimensions)** - Same dimension, multiple meanings
-- **[Handle Path Ambiguity Guide](/docs/dataset-path-ambiguity)** - Deep dive into ambiguity resolution
+- **[Handle Path Ambiguity Guide](/docs/joins/path-ambiguity)** - Deep dive into ambiguity resolution
 
 ---
 

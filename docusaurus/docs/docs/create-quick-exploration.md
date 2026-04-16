@@ -44,7 +44,7 @@ When you set relationships between models (many-to-one or one-to-one ), we assum
 
 If the field is not unique, when you drag in fields from those two models, a fan-out will happen. The result set will be a Cartesian product of the two models and may "explode" into millions of rows.
 
-Visit [Cannot combine fields due to fan-out issues?](/docs/faqs/fan-out-issue) to learn more about this error and how to troubleshoot it.
+Visit [Cannot combine fields due to fan-out issues?](/docs/joins/troubleshooting-fanout) to learn more about this error and how to troubleshoot it.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/explore_data/fan-out.png" width="1538" height="274" />
 

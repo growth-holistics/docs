@@ -179,7 +179,7 @@ This feature is under development and will be coming soon!
 
 #### Understanding the `model` property in Dataset Dimensions
 
-In this dynamic dimension example, we're referencing fields from multiple models (`countries.name`, `cities.name`, and `users.gender`). To avoid [fan-out issues](/docs/faqs/fan-out-issue), we should assign the dimension to the model at the most granular level in the relationship chain.
+In this dynamic dimension example, we're referencing fields from multiple models (`countries.name`, `cities.name`, and `users.gender`). To avoid [fan-out issues](/docs/joins/troubleshooting-fanout), we should assign the dimension to the model at the most granular level in the relationship chain.
 
 Since our relationships form a hierarchy (countries → cities → users), the `users` model is the appropriate choice because:
 

@@ -295,4 +295,4 @@ Once you've mastered star schema, explore more advanced patterns:
 - [Data Models in Holistics](/docs/data-model)
 - [Relationships Overview](/docs/relationships)
 - [Datasets Overview](/docs/datasets/)
-- [Handle Path Ambiguity](/docs/dataset-path-ambiguity)
+- [Handle Path Ambiguity](/docs/joins/path-ambiguity)

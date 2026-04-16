@@ -1,7 +1,7 @@
 ---
-title: "Path Ambiguity in Dataset"
+title: "Path ambiguity in dataset"
 description: Understanding and resolving ambiguous join paths in datasets
-slug: /docs/dataset-path-ambiguity
+slug: /docs/joins/path-ambiguity
 ---
 
 :::tip Knowledge Checkpoint
@@ -288,3 +288,4 @@ Create separate dimension models for different contexts (e.g., `user_cities` and
 4. **Document complex paths:** Add comments in your AML code explaining why specific paths are chosen for metrics.
 
 5. **Test your metrics:** Always verify that metrics return expected results, especially in datasets with multiple possible paths.
+

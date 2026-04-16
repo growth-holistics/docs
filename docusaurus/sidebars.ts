@@ -449,14 +449,22 @@ const sidebars = {
           type: "category",
           label: "On Joins & Relationships",
           items: [
-            "docs/faqs/how-holistics-handles-joins",
+            "docs/joins/how-joins-work",
             {
               type: "doc",
-              id: "docs/datasets/dataset-path-ambiguity",
+              id: "docs/joins/path-ambiguity",
               label: "Handle Path Ambiguity",
             },
-            "docs/datasets/filter-direction",
-            "docs/faqs/fan-out-issue",
+            {
+              type: "doc",
+              id: "docs/joins/filter-direction",
+              label: "Filter Direction",
+            },
+            {
+              type: "doc",
+              id: "docs/joins/troubleshooting-fanout",
+              label: "Fanout Issue",
+            },
           ],
         },
         {

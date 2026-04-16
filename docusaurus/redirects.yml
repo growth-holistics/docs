@@ -1618,3 +1618,22 @@ redirects:
   # Apr 2026: Removed unreleased dbt-holistics-validation doc
   - src: /docs/continuous-integration/dbt-holistics-validation
     dst: /docs/dbt-integration/
+
+  # Apr 2026: Joins documentation reorganization
+  - src: /docs/faqs/how-holistics-handles-joins
+    dst: /docs/joins/how-joins-work
+
+  - src: /docs/faqs/how-holistics-handle-joins
+    dst: /docs/joins/how-joins-work
+
+  - src: /docs/dataset-path-ambiguity
+    dst: /docs/joins/path-ambiguity
+
+  - src: /docs/filter-direction
+    dst: /docs/joins/filter-direction
+
+  - src: /docs/faqs/fan-out-issue
+    dst: /docs/joins/troubleshooting-fanout
+
+  - src: /docs/fan-out-issue
+    dst: /docs/joins/troubleshooting-fanout

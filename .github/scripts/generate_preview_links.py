@@ -57,12 +57,22 @@ def file_path_to_url(file_path: str) -> str:
 
 
 def parse_numstat_line(line: str) -> Tuple[str, int, int]:
-    """Parse git diff --numstat line: 'added\\tremoved\\tfilepath'."""
+    """Parse git diff --numstat line: 'added\\tremoved\\tfilepath'.
+
+    Handles renamed files in the format: 'path/{old => new}rest' by extracting
+    the new filename.
+    """
     parts = line.split('\t')
     if len(parts) >= 3:
         added = int(parts[0]) if parts[0] != '-' else 0
         removed = int(parts[1]) if parts[1] != '-' else 0
         filepath = parts[2]
+
+        # Handle renamed files: "path/{old => new}rest" -> "path/new/rest"
+        rename_match = re.match(r'(.*)\{.*? => (.*?)\}(.*)', filepath)
+        if rename_match:
+            filepath = rename_match.group(1) + rename_match.group(2) + rename_match.group(3)
+
         return filepath, added, removed
     return '', 0, 0
 

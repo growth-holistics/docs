@@ -27,4 +27,4 @@ Now you can **control which dimensions can be used with each metric** using the 
 ## 📚 Learn more
 
 - [Controlling which dimensions can be used with a metric](/docs/modeling/modeling-patterns/control-dimensions-for-metric): Detailed walkthrough with examples
-- [Controlling filter and grouping paths](/docs/filter-direction): Reference documentation for `filter_direction`
+- [Controlling filter and grouping paths](/docs/joins/filter-direction): Reference documentation for `filter_direction`

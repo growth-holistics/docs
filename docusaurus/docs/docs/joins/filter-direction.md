@@ -1,7 +1,7 @@
 ---
 title: "[Beta] Controlling filter and grouping paths"
 description: Control how filters and groupings flow between models in relationships
-slug: /docs/filter-direction
+slug: /docs/joins/filter-direction
 ---
 
 ## Introduction
@@ -148,3 +148,4 @@ Dataset ecommerce {
 ```
 
 This approach keeps the default `one_way` protection for all other queries while allowing this specific metric to use bidirectional traversal.
+

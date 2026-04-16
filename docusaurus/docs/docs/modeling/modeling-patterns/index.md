@@ -192,9 +192,9 @@ The same dimension used multiple times in a fact table, each with different mean
 - [Datasets Overview](/docs/datasets/)
 
 **Advanced Topics:**
-- [Handle Path Ambiguity](/docs/dataset-path-ambiguity)
+- [Handle Path Ambiguity](/docs/joins/path-ambiguity)
 - [Dataset Relationships](/docs/datasets/dataset-relationships)
 - [with_relationships() Reference](/as-code/reference/with_relationships)
 
 **Troubleshooting:**
-- [Fan-out Issues](/docs/faqs/fan-out-issue)
+- [Fan-out Issues](/docs/joins/troubleshooting-fanout)

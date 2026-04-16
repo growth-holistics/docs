@@ -251,7 +251,7 @@ Model model_name {
 | `datatype` | Specifies the type of time data you are providing to a field | | | 
 | `required_access_grants` | Controls access based on user attributes | ❌ | No direct equivalent in basic AMQL, but Holistics handles access control differently |
 | `required_fields` | Requires additional fields when this field is chosen | ❌ | No direct equivalent |
-| `sql_distinct_key` | Defines the unique entities over which a measure of `type: sum_distinct` or `type: average_distinct` will be calculated | ✅ | Check how Holistics handles [Fanout issue](/docs/faqs/fan-out-issue) | 
+| `sql_distinct_key` | Defines the unique entities over which a measure of `type: sum_distinct` or `type: average_distinct` will be calculated | ✅ | Check how Holistics handles [Fanout issue](/docs/joins/troubleshooting-fanout) | 
 | **Value and Formatting Parameters** | | | |
 | `direction` | Determines the direction that a measure of `type: percent_of_total` or `type: running_total` is calculated when pivots are used | ✅ | Holistics supports native [Percent of Total calculation](/docs/percent-of-total) | 
 | `html` | Modifies HTML output using Liquid templating | ✅ | Holistics supports [HTML Format](/docs/data-format#1-text) |

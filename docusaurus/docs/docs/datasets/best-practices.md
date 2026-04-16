@@ -109,4 +109,4 @@ Please refer to this [doc](/docs/investigate-and-troubleshoot-dw-issues#improvem
     - All Holistics datasets are virtual and they don't take up physical storage space.
 - Common Challenges:
     - Data exploration offers flexibility for business users, but there is the risk of dragging in incompatible dimensions and metrics, or adding non-additive metrics.
-    - Beware of [Fanout Issues](/docs/faqs/fan-out-issue).
+    - Beware of [Fanout Issues](/docs/joins/troubleshooting-fanout).
