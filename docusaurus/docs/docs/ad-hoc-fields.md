@@ -52,7 +52,7 @@ Ad-hoc fields can be created using two views: **Calculation Builder** or **Formu
   </thead>
   <tbody>
     <tr>
-      <td rowspan="11">Basic Aggregations</td>
+      <td rowspan="13">Basic Aggregations</td>
       <td>Count</td>
     </tr>
     <tr><td>Count Distinct</td></tr>
@@ -61,6 +61,8 @@ Ad-hoc fields can be created using two views: **Calculation Builder** or **Formu
     <tr><td>Maximum</td></tr>
     <tr><td>Sum</td></tr>
     <tr><td>Median</td></tr>
+    <tr><td>Continuous Percentile (upcoming)</td></tr>
+    <tr><td>Discrete Percentile (upcoming)</td></tr>
     <tr><td>Sample Standard Deviation</td></tr>
     <tr><td>Population Standard Deviation</td></tr>
     <tr><td>Sample Variance</td></tr>
