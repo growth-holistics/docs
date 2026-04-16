@@ -32,7 +32,7 @@ To use a color palette as default, click "Set as Default" (Every chart generated
 <img alt="Color palette settings showing the Set as Default option" title="Set as Default" src="https://media.holistics.io/6586ce34-new-palette-created.png" width="1153" height="682" />
 
 
-Once you've created a color palette, it will be available in the Edit or Explore modal. To apply it to a chart, simply click its radio button:
+Once you create a color palette, it is available in the Edit or Explore modal. To apply it to a chart, simply click its radio button:
 
 <img alt="Selecting a color palette in the Visualization Settings" title="Apply Palette" src="https://media.holistics.io/34aac2b6-new-palette-in-Viz-Settings.png" width="375" style={{display: 'block', margin: '0 auto'}} />
 
