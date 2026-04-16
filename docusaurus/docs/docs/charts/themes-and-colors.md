@@ -29,7 +29,7 @@ On the top right, click **Other Settings > Settings > [Colors](https://secure.ho
 
 To use a color palette as default, click "Set as Default" (Every chart generated in your team uses this color palette by default)
 
-<img alt="" title="" src="https://media.holistics.io/6586ce34-new-palette-created.png" width="1153" height="682" />
+<img alt="Color palette settings showing the Set as Default option" title="Set as Default" src="https://media.holistics.io/6586ce34-new-palette-created.png" width="1153" height="682" />
 
 
 Once you've created a color palette, it will be available in the Edit or Explore modal. To apply it to a chart, simply click its radio button:
