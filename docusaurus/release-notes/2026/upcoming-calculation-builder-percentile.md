@@ -6,7 +6,7 @@ date: 2026-04-29
 tags: [new-feature]
 ---
 
-<img alt="Percentile calculations in Calculation Builder" title="Calculation Builder: Percentile" src="https://media.holistics.io/d677aea5-calculation-builder-percentile.png" width="1280" height="720" />
+<img alt="Percentile calculations in Calculation Builder" title="Calculation Builder: Percentile" src="https://media.holistics.io/d18cd00a-calculation-builder-percentile.png" width="1280" height="720" />
 
 **Percentile calculations** are coming to the Calculation Builder!
 
