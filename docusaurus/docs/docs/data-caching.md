@@ -45,10 +45,12 @@ Adjusting this parameter means balancing your needs for **performance** (or **c
 - **Short cache duration** gives you fresher data. But the cache expires faster. Users may occasionally suffer a long loading time if the cache already expired. This may also increase the cost (Query-run consumption) due to more queries will be sent to the database.
 - **Long cache duration** yields shorter report loading time, but might give **stale data**.
 
-Please note that currently, the caching
-
-- Cannot be disabled
-- The minimum interval is 10 minutes and cannot be set lower.
+:::info NOTES
+- Caching cannot be disabled
+- The minimum interval is 10 minutes and cannot be set lower
+- To build real-time dashboards, see this [section below](#real-time-dashboards)
+- Updating the Cache Duration only affects **future** cache entries (see [FAQ](#i-have-updated-the-cache-duration-but-it-isnt-effective))
+:::
 
 <!--## Enable Caching
 
@@ -111,6 +113,23 @@ In reports/dashboards, when clicking on the Refresh button, end-users will see t
 
 <img alt="Refresh Cache" title="" src="https://cdn.holistics.io/docs/cache/refresh_cache.png" width="806" height="186" />
 
+## Clear all cache of a database
+You can use [Data Sources' Bust Exploration Cache API](/api/v2/reference/data-sources-bust-exploration-cache) to clear all cache of a data source.
+
+## Real-time dashboards
+To build dashboards that query fresh data every time end-users visit, add a `now` time filter to the dashboard visualizations:
+
+<img alt="modeling-matches-filter" title="modeling-matches-filter" src="https://cdn.holistics.io/product/modeling-matches-filter-20240917-288.png" width="270" height="247" />
+
+<br />
+<br />
+
+When using `now` syntax, each query is still cached. But because the query is different every time, the cache isn't shared between different visits. [Learn more](/docs/datetimes/relative-dates#caching-implications)
+
+:::info Note
+If you add the time filter as a dashboard filter, make sure it is [applied](/docs/filters/date-filters#mapping-a-date-filter) to all visualizations.
+:::
+
 ## FAQs
 
 ### Is the cache invalidated when I change filter values?
@@ -137,3 +156,8 @@ Please refer to this [doc](/docs/datetimes/relative-dates#caching-implications).
 ### What happens if my source table changes everyday, but my cache duration is set to 2 days?
 
 If your dashboard is in cache duration, and your dashboard viewers **do not create modifications that cause new queries to be generated** (like changing a filter, or adding new fields into the report, etc.), Holistics will use the cached query result instead of sending a fresh query to your database. 
+
+### I have updated the Cache Duration but it isn't effective
+Updating the Cache Duration only affects **future** cache entries. It does not modify or invalidate existing cache entries.
+
+You can either _wait_ until the existing cache entries expire, or _forcefully clear_ them by [refreshing individual dashboards](#forcing-reload-from-the-database) or [clearing cache of a whole data source](#clear-all-cache-of-a-database).
