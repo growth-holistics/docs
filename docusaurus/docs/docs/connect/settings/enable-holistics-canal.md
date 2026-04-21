@@ -14,7 +14,7 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
   <thead>
     <tr>
       <th>Database</th>
-      <th>Status</th>
+      <th style={{ width: 150 }}>Status</th>
       <th>Supported version</th>
       <th>Connection pooling</th>
       <th>Parallel download</th>
@@ -72,10 +72,17 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
     </tr>
     <tr>
       <td>ClickHouse</td>
-      <td>🆕 Beta</td>
+      <td>✅ Stable</td>
       <td>See <a href="https://github.com/ClickHouse/ClickHouse/blob/master/SECURITY.md">Supported Versions</a></td>
       <td>✅ Yes</td>
       <td>❌ No</td>
+    </tr>
+    <tr>
+      <td>Databricks</td>
+      <td>✅ Stable</td>
+      <td></td>
+      <td>✅ Yes</td>
+      <td>✅ Yes</td>
     </tr>
     <tr>
       <td>MotherDuck</td>
@@ -85,18 +92,25 @@ To learn about **Holistics Canal**, please head to this [doc](/docs/performance/
       <td>❌ No</td>
     </tr>
     <tr>
-      <td>Databricks</td>
+      <td>Presto</td>
       <td>🆕 Beta</td>
       <td></td>
       <td>✅ Yes</td>
-      <td>✅ Yes</td>
+      <td>❌ No</td>
     </tr>
     <tr>
-      <td>Presto</td>
-      <td>🚧 To be supported</td>
+      <td>Trino</td>
+      <td>🆕 Beta</td>
       <td></td>
-      <td></td>
-      <td></td>
+      <td>✅ Yes</td>
+      <td>❌ No</td>
+    </tr>
+    <tr>
+      <td>Oracle</td>
+      <td>🆕 Beta</td>
+      <td>Oracle &gt;= 19c (not end-of-life)</td>
+      <td>✅ Yes</td>
+      <td>❌ No</td>
     </tr>
   </tbody>
 </table>
@@ -183,6 +197,8 @@ Canal aims to preserve data precision while keeping it readable and efficient. H
     * `BIGDECIMAL` and `BIGNUMERIC` data are _cached_ and _post-processed_ as `double` (aka. `float64`), meaning it can still be computed on your Data Warehouse and displayed to end-users, but with floating-point precision instead of fixed precision.
   * For **MySQL** and **ClickHouse**:
     * **Decimal/Numeric** data with precision **> 38** is _cached_ and _post-processed_ as `double` (aka. `float64`), meaning it can still be computed on your Data Warehouse and displayed to end-users, but with floating-point precision instead of fixed precision.
+  * For **Oracle**:
+    * **NUMBER without a specified precision** is _cached_ and _post-processed_ as `NUMBER(38, 9)`
   * Workarounds for decimals that are larger than `decimal(38, 9)`:
     * Truncate/round to make them smaller: For example, instead of processing in meters, convert your data into kilometers. Canal only operates on the _result_ of your data, so you can still perform big computations first, then convert the result to smaller numbers later before returning the query result.
     * Convert into `text` -> cannot apply numeric calculations but can still display them.
