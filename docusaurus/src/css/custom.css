@@ -1398,14 +1398,16 @@ html[data-theme='dark'] {
 /* Scrollbar styling for all scrollable areas */
 @media (pointer: fine) {
   html, body, .thin-scrollbar,
-  [class*="docMainContainer"] {
+  [class*="docMainContainer"],
+  [class*="openapi"] {
     scrollbar-width: thin;
   }
 
   html::-webkit-scrollbar,
   body::-webkit-scrollbar,
   .thin-scrollbar::-webkit-scrollbar,
-  [class*="docMainContainer"]::-webkit-scrollbar {
+  [class*="docMainContainer"]::-webkit-scrollbar,
+  [class*="openapi"]::-webkit-scrollbar {
     height: var(--ifm-scrollbar-size);
     width: var(--ifm-scrollbar-size);
   }
@@ -1413,7 +1415,8 @@ html[data-theme='dark'] {
   html::-webkit-scrollbar-track,
   body::-webkit-scrollbar-track,
   .thin-scrollbar::-webkit-scrollbar-track,
-  [class*="docMainContainer"]::-webkit-scrollbar-track {
+  [class*="docMainContainer"]::-webkit-scrollbar-track,
+  [class*="openapi"]::-webkit-scrollbar-track {
     background: var(--ifm-scrollbar-track-background-color);
     border-radius: 10px;
   }
@@ -1421,7 +1424,8 @@ html[data-theme='dark'] {
   html::-webkit-scrollbar-thumb,
   body::-webkit-scrollbar-thumb,
   .thin-scrollbar::-webkit-scrollbar-thumb,
-  [class*="docMainContainer"]::-webkit-scrollbar-thumb {
+  [class*="docMainContainer"]::-webkit-scrollbar-thumb,
+  [class*="openapi"]::-webkit-scrollbar-thumb {
     background: var(--ifm-scrollbar-thumb-background-color);
     border-radius: 10px;
     border: 1px solid var(--color-gray-300);
@@ -1430,57 +1434,24 @@ html[data-theme='dark'] {
   html::-webkit-scrollbar-thumb:hover,
   body::-webkit-scrollbar-thumb:hover,
   .thin-scrollbar::-webkit-scrollbar-thumb:hover,
-  [class*="docMainContainer"]::-webkit-scrollbar-thumb:hover {
+  [class*="docMainContainer"]::-webkit-scrollbar-thumb:hover,
+  [class*="openapi"]::-webkit-scrollbar-thumb:hover {
     background: var(--ifm-scrollbar-thumb-hover-background-color);
   }
 }
 
 /* ==========================================================================
-   Page Layout - Header fixed, footer fixed, only content scrolls
+   Page Layout - Sticky navbar, normal page scroll, sticky TOC
    ========================================================================== */
 
-html, body {
-  height: 100%;
-}
-
-/* Main Docusaurus container */
-#__docusaurus {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
-
-/* Navbar stays fixed on top */
+/* Navbar stays sticky at top */
 nav.navbar {
-  flex-shrink: 0;
+  position: sticky;
+  top: 0;
   z-index: 100;
 }
 
-/* Main content area scrolls */
-.docLayout_mkm0 {
-  display: flex;
-  flex: 1;
-  overflow: hidden;
-}
-
-/* Footer stays fixed at bottom */
-.footer {
-  flex-shrink: 0;
-}
-
-/* Main doc container takes available space and scrolls */
-.docMainContainer_TBSr {
-  flex: 1;
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-
-/* TOC sticky offset: since docMainContainer scrolls independently
-   (already below the navbar), remove the navbar height from the top offset */
-.docMainContainer_TBSr .theme-doc-toc-desktop {
-  top: 1rem;
-  max-height: calc(100% - 2rem);
-}
+/* TOC uses default Docusaurus sticky behavior - no custom overrides needed */
 
 /* ==========================================================================
    OpenAPI Explorer - Remove internal scrollbars
@@ -1496,6 +1467,7 @@ nav.navbar {
   overflow: visible !important;
   flex: none !important;
 }
+
 
 /* Allow form sections to expand naturally */
 .openapi-explorer__request-form,
