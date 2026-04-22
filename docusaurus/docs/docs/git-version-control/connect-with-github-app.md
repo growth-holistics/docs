@@ -80,7 +80,7 @@ You have two options:
 
 You'll see this if your GitHub org requires approval for new app installations. Even if an org owner approves the request on GitHub, the connection can't finish automatically. This is a GitHub platform limitation.
 
-<img src="https://media.holistics.io/1b291775-request-flow.png" alt="request-flow.png" />
+<img alt="GitHub app installation request flow showing the approval required state" title="GitHub App approval request flow" src="https://media.holistics.io/1b291775-request-flow.png" width="800" height="400" />
 
 To get unblocked:
 
