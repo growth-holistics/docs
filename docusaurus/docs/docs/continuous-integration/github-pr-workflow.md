@@ -8,19 +8,38 @@ sidebar_label: 'Github (Pull Request)'
 
 This guide walks you through setting up the Pull Request (PR) Workflow in Holistics for GitHub repositories.
 
-## How to set up
+The setup depends on how you connected your repo to Holistics:
 
-:::info Notes
-Holistics uses a [**GitHub Personal Access Token**](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) to:
+- **If you connected via [GitHub App](/docs/git-version-control/connect-with-github-app)**: PR Workflow uses the same app, so there's nothing extra to configure. Just toggle it on. Skip ahead to [Setup for GitHub App users](#setup-github-app).
+- **If you connected via [SSH Deploy Key](/docs/git-version-control/connect-with-ssh-deploy-key)**: the Deploy Key handles code sync, but PRs need GitHub API access, which requires a **Personal Access Token**. See [Setup for SSH Deploy Key users](#setup-deploy-key).
+
+## Setup for GitHub App users {#setup-github-app}
+
+If your repo is connected via GitHub App, enabling PR Workflow is a single toggle:
+
+1. Navigate to **Settings → Project Settings → Git Integration**.
+2. Toggle on **Enable PR Workflow**.
+
+That's it. No token to create, no scopes to configure. The GitHub App handles PR creation, status tracking, and auto-publish on merge using its existing installation.
+
+Skip ahead to [Step 3: Configure PR required or optional](#step-3-configure-pr-required-or-optional).
+
+## Setup for SSH Deploy Key users {#setup-deploy-key}
+
+If you connected via SSH Deploy Key, you'll need a **GitHub Personal Access Token** so Holistics can call the GitHub API to:
+
 - Create Pull Requests in your repository
 - Monitor PR status (open, closed, or merged)
-- Enable necessary actions based on PR status (for e.g., auto trigger publish when the PR is merged to `master` branch)
+- Trigger actions based on PR status (e.g., auto-publish when a PR is merged to `master`)
+
+:::tip Consider switching to GitHub App
+The [GitHub App method](/docs/git-version-control/connect-with-github-app) removes the need for a Personal Access Token entirely. One setup enables both code sync and PR Workflow. If your org allows it, switching is usually simpler long-term than managing PAT expirations.
 :::
 
 ### Prerequisites
 
-- You have [connected to your GitHub repository](/docs/git-version-control/external-git) to Holistics.
-- You have **admin permission** to the repository that you have connected to Holistics.
+- You have [connected your GitHub repository](/docs/git-version-control/connect-with-ssh-deploy-key) to Holistics via SSH Deploy Key.
+- You have **admin permission** to the repository that you've connected to Holistics.
 
 ### Step 1: Enable PR workflow for your organization 
 
@@ -98,7 +117,7 @@ After pasting the token in Holistics, you may need to wait for approval before t
 
 </div>
 
-### Step 3: Configure PR required or optional
+### Step 3: Configure PR required or optional {#step-3-configure-pr-required-or-optional}
 
 Admin can control whether Pull Requests are mandatory or optional for all changes. For detailed configuration instructions, see [**configure PR workflow required or optional**](/docs/continuous-integration/pr-workflow-auto-deploy#configure-pr-workflow-required-or-optional) in the main workflow documentation.
 

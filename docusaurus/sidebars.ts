@@ -864,6 +864,8 @@ const sidebars = {
               label: "Version Control with Git",
             },
             { type: "doc", id: "docs/git-version-control/external-git" },
+            { type: "doc", id: "docs/git-version-control/connect-with-github-app" },
+            { type: "doc", id: "docs/git-version-control/connect-with-ssh-deploy-key" },
             { type: "doc", id: "docs/git-version-control/branch-management" },
             { type: "doc", id: "docs/git-version-control/version-restore" },
             {
