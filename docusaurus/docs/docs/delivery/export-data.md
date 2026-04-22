@@ -8,9 +8,33 @@ Holistics offers multiple ways to export and share dashboard data to both intern
 ## Export Data
 
 ### Export to a Local File
-You can save your dashboard as a **PDF, PNG, or Excel** file for offline use or sharing.
 
-<img alt="Ad hoc export data" title="" src="https://media.holistics.io/58c9197b-export-data.png" />
+You can export data from a dashboard in two ways: exporting the entire dashboard, or exporting a single widget.
+
+**Dashboard export**
+
+Use the **Export** button at the top right of the dashboard to save the entire dashboard as a **PDF, PNG, or Excel** file. Dashboard-level interactions (dashboard filters, date drill-down controls) are reflected in the export.
+
+<img alt="Dashboard export" title="" src="https://media.holistics.io/11708dea-Dashboard-export.png" />
+
+**Widget export**
+
+Click a widget's context menu and select **Export** to export that individual chart. Available formats:
+- **Data export:** PDF, Excel, CSV (Raw data), CSV (Formatted data)
+- **Image export:** PNG, JPEG, SVG
+
+<img alt="Widget export" title="" src="https://media.holistics.io/c2a58a6f-Widget-export.png" />
+
+Widget exports reflect any ad-hoc interactions you have applied to that widget:
+- **Block-level filters** (include/exclude values, Top N/Bottom N) - export shows only the filtered values
+- **Date drill-down** - export captures the zoomed-in time period, not the full default date range
+- **Breakdown changes** - export reflects the modified grouping dimension
+
+What you see on screen is what you get in the export. No extra steps needed.
+
+:::info Note
+Ad-hoc widget interactions are reflected in **widget exports** only, not in dashboard-level exports.
+:::
 
 ### Export to Email / Slack / Google Sheets / SFTP / Telegram
 Deliver dashboards to colleagues or clients through various channels, either **on-demand** or **on a recurring schedule**:
