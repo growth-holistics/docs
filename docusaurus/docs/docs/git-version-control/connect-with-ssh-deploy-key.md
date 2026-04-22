@@ -2,6 +2,7 @@
 title: "Connect with SSH Deploy Key"
 description: "Connect Holistics to your Git repository via SSH Deploy Key for GitLab, Bitbucket, or other SSH-compatible providers"
 sidebar_label: "SSH Deploy Key"
+slug: "/docs/git-version-control/connect-with-ssh-deploy-key"
 ---
 
 ## Introduction
