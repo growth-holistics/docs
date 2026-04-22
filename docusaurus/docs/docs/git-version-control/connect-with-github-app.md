@@ -69,7 +69,7 @@ Once connected, your Version Control Settings page shows the connected repositor
 
 This happens when the app was installed with **Only select repositories** and your target wasn't one of them. 
 
-<img src="https://media.holistics.io/64faf5fa-cannot-find-repo.png" alt="cannot-find-repo.png" />
+<img alt="GitHub repository selection dropdown showing the target repository is missing" title="Missing repository in dropdown" src="https://media.holistics.io/64faf5fa-cannot-find-repo.png" width="800" height="400" />
 
 You have two options:
 
