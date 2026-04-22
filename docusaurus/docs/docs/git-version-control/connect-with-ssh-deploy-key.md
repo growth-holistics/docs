@@ -31,7 +31,7 @@ Before you start, make sure:
 
     Regardless of which provider you use, make sure **not to initialize the repository with any default files** (README, LICENSE, etc.). Below is an example for GitHub:
 
-    <img src="https://cdn.holistics.io/docs/as-code/github-option.png" width="700" height="700" />
+<img alt="GitHub repository creation page showing the option to not initialize with a README" title="Create an empty repository on GitHub" src="https://cdn.holistics.io/docs/as-code/github-option.png" width="700" height="700" />
 
 2. In Holistics, navigate to the **Version Control Settings** page.
 
