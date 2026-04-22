@@ -2,6 +2,7 @@
 title: "Connect with GitHub App"
 description: "Connect Holistics to your GitHub repository via the Holistics GitHub App for org-level, secure integration"
 sidebar_label: "GitHub App"
+slug: "/docs/git-version-control/connect-with-github-app"
 ---
 
 ## Introduction
