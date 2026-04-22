@@ -70,7 +70,7 @@ Do not rewrite or modify commit history (e.g. force push) in your external repos
 
 ### What happens if I unlink my connection to an external repository?
 
-![Dialog box confirming unlinking from an external Git repository](https://cdn.holistics.io/product/modeling-unlink-external-git-20250203-580.png)
+<img alt="Dialog box confirming unlinking from an external Git repository" title="Unlink external Git repository dialog" src="https://cdn.holistics.io/product/modeling-unlink-external-git-20250203-580.png" width="580" height="300" />
 
 No worries, unlinking won't delete your changes or break anything. Your projects and dashboards keep working normally because everything is stored in Holistics' internal repository. **You can unlink anytime without any impact**.
 
