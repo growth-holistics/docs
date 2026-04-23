@@ -1,43 +1,200 @@
 ---
-title: "Holistics AI Skills"
+title: "AI Skills"
 sidebar_label: "AI Skills"
-description: "Define programmable AI skills in AML with per-user access control, so different teams get tailored AI responses."
+description: "Reusable, packaged instructions that teach Holistics AI how to perform specific tasks quickly and consistently"
 ---
 
-:::info Coming Soon
-AI Skills is coming soon. Reach out to us via support@holistics.io if you're interested in early access.
-:::
+## What are AI skills?
 
-## Overview
+AI Skills are reusable, packaged instructions that teach your AI agent how to perform a specific task.
 
-If you've used custom skills in AI assistants (like Claude, ChatGPT, or Copilot), you'll get the idea. **AI Skills** brings the same concept to Holistics AI: instead of cramming everything into a single `context.aml` file, Analysts can define multiple skill definitions right in AML, each scoped to specific teams with its own instructions, data references, and access controls.
+Think of them as playbooks the AI can pull off the shelf at the right moment. Instead of writing a long prompt every time to explain how you want a task done, you invoke the skill — or the AI invokes it automatically based on context — and the job gets done consistently.
 
-## Key capabilities
+**Why this matters:**
 
-- **Domain-specific skills**: create a `finance_skill` and an `ecommerce_skill` with different instructions, terminology, and dataset references. Each team gets AI responses tailored to their work.
-- **Per-user access control**: use user attribute expressions to restrict skills by department, role, or any attribute (e.g., `disabled: user.department != 'Finance'`).
-- **Flexible activation modes**: skills can auto-activate when relevant, require manual invocation via slash commands, or stay hidden as background context. Six modes are available: auto, manual, always-on, hidden, disabled, and switchable variants.
-- **Dynamic context references**: inject datasets, contexts, or files with preloaded (`${}`) or lazy (`@Context:`, `@Dataset:`, `@File:`) references. Lazy references keep the AI's context window lean until content is actually needed.
-- **Import from existing docs**: upload Claude or markdown skill files and convert them into AML skill definitions.
+- **Institutional knowledge as code.** Turn your team's playbooks and domain expertise into reusable assets — not tribal knowledge locked in one person's head.
+- **Consistency.** Every team member gets the same methodology, every time.
+- **Speed.** Routine tasks that used to take hours become a single prompt.
 
-## How it works
+<VideoPlayer src="https://cdn.holistics.io/product/ai-ai-skills-20260423-882.mp4" autoPlay={false} />
 
-Skills are defined as an AML type in the data model:
 
-```aml
-Skill finance_analysis {
-  label: "Finance Analysis"
-  disabled: H.current_user.team != "Finance"
-  description: @md Specialized AI skill for finance team queries;;
-  content: @md Use ${finance_metrics} for all queries;;
-}
-```
+## Creating AI skills
 
-End-users interact with skills through slash commands (`/finance_analysis`), UI toggles, or simply by chatting. The AI auto-selects relevant skills by default. Analysts control who sees which skills and how they are activated.
+### Who can create
 
-## Use cases
+Admins and analysts.
 
-- **Domain specialization**: finance, ecommerce, and support teams each get skills with domain-specific instructions and data references, instead of sharing one generic context.
-- **Standardized reporting**: a `client_performance_report` skill defines exactly which KPIs to pull, how to group them, and what benchmarks to compare against, so every team member gets consistent output.
-- **Multi-step analysis**: a `quarterly_business_review` skill guides the AI through a sequence: pull revenue by region, compare to targets, flag underperformers, and cross-reference with marketing spend.
-- **Data quality checks**: a `data_quality_audit` skill runs a series of checks (missing IDs, duplicates, threshold breaches) and produces a structured summary with a health score.
+### Where to create
+
+Go to **Development → Add AI Skill**.
+
+### What goes into a skill
+
+- **Name** (required): Unique identifier for the skill.
+- **Label**: Display name shown to users.
+- **Description** (required): What the skill does and when to use it. The AI reads this to decide when to activate the skill.
+- **Content** (required): Knowledge and instructions the AI follows when the skill is active.
+- **Invocation**: How the skill gets triggered:
+  - **Auto** (default): AI decides when to invoke based on the user's question.
+  - **Manual**:  End users must invoke it explicitly.
+- **User**: Restrict who can access the skill by attribute expression. For example, `disabled: H.current_user.team != "Finance"` means the skill is only for Finance team.
+
+<VideoPlayer src="https://cdn.holistics.io/product/ai-create-ai-skills-20260423-883.mp4" autoPlay={false} />
+
+### Best practices
+
+- **Clearly define the job.** State what the skill does and when it should trigger. Include the phrases users actually say — not just formal terminology.
+- **One job = one skill.** If a skill does three things, split it into three. The AI picks the right specific skill faster than it navigates a mega-skill.
+- **Write instructions, not essays.** Use imperative voice ("Pull revenue from the semantic model"), give step-by-step guidance, and explain reasoning only where it changes the output.
+- **Show the output format explicitly.** Templates beat descriptions. If you want a specific structure, write it out literally.
+- **Give 1–2 worked examples.** One input → output pair is worth hundreds of words of explanation.
+- **Reference assets.** Point to metrics or other analytic assets in your semantic layer instead of redefining them inline. Duplicated logic drifts over time.
+- **Test and iterate.** Try the skill on 3–5 real user phrasings before rolling it out. If it doesn't trigger when it should, refine the description first — that's where triggering is decided.
+
+## Common use cases
+
+Teams use AI Skills to solve a few recurring problems: repeatable work that takes too long, team-specific context the AI keeps missing, and conventions the AI doesn't follow consistently.
+
+### Workflow
+
+A **repeatable analysis your team runs the same way each time** — fixed steps, known output format.
+
+Reach for this when the task is well-defined and the output should look the same every time.
+
+Examples:
+- Weekly business review — summarizes how key metrics moved, ready before your Monday meeting.
+- Promotion campaign analysis — the standard readout you run after every promo.
+- Anomaly investigation — walks through segments to find what caused a spike or drop.
+
+### Team library
+
+A **curated set of skills built for one team** — its workflows, vocabulary, datasets, and reporting conventions. Scope skills to a team so only the right people see them, and the AI reaches for the right one when someone from that team asks a question.
+
+Reach for this when a team has a recurring set of questions that share the same background knowledge.
+
+Examples:
+- Finance — P&L, balance sheet, cash flow, ARR waterfall, finance terms
+- Marketing — campaign performance, attribution breakdown, channel mix, marketing terms.
+- Product — activation funnel, feature adoption, retention cohorts, product terms.
+
+### Convention
+
+**Rules the AI should follow** whenever it does a certain kind of work. These are the shared foundation other skills build on — usually invoked through chaining, not directly.
+
+Reach for this when you keep correcting the AI the same way across different tasks.
+
+Examples:
+
+- Time period conventions — called whenever a query references quarters, years, or "last period."
+- Auto-layout rules — called whenever a dashboard is built.
+- Chart formatting standards — called whenever a visualization is produced.
+
+## Using AI skills
+
+Three ways skills get invoked:
+
+- **Automatically:** The AI picks up on what you're asking and activates the right skill. Ask "why did sales drop?" and `anomaly_investigation` kicks in.
+- **Chained:** One skill calls another in the background. For example, `dashboard_building` automatically calls `auto_layout` when it's time to arrange the charts.
+- **Manually:** Type `/` and pick a skill — e.g., `/fin_profit_and_loss`. Handy when you want explicit control, when more than one skill could apply, or when you'd rather pick than type.
+
+{/*
+## Example skills
+
+<details>
+<summary>**Weekly business review**</summary>
+
+**Name:** `weekly_business_review`
+
+---
+
+**Description:** Generate a summary of how key metrics changed from last week to this week. Skill triggered when user asks for WBR, weekly update, Monday report, or similar.
+
+---
+
+**Content:**
+
+**Step 1: Determine the comparison window**
+
+- Default: most recently completed ISO week vs. the week before it.
+- Override if the user specifies a different window.
+
+**Step 2: Determine which metrics to compare**
+
+Priority order:
+
+1. Metrics the user explicitly names.
+
+2. If user has a pinned or mentioned dashboard, use the metrics extracted from the dashboard's AML.
+
+3. If user has a pinned or mentioned dataset, use the metrics defined in the dataset.
+
+4. Metrics extracted from a dataset that user has used most frequently and recently.
+
+5. If none of the above, ask the user which metrics to include. Always pull existing metrics. Never compute new metrics in this report.
+
+**Step 3: Compute changes**
+
+- Absolute change: this_week - last_week
+- % change: (this_week - last_week) / last_week
+- If either week has no value, mark N/A and skip styling.
+
+**Step 4: Determine direction**
+
+- If not yet instructed anywhere, use your judgement to determine the good direction and the bad direction.
+
+**Step 5: Display the answer**
+
+- Fill in the template below and display it to user. It's the only thing user will see.
+- Do not display any visualizations you searched or created in the process.
+
+📊 Weekly Business Review (use heading 1)
+
+Week from [date] to [date]
+
+💡 Highlights (use heading 2)
+
+Pick up to 3 metrics with the largest % change (either direction). Lead with unfavorable moves.
+
+🔢 Metric table (use heading 2)
+
+A table of: 1) key metrics, 2) last week value, 3) this week value, 4) changes, and 5) changes in percentage.
+
+💪 Recommended actions (use heading 2)
+
+Only include up to 3 actions directly supported by a metric movement in this report. If nothing is clearly actionable thus no recommended actions at all, write "No action recommended this week."
+
+**Example**
+
+User: "Give me this week's WBR for the revenue dashboard"
+
+Output:
+
+**# Weekly Business Review**
+
+Week from 2026-04-13 to 2026-04-19
+
+**## Highlights**
+
+- Revenue grew 6.2% WoW, driven by expansion MRR
+- New signups dropped 14% — worst week in Q2
+- Gross margin held flat at 78%
+
+**## Metric table**
+
+|** Metric **|** Last week **|** This week **|** Change **|** % **|
+
+|---|---|---|---|---|
+
+| Revenue | \$1.20M | \$1.27M |  +\$70K |  +6.2% |
+
+| New signups | 420 | 361 |  -59 |  -14.0% |
+
+| Gross margin | 78% | 78% |  0 |  0% |
+
+**## Recommended actions**
+
+- Investigate the signup drop — check paid channel performance first.
+
+</details>
+*/}
