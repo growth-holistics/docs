@@ -6,7 +6,7 @@ date: 2027-04-02
 tags: [upcoming]
 ---
 
-<video src="https://media.holistics.io/3b2eea34-ask-ai-customization.mp4" autoPlay loop muted playsInline style={{width: '100%'}} />
+<VideoPlayer src="https://media.holistics.io/3b2eea34-ask-ai-customization.mp4" />
 
 **Customize Ask AI Experience** lets Ask AI feel like a native part of your product.
 
@@ -46,5 +46,5 @@ EmbedPortal ecommerce_portal {
 }
 ```
 
-Icons resolve per UI location: if a per-section icon is set, it takes priority. Otherwise, it falls back to `global.icon`, then the default Holistics AI icon. All fields are optional.
+Icons resolve per UI location: per-section icons take priority, falling back to global.icon and then the default Holistics AI icon. All fields are optional.
 
