@@ -539,6 +539,49 @@ const sidebars = {
             },
             {
               type: "category",
+              label: "Reused Blocks",
+              link: { type: "doc", id: "docs/reused-blocks" },
+              items: [
+                "docs/reused-blocks",
+                {
+                  type: "doc",
+                  id: "docs/canvas-dashboard/guides/build-library-blocks",
+                  label: "Block Library - Reusable Components",
+                },
+                "docs/canvas-dashboard/reusable-components",
+              ],
+            },
+            {
+              type: "category",
+              label: "Custom Styling",
+              items: [
+                "docs/dashboards/themes/index",
+                "docs/canvas-dashboard/guides/use-external-theme-builder",
+                "docs/dashboards/themes/use-custom-fonts",
+                "docs/dashboards/themes/custom-css",
+              ],
+            },
+            "docs/canvas-dashboard/mobile-responsive",
+            "docs/dashboards/default-dashboard-template",
+            "docs/dashboards/settings",
+            "docs/dashboards/quick-dashboards",
+            {
+              type: "category",
+              label: "Guides",
+              items: [
+                "docs/canvas-dashboard/guides/embed-external-content",
+                "docs/canvas-dashboard/build-similar-dashboards",
+                "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
+              ],
+            },
+          ],
+        },
+        {
+          type: "category",
+          label: "Dashboard Controls",
+          items: [
+            {
+              type: "category",
               label: "Filter Controls",
               items: [
                 // TODO-P2: Update filter controls
@@ -563,9 +606,14 @@ const sidebars = {
                 },
               ],
             },
-            // TODO: Add Date Drill controls here
-            "docs/dashboards/pop-controls",
-            "docs/dashboards/date-drill-controls",
+            {
+              type: "category",
+              label: "Date Controls",
+              items: [
+                "docs/dashboards/date-drill-controls",
+                "docs/dashboards/pop-controls",
+              ],
+            },
             {
               type: "category",
               label: "Dynamic Controls",
@@ -620,43 +668,6 @@ const sidebars = {
                   id: "docs/modeling/query-parameters",
                   label: "Dynamic Query Model",
                 },
-              ],
-            },
-            {
-              type: "category",
-              label: "Reused Blocks",
-              link: { type: "doc", id: "docs/reused-blocks" },
-              items: [
-                "docs/reused-blocks",
-                {
-                  type: "doc",
-                  id: "docs/canvas-dashboard/guides/build-library-blocks",
-                  label: "Block Library - Reusable Components",
-                },
-                "docs/canvas-dashboard/reusable-components",
-              ],
-            },
-            {
-              type: "category",
-              label: "Custom Styling",
-              items: [
-                "docs/dashboards/themes/index",
-                "docs/canvas-dashboard/guides/use-external-theme-builder",
-                "docs/dashboards/themes/use-custom-fonts",
-                "docs/dashboards/themes/custom-css",
-              ],
-            },
-            "docs/canvas-dashboard/mobile-responsive",
-            "docs/dashboards/default-dashboard-template",
-            "docs/dashboards/settings",
-            "docs/dashboards/quick-dashboards",
-            {
-              type: "category",
-              label: "Guides",
-              items: [
-                "docs/canvas-dashboard/guides/embed-external-content",
-                "docs/canvas-dashboard/build-similar-dashboards",
-                "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
               ],
             },
           ],
