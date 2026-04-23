@@ -1,14 +1,16 @@
 ---
-title: "Parent-Child Filter"
+title: "Parent-child filter"
+sidebar_label: "Parent-Child Filter"
+description: "Learn how to set up parent-child filters in Holistics to dynamically limit filter options based on viewer selections, creating cascading filter relationships in your dashboards."
 ---
 
-## What is Parent-Child Filter?
+## What is parent-child filter?
 
 Parent-child filters limit the suggested values viewers can choose from in a filter (child) based on the selected values in other filters (parent)
 
 <VideoPlayer src="https://media.holistics.io/3cl6x0-parents-child-filter.mp4" />
 
-## How to Set Up Parent-Child Filter
+## How to set up parent-child filter
 
 To set up the Parent-Child filter, you need at least 2 filters: one as the Parent and one as the Child. The Parent filter limits the suggested values of the Child filter.
 
@@ -22,7 +24,7 @@ In Holistics, we will start at the Parent filter and link it to the Child filter
 - Some filters in the Child Filters section cannot be toggled on because the filter type is not [Field](/docs/filters/field-filters). For more information, please visit the Parent-child filter relationship section.
 - One Parent filter can have many Child filters and vice versa.
 
-## How Does The Parent-Child Filter Work?
+## How does the parent-child filter work?
 
 When viewers open the field suggestion of the Child filter, Holistics will run a query with the condition of the **Child filter's settings and the selected values of the Parent filter**.
 
@@ -38,7 +40,7 @@ When viewers click on the **City** filter to open the drop-down, Holistics will 
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/parent-child-filter/prfilter-after.png" width="691" height="414" />
 
-### Parent-Child Relationship
+### Parent-child relationship
 
 Whether a Parent filter can limit the Child filter's values depends on 3 factors:
 
@@ -56,7 +58,7 @@ Whether a Parent filter can limit the Child filter's values depends on 3 factors
 | 6        | Non-field          | Field             | Yes                |               | Linkable                                                 |
 | 7        | Non-field          | Field             | No                 |               | Linkable but Parent's values do not limit Child's values |
 
-### Parent-Child Direction
+### Parent-child direction
 
 When you link a Parent to Child filter, it's a one-way direction. This means when you select a value in Parent, it will limit the Child filter's suggested values. If you select a value in Child, it will not limit the Parent filter's suggested values.
 
