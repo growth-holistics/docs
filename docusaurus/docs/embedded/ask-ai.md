@@ -120,39 +120,46 @@ Once your embed portal is set up, you can customize the Ask AI interface to matc
 
 ### What you can customize
 
-<img alt="Customize Ask AI interface in Embedded Analytics" title="Customize Ask AI interface" src="https://media.holistics.io/231033dc-ask-ai-customization.png" />
-
 #### Chat page
 
-The chat page appears on the dedicated AI page, dashboards, and Explore Data. You can customize the icon, welcome message (`intro.header` and `intro.body`), and prompt placeholder text.
+The chat page is where users interact with Ask AI - it appears on the AI page, in dashboards, and in data exploration. You can customize the icon, welcome message, and prompt placeholder of the chat page.
 
-**AI page:**
-
-<img alt="Chat page on AI page" title="Chat page on AI page" src="https://media.holistics.io/b6ff1bac-chat-page-ai-page.png" />
-
-**Dashboard:**
-
-<img alt="Chat page on dashboard" title="Chat page on dashboard" src="https://media.holistics.io/500b3b06-chat-page-dashboard.png" />
-
-**Explore Data:**
-
-<img alt="Chat page on Explore Data" title="Chat page on Explore Data" src="https://media.holistics.io/df543b4c-chat-page-explore-data.png" />
+<div style={{display: 'flex', gap: '12px', alignItems: 'flex-start'}}>
+  <figure style={{margin: 0, flex: 1, minWidth: 0, textAlign: 'center'}}>
+    <img alt="Chat page on AI page" src="https://media.holistics.io/b6ff1bac-chat-page-ai-page.png" style={{width: '100%', height: 'auto'}} />
+    <figcaption style={{fontWeight: 500}}>Ask AI page</figcaption>
+  </figure>
+  <div style={{width: '1px', backgroundColor: '#e0e0e0', alignSelf: 'stretch'}} />
+  <figure style={{margin: 0, flex: 1, minWidth: 0, textAlign: 'center'}}>
+    <img alt="Chat page on dashboard" src="https://media.holistics.io/500b3b06-chat-page-dashboard.png" style={{width: '100%', height: 'auto'}} />
+    <figcaption style={{fontWeight: 500}}>Dashboard</figcaption>
+  </figure>
+  <div style={{width: '1px', backgroundColor: '#e0e0e0', alignSelf: 'stretch'}} />
+  <figure style={{margin: 0, flex: 1, minWidth: 0, textAlign: 'center'}}>
+    <img alt="Chat page on Explore Data" src="https://media.holistics.io/df543b4c-chat-page-explore-data.png" style={{width: '100%', height: 'auto'}} />
+    <figcaption style={{fontWeight: 500}}>Data exploration</figcaption>
+  </figure>
+</div>
 
 #### Toolbar
 
-The AI button appears across dashboards, datasets, and widgets. You can replace its icon using `toolbar.icon`.
+The toolbar button is how users open Ask AI from wherever they are - it appears across dashboards, datasets, and widgets. You can customize the icon of the toolbar button.
 
-<img alt="Toolbar icon" title="Toolbar icon" src="https://media.holistics.io/b2cc8fde-ask-ai-toolbar-icon.png" />
+<figure style={{margin: 0, display: 'inline-block', width: '80%'}}>
+  <img alt="Toolbar icon" src="https://media.holistics.io/b2cc8fde-ask-ai-toolbar-icon.png" style={{width: '100%', height: 'auto'}} />
+</figure>
 
 #### Left panel
 
-The sidebar shows the AI icon and assistant name. You can replace the icon using `left_panel.icon` and rename the assistant using `assistant_name`.
+The left panel is the sidebar entry point to Ask AI. You can customize the icon and name of the left panel.
 
-<img alt="Left panel icon" title="Left panel icon" src="https://media.holistics.io/4f932eb9-ask-ai-left-panel-icon.png" />
+<figure style={{margin: 0, display: 'inline-block', width: '30%'}}>
+  <img alt="Left panel icon" src="https://media.holistics.io/cd882773-embed-ask-ai-left-panel.png" style={{width: '100%', height: 'auto'}} />
+</figure>
 
 ### Syntax
 
-Customize Ask AI via the `ai` attribute in your `EmbedPortal` definition:
+You can customize Ask AI using the `ai` attribute in your `EmbedPortal` definition:
 
 ```aml title="sales_portal.embed.aml"
 EmbedPortal sales_portal {
@@ -185,6 +192,10 @@ EmbedPortal sales_portal {
   }
 }
 ```
+
+Here's how each property maps to the interface:
+
+<img alt="Customize Ask AI interface in Embedded Analytics" title="Customize Ask AI interface" src="https://media.holistics.io/231033dc-ask-ai-customization.png" />
 
 ### Properties reference
 
