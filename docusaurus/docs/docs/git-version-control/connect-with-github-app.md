@@ -49,11 +49,15 @@ Before you start, make sure:
 
 3. Click **Install on GitHub**. A popup window opens to GitHub.
 
+    :::caution Allow popups from Holistics
+    Your browser must allow popups from Holistics for this step to work. If nothing happens when you click the button, check your browser's address bar for a blocked-popup icon and allow popups for the Holistics site, then try again.
+    :::
+
 4. On GitHub, complete the install:
 
     - Pick the organization or personal account you want to install the app on.
     - Choose **All repositories** or **Only select repositories** (and pick the ones you want).
-    - Review the permissions (contents, pull requests, metadata) and click **Install**.
+    - Click **Install**.
 
     If the Holistics app is already installed on your org, GitHub will show an **Update repository access** page instead of the install page. Use it to add the target repo (or remove ones you no longer want), then click **Save**.
 
@@ -93,6 +97,10 @@ To get unblocked:
 At Step 3, click **Change organization** to pick a different org or personal account. Your previous installation isn't affected. The app stays installed there until an org admin removes it.
 
 ## Managing the connection
+
+:::info Your Holistics work isn't affected
+If the app is uninstalled, suspended, or loses access to a repo, your Holistics development workflow keeps working normally. You can still edit code, create branches, and commit. What pauses is the sync to your GitHub repository and the ability to create pull requests, until the connection is restored.
+:::
 
 ### Disconnect in Holistics vs. uninstall on GitHub
 
@@ -136,11 +144,15 @@ The GitHub App method is designed around org-level control and least-privilege a
 
 ### What permissions does the app request, and why?
 
+The Holistics GitHub App only requests **repository permissions**. It does not request any organization or account permissions, so it has no visibility into your org membership, billing, or personal account data.
+
+Within repository permissions, the app requests:
+
 - `contents: read/write`: to clone your repo and push commits.
 - `pull requests: read/write`: to create PRs, track their status, and trigger auto-publish on merge.
 - `metadata: read`: required by GitHub for all apps (basic repo info).
 
-We don't request `administration`, `members`, or any org-level permission.
+We don't request `administration` or any other repository permission beyond what's listed above.
 
 ### Can the app create a new GitHub repository for me?
 
