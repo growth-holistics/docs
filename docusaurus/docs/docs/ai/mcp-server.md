@@ -40,8 +40,9 @@ Holistics MCP server supports:
 ### Prerequisites
 1. Enable Holistics AI and MCP server in your Holistics workspace [settings](/docs/ai/ai-settings)
 <img alt="ai-mcp-setting" title="ai-mcp-setting" src="https://cdn.holistics.io/product/ai-mcp-setting-20250910-807.png" width="2464" height="744" />
-2. Obtain a [Holistics API key](/api/v2/getting-started)
-3. Obtain the [MCP server address](#protocol) of your data center
+2. Obtain a [Holistics API key](/api/v2/getting-started) for `<YOUR_HOLISTICS_API_KEY>`
+3. Obtain the [MCP server address](#protocol) of your data center for `<MCP_SERVER_ADDRESS>`
+4. Decide the target [Holistics environment](#protocol) for `<YOUR_HOLISTICS_ENV>`
 
 ### Using remote url config
 Example supported tools:
@@ -84,9 +85,8 @@ Please refer to their linked docs for more details on how to configure.
         "-y",
         "mcp-remote",
         "<MCP_SERVER_ADDRESS>",
-        "--header",
-        "X-Holistics-Key:<YOUR_HOLISTICS_API_KEY>",
-        "X-Holistics-Env:<YOUR_HOLISTICS_ENV>"
+        "--header", "X-Holistics-Key:<YOUR_HOLISTICS_API_KEY>",
+        "--header", "X-Holistics-Env:<YOUR_HOLISTICS_ENV>"
       ]
     }
   }
