@@ -29,6 +29,8 @@ Admins and analysts.
 
 Go to **Development → Add AI Skill**.
 
+<VideoPlayer src="https://cdn.holistics.io/product/ai-create-ai-skills-20260423-883.mp4" autoPlay={false} />
+
 ### What goes into a skill
 
 - **Name** (required): Unique identifier for the skill.
@@ -38,9 +40,36 @@ Go to **Development → Add AI Skill**.
 - **Invocation**: How the skill gets triggered:
   - **Auto** (default): AI decides when to invoke based on the user's question.
   - **Manual**:  End users must invoke it explicitly.
-- **User**: Restrict who can access the skill by attribute expression. For example, `disabled: H.current_user.team != "Finance"` means the skill is only for Finance team.
+- **Allow switching invocation**: Allows end-users to toggle between automatic and manual invocation.
+- **User**: Restrict who can access the skill by attribute expression. 
 
-<VideoPlayer src="https://cdn.holistics.io/product/ai-create-ai-skills-20260423-883.mp4" autoPlay={false} />
+**Code example:**
+
+```aml
+Skill fin_profit_and_loss {
+
+  label: "Profit and loss"
+
+  disabled: H.current_user.team != "Finance" //Only Finance team can use
+
+  description: ''''
+    Produces a P&L for a given period.
+    Use when a user asks for a P&L, income statement, or profitability 
+    — e.g., "show me the P&L for Q2," "how profitable were we last month," "income statement YTD."
+  ''''
+
+  content: @md
+    Pull revenue, COGS, and all expenses from ${finance_dataset}.
+    Compute gross profit, net profit and their margins. 
+    Present as a Metric Sheet with a monthly time dimension over the last 12 periods.
+    Show variance against plan and the prior period.      
+  ;;
+
+  invocation: "auto"
+
+  allow_switching_invocation: true
+}
+```
 
 ### Best practices
 
@@ -96,7 +125,7 @@ Three ways skills get invoked:
 
 - **Automatically:** The AI picks up on what you're asking and activates the right skill. Ask "why did sales drop?" and `anomaly_investigation` kicks in.
 - **Chained:** One skill calls another in the background. For example, `dashboard_building` automatically calls `auto_layout` when it's time to arrange the charts.
-- **Manually:** Type `/` and pick a skill — e.g., `/fin_profit_and_loss`. Handy when you want explicit control, when more than one skill could apply, or when you'd rather pick than type.
+- **Manually:** Use **slash** (`/`) and pick a skill — e.g., `/fin_profit_and_loss`. Handy when you want explicit control, when more than one skill could apply, or when you'd rather pick than type.
 
 {/*
 ## Example skills
