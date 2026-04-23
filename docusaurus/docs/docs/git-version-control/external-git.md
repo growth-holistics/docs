@@ -9,7 +9,7 @@ External Git is available to all customers in **Standard Plan and above**.
 
 ## Introduction
 
-Holistics stores your analytics code in an internal Git repository by default. Connecting it to your own external repository lets you use your team's existing Git tools and workflows on GitHub, GitLab, Bitbucket, or any SSH-compatible provider.
+Holistics stores your analytics code in an internal git repository by default. Connecting it to your own external repository lets you use your team's existing git tools and workflows on GitHub, GitLab, Bitbucket, or any SSH-compatible provider.
 
 Benefits of connecting an external repository:
 
@@ -29,9 +29,9 @@ When you connect an external repository, Holistics mirrors your analytics code t
 
 Holistics supports two connection methods. Pick the one that fits your setup:
 
-### GitHub App (Recommended for GitHub users)
+### [Upcoming] GitHub App (recommended for GitHub users)
 
-Connect at the **organization level**. One setup enables both code sync and PR Workflow, with no SSH keys or personal access tokens to manage. The integration belongs to the organization, so team changes don't break anything.
+Connect at the **organization level**. One setup enables both code sync and PR workflow, with no SSH keys or personal access tokens to manage. The integration belongs to the organization, so team changes don't break anything.
 
 → [Connect with GitHub App](/docs/git-version-control/connect-with-github-app)
 
@@ -42,7 +42,7 @@ Connect using an SSH key pair scoped to a single repository. Required for **GitL
 → [Connect with SSH Deploy Key](/docs/git-version-control/connect-with-ssh-deploy-key)
 
 :::info Repository must be empty
-Whichever method you choose, your external repository must be either **completely empty** (no commits, no README, no LICENSE) or **previously connected to Holistics**. Otherwise the Git histories won't match and the connection will fail.
+Whichever method you choose, your external repository must be either **completely empty** (no commits, no README, no LICENSE) or **previously connected to Holistics**. Otherwise the git histories won't match and the connection will fail.
 :::
 
 ## After connecting
