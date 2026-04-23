@@ -40,7 +40,7 @@ Go to **Development → Add AI Skill**.
 - **Invocation**: How the skill gets triggered:
   - **Auto** (default): AI decides when to invoke based on the user's question.
   - **Manual**:  End users must invoke it explicitly.
-- **Allow switching invocation**: Whether end-users can switch the invocation.
+- **Allow switching invocation**: Allows end-users to toggle between automatic and manual invocation.
 - **User**: Restrict who can access the skill by attribute expression. 
 
 **Code example:**
