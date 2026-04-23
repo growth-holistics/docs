@@ -9,6 +9,6 @@ tags: [new-feature]
 
 You can now connect your own **Claude** account to Holistics AI. Bring your Claude API key, pick your preferred models, and run Holistics AI with full control over cost and usage.
 
-Learn more: [Bring Your Own LLM | Anthropic](/docs/ai/bring-your-own-llm#anthropic)
+Learn more: [Bring Your Own LLM](/docs/ai/bring-your-own-llm)
 
 <VideoPlayer src="https://cdn.holistics.io/product/ai-ai-provider-anthropic-20260421-876.mp4" autoPlay={false} />
