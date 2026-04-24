@@ -127,7 +127,8 @@ function RoadmapCard({
     day: 'numeric',
     timeZone: 'UTC',
   });
-  const formatted = formatDate(item.date, dateFormatter);
+  const showDate = item.status !== 'backlog' && item.status !== 'upcoming';
+  const formatted = showDate ? formatDate(item.date, dateFormatter) : null;
   const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     // Let modifier-clicks (cmd/ctrl/shift/middle) behave as normal links so
     // users can still open the full page in a new tab.
@@ -442,11 +443,11 @@ export default function RoadmapPage({content}: Props): JSX.Element {
 
   return (
     <Layout
-      title="Public Product Roadmap"
+      title="Product Roadmap"
       description="See what just shipped and what's shipping next at Holistics.">
       <div className={styles.page}>
         <header className={styles.header}>
-          <h1 className={styles.title}>Public Product Roadmap</h1>
+          <h1 className={styles.title}>Product Roadmap</h1>
           <p className={styles.subtitle}>
             What just got shipped, and what's shipping next.
           </p>

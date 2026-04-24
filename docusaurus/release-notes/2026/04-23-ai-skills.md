@@ -7,8 +7,8 @@ date: 2026-04-23
 tags: [new-feature]
 ---
 
+<VideoPlayer src="https://cdn.holistics.io/product/ai-ai-skills-20260423-882.mp4" autoPlay={false} />
+
 **AI Skills** are now available. Turn your team's playbooks and domain expertise into reusable, packaged instructions — so Holistics AI can run the task consistently every time, without re-explaining it in every prompt.
 
 Learn more: [AI Skills](/docs/ai/skills)
-
-<VideoPlayer src="https://cdn.holistics.io/product/ai-ai-skills-20260423-882.mp4" autoPlay={false} />

@@ -63,9 +63,46 @@ function handleEmbedKeydown(event) {
   postCloseToParent();
 }
 
+// Break links out of the iframe so they navigate the top window instead of
+// loading inside the modal. Runs in the capture phase so it pre-empts React
+// Router's click handler (which would otherwise do a client-side nav inside
+// the iframe).
+function handleEmbedClick(event) {
+  if (!document.body.classList.contains('modal-embed')) return;
+  if (event.defaultPrevented) return;
+  if (event.button !== 0) return;
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+  const anchor = event.target?.closest?.('a[href]');
+  if (!anchor) return;
+
+  const explicitTarget = anchor.getAttribute('target');
+  if (explicitTarget && explicitTarget !== '_self') return;
+
+  const href = anchor.getAttribute('href');
+  if (!href || href.startsWith('#')) return;
+  if (/^(mailto:|tel:|javascript:)/i.test(href)) return;
+
+  let url;
+  try {
+    url = new URL(anchor.href, window.location.href);
+  } catch {
+    return;
+  }
+
+  event.preventDefault();
+  event.stopPropagation();
+  try {
+    window.top.location.href = url.href;
+  } catch {
+    window.location.href = url.href;
+  }
+}
+
 if (typeof window !== 'undefined') {
   sync(window.location);
   document.addEventListener('keydown', handleEmbedKeydown);
+  document.addEventListener('click', handleEmbedClick, true);
 }
 
 export function onRouteUpdate({location}) {
