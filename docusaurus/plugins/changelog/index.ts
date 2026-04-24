@@ -3,7 +3,7 @@
  *
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
- * 
+ *
  * Notes from Holistics (2025-06)
  * - This plugin is used to generate the changelog page.
  * - The changelog page is generated from the release-notes folder.
@@ -11,10 +11,12 @@
  * - Modifications:
  *   - The configureWebpack function is modified to make it work, particularly the metadataPath.
  *   - Change from loading from CHANGELOG.md to loading from release-notes folder.
+ *   - Publishes backlog permalinks via setGlobalData so the swizzled
+ *     BlogSidebar can hide `roadmap_status: backlog` posts from the
+ *     sidebar only (their pages/index/feed/sitemap stay intact).
  **/
 
 import path from 'path';
-import fs from 'fs-extra';
 import pluginContentBlog from '@docusaurus/plugin-content-blog';
 import {aliasedSitePath, docuHash, normalizeUrl} from '@docusaurus/utils';
 
@@ -50,6 +52,24 @@ const ChangelogPlugin: typeof pluginContentBlog =
           ]);
         });
         return content;
+      },
+
+      async contentLoaded(args) {
+        await blogPlugin.contentLoaded?.(args);
+
+        // Expose backlog permalinks for the sidebar swizzle to hide.
+        // `unlisted: true` would also strip them from index/feed/sitemap.
+        const backlogPermalinks = args.content.blogPosts
+          .filter((post) => {
+            const status = post.metadata.frontMatter?.roadmap_status;
+            return (
+              typeof status === 'string' &&
+              status.trim().toLowerCase() === 'backlog'
+            );
+          })
+          .map((post) => post.metadata.permalink);
+
+        args.actions.setGlobalData({backlogPermalinks});
       },
 
       /**

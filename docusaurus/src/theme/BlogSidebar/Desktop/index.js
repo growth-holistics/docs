@@ -2,9 +2,17 @@ import React from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import {translate} from '@docusaurus/Translate';
+import {usePluginData} from '@docusaurus/useGlobalData';
 import styles from './styles.module.css';
 
 export default function BlogSidebarDesktop({sidebar}) {
+  // Hide `roadmap_status: backlog` posts from the sidebar only; they stay
+  // listed on the index, feed, sitemap, and keep their own page.
+  const changelogData = usePluginData('changelog-plugin');
+  const backlogPermalinks = new Set(
+    (changelogData && changelogData.backlogPermalinks) || [],
+  );
+  const isBacklog = (permalink) => backlogPermalinks.has(permalink);
   return (
     <aside className="col col--3">
       <nav
@@ -26,7 +34,12 @@ export default function BlogSidebarDesktop({sidebar}) {
               </div>
               <div style={{paddingRight: 8, marginBottom: 16 }}>
                 {group.items.map((item) => (
-                  <li key={item.permalink} className={styles.sidebarItem}>
+                  <li
+                    key={item.permalink}
+                    className={clsx(
+                      styles.sidebarItem,
+                      isBacklog(item.permalink) && 'blog-sidebar-item-backlog',
+                    )}>
                     <Link
                       isNavLink
                       to={item.permalink}
@@ -41,7 +54,12 @@ export default function BlogSidebarDesktop({sidebar}) {
           ))}
           {/* Only a new conditional logic is added to below block */}
           {!sidebar.groups && sidebar.items.map((item) => (
-            <li key={item.permalink} className={styles.sidebarItem}>
+            <li
+              key={item.permalink}
+              className={clsx(
+                styles.sidebarItem,
+                isBacklog(item.permalink) && 'blog-sidebar-item-backlog',
+              )}>
               <Link
                 isNavLink
                 to={item.permalink}

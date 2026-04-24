@@ -188,10 +188,9 @@ const config: Config = {
           position: 'left' 
         },
         {
-          href: 'https://roadmap.holistics.io/',
+          to: '/roadmap',
           label: 'Roadmap',
           position: 'left',
-          className: 'navbar-item-no-icon',
         },
         {
           href: 'https://docs-v3.holistics.io',
@@ -235,6 +234,7 @@ const config: Config = {
         },
       },
     ],
+    './plugins/roadmap/index.ts',
     [
       './plugins/changelog/index.ts',
       {

@@ -1,7 +1,15 @@
 import React from 'react';
+import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import {NavbarSecondaryMenuFiller} from '@docusaurus/theme-common';
+import {usePluginData} from '@docusaurus/useGlobalData';
+
 function BlogSidebarMobileSecondaryMenu({sidebar}) {
+  const changelogData = usePluginData('changelog-plugin');
+  const backlogPermalinks = new Set(
+    (changelogData && changelogData.backlogPermalinks) || [],
+  );
+  const isBacklog = (permalink) => backlogPermalinks.has(permalink);
   return (
     <ul className="menu__list">
       {/* BEGIN SWIZZLE */}
@@ -15,7 +23,12 @@ function BlogSidebarMobileSecondaryMenu({sidebar}) {
           </div>
           <div style={{ paddingLeft: 12, paddingRight: 8, marginBottom: 12 }}>
             {group.items.map((item) => (
-              <li key={item.permalink} className="menu__list-item">
+              <li
+                key={item.permalink}
+                className={clsx(
+                  'menu__list-item',
+                  isBacklog(item.permalink) && 'blog-sidebar-item-backlog',
+                )}>
                 <Link
                   isNavLink
                   to={item.permalink}
@@ -30,7 +43,12 @@ function BlogSidebarMobileSecondaryMenu({sidebar}) {
       ))}
       {/* Only a new conditional logic is added to below block */}
       {!sidebar.groups && sidebar.items.map((item) => (
-        <li key={item.permalink} className="menu__list-item">
+        <li
+          key={item.permalink}
+          className={clsx(
+            'menu__list-item',
+            isBacklog(item.permalink) && 'blog-sidebar-item-backlog',
+          )}>
           <Link
             isNavLink
             to={item.permalink}

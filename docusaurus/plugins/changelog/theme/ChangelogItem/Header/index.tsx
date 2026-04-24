@@ -42,6 +42,10 @@ function ChangelogLabels() {
 
 function ChangelogDateBadge() {
   const {metadata} = useBlogPost();
+  const roadmapStatus =
+    typeof metadata.frontMatter?.roadmap_status === 'string'
+      ? metadata.frontMatter.roadmap_status.trim().toLowerCase()
+      : null;
   const postDate = new Date(metadata.date);
   const isFutureDate = postDate > new Date();
   const dateTimeFormat = useDateTimeFormat({
@@ -50,6 +54,15 @@ function ChangelogDateBadge() {
     year: 'numeric',
     timeZone: 'UTC',
   });
+
+  let label: string;
+  if (roadmapStatus === 'backlog') {
+    label = 'Backlog';
+  } else if (isFutureDate) {
+    label = 'Upcoming';
+  } else {
+    label = dateTimeFormat.format(postDate);
+  }
 
   return (
     <div className="margin-vert--md">
@@ -60,7 +73,7 @@ function ChangelogDateBadge() {
             <path strokeLinecap="round" d="M7 4V2.5M17 4V2.5M2.5 9h19"/>
           </g>
         </svg>
-        {isFutureDate ? 'Upcoming' : dateTimeFormat.format(postDate)}
+        {label}
       </span>
     </div>
   );

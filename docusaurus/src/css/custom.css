@@ -1588,3 +1588,42 @@ nav.navbar {
   font-weight: 500;
   opacity: 0.6;
 }
+
+/* Sidebar-only hide for `roadmap_status: backlog` posts. */
+.blog-sidebar-item-backlog {
+  display: none;
+}
+
+/* Embed mode: used by the roadmap modal to strip site chrome from iframed
+   release-note pages (body.modal-embed is toggled by plugins/roadmap/client/embed.js). */
+body.modal-embed .navbar,
+body.modal-embed .footer,
+body.modal-embed .theme-doc-breadcrumbs,
+body.modal-embed .theme-doc-toc-desktop,
+body.modal-embed .theme-doc-toc-mobile,
+body.modal-embed [class*='announcementBar_'],
+body.modal-embed nav[aria-label='Blog list page navigation'],
+body.modal-embed nav[aria-label='Blog recent posts navigation'],
+body.modal-embed .pagination-nav,
+body.modal-embed .changelog-back-link {
+  display: none !important;
+}
+
+body.modal-embed aside.col--3 {
+  display: none !important;
+}
+
+body.modal-embed main.col,
+body.modal-embed main.col--7 {
+  flex: 0 0 100% !important;
+  max-width: 100% !important;
+}
+
+body.modal-embed main {
+  padding-top: 1.5rem;
+}
+
+body.modal-embed .container {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
