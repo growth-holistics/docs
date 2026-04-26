@@ -57,7 +57,7 @@ function ChangelogDateBadge() {
 
   let label: string;
   if (roadmapStatus === 'backlog') {
-    label = 'Backlog';
+    label = 'Planned';
   } else if (isFutureDate) {
     label = 'Upcoming';
   } else {

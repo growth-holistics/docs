@@ -12,7 +12,7 @@ async function pathExists(p: string): Promise<boolean> {
   }
 }
 
-type RoadmapStatus = 'backlog' | 'upcoming' | 'beta' | 'released';
+type RoadmapStatus = 'backlog' | 'upcoming' | 'released';
 
 export type RoadmapItem = {
   slug: string;
@@ -115,7 +115,6 @@ function determineStatus(
     if (
       normalized === 'backlog' ||
       normalized === 'upcoming' ||
-      normalized === 'beta' ||
       normalized === 'released'
     ) {
       return normalized;

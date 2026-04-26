@@ -3,7 +3,6 @@ slug: 2025-12-10-create-canvas-dashboards-in-personal-workspace
 title: "📊 Create Canvas Dashboards in Personal Workspace"
 description: "Announcing the ability for users to save Canvas Dashboards directly to their personal workspace."
 date: 2025-12-10
-roadmap_status: beta
 ---
 
 # 📊 Create Canvas Dashboards in Personal Workspace

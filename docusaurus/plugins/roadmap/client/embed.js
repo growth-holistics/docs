@@ -39,10 +39,16 @@ function sync(location) {
   if (embed && !isInIframe()) {
     stripModalParam();
     document.body.classList.remove('modal-embed');
+    stopHeightReporting();
     return;
   }
 
   document.body.classList.toggle('modal-embed', embed);
+  if (embed) {
+    startHeightReporting();
+  } else {
+    stopHeightReporting();
+  }
 }
 
 function postCloseToParent() {
@@ -57,10 +63,86 @@ function postCloseToParent() {
   }
 }
 
+function postHeightToParent(height) {
+  if (!isInIframe()) return;
+  try {
+    window.parent.postMessage(
+      {type: 'roadmap-modal-height', height},
+      window.location.origin,
+    );
+  } catch {
+    // Cross-origin frames will throw; we intentionally only target same-origin.
+  }
+}
+
+let resizeObserver = null;
+
+function measureContentHeight() {
+  // Docusaurus' main container has a viewport-tall min-height — even with
+  // chrome hidden, body.scrollHeight reports that floor and not the actual
+  // article size. Prefer the article's own bottom relative to the document so
+  // the modal can shrink to fit short release notes.
+  const article = document.querySelector('article');
+  if (article) {
+    const rect = article.getBoundingClientRect();
+    const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+    // Add a little breathing room so the bottom border/padding isn't flush
+    // against the modal edge.
+    return Math.ceil(rect.bottom + scrollY + 24);
+  }
+  return Math.ceil(
+    Math.max(
+      document.documentElement.scrollHeight,
+      document.body.scrollHeight,
+    ),
+  );
+}
+
+function startHeightReporting() {
+  if (resizeObserver || typeof ResizeObserver === 'undefined') {
+    if (document.body.classList.contains('modal-embed')) {
+      postHeightToParent(measureContentHeight());
+    }
+    return;
+  }
+  resizeObserver = new ResizeObserver(() => {
+    if (!document.body.classList.contains('modal-embed')) return;
+    postHeightToParent(measureContentHeight());
+  });
+  // Watch both the article (so layout changes inside it bubble up) and the
+  // documentElement (covers font loading, image decode, etc. that reflow
+  // ancestors).
+  const article = document.querySelector('article');
+  if (article) resizeObserver.observe(article);
+  resizeObserver.observe(document.documentElement);
+  postHeightToParent(measureContentHeight());
+}
+
+function stopHeightReporting() {
+  if (resizeObserver) {
+    resizeObserver.disconnect();
+    resizeObserver = null;
+  }
+}
+
 function handleEmbedKeydown(event) {
   if (event.key !== 'Escape') return;
   if (!document.body.classList.contains('modal-embed')) return;
   postCloseToParent();
+}
+
+function handleParentMessage(event) {
+  if (event.origin !== window.location.origin) return;
+  const data = event.data;
+  if (!data || typeof data !== 'object') return;
+  // The parent asks the iframe to remeasure on its own load event so the first
+  // open reflects post-layout content height (the initial measurement during
+  // module load can fire before fonts/images settle).
+  if (data.type === 'roadmap-modal-measure') {
+    if (document.body.classList.contains('modal-embed')) {
+      postHeightToParent(measureContentHeight());
+    }
+  }
 }
 
 // Break links out of the iframe so they navigate the top window instead of
@@ -103,6 +185,25 @@ if (typeof window !== 'undefined') {
   sync(window.location);
   document.addEventListener('keydown', handleEmbedKeydown);
   document.addEventListener('click', handleEmbedClick, true);
+  window.addEventListener('message', handleParentMessage);
+  // Once the iframe document has fully loaded (images/fonts settled), send a
+  // post-layout measurement — covers cases where the initial in-module
+  // measurement fired before layout was final.
+  if (document.readyState === 'complete') {
+    if (document.body.classList.contains('modal-embed')) {
+      postHeightToParent(measureContentHeight());
+    }
+  } else {
+    window.addEventListener(
+      'load',
+      () => {
+        if (document.body.classList.contains('modal-embed')) {
+          postHeightToParent(measureContentHeight());
+        }
+      },
+      {once: true},
+    );
+  }
 }
 
 export function onRouteUpdate({location}) {

@@ -6,7 +6,7 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {useDateTimeFormat} from '@docusaurus/theme-common/internal';
 import styles from './styles.module.css';
 
-type RoadmapStatus = 'backlog' | 'upcoming' | 'beta' | 'released';
+type RoadmapStatus = 'backlog' | 'upcoming' | 'released';
 
 type RoadmapItem = {
   slug: string;
@@ -29,9 +29,8 @@ type Props = {
 };
 
 const COLUMNS: Array<{id: RoadmapStatus; label: string; badgeClass: string}> = [
-  {id: 'backlog', label: 'Backlog', badgeClass: styles.columnBadgeBacklog},
+  {id: 'backlog', label: 'Planned', badgeClass: styles.columnBadgeBacklog},
   {id: 'upcoming', label: 'Upcoming', badgeClass: styles.columnBadgeUpcoming},
-  {id: 'beta', label: 'In Beta', badgeClass: styles.columnBadgeBeta},
   {id: 'released', label: 'Released', badgeClass: styles.columnBadgeReleased},
 ];
 
@@ -180,6 +179,7 @@ function RoadmapModal({
   const titleId = `roadmap-modal-title-${item.slug}`;
   const [fallback, setFallback] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const [contentHeight, setContentHeight] = useState<number | null>(null);
 
   const clearFallbackTimer = useCallback(() => {
     if (fallbackTimerRef.current !== null) {
@@ -225,9 +225,14 @@ function RoadmapModal({
     // never reaches this window. embed.js forwards Esc as a postMessage.
     const handleMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin) return;
-      const data = event.data as {type?: string} | null;
+      const data = event.data as {type?: string; height?: number} | null;
       if (data?.type === 'roadmap-modal-close') {
         onClose();
+      } else if (
+        data?.type === 'roadmap-modal-height' &&
+        typeof data.height === 'number'
+      ) {
+        setContentHeight(data.height);
       }
     };
     window.addEventListener('message', handleMessage);
@@ -237,6 +242,7 @@ function RoadmapModal({
   useEffect(() => {
     setFallback(false);
     setLoaded(false);
+    setContentHeight(null);
     fallbackTimerRef.current = window.setTimeout(() => {
       setFallback(true);
       fallbackTimerRef.current = null;
@@ -257,7 +263,12 @@ function RoadmapModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}>
-      <div className={styles.modalContent} ref={modalContentRef}>
+      <div
+        className={styles.modalContent}
+        ref={modalContentRef}
+        style={
+          contentHeight !== null ? {height: `${contentHeight}px`} : undefined
+        }>
         <h2 id={titleId} className="sr-only" style={{position: 'absolute', left: '-9999px'}}>
           {item.title}
         </h2>
@@ -275,10 +286,23 @@ function RoadmapModal({
           className={styles.modalIframe}
           src={`${item.permalink}?modal=1`}
           title={item.title}
-          onLoad={() => {
+          onLoad={(event) => {
             clearFallbackTimer();
             setFallback(false);
             setLoaded(true);
+            // Ask the iframe for a post-layout height measurement; the
+            // initial in-module measurement can fire before fonts/images
+            // settle, so the first open would otherwise stay at the default
+            // 88vh until the next ResizeObserver tick.
+            const iframe = event.currentTarget;
+            try {
+              iframe.contentWindow?.postMessage(
+                {type: 'roadmap-modal-measure'},
+                window.location.origin,
+              );
+            } catch {
+              // Cross-origin iframes can't be reached — same-origin only.
+            }
           }}
           onError={() => {
             clearFallbackTimer();
@@ -310,6 +334,7 @@ function Column({
   items,
   totalCount,
   showMoreHref,
+  wide,
   onOpenItem,
 }: {
   id: RoadmapStatus;
@@ -318,17 +343,26 @@ function Column({
   items: RoadmapItem[];
   totalCount: number;
   showMoreHref?: string;
+  // Doubles the column width and lays cards out in a 2-column masonry flow
+  // instead of the default single-column stack.
+  wide?: boolean;
   onOpenItem: (item: RoadmapItem, trigger: HTMLElement) => void;
 }) {
   const headingId = `roadmap-column-${id}`;
   const hasMore = showMoreHref && totalCount > items.length;
+  const columnClassName = wide
+    ? `${styles.column} ${styles.columnWide}`
+    : styles.column;
+  const cardsClassName = wide
+    ? `${styles.cards} ${styles.cardsGrid}`
+    : styles.cards;
   return (
-    <section className={styles.column} aria-labelledby={headingId}>
+    <section className={columnClassName} aria-labelledby={headingId}>
       <div className={styles.columnHeader} id={headingId}>
         <span className={`${styles.columnBadge} ${badgeClass}`}>{label}</span>
         <span className={styles.columnCount}>{totalCount}</span>
       </div>
-      <div className={styles.cards}>
+      <div className={cardsClassName}>
         {items.length === 0 ? (
           <div className={styles.empty}>No entries</div>
         ) : (
@@ -359,7 +393,6 @@ export default function RoadmapPage({content}: Props): JSX.Element {
   const grouped: Record<RoadmapStatus, RoadmapItem[]> = {
     backlog: [],
     upcoming: [],
-    beta: [],
     released: [],
   };
   for (const item of items) {
@@ -367,7 +400,6 @@ export default function RoadmapPage({content}: Props): JSX.Element {
   }
   grouped.backlog.sort((a, b) => a.title.localeCompare(b.title, currentLocale));
   grouped.upcoming.sort((a, b) => compareByDate(a, b, true));
-  grouped.beta.sort((a, b) => compareByDate(a, b, false));
   grouped.released.sort((a, b) => compareByDate(a, b, false));
 
   const [activeItem, setActiveItem] = useState<RoadmapItem | null>(null);
@@ -481,6 +513,7 @@ export default function RoadmapPage({content}: Props): JSX.Element {
               items={visible}
               totalCount={all.length}
               showMoreHref={col.id === 'released' ? RELEASE_NOTES_PATH : undefined}
+              wide={col.id === 'upcoming'}
               onOpenItem={openItem}
             />
           );

@@ -97,6 +97,36 @@ html[data-theme='dark'] .ctaLink:hover {
   max-height: calc(100vh - 10rem);
 }
 
+/* Wide variant: roughly 2× a normal column so two cards fit side-by-side
+ * (used together with .cardsGrid via the `wide` prop in index.tsx). */
+.columnWide {
+  flex: 0 0 660px;
+  width: 660px;
+}
+
+@media (max-width: 768px) {
+  /* Narrow columns + tighter padding so the next column peeks at the right
+   * edge — signals scrollability on phones. */
+  .board {
+    padding: 0.5rem 1rem 2rem;
+    gap: 0.75rem;
+    scroll-snap-type: x mandatory;
+    /* scroll-snap would otherwise eat padding-left. */
+    scroll-padding-left: 1rem;
+  }
+
+  .column {
+    flex: 0 0 280px;
+    width: 280px;
+    scroll-snap-align: start;
+  }
+
+  .columnWide {
+    flex: 0 0 280px;
+    width: 280px;
+  }
+}
+
 .columnHeader {
   display: flex;
   align-items: center;
@@ -162,6 +192,39 @@ html[data-theme='dark'] .ctaLink:hover {
 
 .cards::-webkit-scrollbar {
   display: none;
+}
+
+/* Masonry layout for wide columns: cards flow top-to-bottom in two
+ * columns at their natural heights — no row-pairing, no stretching. */
+.cardsGrid {
+  display: block;
+  column-count: 2;
+  column-gap: 0.625rem;
+  min-height: 0;
+}
+
+.cardsGrid .card {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.625rem;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.cardsGrid .card:last-child {
+  margin-bottom: 0;
+}
+
+.cardsGrid .empty,
+.cardsGrid .showMore {
+  column-span: all;
+}
+
+@media (max-width: 768px) {
+  .cardsGrid {
+    column-count: 1;
+  }
 }
 
 .card {
@@ -332,7 +395,12 @@ html[data-theme='dark'] .columnBadgeReleased {
 .modalContent {
   position: relative;
   width: min(800px, 92vw);
+  /* Initial height before the iframe reports its content size; once a
+   * `roadmap-modal-height` message arrives, an inline style overrides this
+   * but stays clamped between min-height and max-height. */
   height: 88vh;
+  min-height: 300px;
+  max-height: 90vh;
   background: var(--ifm-background-surface-color);
   border-radius: 12px;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
@@ -340,6 +408,7 @@ html[data-theme='dark'] .columnBadgeReleased {
   display: flex;
   flex-direction: column;
   animation: modalContentEnter 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: height 150ms ease;
 }
 
 @keyframes modalOverlayFadeIn {
@@ -450,7 +519,11 @@ html[data-theme='dark'] .columnBadgeReleased {
 
   .modalContent {
     width: 100vw;
-    height: 100vh;
+    /* Mobile keeps the full-screen treatment regardless of any inline
+     * height the iframe reported. */
+    height: 100vh !important;
+    min-height: 100vh;
+    max-height: 100vh;
     border-radius: 0;
   }
 }
