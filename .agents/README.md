@@ -15,6 +15,8 @@ When AI agents are used to answer RFP (Request for Proposal) questions or create
 ```
 .agents/
 ├── README.md              # This file
+├── projects/              # Project-specific knowledge for AI agents
+│   └── swizzled-components.md  # Tracks customized Docusaurus components
 └── url-mapping/           # URL inference utilities
     ├── get-doc-url.js     # Script to convert file paths to URLs
     ├── url-mapping.md     # Comprehensive URL mapping guide
