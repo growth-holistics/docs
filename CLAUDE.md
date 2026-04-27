@@ -21,6 +21,8 @@ This is the Holistics documentation repository built with Docusaurus 3.x. It con
 - Be conversational, make it sounds like humans instead of AI.
 - Supplement with examples when suitable/necessary.
 - Add brief introductions (1-2 sentences) after section headings to provide context before diving into details.
+- **Page titles**: Use sentence case (e.g., "Embed events")
+- **Sidebar labels**: Use title case (e.g., "Embed Events")
 
 ## Essential Commands
 

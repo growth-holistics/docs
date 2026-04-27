@@ -1,7 +1,7 @@
 ---
-title: "Bidirectional Messaging Between Host Application & Embedded Iframe"
-sidebar_label: "App & Embed Communication"
-description: "Use JavaScript events to enable two-way communication between your application and embedded Holistics dashboards"
+title: "Embed events: Control embedded dashboards with JavaScript"
+sidebar_label: "Embed Events"
+description: "Control embedded Holistics dashboards with JavaScript — sync filters, navigate between dashboards, and handle errors through the postMessage API"
 ---
 
 :::info Upcoming Feature
@@ -10,9 +10,9 @@ This feature is under development and will be coming soon!
 
 ## Introduction
 
-When you embed a Holistics dashboard, it lives inside an iframe -- a separate browsing context from your application. By default, these two worlds can't talk to each other.
+**Embed events** let you control embedded Holistics dashboards from your application using JavaScript. Send commands, listen for user interactions, and keep your app and dashboard in sync — all through the browser's standard [`postMessage`](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage) API.
 
-**Embed events** bridge that gap. They let your application and the embedded dashboard exchange messages using the browser's standard [`postMessage`](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage) API, enabling use cases like:
+Use cases include:
 
 - **Filter sync:** Push filter values from your app into the dashboard, or listen when users change filters inside the iframe and apply those values elsewhere in your app.
 - **Dashboard navigation:** Build a custom menu (horizontal nav, tab-style switcher) in your app that triggers dashboard changes inside the iframe with a smooth, no-reload experience.
