@@ -37,7 +37,7 @@ You can also play around with a [sample demo enviroment](https://demo4.holistics
 
 We improve our product regularly. Check out:
 * [Release Notes](/release-notes/) to see what have been released recently
-* [Public Roadmap](https://roadmap.holistics.io) to know what's coming next.
+* [Public Roadmap](/roadmap) to know what's coming next.
 
 ## User community
 
