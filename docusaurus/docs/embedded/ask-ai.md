@@ -104,7 +104,7 @@ For more URL customization options, see the [Parameters Reference](/embedded/emb
 
 ## White-label Ask AI
 
-You can customize the Ask AI interface to match your brand by setting a custom icon, assistant name, welcome message, and prompt placeholders. See [White-label Ask AI](./white-label-ai.md) for the full reference.
+You can customize the Ask AI interface to match your brand by setting a custom icon, assistant name, welcome message, and prompt placeholders. See [White-label Ask AI](./white-label-ask-ai.md) for the full reference.
 
 ## Learn more
 
