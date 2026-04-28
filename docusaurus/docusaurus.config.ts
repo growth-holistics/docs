@@ -153,15 +153,10 @@ const config: Config = {
       items: [
         {
           to: '/docs/',
-          activeBaseRegex: 'docs(?!/charts|/visualizations)',
+          // Docs tab is active for /docs/, /as-code/, /tutorials/, /guides/, /best-practices/, /faqs/
+          // Excludes /docs/charts and /docs/visualizations (those highlight the Visualizations tab)
+          activeBaseRegex: '^/((docs(?!/charts|/visualizations))|as-code|tutorials|guides|best-practices|faqs)',
           label: 'Docs',
-          position: 'left',
-        },
-        {
-          to: '/as-code/amql/',
-          label: 'AMQL',
-          // activeBasePath: 'as-code',
-          activeBaseRegex: 'as-code/[^guides]',
           position: 'left',
         },
         {

@@ -183,14 +183,17 @@ slug: /custom-url-path  # optional
 
 ### Working with Redirects
 1. Edit `/docusaurus/redirects.yml`
-2. Format:
+2. Format — always prefix a new entry with a `# YYYY-MM-DD: <reason>` comment so old redirects can be audited and pruned later:
   ```
     redirects:
+
+      # 2026-04-28: old page consolidated into new page
       - src: /old-path
         dst: /new-path
   ```
-3. Test with `yarn build && yarn serve`
-4. Nginx rules auto-generated during Docker build
+3. Add new entries at the END of the file, not the top.
+4. Test with `yarn build && yarn serve`
+5. Nginx rules auto-generated during Docker build
 
 ### Code Syntax Highlighting
 Supports multiple languages including custom `aml` syntax:

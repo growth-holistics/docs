@@ -1,6 +1,6 @@
 ---
-title: "Better than SQL"
-description: "AQL is a purpose-built query language for analytics that addresses the limitations of SQL for metric-centric analytics."
+title: "AQL vs SQL"
+description: "AQL is a purpose-built query language for analytics. This page is the structural argument for why SQL — designed in the 1970s for querying tables — is not a fit for defining and composing business metrics, and what AQL does differently."
 ---
 
 ## Introduction

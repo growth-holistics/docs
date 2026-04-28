@@ -2,24 +2,31 @@ import apiV2ReferenceSidebar from "./docs/api/v2/reference/sidebar";
 
 const sidebars = {
   docs: [
-    // ===== Welcome =====
+    // ===== About Holistics =====
     {
       type: "category",
-      label: "Welcome to Holistics",
+      label: "About Holistics",
       collapsible: false,
       items: [
         { type: "doc", id: "docs/intro" },
-        { type: "doc", id: "docs/philosophy" },
+        { type: "doc", id: "docs/difference", label: "Why Holistics" },
+        { type: "doc", id: "docs/how-holistics-works", label: "How Holistics Works" },
+        { type: "doc", id: "docs/key-concepts", label: "Key Concepts" },
+        { type: "doc", id: "docs/philosophy", label: "Product Philosophy" },
+      ],
+    },
+
+    // ===== Get Started =====
+    {
+      type: "category",
+      label: "Get Started",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "docs/quickstart", label: "Quickstart" },
         {
-          type: "category",
-          label: "How Holistics Works",
-          items: [
-            "docs/how-holistics-works",
-            "docs/key-concepts",
-            "docs/difference",
-            "docs/how-holistics-fits-data-stack",
-            "docs/open-semantic-layer",
-          ],
+          type: "link",
+          label: "Playground",
+          href: "https://playground.holistics.io/play",
         },
         {
           type: "category",
@@ -43,28 +50,12 @@ const sidebars = {
               label: "Develop a Dashboard",
               items: [
                 "tutorials/create-a-dashboard",
-                // "tutorials/add-widgets",
                 "tutorials/add-filters",
                 "tutorials/interact-dashboard",
                 "tutorials/use-drill-through",
                 "tutorials/schedule-dashboard",
-                // "tutorials/transform-data",
               ],
             },
-          ],
-        },
-        {
-          type: "category",
-          label: "Product Versions",
-          items: [
-            {
-              type: "doc",
-              id: "docs/product-versions/overview",
-              label: "All Product Versions",
-            },
-            "docs/product-versions/check-version",
-            "docs/product-versions/3.0-vs-4.0",
-            "as-code/3.0-to-4.0-migration",
           ],
         },
         {
@@ -135,34 +126,91 @@ const sidebars = {
                   id: "docs/from-others/looker/migration-tool",
                   label: "Migration Assistant Tool",
                 },
-                // "docs/from-others/from-tableau",
               ],
             },
           ],
         },
         {
-          type: "link",
-          label: "Playground",
-          href: "https://playground.holistics.io/play",
+          type: "category",
+          label: "Product Versions",
+          items: [
+            {
+              type: "doc",
+              id: "docs/product-versions/overview",
+              label: "All Product Versions",
+            },
+            "docs/product-versions/check-version",
+            "docs/product-versions/3.0-vs-4.0",
+            "as-code/3.0-to-4.0-migration",
+          ],
         },
       ],
     },
 
+    // ===== Holistics AI (elevated to position #2) =====
     {
       type: "category",
       collapsible: false,
-      label: "Analytics Development",
+      label: "Holistics AI",
       items: [
+        "docs/ai/index",
+        "docs/ai/capabilities",
+        "docs/ai/architecture",
         {
           type: "category",
-          label: "Getting Started",
+          collapsible: true,
+          label: "AI Context",
           items: [
-            { type: "doc", id: "docs/modeling/index" },
+            "docs/ai/context/overview",
+            "docs/ai/context/semantic-and-reporting-layers",
+            "docs/ai/context/custom-context",
+            "docs/ai/context/conversation-context",
+          ],
+        },
+        "docs/ai/skills",
+        "docs/ai/chat-history",
+        {
+          type: "category",
+          collapsible: true,
+          label: "Setup & Administration",
+          items: [
+            "docs/ai/ai-settings",
+            "docs/ai/enable-ai",
+            "docs/ai/data-access-and-policy",
+            "docs/ai/user-access",
+            "docs/ai/bring-your-own-llm",
+          ],
+        },
+        {
+          type: "category",
+          collapsible: true,
+          label: "Extensibility & Integrations",
+          items: [
+            "docs/ai/mcp-server",
+            "docs/ai/guides/running-a-self-hosted-slack-bot",
+            "docs/ai/run-ai-functions",
+          ],
+        },
+        "docs/ai/roadmap",
+      ],
+    },
+
+    // ===== Semantic Layer & Modeling (was "Analytics Development") =====
+    {
+      type: "category",
+      collapsible: false,
+      label: "Semantic Layer & Modeling",
+      items: [
+        { type: "doc", id: "docs/modeling/index", label: "Semantic Layer Overview" },
+        {
+          type: "category",
+          label: "Workspace & Project",
+          items: [
             { type: "doc", id: "docs/development/aml-studio" },
-            { type: "doc", id: "docs/development/dev-workflow" },
             { type: "doc", id: "docs/development/project" },
           ],
         },
+        { type: "doc", id: "docs/open-semantic-layer", label: "Open Semantic Layer" },
 
         {
           type: "category",
@@ -392,40 +440,6 @@ const sidebars = {
 
         {
           type: "category",
-          label: "Sharing Data",
-          items: [
-            { type: "doc", id: "docs/delivery/export-data" },
-            { type: "doc", id: "docs/delivery/shareable-links" },
-            { type: "doc", id: "docs/delivery/public-embedding" },
-            {
-              type: "category",
-              label: "External Destinations",
-              link: {
-                type: "generated-index",
-                slug: "/docs/delivery/external",
-              },
-              items: [
-                "docs/delivery/email-schedules",
-                "docs/delivery/slack-schedules",
-                "docs/delivery/google-sheets",
-                "docs/delivery/sftp-schedules",
-                "docs/delivery/telegram-schedules",
-                "docs/delivery/notify-failed-deliveries",
-              ],
-            },
-            {
-              type: "category",
-              label: "Data Alerts",
-              link: { type: "doc", id: "docs/delivery/data-alert" },
-              items: [
-                { type: "doc", id: "docs/delivery/data-alert" },
-                { type: "doc", id: "docs/delivery/webhook" },
-              ],
-            },
-          ],
-        },
-        {
-          type: "category",
           label: "Find & Organize Content",
           items: [
             "docs/find-organize/search-and-bookmark",
@@ -441,7 +455,6 @@ const sidebars = {
             "docs/datetimes/timezones",
             "docs/datetimes/database-setup-for-timezones",
             "docs/datetimes/week-start-day",
-            // TODO-P2: date-parts should be a calculation
             "docs/datetimes/date-parts",
           ],
         },
@@ -490,381 +503,272 @@ const sidebars = {
         },
       ],
     },
-    {
-      type: "category",
-      collapsible: false,
-      label: "Exploration & Analysis",
-      items: [
-        {
-          type: "category",
-          label: "Explore Data",
-          items: [
-            "docs/data-exploration",
-            {
-              type: "category",
-              label: "Filters and Conditions",
-              items: [
-                "docs/top-bottom-n-filter",
-                "docs/filters/show-row-no-data-applying-filter",
-                "docs/filter-with-condition-group",
-                "docs/data-exploration/condition-expressions",
-              ],
-            },
-            // TODO-P2: Need to add Explore Date drill, tranform, aggregation etc.
-            {
-              type: "category",
-              label: "Ad-hoc Fields",
-              items: ["docs/ad-hoc-fields", "docs/modeling/field-promotion"],
-            },
-            "docs/actions",
-            { type: "doc", id: "docs/data-format" },
-          ],
-        },
-        {
-          type: "category",
-          label: "Build Dashboards",
-          items: [
-            {
-              type: "doc",
-              id: "docs/dashboards/index",
-              label: "Canvas Dashboard",
-            },
-            "docs/dashboards/tabs",
-            // TODO: Revisit
-            "docs/dashboards/visualization-blocks",
-            {
-              type: "doc",
-              id: "docs/canvas-dashboard/text-block",
-              label: "Text, Markdown, HTML Blocks",
-            },
-            {
-              type: "category",
-              label: "Reused Blocks",
-              link: { type: "doc", id: "docs/reused-blocks" },
-              items: [
-                "docs/reused-blocks",
-                {
-                  type: "doc",
-                  id: "docs/canvas-dashboard/guides/build-library-blocks",
-                  label: "Block Library - Reusable Components",
-                },
-                "docs/canvas-dashboard/reusable-components",
-              ],
-            },
-            {
-              type: "category",
-              label: "Custom Styling",
-              items: [
-                "docs/dashboards/themes/index",
-                "docs/canvas-dashboard/guides/use-external-theme-builder",
-                "docs/dashboards/themes/use-custom-fonts",
-                "docs/dashboards/themes/custom-css",
-              ],
-            },
-            "docs/canvas-dashboard/mobile-responsive",
-            "docs/dashboards/default-dashboard-template",
-            "docs/dashboards/settings",
-            "docs/dashboards/quick-dashboards",
-            {
-              type: "category",
-              label: "Guides",
-              items: [
-                "docs/canvas-dashboard/guides/embed-external-content",
-                "docs/canvas-dashboard/build-similar-dashboards",
-                "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
-              ],
-            },
-          ],
-        },
-        {
-          type: "category",
-          label: "Dashboard Controls",
-          items: [
-            {
-              type: "category",
-              label: "Filter Controls",
-              items: [
-                // TODO-P2: Update filter controls
-                "docs/filters/index",
-                "docs/filters/field-filters",
-                {
-                  type: "category",
-                  label: "Manual Filters",
-                  items: [
-                    "docs/filters/text-filters",
-                    "docs/filters/number-filters",
-                    "docs/filters/truefalse-filters",
-                    "docs/filters/date-filters",
-                    "docs/datetimes/relative-dates",
-                  ],
-                },
-                "docs/filters/parent-child",
-                {
-                  type: "doc",
-                  id: "docs/url-parameters",
-                  label: "Passing Filter Parameters via URL",
-                },
-              ],
-            },
-            {
-              type: "category",
-              label: "Date Controls",
-              items: [
-                "docs/dashboards/date-drill-controls",
-                "docs/dashboards/pop-controls",
-              ],
-            },
-            {
-              type: "category",
-              label: "Dynamic Controls",
-              items: [
-                {
-                  type: "doc",
-                  id: "docs/modeling/dynamic-dimensions",
-                  label: "Dynamic Dimensions Selection",
-                },
-                {
-                  type: "doc",
-                  id: "docs/modeling/dynamic-measures",
-                  label: "Dynamic Metrics Selection",
-                },
-                {
-                  type: "doc",
-                  id: "docs/modeling/dynamic-conditions",
-                  label: "Dynamic Conditions in Visualization Block",
-                },
-                {
-                  type: "category",
-                  label: "Dynamic Metric",
-                  link: {
-                    type: "doc",
-                    id: "docs/modeling/dynamic-metric-definition/index",
-                  },
-                  items: [
-                    {
-                      type: "doc",
-                      id: "docs/modeling/dynamic-metric-definition/index",
-                      label: "Dynamic Metrics Definition",
-                    },
-                    {
-                      type: "doc",
-                      id: "docs/modeling/dynamic-metric-definition/dynamic-metric-condition",
-                      label: "Dynamic Metric Conditions",
-                    },
-                    {
-                      type: "doc",
-                      id: "docs/modeling/dynamic-metric-definition/dynamic-currency-conversion",
-                      label: "Dynamic Currency Conversion",
-                    },
-                    {
-                      type: "doc",
-                      id: "docs/modeling/dynamic-metric-definition/dynamic-top-n",
-                      label: "Dynamic Top N",
-                    },
-                  ],
-                },
-                {
-                  type: "doc",
-                  id: "docs/modeling/query-parameters",
-                  label: "Dynamic Query Model",
-                },
-              ],
-            },
-          ],
-        },
-        {
-          type: "category",
-          label: "Interact with Dashboards",
-          items: [
-            // TODO: Revisit the content here
-            "docs/interactions/interact-with-canvas-dashboard",
-            "docs/interactions/filter-data",
-            "docs/cross-filtering",
-            // TODO: Revisit - date drill is used in multiple sections (Explore, Build, Interact)
-            {
-              type: "doc",
-              id: "docs/interactions/date-drills",
-              label: "Date Drill",
-            },
-            "docs/interactions/drill-through",
-            {
-              type: "doc",
-              id: "docs/interactions/drill-down",
-              label: "Drill-down and Break Down",
-            },
-            "docs/interactions/view-underlying-data",
-          ],
-        },
-        {
-          type: "category",
-          label: "Analytic Functions",
-          items: [
-            "docs/reporting/period-comparison",
-            // TODO: To udpate
-            "docs/running-total",
-            "docs/moving-calculation",
-            "docs/percent-of-total",
-            "docs/trend-line",
-            "docs/reference-line",
-          ],
-        },
-        {
-          type: "category",
-          label: "Popular Use Cases",
-          items: [
-            {
-              type: "category",
-              label: "Time-based Calculations",
-              items: [
-                "as-code/guides/aql-moving-average",
-                "as-code/guides/aql-period-comparison",
-                "as-code/guides/aql-cohort-retention",
-                "as-code/guides/aql-cumulative-metrics",
-                "as-code/guides/aql-multi-period-kpi-summary",
-                // "guides/point-in-time-report",
-              ],
-            },
-            {
-              type: "category",
-              label: "Non and semi-additive metrics",
-              items: [
-                "docs/modeling/non-additive-metrics",
-                "as-code/guides/aql-semi-additive-calculation",
-              ],
-            },
-            {
-              type: "category",
-              label: "Multiple-aggregation metrics",
-              items: [
-                "as-code/guides/aql-percent-of-total",
-                "as-code/guides/aql-nested-aggregation",
-                "as-code/guides/aql-rank",
-              ],
-            },
-            {
-              type: "category",
-              label: "Analytics reusability use cases",
-              items: [
-                "as-code/aml/reusability-guide",
-                "as-code/guides/const-reuse-sql-definitions",
-                "as-code/guides/extend-metric-store",
-                "as-code/guides/extend-reuse-modify-expose-data",
-                "as-code/guides/extend-reuse-modify-values",
-                "as-code/guides/extend-create-new-models-on-the-fly",
-                "docs/canvas-dashboard/build-similar-dashboards",
-                "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
-              ],
-            },
-            "guides/setting-goal-metric-in-holistics",
-            "guides/adding-annotations-to-charts",
-            "guides/filter-array-field",
-            "as-code/guides/aql-customer-order-frequency",
-            "docs/show-all-dim-values",
-          ],
-        },
-        "docs/query-editor",
-      ],
-    },
-    {
-      type: "category",
-      collapsible: false,
-      label: "Holistics AI",
-      items: [
-        "docs/ai/index",
-        "docs/ai/capabilities",
-        "docs/ai/architecture",
-        {
-          type: "category",
-          collapsible: true,
-          label: "AI Context",
-          items: [
-            "docs/ai/context/overview",
-            "docs/ai/context/semantic-and-reporting-layers",
-            "docs/ai/context/custom-context",
-            "docs/ai/context/conversation-context",
-          ],
-        },
-        "docs/ai/skills",
-        "docs/ai/chat-history",
-        {
-          type: "category",
-          collapsible: true,
-          label: "Setup & Administration",
-          items: [
-            "docs/ai/ai-settings",
-            "docs/ai/enable-ai",
-            "docs/ai/data-access-and-policy",
-            "docs/ai/user-access",
-            "docs/ai/bring-your-own-llm",
-          ],
-        },
-        {
-          type: "category",
-          collapsible: true,
-          label: "Extensibility & Integrations",
-          items: [
-            "docs/ai/mcp-server",
-            "docs/ai/guides/running-a-self-hosted-slack-bot",
-            "docs/ai/run-ai-functions",
-          ],
-        },
-        "docs/ai/roadmap",
-      ],
-    },
-    {
-      type: "category",
-      label: "Authentication & Access Control",
-      collapsible: false,
-      items: [
-        {
-          type: "category",
-          label: "Authentication",
-          items: [
-            "docs/user-authentication",
-            "docs/two-factor-authentication",
-            {
-              type: "category",
-              label: "SAML/SSO Authentication",
-              items: [
-                "docs/authentication/sso/index",
-                "docs/authentication/sso/okta",
-                "docs/authentication/sso/azure-active-directory",
-                "docs/authentication/sso/scim",
-                "docs/authentication/sso/scim-okta",
-              ],
-            },
-          ],
-        },
-        {
-          type: "category",
-          label: "Access Control",
-          link: {
-            type: "generated-index",
-            slug: "/docs/access-control",
-          },
 
+    // ===== AML & AQL Reference (merged from former AMQL nav tab) =====
+    {
+      type: "category",
+      collapsible: false,
+      label: "AML & AQL Reference",
+      items: [
+        {
+          type: "category",
+          label: "AMQL",
           items: [
-            "docs/permission-system",
-            "docs/user-types",
-            "docs/user-attributes",
-            "docs/workspaces",
-            "docs/access-control/row-level-permission",
-            "docs/access-control/row-level-permission-as-code",
-            "docs/access-control/column-level-permission",
-            "docs/access-control/date-based-access-control",
-            "docs/access-control/database-passthrough-authentication",
-            "docs/restrict-access-by-ip",
-            "guides/using-user-attributes-in-aml",
-            "docs/access-control/custom-access-request-page",
+            "as-code/amql/index",
+            "as-code/amql/design-principles",
+          ],
+        },
+        {
+          type: "category",
+          label: "AML (Modeling Language)",
+          items: [
+            "as-code/aml/overview",
+            "as-code/aml-vs-yaml",
+            "as-code/aml/examples",
+            {
+              type: "category",
+              label: "AML Models",
+              link: { type: "doc", id: "as-code/aml/model" },
+              items: ["as-code/aml/table-model", "as-code/aml/query-model"],
+            },
+            "as-code/aml/persistence",
+            "as-code/aml/field",
+            "as-code/aml/dataset",
+            "as-code/aml/dataset-field",
+            "as-code/aml/relationship",
+            "as-code/aml/dashboard",
+            {
+              type: "category",
+              label: "AML Data Format",
+              link: { type: "doc", id: "as-code/data-format" },
+              items: ["as-code/date-format", "as-code/number-format"],
+            },
+            "as-code/aml/types",
+          ],
+        },
+        {
+          type: "category",
+          label: "AML Reusability",
+          items: [
+            "as-code/aml/reusability-overview",
+            "as-code/aml/constant",
+            "as-code/aml/func",
+            "as-code/aml/extend",
+            "as-code/aml/partial",
+            "as-code/aml/string-interpolation",
+            "as-code/aml/if-else",
+            "as-code/aml/module",
+          ],
+        },
+        {
+          type: "category",
+          label: "AQL (Querying Language)",
+          items: [
+            "as-code/aql/overview",
+            "as-code/aql/aql-vs-sql",
+            {
+              type: "category",
+              label: "Getting Started",
+              link: { type: "doc", id: "as-code/aql/getting-started" },
+              items: [
+                {
+                  type: "doc",
+                  id: "as-code/aql/where-to-define-aql",
+                  label: "Where to Define AQL",
+                },
+                {
+                  type: "doc",
+                  id: "as-code/aql/aql-in-action",
+                  label: "AQL in Action",
+                },
+                {
+                  type: "doc",
+                  id: "as-code/aql/from-sql",
+                  label: "From SQL Background",
+                },
+              ],
+            },
+            {
+              type: "doc",
+              id: "as-code/aql/validation-rules-best-practices",
+              label: "Rules & Best Practices",
+            },
+            {
+              type: "category",
+              label: "Concepts",
+              link: { type: "doc", id: "as-code/amql/aql-concepts" },
+              items: [
+                "as-code/amql/aql-concepts-row",
+                "as-code/amql/cross-model-reference",
+                "as-code/amql/aql-concepts-grouping",
+                "as-code/amql/aql-concepts-context",
+                "as-code/amql/aql-order-of-executions",
+              ],
+            },
+            {
+              type: "category",
+              label: "AQL Quick Reference",
+              items: [
+                "as-code/aql/aql-cheatsheet/functions",
+                "as-code/aql/aql-cheatsheet/operators",
+              ],
+            },
+          ],
+        },
+        {
+          type: "category",
+          label: "AQL Components",
+          items: [
+            {
+              type: "category",
+              label: "AQL Expressions",
+              link: { type: "doc", id: "as-code/reference/expression" },
+              items: [
+                "as-code/reference/table-expression",
+                "as-code/reference/metric-expression",
+                "as-code/reference/datetime-literal",
+                "as-code/reference/explore-expression",
+                "as-code/reference/aql-condition",
+              ],
+            },
+            "as-code/reference/operator",
+            "as-code/reference/pipe",
+            {
+              type: "category",
+              label: "AQL Types",
+              link: { type: "doc", id: "as-code/reference/type-index" },
+              items: [
+                {
+                  type: "category",
+                  label: "Scalar Type",
+                  items: [
+                    "as-code/reference/type-text",
+                    "as-code/reference/type-number",
+                    "as-code/reference/type-date",
+                    "as-code/reference/type-datetime",
+                    "as-code/reference/type-truefalse",
+                  ],
+                },
+                "as-code/reference/type-table",
+                "as-code/reference/type-dimension",
+              ],
+            },
+          ],
+        },
+        {
+          type: "category",
+          label: "AQL Functions",
+          items: [
+            "as-code/reference/function",
+            {
+              type: "category",
+              label: "Table Functions",
+              link: { type: "doc", id: "as-code/reference/table-function" },
+              items: [
+                "as-code/reference/select",
+                "as-code/reference/filter",
+                "as-code/reference/group",
+                "as-code/reference/unique",
+                "as-code/reference/top",
+                "as-code/reference/bottom",
+              ],
+            },
+            "as-code/reference/metric-function",
+            {
+              type: "category",
+              label: "Condition Functions",
+              items: [
+                "as-code/reference/where",
+                "as-code/reference/where-vs-filter",
+              ],
+            },
+            {
+              type: "category",
+              label: "Relationship Functions",
+              items: ["as-code/reference/with_relationships"],
+            },
+            {
+              type: "category",
+              label: "LOD Functions",
+              items: [
+                "as-code/reference/of_all",
+                "as-code/reference/keep",
+                "as-code/reference/dimensionalize",
+                "as-code/reference/percent_of_total",
+              ],
+            },
+            {
+              type: "category",
+              label: "Time-Based Functions",
+              items: [
+                "as-code/reference/running_total",
+                "as-code/reference/period_to_date",
+                "as-code/reference/exact_period",
+                "as-code/reference/relative_period",
+                "as-code/reference/trailing_period",
+              ],
+            },
+            {
+              type: "category",
+              link: {
+                type: "doc",
+                id: "as-code/reference/window-function",
+              },
+              label: "Window Functions",
+              items: [
+                "as-code/reference/window-function",
+                "as-code/reference/rank",
+                "as-code/reference/dense_rank",
+                "as-code/reference/ntile",
+                "as-code/reference/percent_rank",
+                "as-code/reference/first_value",
+                "as-code/reference/last_value",
+                "as-code/reference/nth_value",
+                "as-code/reference/previous",
+                "as-code/reference/next",
+                "as-code/reference/window_sum",
+                "as-code/reference/window_avg",
+                "as-code/reference/window_min",
+                "as-code/reference/window_max",
+                "as-code/reference/window_count",
+                "as-code/reference/window_stdev",
+                "as-code/reference/window_stdevp",
+                "as-code/reference/window_var",
+                "as-code/reference/window_varp",
+              ],
+            },
+
+            "as-code/reference/aggregator-functions",
+            "as-code/reference/logical-functions",
+            "as-code/reference/math-functions",
+            "as-code/reference/text-functions",
+            "as-code/reference/ai-functions",
+            "as-code/reference/time-intelligence-functions",
+            "as-code/reference/null-and-zero-functions",
+            "as-code/reference/sql-passthrough-functions",
+            "as-code/reference/miscellaneous-functions",
+          ],
+        },
+        {
+          type: "category",
+          label: "Troubleshooting",
+          items: [
+            "as-code/reference/troubleshooting",
+            "as-code/reference/common-relationships-problems",
+            "as-code/reference/error-reference",
           ],
         },
       ],
     },
+
+    // ===== Analytics-as-Code (was "Developer Workflow") =====
     {
       type: "category",
-      label: "Developer Workflow",
+      label: "Analytics-as-Code",
       collapsible: false,
+      link: { type: "doc", id: "docs/analytics-as-code/index" },
       items: [
+        { type: "doc", id: "docs/analytics-as-code/index", label: "Overview" },
         {
           type: "category",
           label: "Version Control (Git)",
@@ -962,7 +866,362 @@ const sidebars = {
       ],
     },
 
-    // ===== Use Cases =====
+    // ===== Exploration & Analysis =====
+    {
+      type: "category",
+      collapsible: false,
+      label: "Exploration & Analysis",
+      items: [
+        {
+          type: "category",
+          label: "Explore Data",
+          items: [
+            "docs/data-exploration",
+            {
+              type: "category",
+              label: "Filters and Conditions",
+              items: [
+                "docs/top-bottom-n-filter",
+                "docs/filters/show-row-no-data-applying-filter",
+                "docs/filter-with-condition-group",
+                "docs/data-exploration/condition-expressions",
+              ],
+            },
+            {
+              type: "category",
+              label: "Ad-hoc Fields",
+              items: ["docs/ad-hoc-fields", "docs/modeling/field-promotion"],
+            },
+            "docs/actions",
+            { type: "doc", id: "docs/data-format" },
+          ],
+        },
+        {
+          type: "category",
+          label: "Build Dashboards",
+          items: [
+            {
+              type: "doc",
+              id: "docs/dashboards/index",
+              label: "Canvas Dashboard",
+            },
+            "docs/dashboards/tabs",
+            "docs/dashboards/visualization-blocks",
+            {
+              type: "doc",
+              id: "docs/canvas-dashboard/text-block",
+              label: "Text, Markdown, HTML Blocks",
+            },
+            {
+              type: "category",
+              label: "Reused Blocks",
+              link: { type: "doc", id: "docs/reused-blocks" },
+              items: [
+                "docs/reused-blocks",
+                {
+                  type: "doc",
+                  id: "docs/canvas-dashboard/guides/build-library-blocks",
+                  label: "Block Library - Reusable Components",
+                },
+                "docs/canvas-dashboard/reusable-components",
+              ],
+            },
+            {
+              type: "category",
+              label: "Custom Styling",
+              items: [
+                "docs/dashboards/themes/index",
+                "docs/canvas-dashboard/guides/use-external-theme-builder",
+                "docs/dashboards/themes/use-custom-fonts",
+                "docs/dashboards/themes/custom-css",
+              ],
+            },
+            "docs/canvas-dashboard/mobile-responsive",
+            "docs/dashboards/default-dashboard-template",
+            "docs/dashboards/settings",
+            "docs/dashboards/quick-dashboards",
+            {
+              type: "category",
+              label: "Guides",
+              items: [
+                "docs/canvas-dashboard/guides/embed-external-content",
+                "docs/canvas-dashboard/build-similar-dashboards",
+                "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
+              ],
+            },
+          ],
+        },
+        {
+          type: "category",
+          label: "Dashboard Controls",
+          items: [
+            {
+              type: "category",
+              label: "Filter Controls",
+              items: [
+                "docs/filters/index",
+                "docs/filters/field-filters",
+                {
+                  type: "category",
+                  label: "Manual Filters",
+                  items: [
+                    "docs/filters/text-filters",
+                    "docs/filters/number-filters",
+                    "docs/filters/truefalse-filters",
+                    "docs/filters/date-filters",
+                    "docs/datetimes/relative-dates",
+                  ],
+                },
+                "docs/filters/parent-child",
+                {
+                  type: "doc",
+                  id: "docs/url-parameters",
+                  label: "Passing Filter Parameters via URL",
+                },
+              ],
+            },
+            {
+              type: "category",
+              label: "Date Controls",
+              items: [
+                "docs/dashboards/date-drill-controls",
+                "docs/dashboards/pop-controls",
+              ],
+            },
+            {
+              type: "category",
+              label: "Dynamic Controls",
+              items: [
+                {
+                  type: "doc",
+                  id: "docs/modeling/dynamic-dimensions",
+                  label: "Dynamic Dimensions Selection",
+                },
+                {
+                  type: "doc",
+                  id: "docs/modeling/dynamic-measures",
+                  label: "Dynamic Metrics Selection",
+                },
+                {
+                  type: "doc",
+                  id: "docs/modeling/dynamic-conditions",
+                  label: "Dynamic Conditions in Visualization Block",
+                },
+                {
+                  type: "category",
+                  label: "Dynamic Metric",
+                  link: {
+                    type: "doc",
+                    id: "docs/modeling/dynamic-metric-definition/index",
+                  },
+                  items: [
+                    {
+                      type: "doc",
+                      id: "docs/modeling/dynamic-metric-definition/index",
+                      label: "Dynamic Metrics Definition",
+                    },
+                    {
+                      type: "doc",
+                      id: "docs/modeling/dynamic-metric-definition/dynamic-metric-condition",
+                      label: "Dynamic Metric Conditions",
+                    },
+                    {
+                      type: "doc",
+                      id: "docs/modeling/dynamic-metric-definition/dynamic-currency-conversion",
+                      label: "Dynamic Currency Conversion",
+                    },
+                    {
+                      type: "doc",
+                      id: "docs/modeling/dynamic-metric-definition/dynamic-top-n",
+                      label: "Dynamic Top N",
+                    },
+                  ],
+                },
+                {
+                  type: "doc",
+                  id: "docs/modeling/query-parameters",
+                  label: "Dynamic Query Model",
+                },
+              ],
+            },
+          ],
+        },
+        {
+          type: "category",
+          label: "Interact with Dashboards",
+          items: [
+            "docs/interactions/interact-with-canvas-dashboard",
+            "docs/interactions/filter-data",
+            "docs/cross-filtering",
+            {
+              type: "doc",
+              id: "docs/interactions/date-drills",
+              label: "Date Drill",
+            },
+            "docs/interactions/drill-through",
+            {
+              type: "doc",
+              id: "docs/interactions/drill-down",
+              label: "Drill-down and Break Down",
+            },
+            "docs/interactions/view-underlying-data",
+          ],
+        },
+        {
+          type: "category",
+          label: "Analytic Functions",
+          items: [
+            "docs/reporting/period-comparison",
+            "docs/running-total",
+            "docs/moving-calculation",
+            "docs/percent-of-total",
+            "docs/trend-line",
+            "docs/reference-line",
+          ],
+        },
+        {
+          type: "category",
+          label: "Popular Use Cases",
+          items: [
+            {
+              type: "category",
+              label: "Time-based Calculations",
+              items: [
+                "as-code/guides/aql-moving-average",
+                "as-code/guides/aql-period-comparison",
+                "as-code/guides/aql-cohort-retention",
+                "as-code/guides/aql-cumulative-metrics",
+                "as-code/guides/aql-multi-period-kpi-summary",
+              ],
+            },
+            {
+              type: "category",
+              label: "Non and semi-additive metrics",
+              items: [
+                "docs/modeling/non-additive-metrics",
+                "as-code/guides/aql-semi-additive-calculation",
+              ],
+            },
+            {
+              type: "category",
+              label: "Multiple-aggregation metrics",
+              items: [
+                "as-code/guides/aql-percent-of-total",
+                "as-code/guides/aql-nested-aggregation",
+                "as-code/guides/aql-rank",
+              ],
+            },
+            {
+              type: "category",
+              label: "Analytics reusability use cases",
+              items: [
+                "as-code/aml/reusability-guide",
+                "as-code/guides/const-reuse-sql-definitions",
+                "as-code/guides/extend-metric-store",
+                "as-code/guides/extend-reuse-modify-expose-data",
+                "as-code/guides/extend-reuse-modify-values",
+                "as-code/guides/extend-create-new-models-on-the-fly",
+                "docs/canvas-dashboard/build-similar-dashboards",
+                "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
+              ],
+            },
+            "guides/setting-goal-metric-in-holistics",
+            "guides/adding-annotations-to-charts",
+            "guides/filter-array-field",
+            "as-code/guides/aql-customer-order-frequency",
+            "docs/show-all-dim-values",
+          ],
+        },
+        "docs/query-editor",
+      ],
+    },
+
+    // ===== Sharing Data (spun out from former Analytics Development) =====
+    {
+      type: "category",
+      collapsible: false,
+      label: "Sharing Data",
+      items: [
+        { type: "doc", id: "docs/delivery/export-data" },
+        { type: "doc", id: "docs/delivery/shareable-links" },
+        { type: "doc", id: "docs/delivery/public-embedding" },
+        {
+          type: "category",
+          label: "External Destinations",
+          link: {
+            type: "generated-index",
+            slug: "/docs/delivery/external",
+          },
+          items: [
+            "docs/delivery/email-schedules",
+            "docs/delivery/slack-schedules",
+            "docs/delivery/google-sheets",
+            "docs/delivery/sftp-schedules",
+            "docs/delivery/telegram-schedules",
+            "docs/delivery/notify-failed-deliveries",
+          ],
+        },
+        {
+          type: "category",
+          label: "Data Alerts",
+          link: { type: "doc", id: "docs/delivery/data-alert" },
+          items: [
+            { type: "doc", id: "docs/delivery/data-alert" },
+            { type: "doc", id: "docs/delivery/webhook" },
+          ],
+        },
+      ],
+    },
+
+    {
+      type: "category",
+      label: "Authentication & Access Control",
+      collapsible: false,
+      items: [
+        {
+          type: "category",
+          label: "Authentication",
+          items: [
+            "docs/user-authentication",
+            "docs/two-factor-authentication",
+            {
+              type: "category",
+              label: "SAML/SSO Authentication",
+              items: [
+                "docs/authentication/sso/index",
+                "docs/authentication/sso/okta",
+                "docs/authentication/sso/azure-active-directory",
+                "docs/authentication/sso/scim",
+                "docs/authentication/sso/scim-okta",
+              ],
+            },
+          ],
+        },
+        {
+          type: "category",
+          label: "Access Control",
+          link: {
+            type: "generated-index",
+            slug: "/docs/access-control",
+          },
+
+          items: [
+            "docs/permission-system",
+            "docs/user-types",
+            "docs/user-attributes",
+            "docs/workspaces",
+            "docs/access-control/row-level-permission",
+            "docs/access-control/row-level-permission-as-code",
+            "docs/access-control/column-level-permission",
+            "docs/access-control/date-based-access-control",
+            "docs/access-control/database-passthrough-authentication",
+            "docs/restrict-access-by-ip",
+            "guides/using-user-attributes-in-aml",
+            "docs/access-control/custom-access-request-page",
+          ],
+        },
+      ],
+    },
 
     {
       type: "category",
@@ -1032,7 +1291,6 @@ const sidebars = {
             "docs/aggregate-awareness/join-awareness",
             "docs/aggregate-awareness/time-granularity-awareness",
             "docs/aggregate-awareness/metric-awareness",
-            // "docs/aggregate-awareness/highlights",
             "as-code/aml/use-cases/build-multiple-pre-aggregates",
             "docs/aggregate-awareness/faqs",
           ],
@@ -1049,7 +1307,6 @@ const sidebars = {
       ],
     },
 
-    // ===== Security & Compliance =====
     {
       type: "category",
       label: "Security & Compliance",
@@ -1143,7 +1400,6 @@ const sidebars = {
       ],
     },
 
-    // ===== Others =====
     {
       type: "category",
       label: "Others",
@@ -1281,7 +1537,6 @@ const sidebars = {
       ],
     },
 
-    // ===== Dynamic Content Blocks =====
     {
       type: "category",
       label: "Dynamic Content Blocks",
@@ -1356,7 +1611,6 @@ const sidebars = {
       ],
     },
 
-    // ===== Custom Charts =====
     {
       type: "category",
       label: "Custom Charts",
@@ -1398,7 +1652,6 @@ const sidebars = {
       ],
     },
 
-    // ===== Other settings =====
     {
       type: "category",
       label: "Other Chart Settings",
@@ -1407,274 +1660,6 @@ const sidebars = {
         { type: "doc", id: "docs/charts/data-sort" },
         { type: "doc", id: "docs/charts/themes-and-colors" },
         { type: "doc", id: "docs/charts/customizing-chart-tooltip" },
-      ],
-    },
-  ],
-
-  v4: [
-    {
-      type: "category",
-      label: "AMQL",
-      collapsible: false,
-      items: [
-        "as-code/amql/index",
-        "as-code/amql/design-principles",
-        "as-code/better-than-yaml",
-      ],
-    },
-
-    // ===== AML =====
-    {
-      type: "category",
-      label: "AML (Modeling Language)",
-      collapsible: false,
-      items: [
-        "as-code/aml/overview",
-        "as-code/aml/examples",
-        {
-          type: "category",
-          label: "AML Models",
-          link: { type: "doc", id: "as-code/aml/model" },
-          items: ["as-code/aml/table-model", "as-code/aml/query-model"],
-        },
-        "as-code/aml/persistence",
-        "as-code/aml/field",
-        "as-code/aml/dataset",
-        "as-code/aml/dataset-field",
-        "as-code/aml/relationship",
-        "as-code/aml/dashboard",
-        {
-          type: "category",
-          label: "AML Data Format",
-          link: { type: "doc", id: "as-code/data-format" },
-          items: ["as-code/date-format", "as-code/number-format"],
-        },
-        "as-code/aml/types",
-      ],
-    },
-
-    {
-      type: "category",
-      label: "AML Reusability",
-      collapsible: false,
-      items: [
-        "as-code/aml/reusability-overview",
-        "as-code/aml/constant",
-        "as-code/aml/func",
-        "as-code/aml/extend",
-        "as-code/aml/partial",
-        "as-code/aml/string-interpolation",
-        "as-code/aml/if-else",
-        "as-code/aml/module",
-      ],
-    },
-
-    {
-      type: "category",
-      label: "AQL (Querying Language)",
-      collapsible: false,
-      items: [
-        "as-code/aql/overview",
-        "as-code/aql/better-than-sql",
-        {
-          type: "category",
-          label: "Getting Started",
-          link: { type: "doc", id: "as-code/aql/getting-started" },
-          items: [
-            {
-              type: "doc",
-              id: "as-code/aql/where-to-define-aql",
-              label: "Where to Define AQL",
-            },
-            {
-              type: "doc",
-              id: "as-code/aql/aql-in-action",
-              label: "AQL in Action",
-            },
-            {
-              type: "doc",
-              id: "as-code/aql/from-sql",
-              label: "From SQL Background",
-            },
-          ],
-        },
-        {
-          type: "doc",
-          id: "as-code/aql/validation-rules-best-practices",
-          label: "Rules & Best Practices",
-        },
-        // "as-code/aql/learn-in-30-minutes",
-        // Cheatsheet,
-        // "as-code/amql/aql-basic-modeling",
-        {
-          type: "category",
-          label: "Concepts",
-          link: { type: "doc", id: "as-code/amql/aql-concepts" },
-          items: [
-            "as-code/amql/aql-concepts-row",
-            "as-code/amql/cross-model-reference",
-            "as-code/amql/aql-concepts-grouping",
-            "as-code/amql/aql-concepts-context",
-            "as-code/amql/aql-order-of-executions",
-          ],
-        },
-        {
-          type: "category",
-          label: "AQL Quick Reference",
-          items: [
-            "as-code/aql/aql-cheatsheet/functions",
-            "as-code/aql/aql-cheatsheet/operators",
-          ],
-        },
-      ],
-    },
-
-    {
-      type: "category",
-      label: "AQL Components",
-      collapsible: false,
-      items: [
-        {
-          type: "category",
-          label: "AQL Expressions",
-          link: { type: "doc", id: "as-code/reference/expression" },
-          items: [
-            "as-code/reference/table-expression",
-            "as-code/reference/metric-expression",
-            "as-code/reference/datetime-literal",
-            "as-code/reference/explore-expression",
-            "as-code/reference/aql-condition",
-          ],
-        },
-        "as-code/reference/operator",
-        "as-code/reference/pipe",
-        {
-          type: "category",
-          label: "AQL Types",
-          link: { type: "doc", id: "as-code/reference/type-index" },
-          items: [
-            {
-              type: "category",
-              label: "Scalar Type",
-              items: [
-                "as-code/reference/type-text",
-                "as-code/reference/type-number",
-                "as-code/reference/type-date",
-                "as-code/reference/type-datetime",
-                "as-code/reference/type-truefalse",
-              ],
-            },
-            "as-code/reference/type-table",
-            "as-code/reference/type-dimension",
-          ],
-        },
-      ],
-    },
-
-    {
-      type: "category",
-      label: "Troubleshooting",
-      collapsible: false,
-      items: [
-        "as-code/reference/troubleshooting",
-        "as-code/reference/common-relationships-problems",
-        "as-code/reference/error-reference",
-      ],
-    },
-
-    {
-      type: "category",
-      label: "AQL Functions",
-      collapsible: false,
-      items: [
-        "as-code/reference/function",
-        {
-          type: "category",
-          label: "Table Functions",
-          link: { type: "doc", id: "as-code/reference/table-function" },
-          items: [
-            "as-code/reference/select",
-            "as-code/reference/filter",
-            "as-code/reference/group",
-            "as-code/reference/unique",
-            "as-code/reference/top",
-            "as-code/reference/bottom",
-          ],
-        },
-        "as-code/reference/metric-function",
-        {
-          type: "category",
-          label: "Condition Functions",
-          items: [
-            "as-code/reference/where",
-            "as-code/reference/where-vs-filter",
-          ],
-        },
-        {
-          type: "category",
-          label: "Relationship Functions",
-          items: ["as-code/reference/with_relationships"],
-        },
-        {
-          type: "category",
-          label: "LOD Functions",
-          items: [
-            "as-code/reference/of_all",
-            "as-code/reference/keep",
-            "as-code/reference/dimensionalize",
-            "as-code/reference/percent_of_total",
-          ],
-        },
-        {
-          type: "category",
-          label: "Time-Based Functions",
-          items: [
-            "as-code/reference/running_total",
-            "as-code/reference/period_to_date",
-            "as-code/reference/exact_period",
-            "as-code/reference/relative_period",
-            "as-code/reference/trailing_period",
-          ],
-        },
-        {
-          type: "category",
-          link: {
-            type: "doc",
-            id: "as-code/reference/window-function",
-          },
-          label: "Window Functions",
-          items: [
-            "as-code/reference/window-function",
-            "as-code/reference/rank",
-            "as-code/reference/dense_rank",
-            "as-code/reference/ntile",
-            "as-code/reference/percent_rank",
-            "as-code/reference/first_value",
-            "as-code/reference/last_value",
-            "as-code/reference/nth_value",
-            "as-code/reference/previous",
-            "as-code/reference/next",
-            "as-code/reference/window_sum",
-            "as-code/reference/window_avg",
-            "as-code/reference/window_min",
-            "as-code/reference/window_max",
-            "as-code/reference/window_count",
-            "as-code/reference/window_stdev",
-            "as-code/reference/window_stdevp",
-            "as-code/reference/window_var",
-            "as-code/reference/window_varp",
-          ],
-        },
-
-        "as-code/reference/aggregator-functions",
-        "as-code/reference/logical-functions",
-        "as-code/reference/math-functions",
-        "as-code/reference/text-functions",
-        "as-code/reference/ai-functions",
-        "as-code/reference/time-intelligence-functions",
-        "as-code/reference/null-and-zero-functions",
-        "as-code/reference/sql-passthrough-functions",
-        "as-code/reference/miscellaneous-functions",
       ],
     },
   ],

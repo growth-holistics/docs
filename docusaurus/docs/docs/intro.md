@@ -2,55 +2,44 @@
 title: "Holistics Docs"
 slug: '/docs/'
 sidebar_label: 'Introduction'
-description: "Define your BI logic as code. Go through proper review process. Check into Git version control."
+description: "Holistics is a code-first BI platform with an expressive semantic layer and analytics-as-code infrastructure, built so AI and human users both reason from governed business definitions."
 ---
 
-Learn how to use Holistics to allow everyone in your organization to **get the business data they need without bothering technical teams**.
+Holistics is a code-first BI platform built around two structural foundations:
 
-## What is Holistics?
+1. **An expressive semantic layer** where business metrics, dimensions, and relationships are defined as composable code objects using [AQL](/as-code/aql/) and [AML](/as-code/aml/). Metrics aren't SQL strings — they're first-class objects that can be reused, combined, and reasoned about.
+2. **Analytics-as-code infrastructure** where every definition is version-controlled in Git, reviewable through pull requests, and promotable through environments.
 
-Holistics is a **modern BI platform** that aims to **enable self-service data access for entire organization**.
-
-In a nutshell: Holistics let data teams pre-define business metrics and data logic. Based on these predefined logic, business users perform self-service data exploration and build their own visualizations and reports.
-
-Behind the scenes, Holistics translate these operations into SQL queries and run them against your SQL databases. The SQL results are formatted and visualized to the end users.
+These foundations are why trusted AI analytics, governed self-service, and embedded analytics actually work in practice. AI doesn't guess from raw tables. It reasons from the same governed business definitions your team uses. Self-service doesn't break on the second question, because the semantic layer is expressive enough to handle real analytical questions, not just simple slice-and-dice.
 
 <img alt="How Holistics fits in your Data Stack" title="" src="https://cdn.holistics.io/docs/Intro/holistics_fit_data_stack.jpg" />
 
-## Getting started
+## Where to start
 
-Read [How Holistics works](/docs/how-holistics-works), this should give you a high-level abstract of Holistics concepts and how it fits in with the bigger data stack.
+**Understand Holistics**:
 
-You can also watch a short [1-minute Quickstart Video](https://youtu.be/SpqazdqRThw) about Holistics.
+- **[Why Holistics](/docs/difference)** — what problem we solve and how we solve it differently
+- **[How Holistics works](/docs/how-holistics-works)** — the architecture and end-to-end workflow
+- **[Key Concepts](/docs/key-concepts)** — terminology and core abstractions
+- **[Product Philosophy](/docs/philosophy)** — the principles behind our product decisions
 
-Once you're ready, sign up for a trial, then head over to [Connect Database](/docs/connect) to learn how to connect to your SQL database.
+**Try it hands-on**:
 
-<!-- ## Walk-through Tutorial on Sample Database
+- **[Walkthrough tutorial](/tutorials/getting-started)** — build a dataset and dashboard step-by-step
+- **[Sample demo environment](https://demo4.holistics.io/demo)** — a live, sample workspace you can poke around in
+- **[Playground](https://playground.holistics.io/play)** — write AQL and AML in your browser
 
-If you want a step-by-step walkthrough of the software on a sample database, check out our hands-on [Walkthrough Tutorial](/tutorials/getting-started). Here we show you step-by-step on how to build reports on Holistics using a movies database. -->
+If you have a specific evaluation in mind: [Holistics AI](/docs/ai) (AI on the governed semantic layer), [Open Semantic Layer](/docs/open-semantic-layer) (query metrics programmatically), [Embedded Analytics](/embedded/) (dashboards and AI in your product), or [Coming from Looker](/docs/from-others/looker).
 
-## Sample demo environment
+## Stay in the loop
 
-You can also play around with a [sample demo enviroment](https://demo4.holistics.io/demo).
+- **[Release notes](/release-notes/)** — what shipped recently
+- **[Roadmap](/roadmap)** — what's coming next
+- **[Community forum](https://community.holistics.io)** — questions, feature requests, tips and tricks
 
-## Product roadmap
+## Older versions of Holistics
 
-We improve our product regularly. Check out:
-* [Release Notes](/release-notes/) to see what have been released recently
-* [Public Roadmap](/roadmap) to know what's coming next.
+This site covers Holistics 4.0. If you're on an earlier version:
 
-## User community
-
-Don't just learn from us Holistics, learn from other Holistics users too :). Check out our [Community Forum](https://community.holistics.io) to:
-
-* **Get** updates on recent announcements and feature releases
-* **Request** and vote for your favourite feature suggestions; this helps us prioritize the product better
-* **Ask** other users on how to do a certain things
-* **Learn** new tips and tricks on using Holistics.
-
-## Using older version of Holistics?
-
-This documentation site covers Holistics 4.0. If you're using an earlier version, please refer to the following docs sites:
-
--  [Docs for Holistics 2.0](https://docs-v2.holistics.io)
--  [Docs for Holistics 3.0](https://docs-v3.holistics.io)
+- [Docs for Holistics 2.0](https://docs-v2.holistics.io)
+- [Docs for Holistics 3.0](https://docs-v3.holistics.io)

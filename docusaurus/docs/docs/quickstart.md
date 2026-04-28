@@ -1,12 +1,14 @@
 ---
-title: "Development Workflow"
-description: "Learn how to build analytics in Holistics—from connecting databases to publishing dashboards"
+title: "Quickstart"
+sidebar_label: "Quickstart"
+slug: "/docs/quickstart"
+description: "The end-to-end development workflow in Holistics, from connecting a database to publishing dashboards. High-level orientation with links to drill into each step."
 toc_max_heading_level: 3
 ---
 
 ## Introduction
 
-Building analytics in Holistics follows a structured workflow that transforms raw database tables into meaningful dashboards and reports. This workflow cleanly separates **development** from **production**, allowing you to iterate safely without affecting your end users.
+Building analytics in Holistics follows a structured workflow that turns raw database tables into dashboards and reports. The workflow cleanly separates **development** from **production**, so you can iterate safely without affecting your end users.
 
 The journey progresses through three layers:
 
@@ -20,16 +22,16 @@ The journey progresses through three layers:
 
 This guide walks you through each step of the development workflow:
 
-1. [Connect to a Database](/docs/development/dev-workflow#1-connect-to-a-database)
-2. [Enable Development Mode](/docs/development/dev-workflow#2-enable-development-mode)
-3. [Develop Data Models](/docs/development/dev-workflow#3-develop-data-models)
-4. [Develop Datasets](/docs/development/dev-workflow#4-develop-datasets)
-5. [Develop Dashboards](/docs/development/dev-workflow#5-develop-dashboards)
-6. [Commit Changes & Publish](/docs/development/dev-workflow#6-commit-changes-and-publish)
-7. [Explore Data & Build Reports](/docs/development/dev-workflow#7-explore-data--build-reports)
+1. [Connect to a database](/docs/quickstart#1-connect-to-a-database)
+2. [Enable development mode](/docs/quickstart#2-enable-development-mode)
+3. [Develop data models](/docs/quickstart#3-develop-data-models)
+4. [Develop datasets](/docs/quickstart#4-develop-datasets)
+5. [Develop dashboards](/docs/quickstart#5-develop-dashboards)
+6. [Commit changes and publish](/docs/quickstart#6-commit-changes-and-publish)
+7. [Explore data and build reports](/docs/quickstart#7-explore-data-and-build-reports)
 
 
-## 1. Connect to a Database
+## 1. Connect to a database
 
 Your database connection is the foundation of everything in Holistics. All data models, datasets, and reports build on top of the tables in your connected data warehouse.
 
@@ -40,7 +42,7 @@ For detailed setup instructions, see [Connect to a Database](/docs/connect/).
 Before you can start modeling, make sure you have connected to at least one database. Holistics supports a wide range of databases including PostgreSQL, MySQL, BigQuery, Snowflake, and more.
 
 
-## 2. Enable Development Mode
+## 2. Enable development mode
 
 The Development/Production separation is what makes it safe to iterate on your analytics. In Development Mode, you can freely modify models, datasets, and dashboards without affecting the reports your end users are viewing in Production.
 
@@ -53,7 +55,7 @@ To enable Development Mode, navigate to the **Development workspace** and click 
 <VideoPlayer src="https://cdn.holistics.io/product/modeling-enable-dev-mode-20250103-534.mp4" />
 
 
-## 3. Develop Data Models
+## 3. Develop data models
 
 Data models are abstract representations of your database tables. They let you define business logic, add calculated fields, and enrich raw data with metadata, all without modifying the underlying database.
 
@@ -79,7 +81,7 @@ You can create models using either the visual GUI or by writing AML code directl
 <VideoPlayer src="https://cdn.holistics.io/product/modeling-query-model-creation-demo-20250106-541.mp4" />
 
 
-## 4. Develop Datasets
+## 4. Develop datasets
 
 Datasets connect your data models together with relationships, making them available for exploration. Think of a dataset as a curated collection of related models that business users can query without writing SQL.
 
@@ -96,9 +98,9 @@ In Holistics, you can design your dataset following proven [modeling patterns](/
 Once published, datasets appear in the Reporting tab where users can explore them with a drag-and-drop interface.
 
 
-## 5. Develop Dashboards
+## 5. Develop dashboards
 
-Dashboards bring your data to life with visualizations, filters, and interactive controls. In Holistics, dashboards are defined using AML code, giving you full control over layout, interactions, and styling with the benefits of version control and reusability.
+Dashboards combine visualizations, filters, and interactive controls into a single view for end users. In Holistics, dashboards are defined in AML code, which gives you full control over layout, interactions, and styling with the benefits of version control and reusability.
 
 :::info
 For detailed instructions, see [Canvas Dashboard](/docs/dashboards/) and [AML Dashboard syntax](/as-code/aml/dashboard).
@@ -115,14 +117,14 @@ To create a dashboard, add a new file with the extension `.page.aml` (e.g., `my_
 <VideoPlayer src="https://media.holistics.io/defd08da-docs-canvas-dashboard-create-dashboard-from-scratch-on-development.mp4" autoplay loop muted />
 
 
-## 6. Commit changes and Publish
+## 6. Commit changes and publish
 
 This is where your work moves from development to production. Publishing makes your models, datasets, and dashboards available to end users in the Reporting tab.
 
 ### Commit changes
 
 :::info
-This step is necessary only if you're using [Holistics Git Flow](/docs/git-version-control). Otherwise, skip directly to [Publish](/docs/development/dev-workflow#publish).
+This step is necessary only if you're using [Holistics Git Flow](/docs/git-version-control). Otherwise, skip directly to [Publish](/docs/quickstart#publish).
 :::
 
 If you've connected an external Git repository, commit your changes before publishing. Click **Commit changes & Push**, update the commit message if needed, and then **Commit and push**.
@@ -136,7 +138,7 @@ Click **Publish** to deploy your changes to production. Your datasets and dashbo
 <VideoPlayer src="https://cdn.holistics.io/product/modeling-demo-publish-20250103-536.mp4" />
 
 
-## 7. Explore Data & Build Reports
+## 7. Explore data and build reports
 
 Your data is now ready for exploration. After publishing, your datasets appear in the **Reporting** tab where you and your team can start discovering insights.
 

@@ -159,6 +159,6 @@ For step-by-step instructions on migrating specific components:
 ## Additional Resources
 
 - [Project Structure](/docs/development/project)
-- [Development Workflow](/docs/development/dev-workflow)
+- [Quickstart](/docs/quickstart)
 - [AML Documentation](/as-code/aml)
 - [Permission System](/docs/permission-system) 

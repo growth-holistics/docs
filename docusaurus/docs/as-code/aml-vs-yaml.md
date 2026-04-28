@@ -1,6 +1,6 @@
 ---
-title: "Better than YAML"
-description: "AML is a purpose-built language for analytics modeling that addresses the limitations of YAML."
+title: "AML vs YAML"
+description: "AML is a purpose-built typed language for analytics modeling. This page is the structural argument for why we didn't use YAML, and why YAML-based 'analytics-as-code' tools end up in the Jinja-templating trap."
 ---
 
 ## Introduction

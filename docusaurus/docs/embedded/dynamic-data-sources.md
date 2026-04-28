@@ -131,7 +131,7 @@ Each user attribute value is an **array of strings** — even when you're passin
 Your backend logic should determine the correct user attribute values based on your customer identification system.
 
 :::warning Remember to publish
-Your AML changes (dynamic variables, dataset configuration) only take effect in production after you [publish](/docs/development/dev-workflow#publish) them. Make sure to publish before testing your embed integration.
+Your AML changes (dynamic variables, dataset configuration) only take effect in production after you [publish](/docs/quickstart#publish) them. Make sure to publish before testing your embed integration.
 :::
 
 ## Alternative: Dynamic schema

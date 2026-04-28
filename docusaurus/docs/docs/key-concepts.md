@@ -1,59 +1,67 @@
 ---
 title: "Key concepts"
+sidebar_label: "Key Concepts"
 ---
 
-This page defines frequently used terms and concepts in Holistics. The diagram below illustrates the main concepts in Holistics.
+This page defines the frequently used terms and concepts in Holistics, organized by where they sit in the architecture. They map to the two structural foundations described in [Why Holistics](/docs/difference): the expressive semantic layer, and analytics-as-code infrastructure.
 
-<img alt="Holistics Workflow" title="" src="https://cdn.holistics.io/docs/Intro/4.0-key-concepts.png" />
+<img alt="Holistics architecture: source, modeling, execution, consumption, foundation layers" src="/img/key-concepts.svg" />
 
+## Source: your data warehouse
 
-## [Data Source](/docs/connect)
-A data source is a connection to your SQL database. This is the first thing you need to set up in Holistics.
+The system of record. Holistics is a thin client on top of your warehouse; your raw data never leaves your system.
 
-## [Data Modeling](/docs/modeling)
-The core of Holistics, an abstract/semantic layer where mapping between business logic and underlying data table sits. Data Teams will spend most of their time in this layer.
+| Concept | Definition |
+|---|---|
+| [**Data Source**](/docs/connect) | A connection to your SQL database, typically a data warehouse like Snowflake, BigQuery, Redshift, or Databricks. Holistics queries it directly; nothing is copied or stored on our side. |
 
-### [Data Model](/docs/data-model)
-An abstract concept that sits on top of a database table, where different business logic are added in the modeling layer. Part of the modeling layer. There are 3 types of data models: Table, Transform and Import.
+## Modeling: the semantic layer
 
-### [Relationship](/docs/relationships)
-The linking between data models. Similar to joins/foreign-key relationship in database.
+Where business logic lives as code. Models, datasets, metrics, and relationships are defined declaratively and queried compositionally.
 
-### [Dimension and Measure](/docs/model-fields)
-
-**Dimensions** are **non-aggregate** model fields referencing the underlying table's columns, or created by using non-aggregate functions to transform one or multiple dimensions. On the other hand, **Measures** are **aggregating** fields created with aggregate functions (SUM, COUNT, etc).
-
-## [As-code (Holistics 4.0)](/docs/development/dev-workflow)
-In general, **As-code** or **Infrastructure as Code** paradigm refers to the process of managing and provisioning computational infrastructures through code instead of manual processes.
-
-In Holistics's context, **As-code** refers to our modeling mechanism which allows users to model their business data with code beside the usual point-and-click experience.
-
-## [AMQL](/as-code/amql/)
-
-AMQL is Holistics's modeling and querying language. It consists of 2 inter-connected components:
-
-- **AML:** A declarative language used to describe data semantic model and business metrics.
-- **AQL:** A query language that leverages models defined in AML, to query SQL databases in a higher abstraction manner.
-
-## [Git Integration (Holistics 4.0)](/docs/git-version-control)
-Your Holistics code base is now powered by Git, a version control system that allows users to track every change, create separate branches for development, and conduct code reviews.
-
-## [Data Exploration](/docs/data-exploration)
-This concept provides a user-friendly interface for exploring and visualizing data through drag-and-drop interface or SQL Editors, enabling faster insights and analysis.
-
-### [Dataset](/docs/datasets)
-A selected collection of data models and their relationships. Dataset is needed to explore data, and creating charts/dashboards.
-
-### [Metric](/docs/what-is-a-metric)
-
-Metric is a full-fledged aggregation query written in Holistics's Analytics Query Language (AQL) to calculate measurements that a business is interested in. Typically, Metrics are defined within Datasets.
+| Concept | Definition |
+|---|---|
+| [**Semantic Layer**](/docs/modeling) | The governed layer where business logic lives. Models, metrics, dimensions, datasets, and relationships are defined here as composable code objects. AI, dashboards, drag-and-drop exploration, and embedded analytics all reason from it. |
+| [**Data Model**](/docs/data-model) | An abstract object that sits on top of a database table or query, where business logic is added. Types: Table, Query, Import. |
+| [**Relationship**](/docs/relationships) | The link between data models. Similar to joins or foreign-key relationships in a database, but defined declaratively at the model level. |
+| [**Dimension**](/docs/model-fields) | A non-aggregate field that references an underlying column or is derived using non-aggregate functions. |
+| [**Measure**](/docs/model-fields#measures) | An aggregating field created with aggregate functions (SUM, COUNT, etc.). Defined inside a model. |
+| [**Dataset**](/docs/datasets) | A curated collection of data models and their relationships. Datasets are the unit of self-service; business users explore datasets, and dashboards and charts build on top of them. |
+| [**Metric**](/docs/what-is-a-metric) | A full aggregation query written in AQL: composable, reusable, and independent of any single dataset or visualization. Metrics are first-class objects you can combine, transform, and reuse. |
+| [**AMQL**](/as-code/amql/) | The analytics-as-code language behind Holistics' expressive semantic layer. Has two parts: AML for modeling and AQL for querying. |
+| [**AML**](/as-code/aml/) | Analytics Modeling Language. Declarative language for models, datasets, dashboards, and relationships. Typed, reviewable, version-controllable. |
+| [**AQL**](/as-code/aql/) | Analytics Query Language. Composable query language where metrics are first-class objects. Compiles deterministically to SQL. |
 
 :::info
-In the Business Intelligence (BI) world, the words “metric” and “measure” are often used interchangeably. Some BI tools use the term “metric”, while others use “measure”. However, in general, these terms are intended to convey the same meaning. This makes sense, as the word “metric” is derived from the Greek word “metron”, which translates to “a means of measure”.
-
-In Holistics, we have **both “metric” and “measure”**, where a [“measure” is defined in a model](/docs/model-fields#measures), while a [“metric” is defined at the dataset level](/docs/metrics-in-datasets).
+**Metric vs. measure.** In the BI world, "metric" and "measure" are often used interchangeably. In Holistics specifically, a [measure is defined in a model](/docs/model-fields#measures), while a [metric is defined at the dataset level](/docs/metrics-in-datasets) and written in AQL.
 :::
 
-### [Dashboard](/docs/dashboards/)
+## Execution: compile and run
 
-A Dashboard is a collection of charts to visually present data to business users. User's immediate interactions with dashboards are streamlined with [Dashboard Filters](/docs/filters/index.md), while power users can still dive deeper using the **Explore** action at the individual charts.
+How questions become answers. AML and AQL compile to native SQL, executed against your warehouse.
+
+| Concept | Definition |
+|---|---|
+| **Query Engine** | The compiler and executor. AQL and AML compile deterministically to warehouse-native SQL. Every query is pushed down to your warehouse, so the warehouse does the heavy lifting. |
+| [**Inspectable Compiled SQL**](/as-code/aql/) | The SQL that AQL compiles to is visible. Useful for debugging, performance tuning, and building trust in AI-generated queries. |
+
+## Consumption: output surfaces
+
+How people and AI consume the same governed metrics.
+
+| Concept | Definition |
+|---|---|
+| [**Data Exploration**](/docs/data-exploration) | The interface for exploring and visualizing data: drag-and-drop, SQL editor, or natural-language conversation with AI. All three reason from the same governed semantic layer. |
+| [**Dashboard**](/docs/dashboards/) | A collection of charts and content blocks that present data to business users. Supports [filters](/docs/filters/index.md), drill-throughs, and exploration. Dashboards themselves are also code, so they're version-controllable. |
+| [**Holistics AI**](/docs/ai) | Natural-language AI that operates on top of the governed semantic layer. Generates [AQL](/as-code/aql/) against your governed metric definitions instead of raw SQL against schema, which is why answers stay reliable across follow-up questions. See [Why Holistics AI is reliable](/docs/ai/architecture). |
+| [**Embedded Analytics**](/embedded/) | Embed dashboards, self-serve, and AI inside your product. The same governed semantic layer powers customer-facing analytics. |
+
+## Foundation: analytics-as-code
+
+The cross-cutting substrate. Everything above (models, datasets, metrics, dashboards, permissions) is code, governed by the same engineering practices used for production software.
+
+| Concept | Definition |
+|---|---|
+| [**Analytics-as-Code**](/docs/analytics-as-code/) | Every definition is stored as code. This makes the semantic layer **durable rather than mutable**: business logic gets history, review, branches, environments, inspectable compiled output, and rollback. |
+| [**Git Integration**](/docs/git-version-control) | Your Holistics code base is powered by Git: branches, pull requests, code review, history, rollback. Use Holistics' built-in repository or connect your own external Git repo. |
+| [**Environments**](/docs/development/dev-prod-mode) | Develop in dev, validate in staging, deploy to prod through a real promotion workflow. Multi-environment setups, dynamic data sources, and dynamic schemas keep production stable while you iterate. |

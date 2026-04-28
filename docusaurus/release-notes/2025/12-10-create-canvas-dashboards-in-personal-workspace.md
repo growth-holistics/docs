@@ -18,4 +18,4 @@ We are thrilled to announce that you can now **save Canvas Dashboards directly t
 ## 📝 Notes
 - This feature is currently **in open beta**. Functionality and availability may change as we collect feedback.
 - Personal Canvas dashboards are only accessible in Reporting. Support for personal Canvas dashboards in Development is under consideration.
-- Modeling changes can occasionally break personal dashboards. Learn how to resolve them in the [dev workflow guide](/docs/development/dev-workflow#what-happens-if-my-modeling-changes-break-existing-dashboards-and-reports).
+- Modeling changes can occasionally break personal dashboards. Learn how to resolve them in the [Quickstart](/docs/quickstart#what-happens-if-my-modeling-changes-break-existing-dashboards-and-reports).
