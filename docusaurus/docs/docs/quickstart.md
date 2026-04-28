@@ -144,14 +144,25 @@ Your data is now ready for exploration. After publishing, your datasets appear i
 
 With published datasets, users can:
 - **Explore with drag-and-drop**: Select dimensions and measures, apply filters, and visualize data without writing SQL
+- **Ask Holistics AI**: Use natural-language questions to query your governed semantic layer through [Holistics AI](/docs/ai)
 - **Create visualizations**: Build charts, tables, and other visualizations from your curated datasets
 - **Save to dashboards**: Capture meaningful explorations and add them to dashboards for ongoing monitoring
 
 :::info
 To learn more about what you can do with your data, see:
 - [Data Exploration](/docs/data-exploration): Learn the drag-and-drop exploration interface
+- [Holistics AI](/docs/ai): Ask questions in natural language against your governed semantic layer
 - [Visualizations](/docs/visualizations/): Explore available chart types and formatting options
 :::
+
+
+## 8. Share data
+
+Insights are useful when they reach the people who need them. Holistics gives you several ways to distribute the dashboards and reports you build:
+
+- **Dashboards**: Share with your team inside the Reporting workspace.
+- **Scheduled deliveries**: Send dashboards or data extracts on a schedule via email, Slack, Google Sheets, or SFTP. See [Sharing data](/docs/delivery/export-data).
+- **Embedded analytics**: Embed dashboards and AI in your own product through the [Embedded Analytics](/embedded/) suite. The same governed semantic layer powers internal and customer-facing surfaces, so one definition serves both.
 
 
 ## FAQs

@@ -20,6 +20,8 @@ Most BI tools have a **semantic layer** — the place where metrics, dimensions,
 
 The moment a real analytical question shows up, the semantic layer can't carry it. Period-over-period comparisons, cohort retention, ratios across grains, nested aggregations: the logic leaks out into derived tables, spreadsheets, dashboard formulas, one-off SQL. We call this the **semantic ceiling**, and the leakage is **semantic leakage**.
 
+Here's a concrete shape. Ask a typical BI tool: *"for each country, give me median revenue per buyer."* That's a sub-aggregation: sum revenue per buyer first, then take the median per country. SQL handles it with one CTE. Most semantic layers can't, because measures can't reference other measures. The standard workaround is a pre-built derived table that locks the inner dimension, so asking the same metric by *marketing source* requires another derived table. Multiply by every dimension and pattern, and the workaround grows linearly with question variety. See [Nested aggregation: Looker vs Holistics](/docs/from-others/looker/nested-aggregation) for the full walkthrough with code, diagrams, and a video.
+
 This is why AI assistants on top of those tools fail in the same way. AI inherits the limits of the semantic layer it reasons from. If the semantic layer can't express "revenue per active customer in the comparable period last year," neither can the AI. It will either refuse, or guess, or quietly produce a confident-looking number that's wrong.
 
 ## What Holistics does differently
@@ -79,3 +81,5 @@ Every BI tool advertises these outcomes. The foundations above are why ours hold
 - **[Holistics AI](/docs/ai)** — how the AI is structurally different, and what it's good at
 - **[AQL Overview](/as-code/aql/)** — the language behind the expressive semantic layer
 - **[Analytics-as-Code](/docs/analytics-as-code/)** — how the foundation stays durable
+- **[AML vs YAML](/as-code/aml-vs-yaml)** and **[AQL vs SQL](/as-code/aql/aql-vs-sql)** — why we built our own languages
+- **[Coming from Looker?](/docs/from-others/looker)** — the structural comparison and migration guide
