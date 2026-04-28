@@ -23,26 +23,87 @@ It enables you to combine and leverage:
     * etc.
 
 ## Protocol
-Holistics MCP server supports:
-* **Transport**: **Streamable HTTP**
-  * **Addresses**: Choose the correct one according to your [data center](/docs/data-centers#how-do-i-know-which-data-center-im-on) and use it as `<MCP_SERVER_ADDRESS>`
-    * APAC: https://mcp-apac.holistics.io/mcp
-    * US: https://mcp-us.holistics.io/mcp
-    * EU: https://mcp-eu.holistics.io/mcp
-* **Authentication**:
-  * **API Key**: via `X-Holistics-Key` HTTP header
-  * OAuth: coming soon
-* **Environment** (`X-Holistics-Env`):
+Holistics MCP server supports **Streamable HTTP** Transport with either **OAuth** or **API Key** Authentication.
+
+### Connection URL
+**URL table**:
+<table>
+  <thead>
+    <tr>
+      <th>App domain</th>
+      <th><code>reporting</code> MCP</th>
+      <th><code>development</code> MCP</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>secure.holistics.io</td>
+      <td><code>https://mcp-apac.holistics.io/reporting/mcp</code></td>
+      <td><code>https://mcp-apac.holistics.io/development/mcp</code></td>
+    </tr>
+    <tr>
+      <td>us.holistics.io</td>
+      <td><code>https://mcp-us.holistics.io/reporting/mcp</code></td>
+      <td><code>https://mcp-us.holistics.io/development/mcp</code></td>
+    </tr>
+    <tr>
+      <td>eu.holistics.io</td>
+      <td><code>https://mcp-eu.holistics.io/reporting/mcp</code></td>
+      <td><code>https://mcp-eu.holistics.io/development/mcp</code></td>
+    </tr>
+    <tr>
+      <td>Custom domains<br/>(e.g. company-acme.holistics.io)</td>
+      <td colSpan="2">Please contact <a href="mailto:support@holistics.io">support@holistics.io</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<br/>
+
+**URL format**:
+```
+https://mcp-<REGION>.holistics.io/<ENV>/mcp
+```
+
+* **`<REGION>`**: Choose based on your [data center](/docs/data-centers#how-do-i-know-which-data-center-im-on): `apac`, `eu`, or `us`
+* **`<ENV>`**:
   * `reporting` (default): Let your AI work with **published** Holistics objects (i.e. objects on your Holistics **Reporting** tab)
   * `development`: Let your AI work with **unpublished** Holistics objects in your current AMQL project branch (i.e. objects on your Holistics **Development** tab)
+
+### Authentication
+Either:
+* **OAuth**: MCP clients that support OAuth will handle the authentication flow automatically when you connect
+* **API Key**: via `X-Holistics-Key` HTTP header
 
 ## How to connect
 ### Prerequisites
 1. Enable Holistics AI and MCP server in your Holistics workspace [settings](/docs/ai/ai-settings)
 <img alt="ai-mcp-setting" title="ai-mcp-setting" src="https://cdn.holistics.io/product/ai-mcp-setting-20250910-807.png" width="2464" height="744" />
-2. Obtain a [Holistics API key](/api/v2/getting-started) for `<YOUR_HOLISTICS_API_KEY>`
-3. Obtain the [MCP server address](#protocol) of your data center for `<MCP_SERVER_ADDRESS>`
-4. Decide the target [Holistics environment](#protocol) for `<YOUR_HOLISTICS_ENV>`
+2. Build your `<MCP_SERVER_ADDRESS>` [connection URL](#connection-url) — pick your data center region and target environment. For example: `https://mcp-apac.holistics.io/reporting/mcp`
+3. *(API Key auth only)* Obtain a [Holistics API key](/api/v2/getting-started) for `<YOUR_HOLISTICS_API_KEY>`
+
+### Using Claude.ai
+
+[Claude.ai](https://claude.ai) connects to MCP servers via OAuth (requires Pro or higher plan).
+
+1. Click **Customize** in the left sidebar (or go to [claude.ai/settings/connectors](https://claude.ai/settings/connectors))
+2. Select **Connectors**
+3. Click the **+** button, then select **Add custom connector**
+4. Enter your `<MCP_SERVER_ADDRESS>` and click **Add**
+5. Follow the OAuth flow to authenticate with your Holistics account
+
+To use it in a chat, click the **tools icon** (to the left of the message field) and enable your connector under **Connectors**.
+
+### Using ChatGPT
+
+[ChatGPT](https://chatgpt.com) connects to MCP servers via OAuth (requires a paid plan; currently in beta).
+
+1. Open **Settings** > **Apps**, then click **Advanced settings** at the bottom
+2. Toggle **Developer mode** on, then click **Create app**
+3. Enter a name, your `<MCP_SERVER_ADDRESS>`, and select **OAuth** as the authentication method
+4. Click **Save** — the app appears under **Drafts** in **Settings** > **Apps**
+
+To use it in a chat, click **+** in the composer > **More** > **Developer mode**, then select your app.
 
 ### Using remote url config
 Example supported tools:
@@ -52,6 +113,19 @@ Example supported tools:
 
 Please refer to their linked docs for more details on how to configure.
 
+**With OAuth** — the MCP client handles the authentication flow automatically:
+
+```json
+{
+  "mcpServers": {
+    "holistics": {
+      "url": "<MCP_SERVER_ADDRESS>"
+    }
+  }
+}
+```
+
+**With API Key**:
 
 ```json
 {
@@ -59,8 +133,7 @@ Please refer to their linked docs for more details on how to configure.
     "holistics": {
       "url": "<MCP_SERVER_ADDRESS>",
       "headers": {
-        "X-Holistics-Key": "<YOUR_HOLISTICS_API_KEY>",
-        "X-Holistics-Env": "<YOUR_HOLISTICS_ENV>"
+        "X-Holistics-Key": "<YOUR_HOLISTICS_API_KEY>"
       }
     }
   }
@@ -76,6 +149,25 @@ Example supported tools:
 
 Please refer to their linked docs for more details on how to configure.
 
+**With OAuth** — the MCP client handles the authentication flow automatically:
+
+```json
+{
+  "mcpServers": {
+    "holistics": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "<MCP_SERVER_ADDRESS>"
+      ]
+    }
+  }
+}
+```
+
+**With API Key**:
+
 ```json
 {
   "mcpServers": {
@@ -85,23 +177,19 @@ Please refer to their linked docs for more details on how to configure.
         "-y",
         "mcp-remote",
         "<MCP_SERVER_ADDRESS>",
-        "--header", "X-Holistics-Key:<YOUR_HOLISTICS_API_KEY>",
-        "--header", "X-Holistics-Env:<YOUR_HOLISTICS_ENV>"
+        "--header", "X-Holistics-Key:<YOUR_HOLISTICS_API_KEY>"
       ]
     }
   }
 }
 ```
 
-**Notes**:
-* Do not leave any spaces between `X-Holistics-Key:` and `<YOUR_HOLISTICS_API_KEY>`
-* Do not leave any spaces between `X-Holistics-Env:` and `<YOUR_HOLISTICS_ENV>`
+**Note**: Do not leave any spaces between `X-Holistics-Key:` and `<YOUR_HOLISTICS_API_KEY>`
 
 **Example: [Claude Desktop](https://modelcontextprotocol.io/docs/develop/connect-local-servers#installing-the-filesystem-server)**
 
 1. Go to Claude Desktop Settings > Developer > Edit Config <img src="https://media.holistics.io/b11471c1-claude-desktop-mcp.png" alt="claude-desktop-mcp.png" />
 2. Input the above json into the config
-
 
 ### Using OpenAI API
 ```typescript
@@ -129,7 +217,6 @@ async function chat(input: ResponseInput) {
         server_description: 'Holistics MCP to access my BI and business data',
         headers: {
           "X-Holistics-Key": "<YOUR_HOLISTICS_API_KEY>",
-          "X-Holistics-Env": "<YOUR_HOLISTICS_ENV>",
         },
         require_approval: "never", // optional
       },
@@ -158,9 +245,9 @@ Steps:
 2. Configure Holistics MCP:
     1. Choose **Transport Type**: `Streamable HTTP`
     2. Enter **URL**: `<MCP_SERVER_ADDRESS>`
-    3. Configure **Authentication** > **API Token Authentication**
-        * **Header Name**: `X-Holistics-Key`
-        * **Bearer Token**: `<YOUR_HOLISTICS_API_KEY>`
+    3. Configure **Authentication** — choose one:
+        * **OAuth**: Click **Connect** and follow the OAuth flow
+        * **API Key**: Select **API Token Authentication**, set **Header Name** to `X-Holistics-Key`, and enter your API key as the **Bearer Token**
 3. Click **Connect** button
     * You should see "Connected" status below the button
 4. Go to **Tools** tab -> Click **List Tools**
