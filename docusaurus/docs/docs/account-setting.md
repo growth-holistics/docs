@@ -26,7 +26,7 @@ You can easily update your password to keep your account secure.
 
 ## Security Settings
 
-You can set up 2FA with your password login to enhance the account security. Read more in the [Two-factor Authentication](/docs/two-factor-authentication).
+You can set up 2FA with your password login to enhance the account security. Read more in the [Two-factor Authentication](/docs/authentication/two-factor-authentication).
 
 <img alt="Account Security - 2FA" title="" src="https://cdn.holistics.io/product/settings-account-security-20241211-478.png" width="1562" height="368" />
 

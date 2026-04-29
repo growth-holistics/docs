@@ -25,7 +25,7 @@ Sometimes, to speed up the process of exploring data, you only want to see a sub
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/row_limit.png" width="2081" height="1255" />
 
-Without a set row limit, Holistics will apply the [default limit configurations](admin/default-configurations#row-limits) for **Data Exploration, Report Export** and **Data Modeling Preview**.
+Without a set row limit, Holistics will apply the [default row limits](/docs/admin/row-limits) for **Data Exploration, Report Export** and **Data Modeling Preview**.
 
 When you set a row limit, Holistics will only display up to the number of rows you have set, and let you know about your incomplete results.
 

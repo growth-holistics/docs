@@ -54,7 +54,7 @@ settings </span> **Settings** > **General Settings** > **Security** > **Login Me
 ## Two-factor authentication (2FA)
 You can enable 2FA for password-based authentication. For SSO and Google authentication, 2FA settings are managed through their respective identity providers.
 
-For more details, see [Two-factor Authentication](/docs/two-factor-authentication).
+For more details, see [Two-factor Authentication](/docs/authentication/two-factor-authentication).
 
 ## FAQs
 ### Can users have multiple active sessions?

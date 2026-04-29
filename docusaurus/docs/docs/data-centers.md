@@ -75,7 +75,7 @@ Please note that we **do not** support:
 ### What you need to know about the migration
 If you already operate on one data center and need to move to another, please request your migration via our **Migration Request form** [here](https://www.jotform.com/form/220589454934466).
 - The migration process typically takes around **6 hours - 12 hours**.
-- During the migration, we will turn on [Maintenance Mode](settings#maintenance-mode) for your team. This means that your team, apart from users with **Admin** role, **cannot access** Holistics' features.
+- During the migration, we will turn on [Maintenance Mode](/docs/admin/maintenance-mode) for your team. This means that your team, apart from users with **Admin** role, **cannot access** Holistics' features.
   - In addition, all automated schedules (emails, Slack etc) will be paused (non-executing) during this period.
 - **Your passwords will possibly be altered.**
   - **For User Passwords:** Try logging in using your old passwords first. If you are unable to login, first check if you are on the correct region. If you are still unable to log in, generate new passwords by clicking on *Forgot your password*.

@@ -1276,8 +1276,8 @@ const sidebars = {
       label: "Authentication",
       collapsible: false,
       items: [
-        { type: "doc", id: "docs/user-authentication", label: "Overview" },
-        { type: "doc", id: "docs/two-factor-authentication", label: "Two-Factor Authentication (2FA)" },
+        { type: "doc", id: "docs/authentication/user-authentication", label: "Overview" },
+        { type: "doc", id: "docs/authentication/two-factor-authentication", label: "Two-Factor Authentication (2FA)" },
         {
           type: "category",
           label: "SAML/SSO",

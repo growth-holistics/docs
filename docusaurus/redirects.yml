@@ -2007,3 +2007,9 @@ redirects:
   # 2026-04-29: workspaces doc folded into permission-system as a Workspace types section; FAQs dropped
   - src: /docs/workspaces
     dst: /docs/permission-system#workspace-types
+
+  # 2026-04-29: user-authentication and two-factor-authentication moved into /docs/authentication/ subpath alongside SSO docs
+  - src: /docs/user-authentication
+    dst: /docs/authentication/user-authentication
+  - src: /docs/two-factor-authentication
+    dst: /docs/authentication/two-factor-authentication
