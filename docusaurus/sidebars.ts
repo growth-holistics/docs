@@ -147,102 +147,38 @@ const sidebars = {
       ],
     },
 
-    // ===== Holistics AI (elevated to position #2) =====
-    {
-      type: "category",
-      collapsible: false,
-      label: "Holistics AI",
-      items: [
-        "docs/ai/index",
-        "docs/ai/capabilities",
-        "docs/ai/architecture",
-        {
-          type: "category",
-          collapsible: true,
-          label: "AI Context",
-          items: [
-            "docs/ai/context/overview",
-            "docs/ai/context/semantic-and-reporting-layers",
-            "docs/ai/context/custom-context",
-            "docs/ai/context/conversation-context",
-          ],
-        },
-        "docs/ai/skills",
-        "docs/ai/chat-history",
-        {
-          type: "category",
-          collapsible: true,
-          label: "Setup & Administration",
-          items: [
-            "docs/ai/ai-settings",
-            "docs/ai/enable-ai",
-            "docs/ai/data-access-and-policy",
-            "docs/ai/user-access",
-            "docs/ai/bring-your-own-llm",
-          ],
-        },
-        {
-          type: "category",
-          collapsible: true,
-          label: "Extensibility & Integrations",
-          items: [
-            "docs/ai/mcp-server",
-            "docs/ai/guides/running-a-self-hosted-slack-bot",
-            "docs/ai/run-ai-functions",
-          ],
-        },
-        "docs/ai/roadmap",
-      ],
-    },
-
     // ===== Semantic Layer & Modeling (was "Analytics Development") =====
     {
       type: "category",
       collapsible: false,
       label: "Semantic Layer & Modeling",
       items: [
-        { type: "doc", id: "docs/modeling/index", label: "Semantic Layer Overview" },
-        {
-          type: "category",
-          label: "Workspace & Project",
-          items: [
-            { type: "doc", id: "docs/development/aml-studio" },
-            { type: "doc", id: "docs/development/project" },
-          ],
-        },
-        { type: "doc", id: "docs/open-semantic-layer", label: "Open Semantic Layer" },
-
+        { type: "doc", id: "docs/modeling/index", label: "Overview" },
         {
           type: "category",
           label: "Connect Database",
+          link: {
+            type: "doc",
+            id: "docs/connect/connect",
+          },
           items: [
             {
+              type: "doc",
+              id: "docs/connect/connect",
+              label: "Quickstart",
+            },
+            {
               type: "category",
-              label: "Connect Database",
-              link: {
-                type: "doc",
-                id: "docs/connect/connect",
-              },
+              label: "Direct Connection",
+              link: { type: "doc", id: "docs/connect/connect-direct" },
               items: [
-                {
-                  type: "doc",
-                  id: "docs/connect/connect",
-                  label: "Quickstart",
-                },
-                {
-                  type: "category",
-                  label: "Direct Connection",
-                  link: { type: "doc", id: "docs/connect/connect-direct" },
-                  items: [
-                    "docs/connect/ip-whitelisting",
-                    "docs/connect/allow-remote-connections",
-                  ],
-                },
-                { type: "doc", id: "docs/connect/connect-tunnel" },
-                { type: "doc", id: "docs/connect/create-db-user" },
-                { type: "doc", id: "docs/connect/dont-have-sql-database" },
+                "docs/connect/ip-whitelisting",
+                "docs/connect/allow-remote-connections",
               ],
             },
+            { type: "doc", id: "docs/connect/connect-tunnel" },
+            { type: "doc", id: "docs/connect/create-db-user" },
+            { type: "doc", id: "docs/connect/dont-have-sql-database" },
             {
               type: "category",
               label: "Supported Databases",
@@ -460,7 +396,7 @@ const sidebars = {
         },
         {
           type: "category",
-          label: "On Joins & Relationships",
+          label: "Joins",
           items: [
             "docs/joins/how-joins-work",
             {
@@ -501,6 +437,58 @@ const sidebars = {
             "best-practices/tagging",
           ],
         },
+        { type: "doc", id: "docs/open-semantic-layer", label: "Open Semantic Layer" },
+      ],
+    },
+
+    // ===== Holistics AI =====
+    // Placed after Semantic Layer & Modeling: AI is structurally downstream
+    // of the foundation. Builders model first, then ask AI. Marketing leads
+    // with AI as the wedge; docs lead with the foundation that makes it work.
+    {
+      type: "category",
+      collapsible: false,
+      label: "Holistics AI",
+      items: [
+        "docs/ai/index",
+        "docs/ai/capabilities",
+        "docs/ai/architecture",
+        {
+          type: "category",
+          collapsible: true,
+          label: "AI Context",
+          items: [
+            "docs/ai/context/overview",
+            "docs/ai/context/semantic-and-reporting-layers",
+            "docs/ai/context/custom-context",
+            "docs/ai/context/conversation-context",
+          ],
+        },
+        "docs/ai/skills",
+        "docs/ai/chat-history",
+        {
+          type: "category",
+          collapsible: true,
+          label: "Setup & Administration",
+          items: [
+            "docs/ai/ai-settings",
+            "docs/ai/enable-ai",
+            "docs/ai/data-access-and-policy",
+            "docs/ai/user-access",
+            "docs/ai/bring-your-own-llm",
+          ],
+        },
+        {
+          type: "category",
+          collapsible: true,
+          label: "Extensibility & Integrations",
+          items: [
+            "docs/ai/mcp-server",
+            "docs/ai/guides/running-a-self-hosted-slack-bot",
+            "docs/ai/run-ai-functions",
+          ],
+        },
+        "docs/ai/roadmap",
       ],
     },
 
@@ -771,6 +759,14 @@ const sidebars = {
         { type: "doc", id: "docs/analytics-as-code/index", label: "Overview" },
         {
           type: "category",
+          label: "Project & Workspace",
+          items: [
+            { type: "doc", id: "docs/development/project", label: "Project Structure" },
+            { type: "doc", id: "docs/development/aml-studio", label: "Development Workspace" },
+          ],
+        },
+        {
+          type: "category",
           label: "Version Control (Git)",
           items: [
             {
@@ -866,11 +862,11 @@ const sidebars = {
       ],
     },
 
-    // ===== Exploration & Analysis =====
+    // ===== Analyze & Share (Exploration & Analysis + Sharing Data merged) =====
     {
       type: "category",
       collapsible: false,
-      label: "Exploration & Analysis",
+      label: "Analyze & Share",
       items: [
         {
           type: "category",
@@ -1133,41 +1129,38 @@ const sidebars = {
           ],
         },
         "docs/query-editor",
-      ],
-    },
-
-    // ===== Sharing Data (spun out from former Analytics Development) =====
-    {
-      type: "category",
-      collapsible: false,
-      label: "Sharing Data",
-      items: [
-        { type: "doc", id: "docs/delivery/export-data" },
-        { type: "doc", id: "docs/delivery/shareable-links" },
-        { type: "doc", id: "docs/delivery/public-embedding" },
         {
           type: "category",
-          label: "External Destinations",
-          link: {
-            type: "generated-index",
-            slug: "/docs/delivery/external",
-          },
+          label: "Share & Deliver",
           items: [
-            "docs/delivery/email-schedules",
-            "docs/delivery/slack-schedules",
-            "docs/delivery/google-sheets",
-            "docs/delivery/sftp-schedules",
-            "docs/delivery/telegram-schedules",
-            "docs/delivery/notify-failed-deliveries",
-          ],
-        },
-        {
-          type: "category",
-          label: "Data Alerts",
-          link: { type: "doc", id: "docs/delivery/data-alert" },
-          items: [
-            { type: "doc", id: "docs/delivery/data-alert" },
-            { type: "doc", id: "docs/delivery/webhook" },
+            { type: "doc", id: "docs/delivery/export-data" },
+            { type: "doc", id: "docs/delivery/shareable-links" },
+            { type: "doc", id: "docs/delivery/public-embedding" },
+            {
+              type: "category",
+              label: "External Destinations",
+              link: {
+                type: "generated-index",
+                slug: "/docs/delivery/external",
+              },
+              items: [
+                "docs/delivery/email-schedules",
+                "docs/delivery/slack-schedules",
+                "docs/delivery/google-sheets",
+                "docs/delivery/sftp-schedules",
+                "docs/delivery/telegram-schedules",
+                "docs/delivery/notify-failed-deliveries",
+              ],
+            },
+            {
+              type: "category",
+              label: "Data Alerts",
+              link: { type: "doc", id: "docs/delivery/data-alert" },
+              items: [
+                { type: "doc", id: "docs/delivery/data-alert" },
+                { type: "doc", id: "docs/delivery/webhook" },
+              ],
+            },
           ],
         },
       ],
