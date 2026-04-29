@@ -153,8 +153,12 @@ To use it in a chat, click the **tools icon** (to the left of the message field)
 [ChatGPT](https://chatgpt.com) connects to MCP servers via OAuth (requires a paid plan; currently in beta).
 
 1. Open **Settings** > **Apps**, then click **Advanced settings** at the bottom
-2. Toggle **Developer mode** on, then click **Create app**
-3. Enter a name, your `<MCP_SERVER_ADDRESS>`, and select **OAuth** as the authentication method
+2. Toggle **Developer mode** on
+
+    <img src="https://media.holistics.io/8f49a5bc-pasted-image-1777441434966.png" alt="pasted-image-1777441434966.png" width="842" height="743" style={{width: 600}} />
+3. Click **Create app**. Enter a name, your `<MCP_SERVER_ADDRESS>`, and select **OAuth** as the authentication method
+
+    <img src="https://media.holistics.io/e7cef613-pasted-image-1777441625989.png" alt="pasted-image-1777441625989.png" width="842" height="1473" style={{width: 400}} />
 4. Click **Save** — the app appears under **Drafts** in **Settings** > **Apps**
 
 To use it in a chat, click **+** in the composer > **More** > **Developer mode**, then select your app.
