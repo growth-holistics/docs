@@ -59,7 +59,7 @@ Click [here](/docs/performance/troubleshooting) to learn about Performance Troub
 :::
 
 #### Reduce number of widgets
-We wrote an article on Best practices to [improve Holistics reporting performance](/docs/performance/optimize-reporting#reduce-the-number-of-widgets-in-a-dashboard), but it’s worth reiterating here. The easiest way to make dashboards load faster is to ask for less data.
+We wrote an article on Best practices to [improve Holistics reporting performance](/docs/performance#reduce-the-number-of-widgets-in-a-dashboard), but it’s worth reiterating here. The easiest way to make dashboards load faster is to ask for less data.
 
 - You could also break up a dashboard into multiple dashboards to reduce the number of items that need to load on a single one. It is advisable to have a **maximum of 10 - 15 widgets** per dashboard for better report performance.
 - If a user wants to dive deeper into the details related to a certain section of a dashboard, they should be able to easily navigate to a new page or dashboard with that data using [Drill Through](/docs/interactions/drill-through) and [Cross-filtering](/docs/cross-filtering).

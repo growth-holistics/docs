@@ -54,7 +54,7 @@ Based on our experience, this step usually **takes the most time** in the report
 
 **How can I troubleshoot this issue?**
 
-Head over to [Investigate and troubleshoot data warehouse issues](/docs/performance/troubleshoot-data-warehouse) for detailed instructions on how to deal with this issue.
+Head over to [Investigate and troubleshoot data warehouse issues](/docs/performance/troubleshooting) for detailed instructions on how to deal with this issue.
 
 <!-- - Check the executed query of the report, run them through profiling tools (“EXPLAIN” or “ANALYZE” query) to see the complexity breakdown.
 - Check if underlying data tables contain a lot of records.
@@ -118,7 +118,7 @@ Consider the <a href="/docs/report-performance#redundant-case-when-in-dimension"
 
 ## What should I do next?
 
-- Consult the [Best Practices to improve Reporting Performance](/docs/performance/optimize-reporting)
+- Consult the [Best Practices to improve Reporting Performance](/docs/performance)
 - Check out the available [Job Controls](/docs/jobs/controls)
 - If you have applied all of our best practices but are still unsatisfied with the performance, please help us:
     - Collect jobs that you find underperforming on the [Job Monitoring page](/docs/monitoring/job-monitoring).

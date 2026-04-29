@@ -1338,10 +1338,8 @@ const sidebars = {
           link: { type: "doc", id: "docs/performance/index" },
           items: [
             { type: "doc", id: "docs/performance/index", label: "Overview" },
+            { type: "doc", id: "docs/performance/report-running-mechanism", label: "Report Running Mechanism" },
             { type: "doc", id: "docs/performance/troubleshooting", label: "Performance Troubleshooting" },
-            { type: "doc", id: "docs/performance/troubleshoot-data-warehouse", label: "Troubleshoot Data Warehouse Issues" },
-            { type: "doc", id: "docs/performance/optimize-reporting", label: "Optimize Reporting" },
-            "docs/performance/report-running-mechanism",
             { type: "doc", id: "docs/performance/data-caching", label: "Data Caching" },
             "docs/performance/canal-engine",
           ],

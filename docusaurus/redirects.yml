@@ -2079,3 +2079,9 @@ redirects:
     dst: /docs/jobs/controls
   - src: /docs/jobs/job-deduplication
     dst: /docs/jobs/deduplication
+
+  # 2026-04-29: Performance section content reorg — overview rewritten with concept + common levers; troubleshoot-data-warehouse merged into troubleshooting; optimize-reporting absorbed into the overview.
+  - src: /docs/performance/troubleshoot-data-warehouse
+    dst: /docs/performance/troubleshooting
+  - src: /docs/performance/optimize-reporting
+    dst: /docs/performance

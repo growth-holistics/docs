@@ -4,7 +4,6 @@ sidebar_label: "Canal Engine"
 description: "Canal is our high-performance connector and caching engine that provide faster query execution speed"
 ---
 
-## Introduction
 **Canal** is our latest _Connector and Caching Engine_ that provides advanced performance features to your Holistics queries.  
 
 Its responsibility is to **connect to your Data Warehouses**, **trigger queries**, and then **efficiently retrieve the query results** from the Data Warehouses **into Holistics Cache** (aka. "Holistics Data Lake"), making the data readily available for further processing (e.g. rendering on browsers, exporting, etc.).

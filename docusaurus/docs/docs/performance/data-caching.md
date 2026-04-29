@@ -4,7 +4,6 @@ sidebar_label: "Data Caching"
 description: "Optimize your query performance and reduce costs with Holistics' data caching feature. Learn how to manage caching settings for efficient data management and analysis."
 image: "https://cdn.holistics.io/docs/cache/cache1.png"
 ---
-## Introduction
 As users access reports (widgets), Holistics stores the data that's returned by queries in a cache. That way, if user interaction with the report results in a query that's already been issued, Holistics can try to read the data from the cache. 
 
 Query caching can optimize the performance of your dashboard when avoiding running the query against the database to get fresh query results. This can also reduce cost by reducing the overall number of queries.
