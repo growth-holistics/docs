@@ -18,7 +18,7 @@ When a user opens a report (a chart) in Holistics, it will typically go through 
 <img alt="" title="" src="https://media.holistics.io/df7655c9-Diagram-1.png" width="10188" height="4208" />
 
 :::tip Note
-If the query result is [cached](/docs/data-caching#cache-duration), step 2 to 5 of this flow **would not be executed**.
+If the query result is [cached](/docs/performance/data-caching#cache-duration), step 2 to 5 of this flow **would not be executed**.
 :::
 
 

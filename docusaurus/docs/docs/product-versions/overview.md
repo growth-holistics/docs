@@ -101,7 +101,7 @@ To differentiate these three main versions in details, please take a glance at t
   </tr>
   <tr>
     <td><p><strong>User Roles</strong></p></td>
-    <td><p><a href="https://docs.holistics.io/docs/user-roles">Learn more about User Roles in Holistics</a></p></td>
+    <td><p><a href="https://docs.holistics.io/docs/admin/user-roles">Learn more about User Roles in Holistics</a></p></td>
     <td>Admin, Analyst, Viewer</td>
     <td>Added: Explorer</td>
     <td>

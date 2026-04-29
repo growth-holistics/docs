@@ -48,7 +48,7 @@ The Usage Monitoring dashboard offers several interactive features, which are us
 ### Filters
 - **Time range filter**: you can edit the value for your desired time range of data.
 :::info
-According to our [**Data Rentention Policy**](/docs/data-retention-period), Holistics will retain your data for **180 days** before removing it from the system. Therefore, there will be no usage data prior to this 180-day mark.
+According to our [**Data Rentention Policy**](/docs/security-compliance/data-retention), Holistics will retain your data for **180 days** before removing it from the system. Therefore, there will be no usage data prior to this 180-day mark.
 :::
 - You can also use [**Cross-filtering**](/docs/cross-filtering) feature to interact with the data points.
 
@@ -78,4 +78,4 @@ Exporting widget data is available in **Standard Plan and above**.
 
 
 ## Data retention period
-Please refer to our [Data Retention Policy](/docs/data-retention-period) for more information.
+Please refer to our [Data Retention Policy](/docs/security-compliance/data-retention) for more information.

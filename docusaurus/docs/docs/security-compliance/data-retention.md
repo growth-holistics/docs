@@ -12,7 +12,7 @@ Refer to this table below for Holistics [monitoring log](/docs/monitoring-dashbo
 
 | Dashboard Type                                        | Retention Period          |
 | ----------------------------------------------------- | ------------------------- |
-| [Activity Logs](/docs/activity-logs)       | <center>6 months</center> |
+| [Activity Logs](/docs/monitoring/activity-logs)       | <center>6 months</center> |
 | [Jobs Monitoring](/docs/job-monitoring)    | <center>3 months</center> |
 | [Usage Monitoring](/docs/usage-monitoring) | <center>6 months</center> |
 | Non-git Object Versions                               | <center>3 months</center> |

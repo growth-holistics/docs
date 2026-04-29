@@ -37,7 +37,7 @@ Here's how it works:
 4. **Inject this expression** into the dimension's SQL definition via string interpolation
 
 ### Step 1: create user attribute `pii_access`
-Create a [user attribute](/docs/user-attributes) called `pii_access` with Number type. 0 will mean no access, and 1 will mean access.
+Create a [user attribute](/docs/admin/user-attributes) called `pii_access` with Number type. 0 will mean no access, and 1 will mean access.
 
 <img alt="Column-level Permission for PII" title="" src="https://cdn.holistics.io/docs/v3/row-level-permission/clp-create-attr.png" width="772" height="464" />
 

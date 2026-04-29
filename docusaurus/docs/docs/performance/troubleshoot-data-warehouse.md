@@ -8,7 +8,7 @@ Visit [Performance Optimizations](/guides/performance/optimizations) to see the 
 :::
 
 :::caution
-Note that we do not cover **SQL Optimization** in this guide. Head over to [Best practices to improve Holistics reporting performance](/guides/optimize-holistics-reporting-performance) for optimization tips.
+Note that we do not cover **SQL Optimization** in this guide. Head over to [Best practices to improve Holistics reporting performance](/guides/performance/optimize-reporting-performance) for optimization tips.
 :::
 
 This article provides general troubleshooting methods for customers who are encountering performance issues from bottlenecks in their data warehouses while using Holistics. It should be used in conjunction with [Performance Troubleshooting](/guides/performance/troubleshooting) for the best results.
@@ -176,4 +176,4 @@ Here are a few of the methods:
     * [Concurrency scaling](https://docs.aws.amazon.com/redshift/latest/mgmt/managing-cluster-operations.html#rs-resize-tutorial)
 
 ### Optimize your reports
-Please refer to [Tips to improve reporting performance](/guides/optimize-holistics-reporting-performance).
+Please refer to [Tips to improve reporting performance](/guides/performance/optimize-reporting-performance).

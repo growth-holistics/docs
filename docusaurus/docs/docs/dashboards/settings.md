@@ -78,7 +78,7 @@ When auto-run is disabled, the dashboard will remain blank until you manually tr
 #### Benefits of disabling auto-run
 - Give users control over when to load data, reducing the initial wait time
 - Minimize unnecessary queries to your data warehouse
-- Free up [Job Workers](/docs/job-queues-and-workers) for higher-priority tasks
+- Free up [Job Workers](/docs/jobs/queues-and-workers) for higher-priority tasks
 
 #### How to disable auto-run:
 1. Go to **Dashboard preferences** > **General**
@@ -95,7 +95,7 @@ This setting is NOT applicable for [Shareable links](/docs/delivery/shareable-li
 
 Control how long dashboard query results are stored before refreshing. Caching speeds up load times and reduces data warehouse load by reusing recent results. This is useful when your data updates infrequently or when many users access the same dashboard.
 
-Learn more: [Data caching](/docs/data-caching.md)
+Learn more: [Data caching](/docs/performance/data-caching.md)
 
 ### Timezone settings
 

@@ -28,4 +28,4 @@ You can see the detailed logs of your job by selecting the Logs button in Jobs M
 <img alt="" title="" src="https://cdn.holistics.io/job-queue-management/job2.png" width="1722" height="492" />
 
 # References
-* [Job Queues and Workers](/docs/job-queues-and-workers)
+* [Job Queues and Workers](/docs/jobs/queues-and-workers)

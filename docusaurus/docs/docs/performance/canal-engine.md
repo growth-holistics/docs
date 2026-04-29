@@ -76,4 +76,4 @@ As the tools and technologies around Apache Arrow and Duckdb are evolving every 
 
 ## References
 * For a more detailed comparison between Holistics Canal and our previous engine, please check out this [Community Post](https://community.holistics.io/t/upcoming-holistics-canal-fast-connector-and-caching-system/2132).
-* To learn more about how Holistics Caching works, please refer to [Caching Mechanism](/docs/data-caching).
+* To learn more about how Holistics Caching works, please refer to [Caching Mechanism](/docs/performance/data-caching).

@@ -7,7 +7,7 @@ description: This documentation describes the Support Impersonation mode in Holi
 ## Introduction
 Support Impersonation mode allows Holistics agents to interact with your resources on your behalf. 
 
-For more information on Impersonation feature, please refer to [Log In As Another User](/docs/log-in-as-another-user).
+For more information on Impersonation feature, please refer to [Log In As Another User](/docs/admin/impersonation).
 
 ## Why support impersonation is necessary
 What a user can see/ access is dependent upon their roles, configurations, etc. In some cases, it is difficult for Holistics agents to replicate complex support scenarios on our side. Granting us to the permission to impersonate your account is a way to troubleshoot your issues faster. 
@@ -31,6 +31,6 @@ As per protocol, we will also ask for your permission in the support ticket.
 
 ## FAQs
 ### Can i monitor Holistics' support agents' activities during impersonation process?
-Yes. With admin privilege, you can access [**Activity Logs dashboard**](/docs/activity-logs), which lists out all activities on your resources. In the case of impersonation, the dashboard would also have information about the impersonator, which includes their name, user ID and IP address. 
+Yes. With admin privilege, you can access [**Activity Logs dashboard**](/docs/monitoring/activity-logs), which lists out all activities on your resources. In the case of impersonation, the dashboard would also have information about the impersonator, which includes their name, user ID and IP address. 
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/impersonate.png" width="2292" height="646" />

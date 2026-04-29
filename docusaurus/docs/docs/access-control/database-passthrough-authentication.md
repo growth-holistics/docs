@@ -96,7 +96,7 @@ No. When passthrough authentication is enabled, Holistics exclusively uses perso
 All credentials are encrypted using AES-256 encryption and stored securely in the Holistics database.
 
 **What happens if a user's database access is revoked?**  
-The user will immediately lose the ability to execute new queries. However, they may still view [previously cached data](/docs/data-caching) until the cache expires.
+The user will immediately lose the ability to execute new queries. However, they may still view [previously cached data](/docs/performance/data-caching) until the cache expires.
 
 **What is the token expiration behavior?**  
 Access tokens expire after 24 hours, and refresh tokens expire after 90 days. Users will be prompted to re-authenticate when their refresh tokens expire.

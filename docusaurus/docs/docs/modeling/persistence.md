@@ -623,7 +623,7 @@ To effectively change how the table of an Incremental Persistence is created, th
 
 The persistence may not run at the exact time intervals that you set due to:
 - [Flow-based (cascading) persistence](#flow-based-cascading-persistence).
-- [Not having enough workers for persistence jobs](/docs/job-queues-and-workers#default-slots-for-specific-job-queues). Persistence jobs are assigned to the **Data Transform** queue.
+- [Not having enough workers for persistence jobs](/docs/jobs/queues-and-workers#default-slots-for-specific-job-queues). Persistence jobs are assigned to the **Data Transform** queue.
 
 ### Smallest possible run frequency
 

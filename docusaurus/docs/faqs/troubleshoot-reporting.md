@@ -11,7 +11,7 @@ There can be some cases where you find the result data different from what you e
 
 In these cases, we would recommend going through the following steps to troubleshoot:
 ### 1. Check the cache status right on the right side of the Dashboard title.
-The result might have been cached and you are seeing an old result. Read more about Holistics Caching Mechanism [here](/docs/data-caching).
+The result might have been cached and you are seeing an old result. Read more about Holistics Caching Mechanism [here](/docs/performance/data-caching).
 ### 2. Check if the Executed Query matches your expectation.
 You can find the Executed Query in the bottom section of an expanded widget, or in your Job Logs.  
 If the Executed Query does not match your expectation, you should

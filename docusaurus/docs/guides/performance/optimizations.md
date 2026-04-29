@@ -13,16 +13,16 @@ See [Performance Troubleshooting](/guides/performance/troubleshooting)
 ## Resources
 Please check out these resources:
 * Tips and best practices:
-  * [Reporting Performance Tips](/guides/optimize-holistics-reporting-performance)
+  * [Reporting Performance Tips](/guides/performance/optimize-reporting-performance)
   * [Dataset Performance Tips](/docs/datasets/best-practices#performance-tips)
   * [Dashboard Performance Tips](/best-practices/dashboard#performance-tips)
 * Guides:
   * [Support for Slow Jobs](/guides/jobs/slow-jobs-support)
 * Docs:
   * [Report Running Mechanism](/docs/performance/report-running-mechanism)
-  * [Job Queues and Workers](/docs/job-queues-and-workers)
+  * [Job Queues and Workers](/docs/jobs/queues-and-workers)
     * [Job Controls](/docs/jobs/job-controls)
-  * [Data Caching](/docs/data-caching)
+  * [Data Caching](/docs/performance/data-caching)
   * [Model Persistence](/docs/query-models#model-persistence)
   * [Aggregate Awareness](/docs/aggregate-awareness)
 * [Status Page](https://status.holistics.io/)

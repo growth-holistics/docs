@@ -2,7 +2,6 @@
 title: "Activity logs"
 sidebar_label: "Audit & Activity Logs"
 description: "Learn how to gain better insights into user behavior with Activity Logs Dashboard"
-slug: /docs/activity-logs
 ---
 
 ## Introduction
@@ -152,4 +151,4 @@ Below is the list of all target classes in Holistics.
 </div>
 
 ## Data retention period
-Please refer to our [Data Retention Policy](/docs/data-retention-period) for more information.
+Please refer to our [Data Retention Policy](/docs/security-compliance/data-retention) for more information.

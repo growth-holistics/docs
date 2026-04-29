@@ -13,7 +13,7 @@ SCIM automatically syncs users and groups from your identity provider (Okta, Mic
 :::info Prerequisites
 
 - **SAML SSO configured**: Your organization must have [SAML Single Sign-On](/docs/authentication/sso/) set up before enabling SCIM.
-- **Admin access**: You must be [Admin](/docs/user-roles) in both Holistics and your identity provider.
+- **Admin access**: You must be [Admin](/docs/admin/user-roles) in both Holistics and your identity provider.
 - **Seat availability**: Ensure you have enough seats in your Holistics plan. When syncing, existing users (same email) get linked without using extra seats, but new users consume seats. Provisioning fails if it exceeds your seat limit.
 
 :::
@@ -31,7 +31,7 @@ SCIM provisioning in Holistics is **one-way only**, changes flow from your ident
 | Sync group membership | ✓ | You add or remove users in a group in your identity provider |
 
 ### Two types of users
-Once SCIM is enabled, you'll have two types of [users](/docs/manage-users) in Holistics:
+Once SCIM is enabled, you'll have two types of [users](/docs/admin/manage-users) in Holistics:
 
 - **Synced users** are automatically created and managed through your identity provider. They cannot be edited directly in Holistics. Any changes (name, email, status) must be made in your IdP. By default, synced users are assigned the Viewer role.
 
@@ -44,7 +44,7 @@ You can identify the user type by checking the **Source** column in the User Man
 <!-- TODO: Add screenshot of User Management page showing Source column -->
 
 ### Two types of groups
-Similarly, [groups](/docs/manage-users#group-management) can be synced or manual:
+Similarly, [groups](/docs/admin/manage-users#group-management) can be synced or manual:
 
 - **Synced groups** come from your identity provider and cannot be edited in Holistics.
 - **Manual groups** are created directly in Holistics and remain fully editable.
@@ -161,5 +161,5 @@ Sync frequency depends on your identity provider's configuration. Most providers
 The provisioning request will fail, and the new user will not be created in Holistics. Your identity provider will receive an error response. You'll need to either increase your seat limit or remove existing users before provisioning new ones.
 
 ## Limitations
-- **User attributes** cannot be synced via SCIM. [User attributes](/docs/user-attributes) must be manually created and managed in Holistics for all users, whether synced or manually created.
+- **User attributes** cannot be synced via SCIM. [User attributes](/docs/admin/user-attributes) must be manually created and managed in Holistics for all users, whether synced or manually created.
 - **Roles** cannot be provisioned directly via SCIM, only through group-to-role mapping.

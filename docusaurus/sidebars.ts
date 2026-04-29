@@ -1234,17 +1234,17 @@ const sidebars = {
       collapsible: false,
       items: [
         "docs/permission-system",
-        "docs/manage-users",
-        "docs/user-roles",
+        "docs/admin/manage-users",
+        "docs/admin/user-roles",
         {
           type: "category",
           label: "User Attributes",
           items: [
-            { type: "doc", id: "docs/user-attributes", label: "Overview" },
-            { type: "doc", id: "guides/using-user-attributes-in-aml", label: "Use User Attributes in AQL" },
+            { type: "doc", id: "docs/admin/user-attributes/index", label: "Overview" },
+            { type: "doc", id: "docs/admin/user-attributes/use-in-aql", label: "Use User Attributes in AQL" },
           ],
         },
-        { type: "doc", id: "docs/impersonation-mode", label: "Impersonation" },
+        { type: "doc", id: "docs/admin/impersonation", label: "Impersonation" },
         { type: "doc", id: "docs/admin/manage-users-personal-content", label: "Manage Personal Content" },
       ],
     },
@@ -1299,15 +1299,15 @@ const sidebars = {
       collapsible: false,
       items: [
         "docs/security-compliance/data-security",
-        { type: "doc", id: "docs/restrict-access-by-ip", label: "IP Whitelisting" },
+        { type: "doc", id: "docs/security-compliance/ip-whitelisting", label: "IP Whitelisting" },
         {
           type: "category",
           label: "Compliance",
           items: [
             "docs/security-compliance/gdpr",
             "docs/security-compliance/soc2",
-            "docs/data-centers",
-            "docs/data-retention-period",
+            "docs/security-compliance/data-centers",
+            "docs/security-compliance/data-retention",
           ],
         },
         {
@@ -1344,12 +1344,12 @@ const sidebars = {
               link: { type: "doc", id: "guides/performance/troubleshooting" },
               items: [
                 "guides/performance/troubleshooting",
-                { type: "doc", id: "docs/investigate-and-troubleshoot-dw-issues", label: "Troubleshoot Data Warehouse Issues" },
+                { type: "doc", id: "docs/performance/troubleshoot-data-warehouse", label: "Troubleshoot Data Warehouse Issues" },
               ],
             },
-            { type: "doc", id: "guides/optimize-holistics-reporting-performance", label: "Optimize Reporting Performance" },
+            { type: "doc", id: "guides/performance/optimize-reporting-performance", label: "Optimize Reporting Performance" },
             "docs/performance/report-running-mechanism",
-            { type: "doc", id: "docs/data-caching", label: "Data Caching" },
+            { type: "doc", id: "docs/performance/data-caching", label: "Data Caching" },
             "docs/performance/canal-engine",
           ],
         },
@@ -1357,7 +1357,7 @@ const sidebars = {
           type: "category",
           label: "Jobs",
           items: [
-            { type: "doc", id: "docs/job-queues-and-workers", label: "Job Queues & Workers" },
+            { type: "doc", id: "docs/jobs/queues-and-workers", label: "Job Queues & Workers" },
             { type: "doc", id: "docs/jobs/job-controls", label: "Job Controls" },
             { type: "doc", id: "docs/jobs/job-deduplication", label: "Job De-duplication" },
             { type: "doc", id: "guides/jobs/slow-jobs-support", label: "Report Slow-Running Jobs" },

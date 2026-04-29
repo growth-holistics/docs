@@ -8,7 +8,7 @@ toc_max_heading_level: 3
 ---
 
 ## Introduction
-As an Admin, you can directly access and manage all content in any user's [personal workspace](/docs/permission-system#personal-workspace), including other admin accounts. This streamlines administrative tasks and eliminates the need for [impersonation](/docs/log-in-as-another-user) as a workaround.
+As an Admin, you can directly access and manage all content in any user's [personal workspace](/docs/permission-system#personal-workspace), including other admin accounts. This streamlines administrative tasks and eliminates the need for [impersonation](/docs/admin/impersonation) as a workaround.
 
 ### Benefits
 This feature streamlines administrative tasks such as:
@@ -47,7 +47,7 @@ This capability is available to all users with the Admin role. If you need more 
 Personal workspaces are designed for individual ownership and management. Allowing Admins to create new items directly in another user's personal workspace can cause confusion about ownership and accountability.
 
 If you need to provision content for users, consider these alternatives:
-- [Impersonate the user](/docs/log-in-as-another-user) to create the items
+- [Impersonate the user](/docs/admin/impersonation) to create the items
 - Create items in public workspace, and share them with the users
 - Guide users to create the items themselves
 

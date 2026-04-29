@@ -283,7 +283,7 @@ H.current_user.not_exists + 300
 ```
 
 **Solution:**
-Remove the reference or create the missing user attribute. See [User attribute](/docs/user-attributes) for more information.
+Remove the reference or create the missing user attribute. See [User attribute](/docs/admin/user-attributes) for more information.
 
 ## ERR-216: Multiple values in user attribute {#ERR-216}
 **Description:** A user attribute with multiple values is being used in a context that requires a single value.

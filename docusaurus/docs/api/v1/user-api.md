@@ -93,7 +93,7 @@ POST /users/invite.json
 **Parameters:**
 - **name:** user's full name
 - **email:** user's email address
-- **role:** user role. At Holistics, there are 4 roles: admin, analyst, explorer, viewer.To learn more about the role system, visit [User Roles](/docs/user-roles).
+- **role:** user role. At Holistics, there are 4 roles: admin, analyst, explorer, viewer.To learn more about the role system, visit [User Roles](/docs/admin/user-roles).
 - **message:** The invitation message that will be sent to the invitee.
 
 **Sample request body:**

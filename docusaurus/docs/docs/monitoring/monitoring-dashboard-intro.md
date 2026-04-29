@@ -10,11 +10,11 @@ slug: /docs/monitoring-dashboard-intro
 :::
 
 
-With the [Admin](/docs/user-roles#role-permissions-matrix) role, there are several Holistics tools that you can utilize to monitor operations on your resources.
+With the [Admin](/docs/admin/user-roles#role-permissions-matrix) role, there are several Holistics tools that you can utilize to monitor operations on your resources.
 
 Currently the following monitoring dashboards are available:
 
-- [**Activity Logs**](/docs/activity-logs): This tool tracks all operations that your users have carried out in a specific period of time. 
+- [**Activity Logs**](/docs/monitoring/activity-logs): This tool tracks all operations that your users have carried out in a specific period of time. 
 
 - [**Usage Monitoring dashboard**](/docs/usage-monitoring): This dashboard provides high-level usage metrics of how your users are using your dashboards. 
 
@@ -23,4 +23,4 @@ Currently the following monitoring dashboards are available:
 - [**Job Performance Monitoring Dashboard**](/docs/performance-monitoring): This dashboard helps you analyze the performance of your dashboards across your Holistics workspace, and identify areas for optimization.
 
 ## Data retention period
-Refer to this [docs](/docs/data-retention-period) on data retention policy for monitoring dashboards.
+Refer to this [docs](/docs/security-compliance/data-retention) on data retention policy for monitoring dashboards.

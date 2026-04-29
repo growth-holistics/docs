@@ -12,7 +12,7 @@ title: "Job Queue Optimization"
 This page describes the techniques that Holistics employs to optimize its Job Queue and what you can do to optimize your Job Queue.
 
 :::tip Knowledge Checkpoint
-To understand how Holistics Job System works, please refer to this [documentation](/docs/job-queues-and-workers).
+To understand how Holistics Job System works, please refer to this [documentation](/docs/jobs/queues-and-workers).
 :::
 
 ## Holistics's internal mechanisms to optimize Job Queues
@@ -21,7 +21,7 @@ To understand how Holistics Job System works, please refer to this [documentatio
 When the cache data is available, Holistics will fetch the result directly from cache and will not execute a new Job.
 
 Holistics has many caching mechanisms to optimize its performance.
-You can learn more about the main caching mechanism, which is the Reporting cache, via this [link](/docs/data-caching).
+You can learn more about the main caching mechanism, which is the Reporting cache, via this [link](/docs/performance/data-caching).
 
 ### Job de-duplication
 
@@ -48,8 +48,8 @@ This is often the most effective and sustainable way to optimize your Job Queue.
 Slow queries/reports are often the biggest culprit that occupies and blocks your Job Workers.
 Thus, optimizing the slow queries/reports will help your Job Queue performance tremendously.
 Please refer to our documentations on optimizing reports:
-1. [Optimizing database execution](/docs/investigate-and-troubleshoot-dw-issues#improvement-methods)
-2. [Tips to improve reporting performance](/guides/optimize-holistics-reporting-performance)
+1. [Optimizing database execution](/docs/performance/troubleshoot-data-warehouse#improvement-methods)
+2. [Tips to improve reporting performance](/guides/performance/optimize-reporting-performance)
 
 ### Cancel Running Jobs
 

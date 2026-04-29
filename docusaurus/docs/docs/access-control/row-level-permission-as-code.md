@@ -19,7 +19,7 @@ With Row-level Permission, you can easily control and secure data access at a gr
 With ​Row-level Permissions as code, you define permission rules directly in your dataset configuration. These rules can reference user attributes, such as region, role, or vendor assignment. By doing so, you can automatically filter the data each user sees based on their user attributes.
 
 ### a. create user attribute
-First, define user attributes in the Holistics UI under [**User Attributes management**](/docs/user-attributes). For example, you might create a `region` or `vendor_id` attribute:
+First, define user attributes in the Holistics UI under [**User Attributes management**](/docs/admin/user-attributes). For example, you might create a `region` or `vendor_id` attribute:
 
 ![User Attributes management](https://media.holistics.io/a4j77n-ua-khai.png)
 

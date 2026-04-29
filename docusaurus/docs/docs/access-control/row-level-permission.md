@@ -35,7 +35,7 @@ These users can query raw data directly via the [SQL Editor](/docs/query-editor)
 
 RLP rules **are enforced** for: Explorers, Viewers, Analysts without data source access, and embedded users.
 
-To test your RLP setup, use a Viewer or Explorer account. See [User Types](/docs/user-roles) for details.
+To test your RLP setup, use a Viewer or Explorer account. See [User Types](/docs/admin/user-roles) for details.
 :::
 
 ## High-level mechanism
@@ -234,7 +234,7 @@ In this case, let's say you already have a data structure like the one below, ea
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/9138b50-merchant_and_admin.png" width="742" height="356" />
 
 ### Invite merchant admins to Holistics
-Firstly, you need to [invite your admins](/docs/manage-users#invite-your-teammate-into-holistics) to Holistics with the same emails in your database.
+Firstly, you need to [invite your admins](/docs/admin/manage-users#invite-your-teammate-into-holistics) to Holistics with the same emails in your database.
 
 For mass import, you can check out our API for inviting users (coming soon).
 

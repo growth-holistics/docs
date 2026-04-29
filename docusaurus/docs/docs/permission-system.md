@@ -13,7 +13,7 @@ Holistics organizes content into three workspace areas, each with its own visibi
 <img alt="Holistics workspaces view showing Public, Shared With Me, and Personal workspaces" title="" src="https://media.holistics.io/83cd4ff1-workspaces.png" />
 
 ### Public workspace {#public-workspace}
-Your company's shared workspace. [Certain accounts](/docs/user-roles#role-permissions-matrix) within your tenant/organization have access.
+Your company's shared workspace. [Certain accounts](/docs/admin/user-roles#role-permissions-matrix) within your tenant/organization have access.
 
 ### Shared with me {#shared-with-me}
 Personal folders, dashboards, and reports that other users have shared with you.

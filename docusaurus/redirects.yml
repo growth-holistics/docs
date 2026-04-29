@@ -2016,10 +2016,38 @@ redirects:
   - src: /docs/authentication/two-factor-authentication
     dst: /docs/authentication/2fa
 
-  # 2026-04-29: user-types renamed to user-roles (page is "User roles"; URL caught up)
+  # 2026-04-29: user-types renamed to user-roles, then folded into /docs/admin/
   - src: /docs/user-types
-    dst: /docs/user-roles
+    dst: /docs/admin/user-roles
 
-  # 2026-04-29: user-management renamed to manage-users (page is "Manage users"; URL caught up)
+  # 2026-04-29: user-management renamed to manage-users, then folded into /docs/admin/
   - src: /docs/user-management
-    dst: /docs/manage-users
+    dst: /docs/admin/manage-users
+
+  # 2026-04-29: top-level admin docs folded into /docs/admin/, /docs/security-compliance/, /docs/jobs/, /docs/performance/ to simplify the navbar activeBaseRegex
+  - src: /docs/manage-users
+    dst: /docs/admin/manage-users
+  - src: /docs/user-roles
+    dst: /docs/admin/user-roles
+  - src: /docs/user-attributes
+    dst: /docs/admin/user-attributes
+  - src: /guides/using-user-attributes-in-aml
+    dst: /docs/admin/user-attributes/use-in-aql
+  - src: /docs/impersonation-mode
+    dst: /docs/admin/impersonation
+  - src: /docs/log-in-as-another-user
+    dst: /docs/admin/impersonation
+  - src: /docs/restrict-access-by-ip
+    dst: /docs/security-compliance/ip-whitelisting
+  - src: /docs/data-centers
+    dst: /docs/security-compliance/data-centers
+  - src: /docs/data-retention-period
+    dst: /docs/security-compliance/data-retention
+  - src: /docs/job-queues-and-workers
+    dst: /docs/jobs/queues-and-workers
+  - src: /docs/data-caching
+    dst: /docs/performance/data-caching
+  - src: /docs/investigate-and-troubleshoot-dw-issues
+    dst: /docs/performance/troubleshoot-data-warehouse
+  - src: /guides/optimize-holistics-reporting-performance
+    dst: /guides/performance/optimize-reporting-performance

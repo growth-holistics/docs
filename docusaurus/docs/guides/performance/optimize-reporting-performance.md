@@ -38,7 +38,7 @@ Besides, [Drill-Through](/docs/interactions/drill-through.md) is a great way to 
 Therefore, it is advisable to have **maximum 10 - 15 widgets** per dashboard for better report performance. This will also make your dashboards easier to navigate.
 
 ## Optimize your data warehouse
-Please refer to this [doc](/docs/investigate-and-troubleshoot-dw-issues#improvement-methods).
+Please refer to this [doc](/docs/performance/troubleshoot-data-warehouse#improvement-methods).
 
 ## Report poor performance incidents with Holistics
 If you believe the above steps are not the underlying causes of your performance issues, feel free to reach out to our support team. It is helpful to refer to this document on [Best practices when reporting slow-running queries](/guides/jobs/slow-jobs-support) when creating a support ticket.

@@ -30,7 +30,7 @@ Holistics **only stores** a few things:
 - **Cache**: Holistics gives you the option to set a cache for your reports, dashboards and filters. This speeds up access to your data and also protects your database against repeated queries. Cached data will expire after a determined period of time. No cache data will ever be stored forever on Holistics servers.
 
 ### What does your cache store?
-The cache layer only stores the **query results** (not the raw data of your database). For further technical details of Holistics's cache system, please refer to our docs about [Holistics Reporting Mechanism](/docs/data-caching).
+The cache layer only stores the **query results** (not the raw data of your database). For further technical details of Holistics's cache system, please refer to our docs about [Holistics Reporting Mechanism](/docs/performance/data-caching).
 
 ### When exactly does your cache store the data, and for how long?
 Our cache server stores your query results in two instances:

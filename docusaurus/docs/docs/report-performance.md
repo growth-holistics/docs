@@ -15,7 +15,7 @@ Make sure you understand [what happens behind the scene when a report runs](/doc
 
 ### Job waiting in the Queue for a long time
 
-Holistics uses a [job queue system](/docs/job-queues-and-workers) to manage incoming report requests. There is a finite number of workers (to process jobs) in a queue.
+Holistics uses a [job queue system](/docs/jobs/queues-and-workers) to manage incoming report requests. There is a finite number of workers (to process jobs) in a queue.
 
 As a result, if there are many jobs filing to the system at the same time (more than your current job queue size can handle), new jobs will likely wait for a long time to be processed.
 
@@ -73,7 +73,7 @@ A high latency network (usually due to long distances) will add to the report lo
 **How can I troubleshoot this issue?**
 
 - Check the number of records returned from the query’s result set.
-- Check and compare your DW server’s locations with Holistics’ server location and end user’s location. If you believe this is the problem, consider [migrating to another region](/docs/data-centers#migrating-to-another-region).
+- Check and compare your DW server’s locations with Holistics’ server location and end user’s location. If you believe this is the problem, consider [migrating to another region](/docs/security-compliance/data-centers#migrating-to-another-region).
 
 ### Additional overheads in pre-processing and post-processing on Holistics’ side
 
@@ -118,7 +118,7 @@ Consider the <a href="/docs/report-performance#redundant-case-when-in-dimension"
 
 ## What should I do next?
 
-- Consult the [Best Practices to improve Reporting Performance](/guides/optimize-holistics-reporting-performance)
+- Consult the [Best Practices to improve Reporting Performance](/guides/performance/optimize-reporting-performance)
 - Check out the available [Job Controls](/docs/jobs/job-controls)
 - If you have applied all of our best practices but are still unsatisfied with the performance, please help us:
     - Collect jobs that you find underperforming on the [Job Monitoring page](/docs/job-monitoring).

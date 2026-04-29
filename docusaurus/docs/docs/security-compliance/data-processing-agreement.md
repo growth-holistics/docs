@@ -240,7 +240,7 @@ _Last Updated: 24 August 2022_
     Data Protection Impact Assessments and Consultation with Supervisory Authorities:
     <ol type="a">
       <li>Providing and updating public documentation on technical security measures (see: /docs/data-security);</li>
-      <li>Providing documentation on caching and job queuing mechanisms (see: /docs/data-caching);</li>
+      <li>Providing documentation on caching and job queuing mechanisms (see: /docs/performance/data-caching);</li>
       <li>Providing the Security Measures (Annex 2) as part of the Agreement;</li>
       <li>Upon request, offering additional reasonable cooperation where above measures are insufficient.</li>
     </ol>

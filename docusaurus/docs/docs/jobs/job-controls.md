@@ -57,11 +57,11 @@ In your workspace's **Admin Settings**, Holistics offers the **Unused Job Timeou
 
 <h3>Notes</h3>
 
-* This auto cancellation only applies to Jobs in these [Job Queues](/docs/job-queues-and-workers#default-slots-for-specific-job-queues):
+* This auto cancellation only applies to Jobs in these [Job Queues](/docs/jobs/queues-and-workers#default-slots-for-specific-job-queues):
     * `Report`
     * `Embed`
     * `Adhoc Query`
-* What if my users want to keep the Jobs running in the background (e.g. to warm up [cache](/docs/data-caching))?
+* What if my users want to keep the Jobs running in the background (e.g. to warm up [cache](/docs/performance/data-caching))?
     * Implicitly keeping the Jobs running makes it hard to control the resources.
     * Thus, if it's really necessary, please advise your users to do these instead:
         * Run Holistics in multiple browser tabs
@@ -83,7 +83,7 @@ Note that it may add additional billing/commercial terms to your Holistics subsc
 
 
 References:
-* [Default slots of Job Queues](/docs/job-queues-and-workers#default-slots-for-specific-job-queues)
+* [Default slots of Job Queues](/docs/jobs/queues-and-workers#default-slots-for-specific-job-queues)
 * [Monitoring Job Queues and Workers](/docs/job-monitoring#monitoring-job-queues--workers)
 
 ## Limit the query timeout of your database connection

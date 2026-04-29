@@ -5,7 +5,7 @@ sidebar_label: "Use User Attributes in AQL"
 ---
 
 ## Introduction
-By using **[User Attribute](https://holistics.io/docs/user-attributes)** in AQL, you can mask the data you don't want your users to see, or manipulate how the values will be returned based on User Attribute setup of the current logged in users. 
+By using **[User Attribute](https://holistics.io/docs/admin/user-attributes)** in AQL, you can mask the data you don't want your users to see, or manipulate how the values will be returned based on User Attribute setup of the current logged in users. 
 
 Please follow our examples below to understand more how it works:
 
@@ -24,14 +24,14 @@ In this example, you will have Data Model `users` as below
 
 ### How-to
 There are 3 main steps
-  1. Create [User Attribute](https://holistics.io/docs/user-attributes) Level and assign approriate level (*Executive*, *Regional Manager*, *Staff*, etc.) to each user
+  1. Create [User Attribute](https://holistics.io/docs/admin/user-attributes) Level and assign approriate level (*Executive*, *Regional Manager*, *Staff*, etc.) to each user
   2. Create custom field `email_censored` which only allows users who have Level assigned with *Executive* or *Regional Manager* to view, hide the original email field
   3. Test your setup
 
 
 **1\. Setup User Attributes**
 
-You need to create **[User Attribute](https://holistics.io/docs/user-attributes)** `level` and set an appropriate level for each user.
+You need to create **[User Attribute](https://holistics.io/docs/admin/user-attributes)** `level` and set an appropriate level for each user.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/user-attributes/user-attributes-aml-ceo-attributes.png" width="1232" height="449" />
 CEO User Attributes

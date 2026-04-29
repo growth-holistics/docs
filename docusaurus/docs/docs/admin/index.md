@@ -24,16 +24,16 @@ Most workspace-level configuration lives under **Settings** in the in-product me
 The panel groups settings into:
 
 - **General Settings** — organization timezone, [week start day](/docs/datetimes/week-start-day), [color palettes](/docs/charts/themes-and-colors#color-palettes), [data delivery](/docs/delivery/email-schedules) sender/failure recipients, and miscellaneous UI toggles.
-- **Cache** — [default cache duration](/docs/data-caching#cache-duration) for reports and dashboards.
+- **Cache** — [default cache duration](/docs/performance/data-caching#cache-duration) for reports and dashboards.
 - **Persistence** — [pre-aggregate persistence TTL](/docs/aggregate-awareness/persistence#cleanup-for-persisted-tables).
 - **Job Queuing** — [unused job timeout](/docs/jobs/job-controls#automatically-cancel-unused-jobs) and [report jobs per user limit](/docs/jobs/job-controls#limit-number-of-report-jobs-run-per-user).
 - **Maintenance Mode** — see [Maintenance mode](/docs/admin/maintenance-mode).
 - **Security** — [login mechanism](/docs/authentication#configure-login-methods), [support impersonation](/docs/customer-support/support-impersonation), [enforce 2FA](/docs/authentication/2fa#enforcement).
 - **Single Sign-On** — see [SAML/SSO](/docs/authentication/sso/).
-- **IP Whitelisting** — see [IP whitelisting](/docs/restrict-access-by-ip).
+- **IP Whitelisting** — see [IP whitelisting](/docs/security-compliance/ip-whitelisting).
 
 ## Common starting points
 - **Setting up SSO?** Begin with the [SAML/SSO Overview](/docs/authentication/sso/).
 - **Investigating slow reports?** See [Performance optimization](/guides/performance/optimizations) and the [Troubleshooting guide](/guides/performance/troubleshooting).
-- **Compliance or security review?** Pull together [Audit & Activity Logs](/docs/activity-logs), [Data Security](/docs/security-compliance/data-security), [GDPR](/docs/security-compliance/gdpr), and [SOC 2](/docs/security-compliance/soc2).
+- **Compliance or security review?** Pull together [Audit & Activity Logs](/docs/monitoring/activity-logs), [Data Security](/docs/security-compliance/data-security), [GDPR](/docs/security-compliance/gdpr), and [SOC 2](/docs/security-compliance/soc2).
 - **Need a hand?** See [Customer Support](/docs/customer-support/support-sla).

@@ -7,13 +7,13 @@ slug: /docs/job-monitoring
 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
-- [Job Queues and Workers](/docs/job-queues-and-workers)
+- [Job Queues and Workers](/docs/jobs/queues-and-workers)
 :::
 
 ## Required permissions
 :::info Notes
 This page is accessible by **Admins** and **Analysts** only.  
-Learn more about user roles [here](/docs/user-roles).
+Learn more about user roles [here](/docs/admin/user-roles).
 :::
 
 * **Admins** can monitor **all jobs** within the Holistics workspace.
@@ -60,7 +60,7 @@ The built-in filter allows you to narrow down jobs that fit your pre-defined set
     <h4>Job Status Filter</h4>
   </summary>
 
-This filter will help you to find jobs by their statuses. To learn more about all job status available in Holistics, please refer to [Job Queue Management](/docs/job-queues-and-workers#life-cycle-of-a-job).
+This filter will help you to find jobs by their statuses. To learn more about all job status available in Holistics, please refer to [Job Queue Management](/docs/jobs/queues-and-workers#life-cycle-of-a-job).
 
 We also offer **two additional filters** for common job status:
 - **All unfinished statuses**: which include **Starting**, **Pending**, **Running**.
@@ -104,5 +104,5 @@ Currently available to **Admins** only.
 <img alt="" title="" src="https://cdn.holistics.io/docs/jobs/job-performance-analytics-2.png" width="1894" height="1293" />
 
 ## Data retention period
-Please refer to our [Data Retention Policy](/docs/data-retention-period) for more information.
+Please refer to our [Data Retention Policy](/docs/security-compliance/data-retention) for more information.
 

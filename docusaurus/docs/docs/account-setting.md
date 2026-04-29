@@ -13,7 +13,7 @@ Here are what you can do on this page:
 You can update your profile photo using Gravatar, and add your name, job title, and department. This helps you personalize your information and connect with other users on the platform.
 
 :::info note
-- Role can only be changed by admins. Each role has different control permissions, see [User Roles](/docs/user-roles)
+- Role can only be changed by admins. Each role has different control permissions, see [User Roles](/docs/admin/user-roles)
 :::
 <img alt="" title="" src="https://cdn.holistics.io/docs/account-setting/user-profile.png" width="754" height="691" />
 
