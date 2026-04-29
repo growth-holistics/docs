@@ -46,7 +46,6 @@ You can mix models from different providers — for example, Claude Sonnet 4.6 f
 
 In Holistics, go to **Organization settings > AI settings > AI providers**, enter your key, then choose your preferred models.
 
-For OpenAI-compatible endpoints, you'll also need to provide the base 
-URL (e.g. `https://openrouter.ai/api/v1`).
+For OpenAI-compatible endpoints, you'll also need to provide the base URL (e.g. `https://openrouter.ai/api/v1`).
 
 <VideoPlayer src="https://cdn.holistics.io/product/ai-connect-your-own-ai-provider-20260423-884.mp4" autoPlay={false} />
