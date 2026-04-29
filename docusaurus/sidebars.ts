@@ -1305,12 +1305,12 @@ const sidebars = {
       label: "Security & Compliance",
       collapsible: false,
       items: [
+        "docs/security-compliance/data-security",
         { type: "doc", id: "docs/restrict-access-by-ip", label: "IP Whitelisting" },
         {
           type: "category",
           label: "Compliance",
           items: [
-            "docs/security-compliance/data-security",
             "docs/security-compliance/gdpr",
             "docs/security-compliance/soc2",
             "docs/data-retention-period",
