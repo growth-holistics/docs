@@ -372,6 +372,21 @@ const sidebars = {
             },
           ],
         },
+        {
+          type: "category",
+          label: "Aggregate Awareness",
+          items: [
+            "docs/aggregate-awareness/overview",
+            "docs/aggregate-awareness/quick-start",
+            "docs/aggregate-awareness/persistence",
+            "docs/aggregate-awareness/dimension-awareness",
+            "docs/aggregate-awareness/join-awareness",
+            "docs/aggregate-awareness/time-granularity-awareness",
+            "docs/aggregate-awareness/metric-awareness",
+            "as-code/aml/use-cases/build-multiple-pre-aggregates",
+            "docs/aggregate-awareness/faqs",
+          ],
+        },
         { type: "doc", id: "docs/import-csv" },
 
         {
@@ -1168,6 +1183,50 @@ const sidebars = {
 
     {
       type: "category",
+      label: "Others",
+      collapsible: false,
+      items: [
+        {
+          type: "category",
+          label: "Legacy features",
+          items: [
+            {
+              type: "category",
+              label: "Holistics Expression (Legacy)",
+              items: [
+                "docs/expression/intro",
+                "docs/expression/aggregator-functions",
+                "docs/expression/logical-functions",
+                "docs/expression/functions-that-handle-null-or-zero-value",
+                "docs/expression/time-intelligence-functions",
+              ],
+            },
+          ],
+        },
+        {
+          label: "FAQs",
+          type: "category",
+          items: [
+            "faqs/intro",
+            "faqs/create-reports-from-sql",
+            "guides/join-tables",
+            "faqs/troubleshoot-modeling",
+            "faqs/troubleshoot-reporting",
+            "faqs/view-options",
+            {
+              label: "Google Spreadsheets",
+              type: "category",
+              items: ["faqs/error-when-working-with-google-spreadsheet"],
+            },
+          ],
+        },
+      ],
+    },
+  ],
+
+  admin: [
+    {
+      type: "category",
       label: "Authentication & Access Control",
       collapsible: false,
       items: [
@@ -1219,7 +1278,7 @@ const sidebars = {
     {
       type: "category",
       collapsible: false,
-      label: "Performance & Job Queues",
+      label: "Performance & Operations",
       items: [
         {
           type: "category",
@@ -1271,21 +1330,6 @@ const sidebars = {
               label: "Job de-duplication",
               id: "docs/jobs/job-deduplication",
             },
-          ],
-        },
-        {
-          type: "category",
-          label: "Aggregate Awareness",
-          items: [
-            "docs/aggregate-awareness/overview",
-            "docs/aggregate-awareness/quick-start",
-            "docs/aggregate-awareness/persistence",
-            "docs/aggregate-awareness/dimension-awareness",
-            "docs/aggregate-awareness/join-awareness",
-            "docs/aggregate-awareness/time-granularity-awareness",
-            "docs/aggregate-awareness/metric-awareness",
-            "as-code/aml/use-cases/build-multiple-pre-aggregates",
-            "docs/aggregate-awareness/faqs",
           ],
         },
         {
@@ -1393,47 +1437,6 @@ const sidebars = {
       ],
     },
 
-    {
-      type: "category",
-      label: "Others",
-      collapsible: false,
-      items: [
-        {
-          type: "category",
-          label: "Legacy features",
-          items: [
-            {
-              type: "category",
-              label: "Holistics Expression (Legacy)",
-              items: [
-                "docs/expression/intro",
-                "docs/expression/aggregator-functions",
-                "docs/expression/logical-functions",
-                "docs/expression/functions-that-handle-null-or-zero-value",
-                "docs/expression/time-intelligence-functions",
-              ],
-            },
-          ],
-        },
-        {
-          label: "FAQs",
-          type: "category",
-          items: [
-            "faqs/intro",
-            "faqs/create-reports-from-sql",
-            "guides/join-tables",
-            "faqs/troubleshoot-modeling",
-            "faqs/troubleshoot-reporting",
-            "faqs/view-options",
-            {
-              label: "Google Spreadsheets",
-              type: "category",
-              items: ["faqs/error-when-working-with-google-spreadsheet"],
-            },
-          ],
-        },
-      ],
-    },
   ],
 
   visualizations: [

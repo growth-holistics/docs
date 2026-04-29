@@ -153,9 +153,9 @@ const config: Config = {
       items: [
         {
           to: '/docs/',
-          // Docs tab is active for /docs/, /as-code/, /tutorials/, /guides/, /best-practices/, /faqs/
-          // Excludes /docs/charts and /docs/visualizations (those highlight the Visualizations tab)
-          activeBaseRegex: '^/((docs(?!/charts|/visualizations))|as-code|tutorials|guides|best-practices|faqs)',
+          // Docs tab matches /docs/, /as-code/, /tutorials/, /guides/, /best-practices/, /faqs/
+          // Excludes /docs/charts, /docs/visualizations (Visualizations tab) and admin paths (Admin tab).
+          activeBaseRegex: '^/((docs(?!/charts|/visualizations|/authentication|/access-control|/admin|/billing-and-subscriptions|/customer-support|/security-compliance|/monitoring|/jobs|/performance|/settings|/user-management|/user-authentication|/two-factor-authentication|/user-types|/user-attributes|/workspaces|/restrict-access-by-ip|/impersonation-mode|/enterprise-features|/account-setting|/data-retention-period|/data-centers|/job-queues-and-workers|/data-caching|/investigate-and-troubleshoot-dw-issues))|as-code|tutorials|best-practices|faqs|guides(?!/performance|/jobs|/using-user-attributes-in-aml))',
           label: 'Docs',
           position: 'left',
         },
@@ -175,6 +175,12 @@ const config: Config = {
           to: '/docs/visualizations/',
           activeBaseRegex: 'docs/(charts|visualizations)',
           label: 'Visualizations',
+          position: 'left',
+        },
+        {
+          to: '/docs/settings',
+          label: 'Admin',
+          activeBaseRegex: '^/(docs/(authentication|access-control|admin|billing-and-subscriptions|customer-support|security-compliance|monitoring|jobs|performance|settings|user-management|user-authentication|two-factor-authentication|user-types|user-attributes|workspaces|restrict-access-by-ip|impersonation-mode|enterprise-features|account-setting|data-retention-period|data-centers|job-queues-and-workers|data-caching|investigate-and-troubleshoot-dw-issues)|guides/(performance|jobs|using-user-attributes-in-aml))',
           position: 'left',
         },
         { 
