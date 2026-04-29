@@ -66,7 +66,7 @@ If the source field is of **Text** type, the filter will fetch the values from t
 
 ### Holistics will fetch 100K distinct values of the filter and cache them for 8 hours
 
-By default, Holistics will fetch the first **100K distinct values of the field** and **cache the result for 8 hours** whenever a user clicks on the filter input box. Any [permission rules](/docs/permission-system.md) for the user would be applied as well.
+By default, Holistics will fetch the first **100K distinct values of the field** and **cache the result for 8 hours** whenever a user clicks on the filter input box. Any [permission rules](/docs/admin/permission-system.md) for the user would be applied as well.
 
 To refresh filter values, click on the **Refresh** button at the bottom of the suggestion box.
 

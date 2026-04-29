@@ -1233,7 +1233,7 @@ const sidebars = {
       label: "Users & Roles",
       collapsible: false,
       items: [
-        "docs/permission-system",
+        "docs/admin/permission-system",
         "docs/admin/manage-users",
         "docs/admin/user-roles",
         {

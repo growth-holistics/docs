@@ -24,7 +24,7 @@ Deliver dashboards to colleagues or clients through various channels, either **o
 <VideoPlayer src="https://cdn.holistics.io/docs/data-delivery/export-email.mp4" />
 
 :::info Note
-You can schedule an export only if you have a default role of **Admin** or **Analyst**. For more information about default roles, see [Permission System](/docs/permission-system).
+You can schedule an export only if you have a default role of **Admin** or **Analyst**. For more information about default roles, see [Permission System](/docs/admin/permission-system).
 :::
 
 ### Data Freshness
@@ -53,7 +53,7 @@ Beyond exporting data, you can share dashboards directly with users via:
 ### User Access
 Grant specific users or groups access to view or edit dashboards within Holistics. This allows them to directly interact with live data without the need to export.
 
-Learn more: [Dashboard-level Permissions](/docs/permission-system#dashboard-level-permission)
+Learn more: [Dashboard-level Permissions](/docs/admin/permission-system#dashboard-level-permission)
 
 ### Shareable Links
 Generate links that allow recipients to view dashboards without logging into Holistics.
@@ -146,7 +146,7 @@ In addition to downloading dashboards locally, you can deliver them to colleague
 <VideoPlayer src="https://cdn.holistics.io/docs/data-delivery/export-email.mp4" />
 
 :::info Note
-You can schedule an export only if you have a default role of **Admin** or **Analyst**. For more information about default roles, see [Permission System](/docs/permission-system).
+You can schedule an export only if you have a default role of **Admin** or **Analyst**. For more information about default roles, see [Permission System](/docs/admin/permission-system).
 :::
 
 ## Disable Data Download

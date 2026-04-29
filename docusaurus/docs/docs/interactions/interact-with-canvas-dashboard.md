@@ -7,7 +7,7 @@ image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 
 ## Share Dashboard
 
-You can give users in your organization access to a dashboard, or share it with external viewers with a shareable link. For more details, please refer to the [Permission System](/docs/permission-system) and [Shareable Links](/docs/delivery/shareable-links).
+You can give users in your organization access to a dashboard, or share it with external viewers with a shareable link. For more details, please refer to the [Permission System](/docs/admin/permission-system) and [Shareable Links](/docs/delivery/shareable-links).
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/dashboards/share-dashboard.png" width="468" height="200" />
 

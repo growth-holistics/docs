@@ -2061,3 +2061,7 @@ redirects:
     dst: /docs/monitoring/performance-monitoring
   - src: /docs/monitoring-dashboard-intro
     dst: /docs/monitoring
+
+  # 2026-04-29: permission-system folded under /docs/admin/, restructured with layered permission model
+  - src: /docs/permission-system
+    dst: /docs/admin/permission-system

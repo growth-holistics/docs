@@ -79,11 +79,11 @@ Dataset products {
 
 2. **Access Control**: Unlike Looker's access_grants in model files, Holistics provides several permission options that are configured through the UI:
 
-   - **Resource Access Control**: Control access at [Dataset](/docs/datasets#share-dataset) and [Dashboard](/docs/permission-system#dashboard-level-permission) levels
+   - **Resource Access Control**: Control access at [Dataset](/docs/datasets#share-dataset) and [Dashboard](/docs/admin/permission-system#dashboard-level-permission) levels
    - **Row-level Permission**: Filter data based on user attributes. See [Row-level Permission](/docs/access-control/row-level-permission)
    - **Column-level Permission**: Restrict access to specific columns. See [Column-level Permission](/docs/access-control/column-level-permission)
 
-   For a complete overview of Holistics' permission system, see our [Permission System documentation](/docs/permission-system).
+   For a complete overview of Holistics' permission system, see our [Permission System documentation](/docs/admin/permission-system).
 
 ### Step 4: Test and Validate
 1. Verify all datasets are working correctly
@@ -98,7 +98,7 @@ Dataset products {
 | LookML Parameter | Purpose | Support | Holistics Equivalent & Implementation |
 |-----------------|---------|----------------------|-----------------------------------|
 | **Structural Parameters** | | | | 
-| access_grants | Creates an access grant that limits access of LookML structures to only those users who are assigned an approved user attribute value. <br/> <br/> This parameter has the `user_attribute` and `allowed_values` subparameters. <br/> <br/> Once defined, you can use the required_access_grants parameter at the Explore, join, view, or field level to require the access grant to access those structures. | ✔️ (partially) | Holistics supports several permission options <br/>- Resource Access Control ([Dataset](/docs/datasets#share-dataset) and [Dashboard](/docs/permission-system#dashboard-level-permission)) <br/>- [Role-level Perrmission](/docs/access-control/row-level-permission) <br/>- [Column level permission](/docs/access-control/column-level-permission) |
+| access_grants | Creates an access grant that limits access of LookML structures to only those users who are assigned an approved user attribute value. <br/> <br/> This parameter has the `user_attribute` and `allowed_values` subparameters. <br/> <br/> Once defined, you can use the required_access_grants parameter at the Explore, join, view, or field level to require the access grant to access those structures. | ✔️ (partially) | Holistics supports several permission options <br/>- Resource Access Control ([Dataset](/docs/datasets#share-dataset) and [Dashboard](/docs/admin/permission-system#dashboard-level-permission)) <br/>- [Role-level Perrmission](/docs/access-control/row-level-permission) <br/>- [Column level permission](/docs/access-control/column-level-permission) |
 | explore | Define the Explore | ✅ | Holistics **Dataset** is the equivalent of Looker Explore. <br/> <br/> To migrate Explore, you can use the [Explore Migration Guide](/docs/from-others/looker/explore-migration). |
 | include | Adds files to a model | ❌ | Holistics does not require this parameter. |
 | test | Creates a data test to verify your model's logic. <br/> <br/> This parameter has the `explore_source` and `assert` subparameters. | ❌ | Holistics does not support data test yet. |

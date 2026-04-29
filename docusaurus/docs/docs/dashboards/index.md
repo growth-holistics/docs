@@ -71,9 +71,9 @@ And much more.
 ## How to create a canvas dashboard
 
 :::info
-Canvas dashboards in [Public workspace](/docs/permission-system#workspace-types.md#public-workspace) are accessible in both **Development** and **Reporting** environments. 
+Canvas dashboards in [Public workspace](/docs/admin/permission-system#workspace-types.md#public-workspace) are accessible in both **Development** and **Reporting** environments. 
 
-[Personal canvas dashboards](/docs/permission-system#workspace-types.md#personal-workspace-old-private-workspace) are only accessible in **Reporting**. Support for personal canvas dashboards in Development is under consideration.
+[Personal canvas dashboards](/docs/admin/permission-system#workspace-types.md#personal-workspace-old-private-workspace) are only accessible in **Reporting**. Support for personal canvas dashboards in Development is under consideration.
 :::
 
 ### Create a dashboard from scratch
@@ -138,8 +138,8 @@ To convert a quick dashboard to a canvas dashboard, ensure the following:
 
 - Click the :arrow_up: button on your quick dashboard.
 - Choose the saving folder in:
-  - [**Public workspace**](/docs/permission-system#public-workspace): You can only choose folders where you have **create & edit child** or **edit** permission.
-  - [**Personal workspace**](/docs/permission-system#personal-workspace): You can save to any folder.
+  - [**Public workspace**](/docs/admin/permission-system#public-workspace): You can only choose folders where you have **create & edit child** or **edit** permission.
+  - [**Personal workspace**](/docs/admin/permission-system#personal-workspace): You can save to any folder.
 
 <VideoPlayer src="https://media.holistics.io/e4a01cad-final-generate-canvas-dashboard-reporting-docs.mp4" autoplay loop muted />
 

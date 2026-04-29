@@ -155,14 +155,14 @@ const config: Config = {
           to: '/docs/',
           // Docs tab matches /docs/, /as-code/, /tutorials/, /guides/, /best-practices/, /faqs/
           // Excludes /docs/charts, /docs/visualizations (Visualizations tab) and admin paths (Admin tab).
-          activeBaseRegex: '^/((docs(?!/charts|/visualizations|/authentication|/access-control|/admin|/billing-and-subscriptions|/customer-support|/security-compliance|/monitoring|/jobs|/performance|/permission-system))|as-code|tutorials|best-practices|faqs|guides)',
+          activeBaseRegex: '^/((docs(?!/charts|/visualizations|/authentication|/access-control|/admin|/billing-and-subscriptions|/customer-support|/security-compliance|/monitoring|/jobs|/performance))|as-code|tutorials|best-practices|faqs|guides)',
           label: 'Docs',
           position: 'left',
         },
         {
           to: '/docs/admin',
           label: 'Admin',
-          activeBaseRegex: '^/(docs/(authentication|access-control|admin|billing-and-subscriptions|customer-support|security-compliance|monitoring|jobs|performance|permission-system)|guides/(performance|jobs))',
+          activeBaseRegex: '^/(docs/(authentication|access-control|admin|billing-and-subscriptions|customer-support|security-compliance|monitoring|jobs|performance)|guides/(performance|jobs))',
           position: 'left',
         },
         {

@@ -104,7 +104,7 @@ Set the timezone for how dates and times display in your dashboard. This ensures
 Learn more: [Dashboard timezone](/docs/datetimes/timezones#2-dashboard-timezone)
 
 ### User access
-Control who can view and edit your dashboard. Learn more: [Dashboard-level permissions](/docs/permission-system#dashboard-level-permission)
+Control who can view and edit your dashboard. Learn more: [Dashboard-level permissions](/docs/admin/permission-system#dashboard-level-permission)
 
 ### Data schedules
 Set up automated email deliveries of your dashboard on a recurring schedule. Learn more: [Data Schedules](/docs/delivery/external)

@@ -8,7 +8,7 @@ toc_max_heading_level: 3
 ---
 
 ## Introduction
-As an Admin, you can directly access and manage all content in any user's [personal workspace](/docs/permission-system#personal-workspace), including other admin accounts. This streamlines administrative tasks and eliminates the need for [impersonation](/docs/admin/impersonation) as a workaround.
+As an Admin, you can directly access and manage all content in any user's [personal workspace](/docs/admin/permission-system#personal-workspace), including other admin accounts. This streamlines administrative tasks and eliminates the need for [impersonation](/docs/admin/impersonation) as a workaround.
 
 ### Benefits
 This feature streamlines administrative tasks such as:
