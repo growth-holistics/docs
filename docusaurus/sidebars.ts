@@ -1245,35 +1245,31 @@ const sidebars = {
       collapsible: false,
       items: [
         "docs/permission-system",
-        {
-          type: "category",
-          label: "User Management",
-          items: [
-            "docs/user-management",
-            "docs/workspaces",
-            "docs/user-types",
-            "docs/user-attributes",
-            "guides/using-user-attributes-in-aml",
-          ],
-        },
-        {
-          type: "category",
-          label: "Data Access Control",
-          items: [
-            "docs/access-control/row-level-permission",
-            "docs/access-control/row-level-permission-as-code",
-            "docs/access-control/column-level-permission",
-            "docs/access-control/date-based-access-control",
-            "docs/access-control/database-passthrough-authentication",
-            "docs/access-control/custom-access-request-page",
-          ],
-        },
+        "docs/user-management",
+        "docs/workspaces",
+        "docs/user-types",
+        "docs/user-attributes",
+        "guides/using-user-attributes-in-aml",
         "docs/impersonation-mode",
         "docs/admin/manage-users-personal-content",
       ],
     },
 
-    // ===== Security & Compliance =====
+    // ===== Data Access Control =====
+    {
+      type: "category",
+      label: "Data Access Control",
+      collapsible: false,
+      items: [
+        "docs/access-control/row-level-permission",
+        "docs/access-control/row-level-permission-as-code",
+        "docs/access-control/column-level-permission",
+        "docs/access-control/date-based-access-control",
+        "docs/access-control/database-passthrough-authentication",
+        "docs/access-control/custom-access-request-page",
+      ],
+    },
+
     // ===== Authentication =====
     {
       type: "category",
