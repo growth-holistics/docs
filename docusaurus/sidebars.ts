@@ -1275,24 +1275,28 @@ const sidebars = {
     },
 
     // ===== Security & Compliance =====
+    // ===== Authentication =====
+    {
+      type: "category",
+      label: "Authentication",
+      collapsible: false,
+      items: [
+        "docs/user-authentication",
+        "docs/two-factor-authentication",
+        { type: "doc", id: "docs/authentication/sso/index", label: "SAML/SSO Overview" },
+        { type: "doc", id: "docs/authentication/sso/okta", label: "Okta" },
+        { type: "doc", id: "docs/authentication/sso/azure-active-directory", label: "Azure AD" },
+        { type: "doc", id: "docs/authentication/sso/scim", label: "SCIM" },
+        { type: "doc", id: "docs/authentication/sso/scim-okta", label: "SCIM (Okta)" },
+      ],
+    },
+
+    // ===== Security & Compliance =====
     {
       type: "category",
       label: "Security & Compliance",
       collapsible: false,
       items: [
-        {
-          type: "category",
-          label: "Authentication",
-          items: [
-            "docs/user-authentication",
-            "docs/two-factor-authentication",
-            { type: "doc", id: "docs/authentication/sso/index", label: "SAML/SSO Overview" },
-            { type: "doc", id: "docs/authentication/sso/okta", label: "Okta" },
-            { type: "doc", id: "docs/authentication/sso/azure-active-directory", label: "Azure AD" },
-            { type: "doc", id: "docs/authentication/sso/scim", label: "SCIM" },
-            { type: "doc", id: "docs/authentication/sso/scim-okta", label: "SCIM (Okta)" },
-          ],
-        },
         { type: "doc", id: "docs/restrict-access-by-ip", label: "Network Restrictions" },
         { type: "doc", id: "docs/monitoring/activity-logs", label: "Audit & Activity Logs" },
         "docs/security-compliance/data-security",
