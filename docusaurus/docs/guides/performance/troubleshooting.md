@@ -43,7 +43,7 @@ Try to narrow down to symptom B, C, E, F, or G.
     -> Go to section D
 ### Notes:
 * How to validate the cause?
-    * Compare Holistics Job Logs against your Data Warehouse logs. (Holistics Job Logs are accessible in [Job Monitoring page](/docs/job-monitoring#monitoring-jobs))
+    * Compare Holistics Job Logs against your Data Warehouse logs. (Holistics Job Logs are accessible in [Job Monitoring page](/docs/monitoring/job-monitoring#monitoring-jobs))
     * Compare against the execution/query plan on the Data Warehouse (e.g. using `EXPLAIN ANALYZE`). [Learn more](/docs/performance/troubleshoot-data-warehouse#run-explain-analyze-on-slowsuspected-queries)
     * Try downloading the data from the Data Warehouse console and time the download
 
@@ -101,7 +101,7 @@ This loading status only appears when [Holistics Canal is enabled](/docs/connect
 * [Reduce the number of data points](/guides/performance/optimize-reporting-performance#reduce-the-number-of-data-points-on-a-report)
 
 ## "My users complain about performance but i don't know where to start"
-Use [Job Performance Analytics](/docs/job-monitoring#job-performance-analytics)
+Use [Job Performance Analytics](/docs/monitoring/job-monitoring#job-performance-analytics)
 
 
 ## Others

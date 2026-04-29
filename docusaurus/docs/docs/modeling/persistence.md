@@ -112,7 +112,7 @@ After creating or modifying persistence config and schedules, you will need to *
 
 ## Monitoring Persistence Jobs
 
-1. Go to [Job Monitoring](/docs/job-monitoring)
+1. Go to [Job Monitoring](/docs/monitoring/job-monitoring)
 2. Select relevant **Job Status**
 3. Set **Source Type** to `ModelPersistenceTask`
 4. Click **Refresh**

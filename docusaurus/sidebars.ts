@@ -1383,7 +1383,7 @@ const sidebars = {
       label: "Monitoring",
       collapsible: false,
       items: [
-        { type: "doc", id: "docs/monitoring/monitoring-dashboard-intro", label: "Monitoring Dashboard" },
+        { type: "doc", id: "docs/monitoring/index", label: "Monitoring Dashboard" },
         "docs/monitoring/usage-monitoring",
         "docs/monitoring/job-monitoring",
         "docs/monitoring/performance-monitoring",

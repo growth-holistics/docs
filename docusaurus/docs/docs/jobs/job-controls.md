@@ -10,7 +10,7 @@ import TOCInline from '@theme/TOCInline';
 * In the running UI for your Job, there will be a Cancel button:
 <img alt="" title="" src="https://cdn.holistics.io/docs-images/jobs/cancel_query.png" width="1243" height="213" />
 * (For Admins only) To cancel any Job in your Holistics workspace:
-  1. Go to [Job Monitoring](/docs/job-monitoring)
+  1. Go to [Job Monitoring](/docs/monitoring/job-monitoring)
   2. Cancel the target Job(s)
       * To cancel all Pending Jobs, click the **Cancel Created Jobs** on the top-right corner of the page
       * To cancel a specific Job, click the **Cancel** button on the right end of a Job entry
@@ -84,7 +84,7 @@ Note that it may add additional billing/commercial terms to your Holistics subsc
 
 References:
 * [Default slots of Job Queues](/docs/jobs/queues-and-workers#default-slots-for-specific-job-queues)
-* [Monitoring Job Queues and Workers](/docs/job-monitoring#monitoring-job-queues--workers)
+* [Monitoring Job Queues and Workers](/docs/monitoring/job-monitoring#monitoring-job-queues--workers)
 
 ## Limit the query timeout of your database connection
 Having a limit on the Query Timeout would help prevent slow queries from occupying the Job Queue for too long and block the other Jobs.

@@ -65,4 +65,4 @@ Our DB server is under a private VPC network and is only accessible by our app s
 
 Enterprise clients can also get more specific and detailed information on a regular basis. -->
 
-Please refer to [Monitoring Dashboard](/docs/monitoring-dashboard-intro) for more information.
+Please refer to [Monitoring Dashboard](/docs/monitoring) for more information.

@@ -2051,3 +2051,13 @@ redirects:
     dst: /docs/performance/troubleshoot-data-warehouse
   - src: /guides/optimize-holistics-reporting-performance
     dst: /guides/performance/optimize-reporting-performance
+
+  # 2026-04-29: monitoring docs slug overrides removed; URLs now match file paths under /docs/monitoring/. Index doc renamed to /docs/monitoring (was /docs/monitoring-dashboard-intro)
+  - src: /docs/job-monitoring
+    dst: /docs/monitoring/job-monitoring
+  - src: /docs/usage-monitoring
+    dst: /docs/monitoring/usage-monitoring
+  - src: /docs/performance-monitoring
+    dst: /docs/monitoring/performance-monitoring
+  - src: /docs/monitoring-dashboard-intro
+    dst: /docs/monitoring

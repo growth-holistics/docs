@@ -21,7 +21,7 @@ As a result, if there are many jobs filing to the system at the same time (more 
 
 <img alt="" title="" src="https://cdn.holistics.io/job-queue-management/job-queue-indicator.png" width="2136" height="564" />
 
-To troubleshoot, go to your [Jobs Monitoring](/docs/job-monitoring) dashboard and use the [Status Filter](/docs/job-monitoring#filtering). `All unfinished statuses` and check the jobs which fall under that category.
+To troubleshoot, go to your [Jobs Monitoring](/docs/monitoring/job-monitoring) dashboard and use the [Status Filter](/docs/monitoring/job-monitoring#filtering). `All unfinished statuses` and check the jobs which fall under that category.
 
 
 :::info 
@@ -121,5 +121,5 @@ Consider the <a href="/docs/report-performance#redundant-case-when-in-dimension"
 - Consult the [Best Practices to improve Reporting Performance](/guides/performance/optimize-reporting-performance)
 - Check out the available [Job Controls](/docs/jobs/job-controls)
 - If you have applied all of our best practices but are still unsatisfied with the performance, please help us:
-    - Collect jobs that you find underperforming on the [Job Monitoring page](/docs/job-monitoring).
+    - Collect jobs that you find underperforming on the [Job Monitoring page](/docs/monitoring/job-monitoring).
     - Then, share it with us via support@holistics.io with [these details](/guides/jobs/slow-jobs-support). Our Support team is happy to assist you with your case.

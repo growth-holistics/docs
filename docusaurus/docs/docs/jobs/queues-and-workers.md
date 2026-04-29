@@ -161,7 +161,7 @@ Your account’s configuration might be different from the default above. Please
 Do note that the Embedded Analytics feature utilizes a special type of worker called Embed Worker. They are separate and can be manually adjusted from the Embed Analytics Manager.
 
 :::info Tip
-To view the exact number of Job Workers in your workspace, go to [Job Queues & Workers Monitoring](/docs/job-monitoring#monitoring-job-queues--workers)
+To view the exact number of Job Workers in your workspace, go to [Job Queues & Workers Monitoring](/docs/monitoring/job-monitoring#monitoring-job-queues--workers)
 :::
 
 ### Life cycle of a job
@@ -246,7 +246,7 @@ Note that Holistics [APIs](/api) still use the <i>old</i> Job statuses (<i>creat
 
 ### Monitoring
 :::info
-To monitor your Holistics Jobs and Job Workers in real-time, please head to [**Job Monitoring**](/docs/job-monitoring).
+To monitor your Holistics Jobs and Job Workers in real-time, please head to [**Job Monitoring**](/docs/monitoring/job-monitoring).
 :::
 
 ## FAQs

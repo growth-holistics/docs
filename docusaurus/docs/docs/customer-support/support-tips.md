@@ -27,9 +27,9 @@ in your support email. Here is a list of suggested information:
 
 ## Best practices when sending support tickets
 ### ✅ Use Holistics administrative tools to search for incident details and attach them in your ticket
-<img alt="" title="" src="https://cdn.holistics.io/docs/job-monitoring" width="2172" height="192" />
+<img alt="" title="" src="https://cdn.holistics.io/docs/monitoring/job-monitoring" width="2172" height="192" />
 
-Holistics has built-in monitoring tools that are helpful to find more information related to your incident. They are **Job Monitoring dashboard** and **Activity Log dashboard**. You can read more about them in [Monitoring Dashboard](/docs/monitoring-dashboard-intro).
+Holistics has built-in monitoring tools that are helpful to find more information related to your incident. They are **Job Monitoring dashboard** and **Activity Log dashboard**. You can read more about them in [Monitoring Dashboard](/docs/monitoring).
 
 The **Job Monitoring dashboard** will give you details on: 
 

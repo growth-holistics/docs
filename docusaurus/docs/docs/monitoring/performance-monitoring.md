@@ -2,7 +2,6 @@
 title: "Performance monitoring"
 sidebar_label: "Performance Monitoring"
 description: "Have an overview of your dashboards' performance, and identify points for optimization."
-slug: /docs/performance-monitoring
 ---
 
 :::info Feature in development
