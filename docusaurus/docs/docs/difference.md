@@ -26,9 +26,9 @@ This is why AI assistants on top of those tools fail in the same way. AI inherit
 
 ## What Holistics does differently
 
-Holistics is built around two structural foundations that, together, raise the semantic ceiling and keep what's underneath it governed.
+Holistics raises the semantic ceiling with a uniquely expressive semantic layer, and keeps what's underneath governed with analytics-as-code infrastructure. The semantic layer is the differentiator; analytics-as-code is what keeps it durable.
 
-### Foundation #1: An expressive semantic layer
+### The differentiator: an expressive semantic layer
 
 The semantic layer is built on two purpose-built languages: AML for modeling and AQL for querying. Both are typed, IDE-supported, and designed because YAML configs and SQL strings can't carry real analytics logic.
 
@@ -38,7 +38,7 @@ The semantic layer is built on two purpose-built languages: AML for modeling and
 
 The consequence for AI: when Holistics AI receives a natural-language question, it generates AQL against an AML-defined semantic layer. AQL is database-agnostic, composable, and aware of your existing metric definitions; AML is the typed, governed substrate those definitions live in. The AI doesn't reinvent revenue from raw tables. It reuses the definitions you already wrote, in languages built to be reused. See [Why Holistics AI is reliable](/docs/ai/architecture) for the full mechanism.
 
-### Foundation #2: Analytics-as-code infrastructure
+### The durability backbone: analytics-as-code
 
 Every definition in Holistics is **code, in a Git repository**. Models, metrics, datasets, dashboards, relationships, permissions: all of it.
 

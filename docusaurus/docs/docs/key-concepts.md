@@ -3,7 +3,7 @@ title: "Key concepts"
 sidebar_label: "Key Concepts"
 ---
 
-This page defines the frequently used terms and concepts in Holistics, organized by where they sit in the architecture. They map to the two structural foundations described in [Why Holistics](/docs/difference): the expressive semantic layer, and analytics-as-code infrastructure.
+This page defines the frequently used terms and concepts in Holistics, organized by where they sit in the architecture. They map to the structural pieces described in [Why Holistics](/docs/difference): the expressive semantic layer where business logic lives, and the analytics-as-code infrastructure that keeps it durable.
 
 <img alt="Holistics architecture: source, modeling, execution, consumption, foundation layers" src="/img/key-concepts.svg" />
 
