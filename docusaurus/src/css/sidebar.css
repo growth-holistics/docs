@@ -1,8 +1,10 @@
-.menu li.theme-doc-sidebar-item-category-level-1 {
+.menu li.theme-doc-sidebar-item-category-level-1,
+.menu li.theme-doc-sidebar-item-link-level-1 {
   margin-top: 20px;
 }
 
-.menu li.theme-doc-sidebar-item-category-level-1:first-child {
+.menu li.theme-doc-sidebar-item-category-level-1:first-child,
+.menu li.theme-doc-sidebar-item-link-level-1:first-child {
   margin-top: 8px;
 }
 
