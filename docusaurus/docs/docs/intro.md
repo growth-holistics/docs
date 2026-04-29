@@ -7,9 +7,12 @@ description: "Holistics is an AI analytics platform built on a uniquely expressi
 
 Holistics is an **AI analytics platform** built on a uniquely expressive semantic layer.
 
-Most AI analytics tools translate questions directly to SQL against your raw warehouse schema. They guess. Holistics is built differently: AI reasons from a governed semantic layer where business logic lives as composable code objects, written in [AML](/as-code/aml/) for typed modeling and [AQL](/as-code/aql/) for composable metrics. Every definition is version-controlled in Git, reviewed through pull requests, and promoted through environments, so the foundation AI reasons from gets stronger over time, not weaker.
+Most AI analytics tools translate questions directly to SQL against your raw warehouse schema. They guess. Holistics is built differently, on two structural pieces:
 
-This is why AI answers stay trustworthy, why self-service doesn't break on the second question, and why the same governed layer can power embedded analytics for your customers.
+- **An expressive semantic layer** where business metrics, dimensions, and relationships are defined as composable code objects using [AQL](/as-code/aql/) and [AML](/as-code/aml/). Metrics aren't SQL strings — they're first-class objects that can be reused, combined, and reasoned about.
+- **Analytics-as-code infrastructure** that keeps it durable: every definition is version-controlled in Git, reviewable through pull requests, and promotable through environments.
+
+This is why trusted AI analytics, governed self-service, and embedded analytics actually work in practice. AI doesn't guess from raw tables; it reasons from the same governed business definitions your team uses. Self-service doesn't break on the second question, because the semantic layer is expressive enough to handle real analytical questions, not just simple slice-and-dice.
 
 <img alt="How Holistics fits in your Data Stack" title="" src="https://cdn.holistics.io/docs/Intro/holistics_fit_data_stack.jpg" />
 
