@@ -35,7 +35,7 @@ These users can query raw data directly via the [SQL Editor](/docs/query-editor)
 
 RLP rules **are enforced** for: Explorers, Viewers, Analysts without data source access, and embedded users.
 
-To test your RLP setup, use a Viewer or Explorer account. See [User Types](/docs/user-types) for details.
+To test your RLP setup, use a Viewer or Explorer account. See [User Types](/docs/user-roles) for details.
 :::
 
 ## High-level mechanism

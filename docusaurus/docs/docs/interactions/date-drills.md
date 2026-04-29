@@ -165,7 +165,7 @@ However, do note that only Dashboard Date Drill persists resulting in export.
 
 ### Permission
 
-Users of all [user roles](/docs/user-types) can use **Dashboard Date Drill** and **Report Date Drill** on internal dashboards (signed in using their Holistics accounts), [embedded dashboards](/embedded), or [dashboards shared via shareable links](/guides/user-access#share-a-dashboard).
+Users of all [user roles](/docs/user-roles) can use **Dashboard Date Drill** and **Report Date Drill** on internal dashboards (signed in using their Holistics accounts), [embedded dashboards](/embedded), or [dashboards shared via shareable links](/guides/user-access#share-a-dashboard).
 
 ## FAQs
 

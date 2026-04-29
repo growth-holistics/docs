@@ -10,7 +10,7 @@ slug: /docs/monitoring-dashboard-intro
 :::
 
 
-With the [Admin](/docs/user-types#role-permissions-matrix) role, there are several Holistics tools that you can utilize to monitor operations on your resources.
+With the [Admin](/docs/user-roles#role-permissions-matrix) role, there are several Holistics tools that you can utilize to monitor operations on your resources.
 
 Currently the following monitoring dashboards are available:
 

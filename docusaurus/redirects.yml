@@ -1488,7 +1488,7 @@ redirects:
   # Dev 17, 2024: Redirect 2FA enforcement to the new link
   # 2024-12-17
   - src: /docs/two-factor-authentication-enforcement
-    dst: /docs/two-factor-authentication#enforcement
+    dst: /docs/authentication/2fa#enforcement
 
 
   # Jan 09, 2025: Canvas docs. Redirect old 'in-modeling' doc to 'in-development' doc
@@ -2008,8 +2008,14 @@ redirects:
   - src: /docs/workspaces
     dst: /docs/permission-system#workspace-types
 
-  # 2026-04-29: user-authentication renamed to authentication/index (now the section root) and two-factor-authentication moved into /docs/authentication/ subpath
+  # 2026-04-29: user-authentication renamed to authentication/index (now the section root); 2FA moved into /docs/authentication/2fa
   - src: /docs/user-authentication
     dst: /docs/authentication
   - src: /docs/two-factor-authentication
-    dst: /docs/authentication/two-factor-authentication
+    dst: /docs/authentication/2fa
+  - src: /docs/authentication/two-factor-authentication
+    dst: /docs/authentication/2fa
+
+  # 2026-04-29: user-types renamed to user-roles (page is "User roles"; URL caught up)
+  - src: /docs/user-types
+    dst: /docs/user-roles

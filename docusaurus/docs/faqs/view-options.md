@@ -8,7 +8,7 @@ There are 4 ways you can grant read access to your reports with Holistics, each 
 - You can invite members of the organization into Holistics as viewers or explorers.
     - Viewers and Explorers are paid user positions and have view access to the reports and dashboards that are specifically shared with them without any editing access,
     - Explorers can explore the data that is shared with them and create personal private dashboards. 
-    - ✍️ Please refer to [this doc](/docs/user-types#role-permissions-matrix) for a list of the different permissions across user types.
+    - ✍️ Please refer to [this doc](/docs/user-roles#role-permissions-matrix) for a list of the different permissions across user types.
 - Additional benefits to this approach are that you can use [user attributes and groups](/docs/user-attributes) as well as [row-level permissions](/docs/permission-system#row-level-permission) to automatically apply permissions and share dashboards at scale.
 
 ## 2. [Shareable Links](/docs/delivery/shareable-links)

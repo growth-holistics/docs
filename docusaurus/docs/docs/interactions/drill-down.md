@@ -189,6 +189,6 @@ Learn more about [Context for AI](/docs/ai/context/overview).
 
 ## Who has access
 
-Users with permission to explore the associated dataset can access these interactions—typically those with the [Explorer, Analyst, or Admin roles](/docs/user-types#roles-in-holistics). To customize or disable these features, you need the Analyst or Admin role.
+Users with permission to explore the associated dataset can access these interactions—typically those with the [Explorer, Analyst, or Admin roles](/docs/user-roles#roles-in-holistics). To customize or disable these features, you need the Analyst or Admin role.
 
 These features are not supported in [Shareable Links](/docs/delivery/shareable-links).

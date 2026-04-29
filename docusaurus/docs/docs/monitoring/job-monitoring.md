@@ -13,7 +13,7 @@ A grasp of these concepts will help you understand this documentation better:
 ## Required permissions
 :::info Notes
 This page is accessible by **Admins** and **Analysts** only.  
-Learn more about user roles [here](/docs/user-types).
+Learn more about user roles [here](/docs/user-roles).
 :::
 
 * **Admins** can monitor **all jobs** within the Holistics workspace.

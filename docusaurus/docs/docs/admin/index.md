@@ -28,7 +28,7 @@ The panel groups settings into:
 - **Persistence** — [pre-aggregate persistence TTL](/docs/aggregate-awareness/persistence#cleanup-for-persisted-tables).
 - **Job Queuing** — [unused job timeout](/docs/jobs/job-controls#automatically-cancel-unused-jobs) and [report jobs per user limit](/docs/jobs/job-controls#limit-number-of-report-jobs-run-per-user).
 - **Maintenance Mode** — see [Maintenance mode](/docs/admin/maintenance-mode).
-- **Security** — [login mechanism](/docs/authentication#configure-login-methods), [support impersonation](/docs/customer-support/support-impersonation), [enforce 2FA](/docs/authentication/two-factor-authentication#enforcement).
+- **Security** — [login mechanism](/docs/authentication#configure-login-methods), [support impersonation](/docs/customer-support/support-impersonation), [enforce 2FA](/docs/authentication/2fa#enforcement).
 - **Single Sign-On** — see [SAML/SSO](/docs/authentication/sso/).
 - **IP Whitelisting** — see [IP whitelisting](/docs/restrict-access-by-ip).
 

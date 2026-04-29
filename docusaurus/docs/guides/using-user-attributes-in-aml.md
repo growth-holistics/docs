@@ -1,6 +1,6 @@
 ---
-title: Using user attributes in AQL
-sidebar_label: "Using User Attributes in AQL"
+title: "Use user attributes in AQL"
+sidebar_label: "Use User Attributes in AQL"
 
 ---
 

@@ -1227,19 +1227,25 @@ const sidebars = {
   admin: [
     { type: "doc", id: "docs/admin/index", label: "Admin Overview" },
 
-    // ===== Users & Permissions =====
+    // ===== Users & Roles =====
     {
       type: "category",
-      label: "Users & Permissions",
+      label: "Users & Roles",
       collapsible: false,
       items: [
         "docs/permission-system",
         "docs/user-management",
-        "docs/user-types",
-        "docs/user-attributes",
-        "guides/using-user-attributes-in-aml",
+        "docs/user-roles",
+        {
+          type: "category",
+          label: "User Attributes",
+          items: [
+            { type: "doc", id: "docs/user-attributes", label: "Overview" },
+            { type: "doc", id: "guides/using-user-attributes-in-aml", label: "Use User Attributes in AQL" },
+          ],
+        },
         { type: "doc", id: "docs/impersonation-mode", label: "Impersonation" },
-        "docs/admin/manage-users-personal-content",
+        { type: "doc", id: "docs/admin/manage-users-personal-content", label: "Manage Personal Content" },
       ],
     },
 
@@ -1265,7 +1271,7 @@ const sidebars = {
       collapsible: false,
       items: [
         { type: "doc", id: "docs/authentication/index", label: "Overview" },
-        { type: "doc", id: "docs/authentication/two-factor-authentication", label: "Two-Factor Authentication (2FA)" },
+        { type: "doc", id: "docs/authentication/2fa", label: "Two-Factor Authentication (2FA)" },
         {
           type: "category",
           label: "SAML/SSO",

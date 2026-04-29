@@ -13,7 +13,7 @@ SCIM automatically syncs users and groups from your identity provider (Okta, Mic
 :::info Prerequisites
 
 - **SAML SSO configured**: Your organization must have [SAML Single Sign-On](/docs/authentication/sso/) set up before enabling SCIM.
-- **Admin access**: You must be [Admin](/docs/user-types) in both Holistics and your identity provider.
+- **Admin access**: You must be [Admin](/docs/user-roles) in both Holistics and your identity provider.
 - **Seat availability**: Ensure you have enough seats in your Holistics plan. When syncing, existing users (same email) get linked without using extra seats, but new users consume seats. Provisioning fails if it exceeds your seat limit.
 
 :::
