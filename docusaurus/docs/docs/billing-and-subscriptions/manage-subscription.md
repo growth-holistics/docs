@@ -25,7 +25,7 @@ Both **Active** and **Pending users** are counted towards the total users in yo
 
 **Deleted or Public users** will not be counted. 
 
-Refer to **[User Statuses](/docs/user-management#understand-the-user-status)** for a detailed explanation of the differences between the user statuses in Holistics.
+Refer to **[User Statuses](/docs/manage-users#understand-the-user-status)** for a detailed explanation of the differences between the user statuses in Holistics.
 
 ## Upgrading or downgrading your subscription
 ### Adding users or objects to your subscription

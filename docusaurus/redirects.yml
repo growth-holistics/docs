@@ -2019,3 +2019,7 @@ redirects:
   # 2026-04-29: user-types renamed to user-roles (page is "User roles"; URL caught up)
   - src: /docs/user-types
     dst: /docs/user-roles
+
+  # 2026-04-29: user-management renamed to manage-users (page is "Manage users"; URL caught up)
+  - src: /docs/user-management
+    dst: /docs/manage-users

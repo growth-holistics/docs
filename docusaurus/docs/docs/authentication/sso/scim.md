@@ -31,7 +31,7 @@ SCIM provisioning in Holistics is **one-way only**, changes flow from your ident
 | Sync group membership | ✓ | You add or remove users in a group in your identity provider |
 
 ### Two types of users
-Once SCIM is enabled, you'll have two types of [users](/docs/user-management) in Holistics:
+Once SCIM is enabled, you'll have two types of [users](/docs/manage-users) in Holistics:
 
 - **Synced users** are automatically created and managed through your identity provider. They cannot be edited directly in Holistics. Any changes (name, email, status) must be made in your IdP. By default, synced users are assigned the Viewer role.
 
@@ -44,7 +44,7 @@ You can identify the user type by checking the **Source** column in the User Man
 <!-- TODO: Add screenshot of User Management page showing Source column -->
 
 ### Two types of groups
-Similarly, [groups](/docs/user-management#group-management) can be synced or manual:
+Similarly, [groups](/docs/manage-users#group-management) can be synced or manual:
 
 - **Synced groups** come from your identity provider and cannot be edited in Holistics.
 - **Manual groups** are created directly in Holistics and remain fully editable.

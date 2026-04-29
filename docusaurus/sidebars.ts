@@ -1234,7 +1234,7 @@ const sidebars = {
       collapsible: false,
       items: [
         "docs/permission-system",
-        "docs/user-management",
+        "docs/manage-users",
         "docs/user-roles",
         {
           type: "category",
