@@ -33,7 +33,7 @@ To answer this question, let's look at this _simplified_ flow of a **single Repo
     * **Thus, Holistics can technically work with any amount of data on the Data Warehouse.**
 * In the SQL execution step:
     * **Holistics only fetches 1 million rows (at maximum) from the SQL _result_.**
-        * To learn more about this limit, please refer to the [Row Limits](/docs/admin/default-configurations#row-limits)
+        * To learn more about this limit, see [Row limits](/docs/admin/row-limits).
         * To reduce the default limit to better control report performance, go to Admin Settings -> Visualization -> Default Records Limit
     * The speed of this step depends mostly on the speed of your Data Warehouse.
 * When fetching data from Holistics Worker to the browser:

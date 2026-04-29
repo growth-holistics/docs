@@ -44,7 +44,7 @@ Available on the **Enterprise** plan. Ask your account admin to submit a support
 :::
 
 ### Row Limits on Export Operations
-Check out [Row Limits](/docs/admin/default-configurations#row-limits) to know the maximum number of rows you can export.
+See [Row limits](/docs/admin/row-limits) for the maximum number of rows you can view or export.
 
 
 ## Share Dashboard Access

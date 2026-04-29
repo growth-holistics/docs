@@ -1999,3 +1999,7 @@ redirects:
   # 2026-04-29: settings doc removed; trivial toggles dropped, substantive bits moved into canonical homes; UI tour now in Admin Overview
   - src: /docs/settings
     dst: /docs/admin
+
+  # 2026-04-29: default-configurations doc removed; row limits split out as own page; slack expiration folded into slack-schedules; modeling-preview/job-queue-workers content dropped
+  - src: /docs/admin/default-configurations
+    dst: /docs/admin/row-limits
