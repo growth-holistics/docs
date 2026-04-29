@@ -37,7 +37,7 @@ Holistics uses a simple, yet effective mechanism to cancel a job's running queri
 This feature is currently in Beta!
 :::
 
-In the <a href="/docs/settings#how-to-access-administration-settings" target="_blank">Admin Settings page</a>, Holistics offers the **Unused Job Timeout** setting that automatically cancel unused Jobs:
+In your workspace's **Admin Settings**, Holistics offers the **Unused Job Timeout** setting that automatically cancels unused jobs:
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/jobs/unused-job-timeout.png" width="854" height="186" />
 
@@ -137,7 +137,7 @@ to avoid unnecessary load whenever opening the Report using that query.
 Since the max concurrent jobs are being capped per queue, when user A purposely or accidentally farms multiple jobs, these jobs quickly take up all the available slots in the queue, causing other users unable to use the system.
 
 To prevent this from happening, admins can set a limit on how many report jobs each user can run **concurrently**.
-You can find this setting in the <a href="/docs/settings#how-to-access-administration-settings" target="_blank">Admin Settings page</a>.
+You can find this setting in your workspace's **Admin Settings**.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs-images/jobs/user_report_jobs_limit.png" width="591" height="276" />
 

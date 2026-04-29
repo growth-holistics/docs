@@ -1232,8 +1232,8 @@ const sidebars = {
       collapsible: false,
       items: [
         { type: "doc", id: "docs/admin/index", label: "Admin Overview" },
-        { type: "doc", id: "docs/settings", label: "Workspace Settings" },
         { type: "doc", id: "docs/admin/default-configurations" },
+        { type: "doc", id: "docs/admin/maintenance-mode" },
       ],
     },
 

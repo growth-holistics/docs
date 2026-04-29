@@ -1995,3 +1995,7 @@ redirects:
   # 2026-04-29: enterprise-features doc removed; content folded into export-data with enterprise callout
   - src: /docs/enterprise-features
     dst: /docs/delivery/export-data
+
+  # 2026-04-29: settings doc removed; trivial toggles dropped, substantive bits moved into canonical homes; UI tour now in Admin Overview
+  - src: /docs/settings
+    dst: /docs/admin

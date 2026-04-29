@@ -21,7 +21,7 @@ You can specify a **Failure Recipient Email** list for a specific schedule or al
 
 ### Global
 
-If you want to add your Data team or other teams' mailing list to receive notifications for **all** delivery failures, you can set the **Email Failure Recipients List** option in [Admin Settings](/docs/settings#data-delivery-settings).
+If you want to add your Data team or other teams' mailing list to receive notifications for **all** delivery failures, you can set the **Email Failure Recipients List** option in your workspace's **Admin Settings → Data Delivery Settings**.
 
 <img alt="" title="" src="https://media.holistics.io/0f9d0161-data-delivery-settings.png"/>
 

@@ -15,6 +15,23 @@ This section covers everything administrators need to set up, secure, and operat
 5. **Operate the system** — tune performance, manage the job queue, monitor usage and health. Start with [Performance optimization](/guides/performance/optimizations).
 6. **Manage billing** — subscriptions, invoices, plan changes. Start with [Billing](/docs/billing-and-subscriptions/billing).
 
+## The Admin Settings panel
+
+Most workspace-level configuration lives under **Settings** in the in-product menu (top-right gear icon, or **Menu → Settings**).
+
+<img alt="Holistics Admin Settings panel" title="" src="https://cdn.holistics.io/docs/settings.png" width="1892" height="602" />
+
+The panel groups settings into:
+
+- **General Settings** — organization timezone, [week start day](/docs/datetimes/week-start-day), [color palettes](/docs/charts/themes-and-colors#color-palettes), [data delivery](/docs/delivery/email-schedules) sender/failure recipients, and miscellaneous UI toggles.
+- **Cache** — [default cache duration](/docs/data-caching#cache-duration) for reports and dashboards.
+- **Persistence** — [pre-aggregate persistence TTL](/docs/aggregate-awareness/persistence#cleanup-for-persisted-tables).
+- **Job Queuing** — [unused job timeout](/docs/jobs/job-controls#automatically-cancel-unused-jobs) and [report jobs per user limit](/docs/jobs/job-controls#limit-number-of-report-jobs-run-per-user).
+- **Maintenance Mode** — see [Maintenance mode](/docs/admin/maintenance-mode).
+- **Security** — [login mechanism](/docs/user-authentication#configure-login-methods), [support impersonation](/docs/customer-support/support-impersonation), [enforce 2FA](/docs/two-factor-authentication#enforcement).
+- **Single Sign-On** — see [SAML/SSO](/docs/authentication/sso/index).
+- **IP Whitelisting** — see [IP whitelisting](/docs/restrict-access-by-ip).
+
 ## Common starting points
 - **Setting up SSO?** Begin with the [SAML/SSO Overview](/docs/authentication/sso/index).
 - **Investigating slow reports?** See [Performance optimization](/guides/performance/optimizations) and the [Troubleshooting guide](/guides/performance/troubleshooting).

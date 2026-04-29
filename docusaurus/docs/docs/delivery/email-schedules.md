@@ -67,7 +67,7 @@ From here, you can:
 
 ## Set up the Sender Name
 
-We allow customizing the sender name of these scheduled emails. You can find this in **[Admin Settings](/docs/settings#data-delivery-settings)**.
+We allow customizing the sender name of these scheduled emails. You can configure it in your workspace's **Admin Settings → Data Delivery Settings**.
 
 ## Data Schedule: Dynamic Variables Support
 You can use the following variables to personalize your scheduled Email and Slack messages:
