@@ -1231,11 +1231,10 @@ const sidebars = {
       label: "Get Started",
       collapsible: false,
       items: [
+        { type: "doc", id: "docs/admin/index", label: "Admin Overview" },
         { type: "doc", id: "docs/settings", label: "Workspace Settings" },
-        { type: "doc", id: "docs/account-setting", label: "Account Settings" },
         { type: "doc", id: "docs/admin/default-configurations" },
         { type: "doc", id: "docs/enterprise-features" },
-        { type: "doc", id: "docs/data-centers" },
       ],
     },
 
@@ -1311,6 +1310,7 @@ const sidebars = {
       items: [
         { type: "doc", id: "docs/restrict-access-by-ip", label: "Network Restrictions" },
         { type: "doc", id: "docs/monitoring/activity-logs", label: "Audit & Activity Logs" },
+        "docs/data-centers",
         "docs/security-compliance/data-security",
         "docs/security-compliance/gdpr",
         "docs/security-compliance/soc2",
