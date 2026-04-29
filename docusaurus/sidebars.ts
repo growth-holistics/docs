@@ -1305,16 +1305,21 @@ const sidebars = {
       collapsible: false,
       items: [
         { type: "doc", id: "docs/restrict-access-by-ip", label: "Network Restrictions" },
-        { type: "doc", id: "docs/monitoring/activity-logs", label: "Audit & Activity Logs" },
-        "docs/data-centers",
-        "docs/security-compliance/data-security",
-        "docs/security-compliance/gdpr",
-        "docs/security-compliance/soc2",
-        "docs/security-compliance/responsible-disclosure",
+        {
+          type: "category",
+          label: "Compliance",
+          items: [
+            "docs/security-compliance/data-security",
+            "docs/security-compliance/gdpr",
+            "docs/security-compliance/soc2",
+            "docs/data-centers",
+          ],
+        },
         {
           type: "category",
           label: "Legal",
           items: [
+            "docs/security-compliance/responsible-disclosure",
             "docs/security-compliance/data-processing-agreement",
             { type: "doc", id: "docs/security-compliance/annex-subject-matter", label: "Annex 1: Subject Matter" },
             { type: "doc", id: "docs/security-compliance/annex-security-measures", label: "Annex 2: Security Measures" },
@@ -1326,10 +1331,10 @@ const sidebars = {
       ],
     },
 
-    // ===== Operate =====
+    // ===== Performance & Jobs =====
     {
       type: "category",
-      label: "Operate",
+      label: "Performance & Jobs",
       collapsible: false,
       items: [
         {
@@ -1363,16 +1368,20 @@ const sidebars = {
             "guides/jobs/slow-jobs-support",
           ],
         },
-        {
-          type: "category",
-          label: "Monitoring",
-          items: [
-            "docs/monitoring/monitoring-dashboard-intro",
-            "docs/monitoring/usage-monitoring",
-            "docs/monitoring/job-monitoring",
-            "docs/monitoring/performance-monitoring",
-          ],
-        },
+      ],
+    },
+
+    // ===== Monitoring =====
+    {
+      type: "category",
+      label: "Monitoring",
+      collapsible: false,
+      items: [
+        "docs/monitoring/monitoring-dashboard-intro",
+        "docs/monitoring/usage-monitoring",
+        "docs/monitoring/job-monitoring",
+        "docs/monitoring/performance-monitoring",
+        { type: "doc", id: "docs/monitoring/activity-logs", label: "Audit & Activity Logs" },
       ],
     },
 
