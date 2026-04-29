@@ -45,7 +45,7 @@ Not every data warehouse offers CPU Utilization monitoring tools. If yours does 
 :::
 
 #### Description
-If your database’s CPU Utilization is high, SQL queries may take a long time to process. Commands such as [**cancelling job**](job-queue-optimization#cancel-running-jobs) are unable to be executed due to the database being unresponsive.
+If your database’s CPU Utilization is high, SQL queries may take a long time to process. Commands such as [**cancelling job**](/docs/job-queue-optimization#cancel-running-jobs) are unable to be executed due to the database being unresponsive.
 
 Common causes for high CPU Utilization in data warehouses are:
 
@@ -127,12 +127,12 @@ EXPLAIN ANALYZE on a SQL query reveals the query plan of that query. It is usefu
 
 ## Mitigation methods
 ### Cancel long-running jobs in Holistics
-See [Cancel long-running jobs](job-queue-optimization#cancel-running-jobs).
+See [Cancel long-running jobs](/docs/job-queue-optimization#cancel-running-jobs).
 
 ### Manually cancel jobs in your data warehouse
 #### Description
 
-For the jobs that cannot be [cancelled using Job Monitoring Dashboard](job-queue-optimization#cancel-running-jobs) (i.e field suggestion jobs), you can cancel them manually from within your data warehouse.
+For the jobs that cannot be [cancelled using Job Monitoring Dashboard](/docs/job-queue-optimization#cancel-running-jobs) (i.e field suggestion jobs), you can cancel them manually from within your data warehouse.
 
 #### Instructions
 
