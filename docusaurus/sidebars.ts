@@ -1304,7 +1304,7 @@ const sidebars = {
       label: "Security & Compliance",
       collapsible: false,
       items: [
-        { type: "doc", id: "docs/restrict-access-by-ip", label: "Network Restrictions" },
+        { type: "doc", id: "docs/restrict-access-by-ip", label: "IP Whitelisting" },
         {
           type: "category",
           label: "Compliance",
