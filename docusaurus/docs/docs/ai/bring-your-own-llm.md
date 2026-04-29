@@ -23,8 +23,8 @@ For reference, check out Holistics' [data controls for default AI providers](/do
 
 When you use your own provider, you can assign a model to each class in Holistics:
 
-- **Agentic chat model** — Used for conversational, multi-step workflows such as querying data, modeling, and building dashboards. We recommend choosing a model with strong reasoning to prioritize accuracy.
-- **Quick generation model** — Used for fast, one-shot tasks such as generating field descriptions and commit messages. We recommend choosing a fast, low-cost model to prioritize speed.
+- **Agentic chat model**: Used for conversational, multi-step workflows such as querying data, modeling, and building dashboards. We recommend choosing a model with strong reasoning to prioritize accuracy.
+- **Quick generation model**: Used for fast, one-shot tasks such as generating field descriptions and commit messages. We recommend choosing a fast, low-cost model to prioritize speed.
 
 You can mix models from different providers — for example, Claude Sonnet 4.6 for agentic chat and Gemini 3.1 Flash Lite for quick generation.
 

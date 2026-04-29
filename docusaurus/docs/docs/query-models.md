@@ -6,7 +6,7 @@ description: "Go beyond what is provided in your database. Use Query Model to en
 :::info
 If you are familiar with dimension modeling tools like [dbt](https://www.getdbt.com/) or [Dataform](https://cloud.google.com/dataform), Holistics' query models serve similar purpose to those tools, providing a light-weight way to do dimensional modeling.
 
-For more details on when to model in dbt vs Holistics, please refer to [this document](/docs/dbt-integration/when-to-model-in-dbt-vs-holistics). We also support [dbt integration](/docs/dbt-integration/) that allows you to use both dbt and Holistics seamlessly.
+For more details on when to model in dbt vs Holistics, please refer to [this document](/docs/dbt-integration/when-to-model-in-dbt-vs-holistics). We also support [dbt integration](/docs/dbt-integration/) that allows you to use both dbt and Holistics together.
 :::
 
 ## Introduction

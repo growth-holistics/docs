@@ -66,7 +66,7 @@ Embed dashboards into public-facing websites or applications for external audien
 Learn more: [Public Embedding](/docs/delivery/public-embedding)
 
 ### Embedded Analytics
-Integrate Holistics dashboards seamlessly into your own applications for a white-labeled experience.
+Integrate Holistics dashboards into your own applications for a white-labeled experience.
 
 Learn more: [Embedded Analytics](/embedded)
 

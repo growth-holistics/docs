@@ -15,7 +15,7 @@ Sometimes you might need to quickly analyze data from CSV files for temporary re
 
 This process typically includes waiting for data engineers, navigating complex ETL setups, and dealing with access issues. It can be frustrating and result in hours or even days of waiting for what should be a simple, temporary data analysis.
 
-To address this, Holistics supports a seamless way to load spreadsheet data directly into your connected database, and create a data model ready to use.
+To address this, Holistics supports loading spreadsheet data directly into your connected database, and creating a data model ready to use.
 
 :::tip Usage note
 CSV import is designed for quickly setting up your ad-hoc analysis. It is NOT intended to replace full-fledged data integration solutions *(see [Data Models](/docs/data-model))*.

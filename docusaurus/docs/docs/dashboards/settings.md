@@ -115,6 +115,6 @@ Create public or password-protected links to share your dashboard with people ou
 Learn more: [Shareable links](/docs/delivery/shareable-links)
 
 ### Embedded analytics
-Configure settings for embedding your dashboard in external applications, websites, or internal tools. This allows you to integrate Holistics dashboards seamlessly into your product or portal while maintaining security and branding.
+Configure settings for embedding your dashboard in external applications, websites, or internal tools. This allows you to integrate Holistics dashboards into your product or portal while maintaining security and branding.
 
 Learn more: [Embedded analytics](/embedded/)

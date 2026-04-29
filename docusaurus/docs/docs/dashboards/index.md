@@ -23,7 +23,7 @@ Key features of Holistics canvas dashboards:
 
 - **Flexible layout control**: Position visualizations, filters, and text elements exactly where you need them without grid constraints. Arrange your dashboard to support your narrative and meet your specific design requirements.
 
-- **[Definition as code](#dashboard-as-code)**: Define your dashboard as code in AMQL for seamless version control through Git, reusable components, and bulk editing at scale.
+- **[Definition as code](#dashboard-as-code)**: Define your dashboard as code in AMQL for version control through Git, reusable components, and bulk editing at scale.
 
 - **Separate development environment**: Build and refine your dashboards in a dedicated Development workspace before deploying to production. This ensures end-users only see completed, ready-to-use dashboards while you work on improvements.
 
@@ -71,9 +71,9 @@ And much more.
 ## How to create a canvas dashboard
 
 :::info
-Canvas dashboards in [Public workspace](/docs/admin/permission-system#workspace-types.md#public-workspace) are accessible in both **Development** and **Reporting** environments. 
+Canvas dashboards in [Public workspace](/docs/admin/permission-system#public-workspace) are accessible in both **Development** and **Reporting** environments. 
 
-[Personal canvas dashboards](/docs/admin/permission-system#workspace-types.md#personal-workspace-old-private-workspace) are only accessible in **Reporting**. Support for personal canvas dashboards in Development is under consideration.
+[Personal canvas dashboards](/docs/admin/permission-system#personal-workspace) are only accessible in **Reporting**. Support for personal canvas dashboards in Development is under consideration.
 :::
 
 ### Create a dashboard from scratch

@@ -18,9 +18,9 @@ Custom context lives in `context.aml`, accessible from:
 
 The file accepts freeform Markdown under `const ai_context = @md`. Some useful content includes:
 
-- **Business background** — Who is your company, what do you sell, who are your customers?
-- **Operational knowledge** — Business rules and definitions not captured in your data models. If your company defines "churn" differently from the industry standard, document it here.
-- **Response preferences** — How should AI communicate? Preferred language, tone, or answer format.
+- **Business background**: Who is your company, what do you sell, who are your customers?
+- **Operational knowledge**: Business rules and definitions not captured in your data models. If your company defines "churn" differently from the industry standard, document it here.
+- **Response preferences**: How should AI communicate? Preferred language, tone, or answer format.
 
 ## Examples
 

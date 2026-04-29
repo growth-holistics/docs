@@ -10,12 +10,12 @@ The **Development workspace** is where data builders author models, datasets, an
 
 The workspace surfaces a few standard panels:
 
-- **Mode toggle** — switch between Production (read-only) and Development. See [Code Deployment](/docs/development/dev-prod-mode).
-- **Branch selector** — view and create branches. See [Branch Management](/docs/git-version-control/branch-management).
-- **Code action button** — context-aware action (Pull, Commit, Publish). See [PR Workflow](/docs/continuous-integration/pr-workflow-auto-deploy).
-- **Project Explore** — navigation tree on the left, file content viewer on the right.
-- **Project Settings** — link your project to an [external Git provider](/docs/git-version-control/external-git).
-- **Source Control** — review changes, [restore versions](/docs/git-version-control/version-restore), [delete branches](/docs/git-version-control/branch-management#delete-branch).
+- **Mode toggle**: switch between Production (read-only) and Development. See [Code Deployment](/docs/development/dev-prod-mode).
+- **Branch selector**: view and create branches. See [Branch Management](/docs/git-version-control/branch-management).
+- **Code action button**: context-aware action (Pull, Commit, Publish). See [PR Workflow](/docs/continuous-integration/pr-workflow-auto-deploy).
+- **Project Explore**: navigation tree on the left, file content viewer on the right.
+- **Project Settings**: link your project to an [external Git provider](/docs/git-version-control/external-git).
+- **Source Control**: review changes, [restore versions](/docs/git-version-control/version-restore), [delete branches](/docs/git-version-control/branch-management#delete-branch).
 
 The rest of this page covers the rules specific to writing files in the workspace.
 
@@ -99,8 +99,8 @@ Object names still need to be unique across the project, so use prefixes or suff
 
 Each file can be viewed in two modes:
 
-- **Code mode** — plain-text AML, edited directly.
-- **Visual mode** — graphical representation of the file with limited inline edits.
+- **Code mode**: plain-text AML, edited directly.
+- **Visual mode**: graphical representation of the file with limited inline edits.
 
 <Tabs defaultValue="1.0"
 values={[

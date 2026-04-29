@@ -11,7 +11,7 @@ Holistics AI is designed with data security in mind. This page explains what dat
 
 To generate accurate, context-aware responses, Holistics AI may use three types of data:
 
-- **Metadata** — Information about the Holistics objects you're working with: titles, labels, descriptions, text blocks, data types, model relationships, formulas, chart settings, AQL code, and git commit messages.
+- **Metadata**: Information about the Holistics objects you're working with: titles, labels, descriptions, text blocks, data types, model relationships, formulas, chart settings, AQL code, and git commit messages.
 - **Sample data** *(optional)* — A small sample of values from the source database columns you're working with. Enables AI to understand data structure and patterns for more accurate results.
 - **Result data** *(optional)* — The output data from charts you're working with, in CSV or image format. Enables AI to provide summaries, insights, and analysis.
 

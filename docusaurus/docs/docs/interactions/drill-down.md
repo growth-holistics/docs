@@ -42,9 +42,9 @@ As your needs grow, you can:
 By default, the dimension list shows every available dimension from the dataset. This works fine for small datasets, but as your data model grows, users may face a long, unorganized list that makes finding the right dimension difficult.
 
 Customizing the dimension list solves this by letting you:
-- **Highlight relevant dimensions** — Surface the most useful breakdowns for each context
-- **Organize into logical groups** — Group dimensions by category (e.g., locations, products, user demographics)
-- **Guide the drill-down path** — Arrange fields in a natural hierarchy (e.g., continent → country → city)
+- **Highlight relevant dimensions**: Surface the most useful breakdowns for each context
+- **Organize into logical groups**: Group dimensions by category (e.g., locations, products, user demographics)
+- **Guide the drill-down path**: Arrange fields in a natural hierarchy (e.g., continent → country → city)
 
 Here's an example of a customized dimension list in action:
 

@@ -10,8 +10,8 @@ If you connect your Holistics project to your own Git repository and make change
 
 :::info Choose your method
 
-- **[GitHub Action](#option-1-github-action)** — Simple and straightforward integration with your Git workflow.
-- **[Publish API](#option-2-publish-api)** — More customization and programmatic control over your publishing flow.
+- **[GitHub Action](#option-1-github-action)**: Simple and straightforward integration with your Git workflow.
+- **[Publish API](#option-2-publish-api)**: More customization and programmatic control over your publishing flow.
   :::
 
 <iframe width="100%" height="415" src="https://www.youtube.com/embed/wIS_-dq6ptU?si=C4F_4eEoQ_pguWbT" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

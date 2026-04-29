@@ -141,7 +141,7 @@ In case it's urgent, please
 Canal typically speeds up **Steps 4 and 5** of Holistics [Report/Query Execution](/docs/performance/report-running-mechanism).
 * It reduces the time between when **the query is finished** and the time **the result is delivered to the end-users**. In other words, it reduces Holistics **latency** in query executions.
 * It does **not** make the Data Warehouse execute a query faster.
-  * To optimize queries, please refer to this [doc](/docs/performance/troubleshooting#d-my-query-takes-too-long-to-run-on-the-data-warehouse).
+  * To optimize queries, please refer to this [doc](/docs/performance/troubleshooting#my-query-takes-too-long-to-run-on-the-data-warehouse).
 
 Below is an example comparison taken from our [Community Post](https://community.holistics.io/t/upcoming-holistics-canal-fast-connector-and-caching-system/2132#benchmarks-15).
 Note that the query itself takes < 300ms to run in the database.
