@@ -1225,13 +1225,14 @@ const sidebars = {
   ],
 
   admin: [
-    // ===== Get Started =====
+    { type: "doc", id: "docs/admin/index", label: "Admin Overview" },
+
+    // ===== Workspace =====
     {
       type: "category",
-      label: "Get Started",
+      label: "Workspace",
       collapsible: false,
       items: [
-        { type: "doc", id: "docs/admin/index", label: "Admin Overview" },
         { type: "doc", id: "docs/admin/row-limits" },
         { type: "doc", id: "docs/admin/maintenance-mode" },
       ],
