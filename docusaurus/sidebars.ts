@@ -1227,17 +1227,6 @@ const sidebars = {
   admin: [
     { type: "doc", id: "docs/admin/index", label: "Admin Overview" },
 
-    // ===== Workspace =====
-    {
-      type: "category",
-      label: "Workspace",
-      collapsible: false,
-      items: [
-        { type: "doc", id: "docs/admin/row-limits" },
-        { type: "doc", id: "docs/admin/maintenance-mode" },
-      ],
-    },
-
     // ===== Users & Permissions =====
     {
       type: "category",
@@ -1368,6 +1357,17 @@ const sidebars = {
             { type: "doc", id: "guides/jobs/slow-jobs-support", label: "Report Slow-Running Jobs" },
           ],
         },
+      ],
+    },
+
+    // ===== Workspace Settings =====
+    {
+      type: "category",
+      label: "Workspace Settings",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "docs/admin/row-limits" },
+        { type: "doc", id: "docs/admin/maintenance-mode" },
       ],
     },
 
