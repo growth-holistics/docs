@@ -49,7 +49,7 @@ Slow queries/reports are often the biggest culprit that occupies and blocks your
 Thus, optimizing the slow queries/reports will help your Job Queue performance tremendously.
 Please refer to our documentations on optimizing reports:
 1. [Optimizing database execution](/docs/performance/troubleshoot-data-warehouse#improvement-methods)
-2. [Tips to improve reporting performance](/guides/performance/optimize-reporting-performance)
+2. [Tips to improve reporting performance](/docs/performance/optimize-reporting)
 
 ### Cancel Running Jobs
 

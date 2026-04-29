@@ -237,7 +237,7 @@ Note that Holistics [APIs](/api) still use the <i>old</i> Job statuses (<i>creat
     <td><b>Existed</b></td>
     <td>
       When a job have this status, it means that this job coincides with the another existing Pending/Starting/Running job.<br/>
-      (See <a href="/docs/jobs/job-deduplication">Job de-duplication</a>)
+      (See <a href="/docs/jobs/deduplication">Job de-duplication</a>)
     </td>
     <td><code>already_existed</code></td>
   </tr>

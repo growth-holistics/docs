@@ -148,10 +148,10 @@ Otherwise, Job De-duplication may apply and result in your Users waiting longer.
 
 <details>
   <summary>
-    <h4>How Report-Jobs-Per-User-Limit works with <a href="/docs/jobs/job-deduplication">Job De-duplication</a></h4>
+    <h4>How Report-Jobs-Per-User-Limit works with <a href="/docs/jobs/deduplication">Job De-duplication</a></h4>
   </summary>
 
-When multiple Users use the **same** Reports, their Jobs would be [de-duped](/docs/jobs/job-deduplication) and only the first Jobs are executed.  
+When multiple Users use the **same** Reports, their Jobs would be [de-duped](/docs/jobs/deduplication) and only the first Jobs are executed.  
 
 So for example, if the `Report-Jobs-Per-User-Limit is 5`, then this can happen:
 1. `User A` visits `Dashboard X` with **10 widgets** -> create 10 Report Jobs `(ID 1 to 10)`.

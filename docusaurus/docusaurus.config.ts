@@ -162,7 +162,7 @@ const config: Config = {
         {
           to: '/docs/admin',
           label: 'Admin',
-          activeBaseRegex: '^/(docs/(authentication|access-control|admin|billing-and-subscriptions|customer-support|security-compliance|monitoring|jobs|performance)|guides/(performance|jobs))',
+          activeBaseRegex: '^/docs/(authentication|access-control|admin|billing-and-subscriptions|customer-support|security-compliance|monitoring|jobs|performance)',
           position: 'left',
         },
         {

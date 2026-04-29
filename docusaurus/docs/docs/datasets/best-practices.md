@@ -73,7 +73,7 @@ The best advice we can give is to keep multiple small datasets for "low-requirem
 
 ### Troubleshooting
 :::tip Important
-Click [here](/guides/performance/troubleshooting) to learn about Performance Troubleshooting in Holistics.
+Click [here](/docs/performance/troubleshooting) to learn about Performance Troubleshooting in Holistics.
 :::
 
 ### Pre-aggregate your data

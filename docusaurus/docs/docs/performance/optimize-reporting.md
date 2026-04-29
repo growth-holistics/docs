@@ -1,5 +1,5 @@
 ---
-title: "Tips to improve reporting performance"
+title: "Optimize reporting performance"
 ---
 
 Since Holistics runs all of the calculations against your database, your reports' performance largely depends on the processing power of your database and data warehouse. 
@@ -8,7 +8,7 @@ While we are continuously working on improving Holistics's performance, you can 
 
 ## Troubleshooting
 :::tip Important
-Click [here](/guides/performance/troubleshooting) to learn about Performance Troubleshooting in Holistics.
+Click [here](/docs/performance/troubleshooting) to learn about Performance Troubleshooting in Holistics.
 :::
 
 ## Optimize the underlying datasets and models
@@ -41,4 +41,4 @@ Therefore, it is advisable to have **maximum 10 - 15 widgets** per dashboard for
 Please refer to this [doc](/docs/performance/troubleshoot-data-warehouse#improvement-methods).
 
 ## Report poor performance incidents with Holistics
-If you believe the above steps are not the underlying causes of your performance issues, feel free to reach out to our support team. It is helpful to refer to this document on [Best practices when reporting slow-running queries](/guides/jobs/slow-jobs-support) when creating a support ticket.
+If you believe the above steps are not the underlying causes of your performance issues, feel free to reach out to our support team. It is helpful to refer to this document on [Best practices when reporting slow-running queries](/docs/jobs/report-slow-jobs) when creating a support ticket.

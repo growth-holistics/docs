@@ -4,14 +4,14 @@ description: "This page provides information on how to identify and resolve erro
 ---
 
 :::tip Central Doc
-Visit [Performance Optimizations](/guides/performance/optimizations) to see the central doc on Performance.
+Visit [Performance Optimizations](/docs/performance) to see the central doc on Performance.
 :::
 
 :::caution
-Note that we do not cover **SQL Optimization** in this guide. Head over to [Best practices to improve Holistics reporting performance](/guides/performance/optimize-reporting-performance) for optimization tips.
+Note that we do not cover **SQL Optimization** in this guide. Head over to [Best practices to improve Holistics reporting performance](/docs/performance/optimize-reporting) for optimization tips.
 :::
 
-This article provides general troubleshooting methods for customers who are encountering performance issues from bottlenecks in their data warehouses while using Holistics. It should be used in conjunction with [Performance Troubleshooting](/guides/performance/troubleshooting) for the best results.
+This article provides general troubleshooting methods for customers who are encountering performance issues from bottlenecks in their data warehouses while using Holistics. It should be used in conjunction with [Performance Troubleshooting](/docs/performance/troubleshooting) for the best results.
 
 ## Investigation methods
 ### Identify long-running jobs in job monitoring
@@ -176,4 +176,4 @@ Here are a few of the methods:
     * [Concurrency scaling](https://docs.aws.amazon.com/redshift/latest/mgmt/managing-cluster-operations.html#rs-resize-tutorial)
 
 ### Optimize your reports
-Please refer to [Tips to improve reporting performance](/guides/performance/optimize-reporting-performance).
+Please refer to [Tips to improve reporting performance](/docs/performance/optimize-reporting).

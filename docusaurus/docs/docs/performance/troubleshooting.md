@@ -3,7 +3,7 @@ title: 'Performance troubleshooting'
 ---
 
 :::tip Central Doc
-Visit [Performance Optimizations](/guides/performance/optimizations) to see the central doc on Performance.
+Visit [Performance Optimizations](/docs/performance) to see the central doc on Performance.
 :::
 
 ## A. "my report takes too long to load"
@@ -16,15 +16,15 @@ Try to narrow down to symptom B, C, E, F, or G.
 
 ### Causes:
 * Your Report [job queue](/docs/jobs/queues-and-workers) is overloaded
-* And/or this user has reached their [Per-user Report Job Limit](/docs/jobs/job-controls#limit-number-of-report-jobs-run-per-user)
+* And/or this user has reached their [Per-user Report Job Limit](/docs/jobs/controls#limit-number-of-report-jobs-run-per-user)
 ### Resolution:
 1. Validate the cause using [Blocked Jobs Analysis](https://community.holistics.io/t/closed-beta-job-performance-analytics-dashboard/1793/3) of Job Performance Analytics
 2. Possible optimizations:
     * Optimize slow Jobs (see symptom C) to free up Report workers
     * [Disable Dashboard Auto-run](/docs/dashboards/settings#disable-dashboard-auto-run)
-    * Increase the [Per-user Report Job Limit](/docs/jobs/job-controls#limit-number-of-report-jobs-run-per-user)
-    * Request to [increase your Report Workers](/docs/jobs/job-controls#increase-your-default-slots-for-specific-job-queues)
-    * Adjust [Unused Job Timeout](/docs/jobs/job-controls#automatically-cancel-unused-jobs)
+    * Increase the [Per-user Report Job Limit](/docs/jobs/controls#limit-number-of-report-jobs-run-per-user)
+    * Request to [increase your Report Workers](/docs/jobs/controls#increase-your-default-slots-for-specific-job-queues)
+    * Adjust [Unused Job Timeout](/docs/jobs/controls#automatically-cancel-unused-jobs)
 
 ## C. "my report takes too long at **running query...** status"
 <img alt="performance-perf-running" title="performance-perf-running" src="https://cdn.holistics.io/product/performance-perf-running-20241022-344.png" width="1734" height="776" />
@@ -35,7 +35,7 @@ Try to narrow down to symptom B, C, E, F, or G.
     -> Go to section D
 * And/or the query result is too big and hence it is slow to fetch the result to Holistics -> Try to
     * [Migrate to a Holistics Data Center](/docs/security-compliance/data-centers#migrating-to-another-region) that is physically closer to your Data Warehouse
-    * [Reduce the number of data points](/guides/performance/optimize-reporting-performance#reduce-the-number-of-data-points-on-a-report)
+    * [Reduce the number of data points](/docs/performance/optimize-reporting#reduce-the-number-of-data-points-on-a-report)
     * [Enable Holistics Canal](/docs/connect/settings/enable-holistics-canal)
 
 #### With Holistics Canal
@@ -67,7 +67,7 @@ Head over to [Investigate and troubleshoot data warehouse issues](/docs/performa
 ### Causes:
 * The query result is too big and hence it is slow to cache or render the result in Holistics
 ### Resolution:
-* [Reduce the number of data points](/guides/performance/optimize-reporting-performance#reduce-the-number-of-data-points-on-a-report)
+* [Reduce the number of data points](/docs/performance/optimize-reporting#reduce-the-number-of-data-points-on-a-report)
 * [Enable Holistics Canal](/docs/connect/settings/enable-holistics-canal)
 
 ## F. "my report takes too long at **loading** status"
@@ -98,7 +98,7 @@ This loading status only appears when [Holistics Canal is enabled](/docs/connect
 * The query result is too big and hence it is slow to fetch the result to Holistics.
 ### Resolution:
 * [Migrate to a Holistics Data Center](/docs/security-compliance/data-centers#migrating-to-another-region) that is physically closer to your Data Warehouse
-* [Reduce the number of data points](/guides/performance/optimize-reporting-performance#reduce-the-number-of-data-points-on-a-report)
+* [Reduce the number of data points](/docs/performance/optimize-reporting#reduce-the-number-of-data-points-on-a-report)
 
 ## "My users complain about performance but i don't know where to start"
 Use [Job Performance Analytics](/docs/monitoring/job-monitoring#job-performance-analytics)
@@ -114,4 +114,4 @@ Please reach out to Holistics Support, and make sure to include these details, a
 * The duration of the loading time that you experienced, and your expectation of the loading time.
 * Screen recordings or screenshots of the issue.
 * The steps that you took that led to the issue.
-* If a Job is involved, please also follow [Support for slow Jobs](/guides/jobs/slow-jobs-support).
+* If a Job is involved, please also follow [Support for slow Jobs](/docs/jobs/report-slow-jobs).

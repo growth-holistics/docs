@@ -957,10 +957,10 @@ redirects:
     dst: /docs/job-queues-and-workers
   # 2024-02-26
   - src: /docs/job-queue-optimization#automatically-cancel-unused-jobs
-    dst: /docs/jobs/job-controls#automatically-cancel-unused-jobs
+    dst: /docs/jobs/controls#automatically-cancel-unused-jobs
   # 2024-05-21
   - src: /docs/job-queue-optimization
-    dst: /guides/performance/optimizations
+    dst: /docs/performance
 
   # 2022-06-03
   - src: /guides/schedule-reports-and-dashboards
@@ -2050,7 +2050,7 @@ redirects:
   - src: /docs/investigate-and-troubleshoot-dw-issues
     dst: /docs/performance/troubleshoot-data-warehouse
   - src: /guides/optimize-holistics-reporting-performance
-    dst: /guides/performance/optimize-reporting-performance
+    dst: /docs/performance/optimize-reporting
 
   # 2026-04-29: monitoring docs slug overrides removed; URLs now match file paths under /docs/monitoring/. Index doc renamed to /docs/monitoring (was /docs/monitoring-dashboard-intro)
   - src: /docs/job-monitoring
@@ -2065,3 +2065,17 @@ redirects:
   # 2026-04-29: permission-system folded under /docs/admin/, restructured with layered permission model
   - src: /docs/permission-system
     dst: /docs/admin/permission-system
+
+  # 2026-04-29: performance & jobs URLs consolidated under /docs/, internal renames for clarity
+  - src: /guides/performance/optimizations
+    dst: /docs/performance
+  - src: /guides/performance/troubleshooting
+    dst: /docs/performance/troubleshooting
+  - src: /guides/performance/optimize-reporting-performance
+    dst: /docs/performance/optimize-reporting
+  - src: /guides/jobs/slow-jobs-support
+    dst: /docs/jobs/report-slow-jobs
+  - src: /docs/jobs/job-controls
+    dst: /docs/jobs/controls
+  - src: /docs/jobs/job-deduplication
+    dst: /docs/jobs/deduplication

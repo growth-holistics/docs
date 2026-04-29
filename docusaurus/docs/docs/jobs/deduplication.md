@@ -1,5 +1,5 @@
 ---
-title: "Job de-duplication"
+title: "Job deduplication"
 ---
 
 If 2 users (A and B) open the same report within a short amount of time, there's a high chance a duplicate query will be sent to the system while the first query is still running. This unnecessarily overloads the system and increases the waiting time of both users.

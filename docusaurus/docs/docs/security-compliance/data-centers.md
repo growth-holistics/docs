@@ -157,7 +157,7 @@ For example, let's say:
 
 -> Migrating to the EU data center would reduce the total loading time from 12 seconds to 11 seconds, which is an 8.3% improvement. However, if your query takes 100 seconds, the migration would only give a 0.83% improvement.
 
-Therefore, we advise that if you have performance problems, start by [diagnosing the biggest contributors to slow loading time](/guides/performance/troubleshooting). **Migration decisions for reporting performance purposes should only be made after you have confirmed that network latency is the main cause of slow reports**.
+Therefore, we advise that if you have performance problems, start by [diagnosing the biggest contributors to slow loading time](/docs/performance/troubleshooting). **Migration decisions for reporting performance purposes should only be made after you have confirmed that network latency is the main cause of slow reports**.
 
 
 

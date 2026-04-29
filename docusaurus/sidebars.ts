@@ -1335,19 +1335,12 @@ const sidebars = {
         {
           type: "category",
           label: "Performance",
-          link: { type: "doc", id: "guides/performance/optimizations" },
+          link: { type: "doc", id: "docs/performance/index" },
           items: [
-            "guides/performance/optimizations",
-            {
-              type: "category",
-              label: "Troubleshooting",
-              link: { type: "doc", id: "guides/performance/troubleshooting" },
-              items: [
-                "guides/performance/troubleshooting",
-                { type: "doc", id: "docs/performance/troubleshoot-data-warehouse", label: "Troubleshoot Data Warehouse Issues" },
-              ],
-            },
-            { type: "doc", id: "guides/performance/optimize-reporting-performance", label: "Optimize Reporting Performance" },
+            { type: "doc", id: "docs/performance/index", label: "Overview" },
+            { type: "doc", id: "docs/performance/troubleshooting", label: "Performance Troubleshooting" },
+            { type: "doc", id: "docs/performance/troubleshoot-data-warehouse", label: "Troubleshoot Data Warehouse Issues" },
+            { type: "doc", id: "docs/performance/optimize-reporting", label: "Optimize Reporting" },
             "docs/performance/report-running-mechanism",
             { type: "doc", id: "docs/performance/data-caching", label: "Data Caching" },
             "docs/performance/canal-engine",
@@ -1358,9 +1351,9 @@ const sidebars = {
           label: "Jobs",
           items: [
             { type: "doc", id: "docs/jobs/queues-and-workers", label: "Job Queues & Workers" },
-            { type: "doc", id: "docs/jobs/job-controls", label: "Job Controls" },
-            { type: "doc", id: "docs/jobs/job-deduplication", label: "Job De-duplication" },
-            { type: "doc", id: "guides/jobs/slow-jobs-support", label: "Report Slow-Running Jobs" },
+            { type: "doc", id: "docs/jobs/controls", label: "Job Controls" },
+            { type: "doc", id: "docs/jobs/deduplication", label: "Job Deduplication" },
+            { type: "doc", id: "docs/jobs/report-slow-jobs", label: "Report Slow-Running Jobs" },
           ],
         },
       ],
