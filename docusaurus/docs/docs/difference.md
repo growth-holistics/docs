@@ -8,7 +8,7 @@ What problem Holistics solves, why other BI tools struggle with the same problem
 
 ## The promise that keeps breaking
 
-Every BI tool now ships an AI assistant. The promise is the same: ask a question in plain English, get a trustworthy answer. The reality, almost universally, is that AI guesses: which tables to join, which date column is canonical, what "active customer" means this week. Analysts end up verifying every output. The queue doesn't shrink. It changes shape.
+Every BI tool now ships an AI assistant. Some translate questions directly to SQL against the raw warehouse and guess at table joins, date columns, and what business metrics actually mean. The more sophisticated ones ground their AI in a semantic layer. Both run into the same wall on real analytical questions like period comparisons, cohort retention, and ratios across grains: either there's no semantic layer at all, or the semantic layer underneath can only carry first-order queries. AI inherits that limit. Analysts end up verifying every output. The queue doesn't shrink. It changes shape.
 
 Self-service analytics has the same shape of failure. The first question works ("revenue by region last quarter"). The second one breaks ("revenue by region last quarter, compared to the same period last year, for customers active in both periods"). The user falls back to filing a ticket, or pulling the data into a spreadsheet, or, worst case, making a decision on a number that's subtly wrong.
 

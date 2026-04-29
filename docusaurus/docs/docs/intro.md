@@ -7,7 +7,9 @@ description: "Holistics is an AI analytics platform built on a uniquely expressi
 
 Holistics is an **AI analytics platform** built on a uniquely expressive semantic layer.
 
-Most AI analytics tools translate questions directly to SQL against your raw warehouse schema. They guess. Holistics is built differently, on two structural pieces:
+Most BI tools now ground their AI in a semantic layer. The problem is depth: most semantic layers can only express first-order queries (slice, filter, group), so AI hits a ceiling on real analytical questions like period comparisons, cohort retention, and ratios across grains. It inherits the limits of the layer underneath.
+
+Holistics is built differently, on two structural pieces:
 
 - **An expressive semantic layer** where business metrics, dimensions, and relationships are defined as composable code objects using [AQL](/as-code/aql/) and [AML](/as-code/aml/). Metrics aren't SQL strings; they're first-class objects that can be reused, combined, and reasoned about.
 - **Analytics-as-code infrastructure** that keeps it durable: every definition is version-controlled in Git, reviewable through pull requests, and promotable through environments.
