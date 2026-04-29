@@ -1,5 +1,6 @@
 ---
 title: 'Billing and invoicing'
+sidebar_label: "Invoices"
 description: "This guide contains instructions for billing operations for Holistics customers"
 ---
 

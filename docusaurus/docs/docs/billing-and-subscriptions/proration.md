@@ -1,5 +1,6 @@
 ---
 title: 'Proration of subscription fees'
+sidebar_label: "Fair Pricing Policy"
 description: "This explains how Holistics' Fair Pricing Policy works"
 ---
 ## Holistics Fair Pricing Policy

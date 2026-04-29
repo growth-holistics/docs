@@ -1,5 +1,6 @@
 ---
 title: "Log in as another user"
+sidebar_label: "Impersonation"
 description: "Learn how to log in as another user to test permission controls and access private resources with our comprehensive guide."
 slug: /docs/log-in-as-another-user
 ---

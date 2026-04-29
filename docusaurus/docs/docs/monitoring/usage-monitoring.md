@@ -1,5 +1,6 @@
 ---
 title: 'Usage monitoring'
+sidebar_label: "Usage Monitoring"
 description: "Usage Monitoring is a real-time tool that displays internal monitoring metrics related to the usage and activities of your organization’s dashboards."
 slug: /docs/usage-monitoring
 ---

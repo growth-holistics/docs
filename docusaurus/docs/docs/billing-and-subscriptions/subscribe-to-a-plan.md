@@ -1,5 +1,6 @@
 ---
 title: 'Subscribe to a paid plan'
+sidebar_label: "Subscribe to a Plan"
 description: "This guide contains instructions for subscriptions operations for Holistics customers"
 ---
 

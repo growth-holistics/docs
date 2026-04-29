@@ -1,5 +1,6 @@
 ---
 title: "Responsible disclosure"
+sidebar_label: "Responsible Disclosure"
 description: "Policy around working with skilled security researchers on finding Holistics vulnerabilities."
 ---
 

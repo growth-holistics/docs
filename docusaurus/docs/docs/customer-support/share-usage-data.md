@@ -1,5 +1,6 @@
 ---
 title: "Data usage requests"
+sidebar_label: "Sharing Usage Data"
 description: "Gain insights into data usage with Holistics' support information sharing request guidelines"
 ---
 

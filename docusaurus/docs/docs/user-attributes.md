@@ -1,5 +1,6 @@
 ---
 title: "User attributes"
+sidebar_label: "User Attributes"
 description: "Learn how to use User Attributes in Holistics to control data access with Dataset's Row-level Permission"
 ---
 

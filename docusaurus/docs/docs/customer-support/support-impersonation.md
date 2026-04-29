@@ -1,5 +1,6 @@
 ---
 title: "Support impersonation"
+sidebar_label: "Support Access"
 description: This documentation describes the Support Impersonation mode in Holistics.
 ---
 

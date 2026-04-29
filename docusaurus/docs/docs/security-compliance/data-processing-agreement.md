@@ -1,5 +1,6 @@
 ---
 title: 'Data processing agreement (DPA)'
+sidebar_label: "Data Processing Agreement (DPA)"
 description: "Learn more about Data Processing Agreement in Holistics here"
 ---
 

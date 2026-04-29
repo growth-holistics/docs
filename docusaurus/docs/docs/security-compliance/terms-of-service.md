@@ -1,5 +1,6 @@
 ---
 title: Terms of service
+sidebar_label: "Terms of Service"
 descriptions: "Learn about Holistics's Terms of Service"
 ---
 

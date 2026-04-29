@@ -1,5 +1,6 @@
 ---
 title: 'Annex 3: List of Holistics sub-processors'
+sidebar_label: "Annex 3: Sub-processors"
 description: "Learn more about Holistics Sub-Processors here"
 ---
 

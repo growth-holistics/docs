@@ -1,5 +1,6 @@
 ---
 title: "User roles"
+sidebar_label: "User Roles"
 description: "Learn about the different user types in Holistics and how they can help you streamline your workflow"
 ---
 

@@ -1,5 +1,6 @@
 ---
 title: 'Data retention period'
+sidebar_label: "Data Retention Period"
 description: "On this page, you can find information about the types of data that Holistics stores and how long it retains them."
 ---
 

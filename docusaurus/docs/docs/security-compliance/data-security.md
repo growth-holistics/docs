@@ -1,5 +1,6 @@
 ---
 title: "Data security"
+sidebar_label: "Data Security"
 description: "Information about Holistics' security: data centers; data storage mechanism; GPDR compliance; etc."
 ---
 

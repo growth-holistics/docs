@@ -1,5 +1,6 @@
 ---
 title: SOC2 compliance
+sidebar_label: "SOC2 Compliance"
 description: More information about Holistics's SOC2 compliance.
 ---
 

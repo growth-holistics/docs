@@ -1,5 +1,6 @@
 ---
 title: "Workspace"
+sidebar_label: "Workspaces"
 description: "Learn how to manage your team's data access, share reports, and track progress with Holistics's workspace."
 toc_min_heading_level: 2
 toc_max_heading_level: 3

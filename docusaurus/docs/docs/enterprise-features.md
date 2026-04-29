@@ -1,5 +1,6 @@
 ---
 title: "Enterprise features"
+sidebar_label: "Enterprise Features"
 id: enterprise-features
 description: "Learn more about our Enterprise Features"
 ---

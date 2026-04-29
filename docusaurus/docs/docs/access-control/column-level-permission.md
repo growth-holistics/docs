@@ -1,5 +1,6 @@
 ---
 title: "Column-level permission"
+sidebar_label: "Column-Level Permission"
 description: "Restrict access control at the column level with Holistics' Column-level Permission feature"
 ---
 

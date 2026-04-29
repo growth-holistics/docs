@@ -1,5 +1,6 @@
 ---
 title: Support hours & SLA
+sidebar_label: "Support Hours & SLA"
 description: "How to reach support, support hours & SLA"
 ---
 :::tip Need help outside of our platform?

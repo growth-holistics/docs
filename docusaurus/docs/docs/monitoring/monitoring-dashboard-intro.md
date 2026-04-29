@@ -1,5 +1,6 @@
 ---
 title: 'Introduction'
+sidebar_label: "Monitoring Dashboard"
 description: This page describes Holistics monitoring tools that can be used to track users' activities on the platform
 slug: /docs/monitoring-dashboard-intro
 ---

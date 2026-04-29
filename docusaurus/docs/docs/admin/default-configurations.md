@@ -1,5 +1,6 @@
 ---
 title: "Default configurations"
+sidebar_label: "Default Configurations"
 description: "Holistics's rows limits configurations and other default settings"
 ---
 

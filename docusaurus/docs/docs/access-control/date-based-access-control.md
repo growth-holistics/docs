@@ -1,5 +1,6 @@
 ---
 title: "Date-based access control"
+sidebar_label: "Date-Based Access Control"
 description: "How to restrict specific date ranges for different users/usergroups in Holistics"
 ---
 

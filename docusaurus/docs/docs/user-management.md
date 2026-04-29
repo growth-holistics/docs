@@ -1,5 +1,6 @@
 ---
 title: "User management"
+sidebar_label: "User Management"
 description: "With Holistics's User Management Dashboard, learn to efficiently manage user access for seamless collaboration"
 ---
 :::tip Knowledge Checkpoint

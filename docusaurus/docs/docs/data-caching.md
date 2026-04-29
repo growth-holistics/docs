@@ -1,5 +1,6 @@
 ---
 title: "Caching mechanism (cache)"
+sidebar_label: "Data Caching"
 description: "Optimize your query performance and reduce costs with Holistics' data caching feature. Learn how to manage caching settings for efficient data management and analysis."
 image: "https://cdn.holistics.io/docs/cache/cache1.png"
 ---

@@ -1,5 +1,6 @@
 ---
 title: "Administration settings"
+sidebar_label: "Workspace Settings"
 description: "A centralized hub for configuring various aspects of your account. Learn how you can personalize your Holistics experience in this document."
 ---
 

@@ -1,5 +1,6 @@
 ---
 title: "Row-level permission (as-code)"
+sidebar_label: "Row-Level Permission (As-Code)"
 description: "Define and manage row-level data access directly in your dataset code for greater flexibility and control."
 ---
 

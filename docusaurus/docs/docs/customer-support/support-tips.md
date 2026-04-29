@@ -1,5 +1,6 @@
 ---
 title: 'Support best practices'
+sidebar_label: "Support Best Practices"
 description: "Best practices to get answers fast when sending support tickets"
 ---
 

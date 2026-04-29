@@ -1,5 +1,6 @@
 ---
 title: "Job queue system and workers"
+sidebar_label: "Job Queues & Workers"
 description: "This document talks about Holistics Job Queue System: How we processes requests whenever users open a dashboard"
 ---
 

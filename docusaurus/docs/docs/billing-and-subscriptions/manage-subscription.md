@@ -1,5 +1,6 @@
 ---
 title: 'Manage your subscription'
+sidebar_label: "Manage Subscription"
 description: "This documentation provides answers to your questions related to subscription management, including instructions on cancelling or pausing your plan."
 ---
 ## Check Your Subscription Usage

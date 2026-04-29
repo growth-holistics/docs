@@ -1,5 +1,6 @@
 ---
 title: "Authentication methods"
+sidebar_label: "Authentication Methods"
 description: "Configure and manage authentication methods for your Holistics account"
 ---
 

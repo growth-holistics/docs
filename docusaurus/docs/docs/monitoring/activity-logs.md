@@ -1,5 +1,6 @@
 ---
 title: "Activity logs"
+sidebar_label: "Audit & Activity Logs"
 description: "Learn how to gain better insights into user behavior with Activity Logs Dashboard"
 slug: /docs/activity-logs
 ---

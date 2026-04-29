@@ -1,5 +1,6 @@
 ---
 title: Report running mechanism
+sidebar_label: "Report Running Mechanism"
 description: "Learn the mechanism behind running a report"
 ---
 

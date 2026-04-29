@@ -1,5 +1,6 @@
 ---
 title: GDPR statement
+sidebar_label: "GDPR Statement"
 description: "Find out about General Data Protection Regulation (GDPR) in Holistics"
 ---
 

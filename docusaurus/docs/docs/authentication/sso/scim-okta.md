@@ -1,7 +1,7 @@
 ---
 title: "Set up SCIM with Okta"
 description: "Step-by-step guide to configure SCIM provisioning between Okta and Holistics"
-sidebar_label: "SCIM with Okta"
+sidebar_label: "Set Up SCIM with Okta"
 ---
 
 These are instructions for setting up Holistics SCIM provisioning with Okta. If you use a different identity provider and need assistance with configuration, please [contact our support team](mailto:support@holistics.io).

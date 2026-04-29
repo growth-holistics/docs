@@ -1,5 +1,6 @@
 ---
 title: "Manage Users' Personal Content"
+sidebar_label: "Manage Users' Personal Content"
 description: "Learn how admins can directly access and manage content in users' personal workspaces without impersonation"
 slug: /docs/admin/manage-users-personal-content
 toc_min_heading_level: 2
