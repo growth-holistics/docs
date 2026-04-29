@@ -1234,7 +1234,15 @@ const sidebars = {
         { type: "doc", id: "docs/admin/index", label: "Admin Overview" },
         { type: "doc", id: "docs/settings", label: "Workspace Settings" },
         { type: "doc", id: "docs/admin/default-configurations" },
-        { type: "doc", id: "docs/enterprise-features" },
+        {
+          type: "category",
+          label: "Enterprise Features",
+          link: { type: "doc", id: "docs/enterprise-features/index" },
+          items: [
+            "docs/enterprise-features/disable-data-download",
+            "docs/enterprise-features/host-report-exports-on-s3",
+          ],
+        },
       ],
     },
 
