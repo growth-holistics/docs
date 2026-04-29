@@ -4837,7 +4837,6 @@ paths:
           $ref: '#/components/responses/NotFoundError'
   /data_sources/upload_dbt_manifest: {}
   /data_sources/upload_multiple_dbt_manifests:
-    x-holistics-internal: false
     post:
       operationId: DataSources_UploadMultipleDbtManifests
       summary: Upload Multiple dbt manifest.json Files
