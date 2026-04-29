@@ -18,6 +18,6 @@ Each chart has its own **Row Limit** setting (under the **Run** button) that fur
 
 ## Request a higher limit
 
-These limits aren't fixed — the **15,000-row cap on Google Sheet exports** can be raised on request. See [these instructions](/docs/delivery/google-sheets#how-can-i-export-more-than-15000-rows-on-google-sheet-export) for the request workflow.
+These limits aren't fixed. The **15,000-row cap on Google Sheet exports** can be raised on request. See [these instructions](/docs/delivery/google-sheets#how-can-i-export-more-than-15000-rows-on-google-sheet-export) for the request workflow.
 
 For other row-limit increases, contact support@holistics.io.

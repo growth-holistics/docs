@@ -1,10 +1,10 @@
 ---
 title: "Permission system"
 sidebar_label: "Permission System"
-description: "How Holistics's layered permission model works — workspaces, object-level access, and data-level controls."
+description: "How Holistics's layered permission model works across workspaces, object-level access, and data-level controls."
 ---
 
-Holistics enforces permissions in layers. When a user opens a dashboard, runs a query, or browses content, several checks run in sequence — each one deciding what the user can see and do.
+Holistics enforces permissions in layers. When a user opens a dashboard, runs a query, or browses content, several checks run in sequence, with each one deciding what the user can see and do.
 
 This page explains the model. For the specific configuration steps, follow the cross-links to each layer's dedicated doc.
 
@@ -12,10 +12,10 @@ This page explains the model. For the specific configuration steps, follow the c
 
 Permission decisions in Holistics happen in this order:
 
-1. **Authentication & role** — Is the user signed in? What [role](/docs/admin/user-roles) do they hold (Admin / Analyst / Explorer / Viewer)? Roles control what *features* a user can use.
-2. **Workspace boundary** — Which [workspace area](#workspace-types) is the content in? Personal workspaces are private to the owner, the Public workspace is shared across the org, and "Shared with me" surfaces what others have shared.
-3. **Object-level access** — Does the user have access to this specific [data source](#data-source-level-permission) or [dashboard](#dashboard-level-permission)? Admins assign these explicitly.
-4. **Data-level access** — Within an accessible dataset, which rows and columns is the user allowed to see? This is enforced by [row-level permissions](/docs/access-control/row-level-permission), [column-level permissions](/docs/access-control/column-level-permission), and [date-based access](/docs/access-control/date-based-access-control).
+1. **Authentication & role**: Is the user signed in? What [role](/docs/admin/user-roles) do they hold (Admin / Analyst / Explorer / Viewer)? Roles control what *features* a user can use.
+2. **Workspace boundary**: Which [workspace area](#workspace-types) is the content in? Personal workspaces are private to the owner, the Public workspace is shared across the org, and "Shared with me" surfaces what others have shared.
+3. **Object-level access**: Does the user have access to this specific [data source](#data-source-level-permission) or [dashboard](#dashboard-level-permission)? Admins assign these explicitly.
+4. **Data-level access**: Within an accessible dataset, which rows and columns is the user allowed to see? This is enforced by [row-level permissions](/docs/access-control/row-level-permission), [column-level permissions](/docs/access-control/column-level-permission), and [date-based access](/docs/access-control/date-based-access-control).
 
 A user must pass *every* layer that applies. A higher layer's deny short-circuits the lower ones.
 
@@ -32,7 +32,7 @@ Your company's shared workspace. [Certain accounts](/docs/admin/user-roles#role-
 Personal folders, dashboards, and reports that other users have shared with you.
 
 - **Non-admin users**: view-only access.
-- **Admins**: extra management rights — see [Manage users' personal content](/docs/admin/manage-users-personal-content#admin-permissions-on-users-personal-workspaces).
+- **Admins**: extra management rights. See [Manage users' personal content](/docs/admin/manage-users-personal-content#admin-permissions-on-users-personal-workspaces).
 
 ### Personal workspace {#personal-workspace}
 Where you keep your own folders, dashboards, and reports for experimenting. Items here are visible only to you and to [admins](/docs/admin/manage-users-personal-content), until [you share them](#dashboard-level-permission). Other users you share with can view but not modify.
@@ -45,7 +45,7 @@ Where you keep your own folders, dashboards, and reports for experimenting. Item
 
 **Data Analysts** can't view or modify the database credentials of any data source.
 
-Behind the scenes, the database user used to query the data source is the one Holistics has on file. So an analyst can only run queries against the schemas and tables allowed for that database user — Holistics enforces access by leveraging your database's own access control.
+Behind the scenes, the database user used to query the data source is the one Holistics has on file. So an analyst can only run queries against the schemas and tables allowed for that database user. Holistics enforces access by leveraging your database's own access control.
 
 ## Dashboard-level permission
 

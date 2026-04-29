@@ -1,7 +1,7 @@
 ---
 title: "Manage users"
 sidebar_label: "Manage Users"
-description: "With Holistics's User Management Dashboard, learn to efficiently manage user access for seamless collaboration"
+description: "How admins invite, edit, and remove users in the Holistics User Management Dashboard."
 ---
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
@@ -11,7 +11,7 @@ A grasp of these concepts will help you understand this documentation better:
 
 **User Management Dashboard** is used to manage the users in your Holistics tenant. This dashboard supports common user management operations such as adding new users, viewing and editing existing users’ roles/permissions, or terminating users.
 
-To access the **User Management Dashboard**, navigate to your **Team Profile Dropdown** -> <span style= {{ verticalAlign: "middle" }} class="material-icons"> people </span>   **Users** tab.
+To access the **User Management Dashboard**, navigate to your **Team Profile Dropdown** → <span style= {{ verticalAlign: "middle" }} class="material-icons"> people </span>   **Users** tab.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/manage-users/01.png" width="1546" height="872" />
 
@@ -37,10 +37,10 @@ To create an invitation for one or more new member(s), from **User Management Da
 
 1. Click *Invite User*.
 2. Fill in the **Invite User** prompt with the following information of the new member(s):
-    - **Email Addreses**: You are allowed to invite at most **50** new members by adding their emails into this field.
+    - **Email Addresses**: You are allowed to invite at most **50** new members by adding their emails into this field.
     - **Role:** If you are unsure of the differences between Holistics roles, please refer to [this document](/docs/admin/user-roles#role-permissions-matrix).
-    - **Allow API access:** Whether the new member is authorised to have API access. For more information on this feature, please refer to [this document](/docs/cli).
-    - **Allow export data:** Whether the new member is authorised to export data. For more information on this feature, please refer to [this document](/docs/admin/manage-users#security-complianceenterprise-feature-allowdisallow-exporting-data).
+    - **Allow API access:** Whether the new member is authorized to have API access. For more information on this feature, please refer to [this document](/docs/cli).
+    - **Allow export data:** Whether the new member is authorized to export data. For more information on this feature, please refer to [this document](/docs/admin/manage-users#security-complianceenterprise-feature-allowdisallow-exporting-data).
     - **Custom Message:** An optional custom welcome message with the invitation email.
 3. Click *Submit*.
 
@@ -121,7 +121,7 @@ Holistics allows you to control this action for specific users when adding new u
 ## Group management
 ### Create a new group
 To create a new group, go to <span style= {{ verticalAlign: "middle" }} class="material-icons">
-menu </span> Menu -> <span style= {{ verticalAlign: "middle" }} class="material-icons">groups</span> Groups.
+menu </span> Menu → <span style= {{ verticalAlign: "middle" }} class="material-icons">groups</span> Groups.
 
 
 

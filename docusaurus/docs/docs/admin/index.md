@@ -8,12 +8,12 @@ slug: /docs/admin
 This section covers everything administrators need to set up, secure, and operate Holistics. Most teams pick up these tasks in roughly the order below, but each part of the navigation stands on its own once you know which problem you're solving.
 
 ## What admins do in Holistics
-1. **Configure your workspace** — workspace-level settings, [row limits](/docs/admin/row-limits), [maintenance mode](/docs/admin/maintenance-mode), and your hosting region.
-2. **Manage users and permissions** — invite users, assign roles, control which data each user sees through row-level and column-level permissions. Start with the [Permission System](/docs/admin/permission-system).
-3. **Set up authentication** — password rules, 2FA, SSO via SAML, and automated user provisioning via SCIM. Start with [Authentication Methods](/docs/authentication).
-4. **Maintain security and compliance** — restrict access by IP, review audit logs, share security posture with reviewers. Start with [Data Security](/docs/security-compliance/data-security).
-5. **Operate the system** — tune performance, manage the job queue, monitor usage and health. Start with [Performance optimization](/docs/performance).
-6. **Manage billing** — subscriptions, invoices, plan changes. Start with [Billing](/docs/billing-and-subscriptions/billing).
+1. **Configure your workspace**: workspace-level settings, [row limits](/docs/admin/row-limits), [maintenance mode](/docs/admin/maintenance-mode), and your hosting region.
+2. **Manage users and permissions**: invite users, assign roles, control which data each user sees through row-level and column-level permissions. Start with the [Permission System](/docs/admin/permission-system).
+3. **Set up authentication**: password rules, 2FA, SSO via SAML, and automated user provisioning via SCIM. Start with [Authentication Methods](/docs/authentication).
+4. **Maintain security and compliance**: restrict access by IP, review audit logs, share security posture with reviewers. Start with [Data Security](/docs/security-compliance/data-security).
+5. **Operate the system**: tune performance, manage the job queue, monitor usage and health. Start with [Performance optimization](/docs/performance).
+6. **Manage billing**: subscriptions, invoices, plan changes. Start with [Billing](/docs/billing-and-subscriptions/billing).
 
 ## The Admin Settings panel
 
@@ -23,14 +23,14 @@ Most workspace-level configuration lives under **Settings** in the in-product me
 
 The panel groups settings into:
 
-- **General Settings** — organization timezone, [week start day](/docs/datetimes/week-start-day), [color palettes](/docs/charts/themes-and-colors#color-palettes), [data delivery](/docs/delivery/email-schedules) sender/failure recipients, and miscellaneous UI toggles.
-- **Cache** — [default cache duration](/docs/performance/data-caching#cache-duration) for reports and dashboards.
-- **Persistence** — [pre-aggregate persistence TTL](/docs/aggregate-awareness/persistence#cleanup-for-persisted-tables).
-- **Job Queuing** — [unused job timeout](/docs/jobs/controls#automatically-cancel-unused-jobs) and [report jobs per user limit](/docs/jobs/controls#limit-number-of-report-jobs-run-per-user).
-- **Maintenance Mode** — see [Maintenance mode](/docs/admin/maintenance-mode).
-- **Security** — [login mechanism](/docs/authentication#configure-login-methods), [support impersonation](/docs/customer-support/support-impersonation), [enforce 2FA](/docs/authentication/2fa#enforcement).
-- **Single Sign-On** — see [SAML/SSO](/docs/authentication/sso/).
-- **IP Whitelisting** — see [IP whitelisting](/docs/security-compliance/ip-whitelisting).
+- **General Settings**: organization timezone, [week start day](/docs/datetimes/week-start-day), [color palettes](/docs/charts/themes-and-colors#color-palettes), [data delivery](/docs/delivery/email-schedules) sender/failure recipients, and miscellaneous UI toggles.
+- **Cache**: [default cache duration](/docs/performance/data-caching#cache-duration) for reports and dashboards.
+- **Persistence**: [pre-aggregate persistence TTL](/docs/aggregate-awareness/persistence#cleanup-for-persisted-tables).
+- **Job Queuing**: [unused job timeout](/docs/jobs/controls#automatically-cancel-unused-jobs) and [report jobs per user limit](/docs/jobs/controls#limit-number-of-report-jobs-run-per-user).
+- **Maintenance Mode**: see [Maintenance mode](/docs/admin/maintenance-mode).
+- **Security**: [login mechanism](/docs/authentication#configure-login-methods), [support impersonation](/docs/customer-support/support-impersonation), [enforce 2FA](/docs/authentication/2fa#enforcement).
+- **Single Sign-On**: see [SAML/SSO](/docs/authentication/sso/).
+- **IP Whitelisting**: see [IP whitelisting](/docs/security-compliance/ip-whitelisting).
 
 ## Common starting points
 - **Setting up SSO?** Begin with the [SAML/SSO Overview](/docs/authentication/sso/).

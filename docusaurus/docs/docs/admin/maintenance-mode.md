@@ -4,7 +4,7 @@ sidebar_label: "Maintenance Mode"
 description: "Temporarily block non-admin members from accessing your Holistics workspace during downtime."
 ---
 
-Maintenance mode lets admins temporarily block non-admin members from accessing the Holistics workspace — useful for upgrades, data backfills, or any operation where you'd rather no one else be in the room.
+Maintenance mode lets admins temporarily block non-admin members from accessing the Holistics workspace. It's useful for upgrades, data backfills, or any operation where you'd rather no one else be in the room.
 
 You can also set up a custom message that visitors see during the downtime.
 

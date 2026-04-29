@@ -11,7 +11,7 @@ Please follow our examples below to understand more how it works:
 
 
 ## Grant access to see customer personal info only for a selected group of users
-Read this case here in [Column-level Access Control](/docs/access-control/column-level-permission.md).
+Read this case here in [Column-level Access Control](/docs/access-control/column-level-permission).
 
 <!-- ### Use-case
 
