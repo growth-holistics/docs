@@ -160,6 +160,12 @@ const config: Config = {
           position: 'left',
         },
         {
+          to: '/docs/settings',
+          label: 'Admin',
+          activeBaseRegex: '^/(docs/(authentication|access-control|admin|billing-and-subscriptions|customer-support|security-compliance|monitoring|jobs|performance|settings|user-management|user-authentication|two-factor-authentication|user-types|user-attributes|workspaces|restrict-access-by-ip|impersonation-mode|enterprise-features|account-setting|data-retention-period|data-centers|job-queues-and-workers|data-caching|investigate-and-troubleshoot-dw-issues)|guides/(performance|jobs|using-user-attributes-in-aml))',
+          position: 'left',
+        },
+        {
           to: '/api/',
           label: 'API',
           activeBasePath: 'api',
@@ -175,12 +181,6 @@ const config: Config = {
           to: '/docs/visualizations/',
           activeBaseRegex: 'docs/(charts|visualizations)',
           label: 'Visualizations',
-          position: 'left',
-        },
-        {
-          to: '/docs/settings',
-          label: 'Admin',
-          activeBaseRegex: '^/(docs/(authentication|access-control|admin|billing-and-subscriptions|customer-support|security-compliance|monitoring|jobs|performance|settings|user-management|user-authentication|two-factor-authentication|user-types|user-attributes|workspaces|restrict-access-by-ip|impersonation-mode|enterprise-features|account-setting|data-retention-period|data-centers|job-queues-and-workers|data-caching|investigate-and-troubleshoot-dw-issues)|guides/(performance|jobs|using-user-attributes-in-aml))',
           position: 'left',
         },
         { 
