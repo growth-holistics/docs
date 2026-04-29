@@ -14,7 +14,7 @@ Holistics is built differently, on two structural pieces:
 - **An expressive semantic layer** where business metrics, dimensions, and relationships are defined as composable code objects using [AQL](/as-code/aql/) and [AML](/as-code/aml/). Metrics aren't SQL strings; they're first-class objects that can be reused, combined, and reasoned about.
 - **Analytics-as-code infrastructure** that keeps it durable: every definition is version-controlled in Git, reviewable through pull requests, and promotable through environments.
 
-This is why trusted AI analytics, governed self-service, and embedded analytics actually work in practice. AI doesn't guess from raw tables; it reasons from the same governed business definitions your team uses. Self-service doesn't break on the second question, because the semantic layer is expressive enough to handle real analytical questions, not just simple slice-and-dice.
+This is why trusted AI analytics, governed self-service, and embedded analytics actually work in practice. AI doesn't guess from raw tables; it reasons from the same governed business definitions your team uses. Self-service goes beyond slice-and-dice — cohort retention, period comparisons, and ratios across grains stay inside the governed semantic layer instead of leaking into spreadsheets and one-off SQL.
 
 <img alt="How Holistics fits in your Data Stack" title="" src="https://cdn.holistics.io/docs/Intro/holistics_fit_data_stack.jpg" />
 

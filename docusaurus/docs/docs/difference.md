@@ -60,7 +60,7 @@ Every BI tool advertises these outcomes. The foundations above are why ours hold
 | Outcome | Why it actually works in Holistics |
 |---|---|
 | **Trusted AI analytics** | AI reasons from the same composable, governed definitions humans use, not raw schema |
-| **Governed self-service** | The semantic layer handles real follow-up questions, so users don't fall off a cliff on the second click |
+| **Governed self-service** | The semantic layer carries cohort, period, and ratio questions natively. Variations stay inside the layer instead of leaking into spreadsheets |
 | **Embedded analytics** | The same governed layer powers customer-facing AI and dashboards. One definition, many surfaces |
 | **Developer-friendly BI** | Inspectable compiled SQL, IDE tooling, type checking, CI/CD: engineering practices applied to BI |
 
