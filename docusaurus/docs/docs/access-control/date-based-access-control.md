@@ -1,5 +1,6 @@
 ---
-title: "Date-based Access Control"
+title: "Date-based access control"
+sidebar_label: "Date-Based Access Control"
 description: "How to restrict specific date ranges for different users/usergroups in Holistics"
 ---
 
@@ -8,7 +9,6 @@ Not all data should be viewable by all users and this is often a requirement whe
 In Holistics, instead of creating different reports based on what users can and cannot see, you can restrict the date range that end-users can query on the dashboard by configuring **[Row Level Permission](/docs/access-control/row-level-permission) (RLP)** on the dataset level.
 
 ## Use case
-
 Suppose you created a sales report for a set of products over several years. Currently, the report displays results for all dates. 
 
 Your company has 2 teams: Marketing and Support. And when you publish the report, you want to allow:
@@ -24,8 +24,7 @@ Compared with the view of the **Marketing team** on the same dashboard.
 
 <img alt="What Marketing team should see" title="" src="https://cdn.holistics.io/docs/permissions/date-based-access/Marketing.png" width="2000" height="1025" />
 
-## High-Level Mechanism
-
+## High-level mechanism
 To limit the amount of data displayed for the user responsible only for a selected team, you can apply a ***user attribute*** that restricts access to the data based on users’ characteristics. 
 
 For example, we define an attribute and assign value for a user in the **Support team** is `last 7 days` . She only sees rows where `Order Created Date` value falls within the last 7 days.
@@ -38,8 +37,7 @@ Now, whenever the user views a dashboard or explores a dataset, the permission r
 
 Let's walk through the detailed steps below.
 
-## Step 1: Create a date user attribute at the user group level
-
+## Step 1: create a date user attribute at the user group level
 Assume that we already have 2 groups of users ‘Marketing’ and ‘Support’.
 
 *First*, you need to create a new user attribute called `attr_date` with Date type
@@ -63,8 +61,7 @@ manager.attr_date = All;
 
 ***Note:*** The date range value takes either a start date and an end date `(12/09/2020 12:01 - 12/11/2020 13:01)` or a string representing time `(Last week, Last month...)`. Visit [Relative Date Syntax](/docs/datetimes/relative-dates) for more information. 
 
-## Step 2: Setting up Permission Rule in Dataset
-
+## Step 2: setting up permission rule in dataset
 Navigate to the **Dataset** you want to set up permission settings. Open **Permission Settings**. Click **Add permission** to create a new permission rule.
 
 Map `Order Created Date` from Data Model **Order Master** to User Attribute `attr_date`.

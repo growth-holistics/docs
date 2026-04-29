@@ -1,10 +1,10 @@
 ---
-title: Report Running Mechanism
+title: Report running mechanism
+sidebar_label: "Report Running Mechanism"
 description: "Learn the mechanism behind running a report"
 ---
 
 ## What happens when you open a report?
-
 When a user opens a report (a chart) in Holistics, it will typically go through these steps:
 
 1. **Pre-Query Processing:** Pre-query processing tasks like parsing the modeling layer, applying permission rules, building the query plan, etc. 
@@ -18,14 +18,13 @@ When a user opens a report (a chart) in Holistics, it will typically go through 
 <img alt="" title="" src="https://media.holistics.io/df7655c9-Diagram-1.png" width="10188" height="4208" />
 
 :::tip Note
-If the query result is [cached](/docs/data-caching#cache-duration), step 2 to 5 of this flow **would not be executed**.
+If the query result is [cached](/docs/performance/data-caching#cache-duration), step 2 to 5 of this flow **would not be executed**.
 :::
 
 
 Understanding the above process will help us pinpoint the bottlenecks and factors that cause performance problems with your reports. It is important to determine which steps are causing the problem, then troubleshoot the underlying issues.
 
 ## Can Holistics work with large volumes of data?
-
 To answer this question, let's look at this _simplified_ flow of a **single Report execution**:
 <img alt="" title="" src="https://media.holistics.io/f0f5e8c2-Diagram-2.png" width="4380" height="1929" />
 
@@ -34,7 +33,7 @@ To answer this question, let's look at this _simplified_ flow of a **single Repo
     * **Thus, Holistics can technically work with any amount of data on the Data Warehouse.**
 * In the SQL execution step:
     * **Holistics only fetches 1 million rows (at maximum) from the SQL _result_.**
-        * To learn more about this limit, please refer to the [Row Limits](/docs/admin/default-configurations#row-limits)
+        * To learn more about this limit, see [Row limits](/docs/admin/row-limits).
         * To reduce the default limit to better control report performance, go to Admin Settings -> Visualization -> Default Records Limit
     * The speed of this step depends mostly on the speed of your Data Warehouse.
 * When fetching data from Holistics Worker to the browser:

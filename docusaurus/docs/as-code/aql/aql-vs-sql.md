@@ -264,9 +264,9 @@ SQL remains the right tool for ad-hoc data exploration and data transformation. 
 
 We designed AQL to systematically address every limitation of SQL for metrics-based analytics. Where SQL falls short because it was designed for *querying tables*, AQL succeeds because it was designed for *defining and composing metrics*, built on three foundational principles:
 
-- **Intent over mechanics** — express analytics questions directly without specifying joins, GROUP BY, or query structure. Relationships are defined once; queries focus on *what* you want to know.
-- **Metrics as first-class objects** — metrics are named, reusable, composable building blocks with a single source of truth, not disposable expressions scattered across queries.
-- **Built-in analytics primitives** — common patterns like percent of total, time comparisons, and nested aggregations are single functions, not verbose SQL workarounds.
+- **Intent over mechanics**: express analytics questions directly without specifying joins, GROUP BY, or query structure. Relationships are defined once; queries focus on *what* you want to know.
+- **Metrics as first-class objects**: metrics are named, reusable, composable building blocks with a single source of truth, not disposable expressions scattered across queries.
+- **Built-in analytics primitives**: common patterns like percent of total, time comparisons, and nested aggregations are single functions, not verbose SQL workarounds.
 
 Your analysts deserve something better than copy-pasting SQL.
 

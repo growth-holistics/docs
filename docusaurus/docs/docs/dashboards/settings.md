@@ -78,7 +78,7 @@ When auto-run is disabled, the dashboard will remain blank until you manually tr
 #### Benefits of disabling auto-run
 - Give users control over when to load data, reducing the initial wait time
 - Minimize unnecessary queries to your data warehouse
-- Free up [Job Workers](/docs/job-queues-and-workers) for higher-priority tasks
+- Free up [Job Workers](/docs/jobs/queues-and-workers) for higher-priority tasks
 
 #### How to disable auto-run:
 1. Go to **Dashboard preferences** > **General**
@@ -95,7 +95,7 @@ This setting is NOT applicable for [Shareable links](/docs/delivery/shareable-li
 
 Control how long dashboard query results are stored before refreshing. Caching speeds up load times and reduces data warehouse load by reusing recent results. This is useful when your data updates infrequently or when many users access the same dashboard.
 
-Learn more: [Data caching](/docs/data-caching.md)
+Learn more: [Data caching](/docs/performance/data-caching.md)
 
 ### Timezone settings
 
@@ -104,7 +104,7 @@ Set the timezone for how dates and times display in your dashboard. This ensures
 Learn more: [Dashboard timezone](/docs/datetimes/timezones#2-dashboard-timezone)
 
 ### User access
-Control who can view and edit your dashboard. Learn more: [Dashboard-level permissions](/docs/permission-system#dashboard-level-permission)
+Control who can view and edit your dashboard. Learn more: [Dashboard-level permissions](/docs/admin/permission-system#dashboard-level-permission)
 
 ### Data schedules
 Set up automated email deliveries of your dashboard on a recurring schedule. Learn more: [Data Schedules](/docs/delivery/external)
@@ -115,6 +115,6 @@ Create public or password-protected links to share your dashboard with people ou
 Learn more: [Shareable links](/docs/delivery/shareable-links)
 
 ### Embedded analytics
-Configure settings for embedding your dashboard in external applications, websites, or internal tools. This allows you to integrate Holistics dashboards seamlessly into your product or portal while maintaining security and branding.
+Configure settings for embedding your dashboard in external applications, websites, or internal tools. This allows you to integrate Holistics dashboards into your product or portal while maintaining security and branding.
 
 Learn more: [Embedded analytics](/embedded/)

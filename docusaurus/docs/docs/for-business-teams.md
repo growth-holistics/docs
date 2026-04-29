@@ -27,7 +27,7 @@ Understand this problem, Holistics allows **Explorers** to answer their question
 
 <img alt="explore" title="explore" src="https://res.cloudinary.com/holistics/image/upload/v1587005207/filtered-dashboard_aopze0.gif" width="1366" height="768" />
 
-With a seamless Exploration feature, Holistics allows Explorers to dig deeper into charts and tables instead of just viewing it passively. You can freely filter data, change fields and measure combinations, or tweak the widget's visualization in the Exploration pane without affecting the original widgets.
+With the Exploration feature, Holistics allows Explorers to dig deeper into charts and tables instead of just viewing them passively. You can freely filter data, change fields and measure combinations, or tweak the widget's visualization in the Exploration pane without affecting the original widgets.
 
 ## Get data delivered directly to your preferred channels
 

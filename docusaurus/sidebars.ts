@@ -372,6 +372,21 @@ const sidebars = {
             },
           ],
         },
+        {
+          type: "category",
+          label: "Aggregate Awareness",
+          items: [
+            "docs/aggregate-awareness/overview",
+            "docs/aggregate-awareness/quick-start",
+            "docs/aggregate-awareness/persistence",
+            "docs/aggregate-awareness/dimension-awareness",
+            "docs/aggregate-awareness/join-awareness",
+            "docs/aggregate-awareness/time-granularity-awareness",
+            "docs/aggregate-awareness/metric-awareness",
+            "as-code/aml/use-cases/build-multiple-pre-aggregates",
+            "docs/aggregate-awareness/faqs",
+          ],
+        },
         { type: "doc", id: "docs/import-csv" },
 
         {
@@ -1168,233 +1183,6 @@ const sidebars = {
 
     {
       type: "category",
-      label: "Authentication & Access Control",
-      collapsible: false,
-      items: [
-        {
-          type: "category",
-          label: "Authentication",
-          items: [
-            "docs/user-authentication",
-            "docs/two-factor-authentication",
-            {
-              type: "category",
-              label: "SAML/SSO Authentication",
-              items: [
-                "docs/authentication/sso/index",
-                "docs/authentication/sso/okta",
-                "docs/authentication/sso/azure-active-directory",
-                "docs/authentication/sso/scim",
-                "docs/authentication/sso/scim-okta",
-              ],
-            },
-          ],
-        },
-        {
-          type: "category",
-          label: "Access Control",
-          link: {
-            type: "generated-index",
-            slug: "/docs/access-control",
-          },
-
-          items: [
-            "docs/permission-system",
-            "docs/user-types",
-            "docs/user-attributes",
-            "docs/workspaces",
-            "docs/access-control/row-level-permission",
-            "docs/access-control/row-level-permission-as-code",
-            "docs/access-control/column-level-permission",
-            "docs/access-control/date-based-access-control",
-            "docs/access-control/database-passthrough-authentication",
-            "docs/restrict-access-by-ip",
-            "guides/using-user-attributes-in-aml",
-            "docs/access-control/custom-access-request-page",
-          ],
-        },
-      ],
-    },
-
-    {
-      type: "category",
-      collapsible: false,
-      label: "Performance & Job Queues",
-      items: [
-        {
-          type: "category",
-          label: "Performance Optimization",
-          link: {
-            type: "doc",
-            id: "guides/performance/optimizations",
-          },
-          items: [
-            "guides/performance/optimizations",
-            {
-              type: "category",
-              label: "Troubleshooting",
-              link: {
-                type: "doc",
-                id: "guides/performance/troubleshooting",
-              },
-              items: [
-                "guides/performance/troubleshooting",
-                "docs/investigate-and-troubleshoot-dw-issues",
-              ],
-            },
-            "guides/optimize-holistics-reporting-performance",
-            "guides/jobs/slow-jobs-support",
-          ],
-        },
-        "docs/performance/report-running-mechanism",
-        {
-          type: "category",
-          label: "Job Queues and Workers",
-          items: [
-            {
-              type: "doc",
-              label: "Overview",
-              id: "docs/job-queues-and-workers",
-            },
-            {
-              type: "ref",
-              label: "Monitoring",
-              id: "docs/monitoring/job-monitoring",
-            },
-            {
-              type: "doc",
-              label: "Job controls",
-              id: "docs/jobs/job-controls",
-            },
-            {
-              type: "doc",
-              label: "Job de-duplication",
-              id: "docs/jobs/job-deduplication",
-            },
-          ],
-        },
-        {
-          type: "category",
-          label: "Aggregate Awareness",
-          items: [
-            "docs/aggregate-awareness/overview",
-            "docs/aggregate-awareness/quick-start",
-            "docs/aggregate-awareness/persistence",
-            "docs/aggregate-awareness/dimension-awareness",
-            "docs/aggregate-awareness/join-awareness",
-            "docs/aggregate-awareness/time-granularity-awareness",
-            "docs/aggregate-awareness/metric-awareness",
-            "as-code/aml/use-cases/build-multiple-pre-aggregates",
-            "docs/aggregate-awareness/faqs",
-          ],
-        },
-        {
-          type: "doc",
-          id: "docs/data-caching",
-          label: "Data Caching",
-        },
-        {
-          type: "doc",
-          id: "docs/performance/canal-engine",
-        },
-      ],
-    },
-
-    {
-      type: "category",
-      label: "Security & Compliance",
-      collapsible: false,
-      items: [
-        { type: "doc", id: "docs/security-compliance/data-security" },
-        { type: "doc", id: "docs/security-compliance/gdpr" },
-        { type: "doc", id: "docs/security-compliance/soc2" },
-
-        {
-          type: "category",
-          label: "Data Processing Agreement",
-          items: [
-            "docs/security-compliance/data-processing-agreement",
-            {
-              type: "doc",
-              id: "docs/security-compliance/annex-subject-matter",
-              label: "Annex 1: Subject Matter",
-            },
-            {
-              type: "doc",
-              id: "docs/security-compliance/annex-security-measures",
-              label: "Annex 2: Security Measures",
-            },
-            {
-              type: "doc",
-              id: "docs/security-compliance/annex-sub-processors",
-              label: "Annex 3: Sub-processors",
-            },
-          ],
-        },
-
-        { type: "doc", id: "docs/security-compliance/privacy-policy" },
-        { type: "doc", id: "docs/security-compliance/terms-of-service" },
-        { type: "doc", id: "docs/security-compliance/responsible-disclosure" },
-      ],
-    },
-
-    {
-      type: "category",
-      label: "Administration",
-      collapsible: false,
-      items: [
-        {
-          type: "category",
-          label: "Administration Settings",
-          items: [
-            "docs/settings",
-            "docs/user-management",
-            {
-              type: "category",
-              label: "Monitoring",
-              items: [
-                "docs/monitoring/monitoring-dashboard-intro",
-                "docs/monitoring/activity-logs",
-                "docs/monitoring/usage-monitoring",
-                "docs/monitoring/job-monitoring",
-                "docs/monitoring/performance-monitoring",
-              ],
-            },
-            "docs/impersonation-mode",
-            "docs/admin/manage-users-personal-content",
-            "docs/enterprise-features",
-            "docs/admin/default-configurations",
-            "docs/account-setting",
-          ],
-        },
-        {
-          type: "category",
-          label: "Billing & Subscriptions",
-          items: [
-            "docs/billing-and-subscriptions/subscribe-to-a-plan",
-            "docs/billing-and-subscriptions/manage-subscription",
-            "docs/billing-and-subscriptions/billing",
-            "docs/billing-and-subscriptions/proration",
-          ],
-        },
-        {
-          type: "category",
-          label: "Customer Support",
-          items: [
-            "docs/customer-support/support-sla",
-            "docs/customer-support/support-tips",
-            "docs/customer-support/support-impersonation",
-            "docs/customer-support/training-calls",
-            "docs/customer-support/share-usage-data",
-            "docs/data-retention-period",
-          ],
-        },
-        { type: "doc", id: "docs/data-centers" },
-      ],
-    },
-
-    {
-      type: "category",
       label: "Others",
       collapsible: false,
       items: [
@@ -1432,6 +1220,192 @@ const sidebars = {
             },
           ],
         },
+      ],
+    },
+  ],
+
+  admin: [
+    { type: "doc", id: "docs/admin/index", label: "Admin Overview" },
+
+    // ===== Users & Roles =====
+    {
+      type: "category",
+      label: "Users & Roles",
+      collapsible: false,
+      items: [
+        "docs/admin/permission-system",
+        "docs/admin/manage-users",
+        "docs/admin/user-roles",
+        {
+          type: "category",
+          label: "User Attributes",
+          items: [
+            { type: "doc", id: "docs/admin/user-attributes/index", label: "Overview" },
+            { type: "doc", id: "docs/admin/user-attributes/use-in-aql", label: "Use User Attributes in AQL" },
+          ],
+        },
+        { type: "doc", id: "docs/admin/impersonation", label: "Impersonation" },
+        { type: "doc", id: "docs/admin/manage-users-personal-content", label: "Manage Personal Content" },
+      ],
+    },
+
+    // ===== Data Access Control =====
+    {
+      type: "category",
+      label: "Data Access Control",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "docs/access-control/row-level-permission", label: "Row-Level Permission" },
+        { type: "doc", id: "docs/access-control/row-level-permission-as-code", label: "Row-Level Permission (As-Code)" },
+        { type: "doc", id: "docs/access-control/column-level-permission", label: "Column-Level Permission" },
+        { type: "doc", id: "docs/access-control/date-based-access-control", label: "Date-Based Access Control" },
+        "docs/access-control/database-passthrough-authentication",
+        "docs/access-control/custom-access-request-page",
+      ],
+    },
+
+    // ===== Authentication =====
+    {
+      type: "category",
+      label: "Authentication",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "docs/authentication/index", label: "Overview" },
+        { type: "doc", id: "docs/authentication/2fa", label: "Two-Factor Authentication (2FA)" },
+        {
+          type: "category",
+          label: "SAML/SSO",
+          items: [
+            { type: "doc", id: "docs/authentication/sso/index", label: "Overview" },
+            { type: "doc", id: "docs/authentication/sso/okta", label: "Okta" },
+            { type: "doc", id: "docs/authentication/sso/azure-active-directory", label: "Azure AD" },
+          ],
+        },
+        {
+          type: "category",
+          label: "SCIM Provisioning",
+          items: [
+            { type: "doc", id: "docs/authentication/sso/scim", label: "SCIM" },
+            { type: "doc", id: "docs/authentication/sso/scim-okta", label: "SCIM (Okta)" },
+          ],
+        },
+      ],
+    },
+
+    // ===== Security & Compliance =====
+    {
+      type: "category",
+      label: "Security & Compliance",
+      collapsible: false,
+      items: [
+        "docs/security-compliance/data-security",
+        { type: "doc", id: "docs/security-compliance/ip-whitelisting", label: "IP Whitelisting" },
+        {
+          type: "category",
+          label: "Compliance",
+          items: [
+            "docs/security-compliance/gdpr",
+            "docs/security-compliance/soc2",
+            "docs/security-compliance/data-centers",
+            "docs/security-compliance/data-retention",
+          ],
+        },
+        {
+          type: "category",
+          label: "Legal",
+          items: [
+            "docs/security-compliance/responsible-disclosure",
+            "docs/security-compliance/data-processing-agreement",
+            { type: "doc", id: "docs/security-compliance/annex-subject-matter", label: "Annex 1: Subject Matter" },
+            { type: "doc", id: "docs/security-compliance/annex-security-measures", label: "Annex 2: Security Measures" },
+            { type: "doc", id: "docs/security-compliance/annex-sub-processors", label: "Annex 3: Sub-processors" },
+            "docs/security-compliance/privacy-policy",
+            "docs/security-compliance/terms-of-service",
+          ],
+        },
+      ],
+    },
+
+    // ===== Performance & Jobs =====
+    {
+      type: "category",
+      label: "Performance & Jobs",
+      collapsible: false,
+      items: [
+        {
+          type: "category",
+          label: "Performance",
+          link: { type: "doc", id: "docs/performance/index" },
+          items: [
+            { type: "doc", id: "docs/performance/index", label: "Overview" },
+            { type: "doc", id: "docs/performance/report-running-mechanism", label: "Report Running Mechanism" },
+            { type: "doc", id: "docs/performance/troubleshooting", label: "Performance Troubleshooting" },
+            { type: "doc", id: "docs/performance/data-caching", label: "Data Caching" },
+            "docs/performance/canal-engine",
+          ],
+        },
+        {
+          type: "category",
+          label: "Jobs",
+          items: [
+            { type: "doc", id: "docs/jobs/queues-and-workers", label: "Job Queues & Workers" },
+            { type: "doc", id: "docs/jobs/controls", label: "Job Controls" },
+            { type: "doc", id: "docs/jobs/deduplication", label: "Job Deduplication" },
+            { type: "doc", id: "docs/jobs/report-slow-jobs", label: "Report Slow-Running Jobs" },
+          ],
+        },
+      ],
+    },
+
+    // ===== Workspace Settings =====
+    {
+      type: "category",
+      label: "Workspace Settings",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "docs/admin/row-limits" },
+        { type: "doc", id: "docs/admin/maintenance-mode" },
+      ],
+    },
+
+    // ===== Monitoring =====
+    {
+      type: "category",
+      label: "Monitoring",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "docs/monitoring/index", label: "Monitoring Dashboard" },
+        "docs/monitoring/usage-monitoring",
+        "docs/monitoring/job-monitoring",
+        "docs/monitoring/performance-monitoring",
+        { type: "doc", id: "docs/monitoring/activity-logs", label: "Audit & Activity Logs" },
+      ],
+    },
+
+    // ===== Billing =====
+    {
+      type: "category",
+      label: "Billing",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "docs/billing-and-subscriptions/subscribe-to-a-plan", label: "Subscribe to a Plan" },
+        { type: "doc", id: "docs/billing-and-subscriptions/manage-subscription", label: "Manage Subscription" },
+        { type: "doc", id: "docs/billing-and-subscriptions/billing", label: "Invoices" },
+        { type: "doc", id: "docs/billing-and-subscriptions/proration", label: "Fair Pricing Policy" },
+      ],
+    },
+
+    // ===== Customer Support =====
+    {
+      type: "category",
+      label: "Customer Support",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "docs/customer-support/support-sla", label: "Support Hours & SLA" },
+        { type: "doc", id: "docs/customer-support/support-tips", label: "Support Best Practices" },
+        { type: "doc", id: "docs/customer-support/training-calls", label: "Training Calls" },
+        { type: "doc", id: "docs/customer-support/support-impersonation", label: "Support Access" },
+        { type: "doc", id: "docs/customer-support/share-usage-data", label: "Sharing Usage Data" },
       ],
     },
   ],

@@ -1,16 +1,15 @@
 ---
-title: "Job Queue System and Workers"
+title: "Job queue system and workers"
+sidebar_label: "Job Queues & Workers"
 description: "This document talks about Holistics Job Queue System: How we processes requests whenever users open a dashboard"
 ---
 
-## What is a Worker/Concurrent Worker?
-
+## What is a worker/concurrent worker?
 A worker (or concurrent worker) is an actor that actively processes jobs pushed into the queue. It sequentially handles jobs in the queue, with an available worker picking up the next job and processing it. Upon completion, the worker releases the job and proceeds to the next one.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/job-queue-system/concurrent-intro.png" width="6832" height="2335" />
 
 ### How does it work?
-
 In Holistics, when a user opens a report, we construct an SQL query sent to the customer's data warehouse, wait for it to finish, and visualize the results.
 
 Since the analytical SQL queries take time (seconds to minutes), it is usually not a good idea to handle this using synchronous web requests. A more scalable solution is to use a *background job queue system.*
@@ -31,18 +30,15 @@ Usually actions that involve running a SQL against the customer’s data warehou
 - Email schedules triggered
 - Etc.
 
-### Why are Concurrent Workers important?
-
+### Why are concurrent workers important?
 In an extreme scenario, with 20 users accessing 100 charts simultaneously, the Holistics application, without control, would generate 2000 database queries to the customers' database, potentially causing a crash, especially for a production database.
 
 Holistics workers actively manage concurrent database queries by limiting the customer to 5 workers. This ensures that no more than 5 queries run simultaneously, with others queued up.
 
 Therefore, increasing Concurrent Workers improves the querying process for both you and your customers. As your business scales, being charged based on Concurrent Workers is more cost-effective than the number of visualizations processed.
 
-## Job Queues
-
-### Type of Job Queues
-
+## Job queues
+### Type of job queues
 _Each Holistics customer has their job queue and workers_. This ensures one customer overloading the job queue will have zero to little effect on other customers’ systems.
 
 Furthermore, depending on the nature of the job, it will be classified into different queues (or pools). For example, a **Report job** runs in a different queue than a **Data Transform job.**
@@ -50,7 +46,6 @@ Furthermore, depending on the nature of the job, it will be classified into diff
 <img src="https://cdn.holistics.io/docs/job-queue-system/multiple_queue.png" width="500" height="500"    />
 
 ### Default slots for specific job queues
-
 Below is the default list of job queues and their default worker count. This is a soft limit, which means that it can be increased by purchasing more workers.
 
 <table>
@@ -166,11 +161,10 @@ Your account’s configuration might be different from the default above. Please
 Do note that the Embedded Analytics feature utilizes a special type of worker called Embed Worker. They are separate and can be manually adjusted from the Embed Analytics Manager.
 
 :::info Tip
-To view the exact number of Job Workers in your workspace, go to [Job Queues & Workers Monitoring](/docs/job-monitoring#monitoring-job-queues--workers)
+To view the exact number of Job Workers in your workspace, go to [Job Queues & Workers Monitoring](/docs/monitoring/job-monitoring#monitoring-job-queues--workers)
 :::
 
-### Life Cycle of a Job
-
+### Life cycle of a job
 <img alt="" title="" src="https://cdn.holistics.io/docs/job-queue-system/job-statuses.png" width="1538" height="834" />
 
 :::info New Job Statuses
@@ -243,7 +237,7 @@ Note that Holistics [APIs](/api) still use the <i>old</i> Job statuses (<i>creat
     <td><b>Existed</b></td>
     <td>
       When a job have this status, it means that this job coincides with the another existing Pending/Starting/Running job.<br/>
-      (See <a href="/docs/jobs/job-deduplication">Job de-duplication</a>)
+      (See <a href="/docs/jobs/deduplication">Job de-duplication</a>)
     </td>
     <td><code>already_existed</code></td>
   </tr>
@@ -251,15 +245,12 @@ Note that Holistics [APIs](/api) still use the <i>old</i> Job statuses (<i>creat
 </table>
 
 ### Monitoring
-
 :::info
-To monitor your Holistics Jobs and Job Workers in real-time, please head to [**Job Monitoring**](/docs/job-monitoring).
+To monitor your Holistics Jobs and Job Workers in real-time, please head to [**Job Monitoring**](/docs/monitoring/job-monitoring).
 :::
 
 ## FAQs
-
 ### Can we reallocate some or all of the internal workers to be embedded workers?
-
 Our core business model revolves around **internal self-service analytics**, with embedded analytics serving as a complementary add-on. We **have not**, from a commercial perspective, **accommodated** the transfer of workers or focused on supporting embedded dashboards.
 
 You can purchase additional embedded workers for your embedded dashboards. By doing so, you'll ensure sufficient spare capacity, preventing customers from waiting for workers to be freed up when using the dashboard concurrently.

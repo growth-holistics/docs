@@ -1,13 +1,13 @@
 ---
-title: Support Hours & SLA
+title: Support hours & SLA
+sidebar_label: "Support Hours & SLA"
 description: "How to reach support, support hours & SLA"
 ---
 :::tip Need help outside of our platform?
 
 Contact us at support@holistics.io or fill out this [form](https://submit.jotform.com/201562151159045)
 :::
-## Reach our Support Team within our Platform
-
+## Reach our support team within our platform
 At Holistics, we are committed to providing support for our users. To get the assistance you need, follow these steps to access our **`Contact Support`** form within our platform.
 
 <img src="https://cdn.holistics.io/docs/support/contact-support.png" width="200" height="150"></img>
@@ -16,12 +16,10 @@ At Holistics, we are committed to providing support for our users. To get the as
 Please note that we primarily offer email support. However, in case of critical bugs that require live diagnosis by our engineers, we may initiate video calls. We will keep you informed about the support method to be used.
 :::
 
-## Status Page
-
+## Status page
 You can visit our Status Page at https://status.holistics.io for Holistics's current status.
 
-## Severity Level and Response Time
-
+## Severity level and response time
 Holistics will respond to the support email incidents and requests based on the following response times for the associated severity level.
 
 <table class="severity-level">
@@ -49,8 +47,7 @@ Holistics will respond to the support email incidents and requests based on the 
 
 Holistics may revise the priority level upward or downward and modify the order, classifications and method of responding to and/or addressing such issues, if any, at any time.
 
-## Suggested Support Information
-
+## Suggested support information
 Providing the below information in your support email will help to speed up the investigation and problem resolution. Holistics may also need to get more information from you to resolve the issue.
 
 * Report ID(s) or Definition ID(s) affected:
@@ -67,13 +64,13 @@ In product development, market and customer requests are one of our main sources
 
 This section aims to give you a general idea of how we prioritize feature requests internally.
 
-### P1 - Critical
+### P1 - critical
 Features are assigned **P1** when we estimate that it will benefit at least **30%** of our customers. Bonus points if the feature is already in our roadmap.
 
-### P2 - Normal
+### P2 - normal
 Features are assigned **P2** when about **15%** of our customers benefit from it. We will add it to our roadmap to be implemented in the near future.
 
-### P3 - Nice to have
+### P3 - nice to have
 Features are assigned **P3** when only about **5%** of our customers benefit from it. We will add it to our backlog, and will come back to it later when resources are available. -->
 
 <!-- ### Summarization of prioritization criteria

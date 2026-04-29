@@ -99,4 +99,4 @@ Note: Ensure you have [USE CATALOG](https://docs.databricks.com/en/sql/language-
 There are some common reasons:
     
 - Databricks has a feature to [terminate the database/cluster after it goes idle](https://docs.databricks.com/en/clusters/clusters-manage.html#automatic-termination). After termination, a new query may take a few **minutes** to [restart](https://docs.databricks.com/en/clusters/clusters-manage) the database before execution.html#cluster-autostart-for-jobs-and-jdbcodbc-queries) the database first before actually getting executed.
-- You can also check out **[Performance Troubleshooting](/guides/performance/troubleshooting)** documentation.
+- You can also check out **[Performance Troubleshooting](/docs/performance/troubleshooting)** documentation.

@@ -15,7 +15,7 @@ This step is essential to ensure no downtime and maintain code quality in the pr
 
 ## How PR Workflow works in Holistics
 
-The PR Workflow in Holistics seamlessly integrates with your GitHub repository to enforce code review practices. This powerful integration streamlines your development process while maintaining quality control.
+The PR Workflow in Holistics integrates with your GitHub repository to enforce code review practices.
 
 ### 1. Create PR from Holistics
 

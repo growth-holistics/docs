@@ -13,9 +13,9 @@ For the full positioning argument, see [Why Holistics](/docs/difference).
 
 Every definition in Holistics is **code, in a Git repository**:
 
-- **Models, datasets, dashboards, relationships** — written in [AML](/as-code/aml/), the typed declarative language
-- **Metrics** — written in [AQL](/as-code/aql/), composable and reusable
-- **Permissions, user attributes, environments** — also defined declaratively in code
+- **Models, datasets, dashboards, relationships**: written in [AML](/as-code/aml/), the typed declarative language
+- **Metrics**: written in [AQL](/as-code/aql/), composable and reusable
+- **Permissions, user attributes, environments**: also defined declaratively in code
 
 You can edit through the GUI or write code directly in [AML Studio](/docs/development/aml-studio). Both write to the same underlying code base. Two-way sync means data teams and analytics engineers don't have to choose one workflow over the other.
 

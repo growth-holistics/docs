@@ -15,8 +15,8 @@ AMQL (Analytics Modeling and Querying Language) is the analytics-as-code languag
 
 AMQL is two inter-connected components:
 
-- **[AML (Analytics Modeling Language)](/as-code/aml/)** — a declarative language for defining data semantic models, business metrics, datasets, dashboards, and relationships. AML is to analytics what Terraform is to infrastructure: a typed, reviewable, version-controllable description of what you want.
-- **[AQL (Analytics Query Language)](/as-code/aql/)** — a query language that operates on the semantic model defined in AML. AQL elevates **metrics to first-class composable objects**, so logic like period comparisons, cohort retention, ratios across grains, and nested aggregations stays inside the metric layer instead of leaking into SQL workarounds.
+- **[AML (Analytics Modeling Language)](/as-code/aml/)**: a declarative language for defining data semantic models, business metrics, datasets, dashboards, and relationships. AML is to analytics what Terraform is to infrastructure: a typed, reviewable, version-controllable description of what you want.
+- **[AQL (Analytics Query Language)](/as-code/aql/)**: a query language that operates on the semantic model defined in AML. AQL elevates **metrics to first-class composable objects**, so logic like period comparisons, cohort retention, ratios across grains, and nested aggregations stays inside the metric layer instead of leaking into SQL workarounds.
 
 Together, AML and AQL are why Holistics' semantic layer is **expressive enough for AI to reason from**. Instead of generating SQL against raw schema, [Holistics AI](/docs/ai) generates AQL against the governed semantic layer, using the same composable definitions humans already trust. See [Why Holistics AI is reliable](/docs/ai/architecture) for the full mechanism.
 
@@ -34,8 +34,8 @@ Check out [Metrics-centric Thinking](https://community.holistics.io/t/the-ideal-
 ## Why we built AMQL?
 
 :::tip Structural arguments
-- **[AML vs YAML](/as-code/aml-vs-yaml)** — why we didn't use YAML configs (the route taken by dbt, Cube, MetricFlow, LookML 1.0).
-- **[AQL vs SQL](/as-code/aql/aql-vs-sql)** — why SQL strings can't be a metrics layer.
+- **[AML vs YAML](/as-code/aml-vs-yaml)**: why we didn't use YAML configs (the route taken by dbt, Cube, MetricFlow, LookML 1.0).
+- **[AQL vs SQL](/as-code/aql/aql-vs-sql)**: why SQL strings can't be a metrics layer.
 :::
 
 We strongly believe in the vision of **analytics as-code as the future of BI and analytics**. However, in our opinion, there is not an adequate existing analytics-as-code language.

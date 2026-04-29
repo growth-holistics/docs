@@ -117,7 +117,7 @@ Select options to build your connection URL:
 https://mcp-<REGION>.holistics.io/<ENV>/mcp
 ```
 
-* **`<REGION>`**: Choose based on your [data center](/docs/data-centers#how-do-i-know-which-data-center-im-on): `apac`, `eu`, or `us`
+* **`<REGION>`**: Choose based on your [data center](/docs/security-compliance/data-centers#how-do-i-know-which-data-center-im-on): `apac`, `eu`, or `us`
 * **`<ENV>`**:
   * `reporting` (default): Let your AI work with **published** Holistics objects (i.e. objects on your Holistics **Reporting** tab)
   * `development`: Let your AI work with **unpublished** Holistics objects in your current AMQL project branch (i.e. objects on your Holistics **Development** tab)

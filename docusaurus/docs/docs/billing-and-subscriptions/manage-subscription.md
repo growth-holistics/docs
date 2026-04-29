@@ -1,9 +1,10 @@
 ---
-title: 'Manage your Subscription'
+title: 'Manage your subscription'
+sidebar_label: "Manage Subscription"
 description: "This documentation provides answers to your questions related to subscription management, including instructions on cancelling or pausing your plan."
 ---
-## Check Your Subscription Usage
-### Object Usage
+## Check your subscription usage
+### Object usage
 <img alt="" title="" src="https://cdn.holistics.io/docs/billing/objects-usage.png"/>
 
 1. Go to the [billing page](https://secure.holistics.io/manage/billing) and look under the **Usage Limit** panel on the right hand side of the page.
@@ -12,7 +13,7 @@ description: "This documentation provides answers to your questions related to s
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/billing.png" width="2364" height="1070" />
 
-### User Usage
+### User usage
 <img alt="" title="" src="https://cdn.holistics.io/docs/billing/user-usage.png" width="5588" height="1992" />
 
 1. Go to the [billing page](https://secure.holistics.io/manage/billing) and look under the **Usage Limit** panel on the right hand side of the page.
@@ -24,10 +25,10 @@ Both **Active** and **Pending users** are counted towards the total users in yo
 
 **Deleted or Public users** will not be counted. 
 
-Refer to **[User Statuses](/docs/user-management#understand-the-user-status)** for a detailed explanation of the differences between the user statuses in Holistics.
+Refer to **[User Statuses](/docs/admin/manage-users#understand-the-user-status)** for a detailed explanation of the differences between the user statuses in Holistics.
 
-## Upgrading or Downgrading Your Subscription
-### Adding Users or Objects to Your Subscription
+## Upgrading or downgrading your subscription
+### Adding users or objects to your subscription
 <img alt="" title="" src="https://cdn.holistics.io/docs/guides/billing-add-object.png" width="2166" height="1230" />
 You can change your add-ons (such as additional objects or users) from within Holistics. On the [billing page within Holistics](https://secure.holistics.io/manage/billing):
 
@@ -38,7 +39,7 @@ You can change your add-ons (such as additional objects or users) from within Ho
 The price shown within the Holistics billing page is what you will have to pay monthly inclusive of the base plan price, not just the new add-ons. It will be reflected correctly on the external billing portal before you make payment.
 :::
 
-## Switching Payment Frequency
+## Switching payment frequency
 <img alt="" title="" src="https://cdn.holistics.io/docs/billing/billing-page.png" width="2488" height="1456" />
 You can switch between monthly and annual subscriptions directly from the in-app billing page (for applicable plans).
 
@@ -49,7 +50,7 @@ Please keep in mind the following important points:
 
 For assistance or specific requests, contact your account manager or submit a support ticket in-app under the Subscription/Billing category.
 
-## Pause Your Subscription
+## Pause your subscription
 At Holistics, we understand that unforeseen circumstances may arise. Rather than cancelling your subscription, we recommend pausing it temporarily if you anticipate returning in the future. Pausing your subscription allows you to retain your account and data **(up to 180 days)**.
 
 To pause your subscription, follow these simple steps:
@@ -57,8 +58,7 @@ To pause your subscription, follow these simple steps:
 1. **Contact Us:** Reach out to our support team via the in-app form to initiate the subscription pause process.
 2. **Specify Duration:** Let us know how long you want to pause the subscription for and why. We will try our best to work with you and accommodate your needs.
 
-## Cancel your Subscription
-
+## Cancel your subscription
 <img alt="" title="" src="https://cdn.holistics.io/docs/billing/cancel-page.png" width="2465" height="884" />
 
 To cancel your subscription, follow these steps:

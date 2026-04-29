@@ -1,22 +1,22 @@
 ---
-title: "User Management"
-description: "With Holistics's User Management Dashboard, learn to efficiently manage user access for seamless collaboration"
+title: "Manage users"
+sidebar_label: "Manage Users"
+description: "How admins invite, edit, and remove users in the Holistics User Management Dashboard."
 ---
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
-- [User Roles](user-types)
+- [User Roles](user-roles)
 - [User Attributes](user-attributes)
 :::
 
 **User Management Dashboard** is used to manage the users in your Holistics tenant. This dashboard supports common user management operations such as adding new users, viewing and editing existing users’ roles/permissions, or terminating users.
 
-To access the **User Management Dashboard**, navigate to your **Team Profile Dropdown** -> <span style= {{ verticalAlign: "middle" }} class="material-icons"> people </span>   **Users** tab.
+To access the **User Management Dashboard**, navigate to your **Team Profile Dropdown** → <span style= {{ verticalAlign: "middle" }} class="material-icons"> people </span>   **Users** tab.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/user-management/01.png" width="1546" height="872" />
+<img alt="" title="" src="https://cdn.holistics.io/docs/manage-users/01.png" width="1546" height="872" />
 
 
-## Understand the User Status
-
+## Understand the user status
 There are 4 possible status for a user in the **User Management Dashboard**:
 
 1. **Active:** A user who has accepted the invitation to join your team.
@@ -29,24 +29,22 @@ If a user’s status is **Pending** or **Deleted**, their record in the dashboar
 The dashboard does not display a status label for **Active** users.
 
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/user-management/02.png" width="2314" height="492" />
+<img alt="" title="" src="https://cdn.holistics.io/docs/manage-users/02.png" width="2314" height="492" />
 
-## Interact with the Dashboard
-
-### Invite New Users to Your Team
-
+## Interact with the dashboard
+### Invite new users to your team
 To create an invitation for one or more new member(s), from **User Management Dashboard:**
 
 1. Click *Invite User*.
 2. Fill in the **Invite User** prompt with the following information of the new member(s):
-    - **Email Addreses**: You are allowed to invite at most **50** new members by adding their emails into this field.
-    - **Role:** If you are unsure of the differences between Holistics roles, please refer to [this document](/docs/user-types#role-permissions-matrix).
-    - **Allow API access:** Whether the new member is authorised to have API access. For more information on this feature, please refer to [this document](/docs/cli).
-    - **Allow export data:** Whether the new member is authorised to export data. For more information on this feature, please refer to [this document](/docs/user-management#security-complianceenterprise-feature-allowdisallow-exporting-data).
+    - **Email Addresses**: You are allowed to invite at most **50** new members by adding their emails into this field.
+    - **Role:** If you are unsure of the differences between Holistics roles, please refer to [this document](/docs/admin/user-roles#role-permissions-matrix).
+    - **Allow API access:** Whether the new member is authorized to have API access. For more information on this feature, please refer to [this document](/docs/cli).
+    - **Allow export data:** Whether the new member is authorized to export data. For more information on this feature, please refer to [this document](/docs/admin/manage-users#security-complianceenterprise-feature-allowdisallow-exporting-data).
     - **Custom Message:** An optional custom welcome message with the invitation email.
 3. Click *Submit*.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/user-management/invite-new-users.png" width="1163" height="734" />
+<img alt="" title="" src="https://cdn.holistics.io/docs/manage-users/invite-new-users.png" width="1163" height="734" />
 
 
 An invitation email with a link to join Holistics would be delivered to the new member. They would need to click on Accept the invitation to activate their account.
@@ -59,17 +57,17 @@ Please be aware that the invitation link **does not** have an expiration date.
 :::
 
 <figure>
-    <img src="https://cdn.holistics.io/docs/user-management/05.png" width="600" height="550" style={{ display: 'block', margin: "0 auto" }} />
+    <img src="https://cdn.holistics.io/docs/manage-users/05.png" width="600" height="550" style={{ display: 'block', margin: "0 auto" }} />
     <br/>
     <figcaption style={{ textAlign: 'center', fontSize: 16, opacity: 0.6 }}> Sample invitation email</figcaption>
 </figure>
 
 
-### Delete/ Terminate a User
+### Delete/ terminate a user
 To delete a user, from **User Management Dashboard**:
 
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/user-management/06.png" width="2274" height="366" />
+<img alt="" title="" src="https://cdn.holistics.io/docs/manage-users/06.png" width="2274" height="366" />
 
 
 1. Click *Delete*.
@@ -86,7 +84,7 @@ It is important to note that **after terminating a member:**
       - If a schedule involves Google Sheet import/ export, its jobs may fail due to authentication expiration.
 :::
 
-### Restore a User
+### Restore a user
 If you have previously deleted a user and now wish to reinstate them on the platform, you can easily restore their account instead of sending another invitation. Please note that re-sending an invitation is unnecessary, as the user’s information is still retained in your Holistics system.
 
 To restore a user, follow these steps in the **User Management** Settings:
@@ -95,8 +93,7 @@ To restore a user, follow these steps in the **User Management** Settings:
 2. Confirm your decision in the *Restore User* modal.
 <img alt="" title="" src="https://cdn.holistics.io/user-access-management/restore-users.png" width="1863" height="792" />
 
-### Allow API Access
-
+### Allow API access
 API Access allows a user to use Holistics APIs to programmatically work with Holistics.
 
 To enable API Access for a user, from **User Management Dashboard**:
@@ -107,8 +104,7 @@ To enable API Access for a user, from **User Management Dashboard**:
 1. Tick *Allow API access*.
 2. Click *Submit*.
 
-### (Security Compliance/Enterprise Feature) Allow/Disallow Exporting Data
-
+### (Security compliance/enterprise feature) allow/disallow exporting data
 By default, your explorers and viewers can export data as CSV or Excel when viewing the dashboard or exploring a dataset.
 
 Holistics allows you to control this action for specific users when adding new users or editing the current users
@@ -122,17 +118,15 @@ Holistics allows you to control this action for specific users when adding new u
 :::
 
 
-## Group Management
-
-### Create a New Group
-
+## Group management
+### Create a new group
 To create a new group, go to <span style= {{ verticalAlign: "middle" }} class="material-icons">
-menu </span> Menu -> <span style= {{ verticalAlign: "middle" }} class="material-icons">groups</span> Groups.
+menu </span> Menu → <span style= {{ verticalAlign: "middle" }} class="material-icons">groups</span> Groups.
 
 
 
 Click on <span style= {{ verticalAlign: "middle" }} class="material-icons">
 add </span> **New Group**. Enter your new group name and click **Submit**.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/user-management/07.png" width="4568" height="1552" />
+<img alt="" title="" src="https://cdn.holistics.io/docs/manage-users/07.png" width="4568" height="1552" />
 

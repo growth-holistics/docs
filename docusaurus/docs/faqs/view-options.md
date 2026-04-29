@@ -8,8 +8,8 @@ There are 4 ways you can grant read access to your reports with Holistics, each 
 - You can invite members of the organization into Holistics as viewers or explorers.
     - Viewers and Explorers are paid user positions and have view access to the reports and dashboards that are specifically shared with them without any editing access,
     - Explorers can explore the data that is shared with them and create personal private dashboards. 
-    - ✍️ Please refer to [this doc](/docs/user-types#role-permissions-matrix) for a list of the different permissions across user types.
-- Additional benefits to this approach are that you can use [user attributes and groups](/docs/user-attributes) as well as [row-level permissions](/docs/permission-system#row-level-permission) to automatically apply permissions and share dashboards at scale.
+    - ✍️ Please refer to [this doc](/docs/admin/user-roles#role-permissions-matrix) for a list of the different permissions across user types.
+- Additional benefits to this approach are that you can use [user attributes and groups](/docs/admin/user-attributes) as well as [row-level permissions](/docs/access-control/row-level-permission) to automatically apply permissions and share dashboards at scale.
 
 ## 2. [Shareable Links](/docs/delivery/shareable-links)
 - Shareable Links allow you to share dashboard access to external users with strict access control measures in place so that they only see the data specifically prepared for them.
@@ -22,7 +22,7 @@ There are 4 ways you can grant read access to your reports with Holistics, each 
 
 ## 4. [Embedded Dashboards](/embedded)
 - If you have a web application that your users can log into, you can consider embedding Holistics reports into it. It will allow your members to view dashboards and have permissions automatically applied to them based on how your engineers define their viewing rights. They will also not need paid users to log into Holistics.
-- Embedded dashboards do not cost additional objects. However, you will have to enable [embed workers](/docs/job-queues-and-workers) to allow embedded dashboards to function. These workers will handle all the operations required by your embedded dashboards and are shared across all active embedded dashboards.
+- Embedded dashboards do not cost additional objects. However, you will have to enable [embed workers](/docs/jobs/queues-and-workers) to allow embedded dashboards to function. These workers will handle all the operations required by your embedded dashboards and are shared across all active embedded dashboards.
 - You must have a minimum of 3 workers in order to use embedded dashboards. You can increase the number of embed workers as the usage scaled and you find that embed dashboard job queues are being clogged with too many simultaneous logins.
 
 For pricing, please refer to your in-app billing for more information.

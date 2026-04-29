@@ -1,5 +1,6 @@
 ---
-title: "Regular Training Calls"
+title: "Regular training calls"
+sidebar_label: "Training Calls"
 description: "Join one of our regular training calls to ask your questions and get a product walkthrough from our members"
 ---
 

@@ -348,4 +348,4 @@ Only use high-freshness values like `now` when you really need high freshness.
 Otherwise, you can choose lower-freshness values like `today`, `this hour`, `last hour`, etc.
 :::
 
-Learn more about Holistics Report Caching [here](/docs/data-caching#how-holistics-cache-data).
+Learn more about Holistics Report Caching [here](/docs/performance/data-caching#how-holistics-cache-data).

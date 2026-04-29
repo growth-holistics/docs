@@ -153,10 +153,16 @@ const config: Config = {
       items: [
         {
           to: '/docs/',
-          // Docs tab is active for /docs/, /as-code/, /tutorials/, /guides/, /best-practices/, /faqs/
-          // Excludes /docs/charts and /docs/visualizations (those highlight the Visualizations tab)
-          activeBaseRegex: '^/((docs(?!/charts|/visualizations))|as-code|tutorials|guides|best-practices|faqs)',
+          // Docs tab matches /docs/, /as-code/, /tutorials/, /guides/, /best-practices/, /faqs/
+          // Excludes /docs/charts, /docs/visualizations (Visualizations tab) and admin paths (Admin tab).
+          activeBaseRegex: '^/((docs(?!/charts|/visualizations|/authentication|/access-control|/admin|/billing-and-subscriptions|/customer-support|/security-compliance|/monitoring|/jobs|/performance))|as-code|tutorials|best-practices|faqs|guides)',
           label: 'Docs',
+          position: 'left',
+        },
+        {
+          to: '/docs/admin',
+          label: 'Admin',
+          activeBaseRegex: '^/docs/(authentication|access-control|admin|billing-and-subscriptions|customer-support|security-compliance|monitoring|jobs|performance)',
           position: 'left',
         },
         {

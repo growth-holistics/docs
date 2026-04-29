@@ -1,16 +1,14 @@
 ---
-title: "Caching Mechanism (Cache)"
+title: "Caching mechanism (cache)"
+sidebar_label: "Data Caching"
 description: "Optimize your query performance and reduce costs with Holistics' data caching feature. Learn how to manage caching settings for efficient data management and analysis."
 image: "https://cdn.holistics.io/docs/cache/cache1.png"
 ---
-## Introduction 
-
 As users access reports (widgets), Holistics stores the data that's returned by queries in a cache. That way, if user interaction with the report results in a query that's already been issued, Holistics can try to read the data from the cache. 
 
 Query caching can optimize the performance of your dashboard when avoiding running the query against the database to get fresh query results. This can also reduce cost by reducing the overall number of queries.
 
 ## How Holistics cache data
-
 Holistics works by connecting directly to your SQL database instead of storing your raw data on our own server. When you open or access a report with specific filter parameters, Holistics will send report SQL query to the database, wait for the results and visualize them to the end users.
 
 <img alt="Cache Mechanism" title="" src="https://cdn.holistics.io/docs/cache/cache1.png" width="844" height="328" />
@@ -32,8 +30,7 @@ What this means is that the data sent to the subsequent users will only be as fr
 > **Note that**: When a **filter** is applied to the dashboard, a **new query** will be generated (based on the **WHERE** clause).
 >
 
-## Cache Duration
-
+## Cache duration
 You can specify **Caching Duration** to control how long your result sets are stored in Holistics's cache server before expiring. After the specified time period, the cache will expire and is cleaned from Holistics's cache server.
 
 In reports/dashboards, you can configure Cache Duration in the Cache Settings UI, which can be accessed from the Refresh button or Report/Dashboard Preferences.
@@ -82,7 +79,6 @@ It is possible to set multiple preloading schedules in **Additional Preloads** s
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/dfe04ef-5d44147-Screen_Shot_2018-08-02_at_4.38.00_PM.png" width="662" height="279" /> -->
 
 ## Walkthrough an example
-
 Say that you have dashboard A with 8 charts (widgets) and no cached data. The cache duration is set to be 24 hours.
 
 <img alt="Cache Example" title="" src="https://cdn.holistics.io/docs/cache/example.png" width="1157" height="679" />
@@ -107,8 +103,7 @@ To summarize, the cached data is generated on-demand when the 1st user visits th
 
 Vice versa, if no one visits the dashboard, then there's no cached data for that dashboard.
 
-## Forcing reload from the database 
-
+## Forcing reload from the database
 In reports/dashboards, when clicking on the Refresh button, end-users will see the time when that query was last updated (the time when the current result was cached). Clicking on the `Refresh Now` will manually rerun the query and override the cached result with the new result.
 
 <img alt="Refresh Cache" title="" src="https://cdn.holistics.io/docs/cache/refresh_cache.png" width="806" height="186" />
@@ -131,9 +126,7 @@ If you add the time filter as a dashboard filter, make sure it is [applied](/doc
 :::
 
 ## FAQs
-
-### Is the cache invalidated when I change filter values?
-
+### Is the cache invalidated when i change filter values?
 **Question:** I notice that data caching is not very useful when you have filters in the widget/report. As soon as you change filter value query is running over and you have to wait again. What can we do here?
 
 **Answer:**
@@ -141,23 +134,20 @@ When the filter value changes, the underlying query changed thus invalidated the
 What we can suggest is that you can use our [Query Model](/docs/query-models) functionality to build pre-aggregated tables, so that the queries will only query a small aggregated result set instead of scanning the entire raw tables.
 
 ### How long is the list of filter options cached?
-
 Holistics fetches up to 100k distinct values for a [field filter](/docs/filters/field-filters#holistics-will-fetch-100k-distinct-values-of-the-filter-and-cache-them-for-8-hours) and caches that dropdown list for 8 hours. After 8 hours, the list of selectable options is refreshed the next time the filter loads. (Changing the selected filter value still triggers a new query, as described above.)
 
 ### How does caching work with relative date syntax?
 Please refer to this [doc](/docs/datetimes/relative-dates#caching-implications).
 
-### Is the cache invalidated when I explore/edit the widget? 
-
+### Is the cache invalidated when i explore/edit the widget?
 **Question:** I view Dashboard Widget A (the query gets sent to cache). After I click on Explore/Edit on Widget A, will this first run of the initial widget load be fetched from cache?
 
 **Answer**: When exploring/editing, we are applying an upper limit of 100k rows. The limit is meant to make the preview faster. But it results in different queries when in view mode (no limit) and edit/explore mode (100k).
 
 ### What happens if my source table changes everyday, but my cache duration is set to 2 days?
-
 If your dashboard is in cache duration, and your dashboard viewers **do not create modifications that cause new queries to be generated** (like changing a filter, or adding new fields into the report, etc.), Holistics will use the cached query result instead of sending a fresh query to your database. 
 
-### I have updated the Cache Duration but it isn't effective
+### I have updated the cache duration but it isn't effective
 Updating the Cache Duration only affects **future** cache entries. It does not modify or invalidate existing cache entries.
 
 You can either _wait_ until the existing cache entries expire, or _forcefully clear_ them by [refreshing individual dashboards](#forcing-reload-from-the-database) or [clearing cache of a whole data source](#clear-all-cache-of-a-database).

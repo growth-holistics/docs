@@ -1,18 +1,18 @@
 ---
-title: "Job Monitoring"
+title: "Job monitoring"
+sidebar_label: "Job Monitoring"
 description: "Job Monitoring Dashboard records in realtime every job executed against your resources, timestamp of dates and times, status and the user who triggered the jobs."
-slug: /docs/job-monitoring
 ---
 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
-- [Job Queues and Workers](/docs/job-queues-and-workers)
+- [Job Queues and Workers](/docs/jobs/queues-and-workers)
 :::
 
-## Required Permissions
+## Required permissions
 :::info Notes
 This page is accessible by **Admins** and **Analysts** only.  
-Learn more about user roles [here](/docs/user-types).
+Learn more about user roles [here](/docs/admin/user-roles).
 :::
 
 * **Admins** can monitor **all jobs** within the Holistics workspace.
@@ -26,7 +26,6 @@ Learn more about user roles [here](/docs/user-types).
     * Analysts **cannot** view [Job Performance Analytics](#job-performance-analytics).
 
 ## How to access
-
 To access Job Monitoring, go to <span style= {{ verticalAlign: "middle" }} class="material-icons">
 menu </span> Menu -> <span style= {{ verticalAlign: "middle" }} class="material-icons">monitor</span> Jobs Monitoring.
 
@@ -37,7 +36,7 @@ Or you can use the direct link corresponding to your workspace's domain. Here ar
 * US: https://us.holistics.io/manage/jobs
 * EU: https://eu.holistics.io/manage/jobs
 
-## Monitoring Jobs
+## Monitoring jobs
 The **Jobs** tab displays in realtime every job executed in your Holistics workspace.
 It includes helpful details such as:
 - **Source** of the job
@@ -60,7 +59,7 @@ The built-in filter allows you to narrow down jobs that fit your pre-defined set
     <h4>Job Status Filter</h4>
   </summary>
 
-This filter will help you to find jobs by their statuses. To learn more about all job status available in Holistics, please refer to [Job Queue Management](/docs/job-queues-and-workers#life-cycle-of-a-job).
+This filter will help you to find jobs by their statuses. To learn more about all job status available in Holistics, please refer to [Job Queue Management](/docs/jobs/queues-and-workers#life-cycle-of-a-job).
 
 We also offer **two additional filters** for common job status:
 - **All unfinished statuses**: which include **Starting**, **Pending**, **Running**.
@@ -78,7 +77,7 @@ This filter is useful to discover all jobs that have been fired by a particular 
 <img alt="" title="" src="https://cdn.holistics.io/docs/job-monitoring/source-type.png" width="1600" height="1323" />
 </details>
 
-## Monitoring Job Queues & Workers
+## Monitoring job queues & workers
 :::info Required Permissions
 Available to **Admins** only.
 :::
@@ -91,7 +90,7 @@ In the **Job Queues & Workers** tab, you will find a listing of your Job Workers
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/jobs/job-workers-monitoring.png" width="973" height="746" />
 
-## Job Performance Analytics
+## Job performance analytics
 :::info Available in Open Beta
 Please check out our [announcement](https://community.holistics.io/t/closed-beta-job-performance-analytics-dashboard/1793).
 :::
@@ -103,7 +102,6 @@ Currently available to **Admins** only.
 <img alt="" title="" src="https://cdn.holistics.io/docs/jobs/job-performance-analytics-1.png" width="1902" height="1293" />
 <img alt="" title="" src="https://cdn.holistics.io/docs/jobs/job-performance-analytics-2.png" width="1894" height="1293" />
 
-## Data Retention Period
-
-Please refer to our [Data Retention Policy](/docs/data-retention-period) for more information.
+## Data retention period
+Please refer to our [Data Retention Policy](/docs/security-compliance/data-retention) for more information.
 

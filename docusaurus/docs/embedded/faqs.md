@@ -56,7 +56,7 @@ To resolve this issue, Holistics provides you with an [API to shorten your embed
 
 ### Step 1: Obtain a Shortened Token
 
-Submit a POST request to the appropriate URL for [your region's domain](/docs/data-centers#how-do-i-know-which-data-center-im-on): 
+Submit a POST request to the appropriate URL for [your region's domain](/docs/security-compliance/data-centers#how-do-i-know-which-data-center-im-on): 
 
 ```
 POST https://secure.holistics.io/api/v2/embed/<%= embed_code %>/shorten_token

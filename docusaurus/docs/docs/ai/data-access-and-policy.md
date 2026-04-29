@@ -11,7 +11,7 @@ Holistics AI is designed with data security in mind. This page explains what dat
 
 To generate accurate, context-aware responses, Holistics AI may use three types of data:
 
-- **Metadata** — Information about the Holistics objects you're working with: titles, labels, descriptions, text blocks, data types, model relationships, formulas, chart settings, AQL code, and git commit messages.
+- **Metadata**: Information about the Holistics objects you're working with: titles, labels, descriptions, text blocks, data types, model relationships, formulas, chart settings, AQL code, and git commit messages.
 - **Sample data** *(optional)* — A small sample of values from the source database columns you're working with. Enables AI to understand data structure and patterns for more accurate results.
 - **Result data** *(optional)* — The output data from charts you're working with, in CSV or image format. Enables AI to provide summaries, insights, and analysis.
 
@@ -59,7 +59,7 @@ If you use [your own AI provider](/docs/ai/bring-your-own-llm), you are responsi
 
 ### How queries are executed
 
-All queries are executed by Holistics on behalf of the requesting user. This means your existing [permission controls](/docs/access-control) — user roles, row-level permissions, and column-level permissions — apply exactly as they would in normal Holistics usage.
+All queries are executed by Holistics on behalf of the requesting user. This means your existing [permission controls](/docs/admin/permission-system) — user roles, row-level permissions, and column-level permissions — apply exactly as they would in normal Holistics usage.
 
 The AI provider:
 - Does not have direct access to your database

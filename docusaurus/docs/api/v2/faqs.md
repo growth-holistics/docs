@@ -46,7 +46,7 @@ Check the URL when you log into Holistics:
 | `eu.holistics.io` | Europe (EU) | `https://eu.holistics.io/api/v2` |
 | `us.holistics.io` | United States (US) | `https://us.holistics.io/api/v2` |
 
-See [Data Centers](/docs/data-centers#how-do-i-know-which-data-center-im-on) for more details.
+See [Data Centers](/docs/security-compliance/data-centers#how-do-i-know-which-data-center-im-on) for more details.
 
 ## How do I get my API key?
 

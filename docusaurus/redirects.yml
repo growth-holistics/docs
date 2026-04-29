@@ -957,10 +957,10 @@ redirects:
     dst: /docs/job-queues-and-workers
   # 2024-02-26
   - src: /docs/job-queue-optimization#automatically-cancel-unused-jobs
-    dst: /docs/jobs/job-controls#automatically-cancel-unused-jobs
+    dst: /docs/jobs/controls#automatically-cancel-unused-jobs
   # 2024-05-21
   - src: /docs/job-queue-optimization
-    dst: /guides/performance/optimizations
+    dst: /docs/performance
 
   # 2022-06-03
   - src: /guides/schedule-reports-and-dashboards
@@ -1488,7 +1488,7 @@ redirects:
   # Dev 17, 2024: Redirect 2FA enforcement to the new link
   # 2024-12-17
   - src: /docs/two-factor-authentication-enforcement
-    dst: /docs/two-factor-authentication#enforcement
+    dst: /docs/authentication/2fa#enforcement
 
 
   # Jan 09, 2025: Canvas docs. Redirect old 'in-modeling' doc to 'in-development' doc
@@ -1991,3 +1991,97 @@ redirects:
   # 2026-04-28: dev-workflow promoted to Quickstart in Get Started section
   - src: /docs/development/dev-workflow
     dst: /docs/quickstart
+
+  # 2026-04-29: enterprise-features doc removed; content folded into export-data with enterprise callout
+  - src: /docs/enterprise-features
+    dst: /docs/delivery/export-data
+
+  # 2026-04-29: settings doc removed; trivial toggles dropped, substantive bits moved into canonical homes; UI tour now in Admin Overview
+  - src: /docs/settings
+    dst: /docs/admin
+
+  # 2026-04-29: default-configurations doc removed; row limits split out as own page; slack expiration folded into slack-schedules; modeling-preview/job-queue-workers content dropped
+  - src: /docs/admin/default-configurations
+    dst: /docs/admin/row-limits
+
+  # 2026-04-29: workspaces doc folded into permission-system as a Workspace types section; FAQs dropped
+  - src: /docs/workspaces
+    dst: /docs/permission-system#workspace-types
+
+  # 2026-04-29: user-authentication renamed to authentication/index (now the section root); 2FA moved into /docs/authentication/2fa
+  - src: /docs/user-authentication
+    dst: /docs/authentication
+  - src: /docs/two-factor-authentication
+    dst: /docs/authentication/2fa
+  - src: /docs/authentication/two-factor-authentication
+    dst: /docs/authentication/2fa
+
+  # 2026-04-29: user-types renamed to user-roles, then folded into /docs/admin/
+  - src: /docs/user-types
+    dst: /docs/admin/user-roles
+
+  # 2026-04-29: user-management renamed to manage-users, then folded into /docs/admin/
+  - src: /docs/user-management
+    dst: /docs/admin/manage-users
+
+  # 2026-04-29: top-level admin docs folded into /docs/admin/, /docs/security-compliance/, /docs/jobs/, /docs/performance/ to simplify the navbar activeBaseRegex
+  - src: /docs/manage-users
+    dst: /docs/admin/manage-users
+  - src: /docs/user-roles
+    dst: /docs/admin/user-roles
+  - src: /docs/user-attributes
+    dst: /docs/admin/user-attributes
+  - src: /guides/using-user-attributes-in-aml
+    dst: /docs/admin/user-attributes/use-in-aql
+  - src: /docs/impersonation-mode
+    dst: /docs/admin/impersonation
+  - src: /docs/log-in-as-another-user
+    dst: /docs/admin/impersonation
+  - src: /docs/restrict-access-by-ip
+    dst: /docs/security-compliance/ip-whitelisting
+  - src: /docs/data-centers
+    dst: /docs/security-compliance/data-centers
+  - src: /docs/data-retention-period
+    dst: /docs/security-compliance/data-retention
+  - src: /docs/job-queues-and-workers
+    dst: /docs/jobs/queues-and-workers
+  - src: /docs/data-caching
+    dst: /docs/performance/data-caching
+  - src: /docs/investigate-and-troubleshoot-dw-issues
+    dst: /docs/performance/troubleshoot-data-warehouse
+  - src: /guides/optimize-holistics-reporting-performance
+    dst: /docs/performance/optimize-reporting
+
+  # 2026-04-29: monitoring docs slug overrides removed; URLs now match file paths under /docs/monitoring/. Index doc renamed to /docs/monitoring (was /docs/monitoring-dashboard-intro)
+  - src: /docs/job-monitoring
+    dst: /docs/monitoring/job-monitoring
+  - src: /docs/usage-monitoring
+    dst: /docs/monitoring/usage-monitoring
+  - src: /docs/performance-monitoring
+    dst: /docs/monitoring/performance-monitoring
+  - src: /docs/monitoring-dashboard-intro
+    dst: /docs/monitoring
+
+  # 2026-04-29: permission-system folded under /docs/admin/, restructured with layered permission model
+  - src: /docs/permission-system
+    dst: /docs/admin/permission-system
+
+  # 2026-04-29: performance & jobs URLs consolidated under /docs/, internal renames for clarity
+  - src: /guides/performance/optimizations
+    dst: /docs/performance
+  - src: /guides/performance/troubleshooting
+    dst: /docs/performance/troubleshooting
+  - src: /guides/performance/optimize-reporting-performance
+    dst: /docs/performance/optimize-reporting
+  - src: /guides/jobs/slow-jobs-support
+    dst: /docs/jobs/report-slow-jobs
+  - src: /docs/jobs/job-controls
+    dst: /docs/jobs/controls
+  - src: /docs/jobs/job-deduplication
+    dst: /docs/jobs/deduplication
+
+  # 2026-04-29: Performance section content reorg — overview rewritten with concept + common levers; troubleshoot-data-warehouse merged into troubleshooting; optimize-reporting absorbed into the overview.
+  - src: /docs/performance/troubleshoot-data-warehouse
+    dst: /docs/performance/troubleshooting
+  - src: /docs/performance/optimize-reporting
+    dst: /docs/performance

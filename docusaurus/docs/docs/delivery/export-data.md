@@ -24,7 +24,7 @@ Deliver dashboards to colleagues or clients through various channels, either **o
 <VideoPlayer src="https://cdn.holistics.io/docs/data-delivery/export-email.mp4" />
 
 :::info Note
-You can schedule an export only if you have a default role of **Admin** or **Analyst**. For more information about default roles, see [Permission System](/docs/permission-system).
+You can schedule an export only if you have a default role of **Admin** or **Analyst**. For more information about default roles, see [Permission System](/docs/admin/permission-system).
 :::
 
 ### Data Freshness
@@ -36,8 +36,15 @@ For enhanced data security, you can restrict users from downloading data. This f
 
 Contact us at [support@holistics.io](mailto:support@holistics.io) to learn more.
 
+### Host Exports on Your Own Amazon S3
+By default, Holistics generates exported files (Excel/CSV) on our own AWS S3 storage, encrypts them, and removes them automatically after 24 hours. With this Enterprise feature, exported files are stored in **your own S3 bucket** instead — useful when your organization requires that all exported data remain in infrastructure you control.
+
+:::info Enterprise feature
+Available on the **Enterprise** plan. Ask your account admin to submit a support ticket in-app to enable.
+:::
+
 ### Row Limits on Export Operations
-Check out [Row Limits](/docs/admin/default-configurations#row-limits) to know the maximum number of rows you can export.
+See [Row limits](/docs/admin/row-limits) for the maximum number of rows you can view or export.
 
 
 ## Share Dashboard Access
@@ -46,7 +53,7 @@ Beyond exporting data, you can share dashboards directly with users via:
 ### User Access
 Grant specific users or groups access to view or edit dashboards within Holistics. This allows them to directly interact with live data without the need to export.
 
-Learn more: [Dashboard-level Permissions](/docs/permission-system#dashboard-level-permission)
+Learn more: [Dashboard-level Permissions](/docs/admin/permission-system#dashboard-level-permission)
 
 ### Shareable Links
 Generate links that allow recipients to view dashboards without logging into Holistics.
@@ -59,7 +66,7 @@ Embed dashboards into public-facing websites or applications for external audien
 Learn more: [Public Embedding](/docs/delivery/public-embedding)
 
 ### Embedded Analytics
-Integrate Holistics dashboards seamlessly into your own applications for a white-labeled experience.
+Integrate Holistics dashboards into your own applications for a white-labeled experience.
 
 Learn more: [Embedded Analytics](/embedded)
 
@@ -139,7 +146,7 @@ In addition to downloading dashboards locally, you can deliver them to colleague
 <VideoPlayer src="https://cdn.holistics.io/docs/data-delivery/export-email.mp4" />
 
 :::info Note
-You can schedule an export only if you have a default role of **Admin** or **Analyst**. For more information about default roles, see [Permission System](/docs/permission-system).
+You can schedule an export only if you have a default role of **Admin** or **Analyst**. For more information about default roles, see [Permission System](/docs/admin/permission-system).
 :::
 
 ## Disable Data Download

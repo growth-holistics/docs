@@ -937,7 +937,7 @@ metric revenue_2y_cagr {
 }
 ```
 
-These comparison metrics work seamlessly with other dimensions:
+These comparison metrics work with other dimensions:
 
 ```aml
 // YoY comparison by merchant

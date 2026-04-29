@@ -18,24 +18,24 @@ These foundations are why trusted AI analytics, governed self-service, and embed
 
 **Understand Holistics**:
 
-- **[Why Holistics](/docs/difference)** — what problem we solve and how we solve it differently
-- **[How Holistics works](/docs/how-holistics-works)** — the architecture and end-to-end workflow
-- **[Key Concepts](/docs/key-concepts)** — terminology and core abstractions
-- **[Product Philosophy](/docs/philosophy)** — the principles behind our product decisions
+- **[Why Holistics](/docs/difference)**: what problem we solve and how we solve it differently
+- **[How Holistics works](/docs/how-holistics-works)**: the architecture and end-to-end workflow
+- **[Key Concepts](/docs/key-concepts)**: terminology and core abstractions
+- **[Product Philosophy](/docs/philosophy)**: the principles behind our product decisions
 
 **Try it hands-on**:
 
-- **[Walkthrough tutorial](/tutorials/getting-started)** — build a dataset and dashboard step-by-step
-- **[Sample demo environment](https://demo4.holistics.io/demo)** — a live, sample workspace you can poke around in
-- **[Playground](https://playground.holistics.io/play)** — write AQL and AML in your browser
+- **[Walkthrough tutorial](/tutorials/getting-started)**: build a dataset and dashboard step-by-step
+- **[Sample demo environment](https://demo4.holistics.io/demo)**: a live, sample workspace you can poke around in
+- **[Playground](https://playground.holistics.io/play)**: write AQL and AML in your browser
 
 If you have a specific evaluation in mind: [Holistics AI](/docs/ai) (AI on the governed semantic layer), [Open Semantic Layer](/docs/open-semantic-layer) (query metrics programmatically), [Embedded Analytics](/embedded/) (dashboards and AI in your product), or [Coming from Looker](/docs/from-others/looker).
 
 ## Stay in the loop
 
-- **[Release notes](/release-notes/)** — what shipped recently
-- **[Roadmap](/roadmap)** — what's coming next
-- **[Community forum](https://community.holistics.io)** — questions, feature requests, tips and tricks
+- **[Release notes](/release-notes/)**: what shipped recently
+- **[Roadmap](/roadmap)**: what's coming next
+- **[Community forum](https://community.holistics.io)**: questions, feature requests, tips and tricks
 
 ## Older versions of Holistics
 

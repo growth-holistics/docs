@@ -12,7 +12,7 @@ title: Jobs API
 ## What is Job?
 
 Every time a user starts executing something in Holistics, a Job is created. It is then picked up and executed by
-Holistics background workers. Learn more about our [jobs queue mechanism](/docs/job-queues-and-workers) here.
+Holistics background workers. Learn more about our [jobs queue mechanism](/docs/jobs/queues-and-workers) here.
  
 
 ## Get Job info

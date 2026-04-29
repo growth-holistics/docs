@@ -77,9 +77,9 @@ Every BI tool advertises these outcomes. The foundations above are why ours hold
 
 ## Where to go from here
 
-- **[How Holistics works](/docs/how-holistics-works)** — the end-to-end architecture and workflow
-- **[Holistics AI](/docs/ai)** — how the AI is structurally different, and what it's good at
-- **[AQL Overview](/as-code/aql/)** — the language behind the expressive semantic layer
-- **[Analytics-as-Code](/docs/analytics-as-code/)** — how the foundation stays durable
+- **[How Holistics works](/docs/how-holistics-works)**: the end-to-end architecture and workflow
+- **[Holistics AI](/docs/ai)**: how the AI is structurally different, and what it's good at
+- **[AQL Overview](/as-code/aql/)**: the language behind the expressive semantic layer
+- **[Analytics-as-Code](/docs/analytics-as-code/)**: how the foundation stays durable
 - **[AML vs YAML](/as-code/aml-vs-yaml)** and **[AQL vs SQL](/as-code/aql/aql-vs-sql)** — why we built our own languages
-- **[Coming from Looker?](/docs/from-others/looker)** — the structural comparison and migration guide
+- **[Coming from Looker?](/docs/from-others/looker)**: the structural comparison and migration guide

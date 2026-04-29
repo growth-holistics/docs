@@ -1,5 +1,6 @@
 ---
-title: "SSO Integration with Okta"
+title: "SSO integration with Okta"
+sidebar_label: "SSO Integration with Okta"
 description: "Learn how to integrate Okta with Holistics to simplify user authentication and management"
 ---
 
@@ -10,21 +11,18 @@ You can always follow steps on Okta's website here:
 [Overview | Okta Developer](https://developer.okta.com/docs/guides/saml-application-setup/overview/)
 
 ## Create a new application integration
-
 <img alt="create-new-app" title="" src="https://cdn.holistics.io/v3/SSO/1-create-new-app.png" width="1294" height="838" />
 
 - **Platform**: select `Web` from the dropdown.
 - **Sign on method**: select `SAML 2.0`.
 
 ## Create SAML integration
-
 <img alt="general-settings" title="" src="https://cdn.holistics.io/v3/SSO/2-general-settings.png" width="738" height="633" />
 
 - **App name**: `Holistics`
 - **You can download Holistics logo via [this link](https://cdn.holistics.io/v3/SSO/holistics-logo.png)**
 
-## SAML Settings
-
+## SAML settings
 <img alt="saml-settings" title="" src="https://cdn.holistics.io/v3/SSO/3-saml-settings.png" width="745" height="996" />
 
 - **Single sign on URL:** found inside `Assertion consumer service URL`.
@@ -40,13 +38,11 @@ You can always follow steps on Okta's website here:
     - last_name → user.lastName
 
 ## Assign users to Holistics
-
 In Okta's `Assignments` tab, you can now assign users to Holistics. At this moment we don't `Automatically Create Accounts on Sign-in` so you need to assign your users manually.
 
 <img alt="assignment" title="" src="https://cdn.holistics.io/v3/SSO/5-assignment.png" width="931" height="675" />
 
-## SAML Configuration for Holistics
-
+## SAML configuration for Holistics
 - Navigate to `General Settings`, and select the `Single Sign On` tab. You should see this:
 
     <img alt="holistics-config" title="" src="https://cdn.holistics.io/v3/SSO/6-holistics-config.png" width="898" height="717" />

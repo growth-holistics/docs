@@ -1,10 +1,10 @@
 ---
-title: "Data Centers"
+title: "Data centers"
+sidebar_label: "Data Centers"
 description: "Manage your data centers with Holistics. Learn how to setup, configure, and migrate your data sources"
 ---
 
-## Holistics’ Data Centers
-
+## Holistics’ data centers
 Holistics currently offers three data centers. All of them are hosted with reputable data center providers:
 
 - Our Asia-Pacific servers (APAC) are located in Singapore
@@ -12,8 +12,7 @@ Holistics currently offers three data centers. All of them are hosted with reput
 - Our US servers (US) are located in San Francisco
 
 
-## Whitelist Holistics’ Data Center IP Addresses
-
+## Whitelist Holistics’ data center IP addresses
 If you're using [Direct Connection](/docs/connect/connect-direct) method, you might need to whitelist Holistics' IP addresses to connect properly.
 
 Here are the IP addresses to whitelist depending on your data center:
@@ -36,8 +35,7 @@ Alternatively, find them in your **Data Source Connection Form.**
 
 If you are not sure how to whitelist an IP address, check out our guide [here](/docs/connect/ip-whitelisting).
 
-## How do I know which data center I'm on?
-
+## How do i know which data center i'm on?
 Your data center corresponds to your Holistics subdomain:
 
 - Asia-Pacific (APAC): `https://secure.holistics.io`
@@ -50,8 +48,7 @@ help_outline</span> icon to find information about your data center.
 <img src="https://cdn.holistics.io/check-center-1.png"  width="610" height="696"   style={{ display: 'block', margin: "0 auto" }} />
 
 
-## How do I choose a data center for my account?
-
+## How do i choose a data center for my account?
 Upon registration at https://www.holistics.io/request-trial/, select your desired data center in the registration form.
 
 <img src="https://cdn.holistics.io/docs/data-center-2.png" width="610" height="236"   style={{ display: 'block', margin: "0 auto" }} />
@@ -60,16 +57,14 @@ Upon registration at https://www.holistics.io/request-trial/, select your desire
 
 If you wish to migrate your account, please read the following sections.
 
-## How do I log in to a different data center?
-
+## How do i log in to a different data center?
 When logging into Holistics, it is important to choose the correct data center.
 
 
 <img src="https://cdn.holistics.io/docs/login.png" width="400" height="455"   style={{ display: 'block', margin: "0 auto" }} />
 
 
-## Migrating to another Region
-
+## Migrating to another region
 :::info Important!
 
 Please note that we **do not** support:
@@ -78,26 +73,23 @@ Please note that we **do not** support:
 :::
 
 ### What you need to know about the migration
-
 If you already operate on one data center and need to move to another, please request your migration via our **Migration Request form** [here](https://www.jotform.com/form/220589454934466).
 - The migration process typically takes around **6 hours - 12 hours**.
-- During the migration, we will turn on [Maintenance Mode](settings#maintenance-mode) for your team. This means that your team, apart from users with **Admin** role, **cannot access** Holistics' features.
+- During the migration, we will turn on [Maintenance Mode](/docs/admin/maintenance-mode) for your team. This means that your team, apart from users with **Admin** role, **cannot access** Holistics' features.
   - In addition, all automated schedules (emails, Slack etc) will be paused (non-executing) during this period.
 - **Your passwords will possibly be altered.**
   - **For User Passwords:** Try logging in using your old passwords first. If you are unable to login, first check if you are on the correct region. If you are still unable to log in, generate new passwords by clicking on *Forgot your password*.
-  - **For Shareable Link Passwords:** Try logging in using your old passwords first. If the old passwords are invalid, you will need to configure them manually again. Please refer to [this document](delivery/shareable-links#protect-shareable-links-with-password) for more information on how to set up passwords for your shareable links.
+  - **For Shareable Link Passwords:** Try logging in using your old passwords first. If the old passwords are invalid, you will need to configure them manually again. Please refer to [this document](/docs/delivery/shareable-links#protect-shareable-links-with-password) for more information on how to set up passwords for your shareable links.
  - **For Shareable Link and Embedded Dashboard URLs:** After the migration to the new data centre, shareable links and embedded dashboards will also be hosted on the new domain. Old links will become invalid after your old Holistics account is deprecated. Please replace the links within 4 weeks to prevent disruption.
     - Example: `https://secure.holistics.io/dashboards/XYZ` will become `https://us.holistics.io/dashboards/XYZ` after migration to the US Data Center or `https://eu.holistics.io/dashboards/XYZ` after migration to the EU Data Center.
 
 Please take note that **your existing Holistics account will be safe**. We don’t foresee any risk that your existing models, datasets, and reports will be modified or removed. Therefore, if any unexpected scenario arises, **we can always retry the migration**.
 
 ### What you need to prepare for the migration
-
-If you are using [Direct Connection](connect/connect-direct) method to connect to Holistics, [IP Whitelisting](connect/ip-whitelisting) for our EU (or US) application server is needed **before we start the migration**.
+If you are using [Direct Connection](/docs/connect/connect-direct) method to connect to Holistics, [IP Whitelisting](/docs/connect/ip-whitelisting) for our EU (or US) application server is needed **before we start the migration**.
 
 ### What you need to do after the migration
-
-If you are connecting to Holistics by [Reverse Tunnel](connect/connect-tunnel) method, after Holistics **has completed the migration**, you will need to follow these steps to set up a new tunnel connection in your new tenant:
+If you are connecting to Holistics by [Reverse Tunnel](/docs/connect/connect-tunnel) method, after Holistics **has completed the migration**, you will need to follow these steps to set up a new tunnel connection in your new tenant:
 - **Step 1: Log in to your new US/ EU tenant**
   - US login link: [https://us.holistics.io](https://us.holistics.io/)
   - EU login link: [https://eu.holistics.io](https://eu.holistics.io/) <br/>
@@ -111,7 +103,7 @@ If you cannot log in to Holistics, you may need to click *Forgot your password?*
     <img src="https://cdn.holistics.io/docs/guides/data-center/step1.png" width="346" height="654" style={{ display: 'block', margin: "0 auto" }} />
     - Choose **+ New Data Source** > Create a new Data Source using Reverse Tunnel. Fill in your data source information.
 
-    Refer to [Tunnel Connection](connect/connect-tunnel) document for more information on how to setup a tunnel connection.
+    Refer to [Tunnel Connection](/docs/connect/connect-tunnel) document for more information on how to setup a tunnel connection.
     <img src="https://cdn.holistics.io/docs/guides/data-center/step2.png" width="400" height="429" style={{ display: 'block', margin: "0 auto" }} />
 
     - Repeat for all of your APAC data sources.
@@ -129,14 +121,12 @@ After you have confirmed that new connections have been successfully created, we
 
 When the swapping is complete, you can delete your old connections and the migration is finished.
 
-### Old Tenant's Retention Period
-
+### Old tenant's retention period
 After the migration, all users will retain access to their old Holistics workspace for **4 weeks**. This is a precautionary measure to help your team confirm the migration is done correctly.
 
 After 4 weeks, the old workspace will be deprecated automatically.
 
 ### Best practices for a successful migration
-
 **✅ Read the migration doc carefully and prepare the necessary resources needed for the migration.**
 
 It is advisable to consider the pros and cons of the migration scrupulously. Please do not hesitate to reach out to Holistics agents if you need more professional consultation before coming to a decision.
@@ -157,9 +147,7 @@ In the case that a migration needs to be rerun, you will risk losing all newly c
 For more information, please contact us at support@holistics.io, and we will assist you on a case-by-case basis.
 
 ## FAQs
-
 ### Does migrating to another data center help with my report performance?
-
 There are many factors that affect report performance such as query complexity, the size of processing data, the network latency to Holistics data centers, etc. As such, **migrating to a data center in close proximity to your data warehouse would certainly decrease the response time, but we would not be able to predict how significantly it would improve your performance**.
 
 For example, let's say:
@@ -169,7 +157,7 @@ For example, let's say:
 
 -> Migrating to the EU data center would reduce the total loading time from 12 seconds to 11 seconds, which is an 8.3% improvement. However, if your query takes 100 seconds, the migration would only give a 0.83% improvement.
 
-Therefore, we advise that if you have performance problems, start by [diagnosing the biggest contributors to slow loading time](/guides/performance/troubleshooting). **Migration decisions for reporting performance purposes should only be made after you have confirmed that network latency is the main cause of slow reports**.
+Therefore, we advise that if you have performance problems, start by [diagnosing the biggest contributors to slow loading time](/docs/performance/troubleshooting). **Migration decisions for reporting performance purposes should only be made after you have confirmed that network latency is the main cause of slow reports**.
 
 
 

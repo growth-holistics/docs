@@ -1,10 +1,10 @@
 ---
-title: "Authentication Methods"
+title: "Authentication methods"
+sidebar_label: "Authentication Methods"
 description: "Configure and manage authentication methods for your Holistics account"
 ---
 
 ## Introduction
-
 As an administrator, you can configure multiple sign-in methods for your users. Holistics supports:
 - [Password-based Authentication](#password-based-authentication)
 - [Google Sign-In](#google-sign-in)
@@ -12,10 +12,8 @@ As an administrator, you can configure multiple sign-in methods for your users. 
 
 You can enable or disable these methods based on your organization's security requirements.
 
-## Login Methods
-
-### Password-based Authentication
-
+## Login methods
+### Password-based authentication
 This method allows your users to authenticate using an email-password pair. When enabled, users will see the **Sign in with Email** option on the Sign In page.
 
 <img src="https://cdn.holistics.io/docs/data-security/01.png" width="400" height="420"   style={{ display: 'block', margin: "0 auto" }} />
@@ -30,24 +28,21 @@ This method allows your users to authenticate using an email-password pair. When
 - Cannot contain company name or email address
 - Must not be too weak
 
-### Google Sign-In
-
+### Google sign-in
 You can enable Google Sign-In to allow your users to authenticate using their Google accounts. When enabled, users will see the **Sign In with Google** option, which opens a pop-up for Google credentials.
 
 <img src="https://cdn.holistics.io/docs/data-security/02.png" width="400" height="500"   style={{ display: 'block', margin: "0 auto" }} />
 
 <br/>
 
-### Single Sign On (SSO)
-
+### Single sign on (SSO)
 :::info Note
 This feature is only available in [**Enterprise** plan](https://www.holistics.io/pricing/).
 :::
 
 You can implement SSO to provide a secure, streamlined authentication process for your organization. For detailed configuration steps, visit [SSO Authentication](/docs/authentication/sso).
 
-## Configure Login Methods
-
+## Configure login methods
 You can control which authentication methods are available to your users:
 
 1. Navigate to <span style= {{ verticalAlign: "middle" }} class="material-icons">
@@ -56,14 +51,12 @@ settings </span> **Settings** > **General Settings** > **Security** > **Login Me
 
 <img alt="Single Sign On" title="" src="https://cdn.holistics.io/docs/data-security/03.png" width="5488" height="2364" />
 
-## Two-Factor Authentication (2FA)
-
+## Two-factor authentication (2FA)
 You can enable 2FA for password-based authentication. For SSO and Google authentication, 2FA settings are managed through their respective identity providers.
 
-For more details, see [Two-factor Authentication](/docs/two-factor-authentication).
+For more details, see [Two-factor Authentication](/docs/authentication/2fa).
 
 ## FAQs
-
 ### Can users have multiple active sessions?
 A: Yes, users can maintain multiple active sessions simultaneously without restrictions.
 
