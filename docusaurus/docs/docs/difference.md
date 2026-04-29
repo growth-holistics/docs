@@ -30,7 +30,7 @@ Holistics raises the semantic ceiling with a uniquely expressive semantic layer,
 
 ### The differentiator: an expressive semantic layer
 
-The semantic layer is built on two purpose-built languages: AML for modeling and AQL for querying. Both are typed, IDE-supported, and designed because YAML configs and SQL strings can't carry real analytics logic.
+The semantic layer itself is written in **AML** — a typed modeling language with first-class abstractions, not YAML configs. Layered on top, **AQL** is a composable query language for metrics. The two operate at different levels of the stack: AML makes the semantic layer programmable; AQL makes the query/metric layer composable. Both are typed and IDE-supported, both designed because YAML configs and SQL strings can't carry real analytics logic.
 
 **AML, typed modeling language.** Most BI tools that call themselves "analytics-as-code" use YAML. YAML is schemaless, ambiguous (`enabled: yes` parses as a boolean in Python and a string in Node), and offers no abstractions, so reuse degrades into Jinja templating that breaks at runtime. [AML (Analytics Modeling Language)](/as-code/aml/) is a typed language purpose-built for analytics. Models, dimensions, measures, datasets, and relationships are first-class language constructs, not generic key-value structures. Modules, extends, partials, constants, and functions keep analytics code DRY at scale. The full IDE experience (autocomplete, inline docs, go-to-definition, instant compile-time errors) comes with the language. See [AML vs YAML](/as-code/aml-vs-yaml) for the structural argument.
 
