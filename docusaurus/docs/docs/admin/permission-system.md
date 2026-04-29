@@ -61,7 +61,7 @@ To publish a dashboard to all users in your org, add the **All users** tag inste
 
 ## Data-level permissions
 
-For controlling *which rows and columns* each user sees within a dataset, see the [Data Access Control](/docs/access-control) section:
+For controlling *which rows and columns* each user sees within a dataset, see the **Data Access Control** section:
 
 - [Row-level permission](/docs/access-control/row-level-permission)
 - [Row-level permission as code](/docs/access-control/row-level-permission-as-code)

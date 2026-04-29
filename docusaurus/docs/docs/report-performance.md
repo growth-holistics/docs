@@ -34,7 +34,7 @@ To troubleshoot, go to your [Jobs Monitoring](/docs/monitoring/job-monitoring) d
 
 :::
 
-See [Life Cycle of a Job](job-queues-and-workers#life-cycle-of-a-job) for more info about Job statuses.
+See [Life Cycle of a Job](/docs/jobs/queues-and-workers#life-cycle-of-a-job) for more info about Job statuses.
 
 
 ### Query taking a long time to run on your database
@@ -54,7 +54,7 @@ Based on our experience, this step usually **takes the most time** in the report
 
 **How can I troubleshoot this issue?**
 
-Head over to [Investigate and troubleshoot data warehouse issues](investigate-and-troubleshoot-dw-issues) for detailed instructions on how to deal with this issue.
+Head over to [Investigate and troubleshoot data warehouse issues](/docs/performance/troubleshoot-data-warehouse) for detailed instructions on how to deal with this issue.
 
 <!-- - Check the executed query of the report, run them through profiling tools (“EXPLAIN” or “ANALYZE” query) to see the complexity breakdown.
 - Check if underlying data tables contain a lot of records.

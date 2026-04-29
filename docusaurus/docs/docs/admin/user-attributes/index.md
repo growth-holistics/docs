@@ -71,7 +71,7 @@ Holistics allows admins to add and manage custom attributes of other users for m
 :::
 
 ## Manage user attributes
-To view and manage User Attributes of a User, visit the [User Management](manage-users) page, and then select **Attributes** in the actions panel of a user you want to view. The **Edit User Attribute values** modal will appear, and you can view, add, or edit the values of each User Attribute.
+To view and manage User Attributes of a User, visit the [User Management](/docs/admin/manage-users) page, and then select **Attributes** in the actions panel of a user you want to view. The **Edit User Attribute values** modal will appear, and you can view, add, or edit the values of each User Attribute.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/fb2aef5-view-manage-attributes.gif" width="1918" height="985" />
 
