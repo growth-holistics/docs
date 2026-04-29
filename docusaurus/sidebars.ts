@@ -1281,7 +1281,7 @@ const sidebars = {
       label: "Authentication",
       collapsible: false,
       items: [
-        "docs/user-authentication",
+        { type: "doc", id: "docs/user-authentication", label: "Overview" },
         "docs/two-factor-authentication",
         {
           type: "category",
