@@ -1,5 +1,5 @@
 ---
-title: "Row-level Permission"
+title: "Row-level permission"
 description: "Grant row-level data access to users based on user's attributes data"
 ---
 <!-- _This feature is currently in Beta. Please share your feedback and suggestions to us._ -->

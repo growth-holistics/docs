@@ -1,5 +1,5 @@
 ---
-title: Privacy Policy
+title: Privacy policy
 description: "At Holistics, we take your privacy seriously. Read our Privacy Policy to learn about our commitment to safeguarding your information"
 ---
 

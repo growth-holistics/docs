@@ -1,5 +1,5 @@
 ---
-title: 'Support Best Practices'
+title: 'Support best practices'
 description: "Best practices to get answers fast when sending support tickets"
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "Job Monitoring"
+title: "Job monitoring"
 description: "Job Monitoring Dashboard records in realtime every job executed against your resources, timestamp of dates and times, status and the user who triggered the jobs."
 slug: /docs/job-monitoring
 ---

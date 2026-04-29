@@ -1,5 +1,5 @@
 ---
-title: "Data Security"
+title: "Data security"
 description: "Information about Holistics' security: data centers; data storage mechanism; GPDR compliance; etc."
 ---
 

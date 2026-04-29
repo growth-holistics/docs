@@ -1,5 +1,5 @@
 ---
-title: "Enterprise Features"
+title: "Enterprise features"
 id: enterprise-features
 description: "Learn more about our Enterprise Features"
 ---

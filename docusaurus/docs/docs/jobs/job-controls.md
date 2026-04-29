@@ -1,5 +1,5 @@
 ---
-title: "Job Controls"
+title: "Job controls"
 ---
 
 import TOCInline from '@theme/TOCInline';

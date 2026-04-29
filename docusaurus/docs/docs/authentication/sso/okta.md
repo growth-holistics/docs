@@ -1,5 +1,5 @@
 ---
-title: "SSO Integration with Okta"
+title: "SSO integration with Okta"
 description: "Learn how to integrate Okta with Holistics to simplify user authentication and management"
 ---
 

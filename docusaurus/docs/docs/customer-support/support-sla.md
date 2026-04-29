@@ -1,5 +1,5 @@
 ---
-title: Support Hours & SLA
+title: Support hours & SLA
 description: "How to reach support, support hours & SLA"
 ---
 :::tip Need help outside of our platform?

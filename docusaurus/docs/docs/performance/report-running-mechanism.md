@@ -1,5 +1,5 @@
 ---
-title: Report Running Mechanism
+title: Report running mechanism
 description: "Learn the mechanism behind running a report"
 ---
 

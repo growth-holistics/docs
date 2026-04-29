@@ -1,5 +1,5 @@
 ---
-title: "SSO Integration with Azure Active Directory"
+title: "SSO integration with Azure Active Directory"
 ---
 
 These are instructions for setting up Holistics SAML SSO with Azure. If you use a different identity provider and need assistance with configuration, please [contact our support team](mailto:support@holistics.io).

@@ -1,5 +1,5 @@
 ---
-title: "Authentication Methods"
+title: "Authentication methods"
 description: "Configure and manage authentication methods for your Holistics account"
 ---
 

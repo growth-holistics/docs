@@ -1,5 +1,5 @@
 ---
-title: "Database Passthrough Authentication for Databricks"
+title: "Database passthrough authentication for Databricks"
 sidebar_label: "Database Passthrough Authentication"
 description: "Leverage your data warehouse security policies by authenticating users with their individual database credentials"
 ---

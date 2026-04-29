@@ -1,5 +1,5 @@
 ---
-title: 'Performance Troubleshooting'
+title: 'Performance troubleshooting'
 ---
 
 :::tip Central Doc

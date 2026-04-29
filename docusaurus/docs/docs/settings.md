@@ -1,5 +1,5 @@
 ---
-title: "Administration Settings"
+title: "Administration settings"
 description: "A centralized hub for configuring various aspects of your account. Learn how you can personalize your Holistics experience in this document."
 ---
 

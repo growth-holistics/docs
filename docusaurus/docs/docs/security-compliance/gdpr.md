@@ -1,5 +1,5 @@
 ---
-title: GDPR Statement
+title: GDPR statement
 description: "Find out about General Data Protection Regulation (GDPR) in Holistics"
 ---
 

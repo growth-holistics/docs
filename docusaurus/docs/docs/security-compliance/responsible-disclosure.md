@@ -1,5 +1,5 @@
 ---
-title: "Responsible Disclosure"
+title: "Responsible disclosure"
 description: "Policy around working with skilled security researchers on finding Holistics vulnerabilities."
 ---
 

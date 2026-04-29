@@ -1,5 +1,5 @@
 ---
-title: 'Data Retention Period'
+title: 'Data retention period'
 description: "On this page, you can find information about the types of data that Holistics stores and how long it retains them."
 ---
 

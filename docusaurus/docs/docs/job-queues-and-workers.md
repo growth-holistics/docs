@@ -1,5 +1,5 @@
 ---
-title: "Job Queue System and Workers"
+title: "Job queue system and workers"
 description: "This document talks about Holistics Job Queue System: How we processes requests whenever users open a dashboard"
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "Support Impersonation"
+title: "Support impersonation"
 description: This documentation describes the Support Impersonation mode in Holistics.
 ---
 

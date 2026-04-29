@@ -1,5 +1,5 @@
 ---
-title: "Row-level Permission (As-code)"
+title: "Row-level permission (as-code)"
 description: "Define and manage row-level data access directly in your dataset code for greater flexibility and control."
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 'Annex 1: Subject Matter and Details of Data Processing'
+title: 'Annex 1: Subject matter and details of data processing'
 description: "Learn more about subject matter and data processing here."
 ---
 

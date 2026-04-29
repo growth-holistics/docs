@@ -1,5 +1,5 @@
 ---
-title: "SAML/SSO Authentication"
+title: "SAML/SSO authentication"
 description: "Holistics's SSO Configuration feature, including SAML support, offers simple and secure way to manage user authentication"
 slug: /docs/authentication/sso/
 ---

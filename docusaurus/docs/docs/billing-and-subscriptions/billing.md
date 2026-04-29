@@ -1,5 +1,5 @@
 ---
-title: 'Billing and Invoicing'
+title: 'Billing and invoicing'
 description: "This guide contains instructions for billing operations for Holistics customers"
 ---
 

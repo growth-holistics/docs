@@ -1,5 +1,5 @@
 ---
-title: "User Roles"
+title: "User roles"
 description: "Learn about the different user types in Holistics and how they can help you streamline your workflow"
 ---
 

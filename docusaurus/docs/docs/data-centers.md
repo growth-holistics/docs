@@ -1,5 +1,5 @@
 ---
-title: "Data Centers"
+title: "Data centers"
 description: "Manage your data centers with Holistics. Learn how to setup, configure, and migrate your data sources"
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: 'Annex 3: List of Holistics Sub-Processors'
+title: 'Annex 3: List of Holistics sub-processors'
 description: "Learn more about Holistics Sub-Processors here"
 ---
 

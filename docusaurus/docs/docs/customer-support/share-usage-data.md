@@ -1,5 +1,5 @@
 ---
-title: "Data Usage Requests"
+title: "Data usage requests"
 description: "Gain insights into data usage with Holistics' support information sharing request guidelines"
 ---
 

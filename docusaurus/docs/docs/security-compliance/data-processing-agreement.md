@@ -1,5 +1,5 @@
 ---
-title: 'Data Processing Agreement (DPA)'
+title: 'Data processing agreement (DPA)'
 description: "Learn more about Data Processing Agreement in Holistics here"
 ---
 

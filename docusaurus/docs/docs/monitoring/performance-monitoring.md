@@ -1,5 +1,5 @@
 ---
-title: "Performance Monitoring"
+title: "Performance monitoring"
 description: "Have an overview of your dashboards' performance, and identify points for optimization."
 slug: /docs/performance-monitoring
 ---

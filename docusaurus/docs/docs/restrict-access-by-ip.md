@@ -1,5 +1,5 @@
 ---
-title: Restricted Access by IP Addresses (IP Whitelisting)
+title: Restricted access by IP addresses (IP whitelisting)
 ---
 
 :::caution Important

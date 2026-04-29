@@ -1,5 +1,5 @@
 ---
-title: Using User Attributes in AQL
+title: Using user attributes in AQL
 
 ---
 

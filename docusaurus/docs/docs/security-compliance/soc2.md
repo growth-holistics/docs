@@ -1,5 +1,5 @@
 ---
-title: SOC2 Compliance
+title: SOC2 compliance
 description: More information about Holistics's SOC2 compliance.
 ---
 

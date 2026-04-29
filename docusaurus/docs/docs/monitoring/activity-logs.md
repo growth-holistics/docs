@@ -1,5 +1,5 @@
 ---
-title: "Activity Logs"
+title: "Activity logs"
 description: "Learn how to gain better insights into user behavior with Activity Logs Dashboard"
 slug: /docs/activity-logs
 ---

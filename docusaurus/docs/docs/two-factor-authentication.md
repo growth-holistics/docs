@@ -1,5 +1,5 @@
 ---
-title: "Two-factor Authentication (2FA)"
+title: "Two-factor authentication (2FA)"
 description: "Two-factor authentication (2FA) adds an extra layer of security to your Holistics account."
 image: "https://cdn.holistics.io/product/settings-2fa-background-20241210-468.png"
 ---

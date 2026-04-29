@@ -1,5 +1,5 @@
 ---
-title: "Log In As Another User"
+title: "Log in as another user"
 description: "Learn how to log in as another user to test permission controls and access private resources with our comprehensive guide."
 slug: /docs/log-in-as-another-user
 ---

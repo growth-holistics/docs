@@ -1,5 +1,5 @@
 ---
-title: 'Proration of Subscription Fees'
+title: 'Proration of subscription fees'
 description: "This explains how Holistics' Fair Pricing Policy works"
 ---
 ## Holistics Fair Pricing Policy

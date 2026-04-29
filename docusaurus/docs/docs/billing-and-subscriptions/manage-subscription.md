@@ -1,5 +1,5 @@
 ---
-title: 'Manage your Subscription'
+title: 'Manage your subscription'
 description: "This documentation provides answers to your questions related to subscription management, including instructions on cancelling or pausing your plan."
 ---
 ## Check Your Subscription Usage

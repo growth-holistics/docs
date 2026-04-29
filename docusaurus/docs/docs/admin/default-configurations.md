@@ -1,5 +1,5 @@
 ---
-title: "Default Configurations"
+title: "Default configurations"
 description: "Holistics's rows limits configurations and other default settings"
 ---
 

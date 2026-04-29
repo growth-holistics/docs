@@ -1,5 +1,5 @@
 ---
-title: 'Annex 2: Security Measures'
+title: 'Annex 2: Security measures'
 description: "Learn more about Data Processing Agreement - Security Measures in Holistics here"
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "Custom Access Request Page"
+title: "Custom access request page"
 sidebar_label: "Custom Access Request Page"
 description: "Let users request access to restricted dashboards through customized forms and workflows"
 ---
