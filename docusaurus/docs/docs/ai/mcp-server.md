@@ -141,10 +141,13 @@ Either:
 [Claude.ai](https://claude.ai) connects to MCP servers via OAuth (requires Pro or higher plan).
 
 1. Click **Customize** in the left sidebar (or go to [claude.ai/settings/connectors](https://claude.ai/settings/connectors))
-2. Select **Connectors**
-3. Click the **+** button, then select **Add custom connector**
-4. Enter your `<MCP_SERVER_ADDRESS>` and click **Add**
-5. Follow the OAuth flow to authenticate with your Holistics account
+2. Click **Add custom connector**
+
+    <img src="https://media.holistics.io/ca083329-pasted-image-1777449755830.png" alt="pasted-image-1777449755830.png" />
+4. Enter name and your `<MCP_SERVER_ADDRESS>`, then click **Add**
+
+    <img src="https://media.holistics.io/3ce1e47f-pasted-image-1777449701807.png" alt="pasted-image-1777449701807.png" width="810" height="767" style={{width: 400}} />
+5. Click **Connect** and follow the OAuth flow to authenticate with your Holistics account
 
 To use it in a chat, click the **tools icon** (to the left of the message field) and enable your connector under **Connectors**.
 
