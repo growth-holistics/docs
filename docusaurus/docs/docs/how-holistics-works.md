@@ -7,7 +7,7 @@ If you want the design argument behind this architecture, read [Why Holistics](/
 
 ## Architecture in one paragraph
 
-Holistics is a **thin client on top of your SQL data warehouse**. We don't store or process your raw data — your warehouse does. What Holistics adds is an [**expressive semantic layer**](/as-code/aql/) where business logic lives as composable code objects, kept durable by an [**analytics-as-code infrastructure**](/docs/analytics-as-code/) where every definition is version-controlled, reviewable, and promotable. Everything else (dashboards, AI, embedding, self-service) runs on top.
+Holistics is a **thin client on top of your SQL data warehouse**. We don't store or process your raw data; your warehouse does. What Holistics adds is an [**expressive semantic layer**](/as-code/aql/) where business logic lives as composable code objects, kept durable by an [**analytics-as-code infrastructure**](/docs/analytics-as-code/) where every definition is version-controlled, reviewable, and promotable. Everything else (dashboards, AI, embedding, self-service) runs on top.
 
 ![Holistics semantic layer flow: warehouse → data models → dataset → charts and dashboards](https://media.holistics.io/2fe4ecff-modeling-how-it-works.png)
 
