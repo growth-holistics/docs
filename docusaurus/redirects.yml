@@ -2003,3 +2003,7 @@ redirects:
   # 2026-04-29: default-configurations doc removed; row limits split out as own page; slack expiration folded into slack-schedules; modeling-preview/job-queue-workers content dropped
   - src: /docs/admin/default-configurations
     dst: /docs/admin/row-limits
+
+  # 2026-04-29: workspaces doc folded into permission-system as a Workspace types section; FAQs dropped
+  - src: /docs/workspaces
+    dst: /docs/permission-system#workspace-types

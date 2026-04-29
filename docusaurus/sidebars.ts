@@ -1247,7 +1247,6 @@ const sidebars = {
       items: [
         "docs/permission-system",
         "docs/user-management",
-        { type: "doc", id: "docs/workspaces", label: "Workspaces" },
         "docs/user-types",
         "docs/user-attributes",
         "guides/using-user-attributes-in-aml",

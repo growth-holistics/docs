@@ -7,6 +7,23 @@ description: "Holistics's Permission System allows you to easily manage permissi
 
 In Holistics, you can enforce permission control at several levels.
 
+## Workspace types {#workspace-types}
+Holistics organizes content into three workspace areas, each with its own visibility rules:
+
+<img alt="Holistics workspaces view showing Public, Shared With Me, and Personal workspaces" title="" src="https://media.holistics.io/83cd4ff1-workspaces.png" />
+
+### Public workspace {#public-workspace}
+Your company's shared workspace. [Certain accounts](/docs/user-types#role-permissions-matrix) within your tenant/organization have access.
+
+### Shared with me {#shared-with-me}
+Personal folders, dashboards, and reports that other users have shared with you.
+
+- **Non-admin users**: view-only access.
+- **Admins**: extra management rights — see [Manage users' personal content](/docs/admin/manage-users-personal-content#admin-permissions-on-users-personal-workspaces).
+
+### Personal workspace {#personal-workspace}
+Where you keep your own folders, dashboards, and reports for experimenting. Items here are visible only to you and to [admins](/docs/admin/manage-users-personal-content), until [you share them](/docs/permission-system#dashboard-level-permission). Other users you share with can view but not modify.
+
 ## Data source-level permission
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/cba9e20-69c0b32-perm-share-with.png" width="956" height="280" />
 

@@ -171,8 +171,8 @@ Insights are useful when they reach the people who need them. Holistics gives yo
 
 When you modify models or datasets, downstream dashboards and reports may be affected:
 
-- **Dashboards in [Public workspace](/docs/workspaces#public-workspace)**: You'll need to fix errors before publishing. This ensures shared content remains functional for all users.
-- **Dashboards in [Personal workspace](/docs/workspaces#personal-workspace-old-private-workspace)**: You can still publish, but you'll receive a notification about which personal dashboards are broken.
+- **Dashboards in [Public workspace](/docs/permission-system#public-workspace)**: You'll need to fix errors before publishing. This ensures shared content remains functional for all users.
+- **Dashboards in [Personal workspace](/docs/permission-system#personal-workspace)**: You can still publish, but you'll receive a notification about which personal dashboards are broken.
 
 <img alt="Notification showing a list of broken personal dashboards after publishing changes." src="https://media.holistics.io/54f412fa-broken-personal-dashboard-1.png"/>
 
@@ -181,7 +181,7 @@ The broken dashboard in Personal workspace will look like this in Reporting:
 <img alt="Example of a broken dashboard in the Personal workspace, showing an error message." src="https://media.holistics.io/4c88c689-broken-personal-dashboard-2.png"/>
 
 :::info
-[Personal Canvas dashboards](/docs/workspaces#personal-workspace-old-private-workspace) can only be viewed and edited in **Reporting**, not in **Development**. If you need to fix a broken personal dashboard, contact [support@holistics.io](mailto:support@holistics.io).
+[Personal Canvas dashboards](/docs/permission-system#personal-workspace) can only be viewed and edited in **Reporting**, not in **Development**. If you need to fix a broken personal dashboard, contact [support@holistics.io](mailto:support@holistics.io).
 
 We're considering adding support for personal Canvas dashboards in Development in the future.
 :::

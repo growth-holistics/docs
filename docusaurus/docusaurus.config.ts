@@ -155,14 +155,14 @@ const config: Config = {
           to: '/docs/',
           // Docs tab matches /docs/, /as-code/, /tutorials/, /guides/, /best-practices/, /faqs/
           // Excludes /docs/charts, /docs/visualizations (Visualizations tab) and admin paths (Admin tab).
-          activeBaseRegex: '^/((docs(?!/charts|/visualizations|/authentication|/access-control|/admin|/billing-and-subscriptions|/customer-support|/security-compliance|/monitoring|/jobs|/performance|/user-management|/user-authentication|/two-factor-authentication|/user-types|/user-attributes|/workspaces|/restrict-access-by-ip|/impersonation-mode|/account-setting|/data-retention-period|/data-centers|/job-queues-and-workers|/data-caching|/investigate-and-troubleshoot-dw-issues))|as-code|tutorials|best-practices|faqs|guides(?!/performance|/jobs|/using-user-attributes-in-aml))',
+          activeBaseRegex: '^/((docs(?!/charts|/visualizations|/authentication|/access-control|/admin|/billing-and-subscriptions|/customer-support|/security-compliance|/monitoring|/jobs|/performance|/user-management|/user-authentication|/two-factor-authentication|/user-types|/user-attributes|/restrict-access-by-ip|/impersonation-mode|/account-setting|/data-retention-period|/data-centers|/job-queues-and-workers|/data-caching|/investigate-and-troubleshoot-dw-issues))|as-code|tutorials|best-practices|faqs|guides(?!/performance|/jobs|/using-user-attributes-in-aml))',
           label: 'Docs',
           position: 'left',
         },
         {
           to: '/docs/admin',
           label: 'Admin',
-          activeBaseRegex: '^/(docs/(authentication|access-control|admin|billing-and-subscriptions|customer-support|security-compliance|monitoring|jobs|performance|user-management|user-authentication|two-factor-authentication|user-types|user-attributes|workspaces|restrict-access-by-ip|impersonation-mode|account-setting|data-retention-period|data-centers|job-queues-and-workers|data-caching|investigate-and-troubleshoot-dw-issues)|guides/(performance|jobs|using-user-attributes-in-aml))',
+          activeBaseRegex: '^/(docs/(authentication|access-control|admin|billing-and-subscriptions|customer-support|security-compliance|monitoring|jobs|performance|user-management|user-authentication|two-factor-authentication|user-types|user-attributes|restrict-access-by-ip|impersonation-mode|account-setting|data-retention-period|data-centers|job-queues-and-workers|data-caching|investigate-and-troubleshoot-dw-issues)|guides/(performance|jobs|using-user-attributes-in-aml))',
           position: 'left',
         },
         {
