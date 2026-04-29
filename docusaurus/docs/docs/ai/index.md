@@ -60,4 +60,4 @@ Connect Holistics AI to your own tools using the [MCP Server](/docs/ai/mcp-serve
 
 ## Roadmap
 
-See what's coming next in our [roadmap](/docs/ai/roadmap).
+See what's coming next in our [roadmap](/roadmap).

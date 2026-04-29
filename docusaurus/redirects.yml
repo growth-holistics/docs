@@ -1937,7 +1937,7 @@ redirects:
   - src: /docs/ai/run-ai-queries
     dst: /docs/ai/run-ai-functions
   - src: /docs/ai/feature-roadmap
-    dst: /docs/ai/roadmap
+    dst: /docs/ai
 
   # Apr 2026: AI docs restructure - remove unused pages
   # 2026-04-05
@@ -2085,3 +2085,7 @@ redirects:
     dst: /docs/performance/troubleshooting
   - src: /docs/performance/optimize-reporting
     dst: /docs/performance
+
+  # 2026-04-29: AI roadmap page removed; superseded by global /roadmap board
+  - src: /docs/ai/roadmap
+    dst: /docs/ai

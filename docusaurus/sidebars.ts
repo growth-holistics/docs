@@ -503,7 +503,6 @@ const sidebars = {
             "docs/ai/run-ai-functions",
           ],
         },
-        "docs/ai/roadmap",
       ],
     },
 

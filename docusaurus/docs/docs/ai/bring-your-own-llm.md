@@ -18,6 +18,7 @@ For reference, check out Holistics' [data controls for default AI providers](/do
 - OpenAI
 - Anthropic
 - Gemini
+- OpenAI-compatible endpoints (e.g. OpenRouter, LiteLLM)
 
 ## Model classes
 
@@ -35,6 +36,7 @@ You can mix models from different providers — for example, Claude Sonnet 4.6 f
 - [OpenAI API keys page](https://platform.openai.com/api-keys)
 - [Claude API keys page](https://platform.claude.com/settings/keys)
 - [Gemini API key guide](https://ai.google.dev/gemini-api/docs/api-key)
+- OpenAI-compatible endpoints: refer to your proxy's documentation
 
 **If you're using an OpenAI key:** enable the **Write** permission on **Model capabilities**.
 
@@ -43,5 +45,8 @@ You can mix models from different providers — for example, Claude Sonnet 4.6 f
 ### Configure your AI providers and models
 
 In Holistics, go to **Organization settings > AI settings > AI providers**, enter your key, then choose your preferred models.
+
+For OpenAI-compatible endpoints, you'll also need to provide the base 
+URL (e.g. `https://openrouter.ai/api/v1`).
 
 <VideoPlayer src="https://cdn.holistics.io/product/ai-connect-your-own-ai-provider-20260423-884.mp4" autoPlay={false} />
