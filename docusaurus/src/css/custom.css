@@ -1666,3 +1666,44 @@ body.modal-embed .container {
   padding-left: 1.5rem;
   padding-right: 1.5rem;
 }
+
+/* Picker label (sits above button-style tabs) */
+.picker-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ifm-color-emphasis-600);
+  margin-bottom: 8px !important;
+  margin-top: 30px !important;
+}
+
+/* Button-style tabs */
+.tabs--button {
+  gap: 6px;
+  border-bottom: none;
+  margin-bottom: 12px;
+}
+
+.tabs--button .tabs__item {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 6px;
+  padding: 4px 14px;
+  font-size: 0.875rem;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.tabs--button .tabs__item:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+  background: none;
+}
+
+.tabs--button .tabs__item--active,
+.tabs--button .tabs__item--active:hover {
+  background: var(--ifm-color-primary);
+  border-color: var(--ifm-color-primary);
+  color: #fff;
+  border-bottom: 1px solid var(--ifm-color-primary);
+}

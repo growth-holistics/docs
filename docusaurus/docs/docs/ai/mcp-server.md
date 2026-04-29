@@ -5,6 +5,9 @@ description: "Model Context Protocol server that lets your AI agents access and 
 image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 ## Overview
 Holistics provides an **MCP server** that lets **your own AI agents** access and perform BI tasks on your Holistics workspace.
 
@@ -26,41 +29,90 @@ It enables you to combine and leverage:
 Holistics MCP server supports **Streamable HTTP** Transport with either **OAuth** or **API Key** Authentication.
 
 ### Connection URL
-**URL table**:
-<table>
-  <thead>
-    <tr>
-      <th>App domain</th>
-      <th><code>reporting</code> MCP</th>
-      <th><code>development</code> MCP</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>secure.holistics.io</td>
-      <td><code>https://mcp-apac.holistics.io/reporting/mcp</code></td>
-      <td><code>https://mcp-apac.holistics.io/development/mcp</code></td>
-    </tr>
-    <tr>
-      <td>us.holistics.io</td>
-      <td><code>https://mcp-us.holistics.io/reporting/mcp</code></td>
-      <td><code>https://mcp-us.holistics.io/development/mcp</code></td>
-    </tr>
-    <tr>
-      <td>eu.holistics.io</td>
-      <td><code>https://mcp-eu.holistics.io/reporting/mcp</code></td>
-      <td><code>https://mcp-eu.holistics.io/development/mcp</code></td>
-    </tr>
-    <tr>
-      <td>Custom domains<br/>(e.g. company-acme.holistics.io)</td>
-      <td colSpan="2">Please contact <a href="mailto:support@holistics.io">support@holistics.io</a></td>
-    </tr>
-  </tbody>
-</table>
+Select options to build your connection URL:
+
+<p className="picker-label">App domain</p>
+
+<Tabs groupId="holistics-region" queryString className="tabs--button">
+  <TabItem value="apac" label="APAC (secure.holistics.io)">
+    <p className="picker-label">Environment</p>
+    <Tabs groupId="holistics-env" queryString className="tabs--button">
+      <TabItem value="reporting" label="Reporting">
+        <p className="picker-label">Connection URL</p>
+
+        ```text
+        https://mcp-apac.holistics.io/reporting/mcp
+        ```
+
+      </TabItem>
+      <TabItem value="development" label="Development">
+        <p className="picker-label">Connection URL</p>
+
+        ```text
+        https://mcp-apac.holistics.io/development/mcp
+        ```
+
+      </TabItem>
+    </Tabs>
+  </TabItem>
+  <TabItem value="us" label="US (us.holistics.io)">
+    <p className="picker-label">Environment</p>
+    <Tabs groupId="holistics-env" queryString className="tabs--button">
+      <TabItem value="reporting" label="Reporting">
+        <p className="picker-label">Connection URL</p>
+
+        ```text
+        https://mcp-us.holistics.io/reporting/mcp
+        ```
+
+      </TabItem>
+      <TabItem value="development" label="Development">
+        <p className="picker-label">Connection URL</p>
+
+        ```text
+        https://mcp-us.holistics.io/development/mcp
+        ```
+
+      </TabItem>
+    </Tabs>
+  </TabItem>
+  <TabItem value="eu" label="EU (eu.holistics.io)">
+    <p className="picker-label">Environment</p>
+    <Tabs groupId="holistics-env" queryString className="tabs--button">
+      <TabItem value="reporting" label="Reporting">
+        <p className="picker-label">Connection URL</p>
+
+        ```text
+        https://mcp-eu.holistics.io/reporting/mcp
+        ```
+
+      </TabItem>
+      <TabItem value="development" label="Development">
+        <p className="picker-label">Connection URL</p>
+
+        ```text
+        https://mcp-eu.holistics.io/development/mcp
+        ```
+
+      </TabItem>
+    </Tabs>
+  </TabItem>
+  <TabItem value="custom" label="Custom domain">
+    <p className="picker-label">Connection URL</p>
+
+    :::note
+    Please contact [support@holistics.io](mailto:support@holistics.io) for your MCP server address.
+    :::
+
+  </TabItem>
+</Tabs>
 
 <br/>
+<br/>
 
-**URL format**:
+<details>
+<summary>URL format</summary>
+
 ```
 https://mcp-<REGION>.holistics.io/<ENV>/mcp
 ```
@@ -69,6 +121,8 @@ https://mcp-<REGION>.holistics.io/<ENV>/mcp
 * **`<ENV>`**:
   * `reporting` (default): Let your AI work with **published** Holistics objects (i.e. objects on your Holistics **Reporting** tab)
   * `development`: Let your AI work with **unpublished** Holistics objects in your current AMQL project branch (i.e. objects on your Holistics **Development** tab)
+
+</details>
 
 ### Authentication
 Either:
@@ -104,6 +158,24 @@ To use it in a chat, click the **tools icon** (to the left of the message field)
 4. Click **Save** — the app appears under **Drafts** in **Settings** > **Apps**
 
 To use it in a chat, click **+** in the composer > **More** > **Developer mode**, then select your app.
+
+### Using Claude Code
+
+[Claude Code](https://claude.ai/code) lets you add MCP servers with a single `claude mcp add` command.
+
+**With OAuth**:
+```bash
+claude mcp add holistics-<ENV> <MCP_SERVER_ADDRESS> --transport http
+```
+
+**With API Key**:
+```bash
+claude mcp add holistics-<ENV> <MCP_SERVER_ADDRESS> --transport http --header "X-Holistics-Key:<YOUR_HOLISTICS_API_KEY>"
+```
+
+:::note
+Do not leave any spaces between `X-Holistics-Key:` and `<YOUR_HOLISTICS_API_KEY>`.
+:::
 
 ### Using remote url config
 Example supported tools:
