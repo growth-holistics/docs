@@ -1235,6 +1235,7 @@ const sidebars = {
       items: [
         { type: "doc", id: "docs/admin/row-limits" },
         { type: "doc", id: "docs/admin/maintenance-mode" },
+        { type: "doc", id: "docs/data-centers" },
       ],
     },
 
@@ -1312,7 +1313,6 @@ const sidebars = {
             "docs/security-compliance/data-security",
             "docs/security-compliance/gdpr",
             "docs/security-compliance/soc2",
-            "docs/data-centers",
             "docs/data-retention-period",
           ],
         },
