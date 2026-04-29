@@ -138,7 +138,7 @@ Either:
 
 ### Using Claude.ai
 
-[Claude.ai](https://claude.ai) connects to MCP servers via OAuth (requires Pro or higher plan).
+[Claude.ai](https://claude.ai) connects to MCP servers via OAuth.
 
 1. Click **Customize** in the left sidebar (or go to [claude.ai/settings/connectors](https://claude.ai/settings/connectors))
 2. Click **Add custom connector**
@@ -153,7 +153,7 @@ To use it in a chat, click the **tools icon** (to the left of the message field)
 
 ### Using ChatGPT
 
-[ChatGPT](https://chatgpt.com) connects to MCP servers via OAuth (requires a paid plan; currently in beta).
+[ChatGPT](https://chatgpt.com) connects to MCP servers via OAuth.
 
 1. Open **Settings** > **Apps**, then click **Advanced settings** at the bottom
 2. Toggle **Developer mode** on
