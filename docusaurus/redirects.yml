@@ -1991,3 +1991,7 @@ redirects:
   # 2026-04-28: dev-workflow promoted to Quickstart in Get Started section
   - src: /docs/development/dev-workflow
     dst: /docs/quickstart
+
+  # 2026-04-29: enterprise-features doc removed; content folded into export-data with enterprise callout
+  - src: /docs/enterprise-features
+    dst: /docs/delivery/export-data
