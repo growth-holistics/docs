@@ -2,7 +2,7 @@
 title: "Administration overview"
 sidebar_label: "Admin Overview"
 description: "Configure, secure, and operate your Holistics workspace."
-slug: /admin
+slug: /docs/admin
 ---
 
 This section covers everything administrators need to set up, secure, and operate Holistics. Most teams pick up these tasks in roughly the order below, but each part of the navigation stands on its own once you know which problem you're solving.
