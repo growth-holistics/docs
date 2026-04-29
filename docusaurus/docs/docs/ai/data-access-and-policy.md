@@ -59,7 +59,7 @@ If you use [your own AI provider](/docs/ai/bring-your-own-llm), you are responsi
 
 ### How queries are executed
 
-All queries are executed by Holistics on behalf of the requesting user. This means your existing [permission controls](/docs/access-control) — user roles, row-level permissions, and column-level permissions — apply exactly as they would in normal Holistics usage.
+All queries are executed by Holistics on behalf of the requesting user. This means your existing [permission controls](/docs/permission-system) — user roles, row-level permissions, and column-level permissions — apply exactly as they would in normal Holistics usage.
 
 The AI provider:
 - Does not have direct access to your database
