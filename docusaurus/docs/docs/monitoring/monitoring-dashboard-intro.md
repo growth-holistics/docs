@@ -22,6 +22,5 @@ Currently the following monitoring dashboards are available:
 
 - [**Job Performance Monitoring Dashboard**](/docs/performance-monitoring): This dashboard helps you analyze the performance of your dashboards across your Holistics workspace, and identify areas for optimization.
 
-## Data Retention Period
-
+## Data retention period
 Refer to this [docs](/docs/data-retention-period) on data retention policy for monitoring dashboards.

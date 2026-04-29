@@ -5,12 +5,10 @@ description: "Holistics's rows limits configurations and other default settings"
 ---
 
 ## Introduction
-
 This document summarizes default configurations of common Holistics features. This includes resources allocations, configurations and limits.
 
 
-## Rows Limits on Viewing & Exporting Data {#row-limits}
-
+## Rows limits on viewing & exporting data {#row-limits}
 To avoid stressing load on your database and better user experience, Holistics imposes the following limits for viewing and exporting data:
 
 - For **viewing & exporting data**: The maximum number of rows you can explore/export is **1 million rows**.
@@ -18,16 +16,13 @@ To avoid stressing load on your database and better user experience, Holistics i
 
 **Note:** The **Row Limit** setting on each chart (found under the **'Run'** button) also limits the number of rows in your export. Increase this value if your export is capped.
 
-## Data Modeling Preview
-
+## Data modeling preview
 By default, **Data Modeling Preview** will load the first **100,000 rows**.
 
-## Job Queue Workers 
-
+## Job queue workers
 Refer to this [docs](/docs/job-queues-and-workers#default-slots-for-specific-job-queues) for the detailed list of queues and their default worker count for each account.
 
-## Slack Report Expiration 
-
+## Slack report expiration
 :::info
 Read more about [Slack-scheduled Reports](/docs/delivery/slack-schedules).
 :::

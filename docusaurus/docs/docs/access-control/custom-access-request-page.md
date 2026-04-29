@@ -9,7 +9,6 @@ This feature is available in our custom plans. Please contact us to get access.
 :::
 
 ## Introduction
-
 Ever had users message you frantically because they can't access a dashboard? With custom 403 pages, you can turn that dead-end "Access Denied" screen into something actually useful.
 
 Instead of users hitting a wall, you can:
@@ -20,16 +19,14 @@ Instead of users hitting a wall, you can:
 - **Pre-fill their info** - Their name, email, and the dashboard they need are already filled in
 
 
-## Common Use Cases
-
-### The "Request Access" Button
+## Common use cases
+### The "request access" button
 This is what most teams use. User can't see a dashboard? They click a button, fill out a form, done. You get notified and can approve it.
 
-### "Here's How to Get Access"
+### "Here's how to get access"
 Some companies have specific processes - maybe you need to complete data training first, or submit a ticket through ServiceNow. Link directly to those resources so users can help themselves.
 
-## Quick Setup
-
+## Quick setup
 1. Go to **Organization Settings** → **Custom 403 Page**
 2. Grab one of the templates below (or write your own)
 3. Replace the example links with your actual form URLs
@@ -37,10 +34,8 @@ Some companies have specific processes - maybe you need to complete data trainin
 
 That's it. Next time someone hits a restricted dashboard, they'll see your custom message instead of a generic error.
 
-## Ready-to-Use Templates
-
-### Template 1: "Request Access" Button
-
+## Ready-to-use templates
+### Template 1: "request access" button
 <div class="tabs-wrapper-padding">
 
 <Tabs defaultValue="preview"
@@ -346,8 +341,7 @@ Remember to replace the link in the Request Access button with the link to your 
 ```
 
 
-### Template 2: Connecting to Form Services
-
+### Template 2: connecting to form services
 Want to pre-fill the user's info in your form? Here's how to set that up with different services:
 
 #### Google Forms
@@ -391,8 +385,7 @@ Want to pre-fill the user's info in your form? Here's how to set that up with di
 </a>
 ```
 
-## Variables You Can Use
-
+## Variables you can use
 These automatically fill in with the user's actual info:
 
 | Variable | Description | Example Output |
@@ -404,8 +397,7 @@ These automatically fill in with the user's actual info:
 | `{{ CURRENT_URL }}` | Full URL attempted | "https://app.holistics.io/dashboards/123" |
 | `{{ CURRENT_HOST }}` | Domain name | "app.holistics.io" |
 
-### Heads up: URL Encoding
-
+### Heads up: URL encoding
 Some form services get confused by special characters in URLs. If your form isn't pre-filling correctly, try URL encoding:
 
 ```html
@@ -415,8 +407,7 @@ Some form services get confused by special characters in URLs. If your form isn'
 </a>
 ```
 
-## What Works (and What Doesn't)
-
+## What works (and what doesn't)
 ### You can use:
 - HTML and CSS (inline or in `<style>` tags)
 - Links to anywhere (just add `target="_top"`)

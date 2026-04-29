@@ -4,14 +4,12 @@ sidebar_label: "User Attributes"
 description: "Learn how to use User Attributes in Holistics to control data access with Dataset's Row-level Permission"
 ---
 
-## What is User Attribute?
-
+## What is user attribute?
 User Attributes are users' metadata that can be used by admins to control what data each user can access in Dataset's Row-level Permission.
 
 Once defined, a User Attribute will be created globally for all Users and User Groups. These User Attribute values can be assigned to Dataset fields as filter values to restrict the data retrieved from that Dataset.
 
-### Sample use cases of User Attributes
-
+### Sample use cases of user attributes
 **Row-level Permission control for Reporting (Datasets, Dashboards)**
 
 Please navigate to **[Row Level Permission](/docs/access-control/row-level-permission.md)** to understand more on how it works.
@@ -47,15 +45,13 @@ In the following example, each store manager has an account in Holistics (recipi
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/5bf1397-filtering-email-schedule.png" width="616" height="782" />
 
-## Types of User Attributes
-
+## Types of user attributes
 There are two types of User Attributes.
 
 - **System User Attributes**: These are predefined attributes by Holistics and cannot be modified.
 - **Custom User Attributes**: These are admin-defined attributes to customize the experience for their users.
 
-### System User Attributes
-
+### System user attributes
 System User Attributes are provided by Holistics, prefixed with `h_` and cannot be modified by any users.
 
 Here is the list of System Attributes we currently support
@@ -65,8 +61,7 @@ Here is the list of System Attributes we currently support
 
 Note: You cannot create custom User Attributes beginning with `h_` since this keyword is reserved for System Attributes.
 
-### Custom User Attributes
-
+### Custom user attributes
 Holistics allows admins to add and manage custom attributes of other users for more flexible permission control. For example, you can create extra fields to control Dataset Permission such as `country_access`, `department`, etc.
 
 :::note
@@ -75,14 +70,12 @@ Holistics allows admins to add and manage custom attributes of other users for m
 - The default value of each User Attribute is **Inherit from groups.**
 :::
 
-## Manage User Attributes
-
+## Manage user attributes
 To view and manage User Attributes of a User, visit the [User Management](user-management) page, and then select **Attributes** in the actions panel of a user you want to view. The **Edit User Attribute values** modal will appear, and you can view, add, or edit the values of each User Attribute.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/fb2aef5-view-manage-attributes.gif" width="1918" height="985" />
 
-### Add New User Attributes
-
+### Add new user attributes
 To create a new attribute, click **Add or manage User Attributes** button at the bottom left of the User Attributes modal. The **User Attributes Management** will appear, and here you can add new User Attributes that are applicable to all Users and User Groups in the system.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/d12f2e8-add-new-attribute.gif" width="1918" height="982" />
@@ -97,8 +90,7 @@ Here are settings for each User Attribute:
     - **Number**: To specify an array of number values, for example, User ID, Store ID...
     - **Date:** To specify a date or date range
 
-### Edit User Attributes values
-
+### Edit user attributes values
 After setting up User Attributes, you can set values of each User Attribute in **Edit User Attributes values** view.
 
 There are 3 input types: **Inherit from Groups, Manual Input, All.**
@@ -140,8 +132,7 @@ If you want to get all available values of a Dataset's field, you can leverage t
 For instance, if you have a CEO who manage all merchants and department of all countries, you only need to change his User Attribute's values to **All**.
 
 
-### Delete User Attributes
-
+### Delete user attributes
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/6d0f9ed-delete-attribute.gif" width="1918" height="983" />
 
 You can only delete a User Attribute if it is not used anywhere in Holistics. Click **Add or manage Attributes** to open **User Attributes management** modal and click **Delete** to remove the User Attribute you no longer need.

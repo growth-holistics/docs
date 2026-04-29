@@ -4,14 +4,11 @@ sidebar_label: "Invoices"
 description: "This guide contains instructions for billing operations for Holistics customers"
 ---
 
-## Billing and Invoicing Matters
-
-### Where can I manage Holistics and Billing? 
-
+## Billing and invoicing matters
+### Where can i manage Holistics and billing?
 Billing and invoicing in Holistics is done via our [external Billing Portal](https://billing.holistics.io/). Do note that this is a separate access from your Holistics account and as such has a separate login and password from your Holistics login.
 
-### I can't log in to the Billing Portal using my Holistics credentials
-
+### I can't log in to the billing portal using my Holistics credentials
 Since the Billing Portal is independent from the rest of Holistics, **login credentials for Holistics application and the Billing Portal is different**.
 
 To troubleshoot your login issues:
@@ -34,7 +31,7 @@ If your primary billing contact has changed recently, there will be some delay i
 If your primary billing contact is not currently an active user of Holistics, they can reach us via the public [Contact Us Form](https://www.holistics.io/contact-us/) and classify it as 'Billing and Commercial Issues'.
 
 
-### How do I change or update my credit card?
+### How do i change or update my credit card?
 Your primary billing contact can edit your company's credit card from the [external billing portal](https://portal.holistics.io/).
 
 From the **external billing portal** homepage, go to '**My Details**' and click on '**View More**'. You should see your current credit card under '**Billing Details**'. Click on the blue pencil icon <span style= {{ verticalAlign: "middle" }} class="material-icons">
@@ -44,21 +41,19 @@ edit </span> to edit the existing credit card.
 If you are unable to see the '**Billing Details**' section you are not your company's primary billing contact.
 :::
 
-### Why can't I update the credit card information in Billing Portal?
-
+### Why can't i update the credit card information in billing portal?
 **Only the primary billing contact is able to edit/update the credit card information** in the Billing Portal. To troubleshoot this issue, ensure that you have logged in using the primary billing contact credentials.
 
 To change/update the primary billing contact information, head over to: [How do we change our primary billing contact?](#how-do-we-change-our-primary-billing-contact).
 
 
-### Can I add a secondary credit card?
+### Can i add a secondary credit card?
 Your **primary billing contact** can send an in-app support ticket with the Subcription/Billing ticket type and request to add a secondary credit card. A secondary credit card will be charged in the situation where the primary credit card has failed to be charged 4 times.
 
 If your primary billing contact is not currently an active user of Holistics, they can reach us via the public [Contact Us Form](https://www.holistics.io/contact-us/) and classify it as 'Billing and Commercial Issues'.
 
 
-### Update Billing Address
-
+### Update billing address
 Your **primary billing contact** can edit your company's billing details and address from the [external billing portal](https://portal.holistics.io/). This will be reflected in your invoices.
 
 From the **external billing portal** homepage, go to '**My Details**' and click on '**View More**'. You should see your current company details under '**Account Details**'. Click on the blue pencil icon <span style= {{ verticalAlign: "middle" }} class="material-icons">
@@ -70,21 +65,19 @@ If you are unable to see the '**Billing Address**' section or the blue pencil ic
 edit </span>, you are not your company's primary billing contact.
 :::
 
-### Update Billing Entity Name or Account Name
+### Update billing entity name or account name
 Your **primary billing contact** can send an in-app support ticket with the Subcription/Billing ticket type and request a change in billing entity or account name.
 
 If your primary billing contact is not currently an active user of Holistics, they can reach us via the public [Contact Us Form](https://www.holistics.io/contact-us/) and classify it as 'Billing and Commercial Issues'.
 
 
-### How do I add more invoice recepients?
-
+### How do i add more invoice recepients?
 Your **primary billing contact** can send an in-app support ticket with the Subcription/Billing ticket type and request to add more recepients to the invoice mailing list. Please provide the **Full Name** and **Email Address** of the additional recepients. They can also request to remove other invoice recepients this way. 
 
 If your primary billing contact is not currently an active user of Holistics, they can reach us via the public [Contact Us Form](https://www.holistics.io/contact-us/) and classify it as 'Billing and Commercial Issues'.
 
 
-### Can I give others access to invoices?
-
+### Can i give others access to invoices?
 Yes. Your **primary billing contact** can send an in-app support ticket with the Subcription/Billing ticket type and request to add **secondary billing contacts** with external billing portal access. Secondary billing contacts will be able to log into the [external billing portal](https://billing.holistics.io/) at any time to view and download past invoices.
 
 Please remind your secondary billing contacts to check their email inbox for the invite and accept it to enable access to the external billing portal. **Do note that external billing portal login is separate from Holistics' logins, and as such, a billing contact need not be a paid Holistics user.**

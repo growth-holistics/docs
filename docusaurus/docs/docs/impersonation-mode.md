@@ -19,16 +19,14 @@ This feature only works for Admin and Analyst accounts.
 :::
 
 ## How to impersonate another user
-
 - Simply click on the top-right menu > **View and Edit as**, you will see a list of users that you can impersonate. 
 - Select a user, and the system will log you in as that user.
 
 <img alt="Impersonation mode option in user menu" title="" src="https://media.holistics.io/c3d9b90d-impersonation.png"/>
 
 
-## Impersonator's Permissions
-### When impersonator is an Admin
-
+## Impersonator's permissions
+### When impersonator is an admin
 The impersonator can **do anything as if they were the impersonatee** (with all of their privileges and abilities), including editing the personal workspace.
 
 :::info Note
@@ -49,8 +47,7 @@ The **Impersonating** feature can help you do just that. If you have an Admin ac
 Select a user, and you will be able to view Holistics reports/dashboards as if you are that user.-->
 
 
-### When impersonator is an Analyst
-
+### When impersonator is an analyst
 Analyst Role can only impersonate an Explorer or a Business User, impersonating another Analyst is not allowed
 
 The impersonator's permissions will be **the intersection of their original permissions and the impersonatee's permissions**.
@@ -59,8 +56,7 @@ For example, if Analyst A is not allowed to view report X but Explorer B is, alt
 
 <!-- ## FAQ
 
-### Why an Admin account has full access to all objects but can’t access some of the dashboards & reports?
-
+### Why an admin account has full access to all objects but can’t access some of the dashboards & reports?
 This is because the dashboards & reports that you’re visiting is a private dashboard that belongs to other Admin user. 
 
 Admin cannot impersonate another Admin. Holistics hasn't supported accessing private items if it belongs to an Admin.

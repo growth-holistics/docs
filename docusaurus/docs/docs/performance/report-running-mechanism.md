@@ -5,7 +5,6 @@ description: "Learn the mechanism behind running a report"
 ---
 
 ## What happens when you open a report?
-
 When a user opens a report (a chart) in Holistics, it will typically go through these steps:
 
 1. **Pre-Query Processing:** Pre-query processing tasks like parsing the modeling layer, applying permission rules, building the query plan, etc. 
@@ -26,7 +25,6 @@ If the query result is [cached](/docs/data-caching#cache-duration), step 2 to 5 
 Understanding the above process will help us pinpoint the bottlenecks and factors that cause performance problems with your reports. It is important to determine which steps are causing the problem, then troubleshoot the underlying issues.
 
 ## Can Holistics work with large volumes of data?
-
 To answer this question, let's look at this _simplified_ flow of a **single Report execution**:
 <img alt="" title="" src="https://media.holistics.io/f0f5e8c2-Diagram-2.png" width="4380" height="1929" />
 

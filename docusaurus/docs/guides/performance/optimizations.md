@@ -3,7 +3,6 @@ title: 'Performance optimization'
 ---
 
 ## Introduction
-
 Here you can find useful links to help you improve the performance of your reports.
 
 ## Troubleshooting

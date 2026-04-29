@@ -6,8 +6,7 @@ description: "This guide contains instructions for subscriptions operations for 
 
 To subscribe to a plan, you will have to do it within Holistics. 
 
-## Access the Billing & Usage page 
-
+## Access the billing & usage page
 When you've signed in, click on your company name at the top-right hand corner and then click "**Billing & Usage**".
 Only users with the "**Admin**" role can see the billing page and perform billing functions such as subscribing to a plan and adjusting add-ons. 
 
@@ -16,7 +15,6 @@ If your billing needs to be handled by your accounts team, you can invite them t
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/faqs/billing/org-settings-dropdown-billing-and-usage.PNG" width="207" height="243" />
 
 ## Subscribe to a paid plan
-
 From the [billing page](https://secure.holistics.io/manage/billing):
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/billing/billing-1.png" width="1232" height="863" />

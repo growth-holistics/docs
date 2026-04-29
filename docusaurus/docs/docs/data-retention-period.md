@@ -6,10 +6,8 @@ description: "On this page, you can find information about the types of data tha
 
 This page describes Holistics data retention policy.
 
-## For Current Customers
-
-### Monitoring Logs
-
+## For current customers
+### Monitoring logs
 Refer to this table below for Holistics [monitoring log](/docs/monitoring-dashboard-intro) retention period.
 
 | Dashboard Type                                        | Retention Period          |
@@ -20,5 +18,5 @@ Refer to this table below for Holistics [monitoring log](/docs/monitoring-dashbo
 | Non-git Object Versions                               | <center>3 months</center> |
 
 
-## For Deactivated Customers
+## For deactivated customers
 After a customer unsubscribe, or when their trial is expired, Holistics will retain their data for **180 days**. After that, the data would be removed from the system. 

@@ -13,13 +13,11 @@ Note that we do not cover **SQL Optimization** in this guide. Head over to [Best
 
 This article provides general troubleshooting methods for customers who are encountering performance issues from bottlenecks in their data warehouses while using Holistics. It should be used in conjunction with [Performance Troubleshooting](/guides/performance/troubleshooting) for the best results.
 
-## Investigation Methods
-### Identify long-running jobs in Job Monitoring
-
+## Investigation methods
+### Identify long-running jobs in job monitoring
 See [Job Monitoring](/docs/job-monitoring).
 
 ### Check if there are many failed jobs with the same errors
-
 #### Description
 If you have multiple failed jobs within a short timeframe, it may be because there has been a systemic failure from a common cause, most likely in the data warehouse layer. Some common issues are:
 
@@ -39,8 +37,7 @@ If you have multiple failed jobs within a short timeframe, it may be because the
     <img alt="" title="" src="https://cdn.holistics.io/docs/db-performance/02.png" width="1309" height="344" />
 
 
-### Check if CPU Utilization of your data warehouse is high
-
+### Check if CPU utilization of your data warehouse is high
 :::info
 
 Not every data warehouse offers CPU Utilization monitoring tools. If yours does not support this feature, consider research on the Internet for workarounds on how to investigate this metric.
@@ -74,8 +71,6 @@ If your data warehouse has high CPU Utilization usage, it is necessary to identi
 
 
 ### Run EXPLAIN ANALYZE on slow/suspected queries
-
-
 #### Description
 
 EXPLAIN ANALYZE on a SQL query reveals the query plan of that query. It is useful to identify the bottlenecks of the query, i.e which parts take up a long time to complete.
@@ -131,13 +126,10 @@ EXPLAIN ANALYZE on a SQL query reveals the query plan of that query. It is usefu
 
 
 ## Mitigation methods
-
 ### Cancel long-running jobs in Holistics
-
 See [Cancel long-running jobs](job-queue-optimization#cancel-running-jobs).
 
 ### Manually cancel jobs in your data warehouse
-
 #### Description
 
 For the jobs that cannot be [cancelled using Job Monitoring Dashboard](job-queue-optimization#cancel-running-jobs) (i.e field suggestion jobs), you can cancel them manually from within your data warehouse.
@@ -162,9 +154,7 @@ select pg_cancel_backend(the_pid_collected_from_step_1)
 ```
 
 ## Improvement methods
-
 ### Add table indexing/partitioning/clustering keys where relevant
-
 #### Description
 
 Indices can greatly improve query speed and reduce high CPU Usage issue in your data warehouse.
@@ -177,7 +167,7 @@ Indices can greatly improve query speed and reduce high CPU Usage issue in your 
 
 Please consider carefully before adding indexes. It will boost READ operations speed, but slow down INSERT operations. There is also a need for additional disk space to store them. For more information, refer to [this article](https://www.scaler.com/topics/sql/advantages-and-disadvantages-of-indexing-in-sql/#disadvantages-of-indexes-in-sql).
 
-### Increase Data Warehouse computing resources
+### Increase data warehouse computing resources
 Depending on the Data Warehouse (DW) that you are using, there will be a variety of methods to scale the DW up and increase its computing resources (CPU, memory, etc.).
 
 Here are a few of the methods:

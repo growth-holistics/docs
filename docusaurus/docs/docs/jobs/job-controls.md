@@ -6,7 +6,7 @@ import TOCInline from '@theme/TOCInline';
 
 <TOCInline toc={toc} />
 
-## Cancel Jobs
+## Cancel jobs
 * In the running UI for your Job, there will be a Cancel button:
 <img alt="" title="" src="https://cdn.holistics.io/docs-images/jobs/cancel_query.png" width="1243" height="213" />
 * (For Admins only) To cancel any Job in your Holistics workspace:
@@ -32,7 +32,7 @@ While canceling a running job, Holistics will also try to cancel all running que
 Holistics uses a simple, yet effective mechanism to cancel a job's running queries. We include the job's ID as a comment in every query sent to your database server and use this information to identify the specific process running the query. Afterward, Holistics will send a specific query depending on the DataSource type (e.g., `pg_cancel_backend` for PostgreSQL) to kill the identified process.
 </details>
 
-## Automatically cancel unused Jobs
+## Automatically cancel unused jobs
 :::info Notice
 This feature is currently in Beta!
 :::
@@ -68,15 +68,14 @@ In the <a href="/docs/settings#how-to-access-administration-settings" target="_b
         * Use [Dashboard Preload](/api/v2/reference/dashboards-submit-preload)
         * Use [Scheduled Deliveries](/docs/delivery/external)
 
-## Disable Dashboard Auto-run
+## Disable dashboard auto-run
 Disable Dashboard Auto-run also helps avoid spawning unnecessary Jobs.
 
 :::info
 Please refer to [Disable Dashboard Auto-run](/docs/dashboards/settings#disable-dashboard-auto-run).
 :::
 
-## Increase your default slots for specific Job Queues
-
+## Increase your default slots for specific job queues
 This approach cannot be done from your side since this action will require our support engineer to adjust the queue size.
 
 If you think that your current default slot (2 concurrent jobs for data transforms for example) is not enough for your operation, please contact us via support@holistics.io and we will process your request.
@@ -87,8 +86,7 @@ References:
 * [Default slots of Job Queues](/docs/job-queues-and-workers#default-slots-for-specific-job-queues)
 * [Monitoring Job Queues and Workers](/docs/job-monitoring#monitoring-job-queues--workers)
 
-## Limit the Query Timeout of your Database Connection
-
+## Limit the query timeout of your database connection
 Having a limit on the Query Timeout would help prevent slow queries from occupying the Job Queue for too long and block the other Jobs.
 
 Please refer to this [documentation](/docs/connect/query-timeout) to configure the Query Timeout of your Database Connection.
@@ -135,7 +133,7 @@ to avoid unnecessary load whenever opening the Report using that query.
 :::
 
 
-## Limit Number of Report Jobs Run Per User
+## Limit number of report jobs run per user
 Since the max concurrent jobs are being capped per queue, when user A purposely or accidentally farms multiple jobs, these jobs quickly take up all the available slots in the queue, causing other users unable to use the system.
 
 To prevent this from happening, admins can set a limit on how many report jobs each user can run **concurrently**.

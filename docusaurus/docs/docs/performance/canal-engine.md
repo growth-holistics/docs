@@ -11,14 +11,11 @@ Its responsibility is to **connect to your Data Warehouses**, **trigger queries*
 
 <img alt="performance-canal-overview" title="performance-canal-overview" src="https://cdn.holistics.io/product/performance-canal-overview-20241021-333.jpg" width="1920" height="665" />
 
-## How to enable Canal
-
+## How to enable canal
 See [Enable Canal](/docs/connect/settings/enable-holistics-canal).
 
 ## Technologies
-
-### Data Streaming
-
+### Data streaming
 <img alt="performance-canal-streaming" title="performance-canal-streaming" src="https://cdn.holistics.io/product/performance-canal-streaming-20241021-334.jpg" width="2048" height="486" />
 
 Canal employs the data “streaming” technique that eliminates lots of overheads and bottlenecks when transferring data.
@@ -26,15 +23,13 @@ To be specific, it transfers the result data as small chunks from your Data Ware
 
 With data streaming, there is minimal-to-none overhead during the transfer, thus minimizing the latency between the time when the query is finished on the Data Warehouse and the time the result is visible to end-users.
 
-### Connection Pooling
-
+### Connection pooling
 Upon building Holistics Canal, we have taken the opportunity to implement Connection Pooling as well!  
 
 When a "canal" (or connection) has been constructed between Holistics and your Data Warehouse, Holistics will try to re-use that same connection for multiple queries.  
 This effectively cuts down the connection establishment costs (e.g. DNS lookup, Authentication, SSL, etc.) when running multiple queries on the same Data Warehouse, which typically reduces 100-1000ms of latency for every query.
 
 ### Golang
-
 The whole Holistics Canal system (including Data Lake) runs on [Golang](https://go.dev/).
 This gives many benefits to the system, including:
 
@@ -59,7 +54,6 @@ On the other hand, Golang concurrency also allows _sharing memory_ between paral
 * Apache Arrow and Apache Parquet libraries are also very well-maintained in Golang, while they are still pretty primitive in Ruby at this moment.
 
 ### Apache Arrow and Apache Parquet
-
 <img alt="performance-canal-arrow-parquet" title="performance-canal-arrow-parquet" src="https://cdn.holistics.io/product/performance-canal-arrow-parquet-20241021-336.jpg" width="1920" height="1277" />
 
 Holistics Canal uses [Apache Arrow](https://arrow.apache.org/) as the data format for transferring data into the Data Lake.

@@ -16,18 +16,18 @@ This feature streamlines administrative tasks such as:
 - Resolve cross-workspace dependencies
 - Manage other admin accounts (not possible via impersonation)
 
-### Direct Management vs. Impersonation Mode
+### Direct management vs. impersonation mode
 - **Direct management** is more efficient for content management tasks that span multiple users' workspaces, or accessing other admin accounts.
 - **Impersonation mode** is useful for troubleshooting permission issues or testing the user experience.
 
-## How to Access Users' Personal Content
+## How to access users' personal content
 1. Go to **Members' Spaces** in the left sidebar in **Reporting** environment. This lists the personal workspaces of all users in your organization.
 2. Find the user whose personal content you need to access
 3. Click on the user's name to open their workspace
 
 <img alt="Accessing a user's personal content from the Members' Space list" title="" src="https://media.holistics.io/6cc317d3-member-spaces.png" />
 
-## Admin Permissions on Users' Personal Workspaces
+## Admin permissions on users' personal workspaces
 - **What admins can do**:
   - View, edit, and delete existing items
   - Create new widgets
@@ -37,7 +37,6 @@ This feature streamlines administrative tasks such as:
   - Move or copy items to other users' workspaces
 
 ## FAQs
-
 #### 1. Are admin actions in users' personal workspaces logged?
 Yes. Admin actions on [Canvas dashboards](/docs/dashboards) are tracked via version control because they are as-code. While these logs are currently internal, we plan to make them visible to users in a future release.
 

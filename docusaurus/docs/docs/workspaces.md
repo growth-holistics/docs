@@ -5,29 +5,28 @@ description: "Learn how to manage your team's data access, share reports, and tr
 toc_min_heading_level: 2
 toc_max_heading_level: 3
 ---
-## Types of Workspaces
+## Types of workspaces
 Every user when login to Holistics will have a **Personal Workspace** and **Shared With Me** section alongside with **Public Workspace**.
 
 <img alt="Holistics workspaces view showing Public, Shared With Me, and Personal workspaces" title="" src="https://media.holistics.io/83cd4ff1-workspaces.png" />
 
-### Public Workspace
+### Public workspace
 This is your company's shared workspace where [certain accounts](/docs/user-types#role-permissions-matrix) within your tenant/organization have access to.
 
-### Shared With Me
+### Shared with me
 Personal folders, dashboards, and reports shared with you by other users appear in this section.
 
 **Permission**:
 - **Non-admin user:** You have **view-only** permission for these items.
 - **Admin user:** You have **extra** management rights. [See details here](/docs/admin/manage-users-personal-content#admin-permissions-on-users-personal-workspaces).
 
-### Personal Workspace (old: Private Workspace)
+### Personal workspace (old: private workspace)
 This is where you keep your own folders, dashboards, and reports for experiment. If you have specific reporting needs that are not necessary to share with your colleagues, we recommend you to create such reports in your own Personal Workspace to avoid cluttering the Public Workspace.
 
 These items are only visible and accessible to you and [Admins](/docs/admin/manage-users-personal-content), until [you share them with other users](/docs/permission-system#dashboard-level-permission). However, these users (except for Admins) can only view these items, but cannot modify, add or delete them.
 
 
 ## FAQs
-
 #### 1. Are reports/dashboards and their configuration (email schedule, ...) inside Personal Workspace of my users counted as objects in my pricing plan?
 
 Yes.

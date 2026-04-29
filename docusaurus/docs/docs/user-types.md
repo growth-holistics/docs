@@ -9,7 +9,6 @@ import StickyTable from "react-sticky-table-thead"
 
 
 ## Roles in Holistics
-
 There are four user roles in Holistics:
 
 - **Admin**: Has all privileges of other roles, plus the ability to manage users, data sources, billing,... and impersonate other users.
@@ -20,7 +19,6 @@ There are four user roles in Holistics:
 For more information on the difference between these roles, [please click here](#role-permissions-matrix).
 
 ## Role permissions matrix
-
 All permissions of each role are listed below to help you decide which role to assign.
 
 **CRUD**: Create, Read, Update and Delete
@@ -319,7 +317,6 @@ All permissions of each role are listed below to help you decide which role to a
 
 
 ## Edit user role
-
 To edit a user's role, from **User Management Dashboard**:
 
 <img alt="" title="" src="https://cdn.holistics.io/user-access-management/03.png" width="1220" height="550" />

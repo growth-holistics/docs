@@ -4,8 +4,7 @@ sidebar_label: "Workspace Settings"
 description: "A centralized hub for configuring various aspects of your account. Learn how you can personalize your Holistics experience in this document."
 ---
 
-## How to access Administration Settings
-
+## How to access administration settings
 You can access the **Settings** dashboard by going to: Your home page -> Organization Settings -> [More Settings](https://secure.holistics.io/manage/settings).
 
 
@@ -16,7 +15,6 @@ menu </span> Menu -> Settings.
 
 
 ## General settings
-
 <img alt="General Settings page in Holistics Administration" title="" src="https://media.holistics.io/869ca04b-general-settings.png"/>
 
 
@@ -46,16 +44,14 @@ By default, Holistics displays friendly loading messages when a dashboard or rep
 <img alt="Example of a friendly loading message in Holistics" title="" src="https://cdn.holistics.io/docs/readme/2ef80d2-funnyLoading.gif" width="1364" height="768" />
 
 ## Data delivery settings
-
 <img alt="Data Delivery Settings in Holistics Administration" title="" src="https://media.holistics.io/0f9d0161-data-delivery-settings.png"/>
 
 This setting allows you to:
 - **Edit the default sender name**: By default, the sender name for data delivery emails is Holistics. You can change it to your own name or company name. However, we recommend avoiding this if possible, as it may sometimes result in emails being sent to the Spam box.
 - **Configure who receives failure notifications when data delivery fails**. Learn more in [Global Failure Recipients List](/docs/delivery/notify-failed-deliveries#global).
 
-## Colors 
+## Colors
 ### Chart color palettes
-
 <img alt="" title="" src="https://cdn.holistics.io/docs/color-settings.png" width="2392" height="770" />
 
 Please refer to [Color Palettes](/docs/charts/themes-and-colors#color-palettes) for more information.
@@ -63,9 +59,7 @@ Please refer to [Color Palettes](/docs/charts/themes-and-colors#color-palettes) 
 
 
 ## Chart visualization settings
-
 ### Set limit on visualization records
-
 This setting allows you to set a cap on maximum records to be rendered into visualizations. This prevents users' browsers from crashing due to fetching too many records. 
 
 By default, the limit is 5000 records.
@@ -74,7 +68,6 @@ By default, the limit is 5000 records.
 
 
 ## Cache settings
-
 :::caution
 **Bust Cache** is a legacy feature. It is available for **Holistics 2.0** tenants only.
 :::
@@ -85,7 +78,6 @@ By default, the limit is 5000 records.
 In this setting, users could bust all cache stored (in reports, filters) by clicking **Bust Cache**. This will help them quickly get updated data without having to manually refresh each and every cache of all the reports, filters, etc. -->
 
 ### Default cache duration settings
-
 You can set a default cache duration for your reports and dashboards. There are a range of pre-defined values to choose from. You can also define your custom values.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/cache-settings.png" width="2252" height="768" />
@@ -100,7 +92,6 @@ In the **Job Queuing** section, you can find these Job Control settings:
 
 
 ## Maintenance mode
-
 Maintenance Mode is useful when you need to temporarily block non-admin members from accessing your Holistics workspace. 
 
 You can also setup a custom message to visitors during this downtime. 
@@ -118,24 +109,19 @@ Non-admin members will see a maintenance notice upon logging in.
 
 
 ## Security settings
-
 <img alt="Security Settings" title="" src="https://cdn.holistics.io/product/settings-security-settings-20241210-474.png" width="861" height="393" />
 
-### Login mechanism 
-
+### Login mechanism
 You can choose to allow password-based login and/ or (just) Google login by selecting the corresponding option.
 
 ### Allow support impersonation
-
 Check the tickbox to enable Support Impersonation for Holistics agents. To learn more about this feature, please refer to [Support Impersonation doc](customer-support/support-impersonation).
 
 ### Enforce two-factor authentication (2FA)
-
 Admins can enforce 2FA for password-based authentication across the entire organization by requiring all users to set it up. Learn more in the [Two-factor Authentication Enforcement doc](/docs/two-factor-authentication#enforcement).
 
 
-## Single sign-on 
-
+## Single sign-on
 This setting is only available in our Professional plan.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/single-sign-on.png" width="2240" height="756" />
@@ -144,8 +130,6 @@ Toggle this option on to enable Single Sign On for your team.
 
 
 ## IP whitelisting
-
-
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/f319f18-Screenshot_6.png" width="995" height="523" />
 
 

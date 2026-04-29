@@ -12,7 +12,6 @@ Please follow our [Community post](https://community.holistics.io/t/open-beta-jo
 :::
 
 ## Introduction
-
 At Holistics, we believe in giving our customers more visibility over their reports’ performance, to make necessary optimizations more easily.
 
 Here are some use cases our **Performance Analytics** dashboard can help with:
@@ -25,8 +24,7 @@ Here are some use cases our **Performance Analytics** dashboard can help with:
 <VideoPlayer src="https://holistics-cdn.s3.amazonaws.com/docs/jobs/jobs-performance-analytics-dashboard.mp4" />
 
 
-## How to access 
-
+## How to access
 To access the Performance Analytics dashboard, click on the `...` symbol on the top right of your current dashboard, and click **Performance Analytics** in the expanded menu:
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/monitoring/performance-monitoring.png" width="1298" height="300"/>
