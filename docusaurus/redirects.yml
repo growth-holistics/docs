@@ -2008,8 +2008,8 @@ redirects:
   - src: /docs/workspaces
     dst: /docs/permission-system#workspace-types
 
-  # 2026-04-29: user-authentication and two-factor-authentication moved into /docs/authentication/ subpath alongside SSO docs
+  # 2026-04-29: user-authentication renamed to authentication/index (now the section root) and two-factor-authentication moved into /docs/authentication/ subpath
   - src: /docs/user-authentication
-    dst: /docs/authentication/user-authentication
+    dst: /docs/authentication
   - src: /docs/two-factor-authentication
     dst: /docs/authentication/two-factor-authentication

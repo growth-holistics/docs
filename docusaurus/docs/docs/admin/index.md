@@ -10,7 +10,7 @@ This section covers everything administrators need to set up, secure, and operat
 ## What admins do in Holistics
 1. **Configure your workspace** — workspace-level settings, [row limits](/docs/admin/row-limits), [maintenance mode](/docs/admin/maintenance-mode), and your hosting region.
 2. **Manage users and permissions** — invite users, assign roles, control which data each user sees through row-level and column-level permissions. Start with the [Permission System](/docs/permission-system).
-3. **Set up authentication** — password rules, 2FA, SSO via SAML, and automated user provisioning via SCIM. Start with [Authentication Methods](/docs/authentication/user-authentication).
+3. **Set up authentication** — password rules, 2FA, SSO via SAML, and automated user provisioning via SCIM. Start with [Authentication Methods](/docs/authentication).
 4. **Maintain security and compliance** — restrict access by IP, review audit logs, share security posture with reviewers. Start with [Data Security](/docs/security-compliance/data-security).
 5. **Operate the system** — tune performance, manage the job queue, monitor usage and health. Start with [Performance optimization](/guides/performance/optimizations).
 6. **Manage billing** — subscriptions, invoices, plan changes. Start with [Billing](/docs/billing-and-subscriptions/billing).
@@ -28,7 +28,7 @@ The panel groups settings into:
 - **Persistence** — [pre-aggregate persistence TTL](/docs/aggregate-awareness/persistence#cleanup-for-persisted-tables).
 - **Job Queuing** — [unused job timeout](/docs/jobs/job-controls#automatically-cancel-unused-jobs) and [report jobs per user limit](/docs/jobs/job-controls#limit-number-of-report-jobs-run-per-user).
 - **Maintenance Mode** — see [Maintenance mode](/docs/admin/maintenance-mode).
-- **Security** — [login mechanism](/docs/authentication/user-authentication#configure-login-methods), [support impersonation](/docs/customer-support/support-impersonation), [enforce 2FA](/docs/authentication/two-factor-authentication#enforcement).
+- **Security** — [login mechanism](/docs/authentication#configure-login-methods), [support impersonation](/docs/customer-support/support-impersonation), [enforce 2FA](/docs/authentication/two-factor-authentication#enforcement).
 - **Single Sign-On** — see [SAML/SSO](/docs/authentication/sso/).
 - **IP Whitelisting** — see [IP whitelisting](/docs/restrict-access-by-ip).
 
