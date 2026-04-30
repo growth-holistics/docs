@@ -63,7 +63,7 @@ Once your template is created, set it as the default for all new dashboards.
 ```
 
 :::info       
-- Creating a dashboard from a template always creates a **new dashboard copy**. There is no ongoing link between dashboards created from the same template, or between the template file and each created dashboard.
+- When you create a dashboard from a template, Holistics creates an **independent copy**. There is no ongoing link between the template and the dashboards created from it, or between the dashboards themselves.
 - Currently, [reused blocks](/docs/reused-blocks) and [extend function](/as-code/aml/extend) in templates become independent copies when you [create dashboards in Reporting](/docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting). Support for preserving these connections will be added in a future release.
 - If the default template contains [visualization blocks](/docs/dashboards/visualization-blocks) using datasets that dashboard creators don't have access to, those blocks will appear invalid. Creators must remove these blocks before they can save the dashboard.
 :::
