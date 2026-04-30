@@ -11,10 +11,26 @@ import Link from '@docusaurus/Link';
 import Heading from '@theme/Heading';
 import styles from './styles.module.css';
 
+function LinkedInLink() {
+  return (
+    <Link href="https://www.linkedin.com/company/holistics-software/" className={styles.linkedin}>
+      <b>LinkedIn</b>
+    </Link>
+  );
+}
+
 function XLink() {
   return (
     <Link href="https://x.com/holistics_bi" className={styles.x}>
-      <b>@holistics_bi</b>
+      <b>X</b>
+    </Link>
+  );
+}
+
+function NewsletterLink() {
+  return (
+    <Link href="https://form.jotform.com/230372117102440" className={styles.newsletter}>
+      Subscribe to our product newsletter →
     </Link>
   );
 }
@@ -60,13 +76,16 @@ export default function ChangelogListHeader({
         <Translate
           id="changelog.description"
           values={{
+            linkedinLink: <LinkedInLink />,
             xLink: <XLink />,
             rssLink: <RssLink />,
           }}>
           {
-            'Follow {xLink} on X.'
+            'Follow Holistics on {linkedinLink} and {xLink}.'
           }
         </Translate>
+        <br />
+        <NewsletterLink />
       </p>
     </header>
   );
