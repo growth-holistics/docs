@@ -16,7 +16,6 @@ What is coming:
 - **Org-level auth**: the connection belongs to your GitHub organization, not to any one person's account. Team changes will not break the integration.
 - **HTTPS only, no SSH required**: works for orgs that prohibit org-wide SSH.
 - **Centralized control**: permissions, repo access, and revocation are managed from your GitHub org settings, with a full audit log.
-- **Smooth migration**: existing Deploy Key users can switch via "Reconnect with GitHub App" without recreating repos or losing branches.
 
 Deploy Key and Personal Access Token remain available as fallbacks for non-GitHub providers and for orgs that prefer them.
 
