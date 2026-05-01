@@ -1,5 +1,5 @@
 ---
-title: "Snowflake Schema Pattern"
+title: "Snowflake schema pattern"
 description: "Learn how to implement snowflake schema with normalized dimensions in Holistics"
 sidebar_label: "Snowflake Schema"
 ---
@@ -8,7 +8,7 @@ sidebar_label: "Snowflake Schema"
 This article talks about **[snowflake schema pattern](https://www.ibm.com/docs/es/ida/9.1.0?topic=schemas-snowflake)**, and not to be confused with Snowflake (the data warehouse company).
 :::
 
-## What is Snowflake Schema?
+## What is snowflake schema?
 
 Snowflake schema is a data modeling pattern where dimensions are normalized into multiple related tables, creating a more complex structure than star schema. When visualized, the normalized dimension tables branch out from the fact table like points on a snowflake.
 
@@ -19,17 +19,17 @@ Unlike star schema where each dimension is a single denormalized table, snowflak
 
 This creates a normalized hierarchy: **Fact → Product → Subcategory → Category**
 
-**Conceptual Visual:**
+**Conceptual visual:**
 
 <iframe width="100%" height="600" src='https://dbdiagram.io/e/69048a856735e11170a4e7a1/69048c606735e11170a5329c'> </iframe>
 
 The branching structure of normalized dimensions creates the snowflake appearance - hence the name.
 
-## Snowflake Schema vs Star Schema
+## Snowflake schema vs star schema
 
 The key difference between these two patterns is how dimensions are structured. Here's a detailed comparison to help you choose the right approach:
 
-| Aspect | Snowflake Schema | Star Schema |
+| Aspect | Snowflake schema | Star schema |
 |--------|------------------|-------------|
 | **Dimension structure** | ✅ Normalized (multiple tables) | ❌ Denormalized (single table) |
 | **Data redundancy** | ✅ Minimal redundancy | ❌ Category names repeated across products |
@@ -42,11 +42,11 @@ The key difference between these two patterns is how dimensions are structured. 
 
 **Recommendation:** In Holistics, we generally recommend **star schema** (denormalized dimensions) for better usability and performance, unless you have specific reasons to normalize.
 
-## Step-by-Step Implementation
+## Step-by-step implementation
 
 Let's build a complete snowflake schema for an e-commerce dataset with normalized product dimensions.
 
-### Step 1: Create the Fact Model
+### Step 1: Create the fact model
 
 Start with your fact table - this is the center of your schema storing measurable events.
 
@@ -99,7 +99,7 @@ Model fct_sales {
 }
 ```
 
-### Step 2: Create Normalized Product Dimensions
+### Step 2: Create normalized product dimensions
 
 Now create the product dimension hierarchy - this is where the "snowflake" structure comes in.
 
@@ -175,7 +175,7 @@ Model dim_categories {
 }
 ```
 
-### Step 3: Create Customer Location Dimensions
+### Step 3: Create customer location dimensions
 
 Let's add another normalized dimension hierarchy for customer locations to create a more complete snowflake schema.
 
@@ -251,7 +251,7 @@ Model dim_countries {
 }
 ```
 
-### Step 4: Build the Complete Snowflake Schema Dataset
+### Step 4: Build the complete snowflake schema dataset
 
 Now connect everything together. Notice how we have two normalized hierarchies: products and customer locations.
 
@@ -289,24 +289,24 @@ Dataset ecommerce_snowflake {
 **Result:** You now have a complete snowflake schema with multiple normalized dimension hierarchies. Users can analyze sales by product category, subcategory, and customer location (city, country), even though the fact table only directly links to products and customers.
 
 
-## When to Use Snowflake Schema
+## When to use snowflake schema
 
 Choose snowflake schema when you have these specific needs:
 
-### 1. Source Data is Already Normalized
+### 1. Source data is already normalized
 If your source database uses normalized tables and you're modeling directly on top without a transformation layer (like dbt), you may need to work with the snowflake structure as-is.
 
-### 2. Multiple Dimension Hierarchies Exist
+### 2. Multiple dimension hierarchies exist
 When you have several dimensions with natural hierarchies (products, geography, organizational structure) and want to maintain clear relationships.
 
-### 3. Frequently Changing Hierarchy Attributes
+### 3. Frequently changing hierarchy attributes
 If category names or hierarchy attributes change often and you need a single source of truth, normalized tables make updates easier.
 
-### 4. Shared Across Many Facts
+### 4. Shared across many facts
 If the dimension hierarchy is used by many different fact tables, normalization ensures consistency and easier maintenance.
 
-## Additional Resources
+## Additional resources
 
-- [Back to Overview](/docs/modeling-patterns)
-- [Star Schema](/docs/modeling/modeling-patterns/star-schema)
-- [Galaxy Schema](/docs/modeling/modeling-patterns/galaxy-schema)
+- [Back to overview](/docs/modeling-patterns)
+- [Star schema](/docs/modeling/modeling-patterns/star-schema)
+- [Galaxy schema](/docs/modeling/modeling-patterns/galaxy-schema)

@@ -1,14 +1,14 @@
 ---
-title: "Star Schema Pattern"
+title: "Star schema pattern"
 description: "Learn how to implement star schema in Holistics with one fact table and multiple dimensions"
 sidebar_label: "Star Schema"
 ---
 
-## What is Star Schema?
+## What is star schema?
 
 Star schema is the most common and straightforward data modeling pattern where one fact table sits at the center, connected to multiple dimension tables radiating outward like points on a star.
 
-**Visual Structure:**
+**Visual structure:**
 
 <iframe width="100%" height="600" src='https://dbdiagram.io/e/6904832d6735e11170a3ba8d/690484116735e11170a3e464'> </iframe>
 
@@ -16,19 +16,19 @@ When you run a query like "Total revenue by product category last month":
 - **Dimensions filter:** Products (category), Dates (last month)
 - **Fact aggregates:** Orders (sum revenue)
 
-## When to Use Star Schema
+## When to use star schema
 
 Star schema works best when you have:
 - A single primary business process to analyze (like orders, page views, or transactions)
 - Need for simple, fast queries with minimal joins
 - Performance as a key priority
 
-You might want a different pattern if you're dealing with multiple related business processes ([Galaxy Schema](/docs/modeling/modeling-patterns/galaxy-schema) is better for this) or have complex dimension hierarchies that benefit from normalization ([Snowflake Dimensions](/docs/modeling/modeling-patterns/snowflake-dimensions)).
+You might want a different pattern if you're dealing with multiple related business processes ([Galaxy schema](/docs/modeling/modeling-patterns/galaxy-schema) is better for this) or have complex dimension hierarchies that benefit from normalization ([Snowflake dimensions](/docs/modeling/modeling-patterns/snowflake-dimensions)).
 
 
-## Step-by-Step Implementation
+## Step-by-step implementation
 
-### Step 1: Identify Facts and Dimensions
+### Step 1: Identify facts and dimensions
 
 Start by classifying your models:
 
@@ -36,7 +36,7 @@ Start by classifying your models:
 - "What am I measuring?" → **Fact models**
 - "What am I grouping by?" → **Dimension models**
 
-**Example Classification:**
+**Example classification:**
 
 | Model | Type | Why? |
 |-------|------|------|
@@ -45,7 +45,7 @@ Start by classifying your models:
 | `dim_products` | Dimension | Describes products (name, category, price) |
 | `dim_dates` | Dimension | Describes time periods (date, month, quarter, year) |
 
-### Step 2: Create the Fact Model
+### Step 2: Create the fact model
 
 Your fact model is where the action happens - it stores the measurable events and metrics. Focus on defining clear measures and hiding technical fields like foreign keys that users don't need to see.
 
@@ -114,7 +114,7 @@ Model fct_orders {
 }
 ```
 
-### Step 3: Create Dimension Models
+### Step 3: Create dimension models
 
 Dimension models provide the context for your analysis - the attributes you'll filter and group by. Each dimension needs a unique primary key, and should contain descriptive attributes that make sense to your users.
 
@@ -178,7 +178,7 @@ Model dim_users {
 }
 ```
 
-### Step 4: Connect Models in a Dataset
+### Step 4: Connect models in a dataset
 
 Now bring everything together in a dataset by defining the relationships.
 
@@ -205,9 +205,9 @@ Dataset ecommerce {
 }
 ```
 
-## Key Rules for Star Schema
+## Key rules for star schema
 
-### Relationship Rules
+### Relationship rules
 
 **1. Always many-to-one (fact → dimension)**
 
@@ -252,7 +252,7 @@ Model fct_orders {
 ```
 
 
-## Example Queries
+## Example queries
 
 Once your star schema is set up, you can easily build queries:
 
@@ -281,18 +281,18 @@ explore {
 }
 ```
 
-## Next Steps
+## Next steps
 
 Once you've mastered star schema, explore more advanced patterns:
 
-- **[Galaxy Schema](/docs/modeling/modeling-patterns/galaxy-schema)** - Multiple facts sharing dimensions
-- **[Snowflake Dimensions](/docs/modeling/modeling-patterns/snowflake-dimensions)** - Normalized dimension hierarchies
-- **[Role-Playing Dimensions](/docs/modeling/modeling-patterns/role-playing-dimensions)** - Same dimension, multiple meanings
+- **[Galaxy schema](/docs/modeling/modeling-patterns/galaxy-schema)** - Multiple facts sharing dimensions
+- **[Snowflake dimensions](/docs/modeling/modeling-patterns/snowflake-dimensions)** - Normalized dimension hierarchies
+- **[Role-playing dimensions](/docs/modeling/modeling-patterns/role-playing-dimensions)** - Same dimension, multiple meanings
 
 
-## Additional Resources
+## Additional resources
 
-- [Data Models in Holistics](/docs/data-model)
-- [Relationships Overview](/docs/relationships)
-- [Datasets Overview](/docs/datasets/)
-- [Handle Path Ambiguity](/docs/joins/path-ambiguity)
+- [Data models in Holistics](/docs/data-model)
+- [Relationships overview](/docs/relationships)
+- [Datasets overview](/docs/datasets/)
+- [Handle path ambiguity](/docs/joins/path-ambiguity)

@@ -1,10 +1,10 @@
 ---
-title: "Role-Playing Dimensions Pattern"
+title: "Role-playing dimensions pattern"
 description: "Learn how to use the same dimension multiple times with different meanings"
 sidebar_label: "Role-Playing Dimensions"
 ---
 
-## What are Role-Playing Dimensions?
+## What are role-playing dimensions?
 
 Role-playing dimensions are when the same dimension is used multiple times in a fact table, each time with a different meaning. The classic example is dates: order date, ship date, delivery date all reference the same date dimension.
 
@@ -14,7 +14,7 @@ For example, an Order model contains information about when an order is created,
 
 <img alt="Role Playing Dim Date Orders" src="https://cdn.holistics.io/docs/v4/amql/muilti-relationships/role-playing-dim-date-orders.png" width="811" height="447" />
 
-## The Challenge
+## The challenge
 
 In Holistics, **only ONE relationship between two models can be active at a time**.
 
@@ -33,7 +33,7 @@ Let's explore both approaches.
 
 This approach uses a single date dimension with multiple relationships, where you explicitly specify which relationship to use for each metric.
 
-### Step 1: Define Models
+### Step 1: Define models
 
 First, create your fact model with multiple date fields that will reference the same date dimension. Notice how each date field represents a different stage in the order lifecycle.
 
@@ -103,7 +103,7 @@ Model dim_dates {
 }
 ```
 
-### Step 2: Define Dataset with Multiple Relationships
+### Step 2: Define dataset with multiple relationships
 
 Set up your dataset with multiple relationships to the same dimension. Only one can be active by default, and you'll use `with_relationships()` to specify which one to use for each metric.
 
@@ -153,7 +153,7 @@ Dataset role_playing_example {
 }
 ```
 
-### Step 3: Query with Role-Playing Dimensions
+### Step 3: Query with role-playing dimensions
 
 ```aml
 explore {
@@ -170,7 +170,7 @@ explore {
 
 <img alt="Chart Role Playing Dim" title="" src="https://holistics-cdn.s3.ap-southeast-1.amazonaws.com/docs/v4/amql/muilti-relationships/chart-role-playing.png" width="1563" height="847" />
 
-### Key Points for `with_relationships()` Approach
+### Key points for `with_relationships()` approach
 
 This approach gives you:
 - Explicit control over which relationship each metric uses
@@ -179,9 +179,9 @@ This approach gives you:
 
 ## Approach 2: Using `extend()`
 
-[AML Extend](/as-code/aml/extend) provides a cleaner way to implement role-playing dimensions without the one-active-relationship limitation. Instead of managing multiple relationships to one model, you create separate extended models for each role.
+[AML extend](/as-code/aml/extend) provides a cleaner way to implement role-playing dimensions without the one-active-relationship limitation. Instead of managing multiple relationships to one model, you create separate extended models for each role.
 
-### How it Works
+### How it works
 
 With AML Extend, you define one base Date model and extend it into different models for each role (Created Date, Delivered Date, etc.). This avoids the relationship conflict entirely.
 
@@ -260,7 +260,7 @@ Dataset ecommerce {
 }
 ```
 
-### Querying with Extended Models
+### Querying with extended models
 
 ```aml
 explore {
@@ -277,7 +277,7 @@ explore {
 
 **Result:** Users see separate date dimensions for each role, making it intuitive to choose the right date
 
-### Key Points for `extend()` Approach
+### Key points for `extend()` approach
 
 This approach offers:
 - **Cleaner and more concise** - no need for `with_relationships()`
@@ -285,8 +285,8 @@ This approach offers:
 - **No duplication** - extends from a single base model
 - Trade-off: **Too many date fields** - might confuse end-users when they want to apply date filter in dashboard
 
-## Additional Resources
+## Additional resources
 
-- [Back to Overview](/docs/modeling-patterns)
-- [AML Extend Documentation](/as-code/aml/extend)
-- [`with_relationships()` Reference](/as-code/reference/with_relationships)
+- [Back to overview](/docs/modeling-patterns)
+- [AML extend documentation](/as-code/aml/extend)
+- [`with_relationships()` reference](/as-code/reference/with_relationships)
