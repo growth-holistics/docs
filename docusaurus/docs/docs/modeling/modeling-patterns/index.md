@@ -1,5 +1,5 @@
 ---
-title: "Modeling Patterns in Holistics"
+title: "Modeling patterns in Holistics"
 description: "Learn how to design scalable and maintainable analytics models in Holistics using proven data modeling patterns"
 sidebar_label: "Overview"
 slug: /docs/modeling-patterns
@@ -11,11 +11,11 @@ Good data modeling is the foundation of a successful analytics platform. The way
 
 This guide walks you through proven modeling patterns used by data teams worldwide, showing you how to implement them effectively in Holistics with real examples and practical solutions.
 
-## Understanding Fact and Dimension Models
+## Understanding fact and dimension models
 
 Before diving into specific patterns, you need to understand the two fundamental building blocks of data modeling:
 
-### Dimension Models
+### Dimension models
 
 **Dimension models** provide context - the "who, what, where, and when" of your data.
 
@@ -51,7 +51,7 @@ Model dim_products {
 }
 ```
 
-### Fact Models
+### Fact models
 
 **Fact models** store measurable events - the "how many" and "how much" of your data.
 
@@ -110,9 +110,9 @@ Model fct_orders {
 - "What am I grouping by?" → **Dimension models**
 
 
-## Common Modeling Patterns
+## Common modeling patterns
 
-### [Star Schema](/docs/modeling/modeling-patterns/star-schema) (Single Fact, Multiple Dimensions)
+### [Star schema](/docs/modeling/modeling-patterns/star-schema) (single fact, multiple dimensions)
 
 The most common pattern where one fact table connects to multiple dimensions, creating a star-like structure.
 
@@ -126,7 +126,7 @@ The most common pattern where one fact table connects to multiple dimensions, cr
 
 [Learn more about Star Schema →](/docs/modeling/modeling-patterns/star-schema)
 
-### [Galaxy Schema](/docs/modeling/modeling-patterns/galaxy-schema) (Multiple Facts, Shared Dimensions)
+### [Galaxy schema](/docs/modeling/modeling-patterns/galaxy-schema) (multiple facts, shared dimensions)
 
 Multiple fact tables sharing common dimensions, also known as fact constellation schema.
 
@@ -142,7 +142,7 @@ Multiple fact tables sharing common dimensions, also known as fact constellation
 [Learn more about Galaxy Schema →](/docs/modeling/modeling-patterns/galaxy-schema)
 
 
-### [Snowflake Schema](/docs/modeling/modeling-patterns/snowflake-dimensions) (Normalized Dimensions)
+### [Snowflake schema](/docs/modeling/modeling-patterns/snowflake-dimensions) (normalized dimensions)
 
 A schema pattern where dimensions are normalized into multiple related tables, creating hierarchical structures.
 
@@ -157,7 +157,7 @@ A schema pattern where dimensions are normalized into multiple related tables, c
 [Learn more about Snowflake Schema →](/docs/modeling/modeling-patterns/snowflake-dimensions)
 
 
-### [Role-Playing Dimensions](/docs/modeling/modeling-patterns/role-playing-dimensions)
+### [Role-playing dimensions](/docs/modeling/modeling-patterns/role-playing-dimensions)
 
 The same dimension used multiple times in a fact table, each with different meanings.
 
@@ -172,9 +172,9 @@ The same dimension used multiple times in a fact table, each with different mean
 [Learn more about Role-Playing Dimensions →](/docs/modeling/modeling-patterns/role-playing-dimensions)
 
 
-## Quick Reference
+## Quick reference
 
-### Pattern Selection Guide
+### Pattern selection guide
 
 | Pattern | Use When |
 |---------|----------|
@@ -184,7 +184,7 @@ The same dimension used multiple times in a fact table, each with different mean
 | **Role-Playing Dimensions** | Same dimension, multiple meanings |
 
 
-## Additional Resources
+## Additional resources
 
 **Core Concepts:**
 - [Data Models in Holistics](/docs/data-model)

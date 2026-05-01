@@ -1,10 +1,10 @@
 ---
-title: "Galaxy Schema (Fact Constellation)"
+title: "Galaxy schema (fact constellation)"
 description: "Learn how to implement galaxy schema with multiple facts sharing common dimensions"
 sidebar_label: "Galaxy Schema"
 ---
 
-## What is Galaxy Schema?
+## What is galaxy schema?
 
 Galaxy schema, also called fact constellation, is when you have multiple fact tables that share the same dimensions. Think of it as multiple star schemas connected through common dimensions.
 
@@ -12,7 +12,7 @@ Galaxy schema, also called fact constellation, is when you have multiple fact ta
 
 <iframe width="100%" height="600" src='https://dbdiagram.io/e/690485026735e11170a40735/690485cd6735e11170a4292d'> </iframe>
 
-## When to Use Galaxy Schema
+## When to use galaxy schema
 
 Galaxy schema is the right choice when you need to:
 - Analyze multiple business processes together (like orders and inventory)
@@ -23,7 +23,7 @@ Galaxy schema is the right choice when you need to:
 If you only have a single business process or your facts don't share dimensions, [Star Schema](/docs/modeling/modeling-patterns/star-schema) is simpler and more appropriate.
 
 
-## Handling Multi-path Selection
+## Handling multi-path selection
 
 When multiple facts connect to the same dimensions, there are multiple possible paths between models. Holistics <mark>automatically chooses the most analytically correct path</mark> using a [ranking algorithm](/docs/datasets/dataset-relationships#path-ambiguity) based on path tier, weight, and length.
 
@@ -43,9 +43,9 @@ Holistics automatically selects the first path because **Tier 1 ranks higher tha
 
 For more details on how path selection works, see [Path Ambiguity in Dataset](/docs/joins/path-ambiguity).
 
-## Step-by-Step Implementation
+## Step-by-step implementation
 
-### Step 1: Create Your Fact Models
+### Step 1: Create your fact models
 
 Start by defining each fact model for your different business processes. Each fact represents a distinct measurable event - in this example, we have orders and inventory.
 
@@ -123,7 +123,7 @@ Model fct_inventory {
 }
 ```
 
-### Step 2: Create Shared Dimension Models
+### Step 2: Create shared dimension models
 
 These are the dimensions that both fact tables will connect to. Since they're shared across multiple facts, they act as the common ground for cross-process analysis.
 
@@ -176,7 +176,7 @@ Model dim_dates {
 }
 ```
 
-### Step 3: Build Dataset with All Relationships
+### Step 3: Build dataset with all relationships
 
 Now connect everything in a dataset. Notice that all relationships are active - Holistics will automatically choose the best path for each query based on what you're trying to analyze.
 
@@ -220,7 +220,7 @@ Dataset galaxy_schema {
 }
 ```
 
-## Using Both Facts Together
+## Using both facts together
 
 ```aql
 explore {
@@ -242,7 +242,7 @@ explore {
 <img alt="Result Fact Constellation Schema" src="https://cdn.holistics.io/docs/v4/amql/muilti-relationships/result_fact_constellation_schema.png" width="1100" height="728" />
 
 
-## Next Steps
+## Next steps
 
 - **[Snowflake Dimensions](/docs/modeling/modeling-patterns/snowflake-dimensions)** - Add dimension hierarchies
 - **[Role-Playing Dimensions](/docs/modeling/modeling-patterns/role-playing-dimensions)** - Same dimension, multiple meanings
@@ -250,7 +250,7 @@ explore {
 
 ---
 
-## Additional Resources
+## Additional resources
 
 - [Dataset Relationships](/docs/datasets/dataset-relationships)
 - [with_relationships() Reference](/as-code/reference/with_relationships)
