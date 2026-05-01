@@ -19,7 +19,7 @@ Unlike star schema where each dimension is a single denormalized table, snowflak
 
 This creates a normalized hierarchy: **Fact → Product → Subcategory → Category**
 
-**Conceptual Visual:**
+**Conceptual visual:**
 
 <iframe width="100%" height="600" src='https://dbdiagram.io/e/69048a856735e11170a4e7a1/69048c606735e11170a5329c'> </iframe>
 
@@ -307,6 +307,6 @@ If the dimension hierarchy is used by many different fact tables, normalization 
 
 ## Additional resources
 
-- [Back to Overview](/docs/modeling-patterns)
-- [Star Schema](/docs/modeling/modeling-patterns/star-schema)
-- [Galaxy Schema](/docs/modeling/modeling-patterns/galaxy-schema)
+- [Back to overview](/docs/modeling-patterns)
+- [Star schema](/docs/modeling/modeling-patterns/star-schema)
+- [Galaxy schema](/docs/modeling/modeling-patterns/galaxy-schema)

@@ -8,7 +8,7 @@ sidebar_label: "Star Schema"
 
 Star schema is the most common and straightforward data modeling pattern where one fact table sits at the center, connected to multiple dimension tables radiating outward like points on a star.
 
-**Visual Structure:**
+**Visual structure:**
 
 <iframe width="100%" height="600" src='https://dbdiagram.io/e/6904832d6735e11170a3ba8d/690484116735e11170a3e464'> </iframe>
 
@@ -23,7 +23,7 @@ Star schema works best when you have:
 - Need for simple, fast queries with minimal joins
 - Performance as a key priority
 
-You might want a different pattern if you're dealing with multiple related business processes ([Galaxy Schema](/docs/modeling/modeling-patterns/galaxy-schema) is better for this) or have complex dimension hierarchies that benefit from normalization ([Snowflake Dimensions](/docs/modeling/modeling-patterns/snowflake-dimensions)).
+You might want a different pattern if you're dealing with multiple related business processes ([Galaxy schema](/docs/modeling/modeling-patterns/galaxy-schema) is better for this) or have complex dimension hierarchies that benefit from normalization ([Snowflake dimensions](/docs/modeling/modeling-patterns/snowflake-dimensions)).
 
 
 ## Step-by-step implementation
@@ -36,7 +36,7 @@ Start by classifying your models:
 - "What am I measuring?" → **Fact models**
 - "What am I grouping by?" → **Dimension models**
 
-**Example Classification:**
+**Example classification:**
 
 | Model | Type | Why? |
 |-------|------|------|
@@ -285,14 +285,14 @@ explore {
 
 Once you've mastered star schema, explore more advanced patterns:
 
-- **[Galaxy Schema](/docs/modeling/modeling-patterns/galaxy-schema)** - Multiple facts sharing dimensions
-- **[Snowflake Dimensions](/docs/modeling/modeling-patterns/snowflake-dimensions)** - Normalized dimension hierarchies
-- **[Role-Playing Dimensions](/docs/modeling/modeling-patterns/role-playing-dimensions)** - Same dimension, multiple meanings
+- **[Galaxy schema](/docs/modeling/modeling-patterns/galaxy-schema)** - Multiple facts sharing dimensions
+- **[Snowflake dimensions](/docs/modeling/modeling-patterns/snowflake-dimensions)** - Normalized dimension hierarchies
+- **[Role-playing dimensions](/docs/modeling/modeling-patterns/role-playing-dimensions)** - Same dimension, multiple meanings
 
 
 ## Additional resources
 
-- [Data Models in Holistics](/docs/data-model)
-- [Relationships Overview](/docs/relationships)
-- [Datasets Overview](/docs/datasets/)
-- [Handle Path Ambiguity](/docs/joins/path-ambiguity)
+- [Data models in Holistics](/docs/data-model)
+- [Relationships overview](/docs/relationships)
+- [Datasets overview](/docs/datasets/)
+- [Handle path ambiguity](/docs/joins/path-ambiguity)

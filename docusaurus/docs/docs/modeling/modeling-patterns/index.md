@@ -105,7 +105,7 @@ Model fct_orders {
 }
 ```
 
-**Quick Classification:**
+**Quick classification:**
 - "What am I measuring?" → **Fact models**
 - "What am I grouping by?" → **Dimension models**
 
@@ -186,15 +186,15 @@ The same dimension used multiple times in a fact table, each with different mean
 
 ## Additional resources
 
-**Core Concepts:**
-- [Data Models in Holistics](/docs/data-model)
-- [Relationships Overview](/docs/relationships)
-- [Datasets Overview](/docs/datasets/)
+**Core concepts:**
+- [Data models in Holistics](/docs/data-model)
+- [Relationships overview](/docs/relationships)
+- [Datasets overview](/docs/datasets/)
 
-**Advanced Topics:**
-- [Handle Path Ambiguity](/docs/joins/path-ambiguity)
-- [Dataset Relationships](/docs/datasets/dataset-relationships)
-- [with_relationships() Reference](/as-code/reference/with_relationships)
+**Advanced topics:**
+- [Handle path ambiguity](/docs/joins/path-ambiguity)
+- [Dataset relationships](/docs/datasets/dataset-relationships)
+- [with_relationships() reference](/as-code/reference/with_relationships)
 
 **Troubleshooting:**
-- [Fan-out Issues](/docs/joins/troubleshooting-fanout)
+- [Fan-out issues](/docs/joins/troubleshooting-fanout)

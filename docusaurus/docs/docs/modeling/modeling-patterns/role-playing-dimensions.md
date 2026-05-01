@@ -179,7 +179,7 @@ This approach gives you:
 
 ## Approach 2: Using `extend()`
 
-[AML Extend](/as-code/aml/extend) provides a cleaner way to implement role-playing dimensions without the one-active-relationship limitation. Instead of managing multiple relationships to one model, you create separate extended models for each role.
+[AML extend](/as-code/aml/extend) provides a cleaner way to implement role-playing dimensions without the one-active-relationship limitation. Instead of managing multiple relationships to one model, you create separate extended models for each role.
 
 ### How it works
 
@@ -287,6 +287,6 @@ This approach offers:
 
 ## Additional resources
 
-- [Back to Overview](/docs/modeling-patterns)
-- [AML Extend Documentation](/as-code/aml/extend)
-- [`with_relationships()` Reference](/as-code/reference/with_relationships)
+- [Back to overview](/docs/modeling-patterns)
+- [AML extend documentation](/as-code/aml/extend)
+- [`with_relationships()` reference](/as-code/reference/with_relationships)
