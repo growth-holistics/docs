@@ -29,7 +29,7 @@ The branching structure of normalized dimensions creates the snowflake appearanc
 
 The key difference between these two patterns is how dimensions are structured. Here's a detailed comparison to help you choose the right approach:
 
-| Aspect | Snowflake Schema | Star Schema |
+| Aspect | Snowflake schema | Star schema |
 |--------|------------------|-------------|
 | **Dimension structure** | ✅ Normalized (multiple tables) | ❌ Denormalized (single table) |
 | **Data redundancy** | ✅ Minimal redundancy | ❌ Category names repeated across products |

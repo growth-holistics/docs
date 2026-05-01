@@ -176,12 +176,12 @@ The same dimension used multiple times in a fact table, each with different mean
 
 ### Pattern selection guide
 
-| Pattern | Use When |
+| Pattern | Use when |
 |---------|----------|
-| **Star Schema** | Single business process, simple queries, performance priority |
-| **Galaxy Schema** | Multiple facts, shared dimensions |
-| **Snowflake Schema** | Normalized source data, storage efficiency, dimension hierarchies |
-| **Role-Playing Dimensions** | Same dimension, multiple meanings |
+| **Star schema** | Single business process, simple queries, performance priority |
+| **Galaxy schema** | Multiple facts, shared dimensions |
+| **Snowflake schema** | Normalized source data, storage efficiency, dimension hierarchies |
+| **Role-playing dimensions** | Same dimension, multiple meanings |
 
 
 ## Additional resources
