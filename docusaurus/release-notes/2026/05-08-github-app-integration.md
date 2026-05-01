@@ -6,6 +6,8 @@ date: 2026-05-08
 tags: [new-feature, enhancement]
 ---
 
+<VideoPlayer src="https://media.holistics.io/286ff40b-Holistics-GitHub-App-demo.mp4" title="Holistics GitHub App demo" />
+
 **GitHub App integration** is coming to Holistics. You will be able to connect external Git repositories at the organization level through a single OAuth install, replacing the per-person Deploy Key (SSH) and Personal Access Token (HTTPS) setup.
 
 What is coming:
