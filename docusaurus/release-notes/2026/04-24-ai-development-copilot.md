@@ -3,7 +3,8 @@ slug: ai-development-copilot
 title: "[Beta] ✨ AI Development Copilot"
 sidebar_label: "[Beta] ✨ AI Development Copilot"
 description: "Build datasets, dashboards, or edit any code file in Development with an AI copilot — dramatically speeding up your analytics workflow."
-date: 2026-04-24
+date: 2026-06-24
+roadmap_status: upcoming
 tags: [new-feature]
 ---
 
