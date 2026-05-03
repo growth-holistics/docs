@@ -5,7 +5,6 @@ sidebar_label: "Auto-Abbreviate Numbers (K/M/B)"
 description: "A new Auto option that automatically selects the right abbreviation unit (K, M, or B) per value based on its magnitude."
 date: 2026-05-08
 tags: [new-feature, enhancement]
-draft: true
 ---
 
 <img alt="Auto-abbreviate number to compact unit" title="Auto-abbreviate numbers (K/M/B)" src="https://media.holistics.io/f8cf5175-Thumbnail-auto-abbreviate-number-to-a-compact-unit.png" />
