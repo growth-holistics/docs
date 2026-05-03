@@ -199,13 +199,14 @@ abbreviation/currency **cannot be used with** percentage.
 **Syntax:**
 
 ```ruby
-,"K" or ,,"M" or ,,,"B"
+"A" or ,"K" or ,,"M" or ,,,"B"
 ```
 
 **Description:**
   - If your string pattern is wrapped in **single quotes (’ ‘)**, you **will not** need to to wrap your abbreviation with **escape characters(`\ \`)**. For example, this is a valid pattern: `format: '<other_format_part>,"K"'`
   - If your string pattern is wrapped in **double quotes (” “)**, you **will** have to wrap your abbreviation with **escape characters(`\ \`)**. For example, this is a valid pattern: `format: "<other_format_part>,\"K"\"`
   - Abbreviate long numeric value:
+      - `"A"` for automatically selects between thousand/million/billion depends on the value
       - `,"K"` for thousand
       - `,,"M"` for million
       - `,,,"B"` for billion
