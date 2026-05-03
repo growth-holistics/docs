@@ -13,7 +13,7 @@ tags: [new-feature, enhancement]
 
 ## What's new
 
-A new `Auto` option is now available in the abbreviation picker alongside `None / K / M / B`. You can configure this in:
+A new `Auto` option is available in the abbreviation picker alongside `None / K / M / B`. You can configure in:
  - The field format settings (data model or dataset) to propagate the format to downstream charts.
  - The visualization settings to apply the format to a specific chart only.
 
