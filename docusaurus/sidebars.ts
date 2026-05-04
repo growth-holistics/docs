@@ -1746,7 +1746,15 @@ const sidebars = {
       items: [
         { type: "doc", id: "embedded/embed-portal/interactive-embedding" },
         { type: "doc", id: "embedded/self-serve-dashboards" },
-        { type: "doc", id: "embedded/ask-ai" },
+        {
+          type: "category",
+          label: "Ask AI",
+          link: { type: "doc", id: "embedded/ask-ai" },
+          items: [
+            { type: "doc", id: "embedded/ask-ai" },
+            { type: "doc", id: "embedded/white-label-ask-ai", label: "White-label Ask AI" },
+          ],
+        },
         { type: "doc", id: "embedded/email-subscriptions" },
         { type: "doc", id: "embedded/customization-and-styling", },
         { type: "doc", id: "embedded/dynamic-data-sources" },
