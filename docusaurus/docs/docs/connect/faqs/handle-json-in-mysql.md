@@ -72,19 +72,18 @@ Reusable across datasets. Define the extraction once in the model:
 
 ```aml
 dimension customer_name {
-  label: 'Customer Name'
-  type: 'text'
+  label: "Customer Name"
+  type: "text"
   // highlight-next-line
   definition: @sql {{ #SOURCE.customer }} ->> '$.name' ;;
 }
 
 dimension is_vip {
-  label: 'Is VIP'
-  type: 'truefalse'
+  label: "Is VIP"
+  type: "truefalse"
   // highlight-next-line
   definition: @sql {{ #SOURCE.customer }} -> '$.vip' ;;
 }
-```
 
 **MySQL path operators**
 
