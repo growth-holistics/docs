@@ -84,6 +84,7 @@ dimension is_vip {
   // highlight-next-line
   definition: @sql {{ #SOURCE.customer }} -> '$.vip' ;;
 }
+```
 
 **MySQL path operators**
 
