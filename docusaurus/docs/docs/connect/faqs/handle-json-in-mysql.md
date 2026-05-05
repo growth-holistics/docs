@@ -32,7 +32,7 @@ The end result is two flat tables:
 
 **`customer_orders`**
 
-| order_id | order_date | customer_id | customer_name | is_vip | city |
+| order_id | order_date | customer_id | customer_name | customer_is_vip | customer_city |
 |---|---|---|---|---|---|
 | 1001 | 2026-05-04 | 101 | Alice | true | Chicago |
 
