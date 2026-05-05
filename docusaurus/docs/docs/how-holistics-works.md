@@ -1,13 +1,13 @@
 ---
 title: "How Holistics works"
-description: "The architecture: how Holistics sits on top of your warehouse, what the two structural layers (semantic layer with AML and AQL, plus analytics-as-code) do, and how a question flows through the system."
+description: "The architecture: how Holistics sits on top of your warehouse, how the programmable semantic layer (AML) and the composable query language (AQL) fit together, and how a question flows through the system."
 ---
 
 If you want the design argument behind this architecture, read [Why Holistics](/docs/difference) first.
 
 ## Architecture in one paragraph
 
-Holistics is a **thin client on top of your SQL data warehouse**. We don't store or process your raw data — your warehouse does. What Holistics adds are two structural layers on top: an [**expressive semantic layer**](/as-code/aql/) where business logic lives as composable code objects, and an [**analytics-as-code infrastructure**](/docs/analytics-as-code/) where every definition is version-controlled, reviewable, and promotable. Everything else (dashboards, AI, embedding, self-service) runs on top of those two layers.
+Holistics is a **thin client on top of your SQL data warehouse**. We don't store or process your raw data; your warehouse does. What Holistics adds is an [**expressive semantic layer**](/as-code/aql/) where business logic lives as composable code objects, kept durable by an [**analytics-as-code infrastructure**](/docs/analytics-as-code/) where every definition is version-controlled, reviewable, and promotable. Everything else (dashboards, AI, embedding, self-service) runs on top.
 
 ![Holistics semantic layer flow: warehouse → data models → dataset → charts and dashboards](https://media.holistics.io/2fe4ecff-modeling-how-it-works.png)
 
@@ -23,10 +23,9 @@ Holistics handles the BI tier in your stack: the semantic layer plus everything 
 
 Unlike SQL-to-chart BI tools where users write queries and turn results into charts, Holistics introduces a **semantic layer** between the warehouse and the people (and AI) that consume data.
 
-In the semantic layer:
+The semantic layer itself is written in **[AML (Analytics Modeling Language)](/as-code/aml/)** — a typed language purpose-built for analytics modeling. Models, dimensions, measures, datasets, and relationships are first-class language constructs (not the YAML key-value structures most BI tools use), and modules, extends, and constants keep code DRY at scale. AML is what makes the semantic layer **programmable**, the way YAML configs cannot be. See [AML vs YAML](/as-code/aml-vs-yaml) for the structural contrast.
 
-- **[AML (Analytics Modeling Language)](/as-code/aml/)** is a typed language purpose-built for analytics modeling. Models, dimensions, measures, datasets, and relationships are first-class language constructs (not the YAML key-value structures most BI tools use), and modules, extends, and constants keep code DRY at scale. See [AML vs YAML](/as-code/aml-vs-yaml) for the structural contrast.
-- **[AQL (Analytics Query Language)](/as-code/aql/)** is how metrics get defined and queried. Metrics are composable, first-class objects, not SQL strings, so logic like period comparisons, cohort retention, and ratios across grains stays *inside* the semantic layer instead of leaking into derived tables and spreadsheets. See [AQL vs SQL](/as-code/aql/aql-vs-sql) for the structural contrast.
+Layered on top of the AML-defined semantic layer is **[AQL (Analytics Query Language)](/as-code/aql/)** — a composable query language for metrics. Metrics are first-class objects, not SQL strings, so logic like period comparisons, cohort retention, and ratios across grains stays *inside* the metric layer instead of leaking into derived tables and spreadsheets. See [AQL vs SQL](/as-code/aql/aql-vs-sql) for the structural contrast.
 
 When a user asks a question (through drag-and-drop, through AQL, or through Holistics AI), the request is resolved against the semantic layer, compiled to native SQL, and executed against your warehouse.
 
@@ -34,7 +33,7 @@ This is the foundation that makes AI reliable: AI reasons from the same composab
 
 ## Everything is code, governed by Git
 
-Every definition is stored as code in a Git repository: models, metrics, datasets, dashboards, relationships, permissions. This is the second structural foundation.
+Every definition is stored as code in a Git repository: models, metrics, datasets, dashboards, relationships, permissions. This is what keeps the semantic layer durable.
 
 That means:
 

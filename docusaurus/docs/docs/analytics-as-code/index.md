@@ -2,10 +2,10 @@
 title: "Analytics-as-Code"
 sidebar_label: "Overview"
 slug: "/docs/analytics-as-code/"
-description: "Analytics-as-code is the second structural foundation behind Holistics. Every definition is code, version-controlled, and reviewable, which unlocks governance, composability, developer ergonomics, AI extensibility, and automation."
+description: "Analytics-as-code is the durability backbone behind Holistics' expressive semantic layer. Every definition is code, version-controlled, and reviewable, which unlocks governance, composability, developer ergonomics, AI extensibility, and automation."
 ---
 
-Analytics-as-code is Holistics' second structural foundation. Foundation #1 (the [expressive semantic layer](/as-code/aql/)) is what lets AI and humans reason from real business definitions; analytics-as-code is what makes those definitions durable, evolvable, and useful inside modern engineering workflows.
+Analytics-as-code is the **durability backbone** behind Holistics' programmable semantic layer ([AML](/as-code/aml/)) and composable query language ([AQL](/as-code/aql/)). The semantic layer is what lets AI and humans reason from real business definitions; analytics-as-code is what keeps those definitions durable, evolvable, and useful inside modern engineering workflows.
 
 For the full positioning argument, see [Why Holistics](/docs/difference).
 
