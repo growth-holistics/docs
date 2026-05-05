@@ -1,6 +1,8 @@
 ---
 title: 'Handle JSON type in MySQL'
 description: "Extract nested fields and flatten JSON arrays from MySQL into Holistics models and datasets"
+sidebar_label: "Handle JSON Type in MySQL"
+slug: "/docs/connect/faqs/handle-json-in-mysql"
 ---
 
 ## Question
