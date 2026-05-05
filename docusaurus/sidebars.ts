@@ -203,6 +203,7 @@ const sidebars = {
                   type: "category",
                   items: [
                     "docs/connect/faqs/unicode-character-display-error-with-mysql",
+                    "docs/connect/faqs/handle-json-in-mysql",
                   ],
                 },
                 {
