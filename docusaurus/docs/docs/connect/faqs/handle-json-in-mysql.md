@@ -1,36 +1,74 @@
 ---
 title: 'Handle JSON type in MySQL'
-description: "How to extract nested fields and flatten JSON arrays from MySQL into Holistics models and datasets"
+description: "Extract nested fields and flatten JSON arrays from MySQL into Holistics models and datasets"
 ---
 
 ## Question
 
-I've connected my MySQL data source, and some tables have a JSON column with nested objects or arrays. Holistics picks up the column, but the nested fields don't show up as dimensions I can use.
+I've connected my MySQL data source. Some columns are JSON, with nested objects or arrays inside. Holistics treats each one as a single field, so the inner values don't show up as dimensions. How do I expose them in models and datasets?
 
 ## Answer
 
-Holistics sees a JSON column as a single field, so the nested fields inside it don't show up as dimensions on their own. What you do next depends on the shape of the value:
+### The data we'll work with
 
-- **Object or scalar** (e.g. `{"id": 101, "name": "Alice"}`) - one value per row, so you can pull each field out as its own dimension using a JSON path.
-- **Array** (e.g. `[{"product_id": "P001"}, {"product_id": "P002"}]`) - many values per row, so you have to flatten the array into its own table first, one row per element.
+Throughout this guide we'll use one table, `customer_orders`, with two JSON columns - `customer` and `items`. One example row:
 
-### Objects: extract as dimensions
+| order_id | order_date | customer | items |
+|---|---|---|---|
+| 1001 | 2026-05-04 | `{"id": 101, "name": "Alice", "vip": true, "address": {"city": "Chicago"}}` | `[{"product_id": "P001", "name": "Mouse", "quantity": 2, "price": 15.00}, {"product_id": "P002", "name": "Keyboard", "quantity": 1, "price": 45.00}]` |
 
-For a value like `{"id": 101, "address": {"city": "Hanoi"}}`, use MySQL's JSON path operators to pull fields out:
+What we want in the report builder:
 
-- `->>` returns the value as unquoted text - use this for string fields.
-- `->` returns the value in JSON form - use this for booleans and numbers, or when you want to chain further paths (e.g. `customer -> '$.address' ->> '$.city'`).
+- **Customer info as order attributes.** Customer fields like `id`, `name`, `is_vip`, and `city` should be selectable as dimensions directly on the orders table - one value per order, just like `order_date`.
+- **One row per item.** Each item in the `items` array becomes its own row so we can group by product and aggregate quantities or revenue.
 
-You can either add dimensions in your model definition:
+The end result is two flat tables:
+
+<iframe width="100%" height="300" src='https://dbdiagram.io/e/69f95f7fddb9320fdcd643dd/69f963d7c6a36f9c1b04614e'> </iframe>
+
+<br/>
+
+**`customer_orders`**
+
+| order_id | order_date | customer_id | customer_name | is_vip | city |
+|---|---|---|---|---|---|
+| 1001 | 2026-05-04 | 101 | Alice | true | Chicago |
+
+**`order_items`**
+
+| order_id | product_id | product_name | quantity | price | revenue |
+|---|---|---|---|---|---|
+| 1001 | P001 | Mouse | 2 | 15.00 | 30.00 |
+| 1001 | P002 | Keyboard | 1 | 45.00 | 45.00 |
+
+### Rule of thumb
+
+Look at the JSON shape. If a column holds a single object (like `customer`), extract its fields as extra columns on the same row. If a column holds an array (like `items`), flatten it into a separate table with one row per element.
+
+---
+
+### Scenario 1: Object or scalar - extract inline
+
+**Why this works**
+
+The JSON value on each row is a single object or scalar, so you can read a field out with a JSON path expression inside the dimension. The extraction happens at query time every time the field is used.
+
+**Option A: SQL passthrough in a dataset**
+
+Quick and ad-hoc - no model changes needed. Use [SQL passthrough](/as-code/reference/sql-passthrough-functions) to extract fields directly in the dataset:
 
 ```aml
-dimension customer_id {
-  label: 'Customer ID'
-  type: 'number'
-  // highlight-next-line
-  definition: @sql {{ #SOURCE.customer }} -> '$.id' ;;
-}
+sql_number('JSON_VALUE', customer_orders.customer, '$.id')           // customer_id
+sql_text  ('JSON_VALUE', customer_orders.customer, '$.name')         // customer_name
+sql_truefalse('JSON_VALUE', customer_orders.customer, '$.vip')       // is_vip
+sql_text  ('JSON_VALUE', customer_orders.customer, '$.address.city') // city
+```
 
+**Option B: Model dimension**
+
+Reusable across datasets. Define the extraction once in the model:
+
+```aml
 dimension customer_name {
   label: 'Customer Name'
   type: 'text'
@@ -46,37 +84,34 @@ dimension is_vip {
 }
 ```
 
-Or extract ad-hoc in a dataset using a [SQL passthrough function](/as-code/reference/sql-passthrough-functions) with `JSON_VALUE`:
+**MySQL path operators**
 
-```aml
-sql_number('JSON_VALUE', customer_orders.customer, '$.id')
-sql_text('JSON_VALUE', customer_orders.customer, '$.name')
-sql_truefalse('JSON_VALUE', customer_orders.customer, '$.vip')
-```
+- `->>` returns unquoted text - use for strings.
+- `->` returns a JSON value - use for booleans, numbers, or to chain (e.g. `customer -> '$.address' ->> '$.city'`).
 
-The video below walks through the workflow of adding a SQL passthrough field inside a dataset:
+---
 
-<figure class='video-container'>
-  <iframe src="https://www.youtube.com/embed/26KXoCWKtUQ" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</figure>
+### Scenario 2: Array - flatten with SQL
 
-:::note Syntax in the video
-The demo uses PostgreSQL syntax (`jsonb_extract_path_text`). On MySQL, swap that for `JSON_VALUE` as shown above.
-:::
+**Why inline won't work**
 
-### Arrays: flatten first
+`items` holds many values per row, so it can't map to a single dimension. Instead, flatten it into a separate table where each element gets its own row, then join it back to orders.
 
-For a value like `items: [{"product_id": "P001", "quantity": 1}, {"product_id": "P002", "quantity": 2}, ...]`, a single row can't hold the array as a dimension. Unnest it into one row per element with `JSON_TABLE`:
+**How**
+
+Create a [query model](/docs/query-models) (or a view on MySQL) using `JSON_TABLE`:
 
 ```sql
 SELECT
-  co.id AS order_id,
+  co.order_id,
   co.order_date,
   i.product_id,
   i.product_name,
   i.quantity,
-  i.price
+  i.price,
+  i.quantity * i.price AS revenue
 FROM customer_orders co
+-- highlight-start
 CROSS JOIN JSON_TABLE(
   co.items,
   '$[*]' COLUMNS (
@@ -86,11 +121,18 @@ CROSS JOIN JSON_TABLE(
     price        DECIMAL(10, 2) PATH '$.price'
   )
 ) AS i;
+-- highlight-end
 ```
 
-Run this either as a view on the MySQL side or as the [query model](/docs/query-models) inside a Holistics. Either way the flattened output can be modeled and joined back to `customer_orders` on `order_id`.
+Now both tables from the target schema are in place - order-level dimensions and item-level breakdowns live in the same dataset.
 
-:::info MySQL version notes
-- **`JSON_VALUE`** requires MySQL 8.0.21+. On older versions, use `JSON_EXTRACT` instead — but note it returns values in JSON form, so string values come back with their surrounding quotes (e.g. `"Alice"` instead of `Alice`). Wrap it in `JSON_UNQUOTE` to strip them: `sql_text('JSON_UNQUOTE', sql_text('JSON_EXTRACT', customer_orders.customer, '$.name'))`.
-- **`JSON_TABLE`** requires MySQL 8.0+. On older versions, flatten arrays manually using `JSON_EXTRACT` + `JSON_LENGTH`.
-:::
+---
+
+### Version & dialect caveats
+
+- **`JSON_VALUE`** requires MySQL 8.0.21+. On older versions, use `JSON_EXTRACT` instead, but note it returns values in JSON form - strings come back quoted (`"Alice"` rather than `Alice`). Wrap with `JSON_UNQUOTE`:
+
+  ```aml
+  sql_text('JSON_UNQUOTE', sql_text('JSON_EXTRACT', customer_orders.customer, '$.name'))
+  ```
+- **`JSON_TABLE`** requires MySQL 8.0+. On older versions, flatten arrays with `JSON_EXTRACT` + `JSON_LENGTH`, or move the unnesting into your ETL.
