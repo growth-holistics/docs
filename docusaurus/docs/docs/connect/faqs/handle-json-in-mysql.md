@@ -111,7 +111,7 @@ SELECT
   i.quantity,
   i.price,
   i.quantity * i.price AS revenue
-FROM customer_orders co
+FROM {{ #customer_orders }} co
 -- highlight-start
 CROSS JOIN JSON_TABLE(
   co.items,
