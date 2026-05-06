@@ -19,5 +19,5 @@ A new `Auto` option is available in the abbreviation picker alongside `None / K 
 
 ## Learn more
 
-- [Set up number format](/docs/data-format#custom-formatting) - configure via the GUI
+- [Number format in GUI](/docs/data-format#custom-formatting) - configure via the GUI
 - [Number format in AML](/as-code/number-format#abbreviation-optional) - as-code syntax reference
