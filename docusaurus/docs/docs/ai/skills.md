@@ -52,11 +52,11 @@ Skill fin_profit_and_loss {
 
   disabled: H.current_user.team != "Finance" //Only Finance team can use
 
-  description: ''''
+  description: '''
     Produces a P&L for a given period.
     Use when a user asks for a P&L, income statement, or profitability 
     — e.g., "show me the P&L for Q2," "how profitable were we last month," "income statement YTD."
-  ''''
+  '''
 
   content: @md
     Pull revenue, COGS, and all expenses from ${finance_dataset}.
