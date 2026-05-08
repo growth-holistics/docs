@@ -1278,7 +1278,7 @@ const sidebars = {
           items: [
             { type: "doc", id: "docs/authentication/sso/index", label: "Overview" },
             { type: "doc", id: "docs/authentication/sso/okta", label: "Okta" },
-            { type: "doc", id: "docs/authentication/sso/azure-active-directory", label: "Azure AD" },
+            { type: "doc", id: "docs/authentication/sso/entra-id", label: "Entra ID (Azure AD)" },
           ],
         },
         {

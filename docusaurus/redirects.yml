@@ -1601,7 +1601,7 @@ redirects:
 
   # 2025-05-16
   - src: /docs/sso-integration-with-azure
-    dst: /docs/authentication/sso/azure-active-directory
+    dst: /docs/authentication/sso/entra-id
 
   # 2025-05-16
   - src: /docs/sso-integration-with-okta
@@ -2089,3 +2089,9 @@ redirects:
   # 2026-04-29: AI roadmap page removed; superseded by global /roadmap board
   - src: /docs/ai/roadmap
     dst: /docs/ai
+
+  # 2026-05-08: Azure AD SSO doc renamed to Entra ID following Microsoft rebrand
+  - src: /docs/authentication/sso/azure-active-directory
+    dst: /docs/authentication/sso/entra-id
+  - src: /docs/authentication/sso/azure-ad
+    dst: /docs/authentication/sso/entra-id
