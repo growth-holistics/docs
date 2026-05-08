@@ -65,11 +65,6 @@ After changing your week definition in **Admin Settings**, please refresh your d
 
 If the new setting is still not applied, please send us a support ticket via support@holistics.io.
 
-**2. Our Holistics account is on version 3.0 but why can't we find this setting in Admin Settings?**
+**2. Our Holistics account is on version 2.0 / 2.5 / 2.7. How can we try the Week Start Day Setting?**
 
-Since the new changes may affect your current reports, we are gradually opening this feature to each 3.0 account. However, we expect to release it to all 3.0 accounts on 10 June 2021. <br/>
-In case you want to try it ealier, please share your case via support@holistics.io. 
-
-**3. Our Holistics account is on version 2.0 / 2.5 / 2.7. How can we try the Week Start ay Setting?**
-
-Currently, we only support this setting on Holistics 3.0 version by default. If you are on other previous versions and want to try our new feature, please share your case via support@holistics.io. 
+Currently, we only support this setting on Holistics 3.0 version onwards. If you are on previous versions and want to try our new feature, please share your case via support@holistics.io. 
