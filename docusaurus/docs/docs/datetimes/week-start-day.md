@@ -67,4 +67,4 @@ If the new setting is still not applied, please send us a support ticket via sup
 
 **2. Our Holistics account is on version 2.0 / 2.5 / 2.7. How can we try the Week Start Day Setting?**
 
-Currently, we only support this setting on Holistics 3.0 version onwards. If you are on previous versions and want to try our new feature, please share your case via support@holistics.io. 
+Currently, we only support this setting on Holistics 3.0 onwards. If you are on previous versions and want to try this feature, please share your case via support@holistics.io.
