@@ -3,7 +3,7 @@ slug: 2025-06-holistics-ai
 date: 2025-06-13
 ---
 
-# ✨ [Alpha] Holistics AI
+# ✨ Holistics AI
 
 We’re introducing a simpler, faster way to explore data in Holistics, without the need to write code, tap an analyst on the shoulder, or even build charts by dragging and dropping. You just need to chat with **Holistics AI**.
 

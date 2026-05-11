@@ -1,0 +1,44 @@
+# Git
+.git
+.gitignore
+
+# CI/CD
+.circleci
+.github
+
+# Editor/IDE
+.vscode
+.cursor
+
+# AI tools
+.claude
+.gemini
+
+# Development tools
+.flox
+.playwright-mcp
+
+# OS files
+.DS_Store
+**/.DS_Store
+
+# Local/temp files
+temp-docs
+*.local.md
+
+# Documentation (not needed for build)
+README.md
+CLAUDE.md
+OPENAPI.md
+PULL_REQUEST_TEMPLATE.md
+
+# Utility scripts (not needed for build)
+utils
+
+# Docker
+docker-compose.yml
+Dockerfile
+.dockerignore
+
+# Symlinks
+holistics

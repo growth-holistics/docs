@@ -20,7 +20,7 @@ Every relationship needs a few key pieces of information:
 - **Relationship type**: `many_to_one` or `one_to_one`
 - **Join fields**: The dimensions you're connecting between the two models
 - **Active status**: Whether the relationship should be enabled in your dataset
-- **Filter direction** (optional): Whether filters can flow in one or both directions (see [Controlling filter and grouping paths](/docs/filter-direction))
+- **Filter direction** (optional): Whether filters can flow in one or both directions (see [Controlling filter and grouping paths](/docs/joins/filter-direction))
 
 ## Defining Relationships Inside the Dataset File
 
@@ -167,4 +167,4 @@ When you hover over the relationship name in code mode, Holistics shows you a to
 | ---------------- | -------------------------------------------------------------------- |
 | rel              | The relationship this configuration applies to               |
 | active           | Whether this relationship should be active in the dataset (true/false)       |
-| filter_direction | Controls which direction filters and groupings can flow: `'one_way'` or `'two_way'` (defaults to `'two_way'`). See [Configuring fact-dimension compatibility](/docs/filter-direction) for details. |
+| filter_direction | Controls which direction filters and groupings can flow: `'one_way'` or `'two_way'` (defaults to `'two_way'`). See [Configuring fact-dimension compatibility](/docs/joins/filter-direction) for details. |

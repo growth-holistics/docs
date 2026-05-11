@@ -9,10 +9,10 @@ date: 2025-12-10
 
 :::tip Feature Availability
 - ✅ **CSV Import** is now available for everyone!
-- ⚒️ **Google Sheets Import** is under development, and will be released soon. If you want to join the waitlist for Google Sheets Import early access, contact us via this **[Beta Request form](https://form.jotform.com/230511857392457/prefill/68763709323636a3f73b9dc4abce)**.
+- ⏳ **Google Sheets Import** is not yet available.
 :::
 
-## Why Spreadsheet Analysis Is Still A Pain
+## Why spreadsheet analysis is still a pain
 
 Picture this: It's Monday morning, and your stakeholder needs insights from that customer survey data sitting in a spreadsheet. Or maybe you want to combine your CRM export with existing metrics for a one-time analysis. In traditional BI setups, you're looking at:
 
@@ -23,7 +23,7 @@ Picture this: It's Monday morning, and your stakeholder needs insights from that
 
 **What if you could skip all that and go straight to insights?**
 
-## The Solution: [Import CSV/Google Sheets Through Holistics](/docs/import-csv-googlesheets/)
+## The solution: [Import CSV through Holistics](/docs/import-csv/)
 
 <VideoPlayer src="https://cdn.holistics.io/product/modeling-csv-import-early-demo-20250708-789.mp4" />
 

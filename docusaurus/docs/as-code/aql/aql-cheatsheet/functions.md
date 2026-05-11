@@ -273,7 +273,7 @@ orders
 avg()
 
 #### Learn more
-[average (AQL Doc)](/as-code/reference/aggregator-functions#average)
+[average (AQL Doc)](/as-code/reference/aggregator-functions#average-alias-avg)
 
 
 ### min()
@@ -2521,7 +2521,7 @@ users.birthdate | age()
 - Number: The age in years
 
 #### Learn more
-[age (AQL Doc)](/as-code/reference/time-intelligence-functions#age)
+[age (AQL Doc)](/as-code/reference/time-intelligence-functions)
 
 <!-- group-description
 Table functions transform an input table expression into an output table result.

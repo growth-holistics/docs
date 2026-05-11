@@ -47,7 +47,7 @@ Dataset raw_ecommerce {
 
   relationships: [
   // define relationship between orders and users is many to one
-    rel(rel_expr: orders.user_id > users.id, active: true)
+    relationship(orders.user_id > users.id, true)
   ]
 }
 ```
@@ -79,7 +79,7 @@ Model users {
   measure user_count {
     type: 'number'
     label: 'Count Users'
-    definition: @sql count({{#SOURCE.id}});;
+    definition: @aql count(users.id) ;;
   }
 }
 ```
@@ -137,15 +137,13 @@ Model location {
 measure total_orders {
   label: 'Total Orders'
   type: 'number'
-  definition: @sql {{ id }};;
-  aggregation_type: 'count'
+  definition: @aql count(orders.id) ;;
 }
 
 measure total_users {
   label: 'Total Users'
   type: 'number'
-  definition: @sql count({{#SOURCE.id}});;
-  aggregation_type: 'custom'
+  definition: @aql count(users.id) ;;
 }
 ```
 
@@ -159,12 +157,11 @@ dimension created_at {
   type: 'datetime'
 }
 
-// This is a derived dimension based on the dimension above. A custom SQL is applied to extract the
-// year part of the timestamp.
+// This is a derived dimension based on the dimension above, using AQL.
 dimension created_at_year {
   label: 'Created At Year'
   type: 'number'
-  definition: @sql extract(year from{{ created_at }});;
+  definition: @aql date_part('year', orders.created_at) ;;
 }
 
 // This is a simple dimension, with explicitly defined column name.
@@ -176,21 +173,19 @@ dimension status {
   definition: @sql {{ #SOURCE.status }};;
 }
 
-// This is a dimension which uses case-when syntax.
+// This is a dimension which uses AQL case-when syntax.
 dimension age_group {
   label: 'User Age Group'
   description: "'Under 18', '18 - 22', '23 - 30', '31 - 40', 'Over 40'"
   type: 'text'
   hidden: false
-  definition: @sql
-    case
-      when {{ age }} < 18 then 'Under 18'
-      when {{ age }} >= 18 and {{ age }} < 23 then '18 - 22'
-      when {{ age }} >= 23 and {{ age }} < 31 then '23 - 30'
-      when {{ age }} >= 31 and {{ age }} < 41 then '31 - 40'
-      else 'Over 40'
-    end
-  ;;
+  definition: @aql case(
+    when: users.age < 18, then: 'Under 18',
+    when: users.age >= 18 and users.age < 23, then: '18 - 22',
+    when: users.age >= 23 and users.age < 31, then: '23 - 30',
+    when: users.age >= 31 and users.age < 41, then: '31 - 40',
+    else: 'Over 40'
+  ) ;;
 }
 
 
@@ -198,15 +193,7 @@ dimension age_group {
 dimension month_name {
   label: 'Month Name'
   type: 'text'
-  description: ''
-  definition: @sql
-    CONCAT(
-      EXTRACT(MONTH FROM TO_DATE(TO_CHAR({{ order_created_at }}, 'Month'), 'Month')),
-      ' - ',
-      TO_CHAR({{ order_created_at }}, 'Month')
-    )
-  ;;
-  hidden: false
+  definition: @aql date_format(orders.created_at, '%m - %B') ;; // example output: '12 - December'
 }
 ```
 
@@ -243,11 +230,13 @@ Relationship relationship_name {
 #### Many-to-One relationship
 ```aml
 // Relationship short form defined in dataset file, relationship type > is many_to_one
-rel(rel_expr: orders.user_id > users.id, active: true)
+relationship(ecommerce_cities.country_code > ecommerce_countries.code, true, 'one_way')
 ```
+
 #### One-to-One relationship
 
 ```aml
 // Relationship short form defined in dataset file, relationship type - is one_to_one
-rel(rel_expr: users.id - accounts.user_id, active: true)
+relationship(ecommerce_merchants.admin_id - ecommerce_users.id, true)
 ```
+

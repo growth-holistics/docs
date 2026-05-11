@@ -10,22 +10,21 @@ Each data model in Holistics has two types of field:
 - **Dimensions**: These are **non-aggregated fields** in a model which can refer directly to the underlying table's columns, or is created using non-aggregate functions to transform other dimensions.
 - **Measures**: These are created by using **aggregate functions** (SUM, COUNT, etc) and do not need to pre-define grouping dimension. Instead, the grouping will be added dynamically to the generated SQL when you combine Dimensions and Measures.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/405776e-Data_Model_Explained_-_v2.png" width="3006" height="1244" />
+<img alt="" title="" src="https://cdn.holistics.io/docs/readme/405776e-Data_Model_Explained_-_v2.png" width="800" />
 
 :::info
-In the Business Intelligence (BI) world, the words “metric” and “measure” are often used interchangeably. Some BI tools use the term “metric”, while others use “measure”. However, in general, these terms are intended to convey the same meaning. This makes sense, as the word “metric” is derived from the Greek word “metron”, which translates to “a means of measure”.
+In the Business Intelligence (BI) world, the words "metric" and "measure" are often used interchangeably. Some BI tools use the term "metric", while others use "measure". However, in general, these terms are intended to convey the same meaning. This makes sense, as the word "metric" is derived from the Greek word "metron", which translates to "a means of measure".
 
-In Holistics, we have **both “metric” and “measure”**, where “measure” is defined in a model, while [“metric” is defined at the dataset level](/docs/metrics-in-datasets).
+In Holistics, we have **both "metric" and "measure"**, where "measure" is defined in a model, while ["metric" is defined at the dataset level](/docs/metrics-in-datasets).
 :::
 
 ## Dimensions
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/v4/modeling/model-fields-dimensions.png" width="979" height="318"/>
-
+Dimensions are the building blocks of your data model. Here's how to add and configure them.
 
 ### Adding new dimensions
 
-  
+
 When creating a new Table Model or Query Model using Holistics's GUI, the model will be initialized with some dimensions:
 - In the case of Table Model, the dimensions represent the underlying columns of the table in the database
 - In the case of Query Model, the dimensions represent the columns in the result of your SQL
@@ -35,30 +34,33 @@ When you add a new column to the underlying table or query, you can click **Refr
 Dimensions can also be added manually:
 
 1. Go to the model view UI, click **Add -> Custom Dimension**,
-2. Input field name and SQL formula.
+2. Input field name and definition (SQL or AQL formula).
 3. Click **Create**, and a new column named will be created
-   
-<VideoPlayer src="https://cdn.holistics.io/docs/v4/modeling/demo-custom-dimension.mp4" />
 
 Below is the general form of the dimension's syntax. You can define dimension in **either SQL or [AQL](/as-code/aql)**. For more details on how to define dimension with AQL, please refer to [single model dimension](/docs/dimensions-in-datasets#single-model-dimension).
 
-```aml
-// SQL-based dimension
-dimension dimension_name {
-  label: 'Dimension Label'
-  type: 'text' | 'number' | 'date' | 'datetime' | 'truefalse'
-  description: 'Field Description'
-  hidden: true|false
-  definition: @sql {{ dimension }};;
-}
+```aml title="model_name.model.aml"
+Model  model_name {
+  ...
 
-// AQL based dimension
-dimension dimension_name {
-  label: 'Dimension Label'
-  type: 'text' | 'number' | 'date' | 'datetime' | 'truefalse'
-  description: 'Field Description'
-  hidden: true|false
-  definition: @aql aql_expression ;;
+  // SQL-based dimension
+  dimension dimension_name {
+    label: 'Dimension Label'
+    type: 'text' | 'number' | 'date' | 'datetime' | 'truefalse'
+    description: 'Field Description'
+    hidden: true | false
+    definition: @sql {{ dimension }};;
+  }
+
+  // AQL based dimension
+  dimension aql_dimension_name {
+    label: 'Dimension Label'
+    type: 'text' | 'number' | 'date' | 'datetime' | 'truefalse'
+    description: 'Field Description'
+    hidden: true | false
+    definition: @aql aql_expression ;;
+  }
+
 }
 ```
 
@@ -73,138 +75,103 @@ Some common scenarios you might want to manually defined dimensions:
 
 - To discretize a field with continuous value:
 
-  ```sql
-  CASE
-      WHEN {{ age }} > 30 then 'Older than 30 years old'
-      WHEN {{ age }} >= 18 and {{ age }} < 30 then '18 - 30 years old'
-      ELSE 'Under 10 years old'
-  END
+  ```aml
+  definition: @aql case(
+    when: users.age > 30, then: 'Older than 30 years old',
+    when: users.age >= 18 and users.age < 30, then: '18 - 30 years old',
+    else: 'Under 10 years old'
+  ) ;;
   ```
 
-- To combine values of two fields to create a new value (e.g `field_a + field_b`)
+- To combine values of two fields to create a new value (e.g `field_a + field_b`)
 
-  ```sql
-  {{ price }} - {{ discount }}
+  ```aml
+  definition: @aql orders.price - orders.discount ;;
   ```
 
-- To convert the data type of a field, such as converting an integer to a string: 
+- To convert the data type of a field, such as converting an integer to a string:
 
-  ```sql
-  CAST( {{ ranking }} AS STRING )
+  ```aml
+  definition: @aql cast(users.ranking, 'text') ;;
   ```
-        
+
 
 ## Measures
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/v4/modeling/model-fields-measures.png" width="801" height="353"/>
+Measures let you define reusable aggregation logic. Here's how to create them.
 
 ### Adding new measures
 
 :::info
 Please refer to [AML Measure Reference](/as-code/aml/field#measure) to learn more about all available parameters and their example usage.
 :::
-  
-To add a Measure in your Data Model: 
+
+To add a Measure in your Data Model:
 
 1. Go to the model view UI, click **Add -> Measure**,
-2. Input field name and SQL formula.
+2. Input field name and definition (SQL or AQL formula).
 3. Click **Create**, and a new measure will be created
 
+You can define a measure using either SQL or [AQL](/as-code/aql), but we recommend using AQL for most cases as it provides better syntax suggestions, typechecking, and validation. For more details, refer to [how to define metrics in AQL](/docs/what-is-a-metric#how-are-metrics-defined-in-aql).
 
-<VideoPlayer src="https://cdn.holistics.io/docs/v4/modeling/demo-measure.mp4" />
+```aml title="model_name.model.aml"
+Model model_name {
 
+  ...
 
-You can define a measure using **either SQL or [AQL](/as-code/aql)**. For more details on how to use AQL to define measure, please refer to [how to define metrics in AQL](/docs/what-is-a-metric#how-are-metrics-defined-in-aql).
+  // Simple aggregation
+  measure total_orders {
+    label: 'Total Orders'
+    type: 'number'
+    definition: @aql count(orders.id) ;;
+  }
 
-```aml
-// you can define measure using SQL aggregation functions
-measure measure_name {
-	label: 'Measure Name'
-	type: 'number' | 'date' | 'datetime'
-	definition: @sql count( {{ dimension }} );;
- }
+  // AQL measures support more advanced use cases, such as percent of total
+  measure total_orders_of_all_countries {
+    label: 'Total Orders of all Countries'
+    type: 'number'
+    definition: @aql orders.total_orders | of_all(countries) ;;
+  }
 
-// alternatively, you can explicitly use `aggregation_type` to declare the aggregation
-measure measure_name {
-	label: 'Measure Name'
-	type: 'number | date | datetime'
-	definition: @sql {{ dimension }};;
-	aggregation_type: 'count' | 'count distinct' | 'sum' | 'avg' | 'max' | 'min'
- }
+  measure country_orders_pct {
+    label: 'Country Orders Pct'
+    type: 'number'
+    definition: @aql orders.total_orders * 1.0 / orders.total_orders_of_all_countries ;;
+  }
 
-// you can also use AQL instead of SQL for measure definition
-measure total_orders {
-  label: 'Total Orders'
-  type: 'number'
-  definition: @aql count(orders.id) ;;
-}
-
-// AQL measure allows more complex use case not available in SQL measure, such as percent
-// of total use case below
-measure total_orders_of_all_countries {
-  label: 'Total Orders of all Countries'
-  type: 'number'
-  definition: @aql orders.total_orders | of_all(countries) ;;
-}
-
-measure country_orders_pct {
-  label: 'Country Orders Pct'
-  type: 'number'
-  definition: @aql orders.total_orders * 1.0 / orders.total_orders_of_all_countries ;;
 }
 ```
 
 ### When to use measures
 
-Measure is suitable when you have a complicated logic that the basic aggregation in the Exploration UI cannot satisfy. For example: 
+Measures are useful when you have aggregation logic that the basic aggregation in the Exploration UI cannot satisfy. For example:
 
 - When your aggregation involves conditions:
-    
-  ```sql
+
+  ```aml
   // Count only delivered orders
-  SUM(CASE WHEN {{ status }} == 'delivered' then 1 else 0 end)
+  measure delivered_orders {
+    label: 'Delivered Orders'
+    type: 'number'
+    definition: @aql count_if(orders, orders.status == 'delivered') ;;
+  }
   ```
-    
+
 - When your aggregation involves multiple fields:
 
-  ```sql
+  ```aml
   // Calculate profit
-  SUM( {{quantity}} * {{ price }} - {{ cost }})
+  measure profit {
+    label: 'Profit'
+    type: 'number'
+    definition: @aql sum(orders, orders.quantity * orders.price - orders.cost) ;;
+  }
   ```
 
-<!-- ## How to convert a SQL statement to a custom measure?
+## Important notes
 
-Holistics also has the **SQL Editor** to run SQL queries for ad-hoc analysis. After perfectly executing SQL queries to do a calculation, you want to put it into a custom measure. Please see how to do it via the below example:
-
-**Use-case:** You want to create a custom measure to find the total number of rows created in the last 30 days from a specific table.
-
-Here's the SQL query written and executes perfectly,
-
-```sql
-SELECT COUNT(*) FROM company_checklists 
-WHERE created_at between (NOW() - INTERVAL 1 MONTH) AND NOW()
-```
-
-But when putting it into a **custom measure** (without the SELECT word) gives you an error:
-
-<img alt="" title="" src="https://cdn.holistics.io/docs/best-practices/modeling/create_measure.png" width="984" height="730" />
-
-**Solution**: 
-
-The Custom Measure can only be **an expression** that will be put in the SELECT ****clause of the Model's query. Therefore, you should use this expression:
-
-```sql
-COUNT(
-  CASE {{ created_at }} BETWEEN (NOW() - INTERVAL '1 MONTH') AND NOW()
-  WHEN TRUE THEN 1
-  ELSE NULL END  
-)
-``` -->
-
-## Important Notes
-
-- Manually defined dimensions and measures can only refer to fields **within the same model**. If you need to create a **cross-model field**, you can use a [Query Model](/docs/query-models) to join the related models and combine fields in the SQL. Alternatively, you can use Holistics's [Cross-model Calculation feature](/as-code/amql/cross-model-reference) with AQL metrics. More details about AQL metrics can be found in [creating metrics in datasets](/docs/what-is-a-metric).
-- The value of manually defined dimensions and measures are calculated **at run time**, and when you use Persistence feature, they are not recorded to your database.
+- Manually defined dimensions and measures can only refer to fields **within the same model**. If you need to create a **cross-model field**, use Holistics's [Cross-model Calculation feature](/as-code/amql/cross-model-reference) with AQL metrics at the Dataset level. More details can be found in [creating metrics in datasets](/docs/metrics-in-datasets).
+- The value of manually defined dimensions and measures are calculated **at run time**, and when you use [Persistence](/as-code/aml/persistence) feature, they are not recorded to your database.
 
 ## Advanced Use Case
 

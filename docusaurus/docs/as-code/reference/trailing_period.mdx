@@ -8,7 +8,7 @@ import { example1 } from './trailing_period.js'
 
 
 ## Definition
-Calculates a metric over a specific number of date periods up to the current period [[1]](#ref_1). For example, you can apply this computation to determine the total orders you have in the last 3 months up until the current month [[1]](#ref_1), also known as Trailing 3 Months Metric.
+Calculates a metric over a specific number of date periods up to the current period (in the context of the current row, not the current month/period on your calendar). For example, you can apply this computation to determine the total orders you have in the last 3 months up until the current month, also known as Trailing 3 Months Metric.
 
 **Syntax**
 ```aml
@@ -36,7 +36,7 @@ count(orders.id) | trailing_period(orders.created_at, 3)
 
 **Output**
 
-A metric that calculates input `metric` over a specific number of date periods up to the current period [[1]](#ref_1).
+A metric that calculates input `metric` over a specific number of date periods up to the current period.
 
 ## Number-based Period Example
 
@@ -104,7 +104,3 @@ For example:
 
 - For a Trailing 3 Months Metric displayed as a KPI Metric (a single number), the metric will be calculated from October 1st, 2024, to December 31st, 2024 (assuming the last date in the dataset is in December 2022).
   <img src="https://holistics-cdn.s3.amazonaws.com/docs/as-code/trailing_period/no_grain.png" width="503"  height=" 85"/>
-
-
-<sub>Foot notes:</sub><br/>
-<sub id="ref_1">[1] month/period in the context of the current row, not the current month/period on your calendar.</sub>

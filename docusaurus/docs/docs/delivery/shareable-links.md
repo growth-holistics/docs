@@ -36,6 +36,10 @@ When a public user visits the password-protected link, he/she will have to enter
 
 ### Enforce Password for all Shareable Links 
 
+:::info SCS plan only
+This feature is exclusive to customers on the **Security Compliance Suite (SCS)** plan as part of info-security requirements. [View pricing plans](https://www.holistics.io/pricing/) for more details.
+:::
+
 If you want to make sure all of your Shareable Links are protected with passwords, contact Holistics at support@holistics.io to enable this feature. 
 
 :::info

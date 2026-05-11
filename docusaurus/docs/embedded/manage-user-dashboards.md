@@ -10,12 +10,12 @@ This is a Beta feature. The documentation and feature may change rapidly. You ca
 
 ## Introduction
 
-When you enable [self-serve dashboard creation](/embedded/self-serve-dashboards) for your embed users, their dashboards are stored in your Development environment as code files. This guide helps administrators view, monitor, and manage these dashboards.
+When you enable [user-built dashboards](/embedded/user-built-dashboards) for your embed users, their dashboards are stored in your Development environment as code files. This guide helps administrators view, monitor, and manage these dashboards.
 
 ![Managing user-created dashboards](https://media.holistics.io/4d93591c-embedded-manage-user-dashboards.png)
 
 :::info Setup required
-This feature requires Git integration and workspace configuration. See [Self-Serve Dashboard Creation](/embedded/self-serve-dashboards) for setup instructions.
+This feature requires Git integration and workspace configuration. See [user-built dashboards](/embedded/user-built-dashboards) for setup instructions.
 :::
 
 ## Managing user dashboards
@@ -95,6 +95,6 @@ User dashboard files follow a consistent naming pattern. The format is `${uname_
 
 ## Related resources
 
-- [Self-serve dashboard creation](/embedded/self-serve-dashboards) - Enable and configure the feature
+- [User-built dashboards](/embedded/user-built-dashboards) - Enable and configure the feature
 - [Identity and workspace settings](/embedded/identity-workspace) - Configure user roles and workspace permissions
 - [How user isolation works](/embedded/identity-workspace#how-user-isolation-works) - Understand the security model

@@ -27,7 +27,7 @@ Before setting up the MR workflow, ensure you have:
 
 - **Repository permissions**: Maintainer or owner role in the GitLab repository
 - **Token permissions**: Your GitLab administrator has enabled personal access tokens
-- **Network access**: For self-hosted GitLab, [Holistics IP addresses are whitelisted](/docs/data-centers#whitelist-holistics-data-center-ip-addresses)
+- **Network access**: For self-hosted GitLab, [Holistics IP addresses are whitelisted](/docs/security-compliance/data-centers#whitelist-holistics-data-center-ip-addresses)
 - **Git connection**: Your GitLab repository is already [connected to Holistics](/docs/git-version-control/external-git)
 - **GitLab version**: Your [GitLab version](https://docs.gitlab.com/user/version/) must be 17.0 or higher
 
@@ -156,7 +156,7 @@ For template syntax and examples, see [GitLab's template documentation](https://
 ### Integration Setup Issues
 
 - **Whitelist requirements**:
-    - If your GitLab instance is behind a firewall, make sure to whitelist our [Holistics IP addresses](https://docs.holistics.io/docs/data-centers#whitelist-holistics-data-center-ip-addresses)
+    - If your GitLab instance is behind a firewall, make sure to whitelist our [Holistics IP addresses](https://docs.holistics.io/docs/security-compliance/data-centers#whitelist-holistics-data-center-ip-addresses)
 - **API endpoint & port requirements (HTTPS 443 only)**:
     - Holistics will setup everything by calling the GitLab REST API over HTTPS on port 443 using the same domain you connected via Git. We do not use custom SSH ports for API traffic.
     - If previously you used `git@gitlab.dev:2222:holistics/holistics.git` to connect your repository to Holistics. Then Holistics will use this domain: `https://gitlab.dev/api/v4`   (HTTPS on port 443 not 2222) to make API calls

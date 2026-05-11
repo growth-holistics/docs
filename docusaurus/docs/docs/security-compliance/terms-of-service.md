@@ -1,5 +1,6 @@
 ---
-title: Terms of Service
+title: Terms of service
+sidebar_label: "Terms of Service"
 descriptions: "Learn about Holistics's Terms of Service"
 ---
 
@@ -152,7 +153,7 @@ Upon resolution of the conditions leading to the suspension, Holistics will prom
 
 * **6.1.3. “Application Metadata”** includes data pertaining to the usage of the Holistics software by the Customer, as well as descriptive information inputted by the Customer to label, contextualize, and define the logic of data within the Holistics platform. This category encompasses, without limitation, report titles, column and formatting settings, data field formulas, logic, labels, analytics modeling definitions, and data delivery recipients. Application Metadata serves to facilitate the organization, interpretation, and application of analytics definitions to facilitate self-service analytics.
 
-**6.2 Data Center Locations**: Holistics BI operates globally, with data centers in the US, Europe, and Asia. Customers can select the data center where their databases will be processed, in compliance with local data residency laws. More information on our data center locations is available at \[[https://docs.holistics.io/docs/data-centers](https://docs.holistics.io/docs/data-centers)\].
+**6.2 Data Center Locations**: Holistics BI operates globally, with data centers in the US, Europe, and Asia. Customers can select the data center where their databases will be processed, in compliance with local data residency laws. More information on our data center locations is available at \[[https://docs.holistics.io/docs/data-centers](https://docs.holistics.io/docs/security-compliance/data-centers)\].
 
 **6.3 Support Response Times:** Holistics BI responds to most support tickets within 2 business days for standard non-critical issues, often responding even quicker. More details can be found at \[[https://docs.holistics.io/docs/customer-support/support-sla](https://docs.holistics.io/docs/customer-support/support-sla)\]
 
@@ -160,7 +161,7 @@ Upon resolution of the conditions leading to the suspension, Holistics will prom
 
 **6.5 Support Impersonation:** Our support team may request permission to enable impersonation in-app for troubleshooting support tickets effectively. Users can disable this permission in-app at any time, and access in-app activity monitoring for transparency. Details on support impersonation are available at \[[https://docs.holistics.io/docs/customer-support/support-impersonation](https://docs.holistics.io/docs/customer-support/support-impersonation)\]
 
-**6.6 Data Retention and Deletion**: Upon termination of the Subscription Service due to subscription cancellation or the expiration of a trial period, Holistics will retain the Customer's data for a period of 180 days, or upon the customer’s request, whichever is earlier. Following this period, the data will be automatically removed from the system. This retention period allows Customers the opportunity to reactivate their subscription or retrieve their data before permanent deletion. Details on Data Retention can be found at \[[https://docs.holistics.io/docs/data-retention-period](https://docs.holistics.io/docs/data-retention-period)\]
+**6.6 Data Retention and Deletion**: Upon termination of the Subscription Service due to subscription cancellation or the expiration of a trial period, Holistics will retain the Customer's data for a period of 180 days, or upon the customer’s request, whichever is earlier. Following this period, the data will be automatically removed from the system. This retention period allows Customers the opportunity to reactivate their subscription or retrieve their data before permanent deletion. Details on Data Retention can be found at \[[https://docs.holistics.io/docs/data-retention-period](https://docs.holistics.io/docs/security-compliance/data-retention)\]
 
 **6.7 Suspension for Non-Payment:** If payment for Holistics BI is overdue, Holistics will issue three reminders as outlined in Section 4.12. If the overdue payment is not resolved within 30 days, access to the Service may be suspended.
 

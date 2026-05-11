@@ -10,7 +10,22 @@
   color: #f26522;
 }
 
+.linkedin,
+.linkedin:hover {
+  color: #0a66c2;
+}
+
 .x,
 .x:hover {
-  color: #1da1f2;
+  color: #000000;
+}
+
+[data-theme='dark'] .x,
+[data-theme='dark'] .x:hover {
+  color: #ffffff;
+}
+
+.newsletter,
+.newsletter:hover {
+  color: var(--ifm-color-primary);
 }

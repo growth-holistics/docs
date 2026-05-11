@@ -4,6 +4,7 @@ date: 2026-01-08
 title: "🔍 Search for Visualization Block in Reporting"
 description: "Search now includes visualization blocks in Reporting so you can find them by name or description."
 sidebar_label: "🔍 Search for Visualization Block in Reporting"
+tags: [enhancement]
 ---
 
 Our search capability has expanded beyond dashboards, allowing you to find visualization blocks by name or description.

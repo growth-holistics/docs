@@ -1,6 +1,6 @@
 ---
 slug: 2025-12-calculation-builder-updates-03
-title: "🧮 [Beta] Calculation Builder: Use in dev, Mode switch, Enhanced AAFs"
+title: "🧮 Calculation Builder: Use in dev, Mode switch, Enhanced AAFs"
 description: "Calculation Builder now lets you use GUI in development, switch GUI vs. Formula modes easily, and use enhanced AAFs with smarter date handling."
 date: 2025-12-23
 ---

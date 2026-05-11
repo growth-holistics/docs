@@ -9,7 +9,7 @@ image: "https://media.holistics.io/ae3d740d-embed-dynamic-dw.png"
 
 When implementing embedded analytics, you often need to **serve customers who each have their own separate databases**. Rather than creating duplicate dashboards for every customer, you can configure a single embedded dashboard that **dynamically connects to the appropriate database** based on which customer is viewing it.
 
-This guide walks you through setting up [Dynamic Data Sources](/docs/development/dynamic-data-source.md) for embedded analytics. You'll learn how to pass [user attributes](/docs/user-attributes) in your embed payload and have Holistics automatically route queries to the correct database.
+This guide walks you through setting up [Dynamic Data Sources](/docs/development/dynamic-data-source.md) for embedded analytics. You'll learn how to pass [user attributes](/docs/admin/user-attributes) in your embed payload and have Holistics automatically route queries to the correct database.
 
 ## How it works
 
@@ -47,7 +47,7 @@ Before you can pass user attributes in your embed payload, an admin must manuall
 
 For dynamic data sources, you'll typically create a user attribute named `data_source` (or any name you prefer — the name just needs to match what you reference in your AML code).
 
-Navigate to **Settings > User Attributes** and create the user attributes you need. See [User Attributes Documentation](/docs/user-attributes#add-new-user-attributes) for detailed instructions.
+Navigate to **Settings > User Attributes** and create the user attributes you need. See [User Attributes Documentation](/docs/admin/user-attributes#add-new-user-attributes) for detailed instructions.
 
 ![data_source user attribute](https://media.holistics.io/3301aeec-dynamic-datasource-user-attribute.png)
 
@@ -131,7 +131,7 @@ Each user attribute value is an **array of strings** — even when you're passin
 Your backend logic should determine the correct user attribute values based on your customer identification system.
 
 :::warning Remember to publish
-Your AML changes (dynamic variables, dataset configuration) only take effect in production after you [publish](/docs/development/dev-workflow#publish) them. Make sure to publish before testing your embed integration.
+Your AML changes (dynamic variables, dataset configuration) only take effect in production after you [publish](/docs/quickstart#publish) them. Make sure to publish before testing your embed integration.
 :::
 
 ## Alternative: Dynamic schema
@@ -182,4 +182,4 @@ embedded_payload = {
 
 - [Dynamic Data Sources](/docs/development/dynamic-data-source.md) — full reference including available variables, system user attributes, and built-in variables like `H.git.is_production`
 - [Dynamic Schemas](/docs/development/dynamic-schema.md) — switch schemas within the same database
-- [User Attributes](/docs/user-attributes) — managing user attributes in Holistics
+- [User Attributes](/docs/admin/user-attributes) — managing user attributes in Holistics

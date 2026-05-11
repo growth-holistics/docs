@@ -38,7 +38,7 @@ Follow these four steps to configure row-level permissions that control which da
 
 ### 1. Define user attribute
 
-Before using user attributes in dataset permissions, you must define them in Holistics. See: [User Attributes Documentation](/docs/user-attributes)
+Before using user attributes in dataset permissions, you must define them in Holistics. See: [User Attributes Documentation](/docs/admin/user-attributes)
 
 <img alt="GIF showing the process of adding a new user attribute in the Holistics UI" title="Adding a new user attribute" src="https://cdn.holistics.io/docs/readme/d12f2e8-add-new-attribute.gif" width="1918" height="982" />
 

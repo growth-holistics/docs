@@ -6,7 +6,7 @@ description: ""
 
 ## Introduction
 
-**Public Embedding (iFrame Embedding)** allows you to seamlessly integrate Holistics Dashboards into:
+**Public Embedding (iFrame Embedding)** allows you to integrate Holistics Dashboards into:
 * Websites and blog posts
 * Internal tools (e.g., Notion, Coda, wikis)
 * Any platform supporting iframes

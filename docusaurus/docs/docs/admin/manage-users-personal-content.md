@@ -1,5 +1,6 @@
 ---
-title: "Manage Users' Personal Content"
+title: "Manage users' personal content"
+sidebar_label: "Manage Personal Content"
 description: "Learn how admins can directly access and manage content in users' personal workspaces without impersonation"
 slug: /docs/admin/manage-users-personal-content
 toc_min_heading_level: 2
@@ -7,7 +8,7 @@ toc_max_heading_level: 3
 ---
 
 ## Introduction
-As an Admin, you can directly access and manage all content in any user's [personal workspace](/docs/workspaces.md#personal-workspace-old-private-workspace), including other admin accounts. This streamlines administrative tasks and eliminates the need for [impersonation](/docs/log-in-as-another-user) as a workaround.
+As an Admin, you can directly access and manage all content in any user's [personal workspace](/docs/admin/permission-system#personal-workspace), including other admin accounts. This streamlines administrative tasks and eliminates the need for [impersonation](/docs/admin/impersonation) as a workaround.
 
 ### Benefits
 This feature streamlines administrative tasks such as:
@@ -15,18 +16,18 @@ This feature streamlines administrative tasks such as:
 - Resolve cross-workspace dependencies
 - Manage other admin accounts (not possible via impersonation)
 
-### Direct Management vs. Impersonation Mode
+### Direct management vs. impersonation mode
 - **Direct management** is more efficient for content management tasks that span multiple users' workspaces, or accessing other admin accounts.
 - **Impersonation mode** is useful for troubleshooting permission issues or testing the user experience.
 
-## How to Access Users' Personal Content
+## How to access users' personal content
 1. Go to **Members' Spaces** in the left sidebar in **Reporting** environment. This lists the personal workspaces of all users in your organization.
 2. Find the user whose personal content you need to access
 3. Click on the user's name to open their workspace
 
 <img alt="Accessing a user's personal content from the Members' Space list" title="" src="https://media.holistics.io/6cc317d3-member-spaces.png" />
 
-## Admin Permissions on Users' Personal Workspaces
+## Admin permissions on users' personal workspaces
 - **What admins can do**:
   - View, edit, and delete existing items
   - Create new widgets
@@ -36,7 +37,6 @@ This feature streamlines administrative tasks such as:
   - Move or copy items to other users' workspaces
 
 ## FAQs
-
 #### 1. Are admin actions in users' personal workspaces logged?
 Yes. Admin actions on [Canvas dashboards](/docs/dashboards) are tracked via version control because they are as-code. While these logs are currently internal, we plan to make them visible to users in a future release.
 
@@ -47,7 +47,7 @@ This capability is available to all users with the Admin role. If you need more 
 Personal workspaces are designed for individual ownership and management. Allowing Admins to create new items directly in another user's personal workspace can cause confusion about ownership and accountability.
 
 If you need to provision content for users, consider these alternatives:
-- [Impersonate the user](/docs/log-in-as-another-user) to create the items
+- [Impersonate the user](/docs/admin/impersonation) to create the items
 - Create items in public workspace, and share them with the users
 - Guide users to create the items themselves
 

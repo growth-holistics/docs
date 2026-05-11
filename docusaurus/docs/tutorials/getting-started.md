@@ -1,5 +1,6 @@
 ---
-title: "Getting Started"
+title: "Walkthrough Tutorial"
+sidebar_label: "Walkthrough Tutorial"
 ---
 
 In this series of tutorials, you will go through a full Holistics workflow, from data modeling to dashboard development. We will explore a data set from [TMDB](https://www.themoviedb.org/) - a movie database website and answer questions like: 

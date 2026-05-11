@@ -1,24 +1,20 @@
 ---
-title: "Activity Logs"
+title: "Activity logs"
+sidebar_label: "Audit & Activity Logs"
 description: "Learn how to gain better insights into user behavior with Activity Logs Dashboard"
-slug: /docs/activity-logs
 ---
 
 ## Introduction
-
 The Activity Logs Dashboard is a realtime audit trail that documents each user’s activities, including what resources they have viewed/ made changes to, timestamp of dates and times and even their IP addresses. You can also use the built-in filter to query your desired log.
 
-## How to access 
-
+## How to access
 To access Activity Logs, go to <span style= {{ verticalAlign: "middle" }} class="material-icons">
 menu </span> Menu -> <span style= {{ verticalAlign: "middle" }} class="material-icons">list</span> Activity Logs.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/data-security/activitylog.png" width="2500" height="930" />
 
-## Filtering activities 
-
-### Action Filter
-
+## Filtering activities
+### Action filter
 All recorded users' activities will fall under one of our pre-set categories, which is helpful when you want to search by action type using this filter. 
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/filter1.png" width="2302" height="712" />
@@ -106,7 +102,7 @@ Below is the list of all recorded activity types in Holistics.
 
 <br/>
 
-### Target Class Filter
+### Target class filter
 This filter will help you scope down all operations that have been done against a particular target group. 
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/filter2.png" width="2328" height="784" />
@@ -154,6 +150,5 @@ Below is the list of all target classes in Holistics.
 </table>
 </div>
 
-## Data Retention Period
-
-Please refer to our [Data Retention Policy](/docs/data-retention-period) for more information.
+## Data retention period
+Please refer to our [Data Retention Policy](/docs/security-compliance/data-retention) for more information.

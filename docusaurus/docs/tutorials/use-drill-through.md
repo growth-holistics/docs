@@ -19,7 +19,7 @@ Assuming that we already have a **Movie Production Companies Overview** dashboar
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/tutorials/drill-through-01.png" width="1274" height="952" />
 
-With Holistics's **Drill-through** feature, you can seamlessly use a data point in dashboard A to filter and view dashboard B without leaving the dashboard A's view.
+With Holistics's **Drill-through** feature, you can use a data point in dashboard A to filter and view dashboard B without leaving the dashboard A's view.
 
 Let's go over the steps to do that!
 

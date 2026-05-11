@@ -1,6 +1,6 @@
 ---
-title: "Holistics AI Architecture"
-sidebar_label: "Architecture"
+title: "Why Holistics AI is Reliable"
+sidebar_label: "Why Holistics AI is Reliable"
 description: "How Holistics AI works internally"
 ---
 

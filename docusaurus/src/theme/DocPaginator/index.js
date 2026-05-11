@@ -1,14 +1,14 @@
 import React from 'react';
+import { useLocation } from '@docusaurus/router';
 import DocPaginator from '@theme-original/DocPaginator';
 import Button from '@mui/material/Button';
 import Divider from '@mui/material/Divider';
-// import Box from '@material-ui/core/Box';
 import ReactTooltip from 'react-tooltip';
 
-
-
-
 export default function DocPaginatorWrapper(props) {
+  const { pathname } = useLocation();
+  const mdUrl = pathname.replace(/\/$/, '') + '.md';
+
   return (
     <>
       <DocPaginator {...props} />
@@ -19,6 +19,17 @@ export default function DocPaginatorWrapper(props) {
           javascript: void (window.open('https://form.jotform.com/203208444780049?url=' + window.location.href, 'blank', 'scrollbars=yes, toolbar=no, width=500, height=508,top={window.outerHeight / 2 + window.screenY - ( window.outerH / 2)}'))
         }}>
           <span style={{ textTransform: 'none', color: '#ffffff', fontSize: '15px' }}>Send us feedback ►</span>
+        </Button>
+
+        <Button
+          variant="outlined"
+          size="small"
+          style={{ backgroundColor: '#009f6f' }}
+          href={mdUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span style={{ textTransform: 'none', color: '#ffffff', fontSize: '15px' }}>Open Markdown</span>
         </Button>
 
         <ReactTooltip id="feedback-prompt">

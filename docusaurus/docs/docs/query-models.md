@@ -6,7 +6,7 @@ description: "Go beyond what is provided in your database. Use Query Model to en
 :::info
 If you are familiar with dimension modeling tools like [dbt](https://www.getdbt.com/) or [Dataform](https://cloud.google.com/dataform), Holistics' query models serve similar purpose to those tools, providing a light-weight way to do dimensional modeling.
 
-For more details on when to model in dbt vs Holistics, please refer to [this document](/docs/dbt-integration/when-to-model-in-dbt-vs-holistics). We also support [dbt integration](/docs/dbt-integration/) that allows you to use both dbt and Holistics seamlessly.
+For more details on when to model in dbt vs Holistics, please refer to [this document](/docs/dbt-integration/when-to-model-in-dbt-vs-holistics). We also support [dbt integration](/docs/dbt-integration/) that allows you to use both dbt and Holistics together.
 :::
 
 ## Introduction
@@ -51,7 +51,7 @@ Please refer to [AML Query Model Reference](/as-code/aml/query-model) to learn m
 Below is a sample of how the Query Model syntax will look like. All of these codes will be generated when you create the model using the graphical UI, but you can also create the query model manually by writing from scratch:
 
 
-```aml
+```aml title="model_name.model.aml"
 Model model_name {
   type: 'query'
   label: "Model Label"
@@ -68,7 +68,7 @@ Model model_name {
   dimension dimension_name_1 {
     // dimension 1 definition
     label: 'Dimension Label 1'
-    type: 'text | number | date | datetime | truefalse'
+    type: 'text' | 'number' | 'date' | 'datetime' | 'truefalse'
     description: 'Field Description'
     hidden: true|false
     definition: @sql {{#SOURCE.column_name}};;
@@ -76,11 +76,11 @@ Model model_name {
 
   measure measure_name_1 {
     // measure 1 definition
-    label: 'Measure Name'
-    type: 'number | date | datetime'
-    definition: @sql {{#SOURCE.column_name}};;
-    aggregation_type: 'count | count distinct | sum | avg'
+    label: 'Measure Name 1'
+    type: 'number'
+    definition: @aql count(model_name.dimension_name) ;;
   }
+
 }
 ```
 

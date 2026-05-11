@@ -1,6 +1,7 @@
 ---
 slug: 2025-03-metric-rows-pivot-table
 date: 2025-03-14
+tags: [new-feature]
 ---
 
 # 🎡 Show Metrics as Rows in Pivot Table

@@ -6,21 +6,21 @@ import BlogSidebarMobile from '@theme/BlogSidebar/Mobile';
 /** BEGIN SWIZZLE */
 function groupSidebarByMonth(sidebar) {
 
-  const UPCOMING_LABEL = "Upcoming / Experimental";
+  const UPCOMING_LABEL = "Upcoming";
 
-  const groups = {}
+  const groups = {};
   groups[UPCOMING_LABEL] = [];
 
-  const regex = /^\/release-notes\/(\d{4}-\d{2})-/
+  const now = new Date();
+
   sidebar.items.forEach(item => {
-    const { permalink } = item;
-    const match = regex.exec(permalink);
-    if (match && match[1]) {
-      const month = match[1];
+    const itemDate = new Date(item.date);
+    if (itemDate > now) {
+      groups[UPCOMING_LABEL].push(item);
+    } else {
+      const month = `${itemDate.getFullYear()}-${String(itemDate.getMonth() + 1).padStart(2, '0')}`;
       if (!groups[month]) groups[month] = [];
       groups[month].push(item);
-    } else {
-      groups[UPCOMING_LABEL].push(item);
     }
   });
 

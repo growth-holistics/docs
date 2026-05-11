@@ -132,11 +132,11 @@ For detailed steps, see our [Explore Migration Guide](/docs/from-others/looker/e
 
 Unlike Looker's LookML-based access grants, Holistics manages permissions through its UI:
 
-- **Resource Access**: Control access to [Datasets](/docs/datasets#share-dataset) and [Dashboards](/docs/permission-system#dashboard-level-permission)
+- **Resource Access**: Control access to [Datasets](/docs/datasets#share-dataset) and [Dashboards](/docs/admin/permission-system#dashboard-level-permission)
 - **Row-level Security**: Similar to Looker's access filters, but configured in the UI
 - **Column-level Security**: Control access to specific fields
 
-See our [Permission System documentation](/docs/permission-system) for details.
+See our [Permission System documentation](/docs/admin/permission-system) for details.
 
 ### 5. Migrate Dashboards
 
@@ -159,6 +159,6 @@ For step-by-step instructions on migrating specific components:
 ## Additional Resources
 
 - [Project Structure](/docs/development/project)
-- [Development Workflow](/docs/development/dev-workflow)
+- [Quickstart](/docs/quickstart)
 - [AML Documentation](/as-code/aml)
-- [Permission System](/docs/permission-system) 
+- [Permission System](/docs/admin/permission-system) 

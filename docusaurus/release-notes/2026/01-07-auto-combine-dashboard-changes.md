@@ -4,6 +4,7 @@ date: 2026-01-07
 title: "🔀 Edit Dashboards Together Without Losing Changes"
 description: "Teams can now edit the same reporting dashboard simultaneously without losing each other's work. Holistics intelligently merges parallel changes while preserving version history."
 sidebar_label: "🔀 Edit Dashboards Together Without Losing Changes"
+tags: [new-feature]
 ---
 
 We’re excited to share an important upgrade to collaborative editing in **reporting dashboards**. Teams can now work on the same dashboard at the same time with far less risk of losing each other’s work.

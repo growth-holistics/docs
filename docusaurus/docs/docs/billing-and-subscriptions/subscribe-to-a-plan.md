@@ -1,12 +1,12 @@
 ---
 title: 'Subscribe to a paid plan'
+sidebar_label: "Subscribe to a Plan"
 description: "This guide contains instructions for subscriptions operations for Holistics customers"
 ---
 
 To subscribe to a plan, you will have to do it within Holistics. 
 
-## Access the Billing & Usage page 
-
+## Access the billing & usage page
 When you've signed in, click on your company name at the top-right hand corner and then click "**Billing & Usage**".
 Only users with the "**Admin**" role can see the billing page and perform billing functions such as subscribing to a plan and adjusting add-ons. 
 
@@ -15,7 +15,6 @@ If your billing needs to be handled by your accounts team, you can invite them t
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/faqs/billing/org-settings-dropdown-billing-and-usage.PNG" width="207" height="243" />
 
 ## Subscribe to a paid plan
-
 From the [billing page](https://secure.holistics.io/manage/billing):
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/billing/billing-1.png" width="1232" height="863" />
@@ -32,7 +31,7 @@ From the [billing page](https://secure.holistics.io/manage/billing):
 
    - **Entry Plan:** you can purchase 100 reports at a time by purchasing 100 object increments. 1 object = 1 report.
 
-   - **Standard Plan:** Reports are free. You can purchase 1 embedded worker at a time by purchasing 100 object increments. 100 objects is equal to 1 [embedded worker](/docs/job-queues-and-workers#what-is-a-workerconcurrent-worker).
+   - **Standard Plan:** Reports are free. You can purchase 1 embedded worker at a time by purchasing 100 object increments. 100 objects is equal to 1 [embedded worker](/docs/jobs/queues-and-workers#what-is-a-workerconcurrent-worker).
   
 3. **(Optional) Purchase adds-on**
    

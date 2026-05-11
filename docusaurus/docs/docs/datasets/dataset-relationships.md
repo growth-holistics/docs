@@ -37,7 +37,7 @@ When working with complex datasets, you may encounter situations where multiple 
 
 Holistics automatically resolves these ambiguous paths using an intelligent ranking algorithm that considers relationship patterns, explicit specifications, and path complexity. The system selects the most analytically appropriate path at query time, allowing you to keep all relationships active without manual intervention.
 
-For detailed information about how path ambiguity works, including the automatic resolution algorithm, common scenarios (like role-playing dimensions and galaxy schemas), and manual control options, see [Path Ambiguity in Dataset](/docs/dataset-path-ambiguity).
+For detailed information about how path ambiguity works, including the automatic resolution algorithm, common scenarios (like role-playing dimensions and galaxy schemas), and manual control options, see [Path Ambiguity in Dataset](/docs/joins/path-ambiguity).
 
 ## Other notes
 
@@ -55,6 +55,6 @@ In some cases, you will see we apply SELECT DISTINCT in the underlying query for
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/readme/b3b5250-Screenshot_4.png" width="1359" height="749" />
 
-First, this is part of our mechanism to avoid fan-out issue. For more information, please refer to our document about [fan-out issue](/docs/faqs/fan-out-issue.md)
+First, this is part of our mechanism to avoid fan-out issue. For more information, please refer to our document about [fan-out issue](/docs/joins/troubleshooting-fanout)
 
 Second, we see no value to display all records (even duplicated records) so we have applied SELECT DISTINCT to prevent showing redundant data. Our aim is to provide dataset's explorers an overview of their data.

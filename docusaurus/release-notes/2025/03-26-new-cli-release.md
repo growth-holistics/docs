@@ -1,6 +1,7 @@
 ---
 slug: 2025-03-new-cli-release
 date: 2024-03-26
+tags: [new-feature]
 ---
 
 # 🤖  All-New Holistics CLI: Developer-Friendly & More Powerful!

@@ -1,5 +1,6 @@
 ---
-title: "SSO Integration with Okta"
+title: "SSO integration with Okta"
+sidebar_label: "Okta"
 description: "Learn how to integrate Okta with Holistics to simplify user authentication and management"
 ---
 
@@ -7,7 +8,7 @@ These are instructions for setting up Holistics SAML SSO with Okta. If you use a
 
 You can always follow steps on Okta's website here:
 
-[Overview | Okta Developer](https://developer.okta.com/docs/guides/saml-application-setup/overview/)
+[Overview / Okta Developer](https://developer.okta.com/docs/guides/saml-application-setup/overview/)
 
 ## Create a new application integration
 
@@ -23,7 +24,7 @@ You can always follow steps on Okta's website here:
 - **App name**: `Holistics`
 - **You can download Holistics logo via [this link](https://cdn.holistics.io/v3/SSO/holistics-logo.png)**
 
-## SAML Settings
+## SAML settings
 
 <img alt="saml-settings" title="" src="https://cdn.holistics.io/v3/SSO/3-saml-settings.png" width="745" height="996" />
 
@@ -35,9 +36,9 @@ You can always follow steps on Okta's website here:
 - **Name ID format:** Identifies the SAML processing rules and constraints for the assertion's subject statement. You could use `Unspecified` since Holistics does not require any specific format.
 - **Application username:** Determines the default value for a user's application username. The application username will be used for the assertion's subject statement. You can select `Okta username`.
 - **Attribute statements (our recommended mapping):**
-    - email → user.email
-    - first_name → user.firstName
-    - last_name → user.lastName
+  - email → user.email
+  - first_name → user.firstName
+  - last_name → user.lastName
 
 ## Assign users to Holistics
 
@@ -45,7 +46,7 @@ In Okta's `Assignments` tab, you can now assign users to Holistics. At this mome
 
 <img alt="assignment" title="" src="https://cdn.holistics.io/v3/SSO/5-assignment.png" width="931" height="675" />
 
-## SAML Configuration for Holistics
+## SAML configuration for Holistics
 
 - Navigate to `General Settings`, and select the `Single Sign On` tab. You should see this:
 
@@ -54,5 +55,3 @@ In Okta's `Assignments` tab, you can now assign users to Holistics. At this mome
 - After that, you need to fill in the information to complete your setup. The information can be found in Setup Instruction of your Identity Provider
 
 <img alt="setup-instruction" title="" src="https://cdn.holistics.io/v3/SSO/7-setup-instruction.png" width="837" height="901" />
-
-

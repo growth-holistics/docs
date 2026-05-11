@@ -9,7 +9,7 @@ External Git is available to all customers in **Standard Plan and above**.
 
 ## Introduction
 
-Holistics stores your analytics code in an internal Git repository by default. Connecting it to your own external repository lets you use your team's existing Git tools and workflows on GitHub, GitLab, Bitbucket, or any SSH-compatible provider.
+Holistics stores your analytics code in an internal git repository by default. Connecting it to your own external repository lets you use your team's existing git tools and workflows on GitHub, GitLab, Bitbucket, or any SSH-compatible provider.
 
 Benefits of connecting an external repository:
 
@@ -20,70 +20,63 @@ Benefits of connecting an external repository:
 
 ## How it works
 
-When you connect an external repository, Holistics mirrors your analytics code there. 
+When you connect an external repository, Holistics mirrors your analytics code there.
 
-* Any change made in Holistics, on any branch, is pushed to the corresponding branch in your external repo. 
-* The `master` branch is treated as production: pushing or merging changes into `master` externally will trigger an auto-publish to Holistics production, but only if you've set up the [Pull Request workflow](/docs/continuous-integration/pr-workflow-auto-deploy) or [Publish API](/docs/continuous-integration/auto-publish).
+* Any change made in Holistics, on any branch, is pushed to the corresponding branch in your external repo.
+* The `master` branch is treated as production: pushing or merging changes into `master` externally triggers an auto-publish to Holistics production, but only if you've set up the [Pull Request workflow](/docs/continuous-integration/pr-workflow-auto-deploy) or [Publish API](/docs/continuous-integration/auto-publish).
 
-## How to connect {#how-to-connect}
+## How to connect
 
-:::info
-Your external repository must be **completely empty**: no commits, no README, no LICENSE, no default files of any kind.
+Holistics supports two connection methods. Pick the one that fits your setup:
+
+### [Upcoming] GitHub App (recommended for GitHub users)
+
+Connect at the **organization level**. One setup enables both code sync and PR workflow, with no SSH keys or personal access tokens to manage. The integration belongs to the organization, so team changes don't break anything.
+
+→ [Connect with GitHub App](/docs/git-version-control/connect-with-github-app)
+
+### SSH Deploy Key
+
+Connect using an SSH key pair scoped to a single repository. Required for **GitLab, Bitbucket, and other SSH-compatible providers**, and available as a fallback for GitHub users who can't install apps on their organization.
+
+→ [Connect with SSH Deploy Key](/docs/git-version-control/connect-with-ssh-deploy-key)
+
+:::info Repository must be empty
+Whichever method you choose, your external repository must be either **completely empty** (no commits, no README, no LICENSE) or **previously connected to Holistics**. Otherwise the git histories won't match and the connection will fail.
 :::
-
-1. Create an **empty Git repository** on your provider of choice.
-  
-    Regardless of which provider you use, make sure **not to initialize the repository with any default files** (README, LICENSE, etc.). Below is an example for GitHub:
-
-    <img src="https://cdn.holistics.io/docs/as-code/github-option.png" width="700" height="700" />
-
-2. In Holistics, navigate to the **Version Control Settings** page.
-
-    <img alt="Holistics Version Control Settings page with 'Connect to Git Provider' button." title="" src="https://media.holistics.io/177cfc4d-git-provider-list.png" width="700" />
-
-3. In the **Connect Git Provider** dialog, select your provider, **GitHub**, **GitLab**, or **Other** (for Bitbucket and any other SSH-compatible provider). Then enter your repository's **SSH URL** and click **Continue**.
-
-4. Holistics will generate a **Deploy Key** for your repository. Copy it and add it to your repository's settings:
-
-    <img alt="Holistics 'Connect Git Provider' dialog showing the generated Deploy Key to be copied." title="" src="https://cdn.holistics.io/docs/external-git/provider.png" width="700" height="700" />
-
-    Make sure to enable **Allow write access** — Holistics needs this to sync changes back to your repo.
-
-    <img alt="Git provider settings page for adding a deploy key, with the 'Allow write access' option highlighted." title="" src="https://cdn.holistics.io/docs/external-git/allow-write.png" width="800" height="800" />
-
-    :::info
-    The Deploy Key is a public key, even if exposed, it can't be used to access your repository on its own. Learn more about [how Deploy Keys are secured](#how-secure-deploy-key).
-    :::
-
-5. Navigate back to the **Version Control Settings** page and click **Test connection**.
-
-6. Once the connection is established, Holistics initializes your repository with a `master` branch and a set of folders — one for each object type that's synced.
 
 ## After connecting
 
 Here's how the sync works once you're connected:
 
 - **Holistics → external repo:** Any commit made in Holistics is automatically pushed to the corresponding branch in your external repository.
-- **External repo → Holistics production:** Changes merged into `master` in your external repo will be auto-published to Holistics production, as long as:
+- **External repo → Holistics production:** Changes merged into `master` in your external repo are auto-published to Holistics production, as long as:
   - You've set up auto-publish via [**Pull request workflow**](/docs/continuous-integration/pr-workflow-auto-deploy) (recommended) or the [**Publish API**](/docs/continuous-integration/auto-publish)
   - Your changes have no validation errors
 
 To get the most out of this setup, consider enforcing a [**pull request & code review process**](/docs/continuous-integration/pr-workflow-auto-deploy) on your external repository.
 
 :::danger
-Do not rewrite or modify commit history (e.g. force push) in your external repository. Holistics' sync depends on linear commit history, modifying it can cause unexpected behavior.
+Do not rewrite or modify commit history (e.g. force push) in your external repository. Holistics' sync depends on linear commit history, and modifying it can cause unexpected behavior.
 :::
 
 
 ## Frequently Asked Questions
 
-### 1. What happens if I unlink my connection to an external repository?
+### Which connection method should I use?
 
-![Dialog box confirming unlinking from an external Git repository](https://cdn.holistics.io/product/modeling-unlink-external-git-20250203-580.png)
+- **[GitHub App](/docs/git-version-control/connect-with-github-app)** if you're on GitHub and can install apps on your organization (or you're connecting a personal repo). It's the simplest, most secure setup.
+- **[SSH Deploy Key](/docs/git-version-control/connect-with-ssh-deploy-key)** for GitLab, Bitbucket, self-hosted Git, or when GitHub App install is blocked by your org.
+
+### What happens if I unlink my connection to an external repository?
+
+<img alt="Dialog box confirming unlinking from an external Git repository" title="Unlink external Git repository dialog" src="https://cdn.holistics.io/product/modeling-unlink-external-git-20250203-580.png" width="580" height="300" />
 
 No worries, unlinking won't delete your changes or break anything. Your projects and dashboards keep working normally because everything is stored in Holistics' internal repository. **You can unlink anytime without any impact**.
 
-### 2. Can I connect Holistics to an existing repository?
+Note that unlinking in Holistics does *not* uninstall the GitHub App (if you used that method) or remove the Deploy Key from your provider. If you want to fully remove access, do that from your Git provider's settings separately.
+
+### Can I connect Holistics to an existing repository?
 
 Yes, but only if the repository is either:
 - Completely empty, or
@@ -91,7 +84,13 @@ Yes, but only if the repository is either:
 
 Otherwise, the Git histories won't match and the connection will fail.
 
-### 3. How can I migrate my repository (e.g., from GitHub to GitLab or Bitbucket)?
+### Can I switch between connection methods later?
+
+Yes. You can switch between GitHub App and SSH Deploy Key (or vice versa) without recreating your repo. Unlink the current connection, then connect again using the other method. Your branches and commit history are preserved.
+
+See [Switching from SSH Deploy Key to GitHub App](/docs/git-version-control/connect-with-github-app#switching-from-ssh-deploy-key-to-github-app) for details.
+
+### How can I migrate my repository (e.g., from GitHub to GitLab or Bitbucket)?
 
 Here's how to switch providers:
 
@@ -99,25 +98,8 @@ Here's how to switch providers:
 2. In Holistics, unlink your current repository
 3. Connect to the newly imported repository
 
-### 4. Does Holistics support Bitbucket or other Git providers?
+### Does Holistics support Bitbucket or other Git providers?
 
-Yes, **Bitbucket** and any Git provider that supports SSH connections will work. In the Connect Git Provider dialog, select **Other** and enter your repository's SSH URL.
+Yes, **Bitbucket** and any Git provider that supports SSH connections work via the [SSH Deploy Key method](/docs/git-version-control/connect-with-ssh-deploy-key). In the Connect Git Provider dialog, select **Other** and enter your repository's SSH URL.
 
 For custom Git domains (e.g. a self-hosted GitLab or Gitea instance), we'll need to verify them first for security. Just [submit a verification request](https://form.jotform.com/201562151159045?ticketType[2]=true&priority14[1]=true&subject=Git%20Domain%20Verification%20Request) and our team will review and approve it.
-
-### 5. How secure is the Deploy Key method? {#how-secure-deploy-key}
-
-Short answer: Holistics only stores the **private key** on our servers, your Git provider only ever receives the **public key**, which is harmless on its own.
-
-In more detail, when you connect, Holistics generates an SSH key pair:
-- **Public Key**: This is what you paste into your Git provider's settings. Even if exposed, it grants no repository access without the corresponding private key.
-- **Private Key**: Stays on Holistics servers and is never exposed. It's protected with multiple layers:
-  - Encrypted with a passphrase
-  - The passphrase itself is also encrypted
-  - Stored in secure infrastructure with strict access controls
-
-Additional security properties:
-- The Deploy Key is scoped to a single repository, no broader account access
-- You control write permissions via the "Allow write access" toggle in your Git provider
-- You can revoke access instantly by removing the key from your repository settings
-- No OAuth tokens or app credentials are stored
