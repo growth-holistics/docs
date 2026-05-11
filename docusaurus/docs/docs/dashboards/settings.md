@@ -89,7 +89,7 @@ When enabled, the dashboard re-runs automatically whenever a filter, control, or
 
 This setting is off by default to avoid unexpected query costs on dashboards with many charts or intensive queries. Builders opt in for dashboards where immediate feedback matters and query cost is acceptable.
 
-**When to use:** simple dashboards, or dashboards used by non-technical viewers who expect data to update immediately after changing a filter.
+**When to use:** Simple dashboards or dashboards used by non-technical viewers who expect data to update immediately after changing a filter.
 
 **How to configure:**
 1. Go to **Dashboard Preferences** > **General**
