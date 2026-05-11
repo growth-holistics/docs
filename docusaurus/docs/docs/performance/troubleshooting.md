@@ -21,7 +21,7 @@ Try to narrow down to one of the more specific symptoms below (Pending, Running 
 1. Validate the cause using [Blocked Jobs Analysis](https://community.holistics.io/t/closed-beta-job-performance-analytics-dashboard/1793/3) of Job Performance Analytics
 2. Possible optimizations:
     - Optimize slow jobs (see "Running query…" below) to free up Report workers
-    - [Disable Dashboard auto-run](/docs/dashboards/settings#dashboard-auto-run)
+    - [Disable Dashboard auto-run on open](/docs/dashboards/settings#dashboard-auto-run)
     - Increase the [Per-user Report Job Limit](/docs/jobs/controls#limit-number-of-report-jobs-run-per-user)
     - Request to [increase your Report Workers](/docs/jobs/controls#increase-your-default-slots-for-specific-job-queues)
     - Adjust [Unused Job Timeout](/docs/jobs/controls#automatically-cancel-unused-jobs)
