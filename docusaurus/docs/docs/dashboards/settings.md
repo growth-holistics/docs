@@ -93,7 +93,7 @@ This setting is off by default to avoid unexpected query costs on dashboards wit
 
 **How to configure:**
 1. Go to **Dashboard Preferences** > **General**
-2. Toggle **Auto-run on changes** and save your change
+2. Toggle **Auto-run on changes** and save your changes
 3. Apply the change:
    - In **Development** mode: Publish your changes to Production
    - In **Reporting** mode: Reload the page
