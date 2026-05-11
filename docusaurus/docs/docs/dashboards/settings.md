@@ -3,7 +3,7 @@ title: "Canvas Settings"
 description: "Learn about the various settings available for Canvas dashboards, including canvas-specific and general dashboard settings."
 sidebar_label: "Canvas Settings"
 slug: /docs/dashboards/settings
-toc_max_heading_level: 3
+toc_max_heading_level: 4
 ---
 
 # Canvas dashboard settings
