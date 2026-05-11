@@ -64,14 +64,14 @@ We wrote an article on Best practices to [improve Holistics reporting performanc
 - You could also break up a dashboard into multiple dashboards to reduce the number of items that need to load on a single one. It is advisable to have a **maximum of 10 - 15 widgets** per dashboard for better report performance.
 - If a user wants to dive deeper into the details related to a certain section of a dashboard, they should be able to easily navigate to a new page or dashboard with that data using [Drill Through](/docs/interactions/drill-through) and [Cross-filtering](/docs/cross-filtering).
 
-#### Preload Dashboard
+#### Preload dashboard
 See:
 * [Preload Dashboard API](/api/v2/reference/dashboards-submit-preload)
 
-#### Disable Dashboard Auto-run
-See [Disable Dashboard Auto-run](/docs/dashboards/settings#dashboard-auto-run)
+#### Disable Dashboard auto-run
+See [Disable Dashboard auto-run](/docs/dashboards/settings#dashboard-auto-run)
 
-## Other Tips
+## Other tips
 
 - Your viewers can hide/unhide items on the chart by clicking on the legends
 - In addition to customizing click behavior, you can use [Text widgets](/docs/canvas-dashboard/text-block) to provide additional context, links to related dashboards, questions, or other relevant sites. Moreover, let’s use the `HTML` in the Text widget to embed videos and images to your dashboard or just create some inline CSS to style the text.
