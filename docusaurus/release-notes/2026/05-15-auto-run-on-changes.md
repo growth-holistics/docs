@@ -19,3 +19,5 @@ Previously, every change required a manual **Apply** click to take effect — ea
 3. Publish your changes (Development mode) or reload the page (Reporting mode)
 
 > **Note:** Auto-run on changes triggers a query on every filter, control, or source visualization change. For dashboards with many charts or heavy queries, keeping manual Apply can help avoid unnecessary query costs.
+
+Learn more: [Dashboard auto-run on changes](/docs/dashboards/settings#auto-run-on-changes)
