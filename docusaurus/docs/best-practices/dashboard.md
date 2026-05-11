@@ -69,7 +69,7 @@ See:
 * [Preload Dashboard API](/api/v2/reference/dashboards-submit-preload)
 
 #### Disable Dashboard Auto-run
-See [Disable Dashboard Auto-run](/docs/dashboards/settings#disable-dashboard-auto-run)
+See [Disable Dashboard Auto-run](/docs/dashboards/settings#dashboard-auto-run)
 
 ## Other Tips
 

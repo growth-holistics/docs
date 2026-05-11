@@ -24,7 +24,7 @@ Once archived, the following will happen:
 
 For **dashboards** specifically, once archived:
   - [Data schedules](/docs/delivery/export-data#export-to-email--slack--google-sheets--sftp--telegram) and [data alerts](/docs/delivery/data-alert) are paused.
-  - [Auto-run for dashboards](/docs/dashboards/settings#disable-dashboard-auto-run) is disabled.
+  - [Dashboard auto-run on open](/docs/dashboards/settings#auto-run-on-open) is disabled.
   - [Shareable links](/docs/delivery/shareable-links) and [embedded links](/docs/delivery/public-embedding) continue working as usual.
 
 ## Set up
