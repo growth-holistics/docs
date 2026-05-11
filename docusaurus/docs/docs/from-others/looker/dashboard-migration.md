@@ -152,7 +152,7 @@ Dashboard your_dashboard {
 	//highlight-start
 	settings {
 		timezone: 'America/Los_Angeles'
-		autorun: false
+		autorun_on_open: false
 		cache_duration: 10
 	}
 	//highlight-end
