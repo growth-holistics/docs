@@ -4,6 +4,7 @@ date: 2026-01-06
 title: "⚡ Saving Canvas Dashboard edits is now much faster, especially after heavy editing"
 description: "Saving Canvas Dashboard edits is now significantly faster (often 2x), especially after heavy editing sessions."
 sidebar_label: "⚡ Saving Canvas Dashboard edits is now much faster"
+tags: [enhancement]
 ---
 
 We've shipped a **performance improvement** that makes **saving edits on Canvas Dashboards** significantly **faster** (often 2x faster), especially when you’ve made lots of changes in one editing session.

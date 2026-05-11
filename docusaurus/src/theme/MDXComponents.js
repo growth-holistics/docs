@@ -12,9 +12,18 @@ const DocImage = (props) => {
   );
 };
 
+const DocTable = ({ style, ...props }) => {
+  return (
+    <div className="table-wrapper">
+      <table {...props} style={{ ...style, height: 'auto' }} />
+    </div>
+  );
+};
+
 export default {
   ...MDXComponents,
   img: DocImage,
+  table: DocTable,
   VideoPlayer: VideoPlayer,
   Tabs: Tabs,
   TabItem: TabItem,

@@ -3,7 +3,7 @@ slug: 2025-06-exploration-embedded-analytics
 date: 2025-06-18
 ---
 
-# 🧱 [Closed Beta] Embed Portal: Bring Self-Service Analytics To Your Customers
+# 🧱 Embed Portal: Bring Self-Service Analytics To Your Customers
 
 Your users want more than static charts: they expect to explore, filter, and build. But embedding full BI into your app means weeks of work: auth flows, permissions, versioning, dashboard builders, and visualization plumbing. 
 

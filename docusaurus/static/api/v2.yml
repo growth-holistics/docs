@@ -27,6 +27,10 @@ components:
       type: apiKey
       in: header
       name: X-Holistics-Key
+    BearerAuth:
+      type: http
+      scheme: bearer
+      description: OAuth 2.1 Bearer token authentication
   schemas:
     _ExampleArrayQueryParam:
       type: object
@@ -2528,6 +2532,9 @@ components:
         is_custom_measure:
           type: boolean
           nullable: true
+        primary_key:
+          type: boolean
+          nullable: true
         label:
           type: string
         model:
@@ -3387,6 +3394,38 @@ components:
       type: string
       enum:
         - openai
+        - gemini
+        - anthropic
+        - holistics_openai
+        - holistics_gemini
+        - holistics_anthropic
+    WebhookTenantResult:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+            - success
+            - failed
+            - skipped
+          description: The result status for this tenant
+        base_url:
+          type: string
+          description: The base URL of the tenant
+        tenant_name:
+          type: string
+          description: The name of the tenant
+        tenant_id:
+          type: integer
+          description: The ID of the tenant
+        message:
+          type: string
+          description: Optional message describing the result
+      required:
+        - status
+        - base_url
+        - tenant_name
+        - tenant_id
     BaseSecret:
       type: object
       properties:
@@ -3413,6 +3452,36 @@ components:
                 api_key:
                   type: string
                   nullable: true
+            settings:
+              type: object
+              properties:
+                base_url:
+                  type: string
+                  nullable: true
+        - $ref: '#/components/schemas/BaseSecret'
+    AnthropicSecret:
+      type: object
+      allOf:
+        - type: object
+          properties:
+            content:
+              type: object
+              properties:
+                api_key:
+                  type: string
+                  nullable: true
+        - $ref: '#/components/schemas/BaseSecret'
+    GeminiSecret:
+      type: object
+      allOf:
+        - type: object
+          properties:
+            content:
+              type: object
+              properties:
+                api_key:
+                  type: string
+                  nullable: true
         - $ref: '#/components/schemas/BaseSecret'
     Secret:
       type: object
@@ -3425,6 +3494,8 @@ components:
             propertyName: provider
             mapping:
               openai: '#/components/schemas/OpenAISecret'
+              anthropic: '#/components/schemas/AnthropicSecret'
+              gemini: '#/components/schemas/GeminiSecret'
     Tool:
       type: object
       properties:
@@ -3533,7 +3604,7 @@ components:
         Async result.
 
         The operation will be executed asynchronously in a Job. You can check
-        Job status using [Jobs APIs](/api/v2/reference/jobs). 
+        Job status using [Jobs APIs](#tag/Jobs). 
       content:
         application/json:
           schema:
@@ -4075,7 +4146,7 @@ paths:
         conditions, or default filter conditions if not submitted) and storing
         the widgets' results into Holistics cache.
 
-        Read more about [Data Caching](/docs/data-caching).
+        Read more about [Data Caching](/docs/performance/data-caching).
       tags:
         - Dashboards
       requestBody:
@@ -4291,7 +4362,7 @@ paths:
         See more details on how to export a widget at [Get
         Data](/api/v2/get-data). When the Job is finished, you can download the
         exported file using the [download export
-        API](/api/v2/reference/exports-download).
+        API](#tag/Exports/operation/Exports_Download).
       tags:
         - Dashboard Widgets
       requestBody:
@@ -4431,10 +4502,10 @@ paths:
         Notes:
 
         * To check job info and status, use [GET
-        /jobs/{id}](/api/v2/reference/jobs-get).
+        /jobs/{id}](#tag/Jobs/operation/Jobs_Get).
 
         * To download the result of an export job, use [GET
-        /exports/download](/api/v2/reference/exports-download).
+        /exports/download](#tag/Exports/operation/Exports_Download).
       x-holistics-internal: false
       tags:
         - Jobs
@@ -4745,10 +4816,10 @@ paths:
         *This feature is currently in Beta.*
 
 
-        Bust (invalidate) all exploration/report [cache](/docs/data-caching) of
-        the specified Data Source. After a successful busting, all
-        explorations/reports running on the specified Data Source will return
-        fresh data.
+        Bust (invalidate) all exploration/report
+        [cache](/docs/performance/data-caching) of the specified Data Source.
+        After a successful busting, all explorations/reports running on the
+        specified Data Source will return fresh data.
 
 
         Please note that this does not bust or trigger the Data Source's [Model
@@ -4765,6 +4836,49 @@ paths:
         '404':
           $ref: '#/components/responses/NotFoundError'
   /data_sources/upload_dbt_manifest: {}
+  /data_sources/upload_multiple_dbt_manifests:
+    post:
+      operationId: DataSources_UploadMultipleDbtManifests
+      summary: Upload Multiple dbt manifest.json Files
+      description: |
+        Upload multiple dbt manifest.json files for a data source atomically.
+        Files are staged synchronously (size-validated in the request); parsing
+        and the sync run as a background job. Poll `/api/v2/reference/jobs-get`
+        for completion.
+
+        Limits: at most 5 files per request, 2O0 MB per file.
+        Malformed JSON is reported via the job's failure status, not the HTTP
+        response.
+
+        Gated by the `data_source:dbt_multi_manifest_upload` feature toggle.
+      x-holistics-internal: false
+      tags:
+        - Data Sources
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                data_source_name:
+                  type: string
+                files:
+                  type: array
+                  items:
+                    type: string
+                    format: binary
+                  description: One or more manifest.json files to upload atomically
+              required:
+                - files
+      responses:
+        '200':
+          $ref: '#/components/responses/AsyncResult'
+        '400':
+          $ref: '#/components/responses/InvalidParametersError'
+        '403':
+          $ref: '#/components/responses/PermissionDeniedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
   /data_sets/{id}/submit_query:
     parameters:
       - $ref: '#/components/parameters/IntResourceId'
@@ -5344,8 +5458,8 @@ paths:
       operationId: UserAttributes_List
       summary: List User Attributes
       description: >-
-        List [User Attributes](/docs/user-attributes) including [System
-        Attributes](/docs/user-attributes#system-user-attributes)
+        List [User Attributes](/docs/admin/user-attributes) including [System
+        Attributes](/docs/admin/user-attributes#system-user-attributes)
       tags:
         - User Attributes
       parameters:
@@ -6219,6 +6333,43 @@ paths:
           $ref: '#/components/responses/UnauthorizedError'
         '404':
           $ref: '#/components/responses/NotFoundError'
+  /ai/skills:
+    get:
+      operationId: Ai_Skills
+      summary: List available AI skills
+      tags:
+        - AI
+      responses:
+        '200':
+          description: Successful response with list of skills
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  skills:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        name:
+                          type: string
+                          example: my_skill
+                        label:
+                          type: string
+                          nullable: true
+                          example: My Skill
+                        description:
+                          type: string
+                          example: Does something useful
+                        activation:
+                          type: string
+                          enum:
+                            - never
+                            - always
+                            - auto
+                        allow_user_control:
+                          type: boolean
   /tags:
     get:
       operationId: TaggingSystem_List
@@ -6445,7 +6596,14 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Message'
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/WebhookTenantResult'
+                required:
+                  - data
         '422':
           $ref: '#/components/responses/InvalidOperationError'
   /git_webhooks/gitlab_event:
@@ -6488,9 +6646,88 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Message'
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/WebhookTenantResult'
+                required:
+                  - data
         '422':
           $ref: '#/components/responses/InvalidOperationError'
+  /git_webhooks/github_app_event:
+    post:
+      operationId: GitWebhooks_GithubAppEvent
+      summary: Process GitHub App webhook events
+      description: >
+        Endpoint for receiving webhook events from the GitHub App integration.
+
+        Handles installation lifecycle events (install, uninstall, suspend,
+        unsuspend),
+
+        repository access changes, and repository events (pull requests,
+        pushes).
+
+        The request signature is validated via HMAC before processing. No
+        authentication is required.
+      tags:
+        - Webhook
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: GitHub App webhook payload containing event data
+      parameters:
+        - in: header
+          name: X-GitHub-Event
+          required: true
+          schema:
+            type: string
+          description: >-
+            The type of GitHub event that triggered the webhook (e.g.,
+            installation, push, pull_request)
+        - in: header
+          name: X-Hub-Signature-256
+          required: true
+          schema:
+            type: string
+          description: HMAC hex digest of the payload for signature verification
+      responses:
+        '200':
+          description: Event processed or skipped
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum:
+                      - skipped
+                      - processed
+                    description: >
+                      General result status.
+
+                      **skipped** — the event was not handled (unrecognized
+                      event type, suspended app, etc.).
+
+                      **processed** — the event was handled and per-tenant
+                      results are included.
+                  data:
+                    type: array
+                    description: >-
+                      Per-tenant processing results (present when status is
+                      processed)
+                    items:
+                      $ref: '#/components/schemas/WebhookTenantResult'
+                required:
+                  - status
+        '404':
+          $ref: '#/components/responses/NotFoundError'
 tags:
   - name: Jobs
     description: >-

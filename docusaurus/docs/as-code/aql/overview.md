@@ -1,18 +1,26 @@
 ---
 title: "AQL Overview"
-description: "AQL (Analytical Querying Language) is Holistics' metrics-based query language."
+description: "AQL is Holistics' purpose-built query language where metrics are first-class composable objects. It's the mechanism behind the expressive semantic layer, and the reason both AI and humans can reason from real business definitions instead of raw schema."
 slug: "/as-code/aql/"
 ---
 
-## Introduction
+## The paradigm shift: metrics as first-class objects
 
-AQL (Analytical Querying Language) is both a **query language and a metric definition language**. It leverages the data semantic model defined with AML to allow you to query your data in a higher abstraction manner, especially composing and reusing **metric-based queries**.
+In most BI tools, a metric is a SQL string with some metadata. Useful for slicing and grouping, but the moment you need a period comparison, a cohort, a percent-of-total, or any composition of metrics, the abstraction breaks. You fall back to writing more SQL, building more models, or copying logic into spreadsheets. This is what causes the [semantic ceiling](/docs/difference#the-semantic-ceiling).
 
-With AQL, you can quickly implement analytics use cases that are typically complicated in SQL. Things like [Percent of Total](/as-code/guides/aql-percent-of-total), [Nested Aggregations](/as-code/amql/level-of-detail#use-case-2-involving-a-higher-lod---nested-aggregation), [Level of Details](/as-code/amql/level-of-detail), among other things.
+AQL (Analytics Query Language) takes a different approach. **Metrics are first-class composable objects**, defined once, then combined, transformed, and reused. Period comparisons, level-of-detail modifiers, ratios across grains, nested aggregations: these stay inside the metric layer instead of leaking into derived tables.
 
-AQL is designed based on [Metrics-centric Thinking](https://community.holistics.io/t/the-ideal-semantic-layer-and-metric-centric-paradigm-blog-post/1507) paradigm. In AQL, **metrics are elevated to first-class status**, which means they can be defined, manipulated and reused, independently from tables and models.
+This paradigm shift is what makes the semantic layer **expressive**. And expressiveness is what makes it possible for both AI and human users to reason from your governed business definitions instead of raw schema. See [Why Holistics](/docs/difference) for the structural argument, and [Why Holistics AI is reliable](/docs/ai/architecture) for how AQL specifically enables trustworthy AI analytics.
 
-When executed, AQL compiles to SQL and thus works with most databases that use SQL. Currently supported databases are PostgreSQL, Amazon Redshift, Google BigQuery, Snowflake, Databricks, Microsoft SQLServer, Clickhouse; and more are being added.
+## What AQL is
+
+AQL is both a **query language and a metric definition language**. It leverages the data semantic model defined with [AML](/as-code/aml/) to query data at a higher level of abstraction, with composable metric-based queries as the centerpiece.
+
+With AQL, you can implement analytics use cases that are typically painful in SQL: [Percent of Total](/as-code/guides/aql-percent-of-total), [Nested Aggregations](/as-code/amql/level-of-detail#use-case-2-involving-a-higher-lod---nested-aggregation), [Level of Details](/as-code/amql/level-of-detail), period-over-period comparisons, cohort retention, running totals, all without falling back to custom SQL.
+
+When executed, AQL compiles deterministically to SQL and works with most SQL databases. Currently supported: PostgreSQL, Amazon Redshift, Google BigQuery, Snowflake, Databricks, Microsoft SQL Server, Clickhouse, with more being added. The compiled SQL is inspectable, which makes it useful both for debugging and for building trust in AI-generated queries.
+
+For a deeper structural argument on AQL versus SQL, see [AQL vs SQL](/as-code/aql/aql-vs-sql).
 
 ## Why AQL
 In the previous version of Holistics' semantic layer (3.0), [**metrics were defined using SQL**](https://docs-v3.holistics.io/docs/model-fields#adding-measures-to-data-model). This approach had the advantage of being familiar to data analysts and addressed SQL's scalability and reusability issues. However, our experience with common yet more advanced analytics use cases—such as [time comparisons](/as-code/reference/metric-function#time-based-functions) and metrics with varied [Level of Details](/as-code/amql/level-of-detail)—reveals that the effort required is still not ideal.

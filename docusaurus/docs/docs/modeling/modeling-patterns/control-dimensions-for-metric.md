@@ -82,9 +82,9 @@ The goal is to encode these rules directly into the model, so that invalid combi
 
 
 
-## The Solution: Single-directional relationships
+## The solution: Single-directional relationships
 
-To prevent invalid cross-fact paths, you can control the direction in which filters and groupings flow between models using the [`filter_direction`](/docs/filter-direction) property on relationships.
+To prevent invalid cross-fact paths, you can control the direction in which filters and groupings flow between models using the [`filter_direction`](/docs/joins/filter-direction) property on relationships.
 
 ![](https://media.holistics.io/519b492b-filter-direction-one-way.png)
 
@@ -92,7 +92,7 @@ Setting `filter_direction` to `one_way` allows dimensions to filter and group me
 
 The guiding principle: **dimensions describe facts, not the other way around.**
 
-## Applying This to a Multi-Fact Example
+## Applying this to a multi-fact example
 
 Consider an e-commerce dataset with two fact tables:
 

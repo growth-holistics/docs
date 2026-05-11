@@ -1,12 +1,12 @@
 ---
-title: "Data Usage Requests"
+title: "Data usage requests"
+sidebar_label: "Sharing Usage Data"
 description: "Gain insights into data usage with Holistics' support information sharing request guidelines"
 ---
 
 This guide provides insights into what information would generally be useful to Holistics support agents when sending sharing usage data requests.
 
 ## Suggested support information
-
 When you ask for data usage sharing, confirm with us first:
 
 1. The **fields** that you want to be included.
@@ -17,7 +17,6 @@ When you ask for data usage sharing, confirm with us first:
 Please make sure that you have the rights to request that data (your email must be registered in your Tenant in Holistics and you should be an admin).
 
 ## Frequently requests from our customers
-
 Here is a list of frequently requests:
 
 - I want a list of my current reports & dashboards

@@ -3,7 +3,7 @@ slug: 2025-06-calculation-builder
 date: 2025-06-20
 ---
 
-# 🧮 [Open Beta] Calculation Builder: Create Powerful Metrics Without Code
+# 🧮 Calculation Builder: Create Powerful Metrics Without Code
 
 AQL lets analysts build complex metrics much more easily, but learning it takes time. And we know not everyone has that luxury. That’s why we’re building **Calculation Builder** to let you tap into the full flexibility of AQL, through a **point-and-click** experience anyone can use.
 

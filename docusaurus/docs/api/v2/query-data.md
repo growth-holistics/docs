@@ -14,7 +14,7 @@ You specify which dimensions and metrics you want. Holistics executes the query 
 
 The API handles all the complexity: joining tables, applying aggregations, respecting relationships, and enforcing permissions. Your external application just receives clean, governed data.
 
-<VideoPlayer src="https://media.holistics.io/e1191356-query-data-api.mp4" />
+<VideoPlayer src="https://media.holistics.io/1db56fea-query-api.mp4" />
 
 ## Quick start
 

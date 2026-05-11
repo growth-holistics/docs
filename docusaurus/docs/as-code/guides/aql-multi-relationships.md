@@ -13,7 +13,7 @@ A grasp of these concepts will help you understand this documentation better:
 
 ## Introduction
 
-There may be instances when you need to disable certain relationships within your Dataset to avoid [ambiguities in the join path](/docs/dataset-path-ambiguity). Yet, there are a lot of cases where the disabled relationships are required to compute a metric.
+There may be instances when you need to disable certain relationships within your Dataset to avoid [ambiguities in the join path](/docs/joins/path-ambiguity). Yet, there are a lot of cases where the disabled relationships are required to compute a metric.
 
 :::tip Measures and Metrics
 

@@ -389,7 +389,7 @@ Here you specify the shapes to be used (bar, line, point...) and the style of th
 
 ### `encoding` property
 
-Here you specify which field you declared will map to which dimension of the chart. For example, in the [Field definition](#field-definition) seciton we have declared two fields: `a` and `b`. You will map them to the x and y axes of the chart like so:
+Here you specify which field you declared will map to which dimension of the chart. For example, in the [Field definition](#field-definition-properties) section we have declared two fields: `a` and `b`. You will map them to the x and y axes of the chart like so:
 
 ```json
 "encoding": {

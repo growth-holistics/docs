@@ -3,6 +3,7 @@ slug: 2026-01-05-auto-mapping
 title: "⚡ Build Charts Faster with Auto Mapping Fields"
 description: "Interact with dataset panel to build chart"
 date: 2026-01-05
+tags: [new-feature]
 ---
 
 # ⚡ Build Charts Faster with Auto Mapping Fields

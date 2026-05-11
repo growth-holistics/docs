@@ -30,7 +30,7 @@ To add a new SFTP connection, click **Add SFTP Connection** and fill in the requ
 <img alt="Configuration modal for a new SFTP connection" title="" src="https://cdn.holistics.io/docs/schedules/sftp-schedule-2.png" width="598" height="855" />
 
 :::tip Best Practice
-For security, restrict the SFTP user's permissions to only read and write files within a specific directory. We recommend creating a dedicated user for SFTP purposes rather than using an existing account. Check out [this guide](#how-to-setup-sftp-user-on-your-server) for step-by-step instructions
+For security, restrict the SFTP user's permissions to only read and write files within a specific directory. We recommend creating a dedicated user for SFTP purposes rather than using an existing account. Check out [this guide](#set-up-a-dedicated-sftp-user) for step-by-step instructions
 :::
 
 ### Set up scheduled export options

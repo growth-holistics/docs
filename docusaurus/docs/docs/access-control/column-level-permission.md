@@ -1,12 +1,12 @@
 ---
-title: "Column-level Permission"
+title: "Column-level permission"
+sidebar_label: "Column-Level Permission"
 description: "Restrict access control at the column level with Holistics' Column-level Permission feature"
 ---
 
 _(Or restricting user access control at the column level)_
 
 ## Introduction
-
 Sometimes in a report/dashboard, you want to restrict access control at the column level, allow/disallow certain users to see certain columns. In Holistics, we call this Column-level Permission.
 
 Consider some of these real-world use cases:
@@ -18,8 +18,7 @@ Consider some of these real-world use cases:
 
 Unlike [Row-level Permission](row-level-permission.md), this approach doesn't completely remove the rows for the users. Instead, it masks the column values (e.g., showing "(redacted)") for users who shouldn't see them.
 
-## Use Case
-
+## Use case
 In this post, we'll share with you how to implement the PII access example above where:
 
 - Managers have full PII access.
@@ -28,7 +27,6 @@ In this post, we'll share with you how to implement the PII access example above
 Once set up, whenever a user views the Orders report or dataset, appropriate PII check will take place to determine the user can see the customer information.
 
 ## Implementation
-
 The key idea is to make the dimension's SQL definition dynamic based on user attributes. We achieve this using [AML If-else expression](/as-code/aml/if-else) and [string interpolation](/as-code/aml/string-interpolation) directly in a [Table Model](/docs/table-models).
 
 Here's how it works:
@@ -38,22 +36,19 @@ Here's how it works:
 3. **Use an AML expression** to check the user's PII access and return either the actual column reference or a redacted string literal
 4. **Inject this expression** into the dimension's SQL definition via string interpolation
 
-### Step 1: Create user attribute `pii_access`
-
-Create a [user attribute](/docs/user-attributes) called `pii_access` with Number type. 0 will mean no access, and 1 will mean access.
+### Step 1: create user attribute `pii_access`
+Create a [user attribute](/docs/admin/user-attributes) called `pii_access` with Number type. 0 will mean no access, and 1 will mean access.
 
 <img alt="Column-level Permission for PII" title="" src="https://cdn.holistics.io/docs/v3/row-level-permission/clp-create-attr.png" width="772" height="464" />
 
-### Step 2: Create user group and assign attribute
-
+### Step 2: create user group and assign attribute
 Create a usergroup 'Managers'. Also set `pii_access` to 1 for this usergroup.
 
 Add all manager-level users to this group.
 
 <img alt="Column-level Permission for PII" title="" src="https://cdn.holistics.io/docs/v3/row-level-permission/clp-create-group.png" width="916" height="489" />
 
-### Step 3: Define the PII logic using an AML expression
-
+### Step 3: define the PII logic using an AML expression
 Create a constant that checks the user's `pii_access` attribute and returns either a redacted string literal or the actual column reference.
 
 ```aml title="users.model.aml"
@@ -97,8 +92,7 @@ Model users {
 - If the user **doesn't have** PII access, the expression returns a string literal `'(redacted)'`
 - If the user **has** access, it returns `{{ #SOURCE.email }}` which references the actual column
 
-### Step 4: Use the expression in the Table Model dimension
-
+### Step 4: use the expression in the table model dimension
 Apply the constant directly in the dimension's SQL definition using string interpolation.
 
 ```aml title="users.model.aml"
@@ -141,7 +135,6 @@ Model users {
 ```
 
 ### Result
-
 Done. Now when a user explores the `email` field, or views a chart/dashboard that uses this field, the system checks their PII access and shows the customer email only when they have been granted permission.
 
 <img alt="Column-level Permission for PII" title="" src="https://cdn.holistics.io/docs/v3/row-level-permission/clp-pii-dataset.png" width="1117" height="547" />

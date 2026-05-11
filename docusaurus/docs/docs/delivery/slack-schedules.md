@@ -50,7 +50,7 @@ You'll see the following form:
 
 ## Report Storage
 
-Reports are **uploaded directly to your Slack workspace** and remain available according to your Slack plan's [storage limits](https://slack.com/help/articles/115002422943-Message-file-and-app-limits-on-the-free-version-of-Slack#file-storage-limit).
+Reports are **uploaded directly to your Slack workspace** and remain available according to your Slack plan's [storage limits](https://slack.com/help/articles/115002422943-Message-file-and-app-limits-on-the-free-version-of-Slack#file-storage-limit). The download link Holistics generates for each delivery expires after **1 week**.
 
 :::info
 You may need to re-authorize Slack in Holistics to grant the file uploading permission. Visit the **Integration Settings** page, in the Slack Integration section, you will be prompted to authorize Slack again if the current token is outdated. Otherwise, if there is no prompt, that means the Slack token has enough permission and no further action is needed.

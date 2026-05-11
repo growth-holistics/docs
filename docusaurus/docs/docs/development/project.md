@@ -1,6 +1,7 @@
 ---
-title: "Set up a Holistics Project"
-sidebar_label: Holistics Project
+title: "Project structure"
+sidebar_label: Project Structure
+description: How a Holistics project is laid out on disk — models, datasets, dashboards, and folder conventions.
 ---
 
 ## Introduction

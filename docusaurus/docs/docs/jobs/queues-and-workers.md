@@ -1,0 +1,260 @@
+---
+title: "Job queue system and workers"
+sidebar_label: "Job Queues & Workers"
+description: "This document talks about Holistics Job Queue System: How we processes requests whenever users open a dashboard"
+---
+
+## What is a worker/concurrent worker?
+A worker (or concurrent worker) is an actor that actively processes jobs pushed into the queue. It sequentially handles jobs in the queue, with an available worker picking up the next job and processing it. Upon completion, the worker releases the job and proceeds to the next one.
+
+<img alt="" title="" src="https://cdn.holistics.io/docs/job-queue-system/concurrent-intro.png" width="6832" height="2335" />
+
+### How does it work?
+In Holistics, when a user opens a report, we construct an SQL query sent to the customer's data warehouse, wait for it to finish, and visualize the results.
+
+Since the analytical SQL queries take time (seconds to minutes), it is usually not a good idea to handle this using synchronous web requests. A more scalable solution is to use a *background job queue system.*
+
+A typical flow would look like:
+
+1. When a user views a report, a job is created and pushed into a job queue.
+2. A worker picks up the job, constructs the SQL queries, and then runs them against the customer’s data warehouse
+3. Once the query is finished, the result set is visualized and presented to the user’s browser.
+
+<img alt="" title="" src="https://cdn.holistics.io/docs/job-queue-system/high-level.png" width="11256" height="4188" />
+
+**What kind of actions will create a job?**
+
+Usually actions that involve running a SQL against the customer’s data warehouse:
+
+- Users viewing dashboards
+- Email schedules triggered
+- Etc.
+
+### Why are concurrent workers important?
+In an extreme scenario, with 20 users accessing 100 charts simultaneously, the Holistics application, without control, would generate 2000 database queries to the customers' database, potentially causing a crash, especially for a production database.
+
+Holistics workers actively manage concurrent database queries by limiting the customer to 5 workers. This ensures that no more than 5 queries run simultaneously, with others queued up.
+
+Therefore, increasing Concurrent Workers improves the querying process for both you and your customers. As your business scales, being charged based on Concurrent Workers is more cost-effective than the number of visualizations processed.
+
+## Job queues
+### Type of job queues
+_Each Holistics customer has their job queue and workers_. This ensures one customer overloading the job queue will have zero to little effect on other customers’ systems.
+
+Furthermore, depending on the nature of the job, it will be classified into different queues (or pools). For example, a **Report job** runs in a different queue than a **Data Transform job.**
+
+<img src="https://cdn.holistics.io/docs/job-queue-system/multiple_queue.png" width="500" height="500"    />
+
+### Default slots for specific job queues
+Below is the default list of job queues and their default worker count. This is a soft limit, which means that it can be increased by purchasing more workers.
+
+<table>
+<thead>
+  <tr>
+    <th>Queue</th>
+    <th>Default Slot</th>
+    <th>Action included</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>Default</td>
+    <td>20</td>
+    <td>1. Create/Update Custom Field<br/>2. Refresh Models and Dependant Models</td>
+  </tr>
+  <tr>
+    <td>Adhoc Query</td>
+    <td>5</td>
+    <td>
+      1. Adhoc SQL executions<br/>
+      2. Dataset explorations
+    </td>
+  </tr>
+  <tr>
+    <td>Filter</td>
+    <td>3</td>
+    <td>
+      1. Filter suggestion<br/>
+      2. Process filter in Dashboard
+    </td>
+  </tr>
+  <tr>
+    <td>Report</td>
+    <td>20</td>
+    <td>Execute report/widget</td>
+  </tr>
+  <tr>
+    <td>Prefetch</td>
+    <td>12</td>
+    <td>1. Prefetch Filter Cache <br/>2. Preload Dashboard  </td>
+  </tr>
+  <tr>
+    <td>Preview</td>
+    <td>3</td>
+    <td>1. Validate Data Import <br/>2. Preview Report/Query (Holistics Version &lt; 3.0)</td>
+  </tr>
+  <tr>
+    <td>Export</td>
+    <td>10</td>
+    <td>1. Export Dashboard <br/> 2. Export Dashboard Widget/Report</td>
+  </tr>
+  <tr>
+    <td>Email Schedule</td>
+    <td>2</td>
+    <td>Executing schedule (Email, Slack, SFTP, Google Sheet)</td>
+  </tr>
+  <tr>
+    <td>Data Source</td>
+    <td>15</td>
+    <td>
+      1. Test Data Source connection<br/>
+      2. Synchronize database schema
+    </td>
+  </tr>
+  <tr>
+    <td>Data Import (Version 3.0 and below)</td>
+    <td>2</td>
+    <td>Executing Data Import</td>
+  </tr>
+  <tr>
+    <td>Data Transform</td>
+    <td>2</td>
+    <td>Executing Data Transform (or Query Model Persistence)</td>
+  </tr>
+  <tr>
+    <td>Validate</td>
+    <td>5</td>
+    <td>
+      1. Validate Table Structure in Data Transform <br/>
+      2. Validate Query in Data Transform <br/>
+      3. Preview Data Transform
+    </td>
+  </tr>
+</tbody>
+</table>
+
+<table>
+<thead>
+  <tr>
+    <th>Embed Analytics Queue</th>
+    <th>Default Slot</th>
+    <th>Action included</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>Embed</td>
+    <td>0</td>
+    <td>
+      1. Execute Embedded Dashboard Widget/Report <br/>
+      2. Export Embedded Dashboard <br/>
+      3. Export Embedded Dashboard Widget/Report
+    </td>
+  </tr>
+</tbody>
+</table>
+
+If you want to enable our Embedded Analytics feature, please refer to our doc about [Embedded Analytics](/embedded/) for more information.
+
+Your account’s configuration might be different from the default above. Please contact us by sending an email to [support@holistics.io](mailto:support@holistics.io) to find out your current setup.
+
+Do note that the Embedded Analytics feature utilizes a special type of worker called Embed Worker. They are separate and can be manually adjusted from the Embed Analytics Manager.
+
+:::info Tip
+To view the exact number of Job Workers in your workspace, go to [Job Queues & Workers Monitoring](/docs/monitoring/job-monitoring#monitoring-job-queues--workers)
+:::
+
+### Life cycle of a job
+<img alt="" title="" src="https://cdn.holistics.io/docs/job-queue-system/job-statuses.png" width="1538" height="834" />
+
+:::info New Job Statuses
+We have rolled out new Job Statuses to make them more intuitive.  
+Please refer to this [Community post](https://community.holistics.io/t/survey-on-new-holistics-job-statuses/1269) for more details.  
+Note that Holistics [APIs](/api) still use the <i>old</i> Job statuses (<i>created</i> and <i>queued</i>).
+:::
+
+<table>
+
+<thead>
+<tr>
+    <th>Status</th>
+    <th>Description</th>
+    <th><i>API value</i></th>
+</tr>
+</thead>
+<tbody>
+  <tr>
+    <td><b>Pending</b></td>
+    <td>This job is waiting for an available job worker in your workspace.</td>
+    <td><i><code>created</code></i></td>
+  </tr>
+
+  <tr>
+    <td><b>Starting</b></td>
+    <td>This job is done waiting (queuing) and being picked up (started) by an available job worker. It is going to be executed shortly.</td>
+    <td><i><code>queued</code></i></td>
+  </tr>
+
+  <tr>
+    <td><b>Running</b></td>
+    <td>This job is being executed by a job worker.</td>
+    <td><code>running</code></td>
+  </tr>
+
+   <tr>
+    <td><b>Success</b></td>
+    <td>  
+      If the job runs successfully, it will have <b>success</b> status.
+    </td>
+    <td><code>success</code></td>
+  </tr>
+
+  <tr>
+    <td><b>Failure</b></td>
+    <td>   
+      If the job runs unsuccessfully, it will have <b>failure</b> status.
+    </td>
+    <td><code>failure</code></td>
+  </tr>
+
+   <tr>
+    <td><b>Cancelling</b></td>
+    <td>   
+      While a job is running, if you manually cancel the job, it will have <b>cancelling</b> status.
+    </td>
+    <td><code>canceling</code></td>
+  </tr>
+
+  <tr>
+    <td><b>Cancelled</b></td>
+    <td>
+      If the job is cancelled successfully, it will have <b>cancelled</b> status.
+    </td>
+    <td><code>cancelled</code></td>
+  </tr>
+
+  <tr>
+    <td><b>Existed</b></td>
+    <td>
+      When a job have this status, it means that this job coincides with the another existing Pending/Starting/Running job.<br/>
+      (See <a href="/docs/jobs/deduplication">Job de-duplication</a>)
+    </td>
+    <td><code>already_existed</code></td>
+  </tr>
+</tbody>
+</table>
+
+### Monitoring
+:::info
+To monitor your Holistics Jobs and Job Workers in real-time, please head to [**Job Monitoring**](/docs/monitoring/job-monitoring).
+:::
+
+## FAQs
+### Can we reallocate some or all of the internal workers to be embedded workers?
+Our core business model revolves around **internal self-service analytics**, with embedded analytics serving as a complementary add-on. We **have not**, from a commercial perspective, **accommodated** the transfer of workers or focused on supporting embedded dashboards.
+
+You can purchase additional embedded workers for your embedded dashboards. By doing so, you'll ensure sufficient spare capacity, preventing customers from waiting for workers to be freed up when using the dashboard concurrently.
+
+If your plan does not cater for embedded analytics, please <a href="https://form.jotform.com/222891687756070">fill out this form</a> and our team will contact you regarding your options.
+
+<!-- ### How to optimize my Job Queues and Workers? -->

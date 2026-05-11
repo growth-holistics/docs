@@ -1,95 +1,42 @@
 ---
-title: Developing in Development Workspace
+title: Development workspace
 sidebar_label: Development Workspace
-description: Introducing Holistics's development environment
+description: The IDE where you author AML — file types, naming rules, and Visual vs Code modes.
 ---
 
-
-## Introduction
-
-While business users will spend most of their time with dashboards and datasets, data asset builders (like data analysts, analytics engineers...) will spend a large portion of their time in the **Development workspace** to develop models, datasets and dashboards.
-
-In this document, we will walk you through the components of the Holistics Development workspace.
-
-## Components inside Development workspace
-
-When you clicked on the **Development** button on the header, you will be navigated to the Development workspace. This is where you will work with the files in your analytics code base.
+The **Development workspace** is where data builders author models, datasets, and dashboards as AML files. Open it via the **Development** button in the header.
 
 <VideoPlayer src="https://cdn.holistics.io/product/modeling-development-workspace-walkthrough-20250103-530.mp4" />
 
+The workspace surfaces a few standard panels:
 
-### Production & Development Modes
+- **Mode toggle**: switch between Production (read-only) and Development. See [Code Deployment](/docs/development/dev-prod-mode).
+- **Branch selector**: view and create branches. See [Branch Management](/docs/git-version-control/branch-management).
+- **Code action button**: context-aware action (Pull, Commit, Publish). See [PR Workflow](/docs/continuous-integration/pr-workflow-auto-deploy).
+- **Project Explore**: navigation tree on the left, file content viewer on the right.
+- **Project Settings**: link your project to an [external Git provider](/docs/git-version-control/external-git).
+- **Source Control**: review changes, [restore versions](/docs/git-version-control/version-restore), [delete branches](/docs/git-version-control/branch-management#delete-branch).
 
-On the top of the screen you will see the toggle between Production and Development modes. Production view is a read-only mode which shows the currently deployed analytics code, and the Development mode allows you to modify the code in different development branches. 
+The rest of this page covers the rules specific to writing files in the workspace.
 
-For more information, please refer to the dedicated [Development & Production modes](/docs/development/dev-prod-mode) document.
+## Supported files
 
-![Studio Toggle Modes](https://cdn.holistics.io/docs/studio/studio-toggle-modes.png)
+Holistics objects live in plain-text files with a `.<feature>.aml` extension:
 
+| File name                | Corresponding feature                                                               |
+| ------------------------ | ----------------------------------------------------------------------------------- |
+| `model_name.model.aml`     | [Data Model](/docs/data-model)                                                      |
+| `dataset_name.dataset.aml` | [Dataset](/docs/datasets)                                                           |
+| `dashboard_name.page.aml`  | [Canvas Dashboard](/docs/dashboards/)                                               |
+| `relationships.aml`        | [Model Relationships](/docs/relationships)                                          |
+| `schedules.aml`            | [Query Model Persistence Scheduling](/docs/persistence#2-create-persistence-schedule) |
+| `file_name.md`             | Markdown contents (e.g. `README.md`)                                                |
 
-### Current working branch
+You can create files of any extension, but only those above have meaning to Holistics.
 
-Right next to the Production - Development toggle is the working branch selector. From here you will know which branch of the code you are on, and you can also create new branches.
+## File names
 
-For more information, please refer to the dedicated [Branch Management](/docs/git-version-control/branch-management#create-branch) document.
-
-![Studio Branches](https://cdn.holistics.io/docs/studio/studio-branches.png)
-
-
-### Code action button
-
-On the top of the screen is a group of buttons to perform actions on your code base. Depending on the context, the button will serve a different function. 
-
-![code action button](https://cdn.holistics.io/product/modeling-code-action-button-20250103-531.png)
-
-For example: 
-
-| Button                      | Context                                                                                                                                               |
-| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Inactive                    | When you have just created a new development from the `master` branch, the button is inactive. The message "Up-to-date with production" is displayed. |
-| Pull from production        | When you switch to a development that is out-dated comparing to `master` branch.                                                                      |
-| Commit and resolve conflict | When you pull code from `master` into your current branch, and there are code conflicts.                                                              |
-| Commit changes     | When you have made changes to the current branch.                                                                                                     |
-| Publish        | When you want to Publish all of your changes to Reporting (for end-users to consume).                                                                                                                  |
-
-### Project Explore
-
-When you first click on the **Development** page on the header, you are greeted with the **Project Explore** screen
-
-Two main panels of this screen are the **navigation tree** on the left, and the **file content viewer** on the right. Depending on which file type you clicked on, the content viewer will have a different view. For example, this is the screen when you are viewing a Dataset file:
-
-![Studio Explore Dataset](https://cdn.holistics.io/docs/studio/studio-explore-dataset.png)
-
-
-### Project Settings
-
-Project Settings is the next item on the leftmost bar of your workspace.
-
-Project Settings screen is where you manage high level settings for your AML Project. For now, the only setting is to link/unlink your current AML Project with an external Git provider, like GitHub or GitLab. For more details, please refer to the dedicated [External Git](/docs/git-version-control/external-git) document.
-
-![Studio Settings](https://cdn.holistics.io/docs/studio/studio-settings.png)
-
-
-### Source Control
-
-Source Control is the final item on the leftmost bar of your workspace. 
-
-The Source Control screen is where you perform high-level operations with your code base, for example:
-
-- [Version Restore](/docs/git-version-control/version-restore)
-- Review and discard changes
-- [Delete branches](/docs/git-version-control/branch-management#delete-branch)
-
-For more details about each operation, please refer to the dedicated docs.
-
-![Studio Source Control](https://cdn.holistics.io/docs/studio/studio-source-control.png)
-
-
-## Working with files in Development workspace
-
-### File names
-
-Files in Development workspace can have arbitrary name. For example, all of the following file names are valid:
+File names can be arbitrary. All of the following are valid:
 
 ```
 orders_master.model.aml
@@ -97,50 +44,43 @@ orders master.model.aml
 Orders@Master.model.aml
 ```
 
-However, it is good practice to follow a simple file name convention. Normally we recommend using `snake_case` for all file names.
+We recommend `snake_case`.
 
-:::caution Allowed characters in file name
+:::caution Allowed characters
 - Any Unicode characters except: `NUL`, `\`, `/`, `:`, `*`, `?`, `"`, `<`, `>`, `|`
-- No space character at the start or the end of the name
-- No period (.) at the end of the name
+- No space at the start or end of the name
+- No period (`.`) at the end of the name
 :::
 
-### Object names
+## Object names
 
-In contrast to file names, names of objects like models, datasets... have a stricter constraint. For example:
+Object names (models, datasets, etc.) are stricter than file names:
 
-- Object names must not start with numbers or special characters (except underscore)
-- Object names must not contain spaces or special characters
+- Must not start with a number or special character (except `_`)
+- Must not contain spaces or special characters
 
-All of the following object names are valid:
+Valid examples:
 
 ```
-// Models
 order_master
 OrderMaster
 _order_master
-
-// Datasets
 business_metrics
-BusinessMetrics
-_business_metrics
 ```
 
-However, we recommend using `snake_case` for all object names.
+We recommend `snake_case`.
 
-### File names vs. object names
+## File names vs. object names
 
 :::tip
-- File names and model/dataset names does not need to match, but it is  recommended to do so.
-- Changing model/dataset names after having used them in downstream objects will result in breakage.
-- You **can freely change file names** without worrying about breakage, as long as the names of contained object is not changed.
+- File and object names don't need to match, but matching them is recommended.
+- Renaming an object after it's referenced downstream will break those references.
+- File names can be changed freely as long as the object names inside don't change.
 :::
 
-In Development workspace, file names and the names of the contained model/dataset do not need to match. A typical usage of this feature is to have two (or several) different folders containing similar models & datasets files:
+A typical use of the file/object split is keeping similarly-shaped models in separate folders:
 
 ```
-// Note that all models and dataset names still need to be unique in the project
-
 data_warehouse
     ├── region_asia
     │   ├── orders.model.aml                // contains model orders_asia
@@ -150,35 +90,17 @@ data_warehouse
     └── region_europe
         ├── orders.model.aml                // contains model orders_europe
         ├── products.model.aml              // contains model products_europe
-        └── business_metrics.dataset.aml    // contains model business_metrics_europe
+        └── business_metrics.dataset.aml    // contains dataset business_metrics_europe
 ```
 
-To effectively implement this structure, you will need a convention and have a strong adherence to said convention. For most organizations, simply making files unique with prefixes and suffixes will be enough.
+Object names still need to be unique across the project, so use prefixes or suffixes to disambiguate.
 
+## Visual vs Code mode
 
-### Supported files
+Each file can be viewed in two modes:
 
-Since Holistics follows the "Infrastructure as Code" paradigm, objects like models, datasets, dashboards... can be defined in plain text files with `.<feature>.aml` extensions. Below is the list of files currently supported in Holistics's Development workspace.
-
-| File name                | Corresponding Feature                                                               |
-| ------------------------ | ----------------------------------------------------------------------------------- |
-| model_name.model.aml     | [Data Model](/docs/data-model)                                                      |
-| dataset_name.dataset.aml | [Dataset](/docs/datasets)                                                           |
-| dashboard_name.page.aml  | [Canvas Dashboard](/docs/dashboards/)                                      |
-| relationships.aml        | [Model Relationships](/docs/relationships)                                          |
-| schedules.aml            | [Query Model Persistence Scheduling](/docs/persistence#2-create-persistence-schedule) |
-| file_name.md             | Markdown contents, like `README.md`. Basic Markdown syntax are supported.           |
-
-You can create files of arbitrary extension in Development workspace, but only files with these extensions have meanings to Holistics, and their contents are rendered correctly in the UI.
-
-For more details about each feature, please refer to the dedicated document.
-
-### File content viewer
-
-In general, the file content viewer has two modes: **Visual** mode and **Code** mode. 
-- The **Code** mode displays file contents in plain text, and you will configure models, datasets, reports... using purely code.
-- The **Visual** mode, on the other hand, displays a graphical representation of the file content, and allows some simple interactions with the objects.
-
+- **Code mode**: plain-text AML, edited directly.
+- **Visual mode**: graphical representation of the file with limited inline edits.
 
 <Tabs defaultValue="1.0"
 values={[
@@ -197,8 +119,8 @@ values={[
 
 </Tabs>
 
-Depending on the file type, the Code and Visual modes behave differently. For more details, please check the dedicated document of each feature specified in the [Supported Files](#supported-files) section.
+The two modes write to the same underlying file. Behavior differs by file type — see the dedicated docs for each feature in the table above.
 
-### File organization
+## Project structure
 
-For more details about how to organize files, please refer to the [Set up a Holistics Project](/docs/development/project) document.
+For folder layout conventions, see [Project Structure](/docs/development/project).

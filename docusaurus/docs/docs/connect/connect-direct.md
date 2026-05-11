@@ -32,7 +32,7 @@ If you set up Holistics the first time, simply follow the in-app guide. If you'r
 
 In the Data Source Connection form:
 * **Display Name**: Input any name you want to represent the 
-* **Share this data source with all analysts**: Allow all other 'analyst' users to have access to this data source. Learn more about [access control](/docs/permission-system.md).
+* **Share this data source with all analysts**: Allow all other 'analyst' users to have access to this data source. Learn more about [access control](/docs/admin/permission-system.md).
 
 ## Invite others to help you with the connection
 

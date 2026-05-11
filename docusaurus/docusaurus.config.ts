@@ -28,6 +28,17 @@ const config: Config = {
   ],
   i18n: { defaultLocale: 'en', locales: ['en'], },
 
+  future: {
+    faster: {
+      swcJsLoader: true,           // Use SWC to transpile JS (instead of Babel)
+      swcJsMinimizer: true,        // Use SWC to minify JS (instead of Terser)
+      swcHtmlMinimizer: true,      // Use SWC to minify HTML
+      lightningCssMinimizer: true, // Use Lightning CSS to minify CSS
+      rspackBundler: true,         // Re-enabled after fixing CodeTabs component
+      mdxCrossCompilerCache: true, // Re-enabled after fixing CodeTabs component
+    },
+  },
+
   presets: [
     // Classic (Docs)
     [
@@ -40,6 +51,8 @@ const config: Config = {
           rehypePlugins: [rehypeKatex],
           docItemComponent: "@theme/ApiItem",
         },
+
+        blog: false, // Disable blog plugin
 
         theme: {
           customCss: [
@@ -55,7 +68,11 @@ const config: Config = {
     ],
   ],
 
-  themes: ["docusaurus-theme-openapi-docs"],
+  markdown: {
+    mermaid: true,
+  },
+
+  themes: ["docusaurus-theme-openapi-docs", "@docusaurus/theme-mermaid"],
 
   themeConfig: {
     // image: 'https://cdn.holistics.io/landing/home/og-img-23.png',
@@ -136,15 +153,16 @@ const config: Config = {
       items: [
         {
           to: '/docs/',
-          activeBaseRegex: 'docs(?!/charts|/visualizations)',
+          // Docs tab matches /docs/, /as-code/, /tutorials/, /guides/, /best-practices/, /faqs/
+          // Excludes /docs/charts, /docs/visualizations (Visualizations tab) and admin paths (Admin tab).
+          activeBaseRegex: '^/((docs(?!/charts|/visualizations|/authentication|/access-control|/admin|/billing-and-subscriptions|/customer-support|/security-compliance|/monitoring|/jobs|/performance))|as-code|tutorials|best-practices|faqs|guides)',
           label: 'Docs',
           position: 'left',
         },
         {
-          to: '/as-code/amql/',
-          label: 'AMQL',
-          // activeBasePath: 'as-code',
-          activeBaseRegex: 'as-code/[^guides]',
+          to: '/docs/admin',
+          label: 'Admin',
+          activeBaseRegex: '^/docs/(authentication|access-control|admin|billing-and-subscriptions|customer-support|security-compliance|monitoring|jobs|performance)',
           position: 'left',
         },
         {
@@ -171,10 +189,9 @@ const config: Config = {
           position: 'left' 
         },
         {
-          href: 'https://roadmap.holistics.io/',
+          to: '/roadmap',
           label: 'Roadmap',
           position: 'left',
-          className: 'navbar-item-no-icon',
         },
         {
           href: 'https://docs-v3.holistics.io',
@@ -218,10 +235,11 @@ const config: Config = {
         },
       },
     ],
+    './plugins/roadmap/index.ts',
     [
       './plugins/changelog/index.ts',
       {
-        blogTitle: 'Release Notes',
+        blogTitle: "What's New",
         blogDescription: 'Release Notes of Holistics.io',
         blogSidebarCount: 'ALL',
         blogSidebarTitle: 'Release Notes',
@@ -271,7 +289,12 @@ const config: Config = {
         }
       };
     },
-    'docusaurus-plugin-llms',
+    ['docusaurus-plugin-llms', {
+      generateMarkdownFiles: true,
+      preserveDirectoryStructure: true,
+      excludeImports: true,
+      removeDuplicateHeadings: true,
+    }],
   ].filter(Boolean),
 };
 

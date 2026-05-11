@@ -1,9 +1,10 @@
 ---
 slug: 2026-02-10-deprecate-quick-dashboards
 date: 2026-02-10
-title: "🚫 [Notice] Deprecate Quick Dashboard for new 4.0 accounts"
-sidebar_label: "🚫 [Notice] Deprecate Quick Dashboard for new 4.0 accounts"
+title: "⚠️ Deprecate Quick Dashboard for new 4.0 accounts"
+sidebar_label: "⚠️ Deprecate Quick Dashboard for new 4.0 accounts"
 description: "Quick dashboards are deprecated for newly created Holistics 4.0 accounts from February 10, 2026."
+tags: [update]
 ---
 
 Starting **February 10, 2026, newly created Holistics 4.0** accounts will **no longer have access to quick dashboards** by default.

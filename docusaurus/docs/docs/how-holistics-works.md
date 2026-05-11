@@ -1,48 +1,54 @@
 ---
 title: "How Holistics works"
-description: "This page provides an overview of how Holistics works, including its architecture, data modeling, and report building features"
+description: "The architecture: how Holistics sits on top of your warehouse, how the programmable semantic layer (AML) and the composable query language (AQL) fit together, and how a question flows through the system."
 ---
 
-This page gives a quick high-level understanding of how Holistics works, what are different components and how they interact with each other.
+If you want the design argument behind this architecture, read [Why Holistics](/docs/difference) first.
 
-## Holistics connects directly to SQL database
+## Architecture in one paragraph
 
-Holistics **require a SQL database**. Ideally this is a SQL data warehouse, but in some cases you can connect directly to your production SQL database.
+Holistics is a **thin client on top of your SQL data warehouse**. We don't store or process your raw data; your warehouse does. What Holistics adds is an [**expressive semantic layer**](/as-code/aql/) where business logic lives as composable code objects, kept durable by an [**analytics-as-code infrastructure**](/docs/analytics-as-code/) where every definition is version-controlled, reviewable, and promotable. Everything else (dashboards, AI, embedding, self-service) runs on top.
 
-Holistics **build SQL queries and execute them against your SQL database**. The resultset is then formatted and visualized to the end users. Holistics is a **thin client on top of the SQL data warehouse**, allowing you to utilize your data warehouse's storage and processing capabilities.
+![Holistics semantic layer flow: warehouse → data models → dataset → charts and dashboards](https://media.holistics.io/2fe4ecff-modeling-how-it-works.png)
 
-Because of this, Holistics also **[does not store or process your raw data](/docs/security-compliance/data-security#does-holistics-store-my-data)**. Your raw data sits securely within your system at all times. You retain full ownership and control over your data.
+## Holistics connects directly to your SQL warehouse
 
-## Data teams define business logic through modeling layer
+Holistics requires a SQL database. Ideally this is a SQL data warehouse (Snowflake, BigQuery, Redshift, Databricks, Postgres, etc.); in some cases you can connect directly to a production database.
 
-Unlike other common BI tools where it allows you to write and run a SQL query and turn the result into a chart (aka [SQL-to-chart BI tools](/faqs/create-reports-from-sql)), Holistics introduces a **modeling layer** where metrics and data logics are being defined.
+When a user runs an exploration, asks the AI a question, or loads a dashboard, Holistics builds a SQL query and executes it against your warehouse. The result set is then formatted and visualized. Because all heavy lifting happens in the warehouse, you get to use the storage and processing capacity you already pay for, and your raw data never leaves your system. See [Data security](/docs/security-compliance/data-security#does-holistics-store-my-data) for details.
 
-Holistics Modeling is an abstract layer that stores the **mapping between business logics and the physical data warehouse**. Based on these logic mappings, when a non-technical user accesses certain metrics, Holistics uses them to construct SQL queries against your data warehouse.
+Holistics handles the BI tier in your stack: the semantic layer plus everything that runs on top of it (dashboards, AI, embedding, self-service). For transformation, it integrates natively with [dbt](/docs/dbt-integration); for ingestion, use whatever EL/ETL tool you already run.
 
-![](https://media.holistics.io/2fe4ecff-modeling-how-it-works.png)
+## The semantic layer is where business logic lives
 
-With Holistics' latest version (4.0), data teams can do even more, such as defining models using code through Holistics’ **analytics-as-code languages** (AMQL) and utilizing **Git version control** systems to manage code changes. Moreover, data teams can **integrate with dbt** for streamlining their data transformations.
+Unlike SQL-to-chart BI tools where users write queries and turn results into charts, Holistics introduces a **semantic layer** between the warehouse and the people (and AI) that consume data.
 
-## Non-technical users explore data and build reports by themselves
+The semantic layer itself is written in **[AML (Analytics Modeling Language)](/as-code/aml/)** — a typed language purpose-built for analytics modeling. Models, dimensions, measures, datasets, and relationships are first-class language constructs (not the YAML key-value structures most BI tools use), and modules, extends, and constants keep code DRY at scale. AML is what makes the semantic layer **programmable**, the way YAML configs cannot be. See [AML vs YAML](/as-code/aml-vs-yaml) for the structural contrast.
 
-Because of the above logic mapping, non-technical users can now explore data and build reports **without having to learn SQL or relying on data teams**.
+Layered on top of the AML-defined semantic layer is **[AQL (Analytics Query Language)](/as-code/aql/)** — a composable query language for metrics. Metrics are first-class objects, not SQL strings, so logic like period comparisons, cohort retention, and ratios across grains stays *inside* the metric layer instead of leaking into derived tables and spreadsheets. See [AQL vs SQL](/as-code/aql/aql-vs-sql) for the structural contrast.
 
-Multiple reports are also using the same underlying business logic, ensuring data consistency and accuracy.
+When a user asks a question (through drag-and-drop, through AQL, or through Holistics AI), the request is resolved against the semantic layer, compiled to native SQL, and executed against your warehouse.
 
+This is the foundation that makes AI reliable: AI reasons from the same composable definitions humans use, not from raw schema. See [Why Holistics AI is reliable](/docs/ai/architecture) for the full mechanism.
 
-<!-- While this approach takes more setup time, the benefits are:
-- **Self-service**: Non-technical users can build their own reports without relying on data teams.
-- **Central definitions**: All business logic are centralized and organized in one place. -->
+## Everything is code, governed by Git
 
+Every definition is stored as code in a Git repository: models, metrics, datasets, dashboards, relationships, permissions. This is what keeps the semantic layer durable.
 
-## Full Setup of Holistics
+That means:
 
-A full Holistics workflow will contain 5 steps:
+- **Branches** for in-progress work
+- **Pull requests** for review and approval
+- **Validation** at compile time, before code merges
+- **Environments** to promote changes from dev to staging to prod
+- **History** for every change: who, when, and why
+- **Inspectable compiled SQL** so engineers can see exactly what runs
 
-1. **Connecting**: You connect Holistics to an existing SQL data warehouse.
-2. **Modeling**: Data teams use Holistics Data Modeling to model and transform analytics data. This model layer is reusable across reports & datasets.
-3. **Self-service**: Non-technical users can self-service explore data based on predefined datasets prepared by data teams. They can save their explorations into dashboards for future use.
-4. **Sharing**: Dashboards can be shared with others, or pushed to other platforms (email, Slack, web hooks, etc).
+You can edit through the GUI or write code directly in [AML Studio](/docs/development/aml-studio) — both write to the same code base. See [Version Control with Git](/docs/git-version-control/) and the [Analytics-as-Code overview](/docs/analytics-as-code/) for details.
 
+## What's next
 
-<img alt="Holistics Workflow" title="" src="https://cdn.holistics.io/docs/Intro/Holistics_mechanism_edited.jpg" width="2000" height="1017" />
+- **[Quickstart](/docs/quickstart).** The end-to-end builder workflow with videos and screenshots.
+- **[Walkthrough tutorial](/tutorials/getting-started).** Build a dataset and dashboard hands-on, step-by-step.
+- **[Key concepts](/docs/key-concepts).** Core abstractions and terminology.
+- **[Open semantic layer](/docs/open-semantic-layer).** Query the semantic layer from notebooks, internal apps, or AI agents.

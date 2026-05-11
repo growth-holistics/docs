@@ -1,5 +1,5 @@
 ---
-title: "Canvas dashboard"
+title: "Canvas Dashboard"
 description: "Canvas dashboard is our latest dashboard version that helps you create your data story from interactive visualizations, leveraging software development best practices like defining your dashboard as code and using standard version control."
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 slug: "/docs/dashboards/"
@@ -10,7 +10,7 @@ toc_max_heading_level: 3
 Holistics offers two dashboard types:
 
 - **Canvas dashboard**: Our latest, most innovative dashboard. We highly recommend using canvas dashboards for the best experience and advanced customization.
-- [**Quick dashboard**](/docs/dashboards/quick-dashboards): Now a legacy version. This version has been deprecated for all new accounts created since **February 10, 2026**. Existing accounts can also request to disable it. [Learn more](/docs/dashboards/#3-im-using-both-canvas-dashboards-and-quick-dashboards-is-the-older-version-going-to-be-deprecated-and-when).
+- [**Quick dashboard**](/docs/dashboards/quick-dashboards): Now a legacy version. This version has been deprecated for all new accounts created since **February 10, 2026**. Existing accounts can disable it via the Administration settings. [Learn more](/docs/dashboards/quick-dashboards#how-to-deprecate-the-quick-dashboard).
 
 For more details on the differences between these two dashboard types, see [this comparison section](/docs/dashboards/quick-dashboards#compare-canvas-dashboard-and-quick-dashboard).
 :::
@@ -23,7 +23,7 @@ Key features of Holistics canvas dashboards:
 
 - **Flexible layout control**: Position visualizations, filters, and text elements exactly where you need them without grid constraints. Arrange your dashboard to support your narrative and meet your specific design requirements.
 
-- **[Definition as code](#dashboard-as-code)**: Define your dashboard as code in AMQL for seamless version control through Git, reusable components, and bulk editing at scale.
+- **[Definition as code](#dashboard-as-code)**: Define your dashboard as code in AMQL for version control through Git, reusable components, and bulk editing at scale.
 
 - **Separate development environment**: Build and refine your dashboards in a dedicated Development workspace before deploying to production. This ensures end-users only see completed, ready-to-use dashboards while you work on improvements.
 
@@ -33,9 +33,9 @@ Key features of Holistics canvas dashboards:
 Canvas dashboards combine two key concepts: **[Block](#block)**, and **[Layout](#layout)**.
 
 ### Block
-A canvas dashboard is composed of modular units called **analytics blocks**. Think of it like constructing a LEGO castle from individual bricks — each block serves a specific purpose and can be combined in countless ways. 
-  
-Holistics provides a wide range of blocks: 
+A canvas dashboard is composed of modular units called **analytics blocks**. Think of it like constructing a LEGO castle from individual bricks — each block serves a specific purpose and can be combined in countless ways.
+
+Holistics provides a wide range of blocks:
 - **[Text block](/docs/canvas-dashboard/text-block):** To incorporate context and information into your dashboards. They support Markdown, images, and embedded videos. 
   <img alt="reporting-intro-to-blocks-text-blocks" title="reporting-intro-to-blocks-text-blocks" src="https://cdn.holistics.io/product/reporting-intro-to-blocks-text-blocks-20241011-316.png" width="2000" height="1000" style={{ boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)' }} />
 
@@ -71,9 +71,9 @@ And much more.
 ## How to create a canvas dashboard
 
 :::info
-Canvas dashboards in [Public workspace](/docs/workspaces.md#public-workspace) are accessible in both **Development** and **Reporting** environments. 
+Canvas dashboards in [Public workspace](/docs/admin/permission-system#public-workspace) are accessible in both **Development** and **Reporting** environments. 
 
-[Personal canvas dashboards](/docs/workspaces.md#personal-workspace-old-private-workspace) are only accessible in **Reporting**. Support for personal canvas dashboards in Development is under consideration.
+[Personal canvas dashboards](/docs/admin/permission-system#personal-workspace) are only accessible in **Reporting**. Support for personal canvas dashboards in Development is under consideration.
 :::
 
 ### Create a dashboard from scratch
@@ -112,13 +112,13 @@ Canvas dashboard is available exclusively on **Holistics version 4.0**. Please e
 Your existing dashboards will remain **fully functional and unchanged** after the migration.
 Holistics 4.0 is fully backward compatible for your account, so you can continue to use both quick dashboards (your current version) and the new canvas dashboards side-by-side. Everything will continue to work exactly as expected.
 
-**Our recommendation:** While your existing dashboards are supported, we strongly recommend converting them to canvas dashboards. As our most modern and innovative version, canvas dashboard offers the best overall experience and advanced capabilities, whereas quick dashboard is now maintained as a legacy version. If you'd like to fully commit to canvas dashboards and disable quick dashboards on your account, you can contact us to request deprecation.
+**Our recommendation:** While your existing dashboards are supported, we strongly recommend converting them to canvas dashboards. As our most modern and innovative version, canvas dashboard offers the best overall experience and advanced capabilities, whereas quick dashboard is now maintained as a legacy version.
 
 #### 3. I'm using both canvas dashboards and quick dashboards. Is the older version going to be deprecated, and when?
 
 Quick dashboards have already been deprecated for all new accounts created after *February 10, 2026*. For existing accounts, *there is no forced deprecation timeline* — your quick dashboards will continue to work as normal.
 
-However, if you'd like to simplify your workspace and go canvas-only, you can contact us to request to disable quick dashboards on your account at any time.
+However, if you'd like to simplify your workspace and go canvas-only, you can disable it via the Administration settings. [Learn more](/docs/dashboards/quick-dashboards#how-to-deprecate-the-quick-dashboard).
 
 **Behavior after deprecation:**
 
@@ -138,8 +138,8 @@ To convert a quick dashboard to a canvas dashboard, ensure the following:
 
 - Click the :arrow_up: button on your quick dashboard.
 - Choose the saving folder in:
-  - [**Public workspace**](/docs/workspaces#public-workspace): You can only choose folders where you have **create & edit child** or **edit** permission.
-  - [**Personal workspace**](/docs/workspaces#personal-workspace-old-private-workspace): You can save to any folder.
+  - [**Public workspace**](/docs/admin/permission-system#public-workspace): You can only choose folders where you have **create & edit child** or **edit** permission.
+  - [**Personal workspace**](/docs/admin/permission-system#personal-workspace): You can save to any folder.
 
 <VideoPlayer src="https://media.holistics.io/e4a01cad-final-generate-canvas-dashboard-reporting-docs.mp4" autoplay loop muted />
 

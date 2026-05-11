@@ -42,9 +42,9 @@ As your needs grow, you can:
 By default, the dimension list shows every available dimension from the dataset. This works fine for small datasets, but as your data model grows, users may face a long, unorganized list that makes finding the right dimension difficult.
 
 Customizing the dimension list solves this by letting you:
-- **Highlight relevant dimensions** — Surface the most useful breakdowns for each context
-- **Organize into logical groups** — Group dimensions by category (e.g., locations, products, user demographics)
-- **Guide the drill-down path** — Arrange fields in a natural hierarchy (e.g., continent → country → city)
+- **Highlight relevant dimensions**: Surface the most useful breakdowns for each context
+- **Organize into logical groups**: Group dimensions by category (e.g., locations, products, user demographics)
+- **Guide the drill-down path**: Arrange fields in a natural hierarchy (e.g., continent → country → city)
 
 Here's an example of a customized dimension list in action:
 
@@ -178,7 +178,7 @@ Note that the most restrictive configuration applies. In other words, for "Drill
 
 The breakdown groups you configure aren't just for end users—they also help Holistics AI provide smarter suggestions. When you define meaningful dimension groups, the AI uses this context to better understand your data model and deliver more relevant recommendations.
 
-Learn more about [Context for AI](/docs/ai/context/context-sources).
+Learn more about [Context for AI](/docs/ai/context/overview).
 
 ## Supported visualizations
 
@@ -189,6 +189,6 @@ Learn more about [Context for AI](/docs/ai/context/context-sources).
 
 ## Who has access
 
-Users with permission to explore the associated dataset can access these interactions—typically those with the [Explorer, Analyst, or Admin roles](/docs/user-types#roles-in-holistics). To customize or disable these features, you need the Analyst or Admin role.
+Users with permission to explore the associated dataset can access these interactions—typically those with the [Explorer, Analyst, or Admin roles](/docs/admin/user-roles#roles-in-holistics). To customize or disable these features, you need the Analyst or Admin role.
 
 These features are not supported in [Shareable Links](/docs/delivery/shareable-links).

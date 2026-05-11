@@ -5,7 +5,11 @@ description: "Define ad-hoc fields when building reports"
 
 ## Introduction
 
+Ad-hoc Fields give you the flexibility to create custom calculations on the fly without modifying your data models.
+
 When building a report, you might need a formula that isn’t available in your dataset. Instead of waiting for the Data Team to prepare new fields in the datasets, you can create custom metrics and dimensions — called Ad-hoc Fields — directly in your report.
+
+This is especially useful for quick analyses and one-off calculations.
 
 <img src="https://media.holistics.io/e5d5a283-ad-hoc-field-overview.png" width="1377" height="821" alt="Ad-hoc fields overview" />
 
@@ -38,7 +42,6 @@ Ad-hoc fields can be created using two views: **Calculation Builder** or **Formu
 
 
 #### Supported calculations
-The calculation builder is currently in beta; more calculations and capabilities are coming soon.
 
 <table>
   <thead>
@@ -49,7 +52,7 @@ The calculation builder is currently in beta; more calculations and capabilities
   </thead>
   <tbody>
     <tr>
-      <td rowspan="11">Basic Aggregations</td>
+      <td rowspan="13">Basic Aggregations</td>
       <td>Count</td>
     </tr>
     <tr><td>Count Distinct</td></tr>
@@ -58,6 +61,8 @@ The calculation builder is currently in beta; more calculations and capabilities
     <tr><td>Maximum</td></tr>
     <tr><td>Sum</td></tr>
     <tr><td>Median</td></tr>
+    <tr><td>Continuous Percentile (upcoming)</td></tr>
+    <tr><td>Discrete Percentile (upcoming)</td></tr>
     <tr><td>Sample Standard Deviation</td></tr>
     <tr><td>Population Standard Deviation</td></tr>
     <tr><td>Sample Variance</td></tr>
@@ -93,10 +98,18 @@ The calculation builder is currently in beta; more calculations and capabilities
     <tr><td>List</td></tr>
 
     <tr>
-      <td rowspan="3">Date Transformation</td>
+      <td rowspan="2">Date Transformation</td>
       <td>Date difference</td>
     </tr>
     <tr><td>Date add</td></tr>
+
+    <tr>
+      <td rowspan="4">Arithmetic</td>
+      <td>Add (+)</td>
+    </tr>
+    <tr><td>Subtract (-)</td></tr>
+    <tr><td>Multiply (×)</td></tr>
+    <tr><td>Divide (÷)</td></tr>
   </tbody>
 </table>
 

@@ -12,7 +12,7 @@ description: "This document contains information on Holistics data models' persi
 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
-- [Persist Query Model](/docs/query-models.md#persisted-model)
+- [Persist Query Model](/docs/query-models.md#model-persistence)
 - [Persist Import Model](import-models)
 :::
 
@@ -227,10 +227,10 @@ Therefore, Upsert mode in Query Models is still potentially costly.
 
 You will need to **reset the storage settings** of persisted models if you have made changes to the schema of the destination table in your data warehouse.
 
-For example, your **Query/Import Models**' [destination tables](/docs/query-models.md#enable-storage-settings-for-holistics-30) reside in *schema A* of your data warehouse. You then relocate these tables from *schema A* to *schema B* in your data warehouse. When this happens, Holistics **will not able to to detect the new schema** of the destination tables. Subsequently, all queries that use these persisted models will fail as they would use the old schema.
+For example, your **Query/Import Models**' [destination tables](/docs/query-models.md#model-persistence) reside in *schema A* of your data warehouse. You then relocate these tables from *schema A* to *schema B* in your data warehouse. When this happens, Holistics **will not able to to detect the new schema** of the destination tables. Subsequently, all queries that use these persisted models will fail as they would use the old schema.
 
 To resolve this issue, you will need to change the schema of your persisted models:
-- To reset the schema of **Query Models**, you will need to [Reset Storage Settings](query-models.md#reset-storage-settings), then [create a new Storage Setting](query-models.md#enable-storage-settings-for-holistics-30) with the new schema.
+- To reset the schema of **Query Models**, you will need to reset the storage settings and [create a new Storage Setting](query-models.md#model-persistence) with the new schema.
 
 - To reset the schema of **Import Models**, go to [**Advanced Settings**](import-models#advanced-settings) > **Destination Settings** and edit your schema.
 

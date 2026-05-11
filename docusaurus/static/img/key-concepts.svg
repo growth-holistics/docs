@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .layer { stroke-width: 1.5; rx: 10; ry: 10; }
+      .src   { fill: #ecfeff; stroke: #a5f3fc; }
+      .mod   { fill: #faf5ff; stroke: #e9d5ff; }
+      .exec  { fill: #ecfdf5; stroke: #a7f3d0; }
+      .cons  { fill: #fff7ed; stroke: #fed7aa; }
+      .found { fill: #f1f5f9; stroke: #cbd5e1; }
+      .chip-mod  { fill: #ffffff; stroke: #e9d5ff; rx: 6; ry: 6; }
+      .chip-cons { fill: #ffffff; stroke: #fed7aa; rx: 6; ry: 6; }
+      .eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; }
+      .title   { font-size: 16px; font-weight: 700; fill: #0f172a; letter-spacing: -0.2px; }
+      .sub     { font-size: 12px; fill: #64748b; }
+      .label   { font-size: 12px; fill: #0f172a; font-weight: 500; }
+      .label-cons { font-size: 12px; fill: #9a3412; font-weight: 600; }
+      .badge   { font-size: 10px; font-weight: 700; letter-spacing: 1px; }
+      .arrow   { fill: #cbd5e1; }
+      .eb-src  { fill: #0e7490; } .eb-mod { fill: #7e22ce; } .eb-exec { fill: #047857; }
+      .eb-cons { fill: #c2410c; } .eb-found { fill: #475569; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="720" height="620"/>
+
+  <!-- SOURCE -->
+  <rect class="layer src" x="40" y="20" width="640" height="78"/>
+  <text class="eyebrow eb-src" x="60" y="44">SOURCE</text>
+  <text class="title" x="60" y="68">Data Warehouse / Lakehouse</text>
+  <text class="sub"   x="60" y="88">Snowflake · BigQuery · Databricks · Redshift · Postgres</text>
+
+  <text class="arrow" x="360" y="115" text-anchor="middle">▼</text>
+
+  <!-- MODELING -->
+  <rect class="layer mod" x="40" y="125" width="640" height="124"/>
+  <text class="eyebrow eb-mod" x="60" y="149">MODELING</text>
+  <text class="title" x="60" y="173">Holistics Semantic Layer</text>
+
+  <rect class="chip-mod" x="60" y="188" width="295" height="48"/>
+  <text class="badge eb-mod" x="74" y="206">AML</text>
+  <text class="label" x="108" y="206">Analytics Modeling Language</text>
+  <text class="sub"   x="74" y="224">models · datasets · relationships</text>
+
+  <rect class="chip-mod" x="365" y="188" width="295" height="48"/>
+  <text class="badge eb-mod" x="379" y="206">AQL</text>
+  <text class="label" x="411" y="206">Analytics Query Language</text>
+  <text class="sub"   x="379" y="224">composable metrics · compiles to SQL</text>
+
+  <text class="arrow" x="360" y="266" text-anchor="middle">▼</text>
+
+  <!-- EXECUTION -->
+  <rect class="layer exec" x="40" y="276" width="640" height="78"/>
+  <text class="eyebrow eb-exec" x="60" y="300">EXECUTION</text>
+  <text class="title" x="60" y="324">Query Engine</text>
+  <text class="sub"   x="60" y="344">AQL / AML compiles to warehouse-native SQL · pushdown to your warehouse</text>
+
+  <text class="arrow" x="360" y="371" text-anchor="middle">▼</text>
+
+  <!-- CONSUMPTION -->
+  <rect class="layer cons" x="40" y="381" width="640" height="118"/>
+  <text class="eyebrow eb-cons" x="60" y="405">CONSUMPTION</text>
+  <text class="title" x="60" y="429">Output Layer</text>
+
+  <rect class="chip-cons" x="60"  y="446" width="142" height="38"/>
+  <text class="label-cons" x="131" y="470" text-anchor="middle">Dashboards</text>
+
+  <rect class="chip-cons" x="212" y="446" width="142" height="38"/>
+  <text class="label-cons" x="283" y="470" text-anchor="middle">Self-Serve</text>
+
+  <rect class="chip-cons" x="364" y="446" width="142" height="38"/>
+  <text class="label-cons" x="435" y="470" text-anchor="middle">Holistics AI</text>
+
+  <rect class="chip-cons" x="516" y="446" width="142" height="38"/>
+  <text class="label-cons" x="587" y="470" text-anchor="middle">Embedded / API</text>
+
+  <text class="arrow" x="360" y="516" text-anchor="middle">▼</text>
+
+  <!-- FOUNDATION -->
+  <rect class="layer found" x="40" y="526" width="640" height="78"/>
+  <text class="eyebrow eb-found" x="60" y="550">FOUNDATION (CROSS-CUTTING)</text>
+  <text class="title" x="60" y="574">Analytics-as-Code</text>
+  <text class="sub"   x="60" y="594">Git · Environments · CI/CD · Inspectable SQL</text>
+</svg>

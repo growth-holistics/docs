@@ -133,12 +133,12 @@ You can also customize the format you need by clicking on **More Custom Format.*
 ### Number
 
 For Number-type fields, you can customize:
-- **Abbreviation**: Shorten long numbers by adding suffixes K, M, or B and dividing the number by 1,000, 1,000,000 or 1,000,000,000 respectively.
+- **Abbreviation**: Shorten long numbers by adding suffixes K, M, or B and dividing the number by 1,000, 1,000,000 or 1,000,000,000 respectively. You can choose a fixed unit or set it to `Auto` to let the system intelligently pick the right suffix.
 - **Decimal places**: Specify how many numbers are displayed to the right of the decimal point.
 - **Separator style**: Specify what separator to use (comma or dot), and the function of the separator (decimal point or thousand separators)
 - **Currency**: Adding a prefixed symbol of any currency
 - **Percentage**: Adding the symbol % to the right of the number or convert that number to percentage.
-  <img alt="" title="" src="https://cdn.holistics.io/docs/v3/data-format/custom-format-v1.png" width="597" height="466" />
+  <img alt="Custom number format settings" title="Custom number format" src="https://media.holistics.io/b088950b-docs-custom-format-number.png" />
 
 ### Date
 
@@ -146,6 +146,6 @@ For Date-type field, you can customize:
 - **Date style**: Specify a date style that matches your local style
 - **Separator style**: Specify the separator between the time units
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/v3/data-format/format-date.png" width="1204" height="1108" />
+<img alt="Custom date format settings" title="Custom date format" src="https://media.holistics.io/b115b6c7-docs-custom-format-date.png" />
 
 If you need help with setting data format or want to request a new data format, please let us know via support@holistics.io. Thank you!

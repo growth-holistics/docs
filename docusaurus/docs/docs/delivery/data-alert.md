@@ -35,7 +35,7 @@ If you set the Alert Frequency to be Daily at 8:00 AM, Holistics will start chec
 #### 3. Alert Destination
 In Alert Condition, users can specify their preferred channel for receiving alerts. Holistics currently supports two channels: Slack and Email.
 
-You can set up Webhooks as a destination for your data alerts to enable seamless integration with third-party applications and services. To learn more about using Webhooks for Data Alerts, please refer to this [documentation](/docs/delivery/webhook).
+You can set up Webhooks as a destination for your data alerts to integrate with third-party applications and services. To learn more about using Webhooks for Data Alerts, please refer to this [documentation](/docs/delivery/webhook).
 
 ## Set up Data Alerts
 To start creating an alert, select **Data Alert** from the menu icon of the report > click **Data Alert > Create new alert**:

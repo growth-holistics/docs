@@ -2,24 +2,31 @@ import apiV2ReferenceSidebar from "./docs/api/v2/reference/sidebar";
 
 const sidebars = {
   docs: [
-    // ===== Welcome =====
+    // ===== About Holistics =====
     {
       type: "category",
-      label: "Welcome to Holistics",
+      label: "About Holistics",
       collapsible: false,
       items: [
         { type: "doc", id: "docs/intro" },
-        { type: "doc", id: "docs/philosophy" },
+        { type: "doc", id: "docs/difference", label: "Why Holistics" },
+        { type: "doc", id: "docs/how-holistics-works", label: "How Holistics Works" },
+        { type: "doc", id: "docs/key-concepts", label: "Key Concepts" },
+        { type: "doc", id: "docs/philosophy", label: "Product Philosophy" },
+      ],
+    },
+
+    // ===== Get Started =====
+    {
+      type: "category",
+      label: "Get Started",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "docs/quickstart", label: "Quickstart" },
         {
-          type: "category",
-          label: "How Holistics Works",
-          items: [
-            "docs/how-holistics-works",
-            "docs/key-concepts",
-            "docs/difference",
-            "docs/how-holistics-fits-data-stack",
-            "docs/open-semantic-layer",
-          ],
+          type: "link",
+          label: "Playground",
+          href: "https://playground.holistics.io/play",
         },
         {
           type: "category",
@@ -43,25 +50,13 @@ const sidebars = {
               label: "Develop a Dashboard",
               items: [
                 "tutorials/create-a-dashboard",
-                // "tutorials/add-widgets",
                 "tutorials/add-filters",
                 "tutorials/interact-dashboard",
                 "tutorials/use-drill-through",
                 "tutorials/schedule-dashboard",
-                // "tutorials/transform-data",
               ],
             },
           ],
-        },
-        {
-          type: "category",
-          label: "Product Versions",
-          items: [
-            { type: "doc", id: "docs/product-versions/overview", label: "All Product Versions" },
-            "docs/product-versions/check-version",
-            "docs/product-versions/3.0-vs-4.0",
-            "as-code/3.0-to-4.0-migration",
-          ]
         },
         {
           type: "category",
@@ -76,78 +71,114 @@ const sidebars = {
               },
               items: [
                 "docs/from-others/looker/index",
-                { type: "doc", id: "docs/from-others/looker/conceptual-differences" },
-                { type: "doc", id: "docs/from-others/looker/nested-aggregation", label: "Nested Aggregation: Looker vs Holistics" },
-                { type: "doc", id: "docs/from-others/looker/migration-guide", label: "Migration Quickstart" },
                 {
-                  type: "category", label: "Migrating Objects",
+                  type: "doc",
+                  id: "docs/from-others/looker/conceptual-differences",
+                },
+                {
+                  type: "doc",
+                  id: "docs/from-others/looker/nested-aggregation",
+                  label: "Nested Aggregation: Looker vs Holistics",
+                },
+                {
+                  type: "doc",
+                  id: "docs/from-others/looker/migration-guide",
+                  label: "Migration Quickstart",
+                },
+                {
+                  type: "category",
+                  label: "Migrating Objects",
                   items: [
-                    { type: "doc", id: "docs/from-others/looker/views-migration", label: "Migrating View" },
-                    { type: "doc", id: "docs/from-others/looker/dimension-migration", label: "Migrating Dimension" },
-                    { type: "doc", id: "docs/from-others/looker/measure-migration", label: "Migrating Measure" },
-                    { type: "doc", id: "docs/from-others/looker/model-migration", label: "Migrating Model" },
-                    { type: "doc", id: "docs/from-others/looker/explore-migration", label: "Migrating Explore" },
-                    { type: "doc", id: "docs/from-others/looker/dashboard-migration", label: "Migrating Dashboard" },
+                    {
+                      type: "doc",
+                      id: "docs/from-others/looker/views-migration",
+                      label: "Migrating View",
+                    },
+                    {
+                      type: "doc",
+                      id: "docs/from-others/looker/dimension-migration",
+                      label: "Migrating Dimension",
+                    },
+                    {
+                      type: "doc",
+                      id: "docs/from-others/looker/measure-migration",
+                      label: "Migrating Measure",
+                    },
+                    {
+                      type: "doc",
+                      id: "docs/from-others/looker/model-migration",
+                      label: "Migrating Model",
+                    },
+                    {
+                      type: "doc",
+                      id: "docs/from-others/looker/explore-migration",
+                      label: "Migrating Explore",
+                    },
+                    {
+                      type: "doc",
+                      id: "docs/from-others/looker/dashboard-migration",
+                      label: "Migrating Dashboard",
+                    },
                   ],
                 },
-                { type: "doc", id: "docs/from-others/looker/migration-tool", label: "Migration Assistant Tool" },
-                // "docs/from-others/from-tableau",
+                {
+                  type: "doc",
+                  id: "docs/from-others/looker/migration-tool",
+                  label: "Migration Assistant Tool",
+                },
               ],
-            }
-          ]
+            },
+          ],
         },
         {
-          type: 'link',
-          label: 'Playground',
-          href: 'https://playground.holistics.io/play',
+          type: "category",
+          label: "Product Versions",
+          items: [
+            {
+              type: "doc",
+              id: "docs/product-versions/overview",
+              label: "All Product Versions",
+            },
+            "docs/product-versions/check-version",
+            "docs/product-versions/3.0-vs-4.0",
+            "as-code/3.0-to-4.0-migration",
+          ],
         },
-
-      ]
+      ],
     },
 
+    // ===== Semantic Layer & Modeling (was "Analytics Development") =====
     {
       type: "category",
       collapsible: false,
-      label: "Analytics Development",
+      label: "Semantic Layer & Modeling",
       items: [
-        {
-          type: "category",
-          label: "Getting Started",
-          items: [
-            { type: "doc", id: "docs/modeling/index" },
-            { type: "doc", id: "docs/development/aml-studio" },
-            { type: "doc", id: "docs/development/dev-workflow" },
-            { type: "doc", id: "docs/development/project" },
-          ]
-        },
-
+        { type: "doc", id: "docs/modeling/index", label: "Overview" },
         {
           type: "category",
           label: "Connect Database",
+          link: {
+            type: "doc",
+            id: "docs/connect/connect",
+          },
           items: [
             {
+              type: "doc",
+              id: "docs/connect/connect",
+              label: "Quickstart",
+            },
+            {
               type: "category",
-              label: "Connect Database",
-              link: {
-                type: "doc",
-                id: "docs/connect/connect",
-              },
+              label: "Direct Connection",
+              link: { type: "doc", id: "docs/connect/connect-direct" },
               items: [
-                { type: "doc", id: "docs/connect/connect", label: "Quickstart" },
-                {
-                  type: "category",
-                  label: "Direct Connection",
-                  link: { type: "doc", id: "docs/connect/connect-direct" },
-                  items: [
-                    "docs/connect/ip-whitelisting",
-                    "docs/connect/allow-remote-connections",
-                  ],
-                },
-                { type: "doc", id: "docs/connect/connect-tunnel" },
-                { type: "doc", id: "docs/connect/create-db-user" },
-                { type: "doc", id: "docs/connect/dont-have-sql-database" },
+                "docs/connect/ip-whitelisting",
+                "docs/connect/allow-remote-connections",
               ],
             },
+            { type: "doc", id: "docs/connect/connect-tunnel" },
+            { type: "doc", id: "docs/connect/create-db-user" },
+            { type: "doc", id: "docs/connect/dont-have-sql-database" },
             {
               type: "category",
               label: "Supported Databases",
@@ -170,7 +201,10 @@ const sidebars = {
                 {
                   label: "MySQL",
                   type: "category",
-                  items: ["docs/connect/faqs/unicode-character-display-error-with-mysql"],
+                  items: [
+                    "docs/connect/faqs/unicode-character-display-error-with-mysql",
+                    "docs/connect/faqs/handle-json-in-mysql",
+                  ],
                 },
                 {
                   label: "BigQuery",
@@ -185,7 +219,9 @@ const sidebars = {
                 {
                   label: "Snowflake",
                   type: "category",
-                  items: ["docs/connect/faqs/snowflake-query-multiple-databases"],
+                  items: [
+                    "docs/connect/faqs/snowflake-query-multiple-databases",
+                  ],
                 },
                 {
                   label: "PostgreSQL",
@@ -198,19 +234,23 @@ const sidebars = {
                 {
                   label: "Redshift",
                   type: "category",
-                  items: ["docs/connect/faqs/redshift-avg-function-rounds-results"],
+                  items: [
+                    "docs/connect/faqs/redshift-avg-function-rounds-results",
+                  ],
                 },
                 {
                   label: "Presto",
                   type: "category",
-                  items: ["docs/connect/faqs/catalogue-must-be-specified-error-with-presto"],
+                  items: [
+                    "docs/connect/faqs/catalogue-must-be-specified-error-with-presto",
+                  ],
                 },
                 {
                   label: "Clickhouse",
                   type: "category",
                   items: ["docs/connect/faqs/clickhouse-limitations"],
                 },
-              ]
+              ],
             },
             {
               type: "category",
@@ -220,11 +260,22 @@ const sidebars = {
                 slug: "/docs/connect/settings",
               },
               items: [
-                { type: "doc", id: "docs/connect/query-timeout", label: "Query Timeout" },
-                { type: "doc", id: "docs/connect/settings/enable-holistics-canal" },
+                {
+                  type: "doc",
+                  id: "docs/connect/query-timeout",
+                  label: "Query Timeout",
+                },
+                {
+                  type: "doc",
+                  id: "docs/connect/settings/enable-holistics-canal",
+                },
               ],
             },
-            { type: "doc", id: "docs/data-source-management", label: "Connection Management" },
+            {
+              type: "doc",
+              id: "docs/data-source-management",
+              label: "Connection Management",
+            },
           ],
         },
         {
@@ -239,12 +290,24 @@ const sidebars = {
               link: { type: "doc", id: "docs/query-models" },
               items: [
                 { type: "doc", id: "docs/query-models", label: "Query Models" },
-                { type: "doc", id: "docs/modeling/persistence", label: "Model Persistence" },
-              ]
+                {
+                  type: "doc",
+                  id: "docs/modeling/persistence",
+                  label: "Model Persistence",
+                },
+              ],
             },
-            
-            { type: "doc", id: "docs/model-fields", label: "Dimensions & Measures" },
-            { type: "doc", id: "docs/modeling/param-fields", label: "Parameter Fields" },
+
+            {
+              type: "doc",
+              id: "docs/model-fields",
+              label: "Dimensions & Measures",
+            },
+            {
+              type: "doc",
+              id: "docs/modeling/param-fields",
+              label: "Parameter Fields",
+            },
             { type: "doc", id: "docs/data-types", label: "Data Types" },
           ],
         },
@@ -256,7 +319,11 @@ const sidebars = {
             { type: "doc", id: "docs/datasets/dataset" },
             { type: "doc", id: "docs/datasets/dataset-relationships" },
             { type: "doc", id: "docs/datasets/custom-views" },
-            { type: "doc", id: "docs/modeling/dimensions-in-datasets", label: "Build Dataset Dimensions" },
+            {
+              type: "doc",
+              id: "docs/modeling/dimensions-in-datasets",
+              label: "Build Dataset Dimensions",
+            },
           ],
         },
         {
@@ -267,57 +334,62 @@ const sidebars = {
             "docs/modeling/metrics-in-datasets",
             "as-code/amql/single-vs-multiple-aggregation-metrics",
             "as-code/amql/level-of-detail",
-            "as-code/amql/metrics-by-example"
-          ]
+            "as-code/amql/metrics-by-example",
+          ],
         },
         {
           type: "category",
           label: "Modeling Patterns",
           items: [
-            { type: "doc", id: "docs/modeling/modeling-patterns/index", label: "Modeling Patterns" },
-            { type: "doc", id: "docs/modeling/modeling-patterns/star-schema", label: "Star Schema" },
-            { type: "doc", id: "docs/modeling/modeling-patterns/galaxy-schema", label: "Galaxy Schema (Fact Constellation)" },
-            { type: "doc", id: "docs/modeling/modeling-patterns/snowflake-dimensions", label: "Snowflake Dimensions" },
-            { type: "doc", id: "docs/modeling/modeling-patterns/role-playing-dimensions", label: "Role-Playing Dimensions" },
-            { type: "doc", id: "docs/modeling/modeling-patterns/control-dimensions-for-metric", label: "Controlling Which Dimensions Can Be Used With a Metric" },
-          ]
+            {
+              type: "doc",
+              id: "docs/modeling/modeling-patterns/index",
+              label: "Modeling Patterns",
+            },
+            {
+              type: "doc",
+              id: "docs/modeling/modeling-patterns/star-schema",
+              label: "Star Schema",
+            },
+            {
+              type: "doc",
+              id: "docs/modeling/modeling-patterns/galaxy-schema",
+              label: "Galaxy Schema (Fact Constellation)",
+            },
+            {
+              type: "doc",
+              id: "docs/modeling/modeling-patterns/snowflake-dimensions",
+              label: "Snowflake Dimensions",
+            },
+            {
+              type: "doc",
+              id: "docs/modeling/modeling-patterns/role-playing-dimensions",
+              label: "Role-Playing Dimensions",
+            },
+            {
+              type: "doc",
+              id: "docs/modeling/modeling-patterns/control-dimensions-for-metric",
+              label: "Controlling Which Dimensions Can Be Used With a Metric",
+            },
+          ],
         },
-        { type: "doc", id: "docs/import-csv-googlesheets" },
-        
         {
           type: "category",
-          label: "Sharing Data",
+          label: "Aggregate Awareness",
           items: [
-            { type: "doc", id: "docs/delivery/export-data", },
-            { type: "doc", id: "docs/delivery/shareable-links", },
-            { type: "doc", id: "docs/delivery/public-embedding", },
-            {
-              type: "category",
-              label: "External Destinations",
-              link: {
-                type: "generated-index",
-                slug: "/docs/delivery/external",
-              },
-              items: [
-                "docs/delivery/email-schedules",
-                "docs/delivery/slack-schedules",
-                "docs/delivery/google-sheets",
-                "docs/delivery/sftp-schedules",
-                "docs/delivery/telegram-schedules",
-                "docs/delivery/notify-failed-deliveries",
-              ],
-            },
-            {
-              type: "category",
-              label: "Data Alerts",
-              link: { type: "doc", id: "docs/delivery/data-alert"},
-              items: [
-                { type: "doc", id: "docs/delivery/data-alert", },
-                { type: "doc", id: "docs/delivery/webhook" },
-              ]
-            },
-          ]
+            "docs/aggregate-awareness/overview",
+            "docs/aggregate-awareness/quick-start",
+            "docs/aggregate-awareness/persistence",
+            "docs/aggregate-awareness/dimension-awareness",
+            "docs/aggregate-awareness/join-awareness",
+            "docs/aggregate-awareness/time-granularity-awareness",
+            "docs/aggregate-awareness/metric-awareness",
+            "as-code/aml/use-cases/build-multiple-pre-aggregates",
+            "docs/aggregate-awareness/faqs",
+          ],
         },
+        { type: "doc", id: "docs/import-csv" },
+
         {
           type: "category",
           label: "Find & Organize Content",
@@ -335,19 +407,30 @@ const sidebars = {
             "docs/datetimes/timezones",
             "docs/datetimes/database-setup-for-timezones",
             "docs/datetimes/week-start-day",
-            // TODO-P2: date-parts should be a calculation
             "docs/datetimes/date-parts",
           ],
         },
         {
           type: "category",
-          label: "On Joins & Relationships",
+          label: "Joins",
           items: [
-            "docs/faqs/how-holistics-handles-joins",
-            { type: "doc", id: "docs/datasets/dataset-path-ambiguity", label: "Handle Path Ambiguity" },
-            "docs/datasets/filter-direction",
-            "docs/faqs/fan-out-issue",
-          ]
+            "docs/joins/how-joins-work",
+            {
+              type: "doc",
+              id: "docs/joins/path-ambiguity",
+              label: "Handle Path Ambiguity",
+            },
+            {
+              type: "doc",
+              id: "docs/joins/filter-direction",
+              label: "Filter Direction",
+            },
+            {
+              type: "doc",
+              id: "docs/joins/troubleshooting-fanout",
+              label: "Fanout Issue",
+            },
+          ],
         },
         {
           type: "category",
@@ -368,15 +451,437 @@ const sidebars = {
             "docs/datasets/best-practices",
             "best-practices/dashboard",
             "best-practices/tagging",
-          ]
+          ],
         },
-        
-      ]
+        { type: "doc", id: "docs/open-semantic-layer", label: "Open Semantic Layer" },
+      ],
     },
+
+    // ===== Holistics AI =====
+    // Placed after Semantic Layer & Modeling: AI is structurally downstream
+    // of the foundation. Builders model first, then ask AI. Marketing leads
+    // with AI as the wedge; docs lead with the foundation that makes it work.
     {
       type: "category",
       collapsible: false,
-      label: "Exploration & Analysis",
+      label: "Holistics AI",
+      items: [
+        "docs/ai/index",
+        "docs/ai/capabilities",
+        "docs/ai/architecture",
+        {
+          type: "category",
+          collapsible: true,
+          label: "AI Context",
+          items: [
+            "docs/ai/context/overview",
+            "docs/ai/context/semantic-and-reporting-layers",
+            "docs/ai/context/custom-context",
+            "docs/ai/context/conversation-context",
+          ],
+        },
+        "docs/ai/skills",
+        "docs/ai/chat-history",
+        {
+          type: "category",
+          collapsible: true,
+          label: "Setup & Administration",
+          items: [
+            "docs/ai/ai-settings",
+            "docs/ai/enable-ai",
+            "docs/ai/data-access-and-policy",
+            "docs/ai/user-access",
+            "docs/ai/bring-your-own-llm",
+          ],
+        },
+        {
+          type: "category",
+          collapsible: true,
+          label: "Extensibility & Integrations",
+          items: [
+            "docs/ai/mcp-server",
+            "docs/ai/guides/running-a-self-hosted-slack-bot",
+            "docs/ai/run-ai-functions",
+          ],
+        },
+      ],
+    },
+
+    // ===== AML & AQL Reference (merged from former AMQL nav tab) =====
+    {
+      type: "category",
+      collapsible: false,
+      label: "AML & AQL Reference",
+      items: [
+        {
+          type: "category",
+          label: "AMQL",
+          items: [
+            "as-code/amql/index",
+            "as-code/amql/design-principles",
+          ],
+        },
+        {
+          type: "category",
+          label: "AML (Modeling Language)",
+          items: [
+            "as-code/aml/overview",
+            "as-code/aml-vs-yaml",
+            "as-code/aml/examples",
+            {
+              type: "category",
+              label: "AML Models",
+              link: { type: "doc", id: "as-code/aml/model" },
+              items: ["as-code/aml/table-model", "as-code/aml/query-model"],
+            },
+            "as-code/aml/persistence",
+            "as-code/aml/field",
+            "as-code/aml/dataset",
+            "as-code/aml/dataset-field",
+            "as-code/aml/relationship",
+            "as-code/aml/dashboard",
+            {
+              type: "category",
+              label: "AML Data Format",
+              link: { type: "doc", id: "as-code/data-format" },
+              items: ["as-code/date-format", "as-code/number-format"],
+            },
+            "as-code/aml/types",
+          ],
+        },
+        {
+          type: "category",
+          label: "AML Reusability",
+          items: [
+            "as-code/aml/reusability-overview",
+            "as-code/aml/constant",
+            "as-code/aml/func",
+            "as-code/aml/extend",
+            "as-code/aml/partial",
+            "as-code/aml/string-interpolation",
+            "as-code/aml/if-else",
+            "as-code/aml/module",
+          ],
+        },
+        {
+          type: "category",
+          label: "AQL (Querying Language)",
+          items: [
+            "as-code/aql/overview",
+            "as-code/aql/aql-vs-sql",
+            {
+              type: "category",
+              label: "Getting Started",
+              link: { type: "doc", id: "as-code/aql/getting-started" },
+              items: [
+                {
+                  type: "doc",
+                  id: "as-code/aql/where-to-define-aql",
+                  label: "Where to Define AQL",
+                },
+                {
+                  type: "doc",
+                  id: "as-code/aql/aql-in-action",
+                  label: "AQL in Action",
+                },
+                {
+                  type: "doc",
+                  id: "as-code/aql/from-sql",
+                  label: "From SQL Background",
+                },
+              ],
+            },
+            {
+              type: "doc",
+              id: "as-code/aql/validation-rules-best-practices",
+              label: "Rules & Best Practices",
+            },
+            {
+              type: "category",
+              label: "Concepts",
+              link: { type: "doc", id: "as-code/amql/aql-concepts" },
+              items: [
+                "as-code/amql/aql-concepts-row",
+                "as-code/amql/cross-model-reference",
+                "as-code/amql/aql-concepts-grouping",
+                "as-code/amql/aql-concepts-context",
+                "as-code/amql/aql-order-of-executions",
+              ],
+            },
+            {
+              type: "category",
+              label: "AQL Quick Reference",
+              items: [
+                "as-code/aql/aql-cheatsheet/functions",
+                "as-code/aql/aql-cheatsheet/operators",
+              ],
+            },
+          ],
+        },
+        {
+          type: "category",
+          label: "AQL Components",
+          items: [
+            {
+              type: "category",
+              label: "AQL Expressions",
+              link: { type: "doc", id: "as-code/reference/expression" },
+              items: [
+                "as-code/reference/table-expression",
+                "as-code/reference/metric-expression",
+                "as-code/reference/datetime-literal",
+                "as-code/reference/explore-expression",
+                "as-code/reference/aql-condition",
+              ],
+            },
+            "as-code/reference/operator",
+            "as-code/reference/pipe",
+            {
+              type: "category",
+              label: "AQL Types",
+              link: { type: "doc", id: "as-code/reference/type-index" },
+              items: [
+                {
+                  type: "category",
+                  label: "Scalar Type",
+                  items: [
+                    "as-code/reference/type-text",
+                    "as-code/reference/type-number",
+                    "as-code/reference/type-date",
+                    "as-code/reference/type-datetime",
+                    "as-code/reference/type-truefalse",
+                  ],
+                },
+                "as-code/reference/type-table",
+                "as-code/reference/type-dimension",
+              ],
+            },
+          ],
+        },
+        {
+          type: "category",
+          label: "AQL Functions",
+          items: [
+            "as-code/reference/function",
+            {
+              type: "category",
+              label: "Table Functions",
+              link: { type: "doc", id: "as-code/reference/table-function" },
+              items: [
+                "as-code/reference/select",
+                "as-code/reference/filter",
+                "as-code/reference/group",
+                "as-code/reference/unique",
+                "as-code/reference/top",
+                "as-code/reference/bottom",
+              ],
+            },
+            "as-code/reference/metric-function",
+            {
+              type: "category",
+              label: "Condition Functions",
+              items: [
+                "as-code/reference/where",
+                "as-code/reference/where-vs-filter",
+              ],
+            },
+            {
+              type: "category",
+              label: "Relationship Functions",
+              items: ["as-code/reference/with_relationships"],
+            },
+            {
+              type: "category",
+              label: "LOD Functions",
+              items: [
+                "as-code/reference/of_all",
+                "as-code/reference/keep",
+                "as-code/reference/dimensionalize",
+                "as-code/reference/percent_of_total",
+              ],
+            },
+            {
+              type: "category",
+              label: "Time-Based Functions",
+              items: [
+                "as-code/reference/running_total",
+                "as-code/reference/period_to_date",
+                "as-code/reference/exact_period",
+                "as-code/reference/relative_period",
+                "as-code/reference/trailing_period",
+              ],
+            },
+            {
+              type: "category",
+              link: {
+                type: "doc",
+                id: "as-code/reference/window-function",
+              },
+              label: "Window Functions",
+              items: [
+                "as-code/reference/window-function",
+                "as-code/reference/rank",
+                "as-code/reference/dense_rank",
+                "as-code/reference/ntile",
+                "as-code/reference/percent_rank",
+                "as-code/reference/first_value",
+                "as-code/reference/last_value",
+                "as-code/reference/nth_value",
+                "as-code/reference/previous",
+                "as-code/reference/next",
+                "as-code/reference/window_sum",
+                "as-code/reference/window_avg",
+                "as-code/reference/window_min",
+                "as-code/reference/window_max",
+                "as-code/reference/window_count",
+                "as-code/reference/window_stdev",
+                "as-code/reference/window_stdevp",
+                "as-code/reference/window_var",
+                "as-code/reference/window_varp",
+              ],
+            },
+
+            "as-code/reference/aggregator-functions",
+            "as-code/reference/logical-functions",
+            "as-code/reference/math-functions",
+            "as-code/reference/text-functions",
+            "as-code/reference/ai-functions",
+            "as-code/reference/time-intelligence-functions",
+            "as-code/reference/null-and-zero-functions",
+            "as-code/reference/sql-passthrough-functions",
+            "as-code/reference/miscellaneous-functions",
+          ],
+        },
+        {
+          type: "category",
+          label: "Troubleshooting",
+          items: [
+            "as-code/reference/troubleshooting",
+            "as-code/reference/common-relationships-problems",
+            "as-code/reference/error-reference",
+          ],
+        },
+      ],
+    },
+
+    // ===== Analytics-as-Code (was "Developer Workflow") =====
+    {
+      type: "category",
+      label: "Analytics-as-Code",
+      collapsible: false,
+      link: { type: "doc", id: "docs/analytics-as-code/index" },
+      items: [
+        { type: "doc", id: "docs/analytics-as-code/index", label: "Overview" },
+        {
+          type: "category",
+          label: "Project & Workspace",
+          items: [
+            { type: "doc", id: "docs/development/project", label: "Project Structure" },
+            { type: "doc", id: "docs/development/aml-studio", label: "Development Workspace" },
+          ],
+        },
+        {
+          type: "category",
+          label: "Version Control (Git)",
+          items: [
+            {
+              type: "doc",
+              id: "docs/git-version-control/index",
+              label: "Version Control with Git",
+            },
+            { type: "doc", id: "docs/git-version-control/external-git" },
+            { type: "doc", id: "docs/git-version-control/connect-with-github-app" },
+            { type: "doc", id: "docs/git-version-control/connect-with-ssh-deploy-key" },
+            { type: "doc", id: "docs/git-version-control/branch-management" },
+            { type: "doc", id: "docs/git-version-control/version-restore" },
+            {
+              type: "doc",
+              id: "docs/git-version-control/resolve-merge-conflicts",
+            },
+          ],
+        },
+        {
+          type: "category",
+          label: "Pull Request Workflow",
+          link: {
+            type: "doc",
+            id: "docs/continuous-integration/pr-workflow-auto-deploy",
+          },
+          items: [
+            "docs/continuous-integration/pr-workflow-auto-deploy",
+            "docs/continuous-integration/github-pr-workflow",
+            "docs/continuous-integration/gitlab-mr-workflow",
+          ],
+        },
+        {
+          type: "doc",
+          id: "docs/development/code-search",
+          label: "Code Search",
+        },
+        {
+          type: "category",
+          label: "CI/CD",
+          items: [
+            {
+              type: "doc",
+              id: "docs/development/dev-prod-mode",
+              label: "Code Deployment",
+            },
+            {
+              type: "doc",
+              id: "docs/continuous-integration/index",
+              label: "CI/CD Overview",
+            },
+            {
+              type: "doc",
+              id: "docs/continuous-integration/validation-api",
+              label: "Validation API",
+            },
+            { type: "doc", id: "docs/continuous-integration/auto-publish" },
+          ],
+        },
+        {
+          type: "category",
+          label: "Multi-Environment Setup",
+          items: [
+            {
+              type: "doc",
+              id: "docs/development/dynamic-data-source",
+              label: "Dynamic Data Sources",
+            },
+            {
+              type: "doc",
+              id: "docs/development/dynamic-schema",
+              label: "Dynamic Schemas",
+            },
+            {
+              type: "doc",
+              id: "docs/continuous-integration/dynamic-dev-prod-environment",
+              label: "Dynamic Environments",
+            },
+          ],
+        },
+        {
+          type: "category",
+          label: "dbt Integration",
+          link: { type: "doc", id: "docs/dbt-integration/index" },
+          items: [
+            "docs/dbt-integration/index",
+            "docs/dbt-integration/core",
+            "docs/dbt-integration/cloud",
+            "docs/dbt-integration/when-to-model-in-dbt-vs-holistics",
+            "docs/continuous-integration/automatic-dbt-integration",
+          ],
+        },
+        { type: "doc", id: "docs/development/local-development-workflow" },
+      ],
+    },
+
+    // ===== Analyze & Share (Exploration & Analysis + Sharing Data merged) =====
+    {
+      type: "category",
+      collapsible: false,
+      label: "Analyze & Share",
       items: [
         {
           type: "category",
@@ -390,17 +895,13 @@ const sidebars = {
                 "docs/top-bottom-n-filter",
                 "docs/filters/show-row-no-data-applying-filter",
                 "docs/filter-with-condition-group",
-                "docs/data-exploration/condition-expressions"
+                "docs/data-exploration/condition-expressions",
               ],
             },
-            // TODO-P2: Need to add Explore Date drill, tranform, aggregation etc.
             {
               type: "category",
               label: "Ad-hoc Fields",
-              items: [
-                "docs/ad-hoc-fields",
-                "docs/modeling/field-promotion",
-              ],
+              items: ["docs/ad-hoc-fields", "docs/modeling/field-promotion"],
             },
             "docs/actions",
             { type: "doc", id: "docs/data-format" },
@@ -410,56 +911,17 @@ const sidebars = {
           type: "category",
           label: "Build Dashboards",
           items: [
-            { type: "doc", id: "docs/dashboards/index", label: "Canvas Dashboards" },
-            "docs/dashboards/tabs",
-            // TODO: Revisit
-            "docs/dashboards/visualization-blocks",
-            { type: "doc", id: "docs/canvas-dashboard/text-block", label: "Text, Markdown, HTML Blocks" },
-                        {
-              type: "category",
-              label: "Filter Controls",
-              items: [
-                // TODO-P2: Update filter controls
-                "docs/filters/index",
-                "docs/filters/field-filters",
-                {
-                  type: "category",
-                  label: "Manual Filters",
-                  items: [
-                    "docs/filters/text-filters",
-                    "docs/filters/number-filters",
-                    "docs/filters/truefalse-filters",
-                    "docs/filters/date-filters",
-                    "docs/datetimes/relative-dates",
-                  ],
-                },
-                "docs/filters/parent-child",
-                { type: "doc", id: "docs/url-parameters", label: "Passing Filter Parameters via URL" },
-              ],
-            },
-            // TODO: Add Date Drill controls here
-            "docs/dashboards/pop-controls",
-            "docs/dashboards/date-drill-controls",
             {
-              type: "category",
-              label: "Dynamic Controls",
-              items: [
-                { type: "doc", id: "docs/modeling/dynamic-dimensions", label: "Dynamic Dimensions Selection" },
-                { type: "doc", id: "docs/modeling/dynamic-measures", label: "Dynamic Metrics Selection" },
-                { type: "doc", id: "docs/modeling/dynamic-conditions", label: "Dynamic Conditions in Visualization Block" },
-                {
-                  type: "category",
-                  label: "Dynamic Metric",
-                  link: { type: "doc", id: "docs/modeling/dynamic-metric-definition/index" },
-                  items: [
-                    { type: "doc", id: "docs/modeling/dynamic-metric-definition/index", label: "Dynamic Metrics Definition" },
-                    { type: "doc", id: "docs/modeling/dynamic-metric-definition/dynamic-metric-condition", label: "Dynamic Metric Conditions" },
-                    { type: "doc", id: "docs/modeling/dynamic-metric-definition/dynamic-currency-conversion", label: "Dynamic Currency Conversion" },
-                    { type: "doc", id: "docs/modeling/dynamic-metric-definition/dynamic-top-n", label: "Dynamic Top N" },
-                  ],
-                },
-                { type: "doc", id: "docs/modeling/query-parameters", label: "Dynamic Query Model" },
-              ],
+              type: "doc",
+              id: "docs/dashboards/index",
+              label: "Canvas Dashboard",
+            },
+            "docs/dashboards/tabs",
+            "docs/dashboards/visualization-blocks",
+            {
+              type: "doc",
+              id: "docs/canvas-dashboard/text-block",
+              label: "Text, Markdown, HTML Blocks",
             },
             {
               type: "category",
@@ -467,7 +929,11 @@ const sidebars = {
               link: { type: "doc", id: "docs/reused-blocks" },
               items: [
                 "docs/reused-blocks",
-                { type: "doc", id: "docs/canvas-dashboard/guides/build-library-blocks", label: "Block Library - Reusable Components" },
+                {
+                  type: "doc",
+                  id: "docs/canvas-dashboard/guides/build-library-blocks",
+                  label: "Block Library - Reusable Components",
+                },
                 "docs/canvas-dashboard/reusable-components",
               ],
             },
@@ -476,6 +942,7 @@ const sidebars = {
               label: "Custom Styling",
               items: [
                 "docs/dashboards/themes/index",
+                "docs/canvas-dashboard/guides/use-external-theme-builder",
                 "docs/dashboards/themes/use-custom-fonts",
                 "docs/dashboards/themes/custom-css",
               ],
@@ -493,20 +960,121 @@ const sidebars = {
                 "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
               ],
             },
-          ]
+          ],
+        },
+        {
+          type: "category",
+          label: "Dashboard Controls",
+          items: [
+            {
+              type: "category",
+              label: "Filter Controls",
+              items: [
+                "docs/filters/index",
+                "docs/filters/field-filters",
+                {
+                  type: "category",
+                  label: "Manual Filters",
+                  items: [
+                    "docs/filters/text-filters",
+                    "docs/filters/number-filters",
+                    "docs/filters/truefalse-filters",
+                    "docs/filters/date-filters",
+                    "docs/datetimes/relative-dates",
+                  ],
+                },
+                "docs/filters/parent-child",
+                {
+                  type: "doc",
+                  id: "docs/url-parameters",
+                  label: "Passing Filter Parameters via URL",
+                },
+              ],
+            },
+            {
+              type: "category",
+              label: "Date Controls",
+              items: [
+                "docs/dashboards/date-drill-controls",
+                "docs/dashboards/pop-controls",
+              ],
+            },
+            {
+              type: "category",
+              label: "Dynamic Controls",
+              items: [
+                {
+                  type: "doc",
+                  id: "docs/modeling/dynamic-dimensions",
+                  label: "Dynamic Dimensions Selection",
+                },
+                {
+                  type: "doc",
+                  id: "docs/modeling/dynamic-measures",
+                  label: "Dynamic Metrics Selection",
+                },
+                {
+                  type: "doc",
+                  id: "docs/modeling/dynamic-conditions",
+                  label: "Dynamic Conditions in Visualization Block",
+                },
+                {
+                  type: "category",
+                  label: "Dynamic Metric",
+                  link: {
+                    type: "doc",
+                    id: "docs/modeling/dynamic-metric-definition/index",
+                  },
+                  items: [
+                    {
+                      type: "doc",
+                      id: "docs/modeling/dynamic-metric-definition/index",
+                      label: "Dynamic Metrics Definition",
+                    },
+                    {
+                      type: "doc",
+                      id: "docs/modeling/dynamic-metric-definition/dynamic-metric-condition",
+                      label: "Dynamic Metric Conditions",
+                    },
+                    {
+                      type: "doc",
+                      id: "docs/modeling/dynamic-metric-definition/dynamic-currency-conversion",
+                      label: "Dynamic Currency Conversion",
+                    },
+                    {
+                      type: "doc",
+                      id: "docs/modeling/dynamic-metric-definition/dynamic-top-n",
+                      label: "Dynamic Top N",
+                    },
+                  ],
+                },
+                {
+                  type: "doc",
+                  id: "docs/modeling/query-parameters",
+                  label: "Dynamic Query Model",
+                },
+              ],
+            },
+          ],
         },
         {
           type: "category",
           label: "Interact with Dashboards",
           items: [
-            // TODO: Revisit the content here
             "docs/interactions/interact-with-canvas-dashboard",
             "docs/interactions/filter-data",
             "docs/cross-filtering",
-            // TODO: Revisit - date drill is used in multiple sections (Explore, Build, Interact)
-            { type: "doc", id: "docs/interactions/date-drills", label: "Date Drill" },
+            {
+              type: "doc",
+              id: "docs/interactions/date-drills",
+              label: "Date Drill",
+            },
             "docs/interactions/drill-through",
-            { type: "doc", id: "docs/interactions/drill-down", label: "Drill-down and Break Down" },
+            {
+              type: "doc",
+              id: "docs/interactions/drill-down",
+              label: "Drill-down and Break Down",
+            },
             "docs/interactions/view-underlying-data",
           ],
         },
@@ -515,7 +1083,6 @@ const sidebars = {
           label: "Analytic Functions",
           items: [
             "docs/reporting/period-comparison",
-            // TODO: To udpate
             "docs/running-total",
             "docs/moving-calculation",
             "docs/percent-of-total",
@@ -536,8 +1103,7 @@ const sidebars = {
                 "as-code/guides/aql-cohort-retention",
                 "as-code/guides/aql-cumulative-metrics",
                 "as-code/guides/aql-multi-period-kpi-summary",
-                // "guides/point-in-time-report",
-              ]
+              ],
             },
             {
               type: "category",
@@ -545,7 +1111,7 @@ const sidebars = {
               items: [
                 "docs/modeling/non-additive-metrics",
                 "as-code/guides/aql-semi-additive-calculation",
-              ]
+              ],
             },
             {
               type: "category",
@@ -554,7 +1120,7 @@ const sidebars = {
                 "as-code/guides/aql-percent-of-total",
                 "as-code/guides/aql-nested-aggregation",
                 "as-code/guides/aql-rank",
-              ]
+              ],
             },
             {
               type: "category",
@@ -572,347 +1138,49 @@ const sidebars = {
             },
             "guides/setting-goal-metric-in-holistics",
             "guides/adding-annotations-to-charts",
+            "guides/filter-array-field",
             "as-code/guides/aql-customer-order-frequency",
             "docs/show-all-dim-values",
-          ]
+          ],
         },
         "docs/query-editor",
-      ]
-    },
-    {
-      type: "category",
-      collapsible: false,
-      label: "Holistics AI",
-      items: [
-        "docs/ai/index",
-        "docs/ai/architecture",
         {
           type: "category",
-          collapsible: true,
-          label: "Core Capabilities",
+          label: "Share & Deliver",
           items: [
-            "docs/ai/ask-ai",
-            "docs/ai/streamline-workflow",
-            "docs/ai/run-ai-queries",
-          ]
-        },
-        {
-          type: "category",
-          collapsible: true,
-          label: "MCP Server",
-          items: [
-            "docs/ai/mcp-server",
-            "docs/ai/guides/running-a-self-hosted-slack-bot",
-          ]
-        },
-        {
-          type: "category",
-          collapsible: true,
-          label: "Enrich Context for AI",
-          items: [
-            "docs/ai/context/context-sources",
-            "docs/ai/context/organization-level",
-            "docs/ai/context/best-practices",
-          ]
-        },
-        {
-          type: "category",
-          collapsible: true,
-          label: "Settings",
-          items: [
-            "docs/ai/ai-settings",
-            "docs/ai/custom-ai-providers",
-          ]
-        },
-        "docs/ai/data-policy",
-        "docs/ai/feature-roadmap",
-      ],
-    },
-    { type: "category",
-      label: "Authentication & Access Control",
-      collapsible: false,
-      items: [
-        {
-          type: "category",
-          label: "Authentication",
-          items: [
-            "docs/user-authentication",
-            "docs/two-factor-authentication",
+            { type: "doc", id: "docs/delivery/export-data" },
+            { type: "doc", id: "docs/delivery/shareable-links" },
+            { type: "doc", id: "docs/delivery/public-embedding" },
             {
               type: "category",
-              label: "SAML/SSO Authentication",
-              items: [
-                "docs/authentication/sso/index",
-                "docs/authentication/sso/okta",
-                "docs/authentication/sso/azure-active-directory",
-                "docs/authentication/sso/scim",
-              ],
-            },
-          ],
-        },
-        {
-          type: "category",
-          label: "Access Control",
-          link: {
-            type: "generated-index",
-            slug: "/docs/access-control",
-          },
-
-          items: [
-            "docs/permission-system",
-            "docs/user-types",
-            "docs/user-attributes",
-            "docs/workspaces",
-            "docs/access-control/row-level-permission",
-            "docs/access-control/row-level-permission-as-code",
-            "docs/access-control/column-level-permission",
-            "docs/access-control/date-based-access-control",
-            "docs/access-control/database-passthrough-authentication",
-            "docs/restrict-access-by-ip",
-            "guides/using-user-attributes-in-aml",
-            "docs/access-control/custom-access-request-page",
-          ],
-        },
-      ]
-    },
-    {
-      type: "category",
-      label: "Developer Workflow",
-      collapsible: false,
-      items: [
-        {
-          type: "category",
-          label: "Version Control (Git)",
-          items: [
-            { type: "doc", id: "docs/git-version-control/index", label: "Version Control with Git" },
-            { type: "doc", id: "docs/git-version-control/external-git" },
-            { type: "doc", id: "docs/git-version-control/branch-management" },
-            { type: "doc", id: "docs/git-version-control/version-restore" },
-            { type: "doc", id: "docs/git-version-control/resolve-merge-conflicts" },
-          ]
-        },
-        {
-          type: "category",
-          label: "Pull Request Workflow",
-          link: { type: "doc", id: "docs/continuous-integration/pr-workflow-auto-deploy" },
-          items: [
-            "docs/continuous-integration/pr-workflow-auto-deploy",
-            "docs/continuous-integration/github-pr-workflow",
-            "docs/continuous-integration/gitlab-mr-workflow",
-          ]
-        },
-        { type: "doc", id: "docs/development/code-search", label: "Code Search" },
-        {
-          type: "category",
-          label: "CI/CD",
-          items: [
-            { type: "doc", id: "docs/development/dev-prod-mode", label: "Code Deployment" },
-            { type: "doc", id: "docs/continuous-integration/index", label: "CI/CD Overview" },
-            { type: "doc", id: "docs/continuous-integration/validation-api", label: "Validation API" },
-            { type: "doc", id: "docs/continuous-integration/auto-publish"},
-          ]
-        },
-        {
-          type: "category",
-          label: "Multi-Environment Setup",
-          items: [
-            { type: "doc", id: "docs/development/dynamic-data-source", label: "Dynamic Data Sources" },
-            { type: "doc", id: "docs/development/dynamic-schema", label: "Dynamic Schemas" },
-            { type: "doc", id: "docs/continuous-integration/dynamic-dev-prod-environment", label: "Dynamic Environments" },
-          ]
-        },
-
-        {
-          type: "category",
-          label: "dbt Integration",
-          link: { type: "doc", id: "docs/dbt-integration/index" },
-          items: [
-            "docs/dbt-integration/index",
-            "docs/dbt-integration/core",
-            "docs/dbt-integration/cloud",
-            "docs/dbt-integration/when-to-model-in-dbt-vs-holistics",
-            "docs/continuous-integration/dbt-holistics-validation",
-            "docs/continuous-integration/automatic-dbt-integration"
-          ],
-        },
-      ]
-    },
-
-
-
-    // ===== Use Cases =====
-
-    {
-      type: "category",
-      collapsible: false,
-      label: "Performance & Job Queues",
-      items: [
-        {
-          type: "category",
-          label: "Performance Optimization",
-          link: {
-            type: "doc",
-            id: "guides/performance/optimizations",
-          },
-          items: [
-            "guides/performance/optimizations",
-            {
-              type: "category",
-              label: "Troubleshooting",
+              label: "External Destinations",
               link: {
-                type: "doc",
-                id: "guides/performance/troubleshooting",
+                type: "generated-index",
+                slug: "/docs/delivery/external",
               },
               items: [
-                "guides/performance/troubleshooting",
-                "docs/investigate-and-troubleshoot-dw-issues",
-              ]
-            },
-            "guides/optimize-holistics-reporting-performance",
-            "guides/jobs/slow-jobs-support",
-          ]
-        },
-        "docs/performance/report-running-mechanism",
-        {
-          type: "category",
-          label: "Job Queues and Workers",
-          items: [
-            {
-              type: "doc",
-              label: "Overview",
-              id: "docs/job-queues-and-workers",
-            },
-            {
-              type: "ref",
-              label: "Monitoring",
-              id: "docs/monitoring/job-monitoring",
-            },
-            {
-              type: "doc",
-              label: "Job controls",
-              id: "docs/jobs/job-controls",
-            },
-            {
-              type: "doc",
-              label: "Job de-duplication",
-              id: "docs/jobs/job-deduplication",
-            },
-          ],
-        },
-        {
-          type: "category",
-          label: "Aggregate Awareness",
-          items: [
-            "docs/aggregate-awareness/overview",
-            "docs/aggregate-awareness/quick-start",
-            "docs/aggregate-awareness/persistence",
-            "docs/aggregate-awareness/dimension-awareness",
-            "docs/aggregate-awareness/join-awareness",
-            "docs/aggregate-awareness/time-granularity-awareness",
-            "docs/aggregate-awareness/metric-awareness",
-            // "docs/aggregate-awareness/highlights",
-            "as-code/aml/use-cases/build-multiple-pre-aggregates",
-            "docs/aggregate-awareness/faqs",
-          ],
-        },
-        {
-          type: "doc",
-          id: "docs/data-caching",
-          label: "Data Caching"
-        },
-        {
-          type: "doc",
-          id: "docs/performance/canal-engine",
-        },
-      ]
-    },
-
-
-
-
-    // ===== Security & Compliance =====
-    {
-      type: "category",
-      label: "Security & Compliance",
-      collapsible: false,
-      items: [
-        { type: "doc", id: "docs/security-compliance/data-security" },
-        { type: "doc", id: "docs/security-compliance/gdpr" },
-        { type: "doc", id: "docs/security-compliance/soc2" },
-
-        {
-          type: "category",
-          label: "Data Processing Agreement",
-          items: [
-            "docs/security-compliance/data-processing-agreement",
-            { type: "doc", id: "docs/security-compliance/annex-subject-matter", label: "Annex 1: Subject Matter" },
-            { type: "doc", id: "docs/security-compliance/annex-security-measures", label: "Annex 2: Security Measures" },
-            { type: "doc", id: "docs/security-compliance/annex-sub-processors", label: "Annex 3: Sub-processors" },
-          ],
-        },
-
-        { type: "doc", id: "docs/security-compliance/privacy-policy" },
-        { type: "doc", id: "docs/security-compliance/terms-of-service" },
-        { type: "doc", id: "docs/security-compliance/responsible-disclosure" },
-      ]
-    },
-
-    { type: "category",
-      label: "Administration",
-      collapsible: false,
-      items: [
-        {
-          type: "category",
-          label: "Administration Settings",
-          items: [
-            "docs/settings",
-            "docs/user-management",
-            {
-              type: "category",
-              label: "Monitoring",
-              items: [
-                "docs/monitoring/monitoring-dashboard-intro",
-                "docs/monitoring/activity-logs",
-                "docs/monitoring/usage-monitoring",
-                "docs/monitoring/job-monitoring",
-                "docs/monitoring/performance-monitoring"
+                "docs/delivery/email-schedules",
+                "docs/delivery/slack-schedules",
+                "docs/delivery/google-sheets",
+                "docs/delivery/sftp-schedules",
+                "docs/delivery/telegram-schedules",
+                "docs/delivery/notify-failed-deliveries",
               ],
             },
-            "docs/impersonation-mode",
-            "docs/admin/manage-users-personal-content",
-            "docs/enterprise-features",
-            "docs/admin/default-configurations",
-            "docs/account-setting",
+            {
+              type: "category",
+              label: "Data Alerts",
+              link: { type: "doc", id: "docs/delivery/data-alert" },
+              items: [
+                { type: "doc", id: "docs/delivery/data-alert" },
+                { type: "doc", id: "docs/delivery/webhook" },
+              ],
+            },
           ],
         },
-        {
-          type: "category",
-          label: "Billing & Subscriptions",
-          items: [
-            "docs/billing-and-subscriptions/subscribe-to-a-plan",
-            "docs/billing-and-subscriptions/manage-subscription",
-            "docs/billing-and-subscriptions/billing",
-            "docs/billing-and-subscriptions/proration",
-          ],
-        },
-        {
-          type: "category",
-          label: "Customer Support",
-          items: [
-            "docs/customer-support/support-sla",
-            "docs/customer-support/support-tips",
-            "docs/customer-support/support-impersonation",
-            "docs/customer-support/training-calls",
-            "docs/customer-support/share-usage-data",
-            "docs/data-retention-period",
-          ],
-        },
-        { type: "doc", id: "docs/data-centers" },
-
-      ]
+      ],
     },
 
-    // ===== Others =====
     {
       type: "category",
       label: "Others",
@@ -921,20 +1189,19 @@ const sidebars = {
         {
           type: "category",
           label: "Legacy features",
-          items:
-            [
-              {
-                type: "category",
-                label: "Holistics Expression (Legacy)",
-                items: [
-                  "docs/expression/intro",
-                  "docs/expression/aggregator-functions",
-                  "docs/expression/logical-functions",
-                  "docs/expression/functions-that-handle-null-or-zero-value",
-                  "docs/expression/time-intelligence-functions",
-                ],
-              },
-            ],
+          items: [
+            {
+              type: "category",
+              label: "Holistics Expression (Legacy)",
+              items: [
+                "docs/expression/intro",
+                "docs/expression/aggregator-functions",
+                "docs/expression/logical-functions",
+                "docs/expression/functions-that-handle-null-or-zero-value",
+                "docs/expression/time-intelligence-functions",
+              ],
+            },
+          ],
         },
         {
           label: "FAQs",
@@ -952,22 +1219,207 @@ const sidebars = {
               items: ["faqs/error-when-working-with-google-spreadsheet"],
             },
           ],
-        }
-      ]
+        },
+      ],
+    },
+  ],
+
+  admin: [
+    { type: "doc", id: "docs/admin/index", label: "Admin Overview" },
+
+    // ===== Users & Roles =====
+    {
+      type: "category",
+      label: "Users & Roles",
+      collapsible: false,
+      items: [
+        "docs/admin/permission-system",
+        "docs/admin/manage-users",
+        "docs/admin/user-roles",
+        {
+          type: "category",
+          label: "User Attributes",
+          items: [
+            { type: "doc", id: "docs/admin/user-attributes/index", label: "Overview" },
+            { type: "doc", id: "docs/admin/user-attributes/use-in-aql", label: "Use User Attributes in AQL" },
+          ],
+        },
+        { type: "doc", id: "docs/admin/impersonation", label: "Impersonation" },
+        { type: "doc", id: "docs/admin/manage-users-personal-content", label: "Manage Personal Content" },
+      ],
     },
 
+    // ===== Data Access Control =====
+    {
+      type: "category",
+      label: "Data Access Control",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "docs/access-control/row-level-permission", label: "Row-Level Permission" },
+        { type: "doc", id: "docs/access-control/row-level-permission-as-code", label: "Row-Level Permission (As-Code)" },
+        { type: "doc", id: "docs/access-control/column-level-permission", label: "Column-Level Permission" },
+        { type: "doc", id: "docs/access-control/date-based-access-control", label: "Date-Based Access Control" },
+        "docs/access-control/database-passthrough-authentication",
+        "docs/access-control/custom-access-request-page",
+      ],
+    },
+
+    // ===== Authentication =====
+    {
+      type: "category",
+      label: "Authentication",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "docs/authentication/index", label: "Overview" },
+        { type: "doc", id: "docs/authentication/2fa", label: "Two-Factor Authentication (2FA)" },
+        {
+          type: "category",
+          label: "SAML/SSO",
+          items: [
+            { type: "doc", id: "docs/authentication/sso/index", label: "Overview" },
+            { type: "doc", id: "docs/authentication/sso/okta", label: "Okta" },
+            { type: "doc", id: "docs/authentication/sso/entra-id", label: "Entra ID (Azure AD)" },
+          ],
+        },
+        {
+          type: "category",
+          label: "SCIM Provisioning",
+          items: [
+            { type: "doc", id: "docs/authentication/sso/scim", label: "SCIM" },
+            { type: "doc", id: "docs/authentication/sso/scim-okta", label: "SCIM (Okta)" },
+          ],
+        },
+      ],
+    },
+
+    // ===== Security & Compliance =====
+    {
+      type: "category",
+      label: "Security & Compliance",
+      collapsible: false,
+      items: [
+        "docs/security-compliance/data-security",
+        { type: "doc", id: "docs/security-compliance/ip-whitelisting", label: "IP Whitelisting" },
+        {
+          type: "category",
+          label: "Compliance",
+          items: [
+            "docs/security-compliance/gdpr",
+            "docs/security-compliance/soc2",
+            "docs/security-compliance/data-centers",
+            "docs/security-compliance/data-retention",
+          ],
+        },
+        {
+          type: "category",
+          label: "Legal",
+          items: [
+            "docs/security-compliance/responsible-disclosure",
+            "docs/security-compliance/data-processing-agreement",
+            { type: "doc", id: "docs/security-compliance/annex-subject-matter", label: "Annex 1: Subject Matter" },
+            { type: "doc", id: "docs/security-compliance/annex-security-measures", label: "Annex 2: Security Measures" },
+            { type: "doc", id: "docs/security-compliance/annex-sub-processors", label: "Annex 3: Sub-processors" },
+            "docs/security-compliance/privacy-policy",
+            "docs/security-compliance/terms-of-service",
+          ],
+        },
+      ],
+    },
+
+    // ===== Performance & Jobs =====
+    {
+      type: "category",
+      label: "Performance & Jobs",
+      collapsible: false,
+      items: [
+        {
+          type: "category",
+          label: "Performance",
+          link: { type: "doc", id: "docs/performance/index" },
+          items: [
+            { type: "doc", id: "docs/performance/index", label: "Overview" },
+            { type: "doc", id: "docs/performance/report-running-mechanism", label: "Report Running Mechanism" },
+            { type: "doc", id: "docs/performance/troubleshooting", label: "Performance Troubleshooting" },
+            { type: "doc", id: "docs/performance/data-caching", label: "Data Caching" },
+            "docs/performance/canal-engine",
+          ],
+        },
+        {
+          type: "category",
+          label: "Jobs",
+          items: [
+            { type: "doc", id: "docs/jobs/queues-and-workers", label: "Job Queues & Workers" },
+            { type: "doc", id: "docs/jobs/controls", label: "Job Controls" },
+            { type: "doc", id: "docs/jobs/deduplication", label: "Job Deduplication" },
+            { type: "doc", id: "docs/jobs/report-slow-jobs", label: "Report Slow-Running Jobs" },
+          ],
+        },
+      ],
+    },
+
+    // ===== Workspace Settings =====
+    {
+      type: "category",
+      label: "Workspace Settings",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "docs/admin/row-limits" },
+        { type: "doc", id: "docs/admin/maintenance-mode" },
+      ],
+    },
+
+    // ===== Monitoring =====
+    {
+      type: "category",
+      label: "Monitoring",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "docs/monitoring/index", label: "Monitoring Dashboard" },
+        "docs/monitoring/usage-monitoring",
+        "docs/monitoring/job-monitoring",
+        "docs/monitoring/performance-monitoring",
+        { type: "doc", id: "docs/monitoring/activity-logs", label: "Audit & Activity Logs" },
+      ],
+    },
+
+    // ===== Billing =====
+    {
+      type: "category",
+      label: "Billing",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "docs/billing-and-subscriptions/subscribe-to-a-plan", label: "Subscribe to a Plan" },
+        { type: "doc", id: "docs/billing-and-subscriptions/manage-subscription", label: "Manage Subscription" },
+        { type: "doc", id: "docs/billing-and-subscriptions/billing", label: "Invoices" },
+        { type: "doc", id: "docs/billing-and-subscriptions/proration", label: "Fair Pricing Policy" },
+      ],
+    },
+
+    // ===== Customer Support =====
+    {
+      type: "category",
+      label: "Customer Support",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "docs/customer-support/support-sla", label: "Support Hours & SLA" },
+        { type: "doc", id: "docs/customer-support/support-tips", label: "Support Best Practices" },
+        { type: "doc", id: "docs/customer-support/training-calls", label: "Training Calls" },
+        { type: "doc", id: "docs/customer-support/support-impersonation", label: "Support Access" },
+        { type: "doc", id: "docs/customer-support/share-usage-data", label: "Sharing Usage Data" },
+      ],
+    },
   ],
 
   visualizations: [
     // ===== Visualization & Formatting =====
-    { type: "category",
+    {
+      type: "category",
       label: "Visualization & Formatting",
       collapsible: false,
-      items: [
-        { type: "doc", id: "docs/charts/index", label: "Introduction" },
-      ]
+      items: [{ type: "doc", id: "docs/charts/index", label: "Introduction" }],
     },
-    { type: "category",
+    {
+      type: "category",
       label: "Basic Charts",
       collapsible: false,
       items: [
@@ -981,16 +1433,13 @@ const sidebars = {
             "docs/charts/cohort-retention",
             "docs/charts/conversion-funnel",
             "docs/charts/metric-sheets",
-          ]
+          ],
         },
         {
           type: "category",
           label: "Single Value, KPI and Metrics",
           collapsed: false,
-          items: [
-            "docs/charts/metric-kpi",
-            "docs/charts/gauge-chart",
-          ]
+          items: ["docs/charts/metric-kpi", "docs/charts/gauge-chart"],
         },
         {
           type: "category",
@@ -1008,65 +1457,137 @@ const sidebars = {
             "docs/charts/pyramid-chart-funnel-chart",
             "docs/charts/radar-chart",
             "docs/charts/word-cloud",
-          ]
+          ],
         },
-      ]
+      ],
     },
 
-    { type: "category",
+    {
+      type: "category",
       label: "Maps",
       collapsible: false,
       items: [
         { type: "doc", id: "docs/charts/map", label: "Geo Map Introduction" },
-        { type: "doc", id: "guides/map/create-filled-map", label: "Filled Map" },
+        {
+          type: "doc",
+          id: "guides/map/create-filled-map",
+          label: "Filled Map",
+        },
         { type: "doc", id: "guides/map/create-point-map", label: "Point Map" },
         { type: "doc", id: "guides/map/create-heatmap", label: "Heatmap" },
-        { type: "doc", id: "guides/map/create-custom-map", label: "Custom Map" },
+        {
+          type: "doc",
+          id: "guides/map/create-custom-map",
+          label: "Custom Map",
+        },
         {
           type: "category",
           label: "Map Settings",
           items: [
-            { type: "doc", id: "guides/map/improve-map-precision", label: "Improve Map Precision in Holistics" },
-            { type: "doc", id: "docs/charts/map/set-default-map-view", label: "Set a Default Map View" },
-            { type: "doc", id: "docs/charts/supported-location-formats", label: "Supported Location Formats" },
+            {
+              type: "doc",
+              id: "guides/map/improve-map-precision",
+              label: "Improve Map Precision in Holistics",
+            },
+            {
+              type: "doc",
+              id: "docs/charts/map/set-default-map-view",
+              label: "Set a Default Map View",
+            },
+            {
+              type: "doc",
+              id: "docs/charts/supported-location-formats",
+              label: "Supported Location Formats",
+            },
           ],
         },
-      ]
+      ],
     },
 
-    // ===== Dynamic Content Blocks =====
-    { type: "category",
+    {
+      type: "category",
       label: "Dynamic Content Blocks",
       collapsible: false,
       items: [
-        { type: "doc", id: "docs/charts/dynamic-content-blocks/index", label: "Introduction" },
-        { type: "doc", id: "docs/charts/dynamic-content-blocks/getting-started", label: "Getting Started" },
-        { type: "doc", id: "docs/charts/dynamic-content-blocks/syntax-reference", label: "Syntax Reference" },
+        {
+          type: "doc",
+          id: "docs/charts/dynamic-content-blocks/index",
+          label: "Introduction",
+        },
+        {
+          type: "doc",
+          id: "docs/charts/dynamic-content-blocks/getting-started",
+          label: "Getting Started",
+        },
+        {
+          type: "doc",
+          id: "docs/charts/dynamic-content-blocks/syntax-reference",
+          label: "Syntax Reference",
+        },
         {
           type: "category",
           label: "Template Gallery",
           collapsed: false,
-          link: { type: "doc", id: "docs/charts/dynamic-content-blocks/gallery/index" },
+          link: {
+            type: "doc",
+            id: "docs/charts/dynamic-content-blocks/gallery/index",
+          },
           items: [
-            { type: "doc", id: "docs/charts/dynamic-content-blocks/gallery/executive-insights", label: "Executive Insights" },
-            { type: "doc", id: "docs/charts/dynamic-content-blocks/gallery/dumbbell-chart", label: "Dumbbell Chart" },
-            { type: "doc", id: "docs/charts/dynamic-content-blocks/gallery/product-cards", label: "Product Cards Grid" },
-            { type: "doc", id: "docs/charts/dynamic-content-blocks/gallery/user-profile", label: "User Profile Card" },
-            { type: "doc", id: "docs/charts/dynamic-content-blocks/gallery/control-buttons", label: "Control Buttons" },
-            { type: "doc", id: "docs/charts/dynamic-content-blocks/gallery/retention-heatmap", label: "Retention Heatmap" },
-            { type: "doc", id: "docs/charts/dynamic-content-blocks/gallery/metrics-tree", label: "Metrics Tree" },
-            { type: "doc", id: "docs/charts/dynamic-content-blocks/gallery/calendar-heatmap", label: "Calendar Heatmap" },
+            {
+              type: "doc",
+              id: "docs/charts/dynamic-content-blocks/gallery/executive-insights",
+              label: "Executive Insights",
+            },
+            {
+              type: "doc",
+              id: "docs/charts/dynamic-content-blocks/gallery/dumbbell-chart",
+              label: "Dumbbell Chart",
+            },
+            {
+              type: "doc",
+              id: "docs/charts/dynamic-content-blocks/gallery/product-cards",
+              label: "Product Cards Grid",
+            },
+            {
+              type: "doc",
+              id: "docs/charts/dynamic-content-blocks/gallery/user-profile",
+              label: "User Profile Card",
+            },
+            {
+              type: "doc",
+              id: "docs/charts/dynamic-content-blocks/gallery/control-buttons",
+              label: "Control Buttons",
+            },
+            {
+              type: "doc",
+              id: "docs/charts/dynamic-content-blocks/gallery/retention-heatmap",
+              label: "Retention Heatmap",
+            },
+            {
+              type: "doc",
+              id: "docs/charts/dynamic-content-blocks/gallery/metrics-tree",
+              label: "Metrics Tree",
+            },
+            {
+              type: "doc",
+              id: "docs/charts/dynamic-content-blocks/gallery/calendar-heatmap",
+              label: "Calendar Heatmap",
+            },
           ],
         },
-      ]
+      ],
     },
 
-    // ===== Custom Charts =====
-    { type: "category",
+    {
+      type: "category",
       label: "Custom Charts",
       collapsible: false,
       items: [
-        { type: "doc", id: "docs/charts/custom-charts/custom-charts", label: "Introduction" },
+        {
+          type: "doc",
+          id: "docs/charts/custom-charts/custom-charts",
+          label: "Introduction",
+        },
         "docs/charts/custom-charts/understand-custom-chart",
         "docs/charts/custom-charts/custom-chart-properties",
         {
@@ -1075,8 +1596,11 @@ const sidebars = {
           collapsed: false,
           link: { type: "doc", id: "docs/charts/custom-charts/library/intro" },
           items: [
-            { type: "autogenerated", dirName: "docs/charts/custom-charts/library" }
-          ]
+            {
+              type: "autogenerated",
+              dirName: "docs/charts/custom-charts/library",
+            },
+          ],
         },
         {
           type: "category",
@@ -1087,273 +1611,24 @@ const sidebars = {
             "guides/create-interactive-custom-charts",
           ],
         },
-        { type: "doc", id: "docs/charts/custom-charts/custom-chart-tips-and-tricks", label: "Tips and Tricks" },
-
-      ]
-    },
-
-    // ===== Other settings =====
-    { type: "category",
-      label: "Other Chart Settings",
-      collapsible: false,
-      items: [
-        { type: "doc", id: "docs/charts/data-sort", },
-        { type: "doc", id: "docs/charts/themes-and-colors", },
-        { type: "doc", id: "docs/charts/customizing-chart-tooltip", },
-      ]
-    },
-  ],
-
-  v4: [
-
-    { type: "category",
-      label: "AMQL",
-      collapsible: false,
-      items: [
-        "as-code/amql/index",
-        "as-code/amql/design-principles",
-        "as-code/better-than-yaml",
-      ]
-    },
-
-    // ===== AML =====
-    { type: "category",
-      label: "AML (Modeling Language)",
-      collapsible: false,
-      items: [
-        "as-code/aml/overview",
-        "as-code/aml/examples",
         {
-          type: "category",
-          label: "AML Models",
-          link: { type: "doc", id: "as-code/aml/model" },
-          items: [
-            "as-code/aml/table-model",
-            "as-code/aml/query-model",
-          ]
+          type: "doc",
+          id: "docs/charts/custom-charts/custom-chart-tips-and-tricks",
+          label: "Tips and Tricks",
         },
-        "as-code/aml/persistence",
-        "as-code/aml/field",
-        "as-code/aml/dataset",
-        "as-code/aml/dataset-field",
-        "as-code/aml/relationship",
-        "as-code/aml/dashboard",
-        {
-          type: "category",
-          label: "AML Data Format",
-          link: { type: "doc", id: "as-code/data-format" },
-          items: ["as-code/date-format", "as-code/number-format"],
-        },
-        "as-code/aml/types",
-      ]
+      ],
     },
 
     {
       type: "category",
-      label: "AML Reusability",
+      label: "Other Chart Settings",
       collapsible: false,
       items: [
-        "as-code/aml/reusability-overview",
-        "as-code/aml/constant",
-        "as-code/aml/func",
-        "as-code/aml/extend",
-        "as-code/aml/partial",
-        "as-code/aml/string-interpolation",
-        "as-code/aml/if-else",
-        "as-code/aml/module",
-      ]
+        { type: "doc", id: "docs/charts/data-sort" },
+        { type: "doc", id: "docs/charts/themes-and-colors" },
+        { type: "doc", id: "docs/charts/customizing-chart-tooltip" },
+      ],
     },
-
-    { type: "category",
-      label: "AQL (Querying Language)",
-      collapsible: false,
-      items: [
-        "as-code/aql/overview",
-        {
-          type: "category",
-          label: "Getting Started",
-          link: { type: "doc", id: "as-code/aql/getting-started" },
-          items: [
-            { type: "doc", id: "as-code/aql/where-to-define-aql", label: "Where to Define AQL" },
-            { type: "doc", id: "as-code/aql/aql-in-action", label: "AQL in Action" },
-            { type: "doc", id: "as-code/aql/from-sql", label: "From SQL Background" },
-          ],
-        },
-        { type: "doc", id: "as-code/aql/validation-rules-best-practices", label: "Rules & Best Practices" },
-        // "as-code/aql/learn-in-30-minutes",
-        // Cheatsheet,
-        // "as-code/amql/aql-basic-modeling",
-        {
-          type: "category",
-          label: "Concepts",
-          link: { type: "doc", id: "as-code/amql/aql-concepts" },
-          items: [
-            "as-code/amql/aql-concepts-row",
-            "as-code/amql/cross-model-reference",
-            "as-code/amql/aql-concepts-grouping",
-            "as-code/amql/aql-concepts-context",
-            "as-code/amql/aql-order-of-executions"
-          ],
-        },
-        {
-          type: "category",
-          label: "AQL Quick Reference",
-          items: [
-            "as-code/aql/aql-cheatsheet/functions",
-            "as-code/aql/aql-cheatsheet/operators",
-          ],
-        },
-
-      ]
-    },
-
-    { type: "category",
-      label: "AQL Components",
-      collapsible: false,
-      items: [
-        {
-          type: "category",
-          label: "AQL Expressions",
-          link: { type: "doc", id: "as-code/reference/expression" },
-          items: [
-            "as-code/reference/table-expression",
-            "as-code/reference/metric-expression",
-            "as-code/reference/datetime-literal",
-            "as-code/reference/explore-expression",
-            "as-code/reference/aql-condition",
-          ],
-        },
-        "as-code/reference/operator",
-        "as-code/reference/pipe",
-        {
-          type: "category",
-          label: "AQL Types",
-          link: { type: "doc", id: "as-code/reference/type-index" },
-          items: [
-            {
-              type: "category",
-              label: "Scalar Type",
-              items: [
-                "as-code/reference/type-text",
-                "as-code/reference/type-number",
-                "as-code/reference/type-date",
-                "as-code/reference/type-datetime",
-                "as-code/reference/type-truefalse",
-              ],
-            },
-            "as-code/reference/type-table",
-            "as-code/reference/type-dimension",
-          ],
-        },
-
-      ]
-    },
-
-    { type: "category",
-      label: "Troubleshooting",
-      collapsible: false,
-      items: [
-        "as-code/reference/troubleshooting",
-        "as-code/reference/common-relationships-problems",
-        "as-code/reference/error-reference",
-      ]
-    },
-
-    { type: "category",
-      label: "AQL Functions",
-      collapsible: false,
-      items: [
-        "as-code/reference/function",
-        {
-          type: "category",
-          label: "Table Functions",
-          link: { type: "doc", id: "as-code/reference/table-function" },
-          items: [
-            "as-code/reference/select",
-            "as-code/reference/filter",
-            "as-code/reference/group",
-            "as-code/reference/unique",
-            "as-code/reference/top",
-            "as-code/reference/bottom",
-          ],
-        },
-        "as-code/reference/metric-function",
-        {
-          type: "category",
-          label: "Condition Functions",
-          items: [
-            "as-code/reference/where",
-            "as-code/reference/where-vs-filter",
-          ],
-        },
-        {
-          type: "category",
-          label: "Relationship Functions",
-          items: ["as-code/reference/with_relationships"],
-        },
-        {
-          type: "category",
-          label: "LOD Functions",
-          items: [
-            "as-code/reference/of_all",
-            "as-code/reference/keep",
-            "as-code/reference/dimensionalize",
-            "as-code/reference/percent_of_total",
-          ],
-        },
-        {
-          type: "category",
-          label: "Time-Based Functions",
-          items: [
-            "as-code/reference/running_total",
-            "as-code/reference/period_to_date",
-            "as-code/reference/exact_period",
-            "as-code/reference/relative_period",
-            "as-code/reference/trailing_period",
-          ],
-        },
-        {
-          type: "category",
-link: {
-            type: "doc",
-            id: "as-code/reference/window-function",
-          },
-          label: "Window Functions",
-          items: [
-"as-code/reference/window-function",
-            "as-code/reference/rank",
-            "as-code/reference/dense_rank",
-            "as-code/reference/ntile",
-            "as-code/reference/percent_rank",
-            "as-code/reference/first_value",
-            "as-code/reference/last_value",
-            "as-code/reference/nth_value",
-            "as-code/reference/previous",
-            "as-code/reference/next",
-            "as-code/reference/window_sum",
-            "as-code/reference/window_avg",
-            "as-code/reference/window_min",
-            "as-code/reference/window_max",
-            "as-code/reference/window_count",
-            "as-code/reference/window_stdev",
-            "as-code/reference/window_stdevp",
-            "as-code/reference/window_var",
-            "as-code/reference/window_varp",
-          ],
-        },
-
-        "as-code/reference/aggregator-functions",
-        "as-code/reference/logical-functions",
-        "as-code/reference/math-functions",
-        "as-code/reference/text-functions",
-        "as-code/reference/ai-functions",
-        "as-code/reference/time-intelligence-functions",
-        "as-code/reference/null-and-zero-functions",
-        "as-code/reference/sql-passthrough-functions",
-        "as-code/reference/miscellaneous-functions",
-      ]
-    },
-
   ],
 
   api: [
@@ -1375,8 +1650,16 @@ link: {
       collapsible: false,
       items: [
         { type: "doc", id: "api/v2/get-data", label: "Export Widget Data" },
-        { type: "doc", id: "api/v2/create-data-schedule", label: "Create Email Schedules via API" },
-        { type: "doc", id: "api/v2/create-data-alert", label: "Create Data Alerts via API" },
+        {
+          type: "doc",
+          id: "api/v2/create-data-schedule",
+          label: "Create Email Schedules via API",
+        },
+        {
+          type: "doc",
+          id: "api/v2/create-data-alert",
+          label: "Create Data Alerts via API",
+        },
         { type: "doc", id: "api/v2/query-data", label: "Query Datasets" },
       ],
     },
@@ -1402,7 +1685,11 @@ link: {
       label: "API v1 (Deprecated)",
       collapsed: true,
       items: [
-        { type: "doc", id: "api/v2/migrating-v1-to-v2", label: "Migrating V1 to V2" },
+        {
+          type: "doc",
+          id: "api/v2/migrating-v1-to-v2",
+          label: "Migrating V1 to V2",
+        },
         { type: "doc", id: "api/v1/user-api", label: "V1 User API" },
         { type: "doc", id: "api/v1/group-api", label: "V1 Group API" },
         { type: "doc", id: "api/jobs", label: "Jobs API" },
@@ -1417,69 +1704,85 @@ link: {
       label: "Getting Started",
       collapsible: false,
       items: [
-        { type: "doc", id: "embedded/index", },
-        { type: "doc", id: "embedded/quickstart", },
+        { type: "doc", id: "embedded/index" },
+        { type: "doc", id: "embedded/quickstart" },
         {
-          type: 'link',
-          label: 'Demo Playground',
-          href: 'https://hooli.getholistics.com/',
+          type: "link",
+          label: "Demo Playground",
+          href: "https://hooli.getholistics.com/",
         },
         {
           type: "category",
           label: "Single Dashboard",
           link: { type: "doc", id: "embedded/single-dashboard/index" },
           items: [
-            { type: "doc", id: "embedded/single-dashboard/index", },
-            { type: "doc", id: "embedded/single-dashboard/basic-settings", },
-            { type: "doc", id: "embedded/single-dashboard/permission-settings", },
-            { type: "doc", id: "embedded/single-dashboard/drill-through-embed", },
-          ]
+            { type: "doc", id: "embedded/single-dashboard/index" },
+            { type: "doc", id: "embedded/single-dashboard/basic-settings" },
+            {
+              type: "doc",
+              id: "embedded/single-dashboard/permission-settings",
+            },
+            {
+              type: "doc",
+              id: "embedded/single-dashboard/drill-through-embed",
+            },
+          ],
         },
         {
           type: "category",
           label: "Embed Portal",
           link: { type: "doc", id: "embedded/embed-portal/index" },
           items: [
-            { type: "doc", id: "embedded/embed-portal/index", },
-            { type: "doc", id: "embedded/embed-portal/parameters-reference", },
-            { type: "doc", id: "embedded/embed-portal/permission-settings", },
-          ]
+            { type: "doc", id: "embedded/embed-portal/index" },
+            { type: "doc", id: "embedded/embed-portal/parameters-reference" },
+            { type: "doc", id: "embedded/embed-portal/permission-settings" },
+          ],
         },
-      ]
+      ],
     },
     {
       type: "category",
       label: "Features",
       collapsible: false,
       items: [
-        { type: "doc", id: "embedded/embed-portal/interactive-embedding", },
-        { type: "doc", id: "embedded/self-serve-dashboards", },
-        { type: "doc", id: "embedded/ask-ai", },
-        { type: "doc", id: "embedded/email-subscriptions", },
-        { type: "doc", id: "embedded/dynamic-data-sources", },
-      ]
+        { type: "doc", id: "embedded/embed-portal/interactive-embedding" },
+        { type: "doc", id: "embedded/self-serve-dashboards" },
+        {
+          type: "category",
+          label: "Ask AI",
+          link: { type: "doc", id: "embedded/ask-ai" },
+          items: [
+            { type: "doc", id: "embedded/ask-ai" },
+            { type: "doc", id: "embedded/white-label-ask-ai", label: "White-label Ask AI" },
+          ],
+        },
+        { type: "doc", id: "embedded/email-subscriptions" },
+        { type: "doc", id: "embedded/customization-and-styling", },
+        { type: "doc", id: "embedded/dynamic-data-sources" },
+        { type: "doc", id: "embedded/embed-events" },
+      ],
     },
     {
       type: "category",
       label: "Operations & Security",
       collapsible: false,
       items: [
-        { type: "doc", id: "embedded/embed-workers", },
-        { type: "doc", id: "embedded/multi-environment", },
-        { type: "doc", id: "embedded/security", label: "Security", },
-        { type: "doc", id: "embedded/identity-workspace", },
-        { type: "doc", id: "embedded/manage-user-dashboards", },
-      ]
+        { type: "doc", id: "embedded/embed-workers" },
+        { type: "doc", id: "embedded/multi-environment" },
+        { type: "doc", id: "embedded/security", label: "Security" },
+        { type: "doc", id: "embedded/identity-workspace" },
+        { type: "doc", id: "embedded/manage-user-dashboards" },
+      ],
     },
     {
       type: "category",
       label: "Use Cases & FAQs",
       collapsible: false,
       items: [
-        { type: "doc", id: "embedded/role-based-portal-access", },
-        { type: "doc", id: "embedded/saas-tiered-plans", },
-        { type: "doc", id: "embedded/faqs", },
-      ]
+        { type: "doc", id: "embedded/role-based-portal-access" },
+        { type: "doc", id: "embedded/saas-tiered-plans" },
+        { type: "doc", id: "embedded/faqs" },
+      ],
     },
   ],
 };

@@ -12,7 +12,7 @@ A grasp of these concepts will help you understand this documentation better:
 
 ## What is cross-filtering?
 
-Cross-filtering makes it easier for viewers to interact with the dashboard's data and see how reports interact with one another.
+Cross-filtering makes it easier for viewers to interact with the dashboard's data and see how different reports relate to one another.
 
 For example, you can click on the slice **Philippines** in `Revenue Distribution by Country` to see only the GMV, user count, and conversion funnel of buyers from that country.
 

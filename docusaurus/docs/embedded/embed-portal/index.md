@@ -20,7 +20,7 @@ Embed Portal allows developers to **embed a mini BI application within their app
 
 Benefits:
 - **Easy Content Management**: Add or remove embedded dashboards and datasets through a simple interface. Your analysts can manage embedded content directly without involving your engineering team.
-- **Self-Service Analytics**: Let your users [explore data, interact with charts](/embedded/embed-portal/interactive-embedding#feature-2-data-exploration), and [build their own custom dashboards](/embedded/identity-workspace) right within your application.
+- **Self-Service Analytics**: Let your users [explore data, interact with charts](/embedded/self-serve-exploration#data-exploration), and [build their own custom dashboards](/embedded/identity-workspace) right within your application.
 - **Multi-Tenant Collaboration**: Set up separate organizations with secure data boundaries, where each organization only sees their own data. Within each organization, users can share dashboards and collaborate with customizable permissions for different user roles.
 - **Subscription-Based Access**: Control what analytics features each user sees based on their subscription level or user tier. Give premium users access to advanced features while keeping basic features for standard users.
 - **Developer-Friendly Setup**: Configure everything through code, test integrations in a sandbox environment, and use preview environments to streamline your development process.
@@ -173,4 +173,4 @@ Once you have your basic embed working, explore these capabilities:
 - **[Parameters Reference](/embedded/embed-portal/parameters-reference)** - Complete reference for all payload and URL parameters
 - **[Row-level Permission](/embedded/embed-portal/permission-settings)** - Control which data each user can access
 - **[Identity & Workspace Settings](/embedded/identity-workspace)** - Set up user identities and workspaces
-- **[Interactive Embedding](/embedded/embed-portal/interactive-embedding)** - Enable data exploration and drill-through
+- **[Self-Serve Exploration](/embedded/self-serve-exploration)** - Enable data exploration and drill-through

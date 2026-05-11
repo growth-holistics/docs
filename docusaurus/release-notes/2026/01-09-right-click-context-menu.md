@@ -4,6 +4,7 @@ date: 2026-01-09
 title: "🖱️ Right-Click to Open the Context Menu"
 description: "Right-click on pages, tabs, or block groups in Canvas dashboards to open the context menu faster."
 sidebar_label: "🖱️ Right-Click to Open the Context Menu"
+tags: [enhancement]
 ---
 
 Hi team,

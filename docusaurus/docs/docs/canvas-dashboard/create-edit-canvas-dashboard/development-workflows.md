@@ -7,7 +7,7 @@ sidebar_label: Development workflows
 
 ### High-level Workflow
 
-Unlike Dashboard 3.0, Canvas Dashboard is created and stored as code. Developing Canvas Dashboard goes through the same process of creating Data Models and Datasets. For more information, you can refer to [Development Workflow](/docs/development/dev-workflow).
+Unlike Dashboard 3.0, Canvas Dashboard is created and stored as code. Developing Canvas Dashboard goes through the same process of creating Data Models and Datasets. For more information, you can refer to [Quickstart](/docs/quickstart).
 
 <img alt="" title="" src="https://cdn.holistics.io/assets/workflow-diagram.png" width="2000" height="607" />
 

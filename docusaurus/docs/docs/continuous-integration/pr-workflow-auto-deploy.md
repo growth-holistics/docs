@@ -15,7 +15,7 @@ This step is essential to ensure no downtime and maintain code quality in the pr
 
 ## How PR Workflow works in Holistics
 
-The PR Workflow in Holistics seamlessly integrates with your GitHub repository to enforce code review practices. This powerful integration streamlines your development process while maintaining quality control.
+The PR Workflow in Holistics integrates with your GitHub repository to enforce code review practices.
 
 ### 1. Create PR from Holistics
 
@@ -43,12 +43,13 @@ This workflow ensures that all production changes go through proper review while
 
 ## How to setup PR Workflow in Holistics
 
-The setup process depends on your Git provider. Each provider has specific requirements for access tokens and permissions:
+The setup depends on how your repo is connected to Holistics:
 
-- **GitHub users**: Follow our [GitHub Pull Request setup guide](/docs/continuous-integration/github-pr-workflow) to configure Personal Access Tokens and enable the workflow.
-- **GitLab users**: Check our [GitLab Merge Request setup guide](/docs/continuous-integration/gitlab-mr-workflow) for Project Access Token configuration.
+- **Connected via [GitHub App](/docs/git-version-control/connect-with-github-app)**: PR Workflow is ready to go. Just toggle **Enable PR Workflow** in **Project Settings → Git Integration**. No token needed.
+- **Connected to GitHub via [SSH Deploy Key](/docs/git-version-control/connect-with-ssh-deploy-key)**: Follow the [GitHub Pull Request setup guide](/docs/continuous-integration/github-pr-workflow) to configure a Personal Access Token.
+- **Connected to GitLab**: See the [GitLab Merge Request setup guide](/docs/continuous-integration/gitlab-mr-workflow) for Project Access Token configuration.
 
-Both workflows provide the same core functionality - enforcing code review before production deployment - but use different terminology and authentication methods based on your Git provider.
+All paths deliver the same core functionality (enforcing code review before production deployment), but use different authentication methods based on your provider and connection choice.
 
 ## Using the PR Workflow
 

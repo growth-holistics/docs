@@ -1,5 +1,5 @@
 ---
-title: "Database Passthrough Authentication for Databricks"
+title: "Database passthrough authentication for Databricks"
 sidebar_label: "Database Passthrough Authentication"
 description: "Leverage your data warehouse security policies by authenticating users with their individual database credentials"
 ---
@@ -10,7 +10,6 @@ Please contact us to get access to the beta program.
 :::
 
 ## Introduction
-
 Database passthrough authentication enables organizations to enforce data security policies directly at the **data warehouse level**, rather than managing them within individual applications. 
 
 - **Centralized Security Management**: Apply consistent data security policies across all your applications and tools
@@ -22,9 +21,8 @@ When users access data through Holistics, they authenticate using their individu
 
 <img src="https://media.holistics.io/02d4550f-databricks-oauth-passthrough.png" alt="Database Passthrough Authentication for Databricks" />
 
-## Step-by-Step Setup
-
-### Step 1: Register Holistics as a custom OAuth application in Databricks
+## Step-by-step setup
+### Step 1: register Holistics as a custom OAuth application in Databricks
 1. Follow the [Databricks documentation](https://docs.databricks.com/aws/en/integrations/enable-disable-oauth#enable-custom-oauth-applications-using-the-databricks-ui) to enable custom OAuth applications
 
 2. Configure the following settings on the "Add Connection" page:
@@ -50,8 +48,7 @@ e.g. `https://company.holistics.io/data_sources/oauth_callback`
 
 <img src="https://media.holistics.io/c078af30-databricks-custom-oauth.png" alt="Databricks Custom OAuth Application" style={{ border: "1px solid #eaecef" }} />
 
-### Step 2: Configure Passthrough Authentication in Holistics
-
+### Step 2: configure passthrough authentication in Holistics
 1. Navigate to the **Data Sources** page in Holistics (`/manage/data_sources`)
 
 2. If you don't already have a Databricks data source, add a new data source using your Personal Access Token
@@ -64,8 +61,7 @@ e.g. `https://company.holistics.io/data_sources/oauth_callback`
 
 4. Enter the **Client ID** and **Client Secret** from Step 1, then save
 
-### Step 3: Connect Your Database Credentials
-
+### Step 3: connect your database credentials
 Each user must authenticate with their individual Databricks account:
 
 1. Go to **My Account** settings (`/users/settings`)
@@ -74,8 +70,7 @@ Each user must authenticate with their individual Databricks account:
 
 <img src="https://media.holistics.io/096df796-my-account-oauth-login.png" alt="My Account OAuth Login"/>
 
-## Impacted Features
-
+## Impacted features
 Once configured, passthrough authentication will be used for:
 - Viewing dashboards
 - Exploring dashboard data
@@ -88,10 +83,9 @@ Once configured, passthrough authentication will be used for:
 
 The following features are **not compatible** with passthrough authentication:
 - [Query Model Persistence](/docs/persistence)
-- [Import CSV & Google Sheets](/docs/import-csv-googlesheets)
+- [Import CSV](/docs/import-csv)
 
-## Frequently Asked Questions
-
+## Frequently asked questions
 **How does passthrough authentication affect data caching?**  
 Each user maintains their own private cache, ensuring data security and isolation.
 
@@ -102,7 +96,7 @@ No. When passthrough authentication is enabled, Holistics exclusively uses perso
 All credentials are encrypted using AES-256 encryption and stored securely in the Holistics database.
 
 **What happens if a user's database access is revoked?**  
-The user will immediately lose the ability to execute new queries. However, they may still view [previously cached data](/docs/data-caching) until the cache expires.
+The user will immediately lose the ability to execute new queries. However, they may still view [previously cached data](/docs/performance/data-caching) until the cache expires.
 
 **What is the token expiration behavior?**  
 Access tokens expire after 24 hours, and refresh tokens expire after 90 days. Users will be prompted to re-authenticate when their refresh tokens expire.

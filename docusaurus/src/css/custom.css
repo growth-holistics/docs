@@ -1011,6 +1011,102 @@ html[data-theme="dark"] li.api-method > a.menu__link:hover::after {
     color-mix(in srgb, var(--color-green-600) 10%, transparent);
 }
 
+/* ==========================================================================
+   API Method Badges in Main Content - Match Sidebar Colors
+   Override Docusaurus badge variants to match the sidebar pill colors
+   ========================================================================== */
+
+/* GET - Blue (badge--primary) */
+.openapi__method-endpoint .badge--primary {
+  background-color: var(--color-blue-100);
+  color: var(--color-blue-700);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-family: var(--ifm-font-family-monospace);
+  letter-spacing: 0.02em;
+}
+
+/* POST - Green (badge--success) */
+.openapi__method-endpoint .badge--success {
+  background-color: var(--color-green-100);
+  color: var(--color-green-700);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-family: var(--ifm-font-family-monospace);
+  letter-spacing: 0.02em;
+}
+
+/* PUT - Orange (badge--info) - Override default cyan/blue */
+.openapi__method-endpoint .badge--info {
+  background-color: var(--color-orange-100);
+  color: var(--color-orange-700);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-family: var(--ifm-font-family-monospace);
+  letter-spacing: 0.02em;
+}
+
+/* DELETE - Red (badge--danger) */
+.openapi__method-endpoint .badge--danger {
+  background-color: var(--color-red-100);
+  color: var(--color-red-700);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-family: var(--ifm-font-family-monospace);
+  letter-spacing: 0.02em;
+}
+
+/* PATCH - Purple (badge--warning) - Override default yellow/orange */
+.openapi__method-endpoint .badge--warning {
+  background-color: var(--color-purple-100);
+  color: var(--color-purple-700);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-family: var(--ifm-font-family-monospace);
+  letter-spacing: 0.02em;
+}
+
+/* Dark mode */
+[data-theme='dark'] .openapi__method-endpoint .badge--primary {
+  background-color: color-mix(in srgb, var(--color-blue-600) 30%, transparent);
+  color: var(--color-blue-400);
+}
+
+[data-theme='dark'] .openapi__method-endpoint .badge--success {
+  background-color: color-mix(in srgb, var(--color-green-600) 30%, transparent);
+  color: var(--color-green-400);
+}
+
+[data-theme='dark'] .openapi__method-endpoint .badge--info {
+  background-color: color-mix(in srgb, var(--color-orange-600) 30%, transparent);
+  color: var(--color-orange-400);
+}
+
+[data-theme='dark'] .openapi__method-endpoint .badge--danger {
+  background-color: color-mix(in srgb, var(--color-red-600) 30%, transparent);
+  color: var(--color-red-400);
+}
+
+[data-theme='dark'] .openapi__method-endpoint .badge--warning {
+  background-color: color-mix(in srgb, var(--color-purple-600) 30%, transparent);
+  color: var(--color-purple-400);
+}
+
 /* Fix API endpoint URL text visibility */
 .openapi__method-endpoint {
   background-color: var(--ifm-background-surface-color);
@@ -1302,22 +1398,32 @@ html[data-theme='dark'] {
 /* Scrollbar styling for all scrollable areas */
 @media (pointer: fine) {
   html, body, .thin-scrollbar,
-  [class*="docMainContainer"] {
+  [class*="docMainContainer"],
+  [class*="openapi"],
+  .table-wrapper {
     scrollbar-width: thin;
   }
 
   html::-webkit-scrollbar,
   body::-webkit-scrollbar,
   .thin-scrollbar::-webkit-scrollbar,
-  [class*="docMainContainer"]::-webkit-scrollbar {
+  [class*="docMainContainer"]::-webkit-scrollbar,
+  [class*="openapi"]::-webkit-scrollbar,
+  .table-wrapper::-webkit-scrollbar {
     height: var(--ifm-scrollbar-size);
     width: var(--ifm-scrollbar-size);
+  }
+
+  .table-wrapper::-webkit-scrollbar:horizontal {
+    height: var(--ifm-scrollbar-size);
   }
 
   html::-webkit-scrollbar-track,
   body::-webkit-scrollbar-track,
   .thin-scrollbar::-webkit-scrollbar-track,
-  [class*="docMainContainer"]::-webkit-scrollbar-track {
+  [class*="docMainContainer"]::-webkit-scrollbar-track,
+  [class*="openapi"]::-webkit-scrollbar-track,
+  .table-wrapper::-webkit-scrollbar-track {
     background: var(--ifm-scrollbar-track-background-color);
     border-radius: 10px;
   }
@@ -1325,7 +1431,9 @@ html[data-theme='dark'] {
   html::-webkit-scrollbar-thumb,
   body::-webkit-scrollbar-thumb,
   .thin-scrollbar::-webkit-scrollbar-thumb,
-  [class*="docMainContainer"]::-webkit-scrollbar-thumb {
+  [class*="docMainContainer"]::-webkit-scrollbar-thumb,
+  [class*="openapi"]::-webkit-scrollbar-thumb,
+  .table-wrapper::-webkit-scrollbar-thumb {
     background: var(--ifm-scrollbar-thumb-background-color);
     border-radius: 10px;
     border: 1px solid var(--color-gray-300);
@@ -1334,57 +1442,25 @@ html[data-theme='dark'] {
   html::-webkit-scrollbar-thumb:hover,
   body::-webkit-scrollbar-thumb:hover,
   .thin-scrollbar::-webkit-scrollbar-thumb:hover,
-  [class*="docMainContainer"]::-webkit-scrollbar-thumb:hover {
+  [class*="docMainContainer"]::-webkit-scrollbar-thumb:hover,
+  [class*="openapi"]::-webkit-scrollbar-thumb:hover,
+  .table-wrapper::-webkit-scrollbar-thumb:hover {
     background: var(--ifm-scrollbar-thumb-hover-background-color);
   }
 }
 
 /* ==========================================================================
-   Page Layout - Header fixed, footer fixed, only content scrolls
+   Page Layout - Sticky navbar, normal page scroll, sticky TOC
    ========================================================================== */
 
-html, body {
-  height: 100%;
-}
-
-/* Main Docusaurus container */
-#__docusaurus {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
-
-/* Navbar stays fixed on top */
+/* Navbar stays sticky at top */
 nav.navbar {
-  flex-shrink: 0;
+  position: sticky;
+  top: 0;
   z-index: 100;
 }
 
-/* Main content area scrolls */
-.docLayout_mkm0 {
-  display: flex;
-  flex: 1;
-  overflow: hidden;
-}
-
-/* Footer stays fixed at bottom */
-.footer {
-  flex-shrink: 0;
-}
-
-/* Main doc container takes available space and scrolls */
-.docMainContainer_TBSr {
-  flex: 1;
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-
-/* TOC sticky offset: since docMainContainer scrolls independently
-   (already below the navbar), remove the navbar height from the top offset */
-.docMainContainer_TBSr .theme-doc-toc-desktop {
-  top: 1rem;
-  max-height: calc(100% - 2rem);
-}
+/* TOC uses default Docusaurus sticky behavior - no custom overrides needed */
 
 /* ==========================================================================
    OpenAPI Explorer - Remove internal scrollbars
@@ -1400,6 +1476,7 @@ nav.navbar {
   overflow: visible !important;
   flex: none !important;
 }
+
 
 /* Allow form sections to expand naturally */
 .openapi-explorer__request-form,
@@ -1430,3 +1507,203 @@ nav.navbar {
   overflow: visible !important;
 }
 
+/* Tables */
+.markdown .table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--color-gray-200);
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.markdown .table-wrapper table {
+  scrollbar-width: thin;
+}
+
+.markdown .table-wrapper table::-webkit-scrollbar {
+  height: var(--ifm-scrollbar-size);
+  width: var(--ifm-scrollbar-size);
+}
+
+.markdown .table-wrapper table::-webkit-scrollbar-track {
+  background: var(--ifm-scrollbar-track-background-color);
+  border-radius: 10px;
+}
+
+.markdown .table-wrapper table::-webkit-scrollbar-thumb {
+  background: var(--ifm-scrollbar-thumb-background-color);
+  border-radius: 10px;
+}
+
+.markdown .table-wrapper table::-webkit-scrollbar-thumb:hover {
+  background: var(--ifm-scrollbar-thumb-hover-background-color);
+}
+
+.markdown table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  min-width: 100%;
+  margin: 0 !important;
+}
+
+.markdown table th {
+  background-color: var(--color-gray-100);
+  color: var(--color-gray-800);
+  font-weight: 600;
+  font-size: 1rem;
+  text-transform: none;
+  letter-spacing: normal;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--color-gray-200);
+}
+
+.markdown table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--color-gray-100);
+  font-size: 1rem;
+  color: var(--color-gray-700);
+}
+
+.markdown table tr:last-child td {
+  border-bottom: none;
+}
+
+.markdown table tr:hover td {
+  background-color: var(--color-gray-50);
+}
+
+[data-theme='dark'] .markdown .table-wrapper {
+  border-color: var(--color-gray-700);
+}
+
+[data-theme='dark'] .markdown table th {
+  background-color: var(--color-gray-800);
+  color: var(--color-gray-200);
+  border-bottom-color: var(--color-gray-700);
+}
+
+[data-theme='dark'] .markdown table td {
+  border-bottom-color: var(--color-gray-800);
+  color: var(--color-gray-400);
+}
+
+[data-theme='dark'] .markdown table tr:hover td {
+  background-color: var(--color-gray-900-alpha-10);
+}
+
+/* AI Environment Badges */
+.badge--env-reporting {
+  background-color: var(--color-green-50);
+  color: var(--color-green-800);
+  border: 1px solid var(--color-green-200);
+  border-radius: 999px;
+  padding: 2px 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+  display: inline-block;
+}
+
+.badge--env-development {
+  background-color: var(--color-blue-50);
+  color: var(--color-blue-800);
+  border: 1px solid var(--color-blue-200);
+  border-radius: 999px;
+  padding: 2px 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+  display: inline-block;
+}
+
+.badge--env-reporting-coming-soon {
+  background-color: var(--color-green-100);
+  color: var(--color-green-800);
+  border: 1px solid var(--color-green-200);
+  border-radius: 999px;
+  padding: 2px 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  opacity: 0.6;
+}
+
+/* Sidebar-only hide for `roadmap_status: backlog` posts. */
+.blog-sidebar-item-backlog {
+  display: none;
+}
+
+/* Embed mode: used by the roadmap modal to strip site chrome from iframed
+   release-note pages (body.modal-embed is toggled by plugins/roadmap/client/embed.js). */
+body.modal-embed .navbar,
+body.modal-embed .footer,
+body.modal-embed .theme-doc-breadcrumbs,
+body.modal-embed .theme-doc-toc-desktop,
+body.modal-embed .theme-doc-toc-mobile,
+body.modal-embed [class*='announcementBar_'],
+body.modal-embed nav[aria-label='Blog list page navigation'],
+body.modal-embed nav[aria-label='Blog recent posts navigation'],
+body.modal-embed .pagination-nav,
+body.modal-embed .changelog-back-link {
+  display: none !important;
+}
+
+body.modal-embed aside.col--3 {
+  display: none !important;
+}
+
+body.modal-embed main.col,
+body.modal-embed main.col--7 {
+  flex: 0 0 100% !important;
+  max-width: 100% !important;
+}
+
+body.modal-embed main {
+  padding-top: 1.5rem;
+}
+
+body.modal-embed .container {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* Picker label (sits above button-style tabs) */
+.picker-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ifm-color-emphasis-600);
+  margin-bottom: 8px !important;
+  margin-top: 30px !important;
+}
+
+/* Button-style tabs */
+.tabs--button {
+  gap: 6px;
+  border-bottom: none;
+  margin-bottom: 12px;
+}
+
+.tabs--button .tabs__item {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 6px;
+  padding: 4px 14px;
+  font-size: 0.875rem;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.tabs--button .tabs__item:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+  background: none;
+}
+
+.tabs--button .tabs__item--active,
+.tabs--button .tabs__item--active:hover {
+  background: var(--ifm-color-primary);
+  border-color: var(--ifm-color-primary);
+  color: #fff;
+  border-bottom: 1px solid var(--ifm-color-primary);
+}

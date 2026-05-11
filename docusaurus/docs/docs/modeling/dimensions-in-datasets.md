@@ -147,7 +147,7 @@ The dimension only works when you aggregate the many-side with an [aggregator fu
 
 :::tip
 For more in-depth explanation of this behavior, please refer to the following documents:
-- [Fan-out issues](/docs/faqs/fan-out-issue)
+- [Fan-out issues](/docs/joins/troubleshooting-fanout)
 - [Cross-Model Reference](/as-code/amql/cross-model-reference#cross-model-reference)
 :::
 

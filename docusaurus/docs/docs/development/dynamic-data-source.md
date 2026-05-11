@@ -106,9 +106,9 @@ While not exhaustive, here are some common system variables you can use:
 
 ### User Attributes
 
-You can use `H.current_user.<attribute_name>` to access any [custom user attribute](/docs/user-attributes) of the current user. For example, `H.current_user.data_source` will return the `data_source` user attribute value, which you can use to dynamically switch the database connection based on who's viewing the dashboard.
+You can use `H.current_user.<attribute_name>` to access any [custom user attribute](/docs/admin/user-attributes) of the current user. For example, `H.current_user.data_source` will return the `data_source` user attribute value, which you can use to dynamically switch the database connection based on who's viewing the dashboard.
 
-Note that you need to define your user attributes first in [**User Attributes Management**](/docs/user-attributes#add-new-user-attributes) before you can use them in your AML code.
+Note that you need to define your user attributes first in [**User Attributes Management**](/docs/admin/user-attributes#add-new-user-attributes) before you can use them in your AML code.
 
 In this example, each user has a `data_source` attribute set to their respective database name. The dataset will automatically connect to the correct database based on who's viewing the dashboard:
 
@@ -122,7 +122,7 @@ Dataset sales {
 
 ### System User Attributes
 
-[System User Attributes](/docs/user-attributes#system-user-attributes) are provided by Holistics, prefixed with `h_`, and cannot be modified by any users.
+[System User Attributes](/docs/admin/user-attributes#system-user-attributes) are provided by Holistics, prefixed with `h_`, and cannot be modified by any users.
 
 | Attribute | Description |
 |---|---|
@@ -190,7 +190,7 @@ Go to Users (or Group Management) in Holistics, define a new attribute named `da
 
 ![user attributes setup](https://cdn.holistics.io/product/modeling-user-attribute-setup-20240830-215.png)
 
-Once done, to go each user and set the corresponding `data_source` value for them. For more information, refer to [User Attributes](/docs/user-attributes)
+Once done, to go each user and set the corresponding `data_source` value for them. For more information, refer to [User Attributes](/docs/admin/user-attributes)
 
 ### 3. Write dynamic code to set data source
 
@@ -210,7 +210,7 @@ Dataset dynamic_client_dataset {
 ### 4. Making sure that it works as expected
 
 To make sure your setup work correctly, go to **"Organization Settings > View and Edit as"** under App Settings to test with each account.
-For more details, please refer to [Log In As Another User](/docs/log-in-as-another-user)
+For more details, please refer to [Log In As Another User](/docs/admin/impersonation)
 
 ![](https://cdn.holistics.io/product/modeling-view-edit-as-20241009-310.png)
 

@@ -1,6 +1,7 @@
 ---
 slug: 2025-03-aql-quick-reference
 date: 2025-03-25
+tags: [enhancement]
 ---
 
 # 🔖 AQL Quick Reference in the AQL Editor

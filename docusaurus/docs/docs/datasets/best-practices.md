@@ -73,7 +73,7 @@ The best advice we can give is to keep multiple small datasets for "low-requirem
 
 ### Troubleshooting
 :::tip Important
-Click [here](/guides/performance/troubleshooting) to learn about Performance Troubleshooting in Holistics.
+Click [here](/docs/performance/troubleshooting) to learn about Performance Troubleshooting in Holistics.
 :::
 
 ### Pre-aggregate your data
@@ -100,7 +100,7 @@ If the field is not unique, when you drag in fields from those two models, a fan
 When writing Query Models, instead of using the normal `model_alias.field_name` notion to select fields from tables, use `{{ #model_alias.field_name }}` so Holistics will only select the necessary fields to be included in the generated queries. [Learn more](/as-code/aml/query-model#query-syntax)
 
 ### Optimize your Data Warehouse
-Please refer to this [doc](/docs/investigate-and-troubleshoot-dw-issues#improvement-methods).
+Please refer to this [doc](/docs/performance/troubleshooting#improvement-methods).
 
 ## Other Notes
 
@@ -109,4 +109,4 @@ Please refer to this [doc](/docs/investigate-and-troubleshoot-dw-issues#improvem
     - All Holistics datasets are virtual and they don't take up physical storage space.
 - Common Challenges:
     - Data exploration offers flexibility for business users, but there is the risk of dragging in incompatible dimensions and metrics, or adding non-additive metrics.
-    - Beware of [Fanout Issues](/docs/faqs/fan-out-issue).
+    - Beware of [Fanout Issues](/docs/joins/troubleshooting-fanout).

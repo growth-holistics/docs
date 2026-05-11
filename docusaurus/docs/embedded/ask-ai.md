@@ -18,7 +18,7 @@ Ask AI is only available when you use [Embed Portal](./embed-portal/index.md) me
 :::
 
 To use embeddable Ask AI , make sure you enabled:
-- [AI](/docs/ai#getting-started): Powers the natural language query capabilities.
+- [AI](/docs/ai): Powers the natural language query capabilities.
 - [Embed Portal](https://form.jotform.com/230511857392457/prefill/684bfbbc30393001e0ede1234b54): The embedding framework to integrate Ask AI into your application.
 
 ## Enable Ask AI
@@ -102,8 +102,12 @@ This option overrides the initial object defined in your embed definition, allow
 
 For more URL customization options, see the [Parameters Reference](/embedded/embed-portal/parameters-reference#url-parameters-not-signed).
 
+## White-label Ask AI
+
+You can customize the Ask AI interface to match your brand by setting a custom icon, assistant name, welcome message, and prompt placeholders. See [White-label Ask AI](./white-label-ask-ai.md) for the full reference.
+
 ## Learn more
 
 For more information about the underlying AI capabilities, see:
 - [Holistics AI Overview](/docs/ai)
-- [Ask AI in Natural Language](/docs/ai/ask-ai)
+- [Ask AI in Natural Language](/docs/ai/capabilities)

@@ -20,27 +20,39 @@ For more info, please see: [Dashboard Themes](/docs/dashboards/themes/index.md)
 With normal charts, you can set the colors of individual chart series by going to Chart Series
 section.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/d2e6d8a-themes-and-colors.gif" width="1266" height="616" />
+<VideoPlayer src="https://media.holistics.io/6860cfd5-apply-color-pallete.mp4" />
 
 ## Color Palettes
 Holistics allows you to define a color palette to be used in your chart for consistency.
 
-On the top right, click **Settings > More Settings > [Chart Color Palettes](https://secure.holistics.io/manage/settings#manage-colors)** to start using the color palette.
+On the top right, click **Other Settings > Settings > [Colors](https://secure.holistics.io/manage/settings#manage-colors)** to start creating and using new color palettes.
 
-To use a color palette as default (Every chart generated in your team will use this color palette as default)
+To use a color palette as default, click "Set as Default" (Every chart generated in your team uses this color palette by default)
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/77f0a07-Screen_Shot_2019-03-15_at_10.44.19_AM.png" width="1153" height="682" />
+<img alt="Color palette settings showing the Set as Default option" title="Set as Default" src="https://media.holistics.io/6586ce34-new-palette-created.png" width="1153" height="682" />
 
 
-The color palette will be available when you set chart colors. The Holistics app could set the colors as you defined by clicking **Auto**:
+Once you create a color palette, it is available in the Edit or Explore modal. To apply it to a chart, simply click its radio button:
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/29c0535-auto-palette.png" width="490" height="636" />
+<img alt="Selecting a color palette in the Visualization Settings" title="Apply Palette" src="https://media.holistics.io/34aac2b6-new-palette-in-Viz-Settings.png" width="375" style={{display: 'block', margin: '0 auto'}} />
 
-A sample use case is you are having an eCommerce business and you need to know the revenue of each category, especially on **Bag** and **Shoes**. Therefore we will set the color palette for each category, which **Bag** and **Shoes** are bold colors.
+### Assign specific colors to data values
 
-The corresponding colors above will be used automatically when your Pie Chart has the same data label:
+Within a palette, you can tie a specific color to a data value — so that value always shows up in the same color. This is useful for brand colors or values that need to be instantly recognizable.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/readme/fb41199-pie-chart.png" width="1113" height="409" />
+In this example, let's try to always show **Face Treatment** in green and **Guess Jeans** in purple.
+
+To do this, follow these steps:
+- Go to the **Colors** settings, select the palette.
+- Add the color `purple` and `green`
+- In the **Series Label** section, replace the default label names with the exact data values you want to target (e.g., `Guess Jeans`, `Face Treatment`) 
+
+From that point on, those values always render in their assigned colors across any chart using this palette.
+
+<img alt="Assigning specific colors to series labels in the palette settings" title="Assign color to value" src="https://media.holistics.io/b6d04c3e-assign-color-to-value.png" width="775" style={{border: '1px solid #e0e0e0'}} />
+
+ 
+<img alt="" title="" src="https://media.holistics.io/6bf65d3f-assign-color-to-value---viz-settings.png" width="775" style={{border: '1px solid #e0e0e0'}} />
 
 ## FAQs
 
