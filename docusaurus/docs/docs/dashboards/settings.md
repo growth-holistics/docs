@@ -74,8 +74,8 @@ When disabled, the dashboard stays blank until the viewer manually triggers it:
 1. Go to **Dashboard Preferences** > **General**
 2. Toggle **Auto-run on open** and save your changes
 3. Apply the change:
-   - In **Development** mode: publish your changes to Production
-   - In **Reporting** mode: reload the page
+   - In **Development** mode: Publish your changes to Production
+   - In **Reporting** mode: Reload the page
 
 :::caution
 This setting does not apply to [Shareable links](/docs/delivery/shareable-links), [Embed links](/embedded/single-dashboard/), and dashboard URLs with pre-applied filters.
