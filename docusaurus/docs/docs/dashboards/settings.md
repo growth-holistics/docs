@@ -95,8 +95,8 @@ This setting is off by default to avoid unexpected query costs on dashboards wit
 1. Go to **Dashboard Preferences** > **General**
 2. Toggle **Auto-run on changes** and save your change
 3. Apply the change:
-   - In **Development** mode: publish your changes to Production
-   - In **Reporting** mode: reload the page
+   - In **Development** mode: Publish your changes to Production
+   - In **Reporting** mode: Reload the page
 
 <VideoPlayer src="https://media.holistics.io/ccb57e40-auto-run-on-changes.mp4" />
 
