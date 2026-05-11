@@ -522,7 +522,7 @@ Note: Holistics uses Markdown syntax for text formatting, providing a more famil
 | tile_size | Define the size of a tile for a `layout: tile` dashboard. | ❌ | Not supported yet. | 
 | width (for dashboard) | Define the width of the dashboard for a `layout: static` dashboard. | ✅| Can change both width and height of a Dashboard via view: <br/> `CanvasLayout { width: 1560 height: 1080 }` |
 | refresh (for dashboard) | Set the interval on which dashboard elements will automatically refresh. <br/><br/> Note that the dashboard must be open in a browser window for this parameter to have an effect. <br/>This setting does not run in the background to "pre-warm" the dashboard cache. | ❌ | Not suppported yet. | 
-| auto_run | 	Determine whether dashboards run automatically when initially opened or reloaded. | ✅ | By default, the Dashboard is auto-run, but users can disable it by using <br/> `settings { autorun: false }` | 
+| auto_run | 	Determine whether dashboards run automatically when initially opened or reloaded. | ✅ | By default, the Dashboard is auto-run, but users can disable it by using <br/> `settings { autorun_on_open: false }` | 
 | **Filter Parameters** | | | |
 | crossfilter_enabled | Enable or disable cross-filtering for a dashboard. | ✅ | Holistics support [cross-filtering](/docs/cross-filtering) by default | 
 | filters_bar_collapsed | Set the dashboard filter bar as default collapsed or expanded for a dashboard. | ❌ | Holistics doesn't have dedicated filter bar as filters can place anywhere in the dashboard | 
