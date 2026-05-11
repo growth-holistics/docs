@@ -4,9 +4,6 @@ sidebar_label: "White-label Ask AI"
 description: "Customize the Ask AI interface to match your brand with white-label options for icons, names, and messaging"
 ---
 
-:::info Coming Soon
-This feature is under development and expected to release in April 2026.
-:::
 
 White-labeling Ask AI lets you replace Holistics' default branding with your own so the AI assistant feels like a native part of your product. You can set a custom icon, give the assistant a name, write your own welcome message, and tailor the prompt placeholder text.
 
