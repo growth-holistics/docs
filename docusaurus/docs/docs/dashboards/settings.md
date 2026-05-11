@@ -65,6 +65,8 @@ When disabled, the dashboard stays blank until the viewer manually triggers it:
 - Apply a filter to run dependent widgets
 - Click **Refresh** to reload the dashboard
 
+<VideoPlayer src="https://media.holistics.io/307a10af-disable-auto-run.mp4" />
+
 **Benefits of disabling:**
 - Give viewers control over when to load data, reducing the initial wait time
 - Minimize unnecessary queries to your data warehouse
@@ -81,12 +83,9 @@ When disabled, the dashboard stays blank until the viewer manually triggers it:
 This setting does not apply to [Shareable links](/docs/delivery/shareable-links), [Embed links](/embedded/single-dashboard/), and dashboard URLs with pre-applied filters.
 :::
 
-<VideoPlayer src="https://media.holistics.io/307a10af-disable-auto-run.mp4" />
-
 #### Auto-run on changes
 
 When enabled, the dashboard re-runs automatically whenever a filter, control, or source visualization changes - no **Apply** button needed.
-
 This setting is off by default to avoid unexpected query costs on dashboards with many charts or intensive queries. Builders opt in for dashboards where immediate feedback matters and query cost is acceptable.
 
 **When to use:** Simple dashboards or dashboards used by non-technical viewers who expect data to update immediately after changing a filter.
@@ -100,7 +99,7 @@ This setting is off by default to avoid unexpected query costs on dashboards wit
 
 <VideoPlayer src="https://media.holistics.io/ccb57e40-auto-run-on-changes.mp4" />
 
-### Cache Settings
+### Cache settings
 
 Control how long dashboard query results are stored before refreshing. Caching speeds up load times and reduces data warehouse load by reusing recent results. This is useful when your data updates infrequently or when many users access the same dashboard.
 
@@ -116,7 +115,7 @@ Learn more: [Dashboard timezone](/docs/datetimes/timezones#2-dashboard-timezone)
 Control who can view and edit your dashboard. Learn more: [Dashboard-level permissions](/docs/admin/permission-system#dashboard-level-permission)
 
 ### Data schedules
-Set up automated email deliveries of your dashboard on a recurring schedule. Learn more: [Data Schedules](/docs/delivery/external)
+Set up automated email deliveries of your dashboard on a recurring schedule. Learn more: [Data schedules](/docs/delivery/external)
 
 ### Shareable links
 Create public or password-protected links to share your dashboard with people outside your workspace. Shareable links let you distribute dashboards without requiring recipients to have a Holistics account, making it easy to share insights with clients, partners, or stakeholders.
