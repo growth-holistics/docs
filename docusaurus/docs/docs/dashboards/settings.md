@@ -72,7 +72,7 @@ When disabled, the dashboard stays blank until the viewer manually triggers it:
 
 **How to configure:**
 1. Go to **Dashboard Preferences** > **General**
-2. Toggle **Auto-run on open** and save your change
+2. Toggle **Auto-run on open** and save your changes
 3. Apply the change:
    - In **Development** mode: publish your changes to Production
    - In **Reporting** mode: reload the page
