@@ -44,9 +44,9 @@ To make a canvas dashboard always open at a specific zoom level:
 1. In edit mode, adjust zoom to your preferred view
 2. Click **Make current zoom default** and save your changes
 
-## General dashboard settings
+## General dashboard settings 
 
-<img alt="General Dashboard Settings showing the Filters auto-apply toggle in the Preferences menu" src="https://media.holistics.io/cfbe33a0-dashboard-setings.png" width="800" />
+<img alt="General Dashboard Settings showing the Filters auto-apply toggle in the Preferences menu" src="https://media.holistics.io/d9a135dd-general-dashboard-settings-png.png" width="800" />
 
 :::info
 These settings are only available in Reporting environment: [User access](#user-access), [Data schedules](#data-schedules), [Shareable links](#shareable-links), [Embedded analytics](#embedded-analytics).
