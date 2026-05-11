@@ -85,7 +85,7 @@ This setting does not apply to [Shareable links](/docs/delivery/shareable-links)
 
 #### Auto-run on changes
 
-When enabled, the dashboard re-runs automatically whenever a filter, control, or source visualization changes - no Apply button needed.
+When enabled, the dashboard re-runs automatically whenever a filter, control, or source visualization changes - no **Apply** button needed.
 
 This setting is off by default to avoid unexpected query costs on dashboards with many charts or intensive queries. Builders opt in for dashboards where immediate feedback matters and query cost is acceptable.
 
