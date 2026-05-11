@@ -53,11 +53,9 @@ These settings are only available in Reporting environment: [User access](#user-
 :::
 
 ### Dashboard auto-run
-
 Two settings control when the dashboard executes queries. Both are configured in **Dashboard Preferences** > **General**.
 
 #### Auto-run on open
-
 By default, dashboards run all widgets automatically when opened. You can turn this off to give viewers control over when data loads.
 
 When disabled, the dashboard stays blank until the viewer manually triggers it:
