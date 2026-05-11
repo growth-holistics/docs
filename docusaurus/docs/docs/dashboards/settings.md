@@ -3,7 +3,7 @@ title: "Canvas Settings"
 description: "Learn about the various settings available for Canvas dashboards, including canvas-specific and general dashboard settings."
 sidebar_label: "Canvas Settings"
 slug: /docs/dashboards/settings
-toc_max_heading_level: 3
+toc_max_heading_level: 4
 ---
 
 # Canvas dashboard settings
@@ -44,52 +44,58 @@ To make a canvas dashboard always open at a specific zoom level:
 1. In edit mode, adjust zoom to your preferred view
 2. Click **Make current zoom default** and save your changes
 
-## General dashboard settings
+## General dashboard settings 
 
-<img alt="General Dashboard Settings showing the Filters auto-apply toggle in the Preferences menu" src="https://media.holistics.io/cfbe33a0-dashboard-setings.png" width="800" />
+<img alt="General Dashboard Settings showing the Filters auto-apply toggle in the Preferences menu" src="https://media.holistics.io/d9a135dd-general-dashboard-settings-png.png" width="800" />
 
 :::info
 These settings are only available in Reporting environment: [User access](#user-access), [Data schedules](#data-schedules), [Shareable links](#shareable-links), [Embedded analytics](#embedded-analytics).
 :::
 
-### Enable filter auto-apply
-By default, any changes to filters and controls require users to click **Apply** to update the dashboard. You can enable auto-apply to re-run the dashboard automatically whenever a filter or control value changes.
+### Dashboard auto-run
+Two settings control when the dashboard executes queries. Both are configured in **Dashboard Preferences** > **General**.
 
-However, this triggers a query on every change, which can be costly on dashboards with many charts, intensive queries, or when users need to set multiple filters before running.
+#### Auto-run on open
+By default, dashboards run all widgets automatically when opened. You can turn this off to give viewers control over when data loads.
 
-To enable filter auto-apply:
-1. Go to **Dashboard preferences** > **General**
-2. Check the box **Auto-apply filters and controls**, then save your change
-3. Apply the change:
-   - If editing in **Development**: Publish your changes to Production
-   - If editing in **Reporting**: Reload the page
-  
-<VideoPlayer src="https://media.holistics.io/7403e878-filter-auto-apply.mp4" muted />
-
-### Disable dashboard auto-run
-By default, dashboards auto-run all widgets upon opening, but you can turn this feature off.
-When auto-run is disabled, the dashboard will remain blank until you manually trigger it:
+When disabled, the dashboard stays blank until the viewer manually triggers it:
 - Click **Run Dashboard** to load all widgets
-- Apply filters to run specific widgets
+- Apply a filter to run dependent widgets
 - Click **Refresh** to reload the dashboard
 
 <VideoPlayer src="https://media.holistics.io/307a10af-disable-auto-run.mp4" />
 
-#### Benefits of disabling auto-run
-- Give users control over when to load data, reducing the initial wait time
+**Benefits of disabling:**
+- Give viewers control over when to load data, reducing the initial wait time
 - Minimize unnecessary queries to your data warehouse
 - Free up [Job Workers](/docs/jobs/queues-and-workers) for higher-priority tasks
 
-#### How to disable auto-run:
-1. Go to **Dashboard preferences** > **General**
-2. Turn off the dashboard auto-run and save your change
+**How to configure:**
+1. Go to **Dashboard Preferences** > **General**
+2. Toggle **Auto-run on open** and save your changes
 3. Apply the change:
-   - If editing in **Development**: Publish your changes to Production
-   - If editing in **Reporting**: Reload the page
+   - In **Development** mode: Publish your changes to Production
+   - In **Reporting** mode: Reload the page
 
 :::caution
-This setting is NOT applicable for [Shareable links](/docs/delivery/shareable-links), [Embed links](/embedded/single-dashboard/), and dashboard URLs with pre-applied filters.
+This setting does not apply to [Shareable links](/docs/delivery/shareable-links), [Embed links](/embedded/single-dashboard/), and dashboard URLs with pre-applied filters.
 :::
+
+#### Auto-run on changes
+
+When enabled, the dashboard re-runs automatically whenever a filter, control, or source visualization changes - no **Apply** button needed.
+This setting is off by default to avoid unexpected query costs on dashboards with many charts or intensive queries. Builders opt in for dashboards where immediate feedback matters and query cost is acceptable.
+
+**When to use:** Simple dashboards or dashboards used by non-technical viewers who expect data to update immediately after changing a filter.
+
+**How to configure:**
+1. Go to **Dashboard Preferences** > **General**
+2. Toggle **Auto-run on changes** and save your changes
+3. Apply the change:
+   - In **Development** mode: Publish your changes to Production
+   - In **Reporting** mode: Reload the page
+
+<VideoPlayer src="https://media.holistics.io/ccb57e40-auto-run-on-changes.mp4" />
 
 ### Cache settings
 
@@ -107,7 +113,7 @@ Learn more: [Dashboard timezone](/docs/datetimes/timezones#2-dashboard-timezone)
 Control who can view and edit your dashboard. Learn more: [Dashboard-level permissions](/docs/admin/permission-system#dashboard-level-permission)
 
 ### Data schedules
-Set up automated email deliveries of your dashboard on a recurring schedule. Learn more: [Data Schedules](/docs/delivery/external)
+Set up automated email deliveries of your dashboard on a recurring schedule. Learn more: [Data schedules](/docs/delivery/external)
 
 ### Shareable links
 Create public or password-protected links to share your dashboard with people outside your workspace. Shareable links let you distribute dashboards without requiring recipients to have a Holistics account, making it easy to share insights with clients, partners, or stakeholders.
