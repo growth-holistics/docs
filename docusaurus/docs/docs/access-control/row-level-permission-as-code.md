@@ -4,10 +4,12 @@ sidebar_label: "Row-Level Permission (As-Code)"
 description: "Define and manage row-level data access directly in your dataset code for greater flexibility and control."
 ---
 
-:::warning Coming Soon
-**Row-level Permission as-code** is an upcoming feature and is not yet available.
+:::info Feature Availability
+**Row-level Permission as-code** is not enabled by default. Contact [support@holistics.io](mailto:support@holistics.io) to enable this feature for your team.
 
-If you need to set up Row-level Permission in Holistics, please refer to the current documentation here: [**Row-level Permission**](/docs/access-control/row-level-permission).
+If you need to set up Row-level Permission without this feature, refer to: [**Row-level Permission**](/docs/access-control/row-level-permission).
+
+Due to some limitations, review the [Caveats & limitations](#caveats--limitations) section before getting started.
 :::
 
 ## Introduction
@@ -18,12 +20,12 @@ With Row-level Permission, you can easily control and secure data access at a gr
 ## General setup
 With ​Row-level Permissions as code, you define permission rules directly in your dataset configuration. These rules can reference user attributes, such as region, role, or vendor assignment. By doing so, you can automatically filter the data each user sees based on their user attributes.
 
-### a. create user attribute
+### Step 1: Create user attribute
 First, define user attributes in the Holistics UI under [**User Attributes management**](/docs/admin/user-attributes). For example, you might create a `region` or `vendor_id` attribute:
 
 ![User Attributes management](https://media.holistics.io/a4j77n-ua-khai.png)
 
-### b. define row-level permission in the dataset as-code
+### Step 2: Define row-level permission in the dataset as-code
 Reference these user attributes in your dataset permission rules:
 
 ```tsx
