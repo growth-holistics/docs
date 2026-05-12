@@ -14,7 +14,7 @@ Due to some limitations, review the [Caveats & limitations](#caveats--limitation
 
 ## Introduction
 
-Row-level Permission as-code works the same as [Row-level Permission](/docs/access-control/row-level-permission) — each user only sees the data they are permitted to view. The difference is that you define the permission rules directly in your dataset code, rather than through the UI.
+Row-level permission as-code works the same as [Row-level permission](/docs/access-control/row-level-permission) — each user only sees the data they are permitted to view. The difference is that you define the permission rules directly in your dataset code, rather than through the UI.
 
 This gives you:
 
