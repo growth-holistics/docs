@@ -191,7 +191,7 @@ Dashboard sales_overview {
   description: "Sales performance metrics and trends"
 
   settings {
-    autorun: true
+    autorun_on_open: true
   }
 
   view: CanvasLayout {
