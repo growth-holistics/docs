@@ -1,7 +1,7 @@
 ---
 slug: auto-abbreviate-numbers
 title: "🔢 Auto-abbreviate numbers (K/M/B)"
-sidebar_label: "🔢 Auto-Abbreviate Numbers (K/M/B)"
+sidebar_label: "🔢 Auto-abbreviate numbers (K/M/B)"
 description: "A new Auto option that automatically selects the right abbreviation unit (K, M, or B) per value based on its magnitude."
 date: 2026-05-12
 tags: [new-feature, enhancement]
