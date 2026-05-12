@@ -7,7 +7,7 @@ description: "Control exactly who sees what by defining access rules directly in
 :::info Feature Availability
 **Row-level permission as-code** is not enabled by default. Contact [support@holistics.io](mailto:support@holistics.io) to enable this feature for your team.
 
-If you need to set up Row-level Permission without this feature, refer to: [**Row-level Permission**](/docs/access-control/row-level-permission).
+If you need to set up Row-level permission without this feature, refer to: [Row-level permission](/docs/access-control/row-level-permission).
 
 Due to some limitations, review the [Caveats & limitations](#caveats--limitations) section before getting started.
 :::
@@ -22,16 +22,16 @@ This gives you:
 - **Consistency** — rules stay in sync with your dataset and publish together
 
 ## General setup
-With ​Row-level Permissions as code, you define permission rules directly in your dataset configuration. These rules can reference user attributes, such as region, role, or vendor assignment. By doing so, you can automatically filter the data each user sees based on their user attributes.
+With Row-level permission as-code, you define permission rules directly in your dataset configuration. These rules can reference user attributes, such as region, role, or vendor assignment. By doing so, you can automatically filter the data each user sees based on their user attributes.
 
-### Step 1: Create user attribute
+### Step 1: create user attribute
 First, define user attributes in the Holistics UI under [**User Attributes management**](/docs/admin/user-attributes). For example, you might create a `region` or `vendor_id` attribute:
 
 ![User Attributes management](https://media.holistics.io/a4j77n-ua-khai.png)
 
-Don't forget to [set the user attribute value for each user](https://docs.holistics.io/docs/admin/user-attributes#edit-user-attributes-values).
+Don't forget to [set the user attribute value for each user](/docs/admin/user-attributes#edit-user-attributes-values).
 
-### Step 2: Define row-level permission in the dataset as-code
+### Step 2: define row-level permission in the dataset as-code
 Now reference that attribute in your dataset to filter what each user sees:
 
 ```javascript
@@ -55,11 +55,11 @@ Here's how this works end-to-end in a real scenario.
 
 Suppose you run an international e-commerce company with regional managers for each country. You want each manager to only see data for their assigned region.
 
-### Step 1: Create a user attribute
+### Step 1: create a user attribute
 
 Create a user attribute called `region` and assign the appropriate value to each manager in the User Attributes management screen.
 
-### Step 2: Define the permission rule
+### Step 2: define the permission rule
 
 In your dataset code, define a permission rule that filters data by the user's region:
 
