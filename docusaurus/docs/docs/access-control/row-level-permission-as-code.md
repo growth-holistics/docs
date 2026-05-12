@@ -5,7 +5,7 @@ description: "Control exactly who sees what by defining access rules directly in
 ---
 
 :::info Feature Availability
-**Row-level Permission as-code** is not enabled by default. Contact [support@holistics.io](mailto:support@holistics.io) to enable this feature for your team.
+**Row-level permission as-code** is not enabled by default. Contact [support@holistics.io](mailto:support@holistics.io) to enable this feature for your team.
 
 If you need to set up Row-level Permission without this feature, refer to: [**Row-level Permission**](/docs/access-control/row-level-permission).
 
