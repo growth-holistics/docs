@@ -20,7 +20,7 @@ The Conversion Funnel Chart helps you visualize such journeys and the **conversi
 
 Conversion Funnel is useful when you want to have full visibility of a process and identify opportunities to improve a drop between steps in the funnel.
 
-<img alt="" title="" src="https://media.holistics.io/780fcf10-docs-conversion-funnel.png" width="1871" height="937" />
+<img alt="Conversion Funnel Chart interface showing funnel steps and conversion metrics" title="Conversion Funnel Chart" src="https://media.holistics.io/780fcf10-docs-conversion-funnel.png" width="1871" height="937" />
 
 ## Create a Conversion Funnel
 
