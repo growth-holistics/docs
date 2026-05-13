@@ -1670,6 +1670,7 @@ const sidebars = {
       link: { type: "doc", id: "docs/cli/index" },
       items: [
         { type: "doc", id: "docs/cli/index", label: "CLI Overview" },
+        { type: "doc", id: "docs/cli/sync-code", label: "sync-code Command" },
         { type: "doc", id: "docs/cli/aml", label: "AML Commands" },
         { type: "doc", id: "docs/cli/dbt", label: "dbt Commands" },
       ],
