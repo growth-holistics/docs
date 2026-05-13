@@ -118,6 +118,8 @@ holistics sync-code .
 
 Leave this running in a terminal tab while you work. Local file saves push to the cloud within seconds, and the browser preview updates without a manual refresh. Edits made in the Holistics UI flow back to your local files automatically. To stop the sync, press `Ctrl+C`.
 
+For the full command reference, see [`holistics sync-code`](/docs/cli/sync-code).
+
 :::info Before and after
 Previously, you had to `git commit` and `git push` to preview a change in the browser. With `holistics sync-code`, that's no longer needed for active development. Git push is now reserved for the production-deploy step (pull request and merge).
 :::
