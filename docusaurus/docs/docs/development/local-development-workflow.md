@@ -1,7 +1,7 @@
 ---
 title: "Local development with external IDEs"
 sidebar_label: "Local Development"
-description: "Develop Holistics analytics code locally using VS Code, Cursor, or any IDE of your choice, with continuous local <-> cloud sync via the Holistics CLI."
+description: "Develop Holistics analytics code locally using VS Code, Cursor, or any IDE of your choice, with continuous bidirectional sync between local and cloud via the Holistics CLI."
 ---
 
 ## Introduction
@@ -18,7 +18,7 @@ Before you begin, make sure you have:
 - Git installed on your local machine
 - An IDE of your choice (VS Code, Cursor, etc.)
 - [Holistics CLI](/docs/cli) installed and authenticated (`holistics auth <api_key>`)
-  - Required for `holistics sync-code` (continuous local <-> cloud sync) and `holistics aml validate`
+  - Required for `holistics sync-code` (continuous bidirectional sync between local and cloud) and `holistics aml validate`
 
 ## Development workflow
 
