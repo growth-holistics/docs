@@ -32,10 +32,7 @@ The chart will display the overall funnel, while the table shows a detailed brea
 
 Note that you can change the steps' order by re-arranging the fields' order in visualization settings.
 
-<video autoplay muted loop playsinline width="1878" height="944">
-  <source src="https://media.holistics.io/ad235d4b-docs-conversion-funnel-styling.mp4" type="video/mp4" />
-  Your browser does not support the video tag.
-</video>
+<VideoPlayer src="https://media.holistics.io/ad235d4b-docs-conversion-funnel-styling.mp4" width="1878" height="944" />
 
 ## Styling options
 
