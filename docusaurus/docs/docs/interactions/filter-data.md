@@ -15,6 +15,8 @@ With Holistics filters, you can:
 - Track which filters are active on your dashboard
 - Share dashboard with prefilled filters
 
+Filtering is performed on the original data values, not the formatted values. For example, when you format a number as a day of the week (1 → Monday), the filter input would be `1` instead of `Monday`.
+
 ## Filter a single visualization
 
 Use **local conditions** to filter individual visualizations without affecting the rest of your dashboard. These temporary filters are ideal for drilling into specific data points during exploration.
