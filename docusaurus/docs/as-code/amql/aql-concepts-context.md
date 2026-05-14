@@ -2,6 +2,10 @@
 title: 'Metric Context'
 ---
 
+:::tip Moved
+This page has been reauthored as **[Learn AQL → Metric Context](/as-code/aql/learn/metric-context)**, part of the step-by-step Learn AQL arc. The original content remains here for reference.
+:::
+
 ## Introduction
 You will encounter this term multiple times across our documents. Context encapsulates the necessary information to evaluate an expression, like the dimensions, relationships, and the filter condition that should be applied to the calculation…
     

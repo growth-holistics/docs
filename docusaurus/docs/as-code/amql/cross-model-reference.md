@@ -2,6 +2,10 @@
 title: 'Cross-Model Calculation'
 ---
 
+:::tip Moved
+This page has been reauthored as **[Learn AQL → Cross-Model Queries](/as-code/aql/learn/cross-model)**, part of the step-by-step Learn AQL arc. The original content remains here for reference.
+:::
+
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 

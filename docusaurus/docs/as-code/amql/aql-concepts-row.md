@@ -2,6 +2,10 @@
 title: Row Concepts
 ---
 
+:::tip Moved
+This page has been reauthored as **[Learn AQL → Tables and Rows](/as-code/aql/learn/tables-and-rows)**, part of the step-by-step Learn AQL arc. The original content remains here for reference.
+:::
+
 AQL is a data query language so it operates on the same objects like SQL or Excel: tables, rows and columns. In AQL, a table is a collection of rows, and each row has multiple columns.
 
 <VideoPlayer src="https://cdn.holistics.io/docs/as-code/concepts/row/table.mp4" />

@@ -2261,3 +2261,4 @@ redirects:
   # 2026-05-14: aql-in-action.md split into 5 pattern-themed pages under in-action/.
   - src: /as-code/aql/aql-in-action
     dst: /as-code/aql/in-action
+

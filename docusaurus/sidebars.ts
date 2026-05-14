@@ -535,11 +535,6 @@ const sidebars = {
           label: "Overview",
         },
         {
-          type: "doc",
-          id: "as-code/aql/aql-vs-sql",
-          label: "AQL vs SQL",
-        },
-        {
           type: "category",
           label: "Quick Start",
           items: [
@@ -550,11 +545,6 @@ const sidebars = {
             },
             {
               type: "doc",
-              id: "as-code/aql/from-sql",
-              label: "Learn AQL from SQL Background",
-            },
-            {
-              type: "doc",
               id: "as-code/aql/where-to-define-aql",
               label: "Where to Define AQL",
             },
@@ -562,35 +552,74 @@ const sidebars = {
         },
         {
           type: "category",
-          label: "Building Metrics",
+          label: "Learn AQL",
+          link: { type: "doc", id: "as-code/aql/learn/index" },
           items: [
-            "docs/modeling/what-is-a-metric",
-            "docs/modeling/metrics-in-datasets",
             {
               type: "doc",
-              id: "as-code/amql/single-vs-multiple-aggregation-metrics",
-              label: "Choosing a Metric Pattern",
+              id: "as-code/aql/learn/tables-and-rows",
+              label: "1. Tables and Rows",
             },
             {
               type: "doc",
-              id: "as-code/amql/aql-concepts-context",
-              label: "Metric Context",
+              id: "as-code/aql/learn/pipe",
+              label: "2. The Pipe Operator",
+            },
+            {
+              type: "doc",
+              id: "as-code/aql/learn/filtering",
+              label: "3. Filtering",
+            },
+            {
+              type: "doc",
+              id: "as-code/aql/learn/grouping",
+              label: "4. Grouping and Aggregation",
+            },
+            {
+              type: "doc",
+              id: "as-code/aql/learn/defining-a-metric",
+              label: "5. Defining a Metric",
+            },
+            {
+              type: "doc",
+              id: "as-code/aql/learn/metric-context",
+              label: "6. Metric Context",
+            },
+            {
+              type: "doc",
+              id: "as-code/aql/learn/cross-model",
+              label: "7. Cross-Model Queries",
+            },
+            {
+              type: "doc",
+              id: "as-code/aql/learn/level-of-detail",
+              label: "8. Level of Detail",
+            },
+            {
+              type: "doc",
+              id: "as-code/aql/learn/nested-aggregation",
+              label: "9. Nested Aggregation",
+            },
+            {
+              type: "doc",
+              id: "as-code/aql/learn/time-comparisons",
+              label: "10. Time Comparisons",
             },
           ],
         },
         {
           type: "category",
-          label: "Advanced Metrics",
+          label: "Coming from SQL",
           items: [
             {
               type: "doc",
-              id: "as-code/amql/level-of-detail",
-              label: "Level of Detail",
+              id: "as-code/aql/aql-vs-sql",
+              label: "AQL vs SQL",
             },
             {
               type: "doc",
-              id: "as-code/amql/aql-order-of-executions",
-              label: "Order of Operations",
+              id: "as-code/aql/from-sql",
+              label: "Learn AQL from SQL Background",
             },
           ],
         },
@@ -601,7 +630,14 @@ const sidebars = {
             {
               type: "category",
               label: "Cookbook",
-              items: ["as-code/amql/metrics-by-example"],
+              items: [
+                "as-code/amql/metrics-by-example",
+                {
+                  type: "doc",
+                  id: "as-code/amql/single-vs-multiple-aggregation-metrics",
+                  label: "Choosing a Metric Pattern",
+                },
+              ],
             },
             {
               type: "category",
@@ -619,24 +655,20 @@ const sidebars = {
         },
         {
           type: "category",
-          label: "How AQL Works Under the Hood",
-          link: { type: "doc", id: "as-code/amql/aql-concepts" },
+          label: "Deep Dives",
           items: [
             {
               type: "doc",
-              id: "as-code/amql/aql-concepts-row",
-              label: "Current Row",
+              id: "as-code/amql/level-of-detail",
+              label: "Level of Detail (full)",
             },
             {
               type: "doc",
-              id: "as-code/amql/cross-model-reference",
-              label: "Cross-Model Calculation",
+              id: "as-code/amql/aql-order-of-executions",
+              label: "Order of Operations",
             },
-            {
-              type: "doc",
-              id: "as-code/amql/aql-concepts-grouping",
-              label: "Grouping & Aggregation",
-            },
+            "docs/modeling/what-is-a-metric",
+            "docs/modeling/metrics-in-datasets",
           ],
         },
         {

@@ -2,6 +2,10 @@
 title: Grouping and Aggregation
 ---
 
+:::tip Moved
+This page has been reauthored as **[Learn AQL → Grouping and Aggregation](/as-code/aql/learn/grouping)**, part of the step-by-step Learn AQL arc. The original content remains here for reference.
+:::
+
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 
