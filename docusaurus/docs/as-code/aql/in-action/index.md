@@ -1,107 +1,46 @@
 ---
-title: "AQL in Action: E-commerce Examples"
-description: "A guided walkthrough of AQL's capabilities using practical e-commerce queries, from basic filtering to advanced nested aggregations."
-sidebar_label: "AQL in Action"
+title: "AQL by Example: E-commerce Patterns"
+description: "A question-to-page index of common AQL patterns, built on a shared e-commerce data model."
+sidebar_label: "AQL by Example"
 slug: /as-code/aql/in-action
 ---
 
-This guide demonstrates AQL (Analytics Query Language) capabilities through practical queries on a simplified e-commerce data model. Each pattern page builds on the same shared model defined below.
+A shortcut from "I want to do X" to the page that shows you how, using a shared e-commerce schema. Useful when you know the *question* but not the *AQL feature*.
 
 ## E-commerce data model
 
-Our examples use this e-commerce schema:
+Most examples on this page (and in the [Cookbook](/as-code/amql/metrics-by-example)) use this schema:
 
 <iframe width="900" height="500" src='https://dbdiagram.io/e/65a4f089ac844320aeec4355/68834853cca18e685cb640b1'> </iframe>
 
-<!-- Schema reference for documentation maintenance:
--- Geographic hierarchy
-Table countries {
-  code text [pk]          -- Country code (US, CA, UK, etc.)
-  name text               -- Country name
-  continent_name text     -- Continent name
-}
+**Models:** `users`, `orders`, `order_items`, `products`, `categories`, `merchants`, `cities`, `countries`.
 
-Table cities {
-  id int [pk]            -- City identifier
-  name text              -- City name
-  country_code text      -- References countries.code
-}
+**Key relationships:**
 
--- Business models
-Table merchants {
-  id int [pk]            -- Merchant identifier
-  city_id int            -- References cities.id
-  merchant_name text     -- Merchant business name
-  created_at text        -- Merchant registration date
-}
+- `order_items` → `orders` (many:1) via `order_id`
+- `order_items` → `products` (many:1) via `product_id`
+- `orders` → `users` (many:1) via `user_id`
+- `users` → `cities` → `countries` (geographic chain)
+- `products` → `categories` (many:1)
+- `products` → `merchants` (many:1)
 
-Table users {
-  id int [pk, increment] -- Auto-increment user ID
-  full_name text         -- User's full name
-  created_at timestamp   -- User registration timestamp
-  city_id int            -- References cities.id (user location)
-}
+## Pattern index
 
--- Product catalog
-Table products {
-  id int [pk]            -- Product identifier
-  name text              -- Product name
-  merchant_id int        -- References merchants.id
-  category_id int        -- References categories.id
-  price int              -- Product price
-  created_at datetime    -- Product creation date
-}
+| I want to… | Go to |
+|---|---|
+| Slice a metric by a dimension and add filters | [Foundations → Filtering](/as-code/aql/learn/filtering), [Grouping](/as-code/aql/learn/grouping) |
+| Define a reusable metric or AQL dimension | [Foundations → Defining a Metric](/as-code/aql/learn/defining-a-metric) |
+| Build a metric that spans multiple models | [Foundations → Cross-Model Queries](/as-code/aql/learn/cross-model) |
+| Compute a ratio (e.g. completion rate) | [Foundations → Defining a Metric](/as-code/aql/learn/defining-a-metric#metrics-compose), [Cookbook → Percent of Total](/as-code/guides/aql-percent-of-total) |
+| Segment customers with a boolean flag (VIP, churned, etc.) | [Cookbook → LoD: Real-World Patterns](/as-code/amql/level-of-detail#use-case-4-customer-segmentation-flag--dimensionalize-for-filtering) |
+| Bucket records into tiers (deciles, quartiles) | [Cookbook → Multiple Levels Ranking](/as-code/guides/aql-rank#example-4-performance-tiers-with-ntile) |
+| Compute percent of total | [Learn → Level of Detail](/as-code/aql/learn/level-of-detail), [Cookbook → Percent of Total](/as-code/guides/aql-percent-of-total) |
+| Aggregate already-aggregated data (avg of monthly totals, max of per-user metric) | [Learn → Nested Aggregation](/as-code/aql/learn/nested-aggregation), [Cookbook → Max User AOV by Country](/as-code/guides/aql-nested-aggregation) |
+| Rank items, with or without partitions | [Cookbook → Multiple Levels Ranking](/as-code/guides/aql-rank) |
+| Year-over-year, quarter-over-quarter comparison | [Learn → Time Comparisons](/as-code/aql/learn/time-comparisons), [Cookbook → Compare Between Periods](/as-code/guides/aql-period-comparison) |
+| Compound annual growth rate (CAGR) | [Cookbook → CAGR](/as-code/guides/aql-period-comparison#method-5-compound-annual-growth-rate-cagr) |
+| Analyze customer order frequency / cohort distributions | [Cookbook → Customer Order Frequency](/as-code/guides/aql-customer-order-frequency) |
 
-Table categories {
-  id int [pk]            -- Category identifier
-  name text              -- Category name
-  parent_id int          -- References categories.id (for subcategories)
-}
+For the full set of recipes, see the **[AQL Cookbook](/as-code/amql/metrics-by-example)**.
 
--- Order management
-Table orders {
-  id int [pk]            -- Order identifier
-  user_id int            -- References users.id
-  status text            -- Order status (delivered, cancelled, refunded)
-  created_at text        -- Order creation timestamp
-}
-
-Table order_items {
-  order_id int           -- References orders.id
-  product_id int         -- References products.id
-  quantity int           -- Quantity ordered
-}
--->
-
-### Models
-
-The foundation of AQL is built on **[models](/as-code/aml/model)**, which represent business entities as tables in your data warehouse.
-
-- **users** — each row is a unique customer.
-- **orders** — each row is a unique order.
-- **products** — each row is a unique product.
-- **merchants** — each row is a unique merchant.
-- **cities** — each row is a unique city.
-- **countries** — each row is a unique country.
-- **categories** — each row is a unique product category.
-- **order_items** — each row is a unique line item within an order.
-
-### Relationships
-
-Models become powerful when connected through **[relationships](/as-code/aml/relationship)**. These tell AQL how to join models and enable cross-model analysis without writing complex SQL.
-
-Each order item connects to both an order and a product. The `order_items` → `orders` relationship (many:1) links line items to their parent order via `order_items.order_id = orders.id`. Similarly, `order_items` → `products` (many:1) connects each line item to its product through `order_items.product_id = products.id`.
-
-## Pattern pages
-
-These pages walk through ten queries (Q01–Q10), grouped by the AQL concept they teach. The queries progress in difficulty, but each pattern page is self-contained — start with whichever pattern matches your current need.
-
-| Page | Queries | What you'll learn |
-|------|---------|-------------------|
-| **[Reusable Metrics, Dimensions & Filters](/as-code/aql/in-action/reusable-metrics-and-filters)** | Q01, Q02 | Slicing metrics by dimensions, defining reusable metrics and AQL dimensions, applying filters |
-| **[Cross-Model Metrics & Ratios](/as-code/aql/in-action/cross-model-and-ratios)** | Q03, Q04 | Combining models, cross-model aggregations, filtered metrics with `where()`, ratio metrics |
-| **[Aggregated Dimensions with `dimensionalize`](/as-code/aql/in-action/dimensionalize)** | Q05, Q06 | Using [`dimensionalize`](/reference/dimensionalize) for VIP segmentation, frequency buckets, and distributions |
-| **[Level of Detail & Nested Aggregation](/as-code/aql/in-action/level-of-detail-and-nesting)** | Q07, Q08 | [`of_all()`](/reference/of_all) for percent-of-total; [`group()`](/reference/group) + [`select()`](/reference/select) for multi-level aggregation |
-| **[Window Functions & Period Comparison](/as-code/aql/in-action/windows-and-time)** | Q09, Q10 | [`rank()`](/reference/rank), [`ntile()`](/reference/ntile) for performance tiers; [`relative_period()`](/reference/relative_period) for time comparisons |
-
-In Holistics, data exploration is typically done through the UI, which generates AQL queries in the [`explore { }`](/reference/explore-expression) format shown throughout these pages. For learning and brevity, we show the raw `explore` blocks — but in practice, you'll define metrics and dimensions in AML models and the UI will generate the explore syntax for you.
+In Holistics, data exploration is typically done through the UI, which generates AQL queries in the [`explore { }`](/reference/explore-expression) format. The examples linked from here show both AML metric definitions and `explore` blocks — in practice, you define metrics once in AML and the UI generates the explore syntax for you.
