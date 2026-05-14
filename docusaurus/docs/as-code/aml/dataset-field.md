@@ -109,4 +109,4 @@ Similarly, even though it is possible to define a certain aggregation in both th
 - If the aggregation transforms **fields within the same model**, it should be a **Model Measure**.
 - If the aggregation transforms **fields across multiple models**, it should be a **Dataset Metric**
 
-As mentioned earlier, although Dataset Metric is analogous to Model Measure, it is actually much more powerful. For a more extensive discussion of AQL Metrics, please refer to the [**AQL Metrics**](/as-code/amql/aql-metrics) section in our document.
+As mentioned earlier, although Dataset Metric is analogous to Model Measure, it is actually much more powerful. For a more extensive discussion of metrics, see [**What is a metric?**](/docs/what-is-a-metric) and [**Create metrics in datasets**](/docs/metrics-in-datasets).

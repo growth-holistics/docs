@@ -21,7 +21,9 @@ Here are the list of reusability features that AML supports:
 * [AML Function](/as-code/aml/func): An AML function is a reusable block of code designed to perform a specific task.
 * [AML Module](/as-code/aml/module): An AML module is a directory containing related AML objects and functions together.
 * [AML Extend](/as-code/aml/extend): AML Extend is a function that can be applied on an analytics object to produce a new object that takes on the original properties.
+* [AML Partial](/as-code/aml/partial): AML Partial lets you extract shared logic (such as common dimensions or measures) into a reusable object that can be composed into multiple models.
 * [AML String Interpolation](/as-code/aml/string-interpolation): String interpolation is a feature that allows embedding variable values directly into strings.
+* [AML If-else](/as-code/aml/if-else): A control-flow expression that conditionally evaluates and returns values, enabling reusable definitions that branch on configuration.
 
 ## Use Cases
 * [Implementing role-playing dimensions](/docs/modeling/modeling-patterns/role-playing-dimensions#approach-2-using-extend)
