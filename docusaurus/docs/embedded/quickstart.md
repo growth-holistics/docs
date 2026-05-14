@@ -7,21 +7,21 @@ description: "Get your first Holistics dashboard embedded in ~10 minutes"
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-In this guide, you'll embed a live Holistics dashboard into your web app using **Single Dashboard** embedding — the fastest way to get started. (Not sure which approach fits your use case? See [Two approaches to embedding](/embedded#two-approaches-to-embedding).)
+In this guide, you'll embed a live Holistics dashboard into your web app using **Single Dashboard** embedding -- the fastest way to get started. (Not sure which approach fits your use case? See [Two approaches to embedding](/embedded#two-approaches-to-embedding).)
 
 ## Prerequisites
 
 Before you begin, make sure you have:
 
 - A Holistics account with at least one dashboard built
-- A web app to embed into (any stack — Rails, Express, Django, etc.)
+- A web app to embed into (any stack: Rails, Express, Django, etc.)
 
 ## Enable Embedded Analytics
 
 By default, Embedded Analytics is not enabled. To turn it on, go to **Tools → Embedded Analytics** and enable the features you need:
 
-- **Basic features** — [Single Dashboard embedding](/embedded/single-dashboard/) for quick, targeted dashboard integration
-- **Advanced features** — [Embed Portal](/embedded/embed-portal/) for full self-service analytics capabilities
+- **Basic features**: [Single Dashboard embedding](/embedded/single-dashboard/) for quick, targeted dashboard integration
+- **Advanced features**: [Embed Portal](/embedded/embed-portal/) for full self-service analytics capabilities
 
 Each feature can be set to **Off**, **Trial**, or **On**. Enable [Trial mode](/embedded/embed-workers#embed-preview-mode) to try things out without worrying about cost changes. You can also configure the number of [embed workers](/embedded/embed-workers) to handle your embedded content load.
 
@@ -38,14 +38,14 @@ The whole flow boils down to three steps: get your credentials from the Holistic
 3. Click **Generate Embed Link**
 
 You'll get two values:
-- **Embed Code** — identifies which dashboard to show
-- **Secret Key** — used to sign the embed token (keep this safe on your backend!)
+- **Embed Code**: identifies which dashboard to show
+- **Secret Key**: used to sign the embed token (keep this safe on your backend!)
 
 <img alt="Generate embed link" src="https://cdn.holistics.io/docs/embedded/embedded-dashboard-get-link.png" width="1806" height="1158" />
 
 ### Step 2: Generate a token (backend)
 
-On your server, build a JWT payload with basic settings and sign it with your secret key. Here's a minimal example — no permissions or filters, just enough to get the dashboard on screen:
+On your server, build a JWT payload with basic settings and sign it with your secret key. Here's a minimal example -- no permissions or filters, just enough to get the dashboard on screen:
 
 <Tabs>
 <TabItem value="javascript" label="JavaScript">
@@ -133,13 +133,13 @@ Drop this iframe into your HTML, substituting in the `embed_code` and `token` fr
 </iframe>
 ```
 
-That's it — you should see your dashboard rendered inside your app!
+That's it! You should see your dashboard rendered inside your app.
 
 Once it's working, you can fine-tune things like permissions, filters, and appearance:
 
-- [Basic Settings](/embedded/single-dashboard/basic-settings) — control export, timezone, header visibility, and filter defaults
-- [Permission Settings](/embedded/single-dashboard/permission-settings) — restrict data access per user with row-level permissions
-- [Drill-Through](/embedded/single-dashboard/drill-through-embed) — let users click into related dashboards
+- [Basic Settings](/embedded/single-dashboard/basic-settings): control export, timezone, header visibility, and filter defaults
+- [Permission Settings](/embedded/single-dashboard/permission-settings): restrict data access per user with row-level permissions
+- [Drill-Through](/embedded/single-dashboard/drill-through-embed): let users click into related dashboards
 
 ## Ready for more? Try Embed Portal
 
@@ -167,13 +167,13 @@ EmbedPortal my_portal {
 
 ### Step 3: Generate credentials and embed
 
-The backend/frontend pattern is similar — generate a JWT token and load it in an iframe. The key difference is that the payload references your portal object instead of a single dashboard.
+The backend/frontend pattern is similar -- generate a JWT token and load it in an iframe. The key difference is that the payload references your portal object instead of a single dashboard.
 
 For the full walkthrough (including preview, publishing, and credential generation), head to the **[Embed Portal](/embedded/embed-portal/#getting-started)** guide.
 
 ## Next steps
 
-- [Single Dashboard Settings](/embedded/single-dashboard/basic-settings) — customize dashboard behavior and appearance
-- [Embed Portal Deep Dive](/embedded/embed-portal/) — full guide for multi-dashboard self-service embedding
-- [Security](/embedded/security) — understand token expiry, data isolation, and best practices
-- [FAQs](/embedded/faqs) — common questions and troubleshooting tips
+- [Single Dashboard Settings](/embedded/single-dashboard/basic-settings): customize dashboard behavior and appearance
+- [Embed Portal Deep Dive](/embedded/embed-portal/): full guide for multi-dashboard self-service embedding
+- [Security](/embedded/security): understand token expiry, data isolation, and best practices
+- [FAQs](/embedded/faqs): common questions and troubleshooting tips
