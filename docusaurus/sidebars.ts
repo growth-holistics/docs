@@ -555,6 +555,11 @@ const sidebars = {
           label: "From SQL",
         },
         {
+          type: "doc",
+          id: "as-code/aql/where-to-define-aql",
+          label: "Where to Define AQL",
+        },
+        {
           type: "category",
           label: "Foundations",
           items: [
@@ -659,11 +664,6 @@ const sidebars = {
               type: "doc",
               id: "as-code/aql/best-practices",
               label: "AQL Best Practices",
-            },
-            {
-              type: "doc",
-              id: "as-code/aql/where-to-define-aql",
-              label: "Where to Define AQL",
             },
             {
               type: "doc",

@@ -1,92 +1,108 @@
 ---
 title: 'Where to define AQL expressions'
-description: 'Decide whether an AQL metric or dimension belongs at the model level, dataset level, or in an ad-hoc exploration.'
+description: 'Decide whether an AQL metric or dimension belongs on a model, on a dataset, or in an ad-hoc exploration.'
 ---
 
-You can write AQL in three places: inside a model, inside a dataset, or ad-hoc during a dataset exploration. Each has a different blast radius — pick based on who needs the expression and how reusable it should be.
+You can write AQL in three places: on a model, on a dataset, or ad-hoc inside a dataset exploration. The right home depends on **scope** (which models the expression touches) and **reusability** (who else needs it).
 
-:::tip
-Don't see where to define AQL expressions? If you signed up before April 19, 2024, you may need to [enable AQL for your datasets](/as-code/aql/enabling-aql).
-:::
+## Decision table
 
-## Where AQL metrics go
-
-| Metric type | Example | Best defined at | Why |
+| Type | Example | Best home | Why |
 | --- | --- | --- | --- |
-| **Cross-model KPIs** | Revenue per user | [Dataset level](#inside-dataset-definition) | Requires joining orders and users |
-| **Simple aggregations** | Total orders | [Model level (measure)](#inside-model-definition) | Single-table calculation |
-| **One-off analysis** | Q4 sales spike | [Dataset exploration](#ad-hoc-via-dataset-exploration) | Temporary, not worth saving |
+| **Simple aggregation / single-model metric** | Total orders | [Model — `measure`](#on-a-model) | Calculation lives where the data does; reusable wherever the model is reused |
+| **Single-model dimension transform** | Age group from `users.age` | [Model — `dimension`](#on-a-model) | Travels with the model |
+| **Cross-model metric** | Revenue per user | [Dataset — `metric`](#on-a-dataset) | Needs the dataset's relationships to join |
+| **Cross-model dimension** | Customer segment based on purchases | [Dataset — `dimension`](#on-a-dataset) | Same reason — needs the join graph |
+| **One-off analysis** | Q4 sales spike investigation | [Ad-hoc in exploration](#ad-hoc-in-an-exploration) | Not worth persisting |
 
-## Where AQL dimensions go
+## How the three placements compare
 
-| Dimension type | Example | Best defined at | Why |
-| --- | --- | --- | --- |
-| **Simple transformations** | Age group | [Model level](#inside-model-definition) | Direct field calculation |
-| **Cross-model logic** | Customer segment | [Dataset level](#inside-dataset-definition) | Based on purchase history |
-| **Quick groupings** | Test categories | [Dataset exploration](#ad-hoc-via-dataset-exploration) | Experimental |
+| | Model `measure` / `dimension` | Dataset `metric` / `dimension` | Ad-hoc in exploration |
+|---|---|---|---|
+| **Scope** | One model | Multiple models in the dataset | Single exploration |
+| **Reuses across datasets** | ✅ Wherever the model is used | ❌ Bound to one dataset | ❌ Single exploration |
+| **Visible to end users** | ✅ | ✅ | Only the exploration's viewers |
+| **Persists** | ✅ In source-controlled AML | ✅ In source-controlled AML | Only if saved as a report |
+| **Who edits** | Data team (modeling layer) | Data team (modeling layer) | Anyone with explore access |
 
-## Inside dataset definition
+## On a model
 
-AQL expressions defined inside a Dataset are visible to all end-users with access to that dataset. Use this when the expression spans multiple models.
+When the calculation only touches one model, put it on the model — as a `measure` (aggregation) or `dimension` (per-row transform). It then travels with the model wherever it's reused.
 
 ```aml
-Dataset ecommerce_aql {
-  __engine__: 'aql'
-  models: [ ]
-  relationships: [ ]
+Model orders {
+  data_source_name: 'main'
 
-  dimension aql_dimension {
-    model: model_of_dimension
-    type: 'text'
+  dimension id { type: 'number', primary_key: true }
+  dimension amount { type: 'number' }
+  dimension status { type: 'text' }
+  dimension created_at { type: 'datetime' }
+
+  // Aggregation → measure
+  measure total_revenue {
+    type: 'number'
+    definition: @aql sum(orders.amount) ;;
+  }
+
+  // Per-row transform → dimension
+  dimension is_completed {
+    type: 'truefalse'
+    definition: @aql orders.status == 'completed' ;;
+  }
+}
+```
+
+## On a dataset
+
+When the expression spans multiple models, define it at the dataset level. The dataset is where the relationships live, so it's the only place AQL can resolve cross-model joins.
+
+```aml
+Dataset ecommerce {
+  models: [orders, order_items, products, users]
+  relationships: [
+    relationship(order_items.order_id  > orders.id, true),
+    relationship(order_items.product_id > products.id, true),
+    relationship(orders.user_id        > users.id, true),
+  ]
+
+  metric revenue_per_user {
+    type: 'number'
     definition: @aql
-      // AQL definition here
+      safe_divide(
+        order_items | sum(order_items.quantity * products.price),
+        count_distinct(users.id)
+      )
     ;;
   }
 
-  metric aql_metrics {
-    type: 'number'
+  dimension customer_segment {
+    model: users
+    type: 'text'
     definition: @aql
-      // AQL definition here
+      case(
+        when: (sum(orders.amount) | dimensionalize(users.id)) > 10000, then: 'VIP',
+        when: (sum(orders.amount) | dimensionalize(users.id)) > 1000,  then: 'Regular',
+        else: 'New'
+      )
     ;;
   }
 }
 ```
 
-<img alt="AQL Metrics in Dataset" title="" src="https://cdn.holistics.io/docs/v4/amql/aql_metrics_dataset.png" width="1876" height="1153" />
+<img alt="AQL metric defined inside a dataset" src="https://cdn.holistics.io/docs/v4/amql/aql_metrics_dataset.png" width="1876" height="1153" />
 
-## Inside model definition
+## Ad-hoc in an exploration
 
-When the expression only touches one model, define it on that model as a `dimension` or `measure`. It travels with the model wherever it's reused.
-
-```aml
-Model model_name {
-  data_source_name: 'your datasource name'
-
-  dimension dim_name {
-    type: 'text'
-    definition: @aql
-      // AQL expression here
-    ;;
-  }
-
-  measure measure_name {
-    type: 'number'
-    definition: @aql
-      // AQL expression here
-    ;;
-  }
-}
-```
-
-## Ad-hoc via dataset exploration
-
-For one-off calculations, write AQL directly in a dataset exploration. The expression only persists if the exploration is saved as a report.
-
-Useful for quick analysis or when users without modeling-layer access need to compute something on the fly.
+For a one-off question, write the AQL directly in a dataset exploration. The expression persists only if you save the exploration as a report. Good for quick analysis or for users who don't have modeling-layer access.
 
 <VideoPlayer src="https://cdn.holistics.io/docs/v4/amql/demo_aql_adhoc_metrics.mp4" />
 
+:::tip
+If you don't see the option to define AQL expressions and your account signed up before April 19, 2024, you may need to [enable AQL for your datasets](/as-code/aql/enabling-aql).
+:::
+
 ## See also
 
-- [Defining a metric](/as-code/aql/learn/defining-a-metric) — the conceptual intro
+- [Defining a Metric](/as-code/aql/learn/defining-a-metric) — conceptual intro
 - [`metric` and `dimension` field reference](/as-code/aml/field) — full parameter list
+- [AQL Best Practices](/as-code/aql/best-practices) — guidance on metric and model design
