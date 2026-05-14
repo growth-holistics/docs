@@ -1316,6 +1316,11 @@ const sidebars = {
       collapsible: false,
       items: [
         {
+          type: "doc",
+          id: "as-code/reference/aml-index",
+          label: "Overview",
+        },
+        {
           type: "category",
           label: "AML Models",
           link: { type: "doc", id: "as-code/aml/model" },
