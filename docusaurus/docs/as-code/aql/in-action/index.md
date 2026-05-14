@@ -32,7 +32,7 @@ Most examples on this page (and in the [Cookbook](/as-code/amql/metrics-by-examp
 | Define a reusable metric or AQL dimension | [Foundations → Defining a Metric](/as-code/aql/learn/defining-a-metric) |
 | Build a metric that spans multiple models | [Foundations → Cross-Model Queries](/as-code/aql/learn/cross-model) |
 | Compute a ratio (e.g. completion rate) | [Foundations → Defining a Metric](/as-code/aql/learn/defining-a-metric#metrics-compose), [Cookbook → Percent of Total](/as-code/guides/aql-percent-of-total) |
-| Segment customers with a boolean flag (VIP, churned, etc.) | [Cookbook → LoD: Real-World Patterns](/as-code/amql/level-of-detail#use-case-4-customer-segmentation-flag--dimensionalize-for-filtering) |
+| Segment customers with a boolean flag (VIP, churned, etc.) | [Cookbook → LoD: Real-World Patterns](/as-code/amql/level-of-detail#use-case-3-customer-segmentation-flag--dimensionalize-for-filtering) |
 | Bucket records into tiers (deciles, quartiles) | [Cookbook → Multiple Levels Ranking](/as-code/guides/aql-rank#example-4-performance-tiers-with-ntile) |
 | Compute percent of total | [Learn → Level of Detail](/as-code/aql/learn/level-of-detail), [Cookbook → Percent of Total](/as-code/guides/aql-percent-of-total) |
 | Aggregate already-aggregated data (avg of monthly totals, max of per-user metric) | [Learn → Nested Aggregation](/as-code/aql/learn/nested-aggregation), [Cookbook → Max User AOV by Country](/as-code/guides/aql-nested-aggregation) |

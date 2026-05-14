@@ -23,7 +23,7 @@ What you get:
 - **Composable** — build complex metrics from simpler ones.
 - **Business-friendly** — express logic in terms users understand.
 
-With AQL, you can implement analytics use cases that are typically painful in SQL: [percent of total](/as-code/guides/aql-percent-of-total), [nested aggregations](/as-code/amql/level-of-detail#use-case-2-involving-a-higher-lod---nested-aggregation), [levels of detail](/as-code/amql/level-of-detail), period-over-period comparisons, cohort retention, running totals — all without falling back to custom SQL.
+With AQL, you can implement analytics use cases that are typically painful in SQL: [percent of total](/as-code/guides/aql-percent-of-total), [nested aggregations](/as-code/amql/level-of-detail#use-case-1-higher-lod--nested-aggregation), [levels of detail](/as-code/amql/level-of-detail), period-over-period comparisons, cohort retention, running totals — all without falling back to custom SQL.
 
 When executed, AQL compiles deterministically to SQL and works with most SQL databases. Currently supported: PostgreSQL, Amazon Redshift, Google BigQuery, Snowflake, Databricks, Microsoft SQL Server, Clickhouse, with more being added. The compiled SQL is inspectable, which makes it useful both for debugging and for building trust in AI-generated queries.
 

@@ -53,7 +53,7 @@ users | count(users.id)
 orders | count(users.id)
 ```
 
-Another use case is [nested aggregation](/as-code/amql/level-of-detail#use-case-2-involving-a-higher-lod---nested-aggregation) where you want to aggregate on an already agregated measure. For example:
+Another use case is [nested aggregation](/as-code/amql/level-of-detail#use-case-1-higher-lod--nested-aggregation) where you want to aggregate on an already agregated measure. For example:
 
 Given an existing measure:
 ```aml
