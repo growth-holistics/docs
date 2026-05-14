@@ -43,9 +43,9 @@ When naming each data source, use a unique and meaningful identifier (e.g., `cus
 
 ### Step 2: Create user attributes
 
-Before you can pass user attributes in your embed payload, an admin must manually create them in Holistics first. User attributes are not auto-created — **if you pass a user attribute in the embed payload that doesn't exist in Holistics, it will be ignored**.
+Before you can pass user attributes in your embed payload, an admin must manually create them in Holistics first. User attributes are not auto-created -- **if you pass a user attribute in the embed payload that doesn't exist in Holistics, it will be ignored**.
 
-For dynamic data sources, you'll typically create a user attribute named `data_source` (or any name you prefer — the name just needs to match what you reference in your AML code).
+For dynamic data sources, you'll typically create a user attribute named `data_source` (or any name you prefer, as long as it matches what you reference in your AML code).
 
 Navigate to **Settings > User Attributes** and create the user attributes you need. See [User Attributes Documentation](/docs/admin/user-attributes#add-new-user-attributes) for detailed instructions.
 
@@ -104,8 +104,8 @@ Use the [Embedded Analytics Sandbox](/embedded/single-dashboard/basic-settings) 
 
 You can test your embed portal's dynamic data source configuration in two ways:
 
-- **Preview in Development** — test directly from the Development tab
-- **Embed Portal Sandbox** — available in **Tools > Embedded Analytics** after you published your changes
+- **Preview in Development**: test directly from the Development tab
+- **Embed Portal Sandbox**: available in **Tools > Embedded Analytics** after you published your changes
 
 ![embed portal sandbox](https://media.holistics.io/8657bcaa-embed-portal-dynamic-ds.jpg)
 
@@ -126,7 +126,7 @@ embed_payload = {
 }
 ```
 
-Each user attribute value is an **array of strings** — even when you're passing a single value. These values become accessible in your AML code via `H.current_user.<attribute_name>` (e.g., `H.current_user.data_source`, `H.current_user.region`).
+Each user attribute value is an **array of strings** -- even when you're passing a single value. These values become accessible in your AML code via `H.current_user.<attribute_name>` (e.g., `H.current_user.data_source`, `H.current_user.region`).
 
 Your backend logic should determine the correct user attribute values based on your customer identification system.
 
@@ -136,7 +136,7 @@ Your AML changes (dynamic variables, dataset configuration) only take effect in 
 
 ## Alternative: Dynamic schema
 
-If your customers share the same database but use different schemas (common in multi-tenant architectures), you can use `schema` instead of `data_source`. The setup follows the same pattern—the key difference is where you apply the variable.
+If your customers share the same database but use different schemas (common in multi-tenant architectures), you can use `schema` instead of `data_source`. The setup follows the same pattern -- the key difference is where you apply the variable.
 
 Instead of setting `data_source_name` at the **dataset** level, you interpolate the schema into `table_name` or `query` at the **model** level:
 
@@ -180,6 +180,6 @@ embedded_payload = {
 
 ## See also
 
-- [Dynamic Data Sources](/docs/development/dynamic-data-source.md) — full reference including available variables, system user attributes, and built-in variables like `H.git.is_production`
-- [Dynamic Schemas](/docs/development/dynamic-schema.md) — switch schemas within the same database
-- [User Attributes](/docs/admin/user-attributes) — managing user attributes in Holistics
+- [Dynamic Data Sources](/docs/development/dynamic-data-source.md): full reference including available variables, system user attributes, and built-in variables like `H.git.is_production`
+- [Dynamic Schemas](/docs/development/dynamic-schema.md): switch schemas within the same database
+- [User Attributes](/docs/admin/user-attributes): managing user attributes in Holistics
