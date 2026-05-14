@@ -1377,11 +1377,6 @@ const sidebars = {
             "as-code/reference/operator",
             "as-code/reference/pipe",
             {
-              type: "doc",
-              id: "as-code/aql/validation-rules",
-              label: "Validation Rules",
-            },
-            {
               type: "category",
               label: "AQL Types",
               link: { type: "doc", id: "as-code/reference/type-index" },
