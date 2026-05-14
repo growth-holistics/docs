@@ -85,15 +85,15 @@ redirects:
 
   # 2023-08-12
   - src: /docs/as-code/data-format
-    dst: /as-code/data-format
+    dst: /reference/aml/data-format
 
   # 2023-08-12
   - src: /docs/as-code/date-format
-    dst: /as-code/date-format
+    dst: /reference/aml/date-format
 
   # 2023-08-12
   - src: /docs/as-code/number-format
-    dst: /as-code/number-format
+    dst: /reference/aml/number-format
 
   # 2023-08-12
   - src: /docs/as-code/aml/dataset
@@ -2517,3 +2517,11 @@ redirects:
   # 2026-05-14: AQL Error Reference folded into AQL Reference namespace
   - src: /reference/error-reference
     dst: /reference/aql/error-reference
+
+  # 2026-05-14: AML Data Format moved under AML Reference namespace
+  - src: /as-code/data-format
+    dst: /reference/aml/data-format
+  - src: /as-code/date-format
+    dst: /reference/aml/date-format
+  - src: /as-code/number-format
+    dst: /reference/aml/number-format

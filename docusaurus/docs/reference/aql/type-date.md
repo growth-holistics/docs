@@ -74,4 +74,4 @@ dimension user_birth_date {
 </table>
 
 ## Date Format 
-For date formating in the dimension definition, please refer to [AML Date Format](/as-code/date-format)
+For date formating in the dimension definition, please refer to [AML Date Format](/reference/aml/date-format)

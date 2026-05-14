@@ -30,4 +30,4 @@ measure revenue {
 | `not null` | `order_items.discount not null` | Include if not null |
 
 ## Number Format
-For the number formating in the dimension/measure defintion, please refer to [AML Number Format](/as-code/number-format)
+For the number formating in the dimension/measure defintion, please refer to [AML Number Format](/reference/aml/number-format)

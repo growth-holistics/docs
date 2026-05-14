@@ -65,7 +65,7 @@ These operators serve to compare values and yield a [truefalse](/reference/aql/t
 
 
 ### Datetime
-Right hand side of datetime operator takes a [datetime scalar type](/as-code/date-format) as input and always starts with `@` token. Datetimes can be expressed in a fully supported format as `@YYYY-MM-DD HH:MM:SS`, in shorter variations like `@YYYY-MM`, or a relative datetime (relative to the current real world time) like `@(last 7 days)`.
+Right hand side of datetime operator takes a [datetime scalar type](/reference/aml/date-format) as input and always starts with `@` token. Datetimes can be expressed in a fully supported format as `@YYYY-MM-DD HH:MM:SS`, in shorter variations like `@YYYY-MM`, or a relative datetime (relative to the current real world time) like `@(last 7 days)`.
 
 :::tip
 For more information on datetime, please refer to:

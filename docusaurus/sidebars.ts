@@ -1336,8 +1336,8 @@ const sidebars = {
         {
           type: "category",
           label: "Data Format",
-          link: { type: "doc", id: "as-code/data-format" },
-          items: ["as-code/date-format", "as-code/number-format"],
+          link: { type: "doc", id: "reference/aml/data-format" },
+          items: ["reference/aml/date-format", "reference/aml/number-format"],
         },
         {
           type: "category",

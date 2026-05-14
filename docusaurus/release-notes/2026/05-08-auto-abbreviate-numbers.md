@@ -22,4 +22,4 @@ A new `Auto` option is in the abbreviation picker alongside `None / K / M / B`. 
 ## Learn more
 
 - [Number format in GUI](/docs/data-format#custom-formatting) - configure via the GUI
-- [Number format in AML](/as-code/number-format#abbreviation-optional) - as-code syntax reference
+- [Number format in AML](/reference/aml/number-format#abbreviation-optional) - as-code syntax reference
