@@ -43,6 +43,7 @@ When you know the *question* but not the *AQL feature*:
 | Aggregate already-aggregated data (avg of monthly totals, max of per-user metric) | [Learn → Nested Aggregation](/as-code/aql/learn/nested-aggregation), [Cookbook → Nested Aggregation](/as-code/guides/aql-nested-aggregation) |
 | Rank items, with or without partitions | [Cookbook → Ranking](/as-code/guides/aql-rank) |
 | Year-over-year, quarter-over-quarter comparison | [Learn → Time Comparisons](/as-code/aql/learn/time-comparisons), [Cookbook → Period Comparison](/as-code/guides/aql-period-comparison) |
+| Smooth a time series with a moving average | [Cookbook → Moving Average](/as-code/guides/aql-moving-average) |
 | Compound annual growth rate (CAGR) | [Cookbook → CAGR](/as-code/guides/aql-period-comparison#method-5-compound-annual-growth-rate-cagr) |
 | Analyze customer order frequency / cohort distributions | [Cookbook → Customer Order Frequency](/as-code/guides/aql-customer-order-frequency) |
 
