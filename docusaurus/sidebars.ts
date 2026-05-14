@@ -562,7 +562,64 @@ const sidebars = {
         },
         {
           type: "category",
-          label: "Core Concepts",
+          label: "Building Metrics",
+          items: [
+            "docs/modeling/what-is-a-metric",
+            "docs/modeling/metrics-in-datasets",
+            {
+              type: "doc",
+              id: "as-code/amql/single-vs-multiple-aggregation-metrics",
+              label: "Choosing a Metric Pattern",
+            },
+            {
+              type: "doc",
+              id: "as-code/amql/aql-concepts-context",
+              label: "Metric Context",
+            },
+          ],
+        },
+        {
+          type: "category",
+          label: "Advanced Metrics",
+          items: [
+            {
+              type: "doc",
+              id: "as-code/amql/level-of-detail",
+              label: "Level of Detail",
+            },
+            {
+              type: "doc",
+              id: "as-code/amql/aql-order-of-executions",
+              label: "Order of Operations",
+            },
+          ],
+        },
+        {
+          type: "category",
+          label: "Examples & Recipes",
+          items: [
+            {
+              type: "category",
+              label: "Cookbook",
+              items: ["as-code/amql/metrics-by-example"],
+            },
+            {
+              type: "category",
+              label: "Walkthrough",
+              link: { type: "doc", id: "as-code/aql/in-action/index" },
+              items: [
+                "as-code/aql/in-action/reusable-metrics-and-filters",
+                "as-code/aql/in-action/cross-model-and-ratios",
+                "as-code/aql/in-action/dimensionalize",
+                "as-code/aql/in-action/level-of-detail-and-nesting",
+                "as-code/aql/in-action/windows-and-time",
+              ],
+            },
+          ],
+        },
+        {
+          type: "category",
+          label: "How AQL Works Under the Hood",
           link: { type: "doc", id: "as-code/amql/aql-concepts" },
           items: [
             {
@@ -579,53 +636,6 @@ const sidebars = {
               type: "doc",
               id: "as-code/amql/aql-concepts-grouping",
               label: "Grouping & Aggregation",
-            },
-            {
-              type: "doc",
-              id: "as-code/amql/aql-concepts-context",
-              label: "Metric Context",
-            },
-            {
-              type: "doc",
-              id: "as-code/amql/level-of-detail",
-              label: "Level of Detail",
-            },
-            {
-              type: "doc",
-              id: "as-code/amql/aql-order-of-executions",
-              label: "Order of Operations",
-            },
-          ],
-        },
-        {
-          type: "category",
-          label: "Metrics",
-          items: [
-            "docs/modeling/what-is-a-metric",
-            "docs/modeling/metrics-in-datasets",
-            {
-              type: "doc",
-              id: "as-code/amql/single-vs-multiple-aggregation-metrics",
-              label: "Choosing a Metric Pattern",
-            },
-          ],
-        },
-        {
-          type: "category",
-          label: "Patterns & Examples",
-          items: [
-            "as-code/amql/metrics-by-example",
-            {
-              type: "category",
-              label: "AQL in Action",
-              link: { type: "doc", id: "as-code/aql/in-action/index" },
-              items: [
-                "as-code/aql/in-action/reusable-metrics-and-filters",
-                "as-code/aql/in-action/cross-model-and-ratios",
-                "as-code/aql/in-action/dimensionalize",
-                "as-code/aql/in-action/level-of-detail-and-nesting",
-                "as-code/aql/in-action/windows-and-time",
-              ],
             },
           ],
         },
