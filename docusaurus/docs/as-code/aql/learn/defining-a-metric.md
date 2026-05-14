@@ -53,6 +53,21 @@ metric orders_per_user {
 
 This is the heart of the language. You build a small vocabulary of trusted metrics, then derive everything else from them.
 
+## Dimensions can be defined in AQL too
+
+The same naming pattern works for dimensions — a "virtual column" derived from an AQL expression. Useful when a piece of row-level logic gets reused across reports.
+
+```aml
+dimension is_electronics {
+  model: products
+  label: 'Is Electronics'
+  type: 'truefalse'
+  definition: @aql categories.name ilike '%Electronics%' ;;
+}
+```
+
+Now any report can filter or group by `products.is_electronics` instead of repeating the `ilike` expression. Same idea as a metric, just at row grain instead of aggregate grain.
+
 ## Two homes for a metric
 
 Holistics uses two words deliberately: a **measure** is defined on a model, a **metric** is defined on a dataset. They're the same kind of thing — a named, reusable AQL expression — at different scopes.
