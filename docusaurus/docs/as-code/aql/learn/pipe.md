@@ -5,7 +5,7 @@ slug: /as-code/aql/learn/pipe
 sidebar_label: "Pipe Operator"
 ---
 
-The pipe operator `|` takes whatever's on the left and passes it as the first argument to whatever's on the right. It's the main way you compose AQL.
+The pipe operator `|` takes whatever's on the left and passes it as the first argument to whatever's on the right. It's the syntax that makes AQL feel composable instead of nested.
 
 ```aml
 // These two are equivalent:
@@ -19,7 +19,9 @@ Practice in the AQL Playground: [Pipe (1)](https://play.amql.org/learn/pipe) · 
 
 ## Why it matters
 
-SQL forces one shape: `SELECT ... FROM ... WHERE ... GROUP BY ...`. AQL doesn't. You break a query into small steps and chain them, so the code reads in the same order you think about it: start with a table, narrow it down, aggregate.
+AQL is composable by design: every function takes input, produces output, and that output can feed straight into the next function. You don't strictly need pipe for that -- `sum(filter(orders, orders.country = 'Singapore'), orders.total_value)` works fine. But it reads inside-out, and three or four steps deep it stops being readable.
+
+Pipe is what makes that composability ergonomic. SQL forces one shape (`SELECT ... FROM ... WHERE ... GROUP BY ...`); AQL lets you break a query into small steps and chain them, so the code reads in the same order you think about it: start with a table, narrow it down, aggregate. The pipe is the signal that AQL is built to be read left-to-right, step by step.
 
 ## Example
 
@@ -41,13 +43,6 @@ Read it top to bottom: *take orders, keep only Singapore, sum the totals*. Each 
 :::note Mental model
 Each step that takes a table walks it **one row at a time**. `filter(orders.country = 'Singapore')` checks the condition on each row; `sum(orders.total_value)` adds the value column row by row. Whenever you write an expression like `orders.country` or `orders.quantity * orders.price`, it's evaluated against whichever row the step is currently looking at -- the **current row**. This per-row evaluation is the foundation that filter, group, and aggregate all build on.
 :::
-
-Without pipes you'd write the same thing inside-out:
-
-```aml
-// Same query, harder to read
-sum(filter(orders, orders.country = 'Singapore'), orders.total_value)
-```
 
 ## Tables in, scalars out
 
