@@ -1341,8 +1341,7 @@ const sidebars = {
         },
         {
           type: "category",
-          label: "Reusability Primitives",
-          link: { type: "doc", id: "as-code/aml/reusability-overview" },
+          label: "Programmable Constructs",
           items: [
             "reference/aml/constant",
             "reference/aml/func",
