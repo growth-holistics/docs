@@ -1,35 +1,15 @@
 ---
 title: "AQL Validation Rules"
-description: "Validation rules that AQL expressions must follow to produce correct, performant queries."
+description: "Hard constraints that AQL expressions must follow. Violating these either fails validation or produces deterministically wrong results."
 ---
 
-These rules are constraints AQL imposes on models, relationships, dimensions, and metrics. Violating them either fails validation at compile time or produces incorrect results at runtime. For broader guidance on writing maintainable AQL, see [AQL Best Practices](/as-code/aql/best-practices).
+This page lists the constraints AQL enforces — rules that fail validation or produce wrong results when broken. For advisory guidance on writing maintainable AQL, see [AQL Best Practices](/as-code/aql/best-practices). For the mental model of when filters and metrics fire, see [Order of Operations](/as-code/aql/order-of-operations).
 
+## Model rules
 
-## Model Rules
+**Dimension types must match the underlying column type**
 
-**Models should have a primary key**
-
-While not strictly required, defining primary keys is strongly recommended. Primary keys enable AQL to optimize queries by eliminating unnecessary GROUP BY clauses and support complex WHERE conditions, including [Single Model Conditions](/reference/where#single-model-condition). Without a primary key, Holistics cannot determine the grain of your data, which may lead to less efficient queries and potential fan-out issues.
-
-```aml
-// ✅ Good
-Model orders {
-  dimension id {
-    type: 'number'
-    primary_key: true
-  }
-}
-
-// ❌ Bad - no primary key defined
-Model orders {
-  dimension id { type: 'number' }
-}
-```
-
-**Dimension types must match underlying data**
-
-Mismatched data types can cause runtime errors and incorrect results. Always ensure your AQL dimension types align with the actual database column types. Holistics does not perform automatic type casting because it impacts performance and consistent casting between incompatible types (like text to datetime) is not always possible.
+Mismatched types cause runtime errors and incorrect results. Holistics does not auto-cast — consistent casting between incompatible types (text to datetime, for example) isn't always possible, and silent casts hide performance and correctness problems.
 
 ```aml
 // ✅ Good
@@ -39,296 +19,167 @@ dimension created_at {
 
 // ❌ Bad
 dimension created_at {
-  type: 'text'  // timestamp column as text
+  type: 'text'  // timestamp column declared as text
 }
 ```
 
-## Relationship Rules
+## Relationship rules
 
 **Relationships must match the actual data cardinality**
 
-Incorrectly defined relationships (e.g., marking a many-to-many as many-to-one) will produce wrong results. Always verify your relationships against the actual data.
+Marking a many-to-many as many-to-one produces wrong aggregations (fan-out, double-counting). Verify cardinality against the data, not against your assumption of the schema.
 
 ```aml
-// ✅ Good - verified many-to-one relationship
+// ✅ Good — verified many-to-one
 relationship(orders.user_id > users.id, true)
 
-// ❌ Bad - incorrect cardinality (actually many-to-many)
+// ❌ Bad — actually many-to-many
 relationship(users.id > products.id, true)
 ```
 
-**Keys must exist in both models**
+**Both keys referenced in a relationship must exist**
 
-Both the foreign key and primary key referenced in a relationship must exist in their respective models. Missing keys will cause validation errors.
+Missing keys fail validation.
 
 ```aml
-// ✅ Good - both keys exist
-Model orders {
-  dimension user_id { type: 'number' }
-}
-Model users {
-  dimension id { type: 'number', primary_key: true }
-}
+// ✅ Good
+Model orders { dimension user_id { type: 'number' } }
+Model users  { dimension id      { type: 'number', primary_key: true } }
 relationship(orders.user_id > users.id, true)
 
-// ❌ Bad - customer_id doesn't exist in orders
+// ❌ Bad — customer_id doesn't exist on orders
 relationship(orders.customer_id > users.id, true)
 ```
 
 **The "one" side of a relationship must have unique values**
 
-For fan-out prevention to work correctly, the key on the "one" side of a many-to-one relationship must be unique. Non-unique keys will cause incorrect aggregations.
+Fan-out prevention relies on uniqueness of the key on the "one" side. Non-unique keys produce incorrect aggregations.
 
 ```aml
-// ✅ Good - cities.id is primary key (guaranteed unique)
+// ✅ Good — cities.id is a primary key
 relationship(users.city_id > cities.id, true)
 
-// ❌ Bad - cities.name is not unique (many cities share the same name)
+// ❌ Bad — cities.name isn't unique (many cities share names)
 relationship(users.city_name > cities.name, true)
 ```
 
-**Avoid ambiguous relationship paths**
+**Relationship paths between models must be unambiguous**
 
-Multiple paths between models create ambiguity that can lead to incorrect joins. Design your relationships to have clear, unambiguous paths. See [Common Relationship Problems](/as-code/reference/common-relationships-problems) for detailed examples.
+Multiple paths between the same pair of models create ambiguity AQL can't resolve. See [Common Relationship Problems](/as-code/reference/common-relationships-problems) for worked examples.
 
 ```aml
-// ❌ Bad - circular reference creates ambiguity
-relationship(orders.user_id > users.id, true)
+// ❌ Bad — circular reference creates two paths between orders and users
+relationship(orders.user_id        > users.id, true)
 relationship(users.current_order_id > orders.id, true)
 
-// ✅ Good - clear hierarchy
-relationship(orders.user_id > users.id, true)
+// ✅ Good — clear hierarchy
+relationship(orders.user_id      > users.id,  true)
 relationship(order_items.order_id > orders.id, true)
 ```
 
-**Cross-model dimensions require valid relationship path**
-
-You can only reference fields from models that have a valid many-to-one or one-to-one path. Attempting to reference unrelated models will fail.
-
-```aml
-// ✅ Good - valid path through relationships
-Model order_items {
-  dimension product_name {
-    definition: @aql products.name ;;  // order_items -> products relationship exists
-  }
-}
-
-// ❌ Bad - no relationship path
-Model order_items {
-  dimension user_name {
-    definition: @aql users.name ;;  // no direct relationship
-  }
-}
-```
-
-## Dimension Expression Rules
+## Dimension expression rules
 
 **Dimensions can only reference fields from accessible models**
 
-A dimension can reference its own model's fields and fields from models connected via many-to-one relationships. This includes transitive relationships where you can access fields through a chain of many-to-one relationships.
+A dimension can reach its own model's fields plus any model connected via a many-to-one (or chain of many-to-one) relationship. Reaching the "many" side directly fails.
 
 ```aml
-// ✅ Good - direct relationship
+// ✅ Good — direct many-to-one
 dimension customer_name {
   model: orders
-  definition: @aql users.name ;;  // each order has one user
+  definition: @aql users.name ;;
 }
 
-// ✅ Good - transitive relationship
+// ✅ Good — transitive many-to-one chain
 dimension customer_city {
   model: orders
-  definition: @aql cities.name ;;  // each order has one user, each user has one city
+  definition: @aql cities.name ;;  // orders → users → cities
 }
 
-// ❌ Bad - trying to access many side
+// ❌ Bad — trying to reach the many side
 dimension user_orders {
   model: users
-  definition: @aql orders.id ;;  // each user has many orders - cannot access
+  definition: @aql orders.id ;;  // a user has many orders
 }
 
-// ❌ Bad - no relationship path
+// ❌ Bad — no relationship path
 dimension product_category {
   model: users
-  definition: @aql products.category ;;  // users and products are not related
+  definition: @aql products.category ;;
 }
 ```
 
-**Use dimensionalize() when accessing the many side**
+**Use `dimensionalize()` to access the many side of a relationship**
 
-To access data from the "many" side of a relationship in a dimension, you must use aggregation with `dimensionalize()`. This converts the aggregated metric into a dimension that can be used for grouping and filtering.
+To pull aggregated information from the "many" side into a dimension, wrap with [`dimensionalize()`](/reference/dimensionalize). This collapses the aggregation to a fixed grain so the result behaves as a dimension.
 
 ```aml
-// ✅ Good - using dimensionalize to access many side
+// ✅ Good
 dimension total_spent {
   model: users
   definition: @aql sum(orders.amount) | dimensionalize(users.id) ;;
 }
 
-// ✅ Good - counting related records
-dimension order_count {
-  model: users
-  definition: @aql count(orders.id) | dimensionalize(users.id) ;;
-}
-
-// ❌ Bad - trying to access many side directly
+// ❌ Bad — direct access to many side
 dimension last_order_amount {
   model: users
-  definition: @aql orders.amount ;;  // Error: cannot access many side
+  definition: @aql orders.amount ;;
 }
 ```
 
-**Use dimensionalize() only once at the top level**
+**`dimensionalize()` must appear once, at the top level**
 
-The `dimensionalize()` function should only be used once per dimension and at the top level of the expression. Nesting it within other expressions or mixing different grains can lead to unexpected behavior.
+Nesting `dimensionalize()` inside other expressions or applying it more than once produces undefined behavior.
 
 ```aml
-// ✅ Good - single dimensionalize at top level
+// ✅ Good
 dimension customer_lifetime_value {
   model: users
   definition: @aql sum(orders.amount) | dimensionalize(users.id) ;;
 }
 
-// ❌ Bad - nested dimensionalize
+// ❌ Bad — nested dimensionalize
 dimension complex_calc {
   model: users
-  definition: @aql 
-    sum(orders.amount) | dimensionalize(users.id) + 
-    count(reviews.id) | dimensionalize(users.id)
+  definition: @aql
+    sum(orders.amount) | dimensionalize(users.id) +
+    count(reviews.id)  | dimensionalize(users.id)
   ;;
 }
 
-// ❌ Bad - dimensionalize not at top level
+// ❌ Bad — dimensionalize not at top level
 dimension avg_order_by_category {
   model: categories
-  definition: @aql 
+  definition: @aql
     avg(sum(orders.amount) | dimensionalize(users.id))
   ;;
 }
 ```
 
-**Window functions in dimensions operate on full table**
+## Metric expression rules
 
-Window functions in dimensions always run on the complete underlying table before any filters are applied. This is important for performance considerations and understanding your results.
+**Cross-model aggregations must specify a source table**
 
-```aml
-// Understanding the scope
-dimension revenue_rank {
-  model: orders
-  definition: @aql rank(order: orders.amount | desc()) ;;
-  // Note: This ranks ALL orders by amount, not just filtered ones
-  // If you filter to show only 2024 orders, you might see ranks like 145, 203, 567
-  // because the ranking was done across all orders in the table
-}
-
-dimension user_age_rank {
-  model: users
-  definition: @aql rank(order: users.age | desc()) ;;
-  // This ranks ALL users by age, even if you later filter to a specific country
-  // Filtered results might show non-consecutive ranks
-}
-```
-
-To limit window functions to specific filters, you have two approaches:
+When the expression combines fields from multiple models, AQL can't infer which table sets the aggregation grain. State it explicitly.
 
 ```aml
-// Approach 1: Use dimensionalize with metric and where
-dimension revenue_rank_2024 {
-  model: orders
-  definition: @aql 
-    rank(order: min(orders.amount) | where(orders.created_at >= @2024) | desc()) 
-    | dimensionalize(orders.id, orders.amount)
-  ;;
-  // This moves calculation to a context with unique orders.amount values
-}
-
-// Approach 2: Use case() to control ranking
-dimension revenue_rank_2024_only {
-  model: orders
-  definition: @aql 
-    case(
-      when: orders.created_at >= @2024,
-      then: rank(order: case(
-        when: orders.created_at >= @2024, 
-        then: orders.amount,
-        else: 999999999  // Push non-2024 orders to bottom
-      ) | desc()),
-      else: null
-    )
-  ;;
-  // Returns rank for 2024 orders only, null for others
-}
-```
-
-## Metric Expression Rules
-
-**Avoid using dimensions without aggregation**
-
-While technically possible to use dimensions without aggregation in metrics, this creates fragile metrics that require the dimension to be included in the end-user's explore to avoid errors. This can cause confusion for end users who typically expect metrics to aggregate data.
-
-```aml
-// ✅ Good
-metric total_revenue {
-  definition: @aql sum(orders.amount) ;;
-}
-
-// ❌ Bad - dimension without aggregation
-metric total_revenue {
-  definition: @aql orders.amount ;;
-}
-```
-
-**Only introduce grouping when absolutely necessary**
-
-Metrics should be flexible and adapt to any grouping chosen by end users in their explorations. Avoid hard-coding time periods or dimensions into metric names and definitions. Only use grouping within metrics for nested aggregations where the grouping is essential to the calculation itself.
-
-```aml
-// ❌ Bad - returns a table instead of a scalar value
-metric monthly_sales {
-  definition: @aql 
-    orders 
-    | group(orders.created_at | month())
-    | select(sum(orders.amount))
-  ;;  // This returns a table with monthly values, not a single number!
-}
-
-// ✅ Good - let users choose the time period
-metric sales {
-  definition: @aql sum(orders.amount) ;;
-}
-
-// ✅ Good - grouping is necessary for the calculation, returns a scalar
-metric avg_monthly_sales {
-  definition: @aql 
-    orders 
-    | group(orders.created_at | month())
-    | select(sum(orders.amount))
-    | avg()  // Returns single number: average of monthly totals
-  ;;
-}
-```
-
-**Source table must be specified for cross-model calculations**
-
-When combining fields from multiple models in a calculation, AQL cannot infer which table should be the base for aggregation. Explicitly specifying the source table ensures correct results.
-
-```aml
-// ✅ Good - explicit source table
+// ✅ Good — explicit source table
 metric revenue {
   definition: @aql sum(order_items, order_items.quantity * products.price) ;;
 }
 
-// ❌ Bad - ambiguous source
+// ❌ Bad — ambiguous source
 metric revenue {
   definition: @aql sum(order_items.quantity * products.price) ;;
 }
 ```
 
-**When using group(), always follow with select() or filter()**
+**`group()` must be followed by `select()` or `filter()`**
 
-While aggregate functions can follow `group()` directly, this triggers a warning ([WARN-300](/reference/error-reference#ERR-300)) and is less readable. Always use `select()` or `filter()` after `group()` to maintain clear, grouped table structures.
+Aggregate functions can technically follow `group()` directly, but it raises [WARN-300](/reference/error-reference#ERR-300) and obscures the intermediate table. Use `select()` or `filter()` to keep the grouped table explicit.
 
 ```aml
-// ✅ Good - using select() after group()
+// ✅ Good
 metric avg_items_per_order {
   definition: @aql
     orders
@@ -338,7 +189,7 @@ metric avg_items_per_order {
   ;;
 }
 
-// ⚠️ Works but triggers WARN-300
+// ⚠️ Triggers WARN-300
 metric avg_items_per_order {
   definition: @aql
     orders
@@ -346,30 +197,27 @@ metric avg_items_per_order {
     | avg(count(order_items.id))
   ;;
 }
-
-// ❌ Bad - trying to nest aggregations directly
-metric avg_items_per_order {
-  definition: @aql avg(count(order_items.id)) ;;
-}
 ```
 
-**Level of Detail functions must reference valid dimensions**
+**Fields referenced in LoD functions must exist and be in scope**
 
-The dimensions specified in `of_all()` must exist and be accessible in the current context.
+`of_all()`, `exclude()`, and `dimensionalize()` arguments must resolve to a real dimension reachable from the current model context.
 
 ```aml
 // ✅ Good
 metric percent_of_total {
-  definition: @aql
-    safe_divide(revenue * 100, revenue | of_all(products))
-  ;;
+  definition: @aql safe_divide(revenue * 100, revenue | of_all(products)) ;;
 }
 
-// ❌ Bad - referencing non-existent dimension
+// ❌ Bad — 'product' doesn't exist; the model is 'products'
 metric percent_of_total {
-  definition: @aql
-    safe_divide(revenue * 100, revenue | of_all(product))
-  ;;
+  definition: @aql safe_divide(revenue * 100, revenue | of_all(product)) ;;
 }
 ```
 
+## See also
+
+- [AQL Best Practices](/as-code/aql/best-practices) — advisory guidance and pitfalls
+- [Order of Operations](/as-code/aql/order-of-operations) — how AQL evaluates filters, metrics, and LoD
+- [Error Reference](/reference/error-reference) — full list of validation error codes
+- [Common Relationship Problems](/as-code/reference/common-relationships-problems) — debugging ambiguous paths and fan-out
