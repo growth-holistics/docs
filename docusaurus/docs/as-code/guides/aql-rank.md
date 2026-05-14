@@ -535,3 +535,52 @@ To compare the result created by the ranking metric and dimension, we will use t
 Now if we add **Category Name is “Audio Gadget”** filter, we can see that the **Ranking metric**’s values are re-calculated, while the **Product Ranking dimension**’s values are maintained. There are gaps between the values because products of other categories have been removed from the visualization.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/rank-05.png" width="1085" height="579" />
+
+
+## Example 4: Performance tiers with `ntile()`
+
+Sometimes you don't want exact ranks — you want to bucket items into tiers (top 25%, bottom quartile, etc.). [`ntile()`](/reference/ntile) splits an ordered set into N equal-sized buckets.
+
+The setup is the same as Example 1. We define a dimension on `products` that assigns each product to a quartile based on revenue:
+
+```aml
+Dataset e_commerce {
+  ...
+  metric revenue { ... }
+
+  dimension product_performance_tier {
+    model: products
+    label: 'Product Performance Tier'
+    type: 'text'
+    definition: @aql
+      case(
+        when: ntile(4, order: revenue | desc()) = 1, then: 'Top 25%',
+        when: ntile(4, order: revenue | desc()) = 2, then: '25-50%',
+        when: ntile(4, order: revenue | desc()) = 3, then: '50-75%',
+        else: 'Bottom 25%'
+      )
+      | dimensionalize(products.id)
+    ;;
+  }
+}
+```
+
+`ntile(4, order: revenue | desc())` ranks products by revenue and divides them into 4 buckets — bucket 1 contains the top 25%. We wrap it in `dimensionalize(products.id)` so the tier is fixed to each product and reusable as a regular dimension.
+
+Use it to analyze the distribution of products across tiers:
+
+```aml
+explore {
+  dimensions {
+    products.product_performance_tier
+  }
+
+  measures {
+    product_count: count(products.id),
+    total_revenue: revenue,
+    avg_revenue_per_product: revenue / count(products.id)
+  }
+}
+```
+
+Swap `4` for `10` to get deciles, or use `ntile(100, ...)` for percentiles.
