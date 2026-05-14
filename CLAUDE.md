@@ -24,6 +24,45 @@ This is the Holistics documentation repository built with Docusaurus 3.x. It con
 - **Page titles**: Use sentence case (e.g., "Embed events")
 - **Sidebar labels**: Use title case (e.g., "Embed Events")
 
+### Punctuation: Avoiding Em Dashes
+
+**Em dashes (—) are an AI writing tell. Avoid them.** Use structured alternatives based on context:
+
+**1. Section headers and code comments** → Always use colon (`:`)
+```markdown
+## filter(): narrow down a table
+// ✅ Good: explanation here
+```
+
+**2. Two independent clauses** → Use period (`.`)
+```markdown
+❌ Statement A — statement B.
+✅ Statement A. Statement B.
+```
+
+**3. Inline asides in body text** → Use double hyphen (`--`)
+```markdown
+✅ The metric adapts to context -- dimensions and filters give it shape
+```
+
+**4. Parenthetical explanations** → Use parentheses `()`
+```markdown
+✅ AQL (designed in the 1970s for querying tables) is not a fit
+```
+
+**5. Lists with terms** → Use colon (`:`)
+```markdown
+- **Term**: definition here
+```
+
+**Decision tree:**
+- Code comment, section header, or list? → `:`
+- Two complete sentences? → `.`
+- Long parenthetical? → `()`
+- Quick inline aside in body text? → `--`
+
+**Why this matters:** Em dashes are overused by AI writing tools and create a distinctive pattern that readers associate with generated content. Using varied, contextually appropriate punctuation makes docs feel more human-authored.
+
 ## Essential Commands
 
 ### Development
