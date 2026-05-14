@@ -266,4 +266,33 @@ import { example_3c } from './aql_period_over_period.js';
 <SampleCode 
   rawResult={example_3c} 
   title = "Count Orders Last Month vs Count Orders on Holiday Season 2022 per Day"
-/> 
+/>
+
+## Method 5: Compound annual growth rate (CAGR)
+
+For multi-year growth, a single year-over-year number can be misleading. CAGR smooths growth across N years into one figure, useful for "average annual growth across the period" headlines.
+
+Build it from two `relative_period()` metrics — current revenue and revenue N years ago — then apply the CAGR formula:
+
+```aml
+metric revenue_2_years_ago {
+  label: 'Revenue 2 Years Ago'
+  type: 'number'
+  definition: @aql
+    revenue
+    | relative_period(orders.created_at, interval(-2 years))
+  ;;
+}
+
+metric revenue_2y_cagr {
+  label: '2-Year CAGR'
+  type: 'number'
+  definition: @aql
+    (pow(revenue / revenue_2_years_ago, 1.0 / 2) - 1) * 100
+  ;;
+}
+```
+
+The formula is `(end / start)^(1/n) - 1`. For an N-year CAGR, replace the `2`s with N. Multiply by 100 to express as a percent.
+
+This composes with any dimension — drop `revenue_2y_cagr` alongside `merchants.name` to see each merchant's 2-year growth rate, or `categories.name` for category-level CAGR.
