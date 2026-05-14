@@ -2128,7 +2128,7 @@ redirects:
   - src: /as-code/reference/dimensionalize
     dst: /reference/dimensionalize
   - src: /as-code/reference/error-reference
-    dst: /reference/error-reference
+    dst: /reference/aql/error-reference
   - src: /as-code/reference/eval
     dst: /reference/eval
   - src: /as-code/reference/exact_period
@@ -2513,3 +2513,7 @@ redirects:
     dst: /reference/aml/types
   - src: /as-code/aml/relationship
     dst: /reference/aml/relationship
+
+  # 2026-05-14: AQL Error Reference folded into AQL Reference namespace
+  - src: /reference/error-reference
+    dst: /reference/aql/error-reference

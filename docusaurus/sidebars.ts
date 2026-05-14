@@ -1525,13 +1525,12 @@ const sidebars = {
           id: "as-code/aql/aql-cheatsheet/operators",
           label: "Operators Cheatsheet",
         },
+        {
+          type: "doc",
+          id: "as-code/reference/error-reference",
+          label: "Error Reference",
+        },
       ],
-    },
-    {
-      type: "category",
-      label: "Error Reference",
-      collapsible: false,
-      items: ["as-code/reference/error-reference"],
     },
   ],
 

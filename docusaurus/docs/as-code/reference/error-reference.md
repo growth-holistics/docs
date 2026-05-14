@@ -1,11 +1,11 @@
 ---
 title: AQL Error Reference
-slug: '/reference/error-reference'
+slug: '/reference/aql/error-reference'
 ---
 
 This is one of three documents aimed at helping answer common questions about AQL:
 1. [Troubleshooting](/as-code/reference/troubleshooting)
-2. [AQL Error Reference](/reference/error-reference) (this doc)
+2. [AQL Error Reference](/reference/aql/error-reference) (this doc)
 
 This page contains explanations for common errors from AQL to help you quickly debug and resolve issues.
 
@@ -121,10 +121,10 @@ Model orders {
    ```
 
 ## ERR-105: Model in aql field not found {#ERR-105}
-**Description:** Same as [ERR-103](/reference/error-reference#ERR-103) - the model referenced in an AQL field cannot be found.
+**Description:** Same as [ERR-103](/reference/aql/error-reference#ERR-103) - the model referenced in an AQL field cannot be found.
 
 ## ERR-106: Relationship path not found {#ERR-106}
-**Description:** Same as [ERR-101](/reference/error-reference#ERR-101) - the relationship path between models cannot be found.
+**Description:** Same as [ERR-101](/reference/aql/error-reference#ERR-101) - the relationship path between models cannot be found.
 
 ## ERR-200: Invalid function argument count {#ERR-200}
 **Description:** The function was called with an incorrect number of arguments.
@@ -137,10 +137,10 @@ Model orders {
 - Make sure you're providing all required arguments
 
 ## ERR-201: Invalid argument type {#ERR-201}
-**Description:** Same as [ERR-240](/reference/error-reference#ERR-240) - the type of argument provided to a function is not compatible with what the function expects.
+**Description:** Same as [ERR-240](/reference/aql/error-reference#ERR-240) - the type of argument provided to a function is not compatible with what the function expects.
 
 ## ERR-202: Unknown identifier {#ERR-202}
-**Description:** The model, field, or metric referenced in the query does not exist in the current scope. This can also be due to the same error as [ERR-102](/reference/error-reference#ERR-102).
+**Description:** The model, field, or metric referenced in the query does not exist in the current scope. This can also be due to the same error as [ERR-102](/reference/aql/error-reference#ERR-102).
 
 **Example:**
 ```aml

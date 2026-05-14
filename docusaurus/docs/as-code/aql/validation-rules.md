@@ -176,7 +176,7 @@ metric revenue {
 
 **`group()` must be followed by `select()` or `filter()`**
 
-Aggregate functions can technically follow `group()` directly, but it raises [WARN-300](/reference/error-reference#ERR-300) and obscures the intermediate table. Use `select()` or `filter()` to keep the grouped table explicit.
+Aggregate functions can technically follow `group()` directly, but it raises [WARN-300](/reference/aql/error-reference#ERR-300) and obscures the intermediate table. Use `select()` or `filter()` to keep the grouped table explicit.
 
 ```aml
 // ✅ Good
@@ -219,5 +219,5 @@ metric percent_of_total {
 
 - [AQL Best Practices](/as-code/aql/best-practices): advisory guidance and pitfalls
 - [Order of Operations](/as-code/aql/order-of-operations): how AQL evaluates filters, metrics, and LoD
-- [Error Reference](/reference/error-reference): full list of validation error codes
+- [Error Reference](/reference/aql/error-reference): full list of validation error codes
 - [Common Relationship Problems](/as-code/reference/common-relationships-problems): debugging ambiguous paths and fan-out
