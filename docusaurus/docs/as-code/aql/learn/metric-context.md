@@ -1,13 +1,13 @@
 ---
 title: "Metric context"
-description: "A metric doesn't carry a fixed value — it gets evaluated against the dimensions and filters around it. That surrounding state is the metric's context."
+description: "A metric doesn't carry a fixed value -- it gets evaluated against the dimensions and filters around it. That surrounding state is the metric's context."
 slug: /as-code/aql/learn/metric-context
 sidebar_label: "Metric Context"
 ---
 
 A metric on its own is just an aggregation formula. The actual number depends on the **context** it runs in: which dimensions group the data, what filters apply, what time window is in play.
 
-This is why one metric can power many reports — and why it's worth understanding what's in that context and how to bend it.
+This is why one metric can power many reports. and why it's worth understanding what's in that context and how to bend it.
 
 :::tip Try it interactively
 Practice in the AQL Playground: [Metric vs Explore (1)](https://play.amql.org/learn/metric-vs-explore) · [Metric vs Explore (2)](https://play.amql.org/learn/metric-vs-explore-2).
@@ -36,7 +36,7 @@ explore { dimensions { orders.created_at | month() } measures { revenue } }
 explore { measures { revenue } filters { orders.created_at matches @2024 } }
 ```
 
-Same definition. The context — dimensions and filters — gives it a different shape each time.
+Same definition. The context. dimensions and filters -- gives it a different shape each time.
 
 ## What's in the context
 
@@ -83,7 +83,7 @@ count(orders.id) | running_total(run: orders.created_at | month())
 
 ## Why this matters
 
-Most "advanced" AQL is about *modifying context*. Period-over-period comparisons, percent-of-total, cohort retention — they're all "evaluate this metric in a slightly different context than the surrounding report is using". Once you've internalized that, the rest of the language clicks.
+Most "advanced" AQL is about *modifying context*. Period-over-period comparisons, percent-of-total, cohort retention. they're all "evaluate this metric in a slightly different context than the surrounding report is using". Once you've internalized that, the rest of the language clicks.
 
 ## Next
 

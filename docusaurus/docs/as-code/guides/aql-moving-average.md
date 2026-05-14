@@ -1,9 +1,9 @@
 ---
 title: "Moving Average"
-description: "Smooth a time series with a 3-month moving average — using trailing_period() for calendar-based windows or window_avg() for row-based windows."
+description: "Smooth a time series with a 3-month moving average -- using trailing_period() for calendar-based windows or window_avg() for row-based windows."
 ---
 
-Moving averages smooth out fluctuations in a time series so the underlying trend is easier to see. This page builds a 3-month moving average of monthly revenue two ways — with `trailing_period()` and with `window_avg()` — and explains when to pick which.
+Moving averages smooth out fluctuations in a time series so the underlying trend is easier to see. This page builds a 3-month moving average of monthly revenue two ways. with `trailing_period()` and with `window_avg()` — and explains when to pick which.
 
 Uses the [shared e-commerce schema](/as-code/amql/metrics-by-example#shared-e-commerce-schema): `orders`, `order_items`, `products`.
 
@@ -12,9 +12,9 @@ Uses the [shared e-commerce schema](/as-code/amql/metrics-by-example#shared-e-co
 | | `trailing_period()` | `window_avg()` |
 |---|---|---|
 | **Operates on** | Calendar time | Table rows |
-| **Handles gaps in data** | Yes — uses the calendar, not the rows | No — uses adjacent rows regardless of dates |
-| **Mixed time grains** (e.g. metric defined on day, viz on month) | Yes | No — viz grain must match |
-| **Affected by visual filters** | No — computed before filters | Yes — only sees visible rows |
+| **Handles gaps in data** | Yes. uses the calendar, not the rows | No -- uses adjacent rows regardless of dates |
+| **Mixed time grains** (e.g. metric defined on day, viz on month) | Yes | No. viz grain must match |
+| **Affected by visual filters** | No -- computed before filters | Yes -- only sees visible rows |
 
 For example, with gaps in the data:
 
@@ -98,7 +98,7 @@ metric moving_avg_revenue_3m_wa {
 
 ## Visualize
 
-Plot revenue and the moving average together — the smoothed line makes the trend much easier to read:
+Plot revenue and the moving average together -- the smoothed line makes the trend much easier to read:
 
 <img alt="Line chart comparing monthly revenue and 3-month moving average" src="https://cdn.holistics.io/docs/moving-average-03.png" width="2566" height="1176" />
 

@@ -4,7 +4,7 @@ description: "When filters fire, when metrics evaluate, and why an of_all() can 
 ---
 
 :::tip Short version
-Filters on **dimensions** are applied *before* aggregation. Filters on **metrics** are applied *after*. When a metric uses [`of_all()`](/reference/of_all) to exclude a dimension, filters on that excluded dimension are ignored too — that's the gotcha this page exists for.
+Filters on **dimensions** are applied *before* aggregation. Filters on **metrics** are applied *after*. When a metric uses [`of_all()`](/reference/of_all) to exclude a dimension, filters on that excluded dimension are ignored too. that's the gotcha this page exists for.
 :::
 
 ## The pipeline
@@ -94,13 +94,13 @@ GROUP BY 1, 2;
 
 Both solutions move the merchant filter out of step 5 (where it's dropped) and into step 7 (where it always runs).
 
-### Solution 1 — filter via a metric
+### Solution 1. filter via a metric
 
 Create a metric that returns the merchant name, then filter on *that* metric instead of the dimension.
 
 ![Filter on a merchant-name metric](https://cdn.holistics.io/product/aql-order-of-operations-total-orders-of-all-with-metric-filters-20241101-369.png)
 
-Because the filter is now on a metric, it lands in step 7 — applied to the final result after both branches have computed.
+Because the filter is now on a metric, it lands in step 7. applied to the final result after both branches have computed.
 
 <details>
 <summary>Generated SQL (abridged)</summary>
@@ -123,7 +123,7 @@ WHERE merchant_name_metric = 'Abernathy Group';
 
 </details>
 
-### Solution 2 — bake the condition into the metric
+### Solution 2. bake the condition into the metric
 
 If you don't want a separate filter metric, wrap the calculation in `case()`:
 
@@ -135,7 +135,7 @@ case(
 )
 ```
 
-Now the metric returns null for every merchant *except* Abernathy. Then filter "is not null" on the metric — again, that filter runs in step 7.
+Now the metric returns null for every merchant *except* Abernathy. Then filter "is not null" on the metric. again, that filter runs in step 7.
 
 ![Case-when version](https://cdn.holistics.io/product/aql-order-of-operations-total-orders-case-when-20241101-371.png)
 
@@ -165,7 +165,7 @@ WHERE total_users_per_cate IS NOT NULL;
 
 ## Window functions in dimensions evaluate before filters
 
-Window functions in dimensions — `rank()`, `ntile()`, `previous()`, etc. — always run on the full underlying table at step 3, *before* any filter is applied at step 5. So a `rank` dimension defined on `orders` ranks across all orders, not just the ones visible in your report.
+Window functions in dimensions (`rank()`, `ntile()`, `previous()`, etc.) always run on the full underlying table at step 3, *before* any filter is applied at step 5. So a `rank` dimension defined on `orders` ranks across all orders, not just the ones visible in your report.
 
 ```aml
 dimension revenue_rank {
@@ -213,13 +213,13 @@ For broader LoD patterns (per-customer aggregates, percent of total), see [Level
 No. Dimension filters run before aggregation (step 5); metric filters run after (step 7). Same panel, different stages.
 
 **Can I filter data *before* any dimension is computed?**
-Yes — use a [Query Model](/docs/query-models) with [Query Params](/docs/query-parameters). Those run at step 2, before anything else.
+Yes. use a [Query Model](/docs/query-models) with [Query Params](/docs/query-parameters). Those run at step 2, before anything else.
 
 **Why does my rank dimension show non-consecutive numbers after I filter?**
 Because window functions in dimensions evaluate at step 3, before filters at step 5. See [Window functions in dimensions](#window-functions-in-dimensions-evaluate-before-filters) above.
 
 **How does this interact with PreAggregates?**
-PreAggregates compute a materialized version of metrics ahead of time. They sit conceptually between step 6 and step 7 — the aggregated rows are pre-baked, then filters in step 7 still apply against the result.
+PreAggregates compute a materialized version of metrics ahead of time. They sit conceptually between step 6 and step 7. the aggregated rows are pre-baked, then filters in step 7 still apply against the result.
 
 ## See also
 

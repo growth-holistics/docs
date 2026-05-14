@@ -5,7 +5,7 @@ description: 'Worked examples of Level of Detail in AQL: nested aggregation, dim
 
 For the concept, vocabulary, and decision table, see **[Learn AQL → Level of Detail](/as-code/aql/learn/level-of-detail)**. This page walks through four real-world patterns end to end.
 
-The simplest LoD case — percent of total with `of_all()` — has its own dedicated page: **[Percent of Total](/as-code/guides/aql-percent-of-total)**. The patterns below cover the trickier shapes.
+The simplest LoD case. percent of total with `of_all()` — has its own dedicated page: **[Percent of Total](/as-code/guides/aql-percent-of-total)**. The patterns below cover the trickier shapes.
 
 ## Nested aggregation vs `dimensionalize()`
 
@@ -16,7 +16,7 @@ These two come up most often, and on the surface they can produce similar result
 
 A concrete difference: with a filter like `orders.created_at matches 'last month'`, "Max of (AOV measure)" computes AOV from only last month's orders, while "Max of (AOV dimension via `dimensionalize`)" computes AOV across all-time orders for users who placed an order last month.
 
-## Use case 1: higher LoD — nested aggregation
+## Use case 1: higher LoD. nested aggregation
 
 **Question:** "What is the maximum AOV (average order value) of a customer in each country?"
 
@@ -50,7 +50,7 @@ Dataset ecommerce {
 
 When the report groups by country, AQL first computes AOV per user, then takes the max within each country group.
 
-## Use case 2: fixed LoD — `dimensionalize()`
+## Use case 2: fixed LoD. `dimensionalize()`
 
 **Question:** "Show countries colored by the highest customer AOV available there."
 
@@ -79,13 +79,13 @@ Dataset ecommerce {
 }
 ```
 
-Same shape as use case 1, but the AOV is locked to the user grain — see the [comparison note above](#nested-aggregation-vs-dimensionalize) for when this matters.
+Same shape as use case 1, but the AOV is locked to the user grain. see the [comparison note above](#nested-aggregation-vs-dimensionalize) for when this matters.
 
-## Use case 3: customer segmentation flag — `dimensionalize()` for filtering
+## Use case 3: customer segmentation flag. `dimensionalize()` for filtering
 
 **Question:** "Identify VIP customers (lifetime revenue > $10k and 5+ orders), then break down orders by VIP vs. non-VIP."
 
-This is `dimensionalize()` applied to a *boolean expression* — the aggregation collapses to a per-customer flag that other reports can filter and group by.
+This is `dimensionalize()` applied to a *boolean expression*. the aggregation collapses to a per-customer flag that other reports can filter and group by.
 
 ```aml
 dimension is_vip_customer {
@@ -99,11 +99,11 @@ dimension is_vip_customer {
 }
 ```
 
-Now any report can filter on `users.is_vip_customer is true` or group by it. The flag is fixed to the user grain regardless of what the surrounding report does — that's the point of `dimensionalize()`.
+Now any report can filter on `users.is_vip_customer is true` or group by it. The flag is fixed to the user grain regardless of what the surrounding report does. that's the point of `dimensionalize()`.
 
 Same shape as use case 2, but the output is a category, not a number.
 
-## Use case 4: per-level percentages — `is_at_level()`
+## Use case 4: per-level percentages. `is_at_level()`
 
 **Question:** In a pivot with `Continent → Country → City`, compute percent-of-parent at every level.
 
