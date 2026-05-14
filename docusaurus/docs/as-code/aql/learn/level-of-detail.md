@@ -7,13 +7,19 @@ sidebar_label: "Level of Detail"
 
 By default, a metric is calculated at whatever grain the surrounding report is using. Group by country → it aggregates per country. Group by month → it aggregates per month.
 
-**Level of detail (LoD)** is when you want a metric to ignore that and aggregate at a different grain. Three classic cases:
+**Level of detail (LoD)** is when you want a metric to aggregate at a *different* grain than the surrounding report uses. Three terms worth pinning down:
 
-1. **Percent of total** — denominator is "across everything", regardless of the current grouping.
-2. **Customer-level metric used elsewhere** — average order value *per customer*, then plotted by country.
-3. **Fixed-grain dimension** — a customer's lifetime revenue, used as a filter or category.
+- **Data LoD** — the grain of the rows you have. `order_items` is high (one row per item); `monthly_sales` is low.
+- **Visualization LoD** — the dimensions in the report.
+- **Calculation LoD** — the dimensions the metric actually uses. Usually equal to Visualization LoD; LoD functions are how you make them differ.
 
-AQL has three functions for these. They're all "context modifiers" in the sense of [metric context](/as-code/aql/learn/metric-context).
+Three classic cases where Calc LoD ≠ Viz LoD:
+
+1. **Percent of total** — denominator is "across everything", regardless of the current grouping (Calc LoD *lower* than Viz LoD).
+2. **Max of per-customer metric by country** — AOV per customer first, then max within country (Calc LoD *higher* than Viz LoD).
+3. **Fixed-grain dimension** — a customer's lifetime revenue, used as a filter or category (Calc LoD *fixed*, independent of Viz LoD).
+
+AQL has functions for each. They're all "context modifiers" in the sense of [metric context](/as-code/aql/learn/metric-context).
 
 :::tip Try it interactively
 Practice in the AQL Playground: [Level of Detail](https://play.amql.org/learn/level-of-detail) · [Function: of_all](https://play.amql.org/learn/function-of_all) · [Function: dimensionalize](https://play.amql.org/learn/function-dimensionalize).
@@ -57,14 +63,17 @@ Now `users.is_vip_customer` works like any other dimension — filter on it, gro
 
 ## Choosing between them
 
-| You want… | Reach for |
-|---|---|
-| Percent of total in a report | `of_all()` |
-| Force a metric to a single grain regardless of report | `exclude()` |
-| Turn an aggregation into a reusable dimension | `dimensionalize()` |
-| Aggregate already-aggregated data | [Nested aggregation](/as-code/aql/learn/nested-aggregation) (next page) |
+Pick by how Calculation LoD relates to Visualization LoD:
 
-For the deep treatment with diagrams and edge cases, see [Level of Detail (full)](/as-code/amql/level-of-detail).
+| Calc LoD vs Viz LoD | Reach for |
+|---|---|
+| **Lower** (denominator across everything) | `of_all()` |
+| **Higher** (aggregate of an aggregate) | [Nested aggregation](/as-code/aql/learn/nested-aggregation) with `group()` + `select()` |
+| **Fixed** (a reusable dimension at a set grain) | `dimensionalize()` |
+| **Single grain regardless of report** | `exclude()` |
+| **Switches by which dimension is active in a pivot** | [`is_at_level()`](/reference/miscellaneous-functions#is_at_level) — see [Cookbook use case 5](/as-code/amql/level-of-detail#use-case-5-per-level-percentages--is_at_level) |
+
+For worked end-to-end examples, see [Level of Detail Patterns](/as-code/amql/level-of-detail) in the cookbook.
 
 ## Next
 
