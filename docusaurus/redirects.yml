@@ -2262,3 +2262,16 @@ redirects:
   - src: /as-code/aql/aql-in-action
     dst: /as-code/aql/in-action
 
+  # 2026-05-14: AQL concept pages superseded by the numbered Learn arc
+  # under /as-code/aql/learn/. Old verbose tutorial pages deleted.
+  - src: /as-code/amql/aql-concepts
+    dst: /as-code/aql/learn
+  - src: /as-code/amql/aql-concepts-row
+    dst: /as-code/aql/learn/tables-and-rows
+  - src: /as-code/amql/aql-concepts-grouping
+    dst: /as-code/aql/learn/grouping
+  - src: /as-code/amql/cross-model-reference
+    dst: /as-code/aql/learn/cross-model
+  - src: /as-code/amql/aql-concepts-context
+    dst: /as-code/aql/learn/metric-context
+

@@ -3,7 +3,7 @@ title: 'Metric Functions Overview'
 slug: '/reference/metric-function'
 ---
 
-Metric functions transform an input metric expression into another metric expression, usually through modifying the [context](/as-code/amql/aql-concepts-context) of that input expression. These functions are broken down into these categories:
+Metric functions transform an input metric expression into another metric expression, usually through modifying the [context](/as-code/aql/learn/metric-context) of that input expression. These functions are broken down into these categories:
 * [Condition Functions](/reference/metric-function#condition-functions)
 * [Relationship Functions](/reference/metric-function#relationship-functions)
 * [LOD Functions](/reference/metric-function#lod-functions)

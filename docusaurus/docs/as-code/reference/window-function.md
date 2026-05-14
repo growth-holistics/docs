@@ -15,7 +15,7 @@ AQL Window Functions provide ways to do secondary calculations like navigating (
 ## Overview
 
 ### Definition
-Window functions are a class of functions that allow you to perform calculations across a set of table rows related to the [current row](/as-code/amql/aql-concepts-row) without changing the number of rows returned by the query, as opposed to [aggregate functions](/reference/aggregator-functions), which reduce the number of rows returned by the query.
+Window functions are a class of functions that allow you to perform calculations across a set of table rows related to the [current row](/as-code/aql/learn/tables-and-rows) without changing the number of rows returned by the query, as opposed to [aggregate functions](/reference/aggregator-functions), which reduce the number of rows returned by the query.
 
 <VideoPlayer width="1334" height= "800" src="https://cdn.holistics.io/docs/as-code/window_function_overview/window_function_overview.mp4" />
 

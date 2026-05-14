@@ -4,7 +4,7 @@ title: "Create Cumulative Metrics"
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 
-- [Cross-Model Reference](/as-code/amql/cross-model-reference)
+- [Cross-Model Reference](/as-code/aql/learn/cross-model)
 - [running_total](/reference/running_total)
 
 :::

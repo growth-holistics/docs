@@ -7,13 +7,13 @@ description: Introducing concepts about Dimensions and Metrics in a Dataset.
 This documentation assumes you are familiar with the following concepts:
 - [Dimension in Dataset](/docs/dimensions-in-datasets)
 - [Metrics introduction](/docs/what-is-a-metric)
-- [Cross-model Reference](/as-code/amql/cross-model-reference)
+- [Cross-model Reference](/as-code/aql/learn/cross-model)
 :::
 
 
 ## Introduction
 
-To enable [cross-model calculations](/as-code/amql/cross-model-reference) and have a logical structure for the analytics codebase, we can also create **Dimensions** and **Metrics** within a Dataset:
+To enable [cross-model calculations](/as-code/aql/learn/cross-model) and have a logical structure for the analytics codebase, we can also create **Dimensions** and **Metrics** within a Dataset:
 
 - **Dataset Dimension** is analogous to Model Dimension
 - **Dataset Metric** is analogous to Model Measure. However, Dataset Metric has more functionalities than Model Measure.

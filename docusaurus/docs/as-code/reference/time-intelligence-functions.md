@@ -1,6 +1,7 @@
 ---
 title: "Time Intelligence Functions"
 description: "All time intelligence functions available in AQL."
+slug: '/reference/time-intelligence-functions'
 ---
 
 ---
@@ -275,7 +276,6 @@ Datetime
 from_unixtime(1528795609)
 ```
 
-slug: '/reference/time-intelligence-functions'
 ---
 
 ### last_day

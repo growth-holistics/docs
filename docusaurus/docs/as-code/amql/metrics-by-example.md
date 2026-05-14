@@ -33,7 +33,7 @@ sum(products.price) / count(products.id)
 products | sum(products.price * products.discount)
 ```
 
-### Metrics that involve [multiple models](/as-code/amql/cross-model-reference)
+### Metrics that involve [multiple models](/as-code/aql/learn/cross-model)
 
 ```js title="Gross Merchandise Value (GMV)"
 order_items | select(order_items.quantity * products.price) | sum()

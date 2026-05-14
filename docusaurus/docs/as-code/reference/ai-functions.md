@@ -1,6 +1,7 @@
 ---
 title: "AI Functions"
 description: "All AI functions available in AQL for natural language processing and machine learning tasks."
+slug: '/reference/ai-functions'
 ---
 
 :::warning Platform Availability
@@ -81,7 +82,6 @@ Classifies the input text into one of the provided categories using AI. The func
 
 Text
 
-slug: '/reference/ai-functions'
 ---
 
 ### ai_summarize

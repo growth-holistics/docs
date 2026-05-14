@@ -12,7 +12,7 @@ The `keep_grains()` function is used when you want your metric to **only be eval
 :::tip Knowledge Checkpoint
 This documentation assumes you are familiar with the following concepts:
 - [Expressions](/reference/expression)
-- [Context](/as-code/amql/aql-concepts-context)
+- [Context](/as-code/aql/learn/metric-context)
 :::
 
 ## Syntax

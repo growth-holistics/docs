@@ -8,14 +8,14 @@ import SampleCode from '@site/src/components/SampleCode';
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 
-- [Cross-Model Reference](/as-code/amql/cross-model-reference)
+- [Cross-Model Reference](/as-code/aql/learn/cross-model)
 
 :::
 
 ## Overview
 In most analytic setups, data are organized across multiple [models](/as-code/aml/model). Thus, it is often necessary to perform calculations that involve data from multiple models. For example, in an e-commerce dataset, you may want to make calculations that involves data from orders, users, and products models. In AQL, this is called **cross-model calculation**.
 
-In this guide, you will learn how to perform cross-model calculation in AQL. If you want to learn more about the concepts behind cross-model calculation, please refer to its [reference](/as-code/amql/cross-model-reference) page.
+In this guide, you will learn how to perform cross-model calculation in AQL. If you want to learn more about the concepts behind cross-model calculation, please refer to its [reference](/as-code/aql/learn/cross-model) page.
 
 ## Prerequisites
 This guide assumes that you have a basic understanding of the following concepts:
@@ -127,4 +127,4 @@ Model order_items {
 
 
 ## Conclusion
-In this guide, you have learned how to make cross-model calculation in AQL. If you want to learn more about the concepts behind cross-model calculation, please refer to its [reference](/as-code/amql/cross-model-reference) page.
+In this guide, you have learned how to make cross-model calculation in AQL. If you want to learn more about the concepts behind cross-model calculation, please refer to its [reference](/as-code/aql/learn/cross-model) page.

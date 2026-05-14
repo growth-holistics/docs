@@ -47,7 +47,7 @@ This is one of the core features of AQL, that requires more reading to grasp. Bu
 ### Context
 Context encapsulates the necessary information to evaluate an expression, like the dimensions, relationships, and the filter condition that should be applied to the calculation…
 
-For a more detailed explanation, please check out the [Context](/as-code/amql/aql-concepts-context) page.    
+For a more detailed explanation, please check out the [Context](/as-code/aql/learn/metric-context) page.    
 
 ### Types
 Type can be understood as the “blueprint”, or the “category” of an object in AQL. Depending on its type, an object can have certain properties.

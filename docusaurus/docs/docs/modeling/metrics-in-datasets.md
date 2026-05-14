@@ -101,7 +101,7 @@ A basic AQL Metric in Holistics **is required to have** the following components
 - The **[aggregation function](/reference/aggregator-functions)** e.g. `sum`, `count`, `min`, `max`, etc.
 
 And optionally:
-- The **[meric context](/as-code/amql/aql-concepts-context)** that provides more advanced functionality for metrics e.g. filtering, level of details, window functions etc.
+- The **[meric context](/as-code/aql/learn/metric-context)** that provides more advanced functionality for metrics e.g. filtering, level of details, window functions etc.
 
 These four components are combined into a **[metric expression](/reference/metric-expression)**. All of the following syntax are equivalent:
 ```aml
@@ -177,7 +177,7 @@ There are two specific requirements to make cross-model aggregation works correc
   you will encounter a [**fan-out error**](/docs/joins/troubleshooting-fanout).
 :::
 
-This is a very simple example of cross-model calculation. For more details about this feature, please check out the dedicated [Cross-model Calculation](/as-code/amql/cross-model-reference) doc.
+This is a very simple example of cross-model calculation. For more details about this feature, please check out the dedicated [Cross-model Calculation](/as-code/aql/learn/cross-model) doc.
 
 ### 3. Multiple aggregations in one Metric
 
@@ -240,4 +240,4 @@ Metrics in Holistics is a powerful tool that allows complex calculations. Here a
 - [Cumulative Metrics](/as-code/guides/aql-cumulative-metrics)
 - [Moving Average](/as-code/guides/aql-moving-average)
 - [Nested Aggregation](/as-code/guides/aql-nested-aggregation)
-- [Cross-model Calculation](/as-code/amql/cross-model-reference)
+- [Cross-model Calculation](/as-code/aql/learn/cross-model)

@@ -4,8 +4,8 @@ title: "Create Nested Aggregation"
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 
-- [Cross-Model Reference](/as-code/amql/cross-model-reference)
-- [Grouping and Aggregation](/as-code/amql/aql-concepts-grouping)
+- [Cross-Model Reference](/as-code/aql/learn/cross-model)
+- [Grouping and Aggregation](/as-code/aql/learn/grouping)
 - [Data Modeling with AQL](/as-code/amql/aql-basic-modeling)
 :::
 
@@ -341,7 +341,7 @@ metric max_user_aov {
   }
 ```
 
-For more details on how cross-model calculations works, please refer to [Cross-Model Calculation](/as-code/amql/cross-model-reference).
+For more details on how cross-model calculations works, please refer to [Cross-Model Calculation](/as-code/aql/learn/cross-model).
 
 #### 3. Use the second aggregation with a higher grain
 

@@ -3,6 +3,7 @@ title: 'window_avg'
 description: >
   AQL Window Function: A window aggregation function that returns the average of
   rows in a range relative to the current row.
+slug: '/reference/window_avg'
 ---
 
 :::tip Knowledge Checkpoint
@@ -66,7 +67,6 @@ import { example1 } from './window_avg.js'
 
 The most common use case for `window_avg` is to calculate the average of a column. In this example, we calculate the average of the count of users.
 
-slug: '/reference/window_avg'
 ---
 
 import { example2 } from './window_avg.js'

@@ -165,7 +165,7 @@ measure country_orders_pct {
 }
 ```
 
-In the next document, [Create Metrics in Datasets](/docs/metrics-in-datasets), we will show you how to define metrics in datasets, which allows for more powerful [cross-model calculation](/as-code/amql/cross-model-reference).
+In the next document, [Create Metrics in Datasets](/docs/metrics-in-datasets), we will show you how to define metrics in datasets, which allows for more powerful [cross-model calculation](/as-code/aql/learn/cross-model).
 
 ## Conclusion
 In conclusion, metric in AQL is **a query that can contains complex logic with aggregation, join, group by and more, while still being dynamic and reusable across different contexts**. It’s a powerful concept that allows you to define and manipulate metrics with ease, and this is one of the core objective of AQL.

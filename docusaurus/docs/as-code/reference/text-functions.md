@@ -1,6 +1,7 @@
 ---
 title: "Text Functions"
 description: "This page provides a comprehensive list of text manipulation functions for string operations."
+slug: '/reference/text-functions'
 ---
 
 ### concat
@@ -512,7 +513,6 @@ replace('Hello World', 'World', 'Universe')  // Returns 'Hello Universe'
 replace('Hello World', 'o', '0')  // Returns 'Hell0 W0rld'
 ```
 
-slug: '/reference/text-functions'
 ---
 
 ### split_part

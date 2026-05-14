@@ -13,7 +13,7 @@ description: "This step-by-step tutorial helps you understand and apply AQL for 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 
-- [Cross-Model Reference](/as-code/amql/cross-model-reference)
+- [Cross-Model Reference](/as-code/aql/learn/cross-model)
 - [Dimensionalize](/reference/dimensionalize)
 
 :::

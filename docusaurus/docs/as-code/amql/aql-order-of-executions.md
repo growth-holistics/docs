@@ -1,325 +1,172 @@
 ---
-title: 'Order of Operations'
-description: "This page explains the order of operations in Holistics "
+title: 'Order of Operations — Deep Dive'
+description: "When filters fire, when metrics evaluate, and why an of_all() can make a dimension filter look ignored."
 ---
 
-Sometimes you expect operations to be carried in a particular order, but the **Order Of Operations** dictates a different order which may produce unexpected results. We use operations to refer to actions such as applying filters, calculating dimension/metrics that are performed by Holistics as you explore data or build reports.
-
-This article presents the concept of **Order Of Operations**, walks you through a particular scenario where it may lead to unexpected results, and how you can get the correct results.
+:::tip Short version
+Filters on **dimensions** are applied *before* aggregation. Filters on **metrics** are applied *after*. When a metric uses [`of_all()`](/reference/of_all) to exclude a dimension, filters on that excluded dimension are ignored too — that's the gotcha this page exists for.
+:::
 
 ## Order of Operations
 
-Here's a high-level overview of the **Order of Operations**. This sequence of operations is in action whenever you retrieve data or perform calculations.
+This sequence runs every time you retrieve data or perform a calculation:
 
-1. Create model [Common Table Expressions](https://www.atlassian.com/data/sql/using-common-table-expressions).
+1. Create model [CTEs](https://www.atlassian.com/data/sql/using-common-table-expressions).
 2. Apply [query params](/docs/query-parameters) (for [query models](/docs/query-models) only).
-3. Execute AQL dim (if AQL dim is used).
-4. Ignore excluded dimensions from filters.
+3. Execute AQL dim (if any).
+4. **Ignore excluded dimensions from filters** — filters on dimensions that a metric excludes via `of_all`/`exclude` are dropped.
 5. Apply filters to dimensions that are not excluded.
-6. Execute aggregation/metric logic.
-7. Apply any filters on measures/metrics (created via UI).
+6. Execute aggregation / metric logic.
+7. Apply any filters on measures/metrics.
 
-Let's walk through an example to demonstrate how this concept instantiates.
+Step 4 is the one most people get bitten by. The rest of this page is one worked example showing why.
 
-## Example: total orders per Category for a specific Merchant
+## Example: Total Orders per Category for a specific Merchant
 
-Let's say that you run an Ecommerce store with the following data setup:
+Setup: an ecommerce store with orders, order items, products, merchants, and categories.
 
-![https://cdn.holistics.io/product/aql-order-of-operations-data-setup-20241101-365.png](https://cdn.holistics.io/product/aql-order-of-operations-data-setup-20241101-365.png)
+![Data setup](https://cdn.holistics.io/product/aql-order-of-operations-data-setup-20241101-365.png)
 
-You want to calculate a Total Orders metric that's grouped by Category and Merchant. You also want to compare it against the Total Orders for each Category across all Merchants.
-- Total Orders is a simple `count()`.
-- Total Orders for a given Category independently of any Merchants: use the `of_all` [LOD function](/reference/of_all) to ignore the Merchant dimension when performing `count()`.
+You want two metrics side by side:
 
-```tsx
+- **Total Orders** — `count(orders.id)`
+- **Total Orders per Category** — `count(orders.id) | of_all(merchants.name)` — ignores the Merchant dimension so the per-category total stays constant across merchants.
+
+```aql
 // Total Orders
 count(orders.id)
 
-// Total Orders Per Category
-count(orders.id) | of_all(merchants.name) 
-// this ignores "Merchant name" dimension being used in the exploration
+// Total Orders Per Category (ignores Merchant)
+count(orders.id) | of_all(merchants.name)
 ```
 
-![https://cdn.holistics.io/product/aql-order-of-operations-total-orders-of-all-20241101-366.png](https://cdn.holistics.io/product/aql-order-of-operations-total-orders-of-all-20241101-366.png)
+![Two metrics, grouped by Category and Merchant](https://cdn.holistics.io/product/aql-order-of-operations-total-orders-of-all-20241101-366.png)
 
-The Total Orders metric is grouped automatically by Category Name and Merchant Name (the dimensions that we are using in this exploration). The Total Orders Per Category metric is grouped by Category Name, but ignoring Merchant Name as dictated by `of_all`.
+### The gotcha: filtering Merchant Name still shows empty merchants
 
-### Problem: Filters on Merchant name dimension still show empty Merchant data
+Filter the report to `merchants.name == 'Abernathy Group'`. You'd expect only Abernathy rows. Instead, you also see categories with **empty** merchant names:
 
-Let's say you want to see data only for a particular Merchant named `Abernathy Group`, and you apply a filter on the Merchant Name dimension to do so. You may expect Holistics to only display rows for that particular Merchant, but the result also shows categories with empty Merchant names.
+![Filter leaks: categories appear with no merchant](https://cdn.holistics.io/product/aql-order-of-operations-total-orders-of-all-with-dim-filters-20241101-367.png)
 
-![https://cdn.holistics.io/product/aql-order-of-operations-total-orders-of-all-with-dim-filters-20241101-367.png](https://cdn.holistics.io/product/aql-order-of-operations-total-orders-of-all-with-dim-filters-20241101-367.png)
+This is step 4 in action. `Total Orders per Category` excludes `merchants.name` (via `of_all`), so the filter on `merchants.name` is dropped *for that metric*. The metric computes across all merchants and then gets COALESCE'd onto category rows where Abernathy has no orders.
 
-What happened? Here, we see the **Order of Operations** concept in action. 
-
-
-1. Create model CTE.
-2. Apply query params (for query models only).
-3. Execute AQL dim (if AQL dim is used).
-4. **Ignore excluded dimensions from filters**: This step is ignoring the filter on the dimension Merchant Name, because the Total Order Per Category metric is excluding the Merchant Name dimension (using the `of_all` function).
-5. Apply filters to dimensions that are not excluded.
-6. Execute aggregation/metric logic.
-7.  Apply any filters on measures/metrics (created via UI).
-
-
-If an aggregation contains [LOD functions](/reference/of_all) that exclude certain dimensions (such as `of_all` being used on Merchant Name), then any filter on these dimensions will be ignored as well. 
-
-This explains why you still see categories displayed even though there is no Merchant named “Abernathy Group” that sells anything in these categories. 
-
-What does the generated query roughly look like? Step 4 explains why we still see categories for which no merchants named `Abernathy Group` is present.
+<details>
+<summary>Generated SQL (abridged)</summary>
 
 ```sql
--- Step 1: Get orders specifically for "Abernathy Group"
-WITH orders_for_abernathy AS (
-  SELECT orders.id AS order_id
-  FROM ecommerce.order_items
-  LEFT JOIN ecommerce.orders ON order_items.order_id = orders.id
-  LEFT JOIN ecommerce.products ON order_items.product_id = products.id
-  LEFT JOIN ecommerce.merchants ON products.merchant_id = merchants.id
-  WHERE merchants.name = 'Abernathy Group'
-  GROUP BY orders.id
-),
-
--- Step 2: Get order items and categories specifically for "Abernathy Group"
-abernathy_categories AS (
-  SELECT order_items.order_id,
-         categories.name AS category_name,
-         merchants.name AS merchant_name
-  FROM ecommerce.order_items
-  LEFT JOIN ecommerce.products ON order_items.product_id = products.id
-  LEFT JOIN ecommerce.categories ON products.category_id = categories.id
-  LEFT JOIN ecommerce.merchants ON products.merchant_id = merchants.id
-  // highlight-next-line
-  WHERE merchants.name = 'Abernathy Group'
-  GROUP BY order_items.order_id, categories.name, merchants.name
-),
-
--- Step 3: Count orders by Category specifically for "Abernathy Group"
-category_orders_abernathy AS (
-  SELECT abernathy_categories.category_name,
-         abernathy_categories.merchant_name,
+-- "Abernathy" branch: filter applied
+WITH category_orders_abernathy AS (
+  SELECT categories.name AS category_name,
+         merchants.name AS merchant_name,
          COUNT(orders.id) AS order_count
-  FROM ecommerce.orders
-  INNER JOIN orders_for_abernathy ON orders.id = orders_for_abernathy.order_id
-  LEFT JOIN abernathy_categories ON orders.id = abernathy_categories.order_id
-  GROUP BY abernathy_categories.category_name, abernathy_categories.merchant_name
+  FROM ecommerce.order_items
+  LEFT JOIN ecommerce.products    ON order_items.product_id = products.id
+  LEFT JOIN ecommerce.categories  ON products.category_id   = categories.id
+  LEFT JOIN ecommerce.merchants   ON products.merchant_id   = merchants.id
+  LEFT JOIN ecommerce.orders      ON order_items.order_id   = orders.id
+  WHERE merchants.name = 'Abernathy Group'
+  GROUP BY categories.name, merchants.name
 ),
 
-  // highlight-next-line
--- Step 4: Count all orders per Category, regardless of Merchant
+-- of_all branch: filter dropped because merchants.name is excluded
 all_category_orders AS (
   SELECT categories.name AS category_name,
          COUNT(orders.id) AS total_orders
   FROM ecommerce.order_items
-  LEFT JOIN ecommerce.products ON order_items.product_id = products.id
-  LEFT JOIN ecommerce.categories ON products.category_id = categories.id
-  LEFT JOIN ecommerce.orders ON order_items.order_id = orders.id
+  LEFT JOIN ecommerce.products   ON order_items.product_id = products.id
+  LEFT JOIN ecommerce.categories ON products.category_id   = categories.id
+  LEFT JOIN ecommerce.orders     ON order_items.order_id   = orders.id
   GROUP BY categories.name
 )
 
--- Final Step: Combine counts for "Abernathy Group" and all merchants
-SELECT COALESCE(category_orders_abernathy.category_name, all_category_orders.category_name) AS category_name,
-       category_orders_abernathy.merchant_name,
-       MAX(category_orders_abernathy.order_count) AS total_orders_abernathy,
-       MAX(all_category_orders.total_orders) AS total_orders_all_merchants
-FROM category_orders_abernathy
-FULL JOIN all_category_orders ON category_orders_abernathy.category_name = all_category_orders.category_name
-GROUP BY category_name, category_orders_abernathy.merchant_name
-LIMIT 10000;
-
+SELECT COALESCE(a.category_name, b.category_name) AS category_name,
+       a.merchant_name,
+       MAX(a.order_count)   AS total_orders_abernathy,
+       MAX(b.total_orders)  AS total_orders_all_merchants
+FROM category_orders_abernathy a
+FULL JOIN all_category_orders b USING (category_name)
+GROUP BY 1, 2;
 ```
 
-### Solution 1: Create a metric and apply filters on that metric
+</details>
 
-How to leverage the **Order of Operations** concept to achieve what we want? Instead of using a filter on dimensions, we can create a new metric that simply refers to the Merchant Name, and apply a filter on this metric instead.
+## Two ways to fix it
 
-![https://cdn.holistics.io/product/aql-order-of-operations-total-orders-of-all-with-metric-filters-20241101-369.png](https://cdn.holistics.io/product/aql-order-of-operations-total-orders-of-all-with-metric-filters-20241101-369.png)
+Both solutions move the merchant filter out of step 5 (where it's dropped) and into step 7 (where it always runs).
 
-This produces the correct result because the **Order of Operations** dictates that filters on measures or metrics get applied to the final result.
+### Solution 1 — filter via a metric
 
-1. Create model CTE.
-2. Apply query params (for query models only).
-3. Execute AQL dim (if AQL dim is used).
-4. Ignore excluded dimensions from filters.
-5. Apply filters to dimensions that are not excluded.
-6. Execute aggregation.
-7. **Apply any filters on measures/metrics (created via UI)**: This applies filters on the metric "Merchant Name Metric", which filters out rows at which the metric does not evaluate to "Abernathy Group".
+Create a metric that just returns the merchant name, then filter on *that* metric instead of the dimension.
 
+![Filter on a merchant-name metric](https://cdn.holistics.io/product/aql-order-of-operations-total-orders-of-all-with-metric-filters-20241101-369.png)
 
-Here’s roughly the generated SQL. Notice that the filter on the metric is added at the end of the query.
+Because the filter is now on a metric, it lands in step 7 — applied to the final result after both branches have computed.
+
+<details>
+<summary>Generated SQL (abridged)</summary>
 
 ```sql
--- Step 1: List order items with associated categories and merchants
-WITH all_order_items AS (
-  SELECT
-    order_items.order_id,
-    categories.name AS category_name,
-    merchants.name AS merchant_name
-  FROM
-    ecommerce.order_items
-    LEFT JOIN ecommerce.products ON order_items.product_id = products.id
-    LEFT JOIN ecommerce.categories ON products.category_id = categories.id
-    LEFT JOIN ecommerce.merchants ON products.merchant_id = merchants.id
-  GROUP BY order_items.order_id, categories.name, merchants.name
-),
-
--- Step 2: Count orders by Category and Merchant
-category_order_counts AS (
-  SELECT
-    all_order_items.category_name,
-    all_order_items.merchant_name,
-    COUNT(orders.id) AS order_count
-  FROM
-    ecommerce.orders
-    LEFT JOIN all_order_items ON orders.id = all_order_items.order_id
-  GROUP BY all_order_items.category_name, all_order_items.merchant_name
-),
-
--- Step 3: Count total orders by Category without Merchant filtering
-total_orders_by_category AS (
-  SELECT
-    categories.name AS category_name,
-    COUNT(orders.id) AS total_order_count
-  FROM
-    ecommerce.order_items
-    LEFT JOIN ecommerce.products ON order_items.product_id = products.id
-    LEFT JOIN ecommerce.categories ON products.category_id = categories.id
-    LEFT JOIN ecommerce.orders ON order_items.order_id = orders.id
-  GROUP BY categories.name
-),
-
--- Step 4: Combine "Abernathy Group" specific data with all merchants data
-combined_counts AS (
-  SELECT
-    COALESCE(category_order_counts.category_name, total_orders_by_category.category_name) AS category_name,
-    category_order_counts.merchant_name,
-    MAX(category_order_counts.order_count) AS total_orders,
-    MAX(total_orders_by_category.total_order_count) AS total_users_per_category,
-    category_order_counts.merchant_name AS merchant_name_metric
-  FROM
-    category_order_counts
-    FULL JOIN total_orders_by_category ON category_order_counts.category_name = total_orders_by_category.category_name
-  GROUP BY category_name, category_order_counts.merchant_name
+WITH combined_counts AS (
+  -- … both branches computed as before, no merchant filter pushed down …
+  SELECT category_name,
+         merchant_name,
+         total_orders,
+         total_users_per_category,
+         merchant_name AS merchant_name_metric
+  FROM /* joined CTEs */
 )
 
--- Final selection filtered for "Abernathy Group" in Merchant Name Metric
-SELECT
-  combined_counts.category_name,
-  combined_counts.merchant_name AS merchant_name,
-  combined_counts.total_orders,
-  combined_counts.total_users_per_category,
-  combined_counts.merchant_name_metric
-FROM
-  combined_counts
-WHERE
-  // highlight-next-line
-  combined_counts.merchant_name_metric = 'Abernathy Group'
-LIMIT 10000;
-
+SELECT *
+FROM combined_counts
+WHERE merchant_name_metric = 'Abernathy Group';
 ```
 
-### Solution 2: Incorporate filter into the metric
+</details>
 
-If you don't want to create a separate metric, then you can rewrite the Total Orders Per Category as followed:
+### Solution 2 — bake the condition into the metric
 
-```tsx
+If you don't want a separate filter metric, wrap the calculation in `case()`:
+
+```aql
 case(
-  when: merchants.name == 'Abernathy Group'
-  , then: count(orders.id) | of_all(merchants.name)
-  , else: null)
+  when: merchants.name == 'Abernathy Group',
+  then: count(orders.id) | of_all(merchants.name),
+  else: null
+)
 ```
 
-This AQL expression calculates total orders only for Merchant with the specified name. For Merchants with other names, it'll return null. Finally, you can apply a filter on this metric to specify that it must be not null.
+Now the metric returns null for every merchant *except* Abernathy. Then filter "is not null" on the metric — again, that filter runs in step 7.
 
-![https://cdn.holistics.io/product/aql-order-of-operations-total-orders-case-when-20241101-371.png](https://cdn.holistics.io/product/aql-order-of-operations-total-orders-case-when-20241101-371.png)
+![Case-when version](https://cdn.holistics.io/product/aql-order-of-operations-total-orders-case-when-20241101-371.png)
 
-Here’s the concept of **Order of Operations** in action again:
-
-1. Create model CTE.
-2. Apply query params (for query models only).
-3. Execute AQL dim (if AQL dim is used).
-4. Ignore excluded dimensions from filters.
-5. Apply filters to dimensions that are not excluded.
-6. **Execute aggregation/metric.** This step calculates the metric Total Orders Per Category, and returns a number only for merchants with name "Abernathy Group". Otherwise, it will return null. 
-7. **Apply any filters on measures/metrics (created via UI)**: This step filters out rows in which the metric is evaluated to null.
-
-Similarly, here's roughly the generated query. 
+<details>
+<summary>Generated SQL (abridged)</summary>
 
 ```sql
--- Step 1: List order items with associated categories and merchants
-WITH all_order_items AS (
-  SELECT
-    order_items.order_id,
-    categories.name AS category_name,
-    merchants.name AS merchant_name
-  FROM
-    ecommerce.order_items
-    LEFT JOIN ecommerce.products ON order_items.product_id = products.id
-    LEFT JOIN ecommerce.categories ON products.category_id = categories.id
-    LEFT JOIN ecommerce.merchants ON products.merchant_id = merchants.id
-  GROUP BY order_items.order_id, categories.name, merchants.name
-),
-
--- Step 2: Count orders by Category and Merchant
-category_order_counts AS (
-  SELECT
-    all_order_items.category_name,
-    all_order_items.merchant_name,
-    COUNT(orders.id) AS order_count
-  FROM
-    ecommerce.orders
-    LEFT JOIN all_order_items ON orders.id = all_order_items.order_id
-  GROUP BY all_order_items.category_name, all_order_items.merchant_name
-),
-
--- Step 3: Count total orders by Category without Merchant filtering
-total_orders_by_category AS (
-  SELECT
-    categories.name AS category_name,
-    COUNT(orders.id) AS total_order_count
-  FROM
-    ecommerce.order_items
-    LEFT JOIN ecommerce.products ON order_items.product_id = products.id
-    LEFT JOIN ecommerce.categories ON products.category_id = categories.id
-    LEFT JOIN ecommerce.orders ON order_items.order_id = orders.id
-  GROUP BY categories.name
-),
-
--- Step 4: Combine counts for "Abernathy Group" and all merchants, setting total_users_per_cate only if Merchant is "Abernathy Group"
-combined_counts AS (
-  SELECT
-    COALESCE(category_order_counts.category_name, total_orders_by_category.category_name) AS category_name,
-    category_order_counts.merchant_name,
-    MAX(category_order_counts.order_count) AS total_orders,
-    CASE
-      // highlight-next-line
-      WHEN category_order_counts.merchant_name = 'Abernathy Group' THEN MAX(total_orders_by_category.total_order_count)
-      ELSE NULL
-    END AS total_users_per_cate
-  FROM
-    category_order_counts
-    FULL JOIN total_orders_by_category ON category_order_counts.category_name = total_orders_by_category.category_name
-  GROUP BY category_name, category_order_counts.merchant_name
+WITH combined_counts AS (
+  SELECT category_name,
+         merchant_name,
+         MAX(order_count) AS total_orders,
+         CASE
+           WHEN merchant_name = 'Abernathy Group'
+             THEN MAX(total_order_count)
+           ELSE NULL
+         END AS total_users_per_cate
+  FROM /* joined CTEs */
+  GROUP BY category_name, merchant_name
 )
 
--- Final selection filtered to show only rows where "Abernathy Group" has total_users_per_cate
-SELECT
-  combined_counts.category_name,
-  combined_counts.merchant_name,
-  combined_counts.total_orders,
-  combined_counts.total_users_per_cate
-FROM
-  combined_counts
-WHERE
-  // highlight-next-line
-  combined_counts.total_users_per_cate IS NOT NULL
-LIMIT 10000;
+SELECT *
+FROM combined_counts
+WHERE total_users_per_cate IS NOT NULL;
 ```
-This query first calculates the Total Order metric and returns a number only for the specified Merchants, otherwise it returns null. The condition at the final query filters out rows where Total Order metric is null.
+
+</details>
 
 ## FAQ
-### Q: Are filters on dimensions and metrics executed at the same time because they're defined in the same place on UI?
-No, filters on dimensions are applied before aggregation is calculated, and filters on metrics or measures are applied within the aggregation itself, and on the final result. While they are defined in the same place in UI, they are executed at different times.
 
-### Q: Is there a way to filter data before any dimension is computed?
-Yes, you can use [Query Model](/docs/query-models) and set up [Query Params](/docs/query-parameters) to filter data before any dimension or metric is computed. 
+**Are filters on dimensions and metrics applied at the same time, since they live in the same UI panel?**
+No. Dimension filters run before aggregation (step 5); metric filters run after (step 7). Same panel, different stages.
+
+**Can I filter data *before* any dimension is computed?**
+Yes — use a [Query Model](/docs/query-models) with [Query Params](/docs/query-parameters). Those run at step 2, before anything else.

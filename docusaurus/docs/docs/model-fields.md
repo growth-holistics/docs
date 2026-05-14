@@ -170,7 +170,7 @@ Measures are useful when you have aggregation logic that the basic aggregation i
 
 ## Important notes
 
-- Manually defined dimensions and measures can only refer to fields **within the same model**. If you need to create a **cross-model field**, use Holistics's [Cross-model Calculation feature](/as-code/amql/cross-model-reference) with AQL metrics at the Dataset level. More details can be found in [creating metrics in datasets](/docs/metrics-in-datasets).
+- Manually defined dimensions and measures can only refer to fields **within the same model**. If you need to create a **cross-model field**, use Holistics's [Cross-model Calculation feature](/as-code/aql/learn/cross-model) with AQL metrics at the Dataset level. More details can be found in [creating metrics in datasets](/docs/metrics-in-datasets).
 - The value of manually defined dimensions and measures are calculated **at run time**, and when you use [Persistence](/as-code/aml/persistence) feature, they are not recorded to your database.
 
 ## Advanced Use Case

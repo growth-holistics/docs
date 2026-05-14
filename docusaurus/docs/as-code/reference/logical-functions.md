@@ -1,5 +1,6 @@
 ---
 title: "Logical Functions"
+slug: '/reference/logical-functions'
 ---
 
 Logical functions return value based on some logical conditions.
@@ -144,7 +145,6 @@ And the result would be:
 | 7   | false |
 | 9   | true  |
 
-slug: '/reference/logical-functions'
 ---
 
 ### not
