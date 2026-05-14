@@ -95,21 +95,21 @@ Your existing static AQL definitions continue to work as before - no breaking ch
 ## Functions that support viz-aware features
 
 **Percentage Calculations**
-- [percent_of_total](/reference/percent_of_total) - Calculate percentages with `'row_total'`, `'column_total'`, or `'grand_total'`
+- [percent_of_total](/reference/aql/percent_of_total) - Calculate percentages with `'row_total'`, `'column_total'`, or `'grand_total'`
 
 **Time-based Functions**
-- [relative_period](/reference/relative_period) - Compare metrics across time periods that adapt to visualization granularity
+- [relative_period](/reference/aql/relative_period) - Compare metrics across time periods that adapt to visualization granularity
 
 **Window Functions**
-- [Window Functions Overview](/reference/window-function) - Use `'rows'`, `'columns'`, `'x_axis'`, or `'legend'` in order/partition
-- [window_sum](/reference/window_sum) - Running totals that follow visualization axes
-- [window_count](/reference/window_count) - Running counts across visualization structure
-- [window_avg](/reference/window_avg) - Moving averages that adapt to chart configuration
-- [window_min](/reference/window_min) / [window_max](/reference/window_max) - Running min/max values
-- [window_stdev](/reference/window_stdev) / [window_var](/reference/window_var) - Statistical calculations
-- [rank](/reference/rank) / [dense_rank](/reference/dense_rank) - Rank by visualization axes
-- [percent_rank](/reference/percent_rank) - Percentage ranking within visualization groups
-- [ntile](/reference/ntile) - Divide data into groups based on visualization structure
-- [previous](/reference/previous) / [next](/reference/next) - Navigate between rows based on visualization order
-- [first_value](/reference/first_value) / [last_value](/reference/last_value) - Get boundary values within visualization groups
-- [nth_value](/reference/nth_value) - Access specific positions in visualization order
+- [Window Functions Overview](/reference/aql/window-function) - Use `'rows'`, `'columns'`, `'x_axis'`, or `'legend'` in order/partition
+- [window_sum](/reference/aql/window_sum) - Running totals that follow visualization axes
+- [window_count](/reference/aql/window_count) - Running counts across visualization structure
+- [window_avg](/reference/aql/window_avg) - Moving averages that adapt to chart configuration
+- [window_min](/reference/aql/window_min) / [window_max](/reference/aql/window_max) - Running min/max values
+- [window_stdev](/reference/aql/window_stdev) / [window_var](/reference/aql/window_var) - Statistical calculations
+- [rank](/reference/aql/rank) / [dense_rank](/reference/aql/dense_rank) - Rank by visualization axes
+- [percent_rank](/reference/aql/percent_rank) - Percentage ranking within visualization groups
+- [ntile](/reference/aql/ntile) - Divide data into groups based on visualization structure
+- [previous](/reference/aql/previous) / [next](/reference/aql/next) - Navigate between rows based on visualization order
+- [first_value](/reference/aql/first_value) / [last_value](/reference/aql/last_value) - Get boundary values within visualization groups
+- [nth_value](/reference/aql/nth_value) - Access specific positions in visualization order

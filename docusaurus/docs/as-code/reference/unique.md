@@ -1,11 +1,11 @@
 ---
 title: 'unique'
 description: 'AQL Syntax: To return unique values'
-slug: '/reference/unique'
+slug: '/reference/aql/unique'
 ---
 
 ## Definition
-Return a new table with all unique combination of values in the specified dimensions. It is similar to [group](/reference/group) but without the need to specify a source table. The difference is that [group](/reference/group) will only return combination of values that exist with respect to the source table, while [unique](/reference/unique) will choose the source table with the most number of rows.
+Return a new table with all unique combination of values in the specified dimensions. It is similar to [group](/reference/aql/group) but without the need to specify a source table. The difference is that [group](/reference/aql/group) will only return combination of values that exist with respect to the source table, while [unique](/reference/aql/unique) will choose the source table with the most number of rows.
 
 **Syntax**
 ```aml
@@ -33,7 +33,7 @@ import { example1 } from './unique.js';
 
 <SampleCode title="Unique orders.id and products.id" rawResult={example1} />
 
-Using [unique](/reference/unique) with [select](/reference/select) just like [group](/reference/group):
+Using [unique](/reference/aql/unique) with [select](/reference/aql/select) just like [group](/reference/aql/group):
 
 import { example2 } from './unique.js';
 
@@ -41,6 +41,6 @@ import { example2 } from './unique.js';
 
 ## See also
 
-- [`group()`](/reference/group)
-- [`select()`](/reference/select)
-- [Pipe operator](/reference/pipe)
+- [`group()`](/reference/aql/group)
+- [`select()`](/reference/aql/select)
+- [Pipe operator](/reference/aql/pipe)

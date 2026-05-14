@@ -1,13 +1,13 @@
 ---
 title: "where vs. filter"
 description: "Compare the differences between 'where' function and the 'filter' function in this documentation"
-slug: '/reference/where-vs-filter'
+slug: '/reference/aql/where-vs-filter'
 ---
 
 :::tip Knowledge Checkpoint
 This documentation assumes that you are familiar with the following functions:
-- [where](/reference/where)
-- [filter](/reference/filter)
+- [where](/reference/aql/where)
+- [filter](/reference/aql/filter)
 :::
 
 In AQL, we have the `where()` and the `filter()` functions that perform roughly the same function (apply a filtering condition onto an object), so you may wonder which one to use in a particular situation. In this document, we will explain when and where you should use which function.
@@ -19,7 +19,7 @@ A quick rule-of-thumb to follow when deciding between `where()` and `filter()`:
 | Function | <div width="200">Target</div> | Valid filtering condition | When to use |
 | :------- | :--------------------- | :------------------------ | :---------- |
 | where() | Measure | <ul class=""><li><code>dimension operator value</code>. E.g. <code>orders.status == 'delivered'</code>, <code>orders.created_at matches @(last 7 days)</code></li><li><code>dimension in [value1, value2, ...]</code>. E.g. <code>orders.status in ['delivered', 'cancelled']</code></li><li><code>dimension in table</code>. E.g. <code>orders.status in unique(orders.status)</code></li><li><code>dimension operator measure</code>. E.g. <code>users.age &gt; avg(users.age)</code></li></ul> | Apply filters to a Measure |
-| filter() | Table | Any expression that returns [truefalse](/reference/type-truefalse) and is valid in the context of the table row | Filter a Table
+| filter() | Table | Any expression that returns [truefalse](/reference/aql/type-truefalse) and is valid in the context of the table row | Filter a Table
 
 
 ### Examples

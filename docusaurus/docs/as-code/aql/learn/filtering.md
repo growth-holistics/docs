@@ -7,8 +7,8 @@ sidebar_label: "Filtering"
 
 AQL has two ways to apply a filter. They sound the same, but they target different things:
 
-- **[`filter()`](/reference/filter)** filters a **table**. Drop rows that don't match.
-- **[`where()`](/reference/where)** filters a **metric**. Restrict what the aggregation sees.
+- **[`filter()`](/reference/aql/filter)** filters a **table**. Drop rows that don't match.
+- **[`where()`](/reference/aql/where)** filters a **metric**. Restrict what the aggregation sees.
 
 You'll use both. The difference matters once you start defining reusable metrics.
 
@@ -56,7 +56,7 @@ The filter rides along with the metric everywhere it's used.
 | Filter on a derived aggregate (e.g. groups with > 100 users) | `filter()` |
 | Filter on a plain dimension or another measure | `where()` works, and is more reusable |
 
-A subtle case: `where()` only accepts certain shapes (dimension-vs-value, dimension-in-list, or dimension-vs-measure). `filter()` accepts any boolean expression but only works on tables. For the full breakdown, see [where vs filter](/reference/where-vs-filter).
+A subtle case: `where()` only accepts certain shapes (dimension-vs-value, dimension-in-list, or dimension-vs-measure). `filter()` accepts any boolean expression but only works on tables. For the full breakdown, see [where vs filter](/reference/aql/where-vs-filter).
 
 ## Example: both in the same query
 

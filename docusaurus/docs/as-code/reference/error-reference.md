@@ -112,7 +112,7 @@ Model orders {
      }
    }
    ```
-3. In some cases, both tables are on the "many" side with a "one" table in the middle. You can use [unique](/reference/unique) to obtain a table with the cartesian product of the relevant fields:
+3. In some cases, both tables are on the "many" side with a "one" table in the middle. You can use [unique](/reference/aql/unique) to obtain a table with the cartesian product of the relevant fields:
    ```aml
    // users have many wishlist_products, and many (bought) products
    unique(wishlist_products.price, products.price)
@@ -130,7 +130,7 @@ Model orders {
 **Description:** The function was called with an incorrect number of arguments.
 
 **Example:**
-[div](/reference/math-functions#div) called as `div(4)` instead of `div(4, 2)`.
+[div](/reference/aql/math-functions#div) called as `div(4)` instead of `div(4, 2)`.
 
 **Solution:**
 - Check the function documentation to see how many arguments it requires
@@ -165,7 +165,7 @@ concat(users.last_name, " ", users.first_name)
 ```
 
 **Solution:**
-Check the table of supported operators for the type you're using, such as [Text Operators](/reference/type-text#text-operator).
+Check the table of supported operators for the type you're using, such as [Text Operators](/reference/aql/type-text#text-operator).
 
 ## ERR-204: Type mismatch {#ERR-204}
 **Description:** AQL expected a specific data type in this position but found a different one instead.
@@ -326,7 +326,7 @@ users | where({users.id, count_orders} in /* some table */)
 ```
 
 **Solution:**
-Remove the measure from the row expression and filter it in a separate step with [filter](/reference/filter).
+Remove the measure from the row expression and filter it in a separate step with [filter](/reference/aql/filter).
 
 ## ERR-226: Invalid row column subset {#ERR-226}
 **Description:** The target table does not contain the field you want to filter.
@@ -443,10 +443,10 @@ date_part('unix_time', users.created_date)
 ```
 
 **Solution:**
-Consult the documentation for [datetime functions](/reference/time-intelligence-functions) to use the correct units.
+Consult the documentation for [datetime functions](/reference/aql/time-intelligence-functions) to use the correct units.
 
 ## ERR-236: Invalid conditional expression {#ERR-236}
-**Description:** Conditions must follow specific forms to be valid in AQL. See [Condition Types](/reference/where#condition-types) in the `where()` documentation for detailed explanations of each condition type.
+**Description:** Conditions must follow specific forms to be valid in AQL. See [Condition Types](/reference/aql/where#condition-types) in the `where()` documentation for detailed explanations of each condition type.
 
 **Valid Simple Conditions:**
 - **Constant Condition** - `dimension operator constant_value`:
@@ -511,7 +511,7 @@ Consult the documentation for [datetime functions](/reference/time-intelligence-
 Check for typos and refer to the [function cheatsheet](/reference/aql/functions) for all available functions.
 
 ## ERR-246: No primary key found for model {#ERR-246}
-**Description:** This error occurs when using a [Single Model Condition](/reference/where#single-model-condition) on a model that doesn't have a primary key defined.
+**Description:** This error occurs when using a [Single Model Condition](/reference/aql/where#single-model-condition) on a model that doesn't have a primary key defined.
 
 **Example:**
 ```aml

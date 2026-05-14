@@ -7,7 +7,7 @@ slug: /docs/joins/path-ambiguity
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 - [Relationships in Dataset](/docs/datasets/dataset-relationships)
-- [with_relationships](/reference/with_relationships)
+- [with_relationships](/reference/aql/with_relationships)
 :::
 
 ## Introduction
@@ -81,7 +81,7 @@ All possible paths are categorized into 4 tiers based on common analytics patter
 Each relationship in a path has a **default weight of 0**. Weights increase when you explicitly specify relationships:
 
 - **Default relationships** (defined in dataset): Weight = 0
-- **[`with_relationships()`](/reference/with_relationships) specified**: Higher weight than default
+- **[`with_relationships()`](/reference/aql/with_relationships) specified**: Higher weight than default
 - **Nested `with_relationships()`**: Inner (nested) relationships get even higher weight
 
 This means explicitly specified paths using `with_relationships()` take priority over default paths.
@@ -131,7 +131,7 @@ Both paths are analytically correct but answer different business questions.
 
 #### Overriding the automatic selection
 
-If you need Path 2 (products bought by city residents) instead of Path 1 (products sold by city merchants), you can use [`with_relationships()`](/reference/with_relationships) to control which path to use. We want the customer path instead of the merchant path, so we disable the direct merchant relationship:
+If you need Path 2 (products bought by city residents) instead of Path 1 (products sold by city merchants), you can use [`with_relationships()`](/reference/aql/with_relationships) to control which path to use. We want the customer path instead of the merchant path, so we disable the direct merchant relationship:
 
 ```aml title="ecommerce.dataset.aml"
 Dataset ecommerce {
@@ -180,7 +180,7 @@ When faced with a tie, **Holistics will automatically pick one of the paths** an
 
 **Overriding the automatic selection:**
 
-If you need a different path than the one Holistics selected, you can use [`with_relationships()`](/reference/with_relationships) to explicitly control which path to use. In this example, we want the merchant path instead of the customer path, so we disable the relationship that leads through customers:
+If you need a different path than the one Holistics selected, you can use [`with_relationships()`](/reference/aql/with_relationships) to explicitly control which path to use. In this example, we want the merchant path instead of the customer path, so we disable the relationship that leads through customers:
 
 ```aml title="ecommerce.dataset.aml"
 Dataset ecommerce {
@@ -216,7 +216,7 @@ While Holistics' automatic path resolution handles most ambiguous path scenarios
 
 **Why automatic resolution fails:** When you have multiple relationships between the same two models (e.g., `fct_orders` → `dim_dates` via created_at, delivered_at, cancelled_at), there is no clear "winner" based on tier, weight, or path length - all paths have identical characteristics.
 
-**Solution:** You must disable all relationships except one (the most commonly used), and use [`with_relationships()`](/reference/with_relationships) to explicitly activate the other relationships when needed.
+**Solution:** You must disable all relationships except one (the most commonly used), and use [`with_relationships()`](/reference/aql/with_relationships) to explicitly activate the other relationships when needed.
 
 For detailed implementation steps and an alternative approach using `extend()`, see [Role-Playing Dimensions Pattern](/docs/modeling/modeling-patterns/role-playing-dimensions).
 
@@ -226,7 +226,7 @@ While automatic resolution works well for most cases, you have full control to o
 
 ### Option 1: Disable Relationships and Use `with_relationships()`
 
-Use [`with_relationships()`](/reference/with_relationships) to explicitly specify which path a metric should use. This is ideal when different metrics need different paths.
+Use [`with_relationships()`](/reference/aql/with_relationships) to explicitly specify which path a metric should use. This is ideal when different metrics need different paths.
 
 ```aml title="ecommerce.dataset.aml"
 Dataset ecommerce {

@@ -253,4 +253,4 @@ explore {
 ## Additional resources
 
 - [Dataset relationships](/docs/datasets/dataset-relationships)
-- [with_relationships() reference](/reference/with_relationships)
+- [with_relationships() reference](/reference/aql/with_relationships)

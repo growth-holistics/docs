@@ -1,7 +1,7 @@
 ---
 title: "Time Intelligence Functions"
 description: "All time intelligence functions available in AQL."
-slug: '/reference/time-intelligence-functions'
+slug: '/reference/aql/time-intelligence-functions'
 ---
 
 ---

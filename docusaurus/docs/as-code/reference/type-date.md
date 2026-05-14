@@ -1,6 +1,6 @@
 ---
 title: 'Date'
-slug: '/reference/type-date'
+slug: '/reference/aql/type-date'
 ---
 
 

@@ -98,7 +98,7 @@ Currently, Holistics only supports `epoch` function. Other functions are not ava
 | Functions | Syntax | Purpose |
 | --- | --- | --- |
 | [epoch](/docs/expression/time-intelligence-functions#epoch) | epoch(date); epoch(datetime) | Returns a Unix timestamp which is the number of seconds that have elapsed since ‘1970-01-01 00:00:00’ UTC |
-| [date_trunc](/reference/time-intelligence-functions#date_trunc) | date_trunc(datetime, time_col: 'year', 'quarter', 'month', 'week', 'day', 'hour', 'minute') | Truncate a TIMESTAMP on specific date part |
+| [date_trunc](/reference/aql/time-intelligence-functions#date_trunc) | date_trunc(datetime, time_col: 'year', 'quarter', 'month', 'week', 'day', 'hour', 'minute') | Truncate a TIMESTAMP on specific date part |
 | now | now() | Returns current timestamp |
 | day | day() | Extract the day from a given timestamp |
 | month | month() | Extract the month from a given timestamp |

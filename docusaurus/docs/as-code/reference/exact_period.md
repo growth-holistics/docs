@@ -1,7 +1,7 @@
 ---
 title: "exact_period"
 description: "AQL Function: Calculate a metric within a custom period, it can be used to compare how a metric performs in a specific period compared to another period"
-slug: '/reference/exact_period'
+slug: '/reference/aql/exact_period'
 ---
 
 :::tip
@@ -26,7 +26,7 @@ orders.total_orders | exact_period(orders.created_at, @2022-07-01 - 2022-09-01)
 **Input**
 - `metric`: A metric that you want to calculate within a custom period
 - `time_dimension`: A pre-defined datetime/date dimension that is used for shifting
-- `time_range`: A datetime literal that specifies an exact time range for shifting. E.g. `@2022-04-01`, `@2022`, `@(last 2 weeks)` (see [Datetime Literals](/reference/datetime-literal) for more details)
+- `time_range`: A datetime literal that specifies an exact time range for shifting. E.g. `@2022-04-01`, `@2022`, `@(last 2 weeks)` (see [Datetime Literals](/reference/aql/datetime-literal) for more details)
 
 **Output**
 
@@ -97,8 +97,8 @@ Plot as bar chart
 
 ## See also
 
-- [`relative_period()`](/reference/relative_period)
-- [`trailing_period()`](/reference/trailing_period)
-- [`period_to_date()`](/reference/period_to_date)
-- [`running_total()`](/reference/running_total)
+- [`relative_period()`](/reference/aql/relative_period)
+- [`trailing_period()`](/reference/aql/trailing_period)
+- [`period_to_date()`](/reference/aql/period_to_date)
+- [`running_total()`](/reference/aql/running_total)
 - [Time Comparisons](/as-code/aql/learn/time-comparisons)

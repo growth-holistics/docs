@@ -5,7 +5,7 @@ description: >
   AQL Window Functions provide ways to do secondary calculations like navigating
   (previous, next), ranking, or aggregating (sum, avg, etc.) across a subset of
   rows of a table. These are analogous to SQL window functions.
-slug: '/reference/window-function'
+slug: '/reference/aql/window-function'
 ---
 
 # Window Functions Overview
@@ -15,7 +15,7 @@ AQL Window Functions provide ways to do secondary calculations like navigating (
 ## Overview
 
 ### Definition
-Window functions are a class of functions that allow you to perform calculations across a set of table rows related to the [current row](/as-code/aql/learn/tables-and-rows) without changing the number of rows returned by the query, as opposed to [aggregate functions](/reference/aggregator-functions), which reduce the number of rows returned by the query.
+Window functions are a class of functions that allow you to perform calculations across a set of table rows related to the [current row](/as-code/aql/learn/tables-and-rows) without changing the number of rows returned by the query, as opposed to [aggregate functions](/reference/aql/aggregator-functions), which reduce the number of rows returned by the query.
 
 <VideoPlayer width="1334" height= "800" src="https://cdn.holistics.io/docs/as-code/window_function_overview/window_function_overview.mp4" />
 
@@ -72,19 +72,19 @@ window_sum(orders.total_revenue, order: 'rows' | desc())
 ### Navigation Functions
 Navigation functions allow you to access values from other rows within the same partition. The available navigation functions in AQL are:
 
-- [previous](/reference/previous) - Accesses the value from the previous row
-- [next](/reference/next) - Accesses the value from the next row
-- [first_value](/reference/first_value) - Returns the value from the first row of the window frame
-- [last_value](/reference/last_value) - Returns the value from the last row of the window frame
-- [nth_value](/reference/nth_value) - Returns the value from the Nth row of the window frame
+- [previous](/reference/aql/previous) - Accesses the value from the previous row
+- [next](/reference/aql/next) - Accesses the value from the next row
+- [first_value](/reference/aql/first_value) - Returns the value from the first row of the window frame
+- [last_value](/reference/aql/last_value) - Returns the value from the last row of the window frame
+- [nth_value](/reference/aql/nth_value) - Returns the value from the Nth row of the window frame
 
 ### Ranking Functions
 Ranking functions assign a rank to each row based on the value of a specified column. The rank can be calculated in ascending or descending order. The available ranking functions in AQL are:
 
-- [rank](/reference/rank) - Calculates the (skip) rank of a value
-- [dense_rank](/reference/dense_rank) - Calculates the dense rank of a value
-- [ntile](/reference/ntile) - Divides rows into ranked groups
-- [percent_rank](/reference/percent_rank) - Calculates the relative percentile rank of a value
+- [rank](/reference/aql/rank) - Calculates the (skip) rank of a value
+- [dense_rank](/reference/aql/dense_rank) - Calculates the dense rank of a value
+- [ntile](/reference/aql/ntile) - Divides rows into ranked groups
+- [percent_rank](/reference/aql/percent_rank) - Calculates the relative percentile rank of a value
 
 ### Aggregate Functions
 :::caution
@@ -93,15 +93,15 @@ Currently, Window Aggregate Functions only accept aggregate metrics as input. We
 
 Aggregate functions calculate aggregate values across a subset of rows within a partition. These functions are similar to the aggregate functions in SQL but operate on a subset of rows within a partition. The aggregate functions available in AQL are:
 
-- [window_avg](/reference/window_avg)
-- [window_sum](/reference/window_sum)
-- [window_min](/reference/window_min)
-- [window_max](/reference/window_max)
-- [window_count](/reference/window_count)
-- [window_stdev](/reference/window_stdev)
-- [window_stdevp](/reference/window_stdevp)
-- [window_var](/reference/window_var)
-- [window_varp](/reference/window_varp)
+- [window_avg](/reference/aql/window_avg)
+- [window_sum](/reference/aql/window_sum)
+- [window_min](/reference/aql/window_min)
+- [window_max](/reference/aql/window_max)
+- [window_count](/reference/aql/window_count)
+- [window_stdev](/reference/aql/window_stdev)
+- [window_stdevp](/reference/aql/window_stdevp)
+- [window_var](/reference/aql/window_var)
+- [window_varp](/reference/aql/window_varp)
 
 ## Basic Concepts
 ### Partitioning

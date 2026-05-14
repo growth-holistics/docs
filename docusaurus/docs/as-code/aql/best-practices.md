@@ -9,7 +9,7 @@ This page collects practical advice for writing AQL well. Unlike [AQL Validation
 
 **Define a primary key on every model**
 
-Not strictly required, but strongly recommended. A primary key lets AQL determine the grain of your data, drop unnecessary `GROUP BY` clauses, and support [Single Model Conditions](/reference/where#single-model-condition). Without one, queries are less efficient and more prone to fan-out.
+Not strictly required, but strongly recommended. A primary key lets AQL determine the grain of your data, drop unnecessary `GROUP BY` clauses, and support [Single Model Conditions](/reference/aql/where#single-model-condition). Without one, queries are less efficient and more prone to fan-out.
 
 ```aml
 // ✅ Good

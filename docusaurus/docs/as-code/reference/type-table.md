@@ -1,6 +1,6 @@
 ---
 title: 'Table Type'
-slug: '/reference/type-table'
+slug: '/reference/aql/type-table'
 ---
 
 :::tip Knowledge Checkpoint

@@ -42,7 +42,7 @@ The numerator follows the report's grouping (per country). The denominator ignor
 
 ## exclude(): same idea, different angle
 
-Where `of_all(countries)` says "ignore *only* countries", [`exclude(<model>)`](/reference/of_all) says "ignore everything *except* this model's grain". Useful when the report has many dimensions and you want one to win.
+Where `of_all(countries)` says "ignore *only* countries", [`exclude(<model>)`](/reference/aql/of_all) says "ignore everything *except* this model's grain". Useful when the report has many dimensions and you want one to win.
 
 ## dimensionalize(): make an aggregation usable as a dimension
 
@@ -71,7 +71,7 @@ Pick by how Calculation LoD relates to Visualization LoD:
 | **Higher** (aggregate of an aggregate) | [Nested aggregation](/as-code/aql/learn/nested-aggregation) with `group()` + `select()` |
 | **Fixed** (a reusable dimension at a set grain) | `dimensionalize()` |
 | **Single grain regardless of report** | `exclude()` |
-| **Switches by which dimension is active in a pivot** | [`is_at_level()`](/reference/miscellaneous-functions#is_at_level) — see [Cookbook use case 4](/as-code/amql/level-of-detail#use-case-4-per-level-percentages--is_at_level) |
+| **Switches by which dimension is active in a pivot** | [`is_at_level()`](/reference/aql/miscellaneous-functions#is_at_level) — see [Cookbook use case 4](/as-code/amql/level-of-detail#use-case-4-per-level-percentages--is_at_level) |
 
 For worked end-to-end examples, see [Level of Detail Patterns](/as-code/amql/level-of-detail) in the cookbook.
 

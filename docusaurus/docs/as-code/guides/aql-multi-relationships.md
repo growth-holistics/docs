@@ -7,7 +7,7 @@ title: "Relationship Ambiguity"
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 
-- [with_relationships](/reference/with_relationships)
+- [with_relationships](/reference/aql/with_relationships)
 
 :::
 
@@ -39,7 +39,7 @@ Having a single active relationship means there is a default filter propagation 
 
 ### How to overcome this problem
 
-The method is to handle inactive relationship is to use a function in AQL called `with_relationship()` ([Learn more here](/reference/with_relationships)). The function literally telling Holistics that for this expression, use this relationship, even if it is inactive.
+The method is to handle inactive relationship is to use a function in AQL called `with_relationship()` ([Learn more here](/reference/aql/with_relationships)). The function literally telling Holistics that for this expression, use this relationship, even if it is inactive.
 
 Let’s say that we want to understand how many Orders have been delivered, cancelled, refunded, you can create the metrics as below
 

@@ -1,7 +1,7 @@
 ---
 title: 'keep_grains'
 description: 'AQL syntax: Evaluate a metric against specific grain(s)/dimension(s), excluding others.'
-slug: '/reference/keep'
+slug: '/reference/aql/keep'
 ---
 
 ## Definition
@@ -11,7 +11,7 @@ The `keep_grains()` function is used when you want your metric to **only be eval
 
 :::tip Knowledge Checkpoint
 This documentation assumes you are familiar with the following concepts:
-- [Expressions](/reference/expression)
+- [Expressions](/reference/aql/expression)
 - [Context](/as-code/aql/learn/metric-context)
 :::
 
@@ -243,7 +243,7 @@ Even when we add another dimension like Order Status, the Customer AOV metric wi
 
 ## See also
 
-- [`of_all()`](/reference/of_all) — opposite operation: exclude specified grains
-- [`dimensionalize()`](/reference/dimensionalize)
+- [`of_all()`](/reference/aql/of_all) — opposite operation: exclude specified grains
+- [`dimensionalize()`](/reference/aql/dimensionalize)
 - [Level of Detail](/as-code/aql/learn/level-of-detail)
 - [Order of Operations](/as-code/aql/order-of-operations)

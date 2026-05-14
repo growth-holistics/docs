@@ -44,10 +44,10 @@ There are four levers you can pull:
 
 | Lever | What it does | Modified with |
 |---|---|---|
-| **Condition** | What rows the metric sees | [`where()`](/reference/where) |
-| **Relationships** | Which join paths the metric uses | [`with_relationships()`](/reference/with_relationships) |
-| **Level of detail** | What grain the metric aggregates at | [`of_all()`](/reference/of_all), [`exclude()`](/reference/of_all), [`dimensionalize()`](/reference/dimensionalize) |
-| **Window** | Time-shifted or running calculations | [`relative_period()`](/reference/relative_period), [`running_total()`](/reference/running_total) |
+| **Condition** | What rows the metric sees | [`where()`](/reference/aql/where) |
+| **Relationships** | Which join paths the metric uses | [`with_relationships()`](/reference/aql/with_relationships) |
+| **Level of detail** | What grain the metric aggregates at | [`of_all()`](/reference/aql/of_all), [`exclude()`](/reference/aql/of_all), [`dimensionalize()`](/reference/aql/dimensionalize) |
+| **Window** | Time-shifted or running calculations | [`relative_period()`](/reference/aql/relative_period), [`running_total()`](/reference/aql/running_total) |
 
 Each of these is a function you pipe a metric through to override one piece of its context.
 

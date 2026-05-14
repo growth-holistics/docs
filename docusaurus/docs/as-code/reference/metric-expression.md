@@ -1,6 +1,6 @@
 ---
 title: 'Metric Expressions'
-slug: '/reference/metric-expression'
+slug: '/reference/aql/metric-expression'
 ---
 
 Metric expressions are expressions that represent a reusable metric.
@@ -13,7 +13,7 @@ source_table_expression (optional)
 | metric_function2 (optional)
 | ...
 ```
-A metric expression needs to contain at least one [aggregation expression](/reference/metric-expression#aggregation-expression), together with an optional [source table expression](/reference/metric-expression#source-table-expression), and an optional [metric context](/reference/metric-expression#metric-context).
+A metric expression needs to contain at least one [aggregation expression](/reference/aql/metric-expression#aggregation-expression), together with an optional [source table expression](/reference/aql/metric-expression#source-table-expression), and an optional [metric context](/reference/aql/metric-expression#metric-context).
 
 ### Aggregation expression
 An aggregation expression represents the core logic of the metric expression.
@@ -37,7 +37,7 @@ count(orders.id) * 1.0 /
 ```
 
 ### Source table expression
-A source [table expression](/reference/table-expression) is only required if the aggregation function **aggregates data from multiple models** and you want to **explicitly set the model to aggregate from**.
+A source [table expression](/reference/aql/table-expression) is only required if the aggregation function **aggregates data from multiple models** and you want to **explicitly set the model to aggregate from**.
 
 For examples:
 
@@ -78,12 +78,12 @@ users | group(users.id) | select(user_aov: users.aov) | max()
 
 ### Metric context
 Every metric expression has a corresponding context, which includes the followings:
-* The condition applied to the expression, can be modified with [where](/reference/where) function
-* The relationship structure defined in the dataset where the expression is located, can be modified with [with_relationships](/reference/with_relationships) function
-* The [level of detail](/as-code/amql/level-of-detail) associated with the expression, can be modified with [LOD functions](/reference/metric-function#lod-functions)
-* The window function logic applied to the expression, can be modified with [window functions](/reference/metric-function#window-functions)
+* The condition applied to the expression, can be modified with [where](/reference/aql/where) function
+* The relationship structure defined in the dataset where the expression is located, can be modified with [with_relationships](/reference/aql/with_relationships) function
+* The [level of detail](/as-code/amql/level-of-detail) associated with the expression, can be modified with [LOD functions](/reference/aql/metric-function#lod-functions)
+* The window function logic applied to the expression, can be modified with [window functions](/reference/aql/metric-function#window-functions)
 
-The context can be manipulated using a combination of [metric functions](/reference/metric-function). See the examples below for more clarity.
+The context can be manipulated using a combination of [metric functions](/reference/aql/metric-function). See the examples below for more clarity.
 
 
 ### Examples
@@ -92,7 +92,7 @@ Count number of users:
 count(users.id)
 ```
 
-Count number of male users with [where](/reference/where):
+Count number of male users with [where](/reference/aql/where):
 ```aml
 count(users.id) | where(users.gender == 'Male')
 ```
@@ -102,7 +102,7 @@ Cross-model metric:
 sum(products.price * order_items.quantity)
 ```
 
-Total order values, regardless of dimensions, leveraging [LOD functions](/reference/metric-function#lod-functions):
+Total order values, regardless of dimensions, leveraging [LOD functions](/reference/aql/metric-function#lod-functions):
 ```aml
 sum(products.price * order_items.quantity) | exclude(order_items)
 ```

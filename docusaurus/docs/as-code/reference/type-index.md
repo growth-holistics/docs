@@ -1,6 +1,6 @@
 ---
 title: 'Types'
-slug: '/reference/type-index'
+slug: '/reference/aql/type-index'
 ---
 
 

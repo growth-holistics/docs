@@ -1,7 +1,7 @@
 ---
 title: 'eval'
 description: 'AQL Syntax: create a new context'
-slug: '/reference/eval'
+slug: '/reference/aql/eval'
 ---
 
 <!-- Deprecated -->
@@ -21,7 +21,7 @@ eval(measure, metric_function)
 
 **Input**
 - *measure*: A define AQL measure
-- *metric_function* (repeated): A [metric functions](/reference/metric-function) to modify the measure. E.g. `with_relationships`, `dimensionalize`, etc.
+- *metric_function* (repeated): A [metric functions](/reference/aql/metric-function) to modify the measure. E.g. `with_relationships`, `dimensionalize`, etc.
 
 **Output**
 
@@ -51,4 +51,4 @@ Technically, the `eval()` function will create a new aggregation context for the
 
 For more information about context modifiers, you can refer to the following docs:
 
-- [exclude, exclude_grains, of_all](/reference/of_all)
+- [exclude, exclude_grains, of_all](/reference/aql/of_all)

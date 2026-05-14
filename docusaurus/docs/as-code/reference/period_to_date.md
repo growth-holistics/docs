@@ -5,7 +5,7 @@ description: >
   you can apply this computation to determine the total orders you have accumulated
   in sales from the beginning of the year up until the present date, also known as
   Year-to-Date(YTD) metric
-slug: '/reference/period_to_date'
+slug: '/reference/aql/period_to_date'
 ---
 
 import SampleCode from '@site/src/components/SampleCode';
@@ -63,8 +63,8 @@ For example:
 
 ## See also
 
-- [`running_total()`](/reference/running_total)
-- [`exact_period()`](/reference/exact_period)
-- [`relative_period()`](/reference/relative_period)
-- [`trailing_period()`](/reference/trailing_period)
+- [`running_total()`](/reference/aql/running_total)
+- [`exact_period()`](/reference/aql/exact_period)
+- [`relative_period()`](/reference/aql/relative_period)
+- [`trailing_period()`](/reference/aql/trailing_period)
 - [Time Comparisons](/as-code/aql/learn/time-comparisons)

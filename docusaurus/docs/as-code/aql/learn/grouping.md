@@ -13,7 +13,7 @@ Practice in the AQL Playground: [Aggregate Functions](https://play.amql.org/lear
 
 ## group() on its own
 
-[`group()`](/reference/group) takes a table and returns one row per distinct value of the dimension you pass:
+[`group()`](/reference/aql/group) takes a table and returns one row per distinct value of the dimension you pass:
 
 ```aml
 order_items | group(order_items.product_id)
@@ -25,7 +25,7 @@ By itself that's just a list of unique product IDs. Useful, but the real point i
 
 ## Adding an aggregation
 
-Pipe the grouped table into an aggregator like [`count`](/reference/aggregator-functions), [`sum`](/reference/aggregator-functions#sum), or [`avg`](/reference/aggregator-functions). You get one number per group:
+Pipe the grouped table into an aggregator like [`count`](/reference/aql/aggregator-functions), [`sum`](/reference/aql/aggregator-functions#sum), or [`avg`](/reference/aql/aggregator-functions). You get one number per group:
 
 ```aml
 order_items

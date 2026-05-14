@@ -1,9 +1,9 @@
 ---
 title: 'Datetime Literals'
-slug: '/reference/datetime-literal'
+slug: '/reference/aql/datetime-literal'
 ---
 
-Datetime literal represents a single timestamp or a range of time. They are typically used with [datetime comparison operators](/reference/operator#datetime).
+Datetime literal represents a single timestamp or a range of time. They are typically used with [datetime comparison operators](/reference/aql/operator#datetime).
 
 ## Structure
 Datetime literal start with `@` token. Datetimes can be expressed in a fully supported format as `@YYYY-MM-DD HH:MM:SS`, in shorter variations like `@YYYY-MM`, or relative datetime (relative to the current real world time) like `@(last 7 days)`.

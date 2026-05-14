@@ -1,7 +1,7 @@
 ---
 title: "relative_period"
 description: "AQL Function: A function to calculate a metric in the active time-range shifted by a specified interval"
-slug: '/reference/relative_period'
+slug: '/reference/aql/relative_period'
 ---
 
 :::tip
@@ -145,7 +145,7 @@ For all the examples below, the filter on reporting is set as `orders.created_at
 
 ## See also
 
-- [`exact_period()`](/reference/exact_period)
-- [`trailing_period()`](/reference/trailing_period)
-- [`period_to_date()`](/reference/period_to_date)
+- [`exact_period()`](/reference/aql/exact_period)
+- [`trailing_period()`](/reference/aql/trailing_period)
+- [`period_to_date()`](/reference/aql/period_to_date)
 - [Time Comparisons](/as-code/aql/learn/time-comparisons)

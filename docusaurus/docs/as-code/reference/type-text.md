@@ -1,6 +1,6 @@
 ---
 title: 'Text'
-slug: '/reference/type-text'
+slug: '/reference/aql/type-text'
 ---
 
 

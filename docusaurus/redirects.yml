@@ -2325,3 +2325,147 @@ redirects:
     dst: /reference/aql/functions
   - src: /as-code/aql/aql-cheatsheet/operators
     dst: /reference/aql/operators
+
+  # 2026-05-14: AQL reference pages moved under /reference/aql/
+  - src: /reference/aggregator-functions
+    dst: /reference/aql/aggregator-functions
+  - src: /reference/ai-functions
+    dst: /reference/aql/ai-functions
+  - src: /reference/aql-condition
+    dst: /reference/aql/aql-condition
+  - src: /reference/bottom
+    dst: /reference/aql/bottom
+  - src: /reference/datetime-literal
+    dst: /reference/aql/datetime-literal
+  - src: /reference/dense_rank
+    dst: /reference/aql/dense_rank
+  - src: /reference/dimensionalize
+    dst: /reference/aql/dimensionalize
+  - src: /reference/eval
+    dst: /reference/aql/eval
+  - src: /reference/exact_period
+    dst: /reference/aql/exact_period
+  - src: /reference/explore-expression
+    dst: /reference/aql/explore-expression
+  - src: /reference/expression
+    dst: /reference/aql/expression
+  - src: /reference/filter
+    dst: /reference/aql/filter
+  - src: /reference/first_value
+    dst: /reference/aql/first_value
+  - src: /reference/function
+    dst: /reference/aql/function
+  - src: /reference/group
+    dst: /reference/aql/group
+  - src: /reference/keep
+    dst: /reference/aql/keep
+  - src: /reference/last_value
+    dst: /reference/aql/last_value
+  - src: /reference/logical-functions
+    dst: /reference/aql/logical-functions
+  - src: /reference/macros
+    dst: /reference/aql/macros
+  - src: /reference/math-functions
+    dst: /reference/aql/math-functions
+  - src: /reference/metric-expression
+    dst: /reference/aql/metric-expression
+  - src: /reference/metric-function
+    dst: /reference/aql/metric-function
+  - src: /reference/miscellaneous-functions
+    dst: /reference/aql/miscellaneous-functions
+  - src: /reference/next
+    dst: /reference/aql/next
+  - src: /reference/nth_value
+    dst: /reference/aql/nth_value
+  - src: /reference/ntile
+    dst: /reference/aql/ntile
+  - src: /reference/null-and-zero-functions
+    dst: /reference/aql/null-and-zero-functions
+  - src: /reference/of_all
+    dst: /reference/aql/of_all
+  - src: /reference/operator
+    dst: /reference/aql/operator
+  - src: /reference/percent_of_total
+    dst: /reference/aql/percent_of_total
+  - src: /reference/percent_rank
+    dst: /reference/aql/percent_rank
+  - src: /reference/period_to_date
+    dst: /reference/aql/period_to_date
+  - src: /reference/pipe
+    dst: /reference/aql/pipe
+  - src: /reference/previous
+    dst: /reference/aql/previous
+  - src: /reference/rank
+    dst: /reference/aql/rank
+  - src: /reference/relative_period
+    dst: /reference/aql/relative_period
+  - src: /reference/running_total
+    dst: /reference/aql/running_total
+  - src: /reference/running_total_all
+    dst: /reference/aql/running_total_all
+  - src: /reference/select
+    dst: /reference/aql/select
+  - src: /reference/sql-passthrough-functions
+    dst: /reference/aql/sql-passthrough-functions
+  - src: /reference/table-expression
+    dst: /reference/aql/table-expression
+  - src: /reference/table-function
+    dst: /reference/aql/table-function
+  - src: /reference/text-functions
+    dst: /reference/aql/text-functions
+  - src: /reference/time-intelligence-functions
+    dst: /reference/aql/time-intelligence-functions
+  - src: /reference/top
+    dst: /reference/aql/top
+  - src: /reference/trailing_period
+    dst: /reference/aql/trailing_period
+  - src: /reference/type-date
+    dst: /reference/aql/type-date
+  - src: /reference/type-datetime
+    dst: /reference/aql/type-datetime
+  - src: /reference/type-dimension
+    dst: /reference/aql/type-dimension
+  - src: /reference/type-field
+    dst: /reference/aql/type-field
+  - src: /reference/type-index
+    dst: /reference/aql/type-index
+  - src: /reference/type-measure
+    dst: /reference/aql/type-measure
+  - src: /reference/type-number
+    dst: /reference/aql/type-number
+  - src: /reference/type-scalar
+    dst: /reference/aql/type-scalar
+  - src: /reference/type-table
+    dst: /reference/aql/type-table
+  - src: /reference/type-text
+    dst: /reference/aql/type-text
+  - src: /reference/type-truefalse
+    dst: /reference/aql/type-truefalse
+  - src: /reference/unique
+    dst: /reference/aql/unique
+  - src: /reference/where-vs-filter
+    dst: /reference/aql/where-vs-filter
+  - src: /reference/where
+    dst: /reference/aql/where
+  - src: /reference/window-function
+    dst: /reference/aql/window-function
+  - src: /reference/window_avg
+    dst: /reference/aql/window_avg
+  - src: /reference/window_count
+    dst: /reference/aql/window_count
+  - src: /reference/window_max
+    dst: /reference/aql/window_max
+  - src: /reference/window_min
+    dst: /reference/aql/window_min
+  - src: /reference/window_stdev
+    dst: /reference/aql/window_stdev
+  - src: /reference/window_stdevp
+    dst: /reference/aql/window_stdevp
+  - src: /reference/window_sum
+    dst: /reference/aql/window_sum
+  - src: /reference/window_var
+    dst: /reference/aql/window_var
+  - src: /reference/window_varp
+    dst: /reference/aql/window_varp
+  - src: /reference/with_relationships
+    dst: /reference/aql/with_relationships

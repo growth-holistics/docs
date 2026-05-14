@@ -3,12 +3,12 @@ title: 'window_avg'
 description: >
   AQL Window Function: A window aggregation function that returns the average of
   rows in a range relative to the current row.
-slug: '/reference/window_avg'
+slug: '/reference/aql/window_avg'
 ---
 
 :::tip Knowledge Checkpoint
 Readings that will help you understand this documentation better:
-- [Window Functions Overview](/reference/window-function)
+- [Window Functions Overview](/reference/aql/window-function)
 :::
 
 ## Definition
@@ -42,14 +42,14 @@ window_avg(revenue, order: 'legend', partition: 'x_axis') // Running average wit
 - `range` (**optional**): A range of rows to include in the average. Negative values indicate rows before the current row, and positive values indicate rows after the current row, while 0 indicates the current row. If the beginning or end of the range is not specified, the range will include all rows from the beginning or end of the table. By default, if the range is not specified:
   - If `order` is specified, the range is `..0` (from the first row to the current row).
   - If `order` is not specified, the range is `..` (from the first row to the last row).
-- `order` (**required**, **repeatable**): A field that is used for ordering. The order defaults to ascending. The order can be set explicitly with `asc()` or `desc()`. You can also use [axis references](/reference/window-function#axis-aware-window-functions):
+- `order` (**required**, **repeatable**): A field that is used for ordering. The order defaults to ascending. The order can be set explicitly with `asc()` or `desc()`. You can also use [axis references](/reference/aql/window-function#axis-aware-window-functions):
   - `'rows'` or `'x_axis'`: Order by dimensions mapped to rows/x-axis
   - `'columns'` or `'legend'`: Order by dimensions mapped to columns/legend
   - Axis references can be modified with `asc()` or `desc()`: `order: 'rows' | desc()`
   :::warning
   If the specified order does not uniquely identify rows, the result of the function can be non-deterministic. For example, if you use `order: users.age`, and there are multiple users with the same age in the same partition, the result can be unexpected.
   :::
-- `partition` or `reset` (**repeatable**, **optional**): A field that is used for partitioning the table. You can also use [axis references](/reference/window-function#axis-aware-window-functions) like `'rows'`, `'columns'`, `'x_axis'`, or `'legend'`. If partitions are not specified:
+- `partition` or `reset` (**repeatable**, **optional**): A field that is used for partitioning the table. You can also use [axis references](/reference/aql/window-function#axis-aware-window-functions) like `'rows'`, `'columns'`, `'x_axis'`, or `'legend'`. If partitions are not specified:
   - If `order` is specified, the table will be partitioned by all other grouping columns.
   - If `order` is not specified, the table will be considered as a single partition.
 
@@ -112,7 +112,7 @@ This approach is particularly useful when:
 
 ## See also
 
-- [`window_sum()`](/reference/window_sum)
-- [`window_count()`](/reference/window_count)
-- [Aggregator Functions](/reference/aggregator-functions)
-- [Window Functions](/reference/window-function)
+- [`window_sum()`](/reference/aql/window_sum)
+- [`window_count()`](/reference/aql/window_count)
+- [Aggregator Functions](/reference/aql/aggregator-functions)
+- [Window Functions](/reference/aql/window-function)

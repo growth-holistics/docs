@@ -119,13 +119,13 @@ case(
 )
 ```
 
-[`is_at_level()`](/reference/miscellaneous-functions#is_at_level) detects which dimension is active and picks the right denominator. The `else: 1` covers the Grand Total row.
+[`is_at_level()`](/reference/aql/miscellaneous-functions#is_at_level) detects which dimension is active and picks the right denominator. The `else: 1` covers the Grand Total row.
 
 <img src="https://cdn.holistics.io/docs/as-code/miscellaneous/is_at_level-v4.png" width="931" height="785" />
 
 ## See also
 
-- [`of_all()`](/reference/of_all) — function reference
-- [`dimensionalize()`](/reference/dimensionalize) — function reference
+- [`of_all()`](/reference/aql/of_all) — function reference
+- [`dimensionalize()`](/reference/aql/dimensionalize) — function reference
 - [Nested aggregation guide](/as-code/guides/aql-nested-aggregation)
 - [Percent of total guide](/as-code/guides/aql-percent-of-total)

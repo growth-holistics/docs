@@ -15,7 +15,7 @@ On this page, we will go through a few basic concepts that you will encounter th
 ### Expression
 A “sentence” written in AQL code that, after being evaluated, will return something, like a table, a table column, or a scalar value. 
 
-For more details, please check out the [Expressions](/reference/expression) page.
+For more details, please check out the [Expressions](/reference/aql/expression) page.
 
 ### Model
 An abstract layer on top of your physical database tables that is defined in a `.model.aml` file in the AML modeling layer. A model contains information about the source type (table, or query), its dimensions, measures, and other meta-data like model documents, owners…
@@ -52,4 +52,4 @@ For a more detailed explanation, please check out the [Context](/as-code/aql/lea
 ### Types
 Type can be understood as the “blueprint”, or the “category” of an object in AQL. Depending on its type, an object can have certain properties.
 
-For more detailed explanation, please check out the [Types](/reference/type-index) page.
+For more detailed explanation, please check out the [Types](/reference/aql/type-index) page.

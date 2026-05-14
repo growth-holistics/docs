@@ -194,7 +194,7 @@ The same dimension used multiple times in a fact table, each with different mean
 **Advanced topics:**
 - [Handle path ambiguity](/docs/joins/path-ambiguity)
 - [Dataset relationships](/docs/datasets/dataset-relationships)
-- [with_relationships() reference](/reference/with_relationships)
+- [with_relationships() reference](/reference/aql/with_relationships)
 
 **Troubleshooting:**
 - [Fan-out issues](/docs/joins/troubleshooting-fanout)

@@ -359,7 +359,7 @@ Dataset e_commerce {
 }
 ```
 
-For more details about this process of **dimensionalize a metric**, please refer to our [dimensionalize](/reference/dimensionalize) doc.
+For more details about this process of **dimensionalize a metric**, please refer to our [dimensionalize](/reference/aql/dimensionalize) doc.
 
 
 #### 2. Visualization
@@ -375,7 +375,7 @@ Now if we add **Category Name is “Audio Gadget”** filter, we can see that th
 
 ## Example 4: Performance tiers with `ntile()`
 
-Sometimes you don't want exact ranks — you want to bucket items into tiers (top 25%, bottom quartile, etc.). [`ntile()`](/reference/ntile) splits an ordered set into N equal-sized buckets.
+Sometimes you don't want exact ranks — you want to bucket items into tiers (top 25%, bottom quartile, etc.). [`ntile()`](/reference/aql/ntile) splits an ordered set into N equal-sized buckets.
 
 The setup is the same as Example 1. We define a dimension on `products` that assigns each product to a quartile based on revenue:
 

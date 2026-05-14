@@ -8,7 +8,7 @@ slug: "/docs/modeling/dynamic-metric-definition/dynamic-currency-conversion"
 :::tip knowledge checkpoint
 A grasp of these concepts will help you understand this documentation better:
 - [Parameter Fields](/docs/modeling/param-fields)
-- [AQL Expression](/reference/expression)
+- [AQL Expression](/reference/aql/expression)
 :::
 
 ## Introduction

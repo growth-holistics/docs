@@ -105,7 +105,7 @@ Dataset products {
 | **Display Parameters** | | | |
 | label (for model) | Changes the way a model appears in the Explore menu | ❌ | |
 | **Filter Parameters** | | | |
-| case_sensitive (for model) | Specifies whether filters are case-sensitive for a model | ✅ | Users can control this with [AQL operator](/reference/operator#text) |
+| case_sensitive (for model) | Specifies whether filters are case-sensitive for a model | ✅ | Users can control this with [AQL operator](/reference/aql/operator#text) |
 | **Query Parameters** | | | | 
 | connection | Changes the database connection for a model | ✅ | using data_source_name property in Dataset as `data_source_name: 'source_name'`|
 | datagroup | Creates a datagroup-caching policy for a model. This parameter has the `label`, `description`, `max_cache_age`, and `sql_trigger` subparameters. | ❌ | Not suppported yet. |

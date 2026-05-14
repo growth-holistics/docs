@@ -106,7 +106,7 @@ Notice how AQL starts with the desired outcome and works backward to identify de
 
 ### SELECT -> explore
 
-The equivalent of a SELECT statement in Holistics is an [explore expression](/reference/explore-expression). Unlike SQL, you don't write explore blocks directly - Holistics generates them through the UI when users build reports.
+The equivalent of a SELECT statement in Holistics is an [explore expression](/reference/aql/explore-expression). Unlike SQL, you don't write explore blocks directly - Holistics generates them through the UI when users build reports.
 
 Instead of writing queries, you focus on building reusable components:
 - **Models** - Business entities (users, orders, products)
@@ -203,7 +203,7 @@ orders
 ```
 
 :::tip Knowledge Checkpoint
-The pipe operator (`|`) chains operations on expressions. In this example, `orders | group(...)` takes `orders` and applies a group on `orders.id` to it. Learn more about [pipe operators in AQL](/reference/pipe).
+The pipe operator (`|`) chains operations on expressions. In this example, `orders | group(...)` takes `orders` and applies a group on `orders.id` to it. Learn more about [pipe operators in AQL](/reference/aql/pipe).
 :::
 
 When choosing the source table, always choose the one that makes logical sense for your aggregation. For example, `count(order_items, orders.id)` would count order items instead of orders.

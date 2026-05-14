@@ -1,7 +1,7 @@
 ---
 title: 'select'
 description: 'AQL Syntax: Retrieves one or multiple fields'
-slug: '/reference/select'
+slug: '/reference/aql/select'
 ---
 import SampleCode from '@site/src/components/SampleCode';
 
@@ -60,7 +60,7 @@ import { example2 } from './select.js';
 
 ## See also
 
-- [`filter()`](/reference/filter)
-- [`group()`](/reference/group)
-- [`unique()`](/reference/unique)
-- [Pipe operator](/reference/pipe)
+- [`filter()`](/reference/aql/filter)
+- [`group()`](/reference/aql/group)
+- [`unique()`](/reference/aql/unique)
+- [Pipe operator](/reference/aql/pipe)

@@ -1,6 +1,6 @@
 ---
 title: "Aggregate Functions (Aggregators)"
-slug: '/reference/aggregator-functions'
+slug: '/reference/aql/aggregator-functions'
 ---
 
 

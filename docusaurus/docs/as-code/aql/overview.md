@@ -45,7 +45,7 @@ This metric can be used in any report, automatically adapting to whatever dimens
 
 ## Why AQL
 
-In the previous version of Holistics' semantic layer (3.0), [**metrics were defined using SQL**](https://docs-v3.holistics.io/docs/model-fields#adding-measures-to-data-model). This approach had the advantage of being familiar to data analysts and addressed SQL's scalability and reusability issues. However, our experience with common yet more advanced analytics use cases: such as [time comparisons](/reference/metric-function#time-based-functions) and metrics with varied [levels of detail](/as-code/amql/level-of-detail). reveals that the effort required is still not ideal.
+In the previous version of Holistics' semantic layer (3.0), [**metrics were defined using SQL**](https://docs-v3.holistics.io/docs/model-fields#adding-measures-to-data-model). This approach had the advantage of being familiar to data analysts and addressed SQL's scalability and reusability issues. However, our experience with common yet more advanced analytics use cases: such as [time comparisons](/reference/aql/metric-function#time-based-functions) and metrics with varied [levels of detail](/as-code/amql/level-of-detail). reveals that the effort required is still not ideal.
 
 To solve those use cases, instead of working directly with the SQL definition of a metric, users often need to return to [build additional models and datasets](https://www.holistics.io/blog/metrics-deserve-better-composition/#use-case-metric-with-nested-aggregation) as a foundation for the metric to function properly. This not only increases the maintenance burden for data analysts but also requires business users to remember to use the correct dataset for each specific use case. This adds mental friction to the adoption of self-service analytics.
 
@@ -54,8 +54,8 @@ The root cause of the problem is due to the [limitation of SQL in terms of compo
 ## Design principles
 
 - **Locality**: Common metrics-based analytics use cases can be done **locally within the metric definition**, without the need to modify the underlying data models and datasets using custom SQL.
-- **Composability**: Metrics logic can be [broken down into smaller components and incrementally composed](/reference/pipe). This enhances maintainability and reusability.
-- **Built-in analytical abilities**: Most common metrics analytics use cases can be done using a [single pre-built AQL function](/reference/metric-function); more complex ones are composed from a few functions.
+- **Composability**: Metrics logic can be [broken down into smaller components and incrementally composed](/reference/aql/pipe). This enhances maintainability and reusability.
+- **Built-in analytical abilities**: Most common metrics analytics use cases can be done using a [single pre-built AQL function](/reference/aql/metric-function); more complex ones are composed from a few functions.
 - **Instant feedback**: A robust type system and IDE allow a faster feedback loop during development compared to SQL.
 - **Query performance**: Semantic understanding of metrics enables more [fine-grained performance optimization](/docs/aggregate-awareness).
 - **Complement, not a replacement of SQL**: AQL is not designed to replace SQL, but to cover [SQL's gap](https://www.holistics.io/blog/metrics-deserve-better-composition/#composition-in-sql) when it comes to metrics.
@@ -84,4 +84,4 @@ For the slow path, work through these pages in order. Each one introduces a sing
 
 Then **[Where to Define AQL](/as-code/aql/where-to-define-aql)** for the model-vs-dataset-vs-ad-hoc decision. Coming from SQL? Read **[AQL vs SQL](/as-code/aql/aql-vs-sql)** and **[Learn AQL from SQL Background](/as-code/aql/from-sql)**.
 
-For copy-paste-ready patterns, jump to **[Examples & Recipes](/as-code/amql/metrics-by-example)**. For function and operator signatures, see the **[Reference](/reference/function)** top-nav.
+For copy-paste-ready patterns, jump to **[Examples & Recipes](/as-code/amql/metrics-by-example)**. For function and operator signatures, see the **[Reference](/reference/aql/function)** top-nav.

@@ -1,7 +1,7 @@
 ---
 title: 'running_total! (deprecated)'
 description: 'AQL Syntax: Evaluate measures along a running dimension with all data'
-slug: '/reference/running_total_all'
+slug: '/reference/aql/running_total_all'
 ---
 
 <!-- Deprecated -->
@@ -18,7 +18,7 @@ This function will be deprecated soon and replaced by another function
 ## Definition
 Modify a measure into a running measure that accumulates values over one or multiple dimensions as it progresses. Note that the running total will be calculated on all data in the model ignoring any filter on the running dimensions.
 
-To calculate a running total of only the data that is visible in the exploration, please use the [running_total](/reference/running_total) function instead. Here is a comparison between `running_total` and `running_total!`:
+To calculate a running total of only the data that is visible in the exploration, please use the [running_total](/reference/aql/running_total) function instead. Here is a comparison between `running_total` and `running_total!`:
 <img src="https://cdn.holistics.io/docs/as-code/compare_running_total.png" width="1736"  height= "704" />
 
 **Syntax**
@@ -48,4 +48,4 @@ New measure that runs along the specified dimension(s) with all data in the mode
 
 ## Sample Usages
 
-See the [running_total](/reference/running_total#sample-usages) documentation for sample usages.
+See the [running_total](/reference/aql/running_total#sample-usages) documentation for sample usages.

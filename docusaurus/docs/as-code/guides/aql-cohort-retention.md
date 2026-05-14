@@ -111,7 +111,7 @@ _Sample data_
 
 Let’s define the acquisition cohort as the month that users made their first purchase.
 
-Since 1 user can make multiple purchases on different days, to find each user's first order date, obtain the earliest order created date (in the `Orders` model) and dimensionalize it by associating it with the User ID in the `Users` model. This can be done by using `min()` function and [`dimensionalize()`](/reference/dimensionalize).
+Since 1 user can make multiple purchases on different days, to find each user's first order date, obtain the earliest order created date (in the `Orders` model) and dimensionalize it by associating it with the User ID in the `Users` model. This can be done by using `min()` function and [`dimensionalize()`](/reference/aql/dimensionalize).
 
 ```aml
 Dataset e_commerce {
@@ -167,7 +167,7 @@ And then, to find out how many users are in this Acquisition Cohort, you will us
 
 :::
 
-First, calculate the **Month since Acquisition** by using the [`date_diff()`](/reference/time-intelligence-functions#date_diff) function.
+First, calculate the **Month since Acquisition** by using the [`date_diff()`](/reference/aql/time-intelligence-functions#date_diff) function.
 
 This dimension is necessary to determine how many users from a specific acquisition cohort return in subsequent months.
 

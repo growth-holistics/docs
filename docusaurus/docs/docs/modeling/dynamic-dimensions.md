@@ -7,7 +7,7 @@ image: "https://media.holistics.io/vgywya-dynamic-dim-switch.png"
 :::tip knowledge checkpoint
 A grasp of these concepts will help you understand this documentation better:
 - [Parameter Fields](/docs/modeling/param-fields)
-- [AQL Expression](/reference/expression)
+- [AQL Expression](/reference/aql/expression)
 - [Dimension](/docs/model-fields#dimensions)
 :::
 
@@ -27,7 +27,7 @@ In the video, you want your metric to be dynamically broken down by `Countries`,
 
 <VideoPlayer src="https://cdn.holistics.io/product/aql-dynamic-dim-selection-20241219-507.mp4" />
 
-This can be implemented using [Parameter Field](/docs/modeling/param-fields) and [AQL Expression](/reference/expression)
+This can be implemented using [Parameter Field](/docs/modeling/param-fields) and [AQL Expression](/reference/aql/expression)
 
 ```typescript
 // This is a model with a dynamic dimension set via a parameter

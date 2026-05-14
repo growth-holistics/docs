@@ -1,11 +1,11 @@
 ---
 title: 'Field Type'
-slug: '/reference/type-field'
+slug: '/reference/aql/type-field'
 ---
 
 :::tip Knowledge Checkpoint
 This documentation assumes you are familiar with the following concepts:
-- [Table Type](/reference/type-table)
+- [Table Type](/reference/aql/type-table)
 - [Origin Model](/as-code/amql/aql-concepts-origin)
 :::
 

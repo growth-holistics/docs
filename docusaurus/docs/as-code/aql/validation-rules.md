@@ -111,7 +111,7 @@ dimension product_category {
 
 **Use `dimensionalize()` to access the many side of a relationship**
 
-To pull aggregated information from the "many" side into a dimension, wrap with [`dimensionalize()`](/reference/dimensionalize). This collapses the aggregation to a fixed grain so the result behaves as a dimension.
+To pull aggregated information from the "many" side into a dimension, wrap with [`dimensionalize()`](/reference/aql/dimensionalize). This collapses the aggregation to a fixed grain so the result behaves as a dimension.
 
 ```aml
 // ✅ Good

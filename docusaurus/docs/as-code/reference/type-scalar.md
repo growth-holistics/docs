@@ -1,6 +1,6 @@
 ---
 title: 'Scalar Type'
-slug: '/reference/type-scalar'
+slug: '/reference/aql/type-scalar'
 ---
 
 <!-- Deprecated -->

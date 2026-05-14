@@ -3,12 +3,12 @@ title: window_var
 description: >
   AQL Window Function: A window aggregation function that returns the (sample) variance of
   rows in a range relative to the current row.
-slug: '/reference/window_var'
+slug: '/reference/aql/window_var'
 ---
 
 :::tip Knowledge Checkpoint
 Readings that will help you understand this documentation better:
-- [Window Functions Overview](/reference/window-function)
+- [Window Functions Overview](/reference/aql/window-function)
 :::
 
 ## Definition
@@ -44,7 +44,7 @@ window_var(revenue, order: 'legend', partition: 'x_axis')   // Running variance 
   - If `order` is not specified, the range is `..` (from the first row to the last row).
 - `order` (**required**, **repeatable**): A field that is used for ordering. The order defaults to ascending. The order can be set explicitly with `asc()` or `desc()`.
 
-  You can also use [axis references](/reference/window-function#axis-aware-window-functions):
+  You can also use [axis references](/reference/aql/window-function#axis-aware-window-functions):
   - `'rows'` or `'x_axis'`: Order by row position in the visualization
   - `'columns'` or `'legend'`: Order by column position in the visualization
 
@@ -53,7 +53,7 @@ window_var(revenue, order: 'legend', partition: 'x_axis')   // Running variance 
   :::warning
   If the specified order does not uniquely identify rows, the result of the function can be non-deterministic. For example, if you use `order: users.age`, and there are multiple users with the same age in the same partition, the result can be unexpected.
   :::
-- `partition` or `reset` (**repeatable**, **optional**): A field that is used for partitioning the table. You can also use [axis references](/reference/window-function#axis-aware-window-functions) like `'rows'`, `'columns'`, `'x_axis'`, or `'legend'`. If partitions are not specified:
+- `partition` or `reset` (**repeatable**, **optional**): A field that is used for partitioning the table. You can also use [axis references](/reference/aql/window-function#axis-aware-window-functions) like `'rows'`, `'columns'`, `'x_axis'`, or `'legend'`. If partitions are not specified:
   - If `order` is specified, the table will be partitioned by all other grouping columns.
   - If `order` is not specified, the table will be considered as a single partition.
 
@@ -63,10 +63,10 @@ The (sample) variance of the current row and the rows within the specified range
 
 ## Sample Usages
 
-Please refer to the sample usages in [window_stdev](/reference/window_stdev#sample-usages).
+Please refer to the sample usages in [window_stdev](/reference/aql/window_stdev#sample-usages).
 
 ## See also
 
-- [`window_varp()`](/reference/window_varp)
-- [`window_stdev()`](/reference/window_stdev)
-- [Window Functions](/reference/window-function)
+- [`window_varp()`](/reference/aql/window_varp)
+- [`window_stdev()`](/reference/aql/window_stdev)
+- [Window Functions](/reference/aql/window-function)

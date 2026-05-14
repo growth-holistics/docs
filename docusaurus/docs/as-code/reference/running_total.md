@@ -1,7 +1,7 @@
 ---
 title: 'running_total'
 description: 'AQL Function: Calculate a metric from starting of time (visible data by default) to the current period'
-slug: '/reference/running_total'
+slug: '/reference/aql/running_total'
 ---
 
 ## Definition
@@ -111,8 +111,8 @@ running_total(
 
 ## See also
 
-- [`period_to_date()`](/reference/period_to_date)
-- [`exact_period()`](/reference/exact_period)
-- [`relative_period()`](/reference/relative_period)
-- [`trailing_period()`](/reference/trailing_period)
+- [`period_to_date()`](/reference/aql/period_to_date)
+- [`exact_period()`](/reference/aql/exact_period)
+- [`relative_period()`](/reference/aql/relative_period)
+- [`trailing_period()`](/reference/aql/trailing_period)
 - [Time Comparisons](/as-code/aql/learn/time-comparisons)

@@ -25,8 +25,8 @@ SQL forces one shape: `SELECT ... FROM ... WHERE ... GROUP BY ...`. AQL doesn't.
 
 Say you want **total order value for Singapore**. You need two steps:
 
-- [`filter()`](/reference/filter) — keep only Singapore orders.
-- [`sum()`](/reference/aggregator-functions#sum) — add up the totals.
+- [`filter()`](/reference/aql/filter) — keep only Singapore orders.
+- [`sum()`](/reference/aql/aggregator-functions#sum) — add up the totals.
 
 With pipes:
 
@@ -65,7 +65,7 @@ If a step expects a table and you hand it a scalar (or vice versa), the chain br
 - Reusable fragments — `users | filter(users.is_active)` can be a building block.
 - Debugging — comment out a single line to see the intermediate result.
 
-For the full signature and edge cases, see the [pipe reference](/reference/pipe).
+For the full signature and edge cases, see the [pipe reference](/reference/aql/pipe).
 
 ## Next
 

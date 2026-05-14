@@ -1,6 +1,6 @@
 ---
 title: "Null/Zero Functions"
-slug: '/reference/null-and-zero-functions'
+slug: '/reference/aql/null-and-zero-functions'
 ---
 
 ### coalesce

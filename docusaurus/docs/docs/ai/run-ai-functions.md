@@ -28,12 +28,12 @@ These are the AI functions available in Holistics's AQL. Behind the scene, Holis
 
 | Function | Description | Example Usage | Return Type |
 |----------|-------------|---------------|-------------|
-| **[ai_complete()](/reference/ai-functions#ai_complete)** | Query an AI model with custom prompts | `ai_complete('gpt-4', concat('Summarize this review: ', comment))` | Text |
-| **[ai_classify()](/reference/ai-functions#ai_classify)** | Classify text into predefined categories | `ai_classify(ticket_text, 'bug', 'feature', 'question')` | Text (category) |
-| **[ai_similarity()](/reference/ai-functions#ai_similarity)** | Calculate semantic similarity between texts | `ai_similarity(product_desc1, product_desc2)` | Number (0-1) |
-| **[ai_summarize()](/reference/ai-functions#ai_summarize)** | Generate concise summaries of long text | `ai_summarize(article_content)` | Text |
+| **[ai_complete()](/reference/aql/ai-functions#ai_complete)** | Query an AI model with custom prompts | `ai_complete('gpt-4', concat('Summarize this review: ', comment))` | Text |
+| **[ai_classify()](/reference/aql/ai-functions#ai_classify)** | Classify text into predefined categories | `ai_classify(ticket_text, 'bug', 'feature', 'question')` | Text (category) |
+| **[ai_similarity()](/reference/aql/ai-functions#ai_similarity)** | Calculate semantic similarity between texts | `ai_similarity(product_desc1, product_desc2)` | Number (0-1) |
+| **[ai_summarize()](/reference/aql/ai-functions#ai_summarize)** | Generate concise summaries of long text | `ai_summarize(article_content)` | Text |
 
-For detailed syntax and more examples, see the [AI Functions Reference](/reference/ai-functions).
+For detailed syntax and more examples, see the [AI Functions Reference](/reference/aql/ai-functions).
 
 
 ## How it works & examples
@@ -357,6 +357,6 @@ AI chat demo:
 
 ## Next steps
 
-- Explore the [AI Functions Reference](/reference/ai-functions) for detailed syntax
+- Explore the [AI Functions Reference](/reference/aql/ai-functions) for detailed syntax
 - Join the [Holistics Community](https://community.holistics.io) to share use cases
 - Contact support for help with specific implementations

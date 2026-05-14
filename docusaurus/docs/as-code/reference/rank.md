@@ -4,18 +4,18 @@ description: >
   AQL Window Function: A window function that returns the rank of rows within a
   partition of a table. Tie values are assigned the same rank. The next rank in
   the sequence is not consecutive. E.g. 1, 1, 3, 4, 4, 6, ...
-slug: '/reference/rank'
+slug: '/reference/aql/rank'
 ---
 
 :::tip Knowledge Checkpoint
 Readings that will help you understand this documentation better:
-- [Window Functions Overview](/reference/window-function)
+- [Window Functions Overview](/reference/aql/window-function)
 :::
 
 ## Definition
 A window function that returns the rank of rows within a partition of a table. Tie values are assigned the same rank. The next rank in the sequence is not consecutive. E.g. 1, 1, 3, 4, 4, 6, ...
 
-To get consecutive rank, use [dense_rank](/reference/dense_rank).
+To get consecutive rank, use [dense_rank](/reference/aql/dense_rank).
 
 **Syntax**
 ```aml
@@ -38,11 +38,11 @@ rank(order: revenue | desc(), partition: 'rows') // Rank within each row
 
 
 **Input**
-- `order` (**required**, **repeatable**): A field that is used for ordering. The order defaults to ascending. The order can be set explicitly with `asc()` or `desc()`. You can also use [axis references](/reference/window-function#axis-aware-window-functions):
+- `order` (**required**, **repeatable**): A field that is used for ordering. The order defaults to ascending. The order can be set explicitly with `asc()` or `desc()`. You can also use [axis references](/reference/aql/window-function#axis-aware-window-functions):
   - `'rows'` or `'x_axis'`: Order by dimensions mapped to rows/x-axis
   - `'columns'` or `'legend'`: Order by dimensions mapped to columns/legend
   - E.g. `rank(order: count(orders.id) | desc())` or `rank(order: 'rows')`
-- `partition` (**repeatable**, **optional**): A field that is used for partitioning the table. You can use [axis references](/reference/window-function#axis-aware-window-functions) like `'rows'`, `'columns'`, `'x_axis'`, or `'legend'`. E.g. `rank(order: count(orders.id), partition: orders.status)` or `rank(order: revenue, partition: 'rows')`
+- `partition` (**repeatable**, **optional**): A field that is used for partitioning the table. You can use [axis references](/reference/aql/window-function#axis-aware-window-functions) like `'rows'`, `'columns'`, `'x_axis'`, or `'legend'`. E.g. `rank(order: count(orders.id), partition: orders.status)` or `rank(order: revenue, partition: 'rows')`
 
 **Output**
 
@@ -85,7 +85,7 @@ import { example4 } from './rank.js'
 
 ## See also
 
-- [`dense_rank()`](/reference/dense_rank) — same value gets same rank, no gaps
-- [`percent_rank()`](/reference/percent_rank)
-- [`ntile()`](/reference/ntile)
-- [Window Functions](/reference/window-function)
+- [`dense_rank()`](/reference/aql/dense_rank) — same value gets same rank, no gaps
+- [`percent_rank()`](/reference/aql/percent_rank)
+- [`ntile()`](/reference/aql/ntile)
+- [Window Functions](/reference/aql/window-function)

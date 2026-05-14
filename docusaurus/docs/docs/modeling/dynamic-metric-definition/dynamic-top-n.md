@@ -8,8 +8,8 @@ slug: "/docs/modeling/dynamic-metric-definition/dynamic-top-n"
 :::tip knowledge checkpoint
 A grasp of these concepts will help you understand this documentation better:
 - [Parameter Fields](/docs/modeling/param-fields)
-- [AQL Expression](/reference/expression)
-- [Top Function](/reference/top)
+- [AQL Expression](/reference/aql/expression)
+- [Top Function](/reference/aql/top)
 :::
 
 ## Introduction
@@ -87,7 +87,7 @@ Dataset ecommerce {
 
 ### Step 3: Use Dynamic Top N in AQL Condition
 
-In your visualization, use the [AQL Condition](/reference/aql-condition) to filter results to only show the top N users based on total orders.
+In your visualization, use the [AQL Condition](/reference/aql/aql-condition) to filter results to only show the top N users based on total orders.
 
 <img alt="AQL Condition UI showing a dynamic Top N filter using a parameter" src="https://media.holistics.io/8e9db0b3-aql-condition-topn-dynamic.png" />
 
@@ -130,5 +130,5 @@ The `top()` function here:
 
 - [Dynamic Metrics Selection](/docs/modeling/dynamic-measures)
 - [Dynamic Dimensions Selection](/docs/modeling/dynamic-dimensions)
-- [Top Function Reference](/reference/top)
-- [Bottom Function Reference](/reference/bottom)
+- [Top Function Reference](/reference/aql/top)
+- [Bottom Function Reference](/reference/aql/bottom)

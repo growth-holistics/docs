@@ -1,6 +1,6 @@
 ---
 title: 'Truefalse'
-slug: '/reference/type-truefalse'
+slug: '/reference/aql/type-truefalse'
 ---
 
 

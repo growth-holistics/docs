@@ -116,7 +116,7 @@ explore {
 
 <VideoPlayer src="https://media.holistics.io/a1801e3e-filter-keep-grains.mp4" />
 
-For more details, see the [`keep_grains`](/reference/keep) documentation.
+For more details, see the [`keep_grains`](/reference/aql/keep) documentation.
 
 By keeping the metric at the `users` grain, filters on other models won't affect which users appear in your results. Users with no delivered orders will still show up with a count of zero.
 

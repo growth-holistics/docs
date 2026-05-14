@@ -1,11 +1,11 @@
 ---
 title: 'bottom'
 description: 'AQL Syntax: To return bottom rows'
-slug: '/reference/bottom'
+slug: '/reference/aql/bottom'
 ---
 
 ## Definition
-Find the bottom N values of a [dimension](/reference/type-dimension), based on specified measures. The bottom rows are determined by the specified measures, in ascending order. Default to use 'skip' logic, which is the same as the [rank](/reference/rank) function. To use 'dense' logic, use the `logic: 'dense'` parameter.
+Find the bottom N values of a [dimension](/reference/aql/type-dimension), based on specified measures. The bottom rows are determined by the specified measures, in ascending order. Default to use 'skip' logic, which is the same as the [rank](/reference/aql/rank) function. To use 'dense' logic, use the `logic: 'dense'` parameter.
 
 **Syntax**
 ```aml
@@ -46,7 +46,7 @@ import { example2 } from './bottom.js';
 
 <SampleCode title="Bottom 5 users by Number of Orders using Dense Rank" rawResult={example2} />
 
-Bottom is especially useful when used with [where](/reference/where) to filter measure to only include the bottom values.
+Bottom is especially useful when used with [where](/reference/aql/where) to filter measure to only include the bottom values.
 
 import { example3 } from './bottom.js';
 
@@ -60,7 +60,7 @@ import { example4 } from './bottom.js';
 
 ## See also
 
-- [`top()`](/reference/top)
-- [`group()`](/reference/group)
-- [`rank()`](/reference/rank)
-- [Pipe operator](/reference/pipe)
+- [`top()`](/reference/aql/top)
+- [`group()`](/reference/aql/group)
+- [`rank()`](/reference/aql/rank)
+- [Pipe operator](/reference/aql/pipe)

@@ -1,7 +1,7 @@
 ---
 title: 'dimensionalize (previously exact_grains)'
 description: 'AQL Syntax: always evaluate an expression using certain grains; Dimensionalized Measure'
-slug: '/reference/dimensionalize'
+slug: '/reference/aql/dimensionalize'
 ---
 
 :::info
@@ -78,7 +78,7 @@ Using the above metric to find Average Customer Lifetime Value per Continent
 
 ## See also
 
-- [`of_all()`](/reference/of_all)
-- [`keep()`](/reference/keep)
+- [`of_all()`](/reference/aql/of_all)
+- [`keep()`](/reference/aql/keep)
 - [Level of Detail](/as-code/aql/learn/level-of-detail)
 - [Order of Operations](/as-code/aql/order-of-operations)

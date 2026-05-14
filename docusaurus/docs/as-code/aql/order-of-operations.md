@@ -4,7 +4,7 @@ description: "When filters fire, when metrics evaluate, and why an of_all() can 
 ---
 
 :::tip Short version
-Filters on **dimensions** are applied *before* aggregation. Filters on **metrics** are applied *after*. When a metric uses [`of_all()`](/reference/of_all) to exclude a dimension, filters on that excluded dimension are ignored too. that's the gotcha this page exists for.
+Filters on **dimensions** are applied *before* aggregation. Filters on **metrics** are applied *after*. When a metric uses [`of_all()`](/reference/aql/of_all) to exclude a dimension, filters on that excluded dimension are ignored too. that's the gotcha this page exists for.
 :::
 
 ## The pipeline

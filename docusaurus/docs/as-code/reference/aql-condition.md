@@ -1,12 +1,12 @@
 ---
 title: 'AQL Condition'
 description: "Leverage AQL Condition for advanced filtering use cases"
-slug: '/reference/aql-condition'
+slug: '/reference/aql/aql-condition'
 ---
 
 ## Introduction
 
-AQL Condition is an expression that lets you apply complex criteria to your [explore](/reference/explore-expression). It follows the structure of the `condition` parameter in the **[where](/reference/where#definition)** function.
+AQL Condition is an expression that lets you apply complex criteria to your [explore](/reference/aql/explore-expression). It follows the structure of the `condition` parameter in the **[where](/reference/aql/where#definition)** function.
 
 Here's an example of an explore with AQL metrics:
 

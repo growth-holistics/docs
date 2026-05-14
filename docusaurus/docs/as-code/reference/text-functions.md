@@ -1,7 +1,7 @@
 ---
 title: "Text Functions"
 description: "This page provides a comprehensive list of text manipulation functions for string operations."
-slug: '/reference/text-functions'
+slug: '/reference/aql/text-functions'
 ---
 
 ### concat

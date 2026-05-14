@@ -3,12 +3,12 @@ title: 'ntile'
 description: >
   AQL Window Function: A window function that divides the rows within a
   partition into a specified number of ranked groups. It assigns a rank (bucket number) to each row.
-slug: '/reference/ntile'
+slug: '/reference/aql/ntile'
 ---
 
 :::tip Knowledge Checkpoint
 Readings that will help you understand this documentation better:
-- [Window Functions Overview](/reference/window-function)
+- [Window Functions Overview](/reference/aql/window-function)
 :::
 
 ## Definition
@@ -36,11 +36,11 @@ ntile(5, order: revenue | desc(), partition: 'rows') // Divide into 5 groups wit
 
 **Input**
 - `ranks` (**required**, **number**): The number of ranked groups to divide the rows into.
-- `order` (**required**, **repeatable**): A field that is used for ordering. The order defaults to ascending. The order can be set explicitly with `asc()` or `desc()`. You can also use [axis references](/reference/window-function#axis-aware-window-functions):
+- `order` (**required**, **repeatable**): A field that is used for ordering. The order defaults to ascending. The order can be set explicitly with `asc()` or `desc()`. You can also use [axis references](/reference/aql/window-function#axis-aware-window-functions):
   - `'rows'` or `'x_axis'`: Order by dimensions mapped to rows/x-axis
   - `'columns'` or `'legend'`: Order by dimensions mapped to columns/legend
   - E.g. `ntile(4, order: count(orders.id) | desc())` or `ntile(4, order: 'rows')`
-- `partition` (**repeatable**, **optional**): A field that is used for partitioning the table. You can also use [axis references](/reference/window-function#axis-aware-window-functions) like `'rows'`, `'columns'`, `'x_axis'`, or `'legend'`. E.g. `ntile(4, order: count(orders.id), partition: orders.status)` or `ntile(4, order: revenue, partition: 'rows')`
+- `partition` (**repeatable**, **optional**): A field that is used for partitioning the table. You can also use [axis references](/reference/aql/window-function#axis-aware-window-functions) like `'rows'`, `'columns'`, `'x_axis'`, or `'legend'`. E.g. `ntile(4, order: count(orders.id), partition: orders.status)` or `ntile(4, order: revenue, partition: 'rows')`
 
 **Output**
 
@@ -48,7 +48,7 @@ The rank group (or bucket number) the current row belongs to, between 1 and `ran
 
 ## See also
 
-- [`rank()`](/reference/rank)
-- [`dense_rank()`](/reference/dense_rank)
-- [`percent_rank()`](/reference/percent_rank)
-- [Window Functions](/reference/window-function)
+- [`rank()`](/reference/aql/rank)
+- [`dense_rank()`](/reference/aql/dense_rank)
+- [`percent_rank()`](/reference/aql/percent_rank)
+- [Window Functions](/reference/aql/window-function)

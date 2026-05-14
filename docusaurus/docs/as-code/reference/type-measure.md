@@ -1,6 +1,6 @@
 ---
 title: 'Measure'
-slug: '/reference/type-measure'
+slug: '/reference/aql/type-measure'
 ---
 
 

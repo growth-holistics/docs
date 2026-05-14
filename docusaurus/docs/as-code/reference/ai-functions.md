@@ -1,7 +1,7 @@
 ---
 title: "AI Functions"
 description: "All AI functions available in AQL for natural language processing and machine learning tasks."
-slug: '/reference/ai-functions'
+slug: '/reference/aql/ai-functions'
 ---
 
 :::warning Platform Availability

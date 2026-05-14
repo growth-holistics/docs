@@ -1,6 +1,6 @@
 ---
 title: 'with_relationships'
-slug: '/reference/with_relationships'
+slug: '/reference/aql/with_relationships'
 ---
 
 ### Definition

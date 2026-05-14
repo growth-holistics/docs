@@ -3,12 +3,12 @@ title: 'first_value'
 description: >
   AQL Window Function: Returns the value of an expression from the first row
   of the window frame.
-slug: '/reference/first_value'
+slug: '/reference/aql/first_value'
 ---
 
 :::tip Knowledge Checkpoint
 Readings that will help you understand this documentation better:
-- [Window Functions Overview](/reference/window-function)
+- [Window Functions Overview](/reference/aql/window-function)
 :::
 
 ## Definition
@@ -35,11 +35,11 @@ first_value(sales, order: 'x_axis' | desc())                 // First value in r
 
 **Input**
 - `expr` (**required**): The expression to retrieve the first value from.
-- `order` (**required**, **repeatable**): A field that is used for ordering. The order defaults to ascending. The order can be set explicitly with `asc()` or `desc()`. You can also use [axis references](/reference/window-function#axis-aware-window-functions):
+- `order` (**required**, **repeatable**): A field that is used for ordering. The order defaults to ascending. The order can be set explicitly with `asc()` or `desc()`. You can also use [axis references](/reference/aql/window-function#axis-aware-window-functions):
   - `'rows'` or `'x_axis'`: Order by dimensions mapped to rows/x-axis
   - `'columns'` or `'legend'`: Order by dimensions mapped to columns/legend
   - E.g. `first_value(count(orders.id), order: users.created_at | desc())` or `first_value(revenue, order: 'rows')`
-- `partition` (**repeatable**, **optional**): A field that is used for partitioning the table. You can also use [axis references](/reference/window-function#axis-aware-window-functions) like `'rows'`, `'columns'`, `'x_axis'`, or `'legend'`. E.g. `first_value(count(orders.id), order: users.created_at, partition: orders.status)` or `first_value(revenue, order: 'columns', partition: 'rows')`
+- `partition` (**repeatable**, **optional**): A field that is used for partitioning the table. You can also use [axis references](/reference/aql/window-function#axis-aware-window-functions) like `'rows'`, `'columns'`, `'x_axis'`, or `'legend'`. E.g. `first_value(count(orders.id), order: users.created_at, partition: orders.status)` or `first_value(revenue, order: 'columns', partition: 'rows')`
 
 **Output**
 
@@ -47,7 +47,7 @@ The value of the expression from the first row of the window frame. If no partit
 
 ## See also
 
-- [`last_value()`](/reference/last_value)
-- [`nth_value()`](/reference/nth_value)
-- [`previous()`](/reference/previous)
-- [Window Functions](/reference/window-function)
+- [`last_value()`](/reference/aql/last_value)
+- [`nth_value()`](/reference/aql/nth_value)
+- [`previous()`](/reference/aql/previous)
+- [Window Functions](/reference/aql/window-function)

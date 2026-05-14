@@ -1,7 +1,7 @@
 ---
 title: "SQL Passthrough Functions"
 description: "SQL passthrough functions allow you to call native database functions directly within AQL queries."
-slug: '/reference/sql-passthrough-functions'
+slug: '/reference/aql/sql-passthrough-functions'
 ---
 
 SQL passthrough functions provide a way to leverage native database-specific functions that aren't directly supported in AQL. These functions act as a bridge, allowing you to pass SQL function calls directly to your underlying database while maintaining type safety in your AQL queries.

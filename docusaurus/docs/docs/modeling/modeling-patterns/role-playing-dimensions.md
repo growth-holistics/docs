@@ -24,12 +24,12 @@ This means you cannot have multiple active relationships from `fct_orders` to `d
 
 Holistics provides two approaches to handle role-playing dimensions:
 
-1. **Using [`with_relationships()`](/reference/with_relationships)** - Define multiple relationships (only one active) and explicitly specify which relationship each metric should use
+1. **Using [`with_relationships()`](/reference/aql/with_relationships)** - Define multiple relationships (only one active) and explicitly specify which relationship each metric should use
 2. **Using [`extend()`](/as-code/aml/extend)** - Create separate extended models for each role, avoiding the one-active-relationship limitation
 
 Let's explore both approaches.
 
-## Approach 1: Using [`with_relationships()`](/reference/with_relationships)
+## Approach 1: Using [`with_relationships()`](/reference/aql/with_relationships)
 
 This approach uses a single date dimension with multiple relationships, where you explicitly specify which relationship to use for each metric.
 
@@ -289,4 +289,4 @@ This approach offers:
 
 - [Back to overview](/docs/modeling-patterns)
 - [AML extend documentation](/as-code/aml/extend)
-- [`with_relationships()` reference](/reference/with_relationships)
+- [`with_relationships()` reference](/reference/aql/with_relationships)

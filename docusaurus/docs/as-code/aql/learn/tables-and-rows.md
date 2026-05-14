@@ -39,9 +39,9 @@ You can combine columns too. `order_items.quantity * order_items.price` is a **r
 
 That walk-through-the-rows process is called **iteration**. Most AQL functions iterate. A few you'll meet next:
 
-- [`select`](/reference/select) — walks rows, produces a new table with just the columns you ask for.
-- [`filter`](/reference/filter) — walks rows, keeps only the ones matching a condition.
-- [`sum`](/reference/aggregator-functions#sum) — walks rows, adds up a column into one number.
+- [`select`](/reference/aql/select) — walks rows, produces a new table with just the columns you ask for.
+- [`filter`](/reference/aql/filter) — walks rows, keeps only the ones matching a condition.
+- [`sum`](/reference/aql/aggregator-functions#sum) — walks rows, adds up a column into one number.
 
 For example, the total revenue across the table:
 

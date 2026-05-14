@@ -1,6 +1,6 @@
 ---
 title: 'Dimension (reference)'
-slug: '/reference/type-dimension'
+slug: '/reference/aql/type-dimension'
 ---
 
 ## Definition
@@ -34,7 +34,7 @@ users | group(concat(users.first_name, " ", users.last_name)) | select(count(use
 //            Error: `group` expects `Dimension` but got `Text`
 ```
 
-This happens because [group](/reference/group) only accepts references to dimensions, not arbitrary expressions.
+This happens because [group](/reference/aql/group) only accepts references to dimensions, not arbitrary expressions.
 
 To fix this issue, you must define a `users.full_name` field to pass into `group`:
 

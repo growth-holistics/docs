@@ -1,7 +1,7 @@
 ---
 title: "Mathematical Functions"
 description: "All mathematical functions available in AQL."
-slug: '/reference/math-functions'
+slug: '/reference/aql/math-functions'
 ---
 
 

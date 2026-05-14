@@ -66,7 +66,7 @@ orders | select(orders.id, orders.discount * sum(order_items.value))
 
 ## When relationships are ambiguous
 
-If two models are connected by more than one path, AQL won't guess. Either deactivate the paths you don't want in the dataset, or override per-metric with [`with_relationships()`](/reference/with_relationships):
+If two models are connected by more than one path, AQL won't guess. Either deactivate the paths you don't want in the dataset, or override per-metric with [`with_relationships()`](/reference/aql/with_relationships):
 
 ```aml
 sum(order_items.revenue)

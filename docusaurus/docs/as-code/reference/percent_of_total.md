@@ -1,7 +1,7 @@
 ---
 title: percent_of_total
 description: Calculates the percentage of a metric relative to different totals (row, column, or grand total).
-slug: '/reference/percent_of_total'
+slug: '/reference/aql/percent_of_total'
 ---
 
 ## Definition
@@ -114,4 +114,4 @@ In non-pivot tables:
 
 - [Level of Detail (LOD) Guide](/as-code/amql/level-of-detail)
 - [Percent of Total Guide](/as-code/guides/aql-percent-of-total)
-- [of_all() Function](/reference/of_all)
+- [of_all() Function](/reference/aql/of_all)

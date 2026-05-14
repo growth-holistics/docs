@@ -249,7 +249,7 @@ For more details on migrating models and explores, see the following guides:
 | **Field Reference Parameters** | | | |
 | dimension | list of dimensions | ✅ | [Dimension migration guide](/docs/from-others/looker/dimension-migration) |
 | measure | list of measures | ✅ | [Measure migration guide](/docs/from-others/looker/measure-migration) |
-| dimension_group | Creates several time-based dimensions at the same time | ✅ | Holistics has several equivalent options: <br/>- [Date Drill](/docs/interactions/date-drills) <br/>- [Date Part](/docs/datetimes/date-parts) <br/>- [Time Intelligence Functions](/reference/time-intelligence-functions) |
+| dimension_group | Creates several time-based dimensions at the same time | ✅ | Holistics has several equivalent options: <br/>- [Date Drill](/docs/interactions/date-drills) <br/>- [Date Part](/docs/datetimes/date-parts) <br/>- [Time Intelligence Functions](/reference/aql/time-intelligence-functions) |
 | sets | Define a set of dimensions and measures to be used in other parameters | ✅ | Holistics doesn't have the exact set concept, but we a wide range of reusability features such as: <br/>- [Constant](/as-code/aml/constant)<br/>- [Function](/as-code/aml/func)<br/>- [Extend](/as-code/aml/extend)<br/>- [String Interpolation](/as-code/aml/string-interpolation) |
 | parameter, filter for Templated filters | Creates a filter-only field that can be used to filter Explores, Looks, and dashboards but that cannot be added to a result set. | ✅ | [Query Parameter](/docs/query-parameters) |
 

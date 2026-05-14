@@ -1,6 +1,6 @@
 ---
 title: 'Number'
-slug: '/reference/type-number'
+slug: '/reference/aql/type-number'
 ---
 
 

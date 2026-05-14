@@ -59,8 +59,8 @@ Most metric questions resolve once you answer two questions:
 | Shape | Example | Where to go |
 |---|---|---|
 | Multiple tables/models | `order_items \| sum(order_items.quantity * products.price)` | [Cross-Model Queries](/as-code/aql/learn/cross-model) |
-| Filtered by condition | `avg(order_items.quantity) \| where(order_items.created_at matches @(last 3 months))` | [where()](/reference/where) + [logical operators](/reference/operator#logical-operator) |
-| Running / accumulated | `orders.total \| running_total(orders.created_at \| year())` | [Cumulative Metrics](/as-code/guides/aql-cumulative-metrics), [window_sum](/reference/window_sum) |
+| Filtered by condition | `avg(order_items.quantity) \| where(order_items.created_at matches @(last 3 months))` | [where()](/reference/aql/where) + [logical operators](/reference/aql/operator#logical-operator) |
+| Running / accumulated | `orders.total \| running_total(orders.created_at \| year())` | [Cumulative Metrics](/as-code/guides/aql-cumulative-metrics), [window_sum](/reference/aql/window_sum) |
 | Different time period | `orders.count \| relative_period(orders.created_at, interval(-1 year))` | [Period Comparison](/as-code/guides/aql-period-comparison) |
 
 ### Multi-aggregation metrics
@@ -163,7 +163,7 @@ sum(order_items.revenue)
   )
 ```
 
-See [`with_relationships`](/reference/with_relationships).
+See [`with_relationships`](/reference/aql/with_relationships).
 
 ### Semi-additive metrics
 
@@ -178,4 +178,4 @@ See [Semi-Additive Calculation](/as-code/guides/aql-semi-additive-calculation).
 
 ---
 
-In Holistics, data exploration is typically done through the UI, which generates AQL queries in the [`explore { }`](/reference/explore-expression) format. The examples here show AML metric definitions — in practice, you define metrics once in AML and the UI generates the explore syntax for you.
+In Holistics, data exploration is typically done through the UI, which generates AQL queries in the [`explore { }`](/reference/aql/explore-expression) format. The examples here show AML metric definitions — in practice, you define metrics once in AML and the UI generates the explore syntax for you.

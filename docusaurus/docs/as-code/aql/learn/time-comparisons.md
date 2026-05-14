@@ -51,12 +51,12 @@ Drop `revenue_yoy_pct` into a monthly trend chart and every month shows its YoY 
 
 | Want… | Function |
 |---|---|
-| Shift back by an interval | [`relative_period`](/reference/relative_period) |
-| Compare to the same date in a previous year/quarter | [`exact_period`](/reference/exact_period) |
-| Year-to-date / month-to-date | [`period_to_date`](/reference/period_to_date) |
-| Rolling window (last N days) | [`trailing_period`](/reference/trailing_period) |
-| Running total | [`running_total`](/reference/running_total) |
-| Compare to the previous row's value | [`previous`](/reference/previous) |
+| Shift back by an interval | [`relative_period`](/reference/aql/relative_period) |
+| Compare to the same date in a previous year/quarter | [`exact_period`](/reference/aql/exact_period) |
+| Year-to-date / month-to-date | [`period_to_date`](/reference/aql/period_to_date) |
+| Rolling window (last N days) | [`trailing_period`](/reference/aql/trailing_period) |
+| Running total | [`running_total`](/reference/aql/running_total) |
+| Compare to the previous row's value | [`previous`](/reference/aql/previous) |
 
 ## Why this is one definition, not many
 
@@ -69,5 +69,5 @@ This is the payoff of [metric context](/as-code/aql/learn/metric-context): once 
 You've now seen every major piece of AQL. From here:
 
 - **[Examples & Recipes](/as-code/amql/metrics-by-example)**: short, copy-paste patterns on a shared e-commerce schema.
-- **[Reference](/reference/function)**: function signatures.
+- **[Reference](/reference/aql/function)**: function signatures.
 - **[AQL Best Practices](/as-code/aql/best-practices)**: what to do and not do.
