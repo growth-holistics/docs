@@ -555,6 +555,11 @@ const sidebars = {
           items: [
             {
               type: "doc",
+              id: "as-code/aql/learn/what-aql-is-for",
+              label: "What AQL Is For",
+            },
+            {
+              type: "doc",
               id: "as-code/aql/learn/pipe",
               label: "The Pipe Operator",
             },

@@ -68,21 +68,22 @@ For the slow path, work through these pages in order. Each one introduces a sing
 
 **Foundations**
 
-1. **[The pipe operator](/as-code/aql/learn/pipe)** — `|` chains steps left-to-right.
-2. **[Filtering](/as-code/aql/learn/filtering)** — `where()` vs `filter()`.
-3. **[Grouping and aggregation](/as-code/aql/learn/grouping)** — turn many rows into one number per group.
+1. **[What AQL is for](/as-code/aql/learn/what-aql-is-for)** — the destination: metrics defined once, queried anywhere.
+2. **[The pipe operator](/as-code/aql/learn/pipe)** — `|` chains steps left-to-right.
+3. **[Filtering](/as-code/aql/learn/filtering)** — `where()` vs `filter()`.
+4. **[Grouping and aggregation](/as-code/aql/learn/grouping)** — turn many rows into one number per group.
 
 **Metrics**
 
-4. **[Cross-model queries](/as-code/aql/learn/cross-model)** — reference columns from related models without writing joins.
-5. **[Defining a metric](/as-code/aql/learn/defining-a-metric)** — name an aggregation so you can reuse it.
-6. **[Metric context](/as-code/aql/learn/metric-context)** — why the same metric returns different numbers in different reports.
+5. **[Cross-model queries](/as-code/aql/learn/cross-model)** — reference columns from related models without writing joins.
+6. **[Defining a metric](/as-code/aql/learn/defining-a-metric)** — name an aggregation so you can reuse it.
+7. **[Metric context](/as-code/aql/learn/metric-context)** — why the same metric returns different numbers in different reports.
 
 **Advanced patterns**
 
-7. **[Level of detail](/as-code/aql/learn/level-of-detail)** — `of_all()`, `exclude()`, `dimensionalize()`.
-8. **[Nested aggregation](/as-code/aql/learn/nested-aggregation)** — aggregate already-aggregated data.
-9. **[Time comparisons](/as-code/aql/learn/time-comparisons)** — period-over-period without rewriting the metric.
+8. **[Level of detail](/as-code/aql/learn/level-of-detail)** — `of_all()`, `exclude()`, `dimensionalize()`.
+9. **[Nested aggregation](/as-code/aql/learn/nested-aggregation)** — aggregate already-aggregated data.
+10. **[Time comparisons](/as-code/aql/learn/time-comparisons)** — period-over-period without rewriting the metric.
 
 Then **[Where to Define AQL](/as-code/aql/where-to-define-aql)** for the model-vs-dataset-vs-ad-hoc decision. Coming from SQL? Read **[AQL vs SQL](/as-code/aql/aql-vs-sql)** and **[Learn AQL from SQL Background](/as-code/aql/from-sql)**.
 
