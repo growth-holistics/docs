@@ -621,11 +621,6 @@ const sidebars = {
           label: "Cookbook",
           items: [
             "as-code/amql/metrics-by-example",
-            {
-              type: "doc",
-              id: "as-code/amql/single-vs-multiple-aggregation-metrics",
-              label: "Choosing a Metric Pattern",
-            },
             "as-code/amql/level-of-detail",
             {
               type: "category",

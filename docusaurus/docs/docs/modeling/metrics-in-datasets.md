@@ -235,7 +235,7 @@ After everything is done, if you go to the **Data** tab to preview your dataset,
 
 Metrics in Holistics is a powerful tool that allows complex calculations. Here are some topics that may interest you once you have mastered the basics of Metrics:
 
-- [Single vs. Multiple Aggregation Metrics](/as-code/amql/single-vs-multiple-aggregation-metrics)
+- [Metrics by Example](/as-code/amql/metrics-by-example)
 - [Level of Details](/as-code/amql/level-of-detail)
 - [Cumulative Metrics](/as-code/guides/aql-cumulative-metrics)
 - [Moving Average](/as-code/guides/aql-moving-average)

@@ -2297,3 +2297,7 @@ redirects:
   - src: /as-code/aql/in-action/windows-and-time
     dst: /as-code/aql/learn/time-comparisons
 
+
+  # 2026-05-14: Single vs Multi-Aggregation Metrics page folded into Cookbook landing
+  - src: /as-code/amql/single-vs-multiple-aggregation-metrics
+    dst: /as-code/amql/metrics-by-example
