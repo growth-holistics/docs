@@ -73,7 +73,7 @@ When you need multiple conditions or want to see all available filter options, u
 
 ## Track and manage filters across dashboard
 
-When working with dashboards containing a large number of visualizations and filter mappings, understanding which filters affect which visualizations can become challenging—especially as you navigate between tabs.
+When working with dashboards containing a large number of visualizations and filter mappings, understanding which filters affect which visualizations can become challenging -- especially as you navigate between tabs.
 
 The **controls & filters panel** provides a centralized view to help you manage this complexity.
 

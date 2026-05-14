@@ -186,7 +186,7 @@ First, **[connect](/docs/connect/)** to all of your customers' databases.
 
 ### 2. Define new user attribute & set values for each user
 
-Go to Users (or Group Management) in Holistics, define a new attribute named `data_source` (or any name you prefer — the attribute name just needs to match what you reference in your AML code). You can do this either at the user level or user group level.
+Go to Users (or Group Management) in Holistics, define a new attribute named `data_source` (or any name you prefer -- the attribute name just needs to match what you reference in your AML code). You can do this either at the user level or user group level.
 
 ![user attributes setup](https://cdn.holistics.io/product/modeling-user-attribute-setup-20240830-215.png)
 

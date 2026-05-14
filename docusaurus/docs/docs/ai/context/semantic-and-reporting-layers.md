@@ -70,7 +70,7 @@ metric return_ratio {
 
 ### Configure drill-down and breakdown groups
 
-When you define underlying tables and common breakdowns for a metric, AI uses these as a guide for follow-up analysis. For example, if Revenue has predefined underlying tables — Orders, Users, Products — AI can suggest targeted investigations during a revenue drop. See [View Underlying Data](/docs/interactions/view-underlying-data) and [Drill Down & Break Down](/docs/interactions/drill-down).
+When you define underlying tables and common breakdowns for a metric, AI uses these as a guide for follow-up analysis. For example, if Revenue has predefined underlying tables -- Orders, Users, Products -- AI can suggest targeted investigations during a revenue drop. See [View Underlying Data](/docs/interactions/view-underlying-data) and [Drill Down & Break Down](/docs/interactions/drill-down).
 
 ### Use AI to speed up documentation
 

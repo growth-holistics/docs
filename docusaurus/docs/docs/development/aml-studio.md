@@ -1,7 +1,7 @@
 ---
 title: Development workspace
 sidebar_label: Development Workspace
-description: The IDE where you author AML — file types, naming rules, and Visual vs Code modes.
+description: The IDE where you author AML -- file types, naming rules, and Visual vs Code modes.
 ---
 
 The **Development workspace** is where data builders author models, datasets, and dashboards as AML files. Open it via the **Development** button in the header.

@@ -37,7 +37,7 @@ For enhanced data security, you can restrict users from downloading data. This f
 Contact us at [support@holistics.io](mailto:support@holistics.io) to learn more.
 
 ### Host Exports on Your Own Amazon S3
-By default, Holistics generates exported files (Excel/CSV) on our own AWS S3 storage, encrypts them, and removes them automatically after 24 hours. With this Enterprise feature, exported files are stored in **your own S3 bucket** instead — useful when your organization requires that all exported data remain in infrastructure you control.
+By default, Holistics generates exported files (Excel/CSV) on our own AWS S3 storage, encrypts them, and removes them automatically after 24 hours. With this Enterprise feature, exported files are stored in **your own S3 bucket** instead -- useful when your organization requires that all exported data remain in infrastructure you control.
 
 :::info Enterprise feature
 Available on the **Enterprise** plan. Ask your account admin to submit a support ticket in-app to enable.

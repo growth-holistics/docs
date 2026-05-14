@@ -66,7 +66,7 @@ For example, combining an inventory-related metric with dimensions from the orde
 
 ![Multi-fact model where querying a metric from one fact model and a dimension to other fact model](https://media.holistics.io/95493855-intermediate-join.png)
 
-The most dangerous aspect of these queries is that they do not fail. Because the results are returned successfully—and often look plausible at first glance—end users may assume they are correct, even though the underlying breakdown no longer reflects a meaningful or accurate analysis. -->
+The most dangerous aspect of these queries is that they do not fail. Because the results are returned successfully -- and often look plausible at first glance -- end users may assume they are correct, even though the underlying breakdown no longer reflects a meaningful or accurate analysis. -->
 
 
 
@@ -74,7 +74,7 @@ The most dangerous aspect of these queries is that they do not fail. Because the
 
 The core issue with invalid metric breakdowns is that **technical joinability does not imply analytical validity**. From a modeling perspective, each metric belongs to a specific fact table, and each fact table has a limited set of dimensions that describe it meaningfully.
 
-A valid breakdown is therefore defined by **semantic compatibility**, not by whether a join path exists. Order-related metrics, for example, can be analyzed by users, products, cities, merchants, and categories. Inventory-related metrics, by contrast, are only meaningful when broken down by product and merchant attributes—even though both facts may share common dimensions.
+A valid breakdown is therefore defined by **semantic compatibility**, not by whether a join path exists. Order-related metrics, for example, can be analyzed by users, products, cities, merchants, and categories. Inventory-related metrics, by contrast, are only meaningful when broken down by product and merchant attributes -- even though both facts may share common dimensions.
 
 The goal is to encode these rules directly into the model, so that invalid combinations are blocked by default rather than left to user discretion.
 

@@ -131,7 +131,7 @@ After configuration, test that Aggregate Awareness is active:
 
 1. Open an exploration using your model
 2. Query dimensions and measures that exist in your pre-aggregate
-3. Check the generated SQL—it should reference your pre-aggregated table, not the raw table
+3. Check the generated SQL -- it should reference your pre-aggregated table, not the raw table
 
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-quick-example-query-with-pre-aggregate.png" width="1600" height="2018" alt="Query using pre-aggregate" />
 

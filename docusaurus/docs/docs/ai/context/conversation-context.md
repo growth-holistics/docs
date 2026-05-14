@@ -13,7 +13,7 @@ Reference specific objects -- datasets, dashboards and visualizations -- to help
 - **Inline reference**: Type `@` in your message to reference an object for that question only.
 - **Pin context**: Click `+ Context` to pin an object for the entire conversation.
 
-**Example:** Instead of "What's our revenue this month?", try "What's our revenue this month? @ecommerce_orders_dataset" — this tells AI exactly which dataset to use.
+**Example:** Instead of "What's our revenue this month?", try "What's our revenue this month? @ecommerce_orders_dataset" -- this tells AI exactly which dataset to use.
 
 ## Chat memory
 

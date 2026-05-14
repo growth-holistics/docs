@@ -12,9 +12,9 @@ image: "https://cdn.holistics.io/product/performance-aggregate-awareness-thumbna
 
 ## Introduction
 
-Querying billions of rows is slow and expensive. Data teams often solve this by building pre-aggregated tables—smaller, summarized versions of raw data. But this creates a new problem: analysts must know which table to query for each question, and picking the wrong one means slow queries or incorrect results.
+Querying billions of rows is slow and expensive. Data teams often solve this by building pre-aggregated tables -- smaller, summarized versions of raw data. But this creates a new problem: analysts must know which table to query for each question, and picking the wrong one means slow queries or incorrect results.
 
-**Aggregate Awareness solves this.** You define your pre-aggregated tables once, and Holistics automatically picks the right table for each query—no manual table selection required.
+**Aggregate Awareness solves this.** You define your pre-aggregated tables once, and Holistics automatically picks the right table for each query -- no manual table selection required.
 
 **The result:**
 - Faster queries (fewer rows scanned)
@@ -71,7 +71,7 @@ When a user queries the `transactions` model:
 
 <img src="https://media.holistics.io/73c9e074-aggregate-awareness-how-it-works-query-with-pre-aggregate.png" width="1920" height="2472" alt="How it works - Query with pre-aggregate" />
 
-**The key insight:** Analysts work with one model (`transactions`). They don't need to know about pre-aggregated tables—Holistics handles the optimization transparently.
+**The key insight:** Analysts work with one model (`transactions`). They don't need to know about pre-aggregated tables -- Holistics handles the optimization transparently.
 
 ## When to use Aggregate Awareness
 

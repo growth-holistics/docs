@@ -44,7 +44,7 @@ That means:
 - **History** for every change: who, when, and why
 - **Inspectable compiled SQL** so engineers can see exactly what runs
 
-You can edit through the GUI or write code directly in [AML Studio](/docs/development/aml-studio) — both write to the same code base. See [Version Control with Git](/docs/git-version-control/) and the [Analytics-as-Code overview](/docs/analytics-as-code/) for details.
+You can edit through the GUI or write code directly in [AML Studio](/docs/development/aml-studio): both write to the same code base. See [Version Control with Git](/docs/git-version-control/) and the [Analytics-as-Code overview](/docs/analytics-as-code/) for details.
 
 ## What's next
 
