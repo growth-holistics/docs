@@ -5,7 +5,7 @@ description: "Learn about how to setup multiple environments for your Embedded A
 
 ## Introduction
 
-Managing analytics across development, testing, and production—or across different regions—can
+Managing analytics across development, testing, and production -- or across different regions -- can
   be challenging when you need consistent code but isolated data. A multi-environment setup
   solves this by letting you run multiple Holistics accounts, each connected to its own data
   source, while keeping your analytics code synchronized through Git.

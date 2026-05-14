@@ -23,7 +23,7 @@ Embed Portal supports two types of parameters:
 
 Payload parameters let you create personalized, secure analytics experiences for each user. These parameters are included in your JWT token and control security-sensitive aspects like identity, permissions, and data access.
 
-Since these are cryptographically signed, users can't modify them—making them perfect for security-critical settings like data access and permissions.
+Since these are cryptographically signed, users can't modify them -- making them perfect for security-critical settings like data access and permissions.
 
 ### Basic configuration
 
@@ -186,7 +186,7 @@ const token = jwt.sign(embed_payload, embed_secret, { algorithm: 'HS256' });
 
 URL parameters give you flexibility to customize the user interface without regenerating JWT tokens. Use them to control UI elements like navigation panel state, deep-link to specific dashboards, or adjust display preferences.
 
-Since they don't affect security or data access, users can safely modify these parameters by changing the URL—perfect for features like bookmarking specific views or sharing links to particular dashboards.
+Since they don't affect security or data access, users can safely modify these parameters by changing the URL -- perfect for features like bookmarking specific views or sharing links to particular dashboards.
 
 
 ### URL structure
@@ -208,7 +208,7 @@ https://holistics.io/embed/{embed_key_id}/{initial_object}?_token={token}&{query
 
 ### Initial object (URL path)
 
-Deep-link users directly to the content they need—whether it's a specific dashboard, dataset, or the Ask AI page. This lets you create targeted links from emails, notifications, or your application's navigation.
+Deep-link users directly to the content they need -- whether it's a specific dashboard, dataset, or the Ask AI page. This lets you create targeted links from emails, notifications, or your application's navigation.
 
 
 

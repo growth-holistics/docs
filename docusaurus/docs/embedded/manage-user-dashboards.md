@@ -83,7 +83,7 @@ Each organization can have two types of workspaces where user dashboards are sto
 
 ### Default organization
 
-When `embed_org_id` is empty, personal dashboards are stored in `modules/embedding/org__DEFAULT_ORG_/personal_workspace/user_${embed_user_id}/`. This special organization only supports personal workspace—no shared workspace is available.
+When `embed_org_id` is empty, personal dashboards are stored in `modules/embedding/org__DEFAULT_ORG_/personal_workspace/user_${embed_user_id}/`. This special organization only supports personal workspace -- no shared workspace is available.
 
 :::info Why are personal workspaces nested under organizations?
 Users belong to organizations, so personal workspace folders are nested within the organization structure. This ensures proper data isolation between different organizations. For detailed security architecture, see [How user isolation works](/embedded/identity-workspace#how-user-isolation-works).
