@@ -12,20 +12,20 @@ For *concepts* -- what AQL is for, how metrics work, how to think about Level of
 
 AQL has a small grammar and a large function library. The sidebar reflects that:
 
-- **[AQL Expressions](/reference/aql/expression)** -- the three kinds of expression you can write: table, metric, and explore.
-- **[Operators](/reference/aql/operator)** -- `==`, `+`, `between`, `like`, `is null`, and the rest.
-- **[Pipe](/reference/aql/pipe)** -- the `|` that chains functions together.
-- **[AQL Types](/reference/aql/type-index)** -- the type system: scalars, tables, dimensions, fields, measures.
-- **[Functions](/reference/aql/function)** -- the function library, grouped by category.
+- **[AQL Expressions](/reference/aql/expression)**: the three kinds of expression you can write: table, metric, and explore.
+- **[Operators](/reference/aql/operator)**: `==`, `+`, `between`, `like`, `is null`, and the rest.
+- **[Pipe](/reference/aql/pipe)**: the `|` that chains functions together.
+- **[AQL Types](/reference/aql/type-index)**: the type system: scalars, tables, dimensions, fields, measures.
+- **[Functions](/reference/aql/function)**: the function library, grouped by category.
 
 ## Quick lookup
 
 If you already know what you're looking for:
 
-- [Functions cheatsheet](/reference/aql/functions) -- every function in one scannable table.
-- [Operators cheatsheet](/reference/aql/operators) -- every operator with examples.
+- [Functions cheatsheet](/reference/aql/functions): every function in one scannable table.
+- [Operators cheatsheet](/reference/aql/operators): every operator with examples.
 
 ## See also
 
-- [AQL & Metrics](/as-code/aql/) -- conceptual guides and learning material
-- [AML Reference](/as-code/aml/) -- the modeling DSL that AQL queries against
+- [AQL & Metrics](/as-code/aql/): conceptual guides and learning material
+- [AML Reference](/as-code/aml/): the modeling DSL that AQL queries against
