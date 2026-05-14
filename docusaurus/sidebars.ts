@@ -583,12 +583,6 @@ const sidebars = {
               id: "as-code/aql/learn/cross-model",
               label: "Cross-Model Queries",
             },
-          ],
-        },
-        {
-          type: "category",
-          label: "Metrics",
-          items: [
             {
               type: "doc",
               id: "as-code/aql/learn/defining-a-metric",

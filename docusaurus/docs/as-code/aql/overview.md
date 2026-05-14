@@ -73,9 +73,6 @@ For the slow path, work through these pages in order. Each one introduces a sing
 3. **[Filtering](/as-code/aql/learn/filtering)** — `where()` vs `filter()`.
 4. **[Grouping and aggregation](/as-code/aql/learn/grouping)** — turn many rows into one number per group.
 5. **[Cross-model queries](/as-code/aql/learn/cross-model)** — reference columns from related models without writing joins.
-
-**Metrics**
-
 6. **[Defining a metric](/as-code/aql/learn/defining-a-metric)** — name an aggregation so you can reuse it.
 7. **[Metric context](/as-code/aql/learn/metric-context)** — why the same metric returns different numbers in different reports.
 
