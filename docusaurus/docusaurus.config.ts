@@ -178,6 +178,12 @@ const config: Config = {
           position: 'left'
         },
         {
+          type: 'docSidebar',
+          sidebarId: 'reference',
+          label: 'Reference',
+          position: 'left',
+        },
+        {
           to: '/docs/visualizations/',
           activeBaseRegex: 'docs/(charts|visualizations)',
           label: 'Visualizations',
