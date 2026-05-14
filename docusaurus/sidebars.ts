@@ -540,11 +540,6 @@ const sidebars = {
           label: "AQL vs SQL",
         },
         {
-          type: "doc",
-          id: "as-code/aql/from-sql",
-          label: "Learn AQL from SQL Background",
-        },
-        {
           type: "category",
           label: "Quick Start",
           items: [
@@ -552,6 +547,11 @@ const sidebars = {
               type: "doc",
               id: "as-code/aql/learn-in-30-minutes",
               label: "AQL in 30 Minutes",
+            },
+            {
+              type: "doc",
+              id: "as-code/aql/from-sql",
+              label: "Learn AQL from SQL Background",
             },
             {
               type: "doc",
