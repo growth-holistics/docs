@@ -1,5 +1,6 @@
 ---
 title: 'Types'
+slug: '/reference/type-index'
 ---
 
 

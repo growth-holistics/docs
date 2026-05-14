@@ -82,7 +82,7 @@ and(products.id >= 2, products.id <= 8, products.id != 5)
 
 **Description**
 
-Logical AND compares between multiple [Truefalse](/as-code/reference/type-truefalse) expressions and returns true when all expressions are true.
+Logical AND compares between multiple [Truefalse](/reference/type-truefalse) expressions and returns true when all expressions are true.
 
 **Return type**
 
@@ -121,7 +121,7 @@ or(products.id <= 2, products.id >= 8, products.id != 5)
 
 **Description**
 
-Logical OR compares between multiple [Truefalse](/as-code/reference/type-truefalse) expressions and returns true when at least one expression is true.
+Logical OR compares between multiple [Truefalse](/reference/type-truefalse) expressions and returns true when at least one expression is true.
 
 **Return type**
 
@@ -144,6 +144,7 @@ And the result would be:
 | 7   | false |
 | 9   | true  |
 
+slug: '/reference/logical-functions'
 ---
 
 ### not
@@ -158,7 +159,7 @@ not(products.id <= 2)
 
 **Description**
 
-Logical NOT takes a single [Truefalse](/as-code/reference/type-truefalse) expression and returns true when the expression is false.
+Logical NOT takes a single [Truefalse](/reference/type-truefalse) expression and returns true when the expression is false.
 
 **Return type**
 
@@ -185,7 +186,7 @@ And the result would be:
 
 ### is
 :::warning
-This function was deprecated in favor of the [is](/as-code/reference/operator) operator and only kept for backward compatibility with [Business Calculation](/docs/business-calculation). Please use the operator instead.
+This function was deprecated in favor of the [is](/reference/operator) operator and only kept for backward compatibility with [Business Calculation](/docs/business-calculation). Please use the operator instead.
 :::
 
 ```aml
@@ -227,7 +228,7 @@ And the result would be:
 ### in
 
 :::warning
-This function was deprecated in favor of the [in](/as-code/reference/operator) operator and only kept for backward compatibility with [Business Calculation](/docs/business-calculation). Please use the operator instead.
+This function was deprecated in favor of the [in](/reference/operator) operator and only kept for backward compatibility with [Business Calculation](/docs/business-calculation). Please use the operator instead.
 :::
 
 ```aml

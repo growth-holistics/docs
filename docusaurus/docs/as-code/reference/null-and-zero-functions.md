@@ -72,6 +72,7 @@ The result would be:
 | Cindy        | 21,000       | 21,000        | null                           |
 | Danny        | 0            | 10,000        | 0                              |
 
+slug: '/reference/null-and-zero-functions'
 ---
 
 ### safe_divide

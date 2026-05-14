@@ -1120,7 +1120,7 @@ redirects:
 
   # 2024-06-29
   - src: /as-code/amql/creating-using-metrics
-    dst: /docs/metrics/metrics-in-datasets
+    dst: /docs/metrics-in-datasets
 
   # 2024-07-05
   - src: /as-code/dataset-view
@@ -2089,3 +2089,164 @@ redirects:
   # 2026-04-29: AI roadmap page removed; superseded by global /roadmap board
   - src: /docs/ai/roadmap
     dst: /docs/ai
+
+  # 2026-05-14: Stub aql-error page removed; canonical error reference is /as-code/reference/error-reference
+  - src: /as-code/reference/aql-error
+    dst: /as-code/reference/error-reference
+
+  # 2026-05-14: amql/aql-metrics (15-line stub) and amql/creating-using-metrics (deprecated) removed; metric content now lives under AML & AQL > Metrics in the sidebar, pages are /docs/what-is-a-metric and /docs/metrics-in-datasets.
+  - src: /as-code/amql/aql-metrics
+    dst: /docs/what-is-a-metric
+
+  # 2026-05-14: aml-vs-yaml moved under amql/ to sit with other structural-argument pages (design-principles, reusability-overview).
+  - src: /as-code/aml-vs-yaml
+    dst: /as-code/amql/aml-vs-yaml
+
+  # 2026-05-14: validation-rules-best-practices split into validation-rules (reference, goes to Reference top-nav) and best-practices (explanation, stays in Docs nav). The combined page was mixing two intents.
+  - src: /as-code/aql/validation-rules-best-practices
+    dst: /as-code/aql/best-practices
+
+  # 2026-05-14: Phase 3 — re-slug AQL/AML reference pages from /as-code/reference/* to /reference/*. Pure-lookup material now lives under /reference/ to match the Reference top-nav and resolve the Docs-tab activeBaseRegex collision with /as-code/.
+  - src: /as-code/reference/aggregator-functions
+    dst: /reference/aggregator-functions
+  - src: /as-code/reference/ai-functions
+    dst: /reference/ai-functions
+  - src: /as-code/reference/aql-condition
+    dst: /reference/aql-condition
+  - src: /as-code/reference/bottom
+    dst: /reference/bottom
+    dst: /reference/datetime-literal
+  - src: /as-code/reference/dense_rank
+    dst: /reference/dense_rank
+  - src: /as-code/reference/dimensionalize
+    dst: /reference/dimensionalize
+  - src: /as-code/reference/error-reference
+    dst: /reference/error-reference
+  - src: /as-code/reference/eval
+    dst: /reference/eval
+  - src: /as-code/reference/exact_period
+    dst: /reference/exact_period
+  - src: /as-code/reference/explore-expression
+    dst: /reference/explore-expression
+  - src: /as-code/reference/expression
+    dst: /reference/expression
+  - src: /as-code/reference/filter
+    dst: /reference/filter
+  - src: /as-code/reference/first_value
+    dst: /reference/first_value
+  - src: /as-code/reference/function
+    dst: /reference/function
+  - src: /as-code/reference/group
+    dst: /reference/group
+  - src: /as-code/reference/keep
+    dst: /reference/keep
+  - src: /as-code/reference/last_value
+    dst: /reference/last_value
+  - src: /as-code/reference/logical-functions
+    dst: /reference/logical-functions
+  - src: /as-code/reference/macros
+    dst: /reference/macros
+  - src: /as-code/reference/math-functions
+    dst: /reference/math-functions
+  - src: /as-code/reference/metric-expression
+    dst: /reference/metric-expression
+  - src: /as-code/reference/metric-function
+    dst: /reference/metric-function
+  - src: /as-code/reference/miscellaneous-functions
+    dst: /reference/miscellaneous-functions
+  - src: /as-code/reference/next
+    dst: /reference/next
+  - src: /as-code/reference/nth_value
+    dst: /reference/nth_value
+  - src: /as-code/reference/ntile
+    dst: /reference/ntile
+  - src: /as-code/reference/null-and-zero-functions
+    dst: /reference/null-and-zero-functions
+  - src: /as-code/reference/of_all
+    dst: /reference/of_all
+  - src: /as-code/reference/operator
+    dst: /reference/operator
+  - src: /as-code/reference/percent_of_total
+    dst: /reference/percent_of_total
+  - src: /as-code/reference/percent_rank
+    dst: /reference/percent_rank
+  - src: /as-code/reference/period_to_date
+    dst: /reference/period_to_date
+  - src: /as-code/reference/pipe
+    dst: /reference/pipe
+  - src: /as-code/reference/previous
+    dst: /reference/previous
+  - src: /as-code/reference/rank
+    dst: /reference/rank
+  - src: /as-code/reference/relative_period
+    dst: /reference/relative_period
+  - src: /as-code/reference/running_total_all
+    dst: /reference/running_total_all
+  - src: /as-code/reference/running_total
+    dst: /reference/running_total
+  - src: /as-code/reference/select
+    dst: /reference/select
+  - src: /as-code/reference/sql-passthrough-functions
+    dst: /reference/sql-passthrough-functions
+  - src: /as-code/reference/table-expression
+    dst: /reference/table-expression
+  - src: /as-code/reference/table-function
+    dst: /reference/table-function
+  - src: /as-code/reference/text-functions
+    dst: /reference/text-functions
+  - src: /as-code/reference/time-intelligence-functions
+    dst: /reference/time-intelligence-functions
+  - src: /as-code/reference/top
+    dst: /reference/top
+    dst: /reference/type-date
+  - src: /as-code/reference/type-datetime
+    dst: /reference/type-datetime
+  - src: /as-code/reference/type-dimension
+    dst: /reference/type-dimension
+  - src: /as-code/reference/type-field
+    dst: /reference/type-field
+  - src: /as-code/reference/type-index
+    dst: /reference/type-index
+  - src: /as-code/reference/type-measure
+    dst: /reference/type-measure
+  - src: /as-code/reference/type-number
+    dst: /reference/type-number
+  - src: /as-code/reference/type-scalar
+    dst: /reference/type-scalar
+  - src: /as-code/reference/type-table
+    dst: /reference/type-table
+  - src: /as-code/reference/type-text
+    dst: /reference/type-text
+  - src: /as-code/reference/type-truefalse
+    dst: /reference/type-truefalse
+  - src: /as-code/reference/unique
+    dst: /reference/unique
+  - src: /as-code/reference/where-vs-filter
+    dst: /reference/where-vs-filter
+  - src: /as-code/reference/where
+    dst: /reference/where
+  - src: /as-code/reference/window_avg
+    dst: /reference/window_avg
+  - src: /as-code/reference/window_count
+    dst: /reference/window_count
+  - src: /as-code/reference/window_max
+    dst: /reference/window_max
+  - src: /as-code/reference/window_min
+    dst: /reference/window_min
+  - src: /as-code/reference/window_stdev
+    dst: /reference/window_stdev
+  - src: /as-code/reference/window_stdevp
+    dst: /reference/window_stdevp
+  - src: /as-code/reference/window_sum
+    dst: /reference/window_sum
+  - src: /as-code/reference/window_var
+    dst: /reference/window_var
+  - src: /as-code/reference/window_varp
+    dst: /reference/window_varp
+  - src: /as-code/reference/window-function
+    dst: /reference/window-function
+  - src: /as-code/reference/with_relationships
+    dst: /reference/with_relationships
+  - src: /as-code/reference/trailing_period
+    dst: /reference/trailing_period
+

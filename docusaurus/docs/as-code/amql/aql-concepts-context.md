@@ -14,15 +14,15 @@ This expression uses two different contexts to create a ratio metric.
 ## Types of Metric Context
 
 Here are the list of metric context types:
-* The **condition** applied to the expression, can be modified with [where](/as-code/reference/where) function
-* The **relationship structure** defined in the dataset where the expression is located, can be modified with [with_relationships](/as-code/reference/with_relationships) function
-* The **[level of detail](/as-code/amql/level-of-detail)** associated with the expression, can be modified with [LOD functions](/as-code/reference/metric-function#lod-functions)
-* The **window function** logic applied to the expression, can be modified with [window functions](/as-code/reference/metric-function#window-functions)
+* The **condition** applied to the expression, can be modified with [where](/reference/where) function
+* The **relationship structure** defined in the dataset where the expression is located, can be modified with [with_relationships](/reference/with_relationships) function
+* The **[level of detail](/as-code/amql/level-of-detail)** associated with the expression, can be modified with [LOD functions](/reference/metric-function#lod-functions)
+* The **window function** logic applied to the expression, can be modified with [window functions](/reference/metric-function#window-functions)
 
-The context can be manipulated using a combination of [metric functions](/as-code/reference/metric-function). See the examples below for more clarity.
+The context can be manipulated using a combination of [metric functions](/reference/metric-function). See the examples below for more clarity.
 
 ## Examples
-Count number of male users with [where](/as-code/reference/where):
+Count number of male users with [where](/reference/where):
 ```aml
 count(users.id) | where(users.gender == 'Male')
 ```
@@ -36,7 +36,7 @@ with_relationships(
 )
 ```
 
-Total order values, regardless of dimensions, leveraging [LOD functions](/as-code/reference/metric-function#lod-functions):
+Total order values, regardless of dimensions, leveraging [LOD functions](/reference/metric-function#lod-functions):
 ```aml
 sum(products.price * order_items.quantity) | exclude(order_items)
 ```

@@ -115,14 +115,14 @@ These examples demonstrate different concepts of using AQL for semantic modeling
 | **Q02** | "Product Category Analysis" | Basic | AQL dimensions, dimension-based filtering |
 | **Q03** | "Cross-Model Revenue Calculations" | Intermediate | Combining models, cross-model aggregations |
 | **Q04** | "Filtered Metrics and Ratios" | Intermediate | Filtered metrics, ratio metrics, model combination |
-| **Q05** | "Customer Segmentation" | Advanced | Using [dimensionalize](/as-code/reference/dimensionalize) for aggregated dimensions |
-| **Q06** | "Customer Distribution Analysis" | Advanced | Creating distributions with [dimensionalize](/as-code/reference/dimensionalize) |
-| **Q07** | "Level of Detail: Product Performance Analysis" | Advanced | Using [of_all()](/as-code/reference/of_all) for percent of total calculations |
-| **Q08** | "Nested Aggregation: Customer Engagement Trends" | Advanced | Multi-level aggregations with [group()](/as-code/reference/group) and [select()](/as-code/reference/select) |
-| **Q09** | "Product Performance Rankings" | Advanced | Window functions: [rank()](/as-code/reference/rank), [ntile()](/as-code/reference/ntile) |
-| **Q10** | "Year-over-Year Revenue Comparison" | Advanced | Period comparison with [relative_period()](/as-code/reference/relative_period) |
+| **Q05** | "Customer Segmentation" | Advanced | Using [dimensionalize](/reference/dimensionalize) for aggregated dimensions |
+| **Q06** | "Customer Distribution Analysis" | Advanced | Creating distributions with [dimensionalize](/reference/dimensionalize) |
+| **Q07** | "Level of Detail: Product Performance Analysis" | Advanced | Using [of_all()](/reference/of_all) for percent of total calculations |
+| **Q08** | "Nested Aggregation: Customer Engagement Trends" | Advanced | Multi-level aggregations with [group()](/reference/group) and [select()](/reference/select) |
+| **Q09** | "Product Performance Rankings" | Advanced | Window functions: [rank()](/reference/rank), [ntile()](/reference/ntile) |
+| **Q10** | "Year-over-Year Revenue Comparison" | Advanced | Period comparison with [relative_period()](/reference/relative_period) |
 
-In Holistics, data exploration is typically done through the UI, which generates AQL queries in the [`explore { }`](/as-code/reference/explore-expression) format shown below. 
+In Holistics, data exploration is typically done through the UI, which generates AQL queries in the [`explore { }`](/reference/explore-expression) format shown below. 
 
 For learning and brevity purposes, we'll show these raw explore blocks throughout this guide. However, keep in mind that you won't write these directly - you'll only define metrics and dimensions in your AML models, and the UI will generate the appropriate explore syntax for you.
 
@@ -144,7 +144,7 @@ An explore in AQL is a collection of dimensions and metrics. By default, every m
 
 So, to implement this, we need to slice the data by the status of orders - the dimension `orders.status`.
 
-Counting orders is the basic explore using the [`count()`](/as-code/reference/aggregator-functions#count) aggregate function:
+Counting orders is the basic explore using the [`count()`](/reference/aggregator-functions#count) aggregate function:
 
 ```aml
 explore {
@@ -236,7 +236,7 @@ explore {
 }
 ```
 
-This will not count any orders after January 1, 2024. The [`@2024`](/as-code/reference/type-datetime) syntax is a time expression that represents the start of year 2024.
+This will not count any orders after January 1, 2024. The [`@2024`](/reference/type-datetime) syntax is a time expression that represents the start of year 2024.
 
 #### Q02: "Product Category Analysis" 
 
@@ -422,7 +422,7 @@ This question calculates what percentage of revenue comes from products created 
 
 The challenge is creating metrics that filter data in different ways and then building ratios between them.
 
-The [`where()`](/as-code/reference/where) function allows you to create filtered versions of metrics. This is useful when you want to calculate metrics for a subset of data without modifying existing metrics.
+The [`where()`](/reference/where) function allows you to create filtered versions of metrics. This is useful when you want to calculate metrics for a subset of data without modifying existing metrics.
 
 First, let's define what we mean by "promotional products" - products created in a specific time period. Notice how we reuse the `sum_revenue` metric from Q03 and apply a filter to it:
 
@@ -439,7 +439,7 @@ metric promo_revenue {
 ```
 
 :::tip Knowledge Checkpoint
-The pipe operator (`|`) chains operations on expressions. In this example, `sum_revenue | where(...)` takes the result of `sum_revenue` and applies a filter condition to it. Learn more about [pipe operators in AQL](/as-code/reference/pipe).
+The pipe operator (`|`) chains operations on expressions. In this example, `sum_revenue | where(...)` takes the result of `sum_revenue` and applies a filter condition to it. Learn more about [pipe operators in AQL](/reference/pipe).
 :::
 
 Now we can use these metrics in an explore:
@@ -465,7 +465,7 @@ explore {
 
 **Learn here:**
 
-- How to use [`dimensionalize`](/as-code/reference/dimensionalize) to create dimensions with aggregations
+- How to use [`dimensionalize`](/reference/dimensionalize) to create dimensions with aggregations
 - How to filter based on aggregated dimensions
 - How to identify customers or merchants meeting specific criteria
 
@@ -508,7 +508,7 @@ explore {
 
 **Learn here:**
 
-- How to use [`dimensionalize`](/as-code/reference/dimensionalize) to create bucketed dimensions
+- How to use [`dimensionalize`](/reference/dimensionalize) to create bucketed dimensions
 - How to create distribution histograms
 - How to analyze customer behavior patterns
 
@@ -591,13 +591,13 @@ These examples showcase powerful AQL capabilities including customer segmentatio
 
 **Learn here:**
 
-- How to use [`of_all()`](/as-code/reference/of_all) for Level of Detail calculations
+- How to use [`of_all()`](/reference/of_all) for Level of Detail calculations
 - How to calculate percent of total across different dimensions
 - How to create metrics that ignore certain grouping dimensions
 
 This question demonstrates calculating each product's contribution to total sales, regardless of other dimensions in the analysis.
 
-Level of Detail (LoD) calculations allow you to specify exactly which dimensions a metric should be grouped by, regardless of the dimensions present in your explore. The [`of_all()`](/as-code/reference/of_all) function is key to this - it tells AQL to ignore certain dimensions when calculating a metric.
+Level of Detail (LoD) calculations allow you to specify exactly which dimensions a metric should be grouped by, regardless of the dimensions present in your explore. The [`of_all()`](/reference/of_all) function is key to this - it tells AQL to ignore certain dimensions when calculating a metric.
 
 Let's say we want to see each product's share of total revenue, broken down by merchant and time period. Without LoD, the "total" would be calculated within each merchant-period combination. With LoD, we can calculate the true global total.
 
@@ -635,7 +635,7 @@ explore {
 
 **Learn here:**
 
-- How to use nested aggregations with [`group()`](/as-code/reference/group) and [`select()`](/as-code/reference/select)
+- How to use nested aggregations with [`group()`](/reference/group) and [`select()`](/reference/select)
 - How to create metrics that aggregate other aggregations
 - How to analyze trends in aggregated customer behavior
 
@@ -645,7 +645,7 @@ Nested aggregations allow you to perform calculations on already-aggregated data
 1. First: Calculate monthly customer acquisition counts
 2. Then: Average those monthly counts by year
 
-This requires two levels of aggregation, which AQL handles with the [`group()`](/as-code/reference/group) and [`select()`](/as-code/reference/select) pattern.
+This requires two levels of aggregation, which AQL handles with the [`group()`](/reference/group) and [`select()`](/reference/select) pattern.
 
 Let's build this step by step. First, we need a basic customer acquisition metric:
 
@@ -712,9 +712,9 @@ explore {
 
 **Learn here:**
 
-- How to use [`rank()`](/as-code/reference/rank) to identify top performers
-- How to use [`ntile()`](/as-code/reference/ntile) to create performance quartiles
-- How rankings work with [`dimensionalize`](/as-code/reference/dimensionalize) for reusable dimensions
+- How to use [`rank()`](/reference/rank) to identify top performers
+- How to use [`ntile()`](/reference/ntile) to create performance quartiles
+- How rankings work with [`dimensionalize`](/reference/dimensionalize) for reusable dimensions
 
 This question demonstrates using ranking functions to identify top-performing products and create performance tiers.
 
@@ -747,7 +747,7 @@ dimension product_rank_in_category {
 ```
 
 :::tip Knowledge Checkpoint
-[`dimensionalize()`](/as-code/reference/dimensionalize) is crucial when using aggregated metrics in dimensions. It ensures the calculation is performed at the specified grain (products.id) before being used as a dimension.
+[`dimensionalize()`](/reference/dimensionalize) is crucial when using aggregated metrics in dimensions. It ensures the calculation is performed at the specified grain (products.id) before being used as a dimension.
 :::
 
 Creating performance quartiles helps segment products into tiers:
@@ -828,7 +828,7 @@ explore {
 
 **Learn here:**
 
-- How to use [`relative_period()`](/as-code/reference/relative_period) for time-based comparisons
+- How to use [`relative_period()`](/reference/relative_period) for time-based comparisons
 - How to create reusable period comparison metrics
 - How to calculate percent changes over time
 
@@ -868,7 +868,7 @@ metric revenue_yoy_percent_change {
 ```
 
 :::tip Knowledge Checkpoint
-[`relative_period()`](/as-code/reference/relative_period) shifts the time context relatively. If you're looking at March 2024, it will compare to March 2023. This makes the metric work at any time granularity - yearly, quarterly, monthly, or even daily.
+[`relative_period()`](/reference/relative_period) shifts the time context relatively. If you're looking at March 2024, it will compare to March 2023. This makes the metric work at any time granularity - yearly, quarterly, monthly, or even daily.
 :::
 
 These metrics automatically adapt to your exploration context:

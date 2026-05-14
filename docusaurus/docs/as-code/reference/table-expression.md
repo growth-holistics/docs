@@ -1,8 +1,9 @@
 ---
 title: 'Table Expressions'
+slug: '/reference/table-expression'
 ---
 
-Table expressions are expressions that represent a query that returns a table output, similar to SQL. They are typically [Table Functions](/as-code/reference/function#table-functions) combined using the [AQL pipe operator](/as-code/reference/pipe).
+Table expressions are expressions that represent a query that returns a table output, similar to SQL. They are typically [Table Functions](/reference/function#table-functions) combined using the [AQL pipe operator](/reference/pipe).
 
 ### Structure
 ```aml
@@ -24,7 +25,7 @@ Selecting a subset of fields:
 users | select(users.id, users.gender)
 ```
 
-Filtering data with [filter function](/as-code/reference/filter):
+Filtering data with [filter function](/reference/filter):
 ```aml
 users
 | filter(gender == 'Female')

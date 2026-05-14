@@ -1,5 +1,6 @@
 ---
 title: 'Date'
+slug: '/reference/type-date'
 ---
 
 

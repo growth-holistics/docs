@@ -29,7 +29,7 @@ Let's say that you run an Ecommerce store with the following data setup:
 
 You want to calculate a Total Orders metric that's grouped by Category and Merchant. You also want to compare it against the Total Orders for each Category across all Merchants.
 - Total Orders is a simple `count()`.
-- Total Orders for a given Category independently of any Merchants: use the `of_all` [LOD function](/as-code/reference/of_all) to ignore the Merchant dimension when performing `count()`.
+- Total Orders for a given Category independently of any Merchants: use the `of_all` [LOD function](/reference/of_all) to ignore the Merchant dimension when performing `count()`.
 
 ```tsx
 // Total Orders
@@ -62,7 +62,7 @@ What happened? Here, we see the **Order of Operations** concept in action.
 7.  Apply any filters on measures/metrics (created via UI).
 
 
-If an aggregation contains [LOD functions](/as-code/reference/of_all) that exclude certain dimensions (such as `of_all` being used on Merchant Name), then any filter on these dimensions will be ignored as well. 
+If an aggregation contains [LOD functions](/reference/of_all) that exclude certain dimensions (such as `of_all` being used on Merchant Name), then any filter on these dimensions will be ignored as well. 
 
 This explains why you still see categories displayed even though there is no Merchant named “Abernathy Group” that sells anything in these categories. 
 

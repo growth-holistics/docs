@@ -20,7 +20,7 @@ The Percent of Total analysis is a commonly used reporting technique that helps 
 In SQL, you have to divide your calculation into multiple CTEs (Common Table Expressions) and then cross-join those together to perform Percent of Total. Whereas with AQL, you can achieve this calculation in a more concise and reusable way by focusing on the business logic rather than the technical semantics.
 
 :::tip Recommended Prerequisites
-- [of_all](/as-code/reference/of_all): Exclude your metric from being evaluated against certain dimensions/grains.
+- [of_all](/reference/of_all): Exclude your metric from being evaluated against certain dimensions/grains.
 :::
 
 ## Video Tutorial
@@ -469,7 +469,7 @@ FROM
 CROSS JOIN aql__2
 `
 
-Total sales of all order items is also needed to be used as denominator for the percent of total. This metric can be definied by using [`of_all()`](/as-code/reference/of_all) metric function.
+Total sales of all order items is also needed to be used as denominator for the percent of total. This metric can be definied by using [`of_all()`](/reference/of_all) metric function.
 
   ```aml
   Model order_items {

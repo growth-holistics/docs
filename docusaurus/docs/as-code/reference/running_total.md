@@ -1,6 +1,7 @@
 ---
 title: 'running_total'
 description: 'AQL Function: Calculate a metric from starting of time (visible data by default) to the current period'
+slug: '/reference/running_total'
 ---
 
 ## Definition

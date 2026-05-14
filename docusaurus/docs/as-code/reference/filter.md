@@ -1,6 +1,7 @@
 ---
 title: 'filter'
 description: 'AQL Syntax: Extract the records that match the conditions'
+slug: '/reference/filter'
 ---
 
 ### Definition
@@ -29,7 +30,7 @@ orders
 
 **Input**
 - `table`: A model reference or the returned table from a previous expression.
-- `condition` (**repeatable**): A formula returning a [truefalse](/as-code/reference/type-truefalse) value. Each `condition` is evaluated over each row of `table`:
+- `condition` (**repeatable**): A formula returning a [truefalse](/reference/type-truefalse) value. Each `condition` is evaluated over each row of `table`:
   - If the `condition` evaluates to true, the row is included in the output table.
   - If the `condition` evaluates to false, the row is excluded from the output table.
 
@@ -54,7 +55,7 @@ import { example1 } from './filter.js';
 
 import { example2 } from './filter.js';
 
-Any expression that can be used in [select](/as-code/reference/select) column, can be used in [filter](/as-code/reference/filter) condition.
+Any expression that can be used in [select](/reference/select) column, can be used in [filter](/reference/filter) condition.
 <SampleCode
   title="List Order Status with more than 1000 orders"
   rawResult={example2}

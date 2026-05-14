@@ -36,6 +36,7 @@ Measure with specified relationships.
 Relationships activated by `with_relationships` will have priority over normal relationships, **but the relationship path in the highest tier will still always be used**. See path [prioritization algorithm](#prioritization-algorithm).
 :::
 
+slug: '/reference/with_relationships'
 ---
 
 ### Path Prioritization Algorithm {#prioritization-algorithm}

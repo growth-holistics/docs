@@ -14,7 +14,7 @@ description: "This step-by-step tutorial helps you understand and apply AQL for 
 A grasp of these concepts will help you understand this documentation better:
 
 - [Cross-Model Reference](/as-code/amql/cross-model-reference)
-- [Dimensionalize](/as-code/reference/dimensionalize)
+- [Dimensionalize](/reference/dimensionalize)
 
 :::
 
@@ -133,9 +133,9 @@ _Sample data _
 
 Let’s define the acquisition cohort as the year that users made their first purchase.
 
-Since  `created_at` in  model `orders` is involved in the expression, `orders` is needed to be placed before [pipe](/as-code/reference/pipe) further calculations. This allows `orders` left join `users` based on the relationship we've already defined in the dataset setup. 
+Since  `created_at` in  model `orders` is involved in the expression, `orders` is needed to be placed before [pipe](/reference/pipe) further calculations. This allows `orders` left join `users` based on the relationship we've already defined in the dataset setup. 
 
-[`dimensionalize()`](/as-code/reference/dimensionalize) is also applied to group users within the same acquisition period together
+[`dimensionalize()`](/reference/dimensionalize) is also applied to group users within the same acquisition period together
 
 ```aml
 Dataset e_commerce {

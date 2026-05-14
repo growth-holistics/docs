@@ -34,7 +34,7 @@ Check out [Metrics-centric Thinking](https://community.holistics.io/t/the-ideal-
 ## Why we built AMQL?
 
 :::tip Structural arguments
-- **[AML vs YAML](/as-code/aml-vs-yaml)**: why we didn't use YAML configs (the route taken by dbt, Cube, MetricFlow, LookML 1.0).
+- **[AML vs YAML](/as-code/amql/aml-vs-yaml)**: why we didn't use YAML configs (the route taken by dbt, Cube, MetricFlow, LookML 1.0).
 - **[AQL vs SQL](/as-code/aql/aql-vs-sql)**: why SQL strings can't be a metrics layer.
 :::
 

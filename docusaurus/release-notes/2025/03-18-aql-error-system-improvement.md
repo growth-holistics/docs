@@ -24,5 +24,5 @@ We're excited to announce a major upgrade to our AQL (Analytics Query Language) 
 ## Getting Started
 
 This feature is automatically enabled for all users on AQL-enabled datasets and reports. Simply open the AQL editor and start experiencing the benefits of real-time error feedback. 
-- Check out [full AQL error reference here](/as-code/reference/error-reference).
+- Check out [full AQL error reference here](/reference/error-reference).
 - Check out [our troubleshooting guide here](/as-code/reference/troubleshooting)

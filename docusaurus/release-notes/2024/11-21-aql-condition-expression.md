@@ -60,6 +60,6 @@ This approach makes your code cleaner and easier to maintain, while ensuring con
 
 ## Learn more
 
-See the full documentation: [AQL Condition reference](/as-code/reference/aql-condition)
+See the full documentation: [AQL Condition reference](/reference/aql-condition)
 
 For making conditions dynamic with dashboard filters, see: [Dynamic Conditions](/docs/modeling/dynamic-conditions)

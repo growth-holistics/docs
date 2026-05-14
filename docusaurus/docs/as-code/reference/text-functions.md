@@ -512,6 +512,7 @@ replace('Hello World', 'World', 'Universe')  // Returns 'Hello Universe'
 replace('Hello World', 'o', '0')  // Returns 'Hell0 W0rld'
 ```
 
+slug: '/reference/text-functions'
 ---
 
 ### split_part

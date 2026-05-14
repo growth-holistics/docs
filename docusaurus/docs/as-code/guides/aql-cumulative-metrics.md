@@ -5,7 +5,7 @@ title: "Create Cumulative Metrics"
 A grasp of these concepts will help you understand this documentation better:
 
 - [Cross-Model Reference](/as-code/amql/cross-model-reference)
-- [running_total](/as-code/reference/running_total)
+- [running_total](/reference/running_total)
 
 :::
 

@@ -86,7 +86,7 @@ products.name is not null
 ```
 
 ### Learn more
-[Text Operators (AQL Doc)](/as-code/reference/operator#text)
+[Text Operators (AQL Doc)](/reference/operator#text)
 
 
 <!-- keywords
@@ -119,7 +119,7 @@ products.name not in ['Dandelion', 'Rock']
 ```
 
 ### Learn more
-[List Operators (AQL Doc)](/as-code/reference/operator#list)
+[List Operators (AQL Doc)](/reference/operator#list)
 
 
 <!-- keywords
@@ -168,7 +168,7 @@ orders.is_paid is not null
 ```
 
 ### Learn more
-[Truefalse Operators (AQL Doc)](/as-code/reference/operator#truefalse)
+[Truefalse Operators (AQL Doc)](/reference/operator#truefalse)
 
 
 <!-- keywords
@@ -283,7 +283,7 @@ products.profit / products.cost
 ```
 
 ### Learn more
-[Number Operators (AQL Doc)](/as-code/reference/operator#number)
+[Number Operators (AQL Doc)](/reference/operator#number)
 
 
 <!-- keywords
@@ -408,4 +408,4 @@ orders.created_at - interval(-1 month)
 ```
 
 ### Learn more
-[Datetime Operators (AQL Doc)](/as-code/reference/operator#datetime)
+[Datetime Operators (AQL Doc)](/reference/operator#datetime)

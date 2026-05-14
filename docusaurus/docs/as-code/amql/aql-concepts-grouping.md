@@ -14,7 +14,7 @@ As you have learned in [Cross-Model Calculation](/as-code/amql/cross-model-refer
 It works well when you only need to a single row from other models for your calculation. But what if your calculation requires **multiple rows** from other models or **even the current model**? This is where **grouping** and **aggregation** come in.
 
 ## Grouping
-Grouping in AQL is done with the [group](/as-code/reference/group) function. By itself, it doesn't do much, other than return a table with all the unique values of the dimension of your choice.
+Grouping in AQL is done with the [group](/reference/group) function. By itself, it doesn't do much, other than return a table with all the unique values of the dimension of your choice.
 
 ```aml
 order_items | group(order_items.product_id)
@@ -42,7 +42,7 @@ order_items
   <figcaption><em>This is for illustration purpose only. In practice, we don't allow you to do this since we don't know how to display this in a meaningful way yet.</em></figcaption>
 </figure>
 
-And since it returns multiple rows, you can use [aggregator functions](/as-code/reference/aggregator-functions) to aggregate them into a single scalar value.
+And since it returns multiple rows, you can use [aggregator functions](/reference/aggregator-functions) to aggregate them into a single scalar value.
 
 <VideoPlayer src="https://cdn.holistics.io/docs/as-code/concepts/grouping/grouping_agg_overview.mp4" />
 

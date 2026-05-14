@@ -56,7 +56,7 @@ orders
 - Number: The count of non-NULL values.
 
 #### Learn more
-[count (AQL Doc)](/as-code/reference/aggregator-functions#count)
+[count (AQL Doc)](/reference/aggregator-functions#count)
 
 
 <!-- keywords
@@ -115,7 +115,7 @@ orders
 - Number: The count of rows that satisfy the condition.
 
 #### Learn more
-[count_if (AQL Doc)](/as-code/reference/aggregator-functions#count_if)
+[count_if (AQL Doc)](/reference/aggregator-functions#count_if)
 
 
 ### count_distinct()
@@ -163,7 +163,7 @@ products
 - Number: The count of distinct non-NULL values.
 
 #### Learn more
-[count_distinct (AQL Doc)](/as-code/reference/aggregator-functions#count_distinct)
+[count_distinct (AQL Doc)](/reference/aggregator-functions#count_distinct)
 
 
 ### approx_count_distinct()
@@ -222,7 +222,7 @@ orders
 approx_countd()
 
 #### Learn more
-[approx_count_distinct (AQL Doc)](/as-code/reference/aggregator-functions#approx_count_distinct-alias-approx_countd)
+[approx_count_distinct (AQL Doc)](/reference/aggregator-functions#approx_count_distinct-alias-approx_countd)
 
 
 ### average()
@@ -273,7 +273,7 @@ orders
 avg()
 
 #### Learn more
-[average (AQL Doc)](/as-code/reference/aggregator-functions#average-alias-avg)
+[average (AQL Doc)](/reference/aggregator-functions#average-alias-avg)
 
 
 ### min()
@@ -323,7 +323,7 @@ orders
 - Any: The minimum value.
 
 #### Learn more
-[min (AQL Doc)](/as-code/reference/aggregator-functions#min)
+[min (AQL Doc)](/reference/aggregator-functions#min)
 
 
 ### max()
@@ -373,7 +373,7 @@ orders
 - Any: The maximum value.
 
 #### Learn more
-[max (AQL Doc)](/as-code/reference/aggregator-functions#max)
+[max (AQL Doc)](/reference/aggregator-functions#max)
 
 
 ### sum()
@@ -421,7 +421,7 @@ orders
 - Number: The sum of the values.
 
 #### Learn more
-[sum (AQL Doc)](/as-code/reference/aggregator-functions#sum)
+[sum (AQL Doc)](/reference/aggregator-functions#sum)
 
 
 ### median()
@@ -455,7 +455,7 @@ orders
 - Number: The median of the values.
 
 #### Learn more
-[median (AQL Doc)](/as-code/reference/aggregator-functions#median)
+[median (AQL Doc)](/reference/aggregator-functions#median)
 
 ### stdev()
 
@@ -488,7 +488,7 @@ orders
 - Number: The sample standard deviation.
 
 #### Learn more
-[stdev (AQL Doc)](/as-code/reference/aggregator-functions#stdev)
+[stdev (AQL Doc)](/reference/aggregator-functions#stdev)
 
 ### stdevp()
 
@@ -521,7 +521,7 @@ orders
 - Number: The population standard deviation.
 
 #### Learn more
-[stdevp (AQL Doc)](/as-code/reference/aggregator-functions#stdevp)
+[stdevp (AQL Doc)](/reference/aggregator-functions#stdevp)
 
 
 ### var()
@@ -555,7 +555,7 @@ orders
 - Number: The sample variance.
 
 #### Learn more
-[var (AQL Doc)](/as-code/reference/aggregator-functions#var)
+[var (AQL Doc)](/reference/aggregator-functions#var)
 
 ### varp()
 
@@ -588,7 +588,7 @@ orders
 - Number: The population variance.
 
 #### Learn more
-[varp (AQL Doc)](/as-code/reference/aggregator-functions#varp)
+[varp (AQL Doc)](/reference/aggregator-functions#varp)
 
 ### string_agg()
 
@@ -635,7 +635,7 @@ string_agg(products.name, order: 'desc')
 - Text: The concatenated text of values.
 
 #### Learn more
-[string_agg (AQL Doc)](/as-code/reference/aggregator-functions#string_agg)
+[string_agg (AQL Doc)](/reference/aggregator-functions#string_agg)
 
 ### corr()
 
@@ -664,7 +664,7 @@ corr(users, users.age, orders.value)
 - Number: The Pearson correlation coefficient between the two fields.
 
 #### Learn more
-[corr (AQL Doc)](/as-code/reference/aggregator-functions#corr)
+[corr (AQL Doc)](/reference/aggregator-functions#corr)
 
 ### max_by()
 
@@ -696,7 +696,7 @@ max_by(orders, orders.customer_name, orders.value)
 - Any: The value of `value` from the row where `by` is maximum.
 
 #### Learn more
-[max_by (AQL Doc)](/as-code/reference/aggregator-functions#max_by)
+[max_by (AQL Doc)](/reference/aggregator-functions#max_by)
 
 ### min_by()
 
@@ -728,7 +728,7 @@ min_by(orders, orders.customer_name, orders.value)
 - Any: The value of `value` from the row where `by` is minimum.
 
 #### Learn more
-[min_by (AQL Doc)](/as-code/reference/aggregator-functions#min_by)
+[min_by (AQL Doc)](/reference/aggregator-functions#min_by)
 
 ### percentile_cont()
 
@@ -767,7 +767,7 @@ unique(ecommerce_users.id) | percentile_cont(total_value, 0.7)
 - Any: The percentile value.
 
 #### Learn more
-[percentile_cont (AQL Doc)](/as-code/reference/aggregator-functions#percentile_cont)
+[percentile_cont (AQL Doc)](/reference/aggregator-functions#percentile_cont)
 
 ### percentile_disc()
 
@@ -806,7 +806,7 @@ unique(ecommerce_users.id) | percentile_disc(count(ecommerce_orders.id), 0.7)
 - Any: The percentile value.
 
 #### Learn more
-[percentile_disc (AQL Doc)](/as-code/reference/aggregator-functions#percentile_disc)
+[percentile_disc (AQL Doc)](/reference/aggregator-functions#percentile_disc)
 
 <!-- group-description
 Condition functions apply condition(s) to modify a measure/metric.
@@ -832,7 +832,7 @@ metric | where(condition1, [condition2, ...])
 
 Calculates a metric with specified conditions applied. The `where` function allow applying conditions to a metric without needing to manually modifying its original definition and filters data at the source before any calculations occur. It works similar to Dashboard Filters.
 
-**Difference vs filter**: `where` pushes conditions down to the target model before calculations begin. In contrast, `filter` evaluates conditions locally after retrieving the data. Due to this key difference, condition in `where` can only target pre-defined dimension in modeling, and only support some form of conditions. For more information, please check the [full documentation](/as-code/reference/where).
+**Difference vs filter**: `where` pushes conditions down to the target model before calculations begin. In contrast, `filter` evaluates conditions locally after retrieving the data. Due to this key difference, condition in `where` can only target pre-defined dimension in modeling, and only support some form of conditions. For more information, please check the [full documentation](/reference/where).
 
 #### Tags
 
@@ -867,7 +867,7 @@ sum(orders.value)
 
 #### Learn more
 
-[where (AQL Doc)](/as-code/reference/where)
+[where (AQL Doc)](/reference/where)
 
 
 <!-- group-description
@@ -929,7 +929,7 @@ exclude_grains(), exclude()
 
 #### Learn more
 
-[of_all (AQL Doc)](/as-code/reference/of_all)
+[of_all (AQL Doc)](/reference/of_all)
 
 
 ### keep_grains()
@@ -979,7 +979,7 @@ average_order_value
 
 #### Learn more
 
-[keep_grains (AQL Doc)](/as-code/reference/keep)
+[keep_grains (AQL Doc)](/reference/keep)
 
 
 ### dimensionalize()
@@ -1026,7 +1026,7 @@ min(users.created_at | month())
 
 #### Learn more
 
-[dimensionalize (AQL Doc)](/as-code/reference/dimensionalize)
+[dimensionalize (AQL Doc)](/reference/dimensionalize)
 
 ### percent_of_total()
 
@@ -1081,7 +1081,7 @@ percent_of_total(sum(orders.revenue), 'legend_total')
 
 #### Learn more
 
-[percent_of_total (AQL Doc)](/as-code/reference/percent_of_total)
+[percent_of_total (AQL Doc)](/reference/percent_of_total)
 
 <!-- group-description
 Logical functions return value based on some logical conditions.
@@ -1125,7 +1125,7 @@ case(
 - Any: The value returned based on the first met condition, or the else value if provided and no conditions are met.
 
 #### Learn more
-[case (AQL Doc)](/as-code/reference/logical-functions#case-when)
+[case (AQL Doc)](/reference/logical-functions#case-when)
 
 
 <!-- keywords
@@ -1160,7 +1160,7 @@ and(products.id >= 2, products.id <= 8)
 - Truefalse: Returns true if all input conditions are true, else false.
 
 #### Learn more
-[and (AQL Doc)](/as-code/reference/logical-functions#and)
+[and (AQL Doc)](/reference/logical-functions#and)
 
 
 <!-- keywords
@@ -1195,7 +1195,7 @@ or(products.id <= 2, products.id >= 8)
 ```
 
 #### Learn more
-[or (AQL Doc)](/as-code/reference/logical-functions#or)
+[or (AQL Doc)](/reference/logical-functions#or)
 
 
 
@@ -1231,7 +1231,7 @@ not(is(products.id, null))
 - Truefalse: Returns true if the input condition is false, else false.
 
 #### Learn more
-[not (AQL Doc)](/as-code/reference/logical-functions#not)
+[not (AQL Doc)](/reference/logical-functions#not)
 
 
 <!-- group-description
@@ -1286,7 +1286,7 @@ running_total(orders.total_orders, orders.created_at, keep_filters: false)
 
 #### Learn more
 
-[running_total (AQL Doc)](/as-code/reference/running_total)
+[running_total (AQL Doc)](/reference/running_total)
 
 
 <!-- keywords
@@ -1335,7 +1335,7 @@ count(orders.id)
 - Any: The input metric calculation from the beginning of the specified time period to the current date.
 
 #### Learn more
-[period_to_date (AQL Doc)](/as-code/reference/period_to_date)
+[period_to_date (AQL Doc)](/reference/period_to_date)
 
 
 ### exact_period()
@@ -1378,7 +1378,7 @@ orders.total_orders
 - Any: The input metric calculation for the specified custom period.
 
 #### Learn more
-[exact_period (AQL Doc)](/as-code/reference/exact_period)
+[exact_period (AQL Doc)](/reference/exact_period)
 
 
 <!-- keywords
@@ -1436,7 +1436,7 @@ orders.total_orders
 - Any: The input metric calculated in the active time range shifted by the specified interval.
 
 #### Learn more
-[relative_period (AQL Doc)](/as-code/reference/relative_period)
+[relative_period (AQL Doc)](/reference/relative_period)
 
 
 <!-- keywords
@@ -1496,7 +1496,7 @@ count(orders.id)
 - Any: The input metric calculated over the specified number of date periods up to the current period.
 
 #### Learn more
-[trailing_period (AQL Doc)](/as-code/reference/trailing_period)
+[trailing_period (AQL Doc)](/reference/trailing_period)
 
 
 <!-- group-description
@@ -2409,7 +2409,7 @@ date_format(orders.created_at, '%A, %B %d, %Y')
 **Note**: Not all format patterns are supported by all databases.
 
 #### Learn more
-[date_format (AQL Doc)](/as-code/reference/time-intelligence-functions#date_format)
+[date_format (AQL Doc)](/reference/time-intelligence-functions#date_format)
 
 ### from_unixtime()
 
@@ -2442,7 +2442,7 @@ from_unixtime(1672531200)
 - Datetime: The corresponding datetime value
 
 #### Learn more
-[from_unixtime (AQL Doc)](/as-code/reference/time-intelligence-functions#from_unixtime)
+[from_unixtime (AQL Doc)](/reference/time-intelligence-functions#from_unixtime)
 
 ### last_day()
 
@@ -2480,7 +2480,7 @@ last_day(orders.created_at, 'quarter')
 - Date: The last day of the period for the given date
 
 #### Learn more
-[last_day (AQL Doc)](/as-code/reference/time-intelligence-functions#last_day)
+[last_day (AQL Doc)](/reference/time-intelligence-functions#last_day)
 
 ### age()
 
@@ -2521,7 +2521,7 @@ users.birthdate | age()
 - Number: The age in years
 
 #### Learn more
-[age (AQL Doc)](/as-code/reference/time-intelligence-functions)
+[age (AQL Doc)](/reference/time-intelligence-functions)
 
 <!-- group-description
 Table functions transform an input table expression into an output table result.
@@ -2571,7 +2571,7 @@ order_items
 - Table: A new table containing only the specified fields.
 
 #### Learn more
-[select (AQL Doc)](/as-code/reference/select)
+[select (AQL Doc)](/reference/select)
 
 
 ### group()
@@ -2630,7 +2630,7 @@ users
 
 #### Learn more
 
-[group (AQL Doc)](/as-code/reference/group)
+[group (AQL Doc)](/reference/group)
 
 
 
@@ -2691,7 +2691,7 @@ users
 
 #### Learn more
 
-[filter (AQL Doc)](/as-code/reference/filter)
+[filter (AQL Doc)](/reference/filter)
 
 ### unique()
 
@@ -2731,7 +2731,7 @@ unique(users.id)
 
 #### Learn more
 
-[unique (AQL Doc)](/as-code/reference/unique)
+[unique (AQL Doc)](/reference/unique)
 
 ### top()
 
@@ -2777,7 +2777,7 @@ top(5, users.name, by: count(orders.id))
 
 #### Learn more
 
-[top (AQL Doc)](/as-code/reference/top)
+[top (AQL Doc)](/reference/top)
 
 ### bottom()
 
@@ -2823,7 +2823,7 @@ bottom(5, users.name, by: count(orders.id))
 
 #### Learn more
 
-[bottom (AQL Doc)](/as-code/reference/bottom)
+[bottom (AQL Doc)](/reference/bottom)
 
 
 <!-- group-description
@@ -2871,7 +2871,7 @@ rank(order: revenue | desc(), partition: 'rows')
 - Number: The rank of the current row within its partition.
 
 #### Learn more
-[rank (AQL Doc)](/as-code/reference/rank)
+[rank (AQL Doc)](/reference/rank)
 
 
 ### dense_rank()
@@ -2911,7 +2911,7 @@ dense_rank(order: 'x_axis', partition: 'columns')
 - Number: The dense rank of the current row within its partition.
 
 #### Learn more
-[dense_rank (AQL Doc)](/as-code/reference/dense_rank)
+[dense_rank (AQL Doc)](/reference/dense_rank)
 
 ### percent_rank()
 
@@ -2950,7 +2950,7 @@ percent_rank(order: 'x_axis', partition: 'columns')
 - Number: The percentile rank of the current row within its partition.
 
 #### Learn more
-[percent_rank (AQL Doc)](/as-code/reference/percent_rank)
+[percent_rank (AQL Doc)](/reference/percent_rank)
 
 
 ### ntile()
@@ -2991,7 +2991,7 @@ ntile(4, order: 'x_axis', partition: 'columns')
 - Number: The rank group (or bucket number) the current row belongs to, between 1 and `ranks`.
 
 #### Learn more
-[ntile (AQL Doc)](/as-code/reference/ntile)
+[ntile (AQL Doc)](/reference/ntile)
 
 ### next()
 
@@ -3032,7 +3032,7 @@ next(count(users.id), order: 'x_axis', partition: 'columns')
 - Any: The value of the next row at the specified offset relative to the current row.
 
 #### Learn more
-[next (AQL Doc)](/as-code/reference/next)
+[next (AQL Doc)](/reference/next)
 
 
 ### previous()
@@ -3074,7 +3074,7 @@ previous(count(users.id), order: 'x_axis', partition: 'columns')
 - Any: The value of the previous row at the specified offset relative to the current row.
 
 #### Learn more
-[previous (AQL Doc)](/as-code/reference/previous)
+[previous (AQL Doc)](/reference/previous)
 
 ### first_value()
 
@@ -3114,7 +3114,7 @@ first_value(count(orders.id), order: 'x_axis', partition: 'columns')
 - Any: The value of the expression from the first row of the window frame.
 
 #### Learn more
-[first_value (AQL Doc)](/as-code/reference/first_value)
+[first_value (AQL Doc)](/reference/first_value)
 
 
 ### last_value()
@@ -3155,7 +3155,7 @@ last_value(count(orders.id), order: 'x_axis', partition: 'columns')
 - Any: The value of the expression from the last row of the window frame.
 
 #### Learn more
-[last_value (AQL Doc)](/as-code/reference/last_value)
+[last_value (AQL Doc)](/reference/last_value)
 
 ### nth_value()
 
@@ -3196,7 +3196,7 @@ nth_value(count(orders.id), 2, order: 'x_axis', partition: 'columns')
 - Any: The value of the expression from the Nth row of the window frame.
 
 #### Learn more
-[nth_value (AQL Doc)](/as-code/reference/nth_value)
+[nth_value (AQL Doc)](/reference/nth_value)
 
 <!-- keywords
 cumulative sum, progressive total, running accumulation, incremental sum, cumulative aggregation, sequential total, accumulated sum, continuous sum, running total, moving calculation, moving sum
@@ -3260,7 +3260,7 @@ window_sum(count(users.id), order: 'columns', partition: 'rows')
 - Number: The sum of the rows within the specified range.
 
 #### Learn more
-[window_sum (AQL Doc)](/as-code/reference/window_sum)
+[window_sum (AQL Doc)](/reference/window_sum)
 
 
 <!-- keywords
@@ -3322,7 +3322,7 @@ window_count(count(users.id), order: 'columns', partition: 'rows')
 - Number: The count of the rows within the specified range.
 
 #### Learn more
-[window_count (AQL Doc)](/as-code/reference/window_count)
+[window_count (AQL Doc)](/reference/window_count)
 
 <!-- keywords
 cumulative min, cumulative minimum, progressive total, running accumulation, incremental min, cumulative aggregation, sequential min, accumulated min, continuous min, running total, moving calculation, moving min
@@ -3389,7 +3389,7 @@ window_min(count(users.id), order: 'columns', partition: 'rows')
 - Number: The minimum value within the specified range of rows.
 
 #### Learn more
-[window_min (AQL Doc)](/as-code/reference/window_min)
+[window_min (AQL Doc)](/reference/window_min)
 
 
 <!-- keywords
@@ -3457,7 +3457,7 @@ window_max(count(users.id), order: 'columns', partition: 'rows')
 - Number: The maximum value within the specified range of rows.
 
 #### Learn more
-[window_max (AQL Doc)](/as-code/reference/window_max)
+[window_max (AQL Doc)](/reference/window_max)
 
 <!-- keywords
 cumulative average, cumulative avg, progressive total, running accumulation, incremental average/avg, cumulative aggregation, sequential average/avg, accumulated average/avg, continuous average/avg, running total, moving calculation, moving average/avg
@@ -3501,7 +3501,7 @@ window_avg(sum(orders.value), order: 'columns', partition: 'rows')
 - Number: The average of values within the specified range of rows.
 
 #### Learn more
-[window_avg (AQL Doc)](/as-code/reference/window_avg)
+[window_avg (AQL Doc)](/reference/window_avg)
 
 <!-- keywords
 cumulative sample standard deviation (stdev), incremental sample standard deviation (stdev), cumulative aggregation, sequential sample standard deviation (stdev), accumulated sample standard deviation (stdev), continuous sample standard deviation (stdev), running sample standard deviation (stdev), moving calculation, moving sample standard deviation (stdev), rolling sample standard deviation (stdev), progressive sample standard deviation (stdev), time-varying sample standard deviation (stdev)
@@ -3545,7 +3545,7 @@ window_stdev(sum(orders.value), order: 'columns', partition: 'rows')
 - Number: The sample standard deviation of values within the specified range of rows.
 
 #### Learn more
-[window_stdev (AQL Doc)](/as-code/reference/window_stdev)
+[window_stdev (AQL Doc)](/reference/window_stdev)
 
 
 <!-- keywords
@@ -3590,7 +3590,7 @@ window_stdevp(sum(orders.value), order: 'columns', partition: 'rows')
 - Number: The population standard deviation of values within the specified range of rows.
 
 #### Learn more
-[window_stdevp (AQL Doc)](/as-code/reference/window_stdevp)
+[window_stdevp (AQL Doc)](/reference/window_stdevp)
 
 
 
@@ -3636,7 +3636,7 @@ window_var(sum(orders.value), order: 'columns', partition: 'rows')
 - Number: The sample variance of values within the specified range of rows.
 
 #### Learn more
-[window_var (AQL Doc)](/as-code/reference/window_var)
+[window_var (AQL Doc)](/reference/window_var)
 
 
 <!-- keywords
@@ -3681,7 +3681,7 @@ window_varp(sum(orders.value), order: 'columns', partition: 'rows')
 - Number: The population variance of values within the specified range of rows.
 
 #### Learn more
-[window_varp (AQL Doc)](/as-code/reference/window_varp)
+[window_varp (AQL Doc)](/reference/window_varp)
 
 
 <!-- group-description
@@ -3736,7 +3736,7 @@ sum(orders.value)
 
 #### Learn more
 
-[with_relationships (AQL Doc)](/as-code/reference/with_relationships)
+[with_relationships (AQL Doc)](/reference/with_relationships)
 
 
 <!-- group-description
@@ -3774,7 +3774,7 @@ coalesce(users.yearly_payment, users.quarterly_payment, 0)
 - Any: The first non-null value in the arguments.
 
 #### Learn more
-[coalesce (AQL Doc)](/as-code/reference/null-and-zero-functions#coalesce)
+[coalesce (AQL Doc)](/reference/null-and-zero-functions#coalesce)
 
 
 ### nullif()
@@ -3806,7 +3806,7 @@ sales_current / nullif(sales_target, 0)
 - Any: NULL if values are equal, otherwise val1.
 
 #### Learn more
-[nullif (AQL Doc)](/as-code/reference/null-and-zero-functions#nullif)
+[nullif (AQL Doc)](/reference/null-and-zero-functions#nullif)
 
 
 ### safe_divide()
@@ -3839,7 +3839,7 @@ safe_divide(total_sales, count_orders)
 - Number: The result of the division, or NULL if the divisor is zero.
 
 #### Learn more
-[safe_divide (AQl Doc)](/as-code/reference/null-and-zero-functions#safe_divide)
+[safe_divide (AQl Doc)](/reference/null-and-zero-functions#safe_divide)
 
 
 <!-- group-description
@@ -3877,7 +3877,7 @@ abs(5)   // Returns 5
 - Number: The non-negative magnitude of the input number.
 
 #### Learn more
-[abs (AQL Doc)](/as-code/reference/math-functions#abs)
+[abs (AQL Doc)](/reference/math-functions#abs)
 
 
 ### sqrt()
@@ -3910,7 +3910,7 @@ sqrt(10)  // Returns approximately 3.1623
 - Number: The square root of the input number.
 
 #### Learn more
-[sqrt (AQL Doc)](/as-code/reference/math-functions#sqrt)
+[sqrt (AQL Doc)](/reference/math-functions#sqrt)
 
 
 ### ceil()
@@ -3943,7 +3943,7 @@ ceil(1.9)  // Returns 2
 - Number: The smallest integer greater than or equal to the input number.
 
 #### Learn more
-[ceil (AQL Doc)](/as-code/reference/math-functions#ceil)
+[ceil (AQL Doc)](/reference/math-functions#ceil)
 
 
 ### floor()
@@ -3976,7 +3976,7 @@ floor(1.9)  // Returns 1
 - Number: The largest integer less than or equal to the input number.
 
 #### Learn more
-[floor (AQL Doc)](/as-code/reference/math-functions#floor)
+[floor (AQL Doc)](/reference/math-functions#floor)
 
 ### round()
 
@@ -4011,7 +4011,7 @@ round(-1.5)       // Returns -2
 - Number: The rounded number.
 
 #### Learn more
-[round (AQL Doc)](/as-code/reference/math-functions#round)
+[round (AQL Doc)](/reference/math-functions#round)
 
 
 ### trunc()
@@ -4046,7 +4046,7 @@ trunc(1.12345, 2) // Returns 1.12
 - Number: The truncated number.
 
 #### Learn more
-[trunc (AQL Doc)](/as-code/reference/math-functions#trunc)
+[trunc (AQL Doc)](/reference/math-functions#trunc)
 ### exp()
 
 #### Syntax
@@ -4076,7 +4076,7 @@ exp(1)  // Returns approximately 2.718
 - Number: The result of e raised to the given power.
 
 #### Learn more
-[exp (AQL Doc)](/as-code/reference/math-functions#exp)
+[exp (AQL Doc)](/reference/math-functions#exp)
 
 ### ln()
 
@@ -4108,7 +4108,7 @@ ln(e())  // Returns 1
 - Number: The natural logarithm of the input number.
 
 #### Learn more
-[ln (AQL Doc)](/as-code/reference/math-functions#ln)
+[ln (AQL Doc)](/reference/math-functions#ln)
 
 ### log10()
 
@@ -4140,7 +4140,7 @@ log10(10)   // Returns 1
 - Number: The base 10 logarithm of the input number.
 
 #### Learn more
-[log10 (AQL Doc)](/as-code/reference/math-functions#log10)
+[log10 (AQL Doc)](/reference/math-functions#log10)
 
 
 ### log2()
@@ -4173,7 +4173,7 @@ log2(16)  // Returns 4
 - Number: The base 2 logarithm of the input number.
 
 #### Learn more
-[log2 (AQL Doc)](/as-code/reference/math-functions#log2)
+[log2 (AQL Doc)](/reference/math-functions#log2)
 
 
 ### pow()
@@ -4207,7 +4207,7 @@ pow(10, 2)  // Returns 100
 - Number: The result of the base raised to the exponent.
 
 #### Learn more
-[pow (AQL Doc)](/as-code/reference/math-functions#pow)
+[pow (AQL Doc)](/reference/math-functions#pow)
 
 ### mod()
 
@@ -4240,7 +4240,7 @@ mod(10, 3)  // Returns 1
 - Number: The remainder of the division.
 
 #### Learn more
-[mod (AQL Doc)](/as-code/reference/math-functions#mod)
+[mod (AQL Doc)](/reference/math-functions#mod)
 
 
 ### div()
@@ -4274,7 +4274,7 @@ div(10, 3)  // Returns 3
 - Number: The integer result of the division.
 
 #### Learn more
-[div (AQL Doc)](/as-code/reference/math-functions#div)
+[div (AQL Doc)](/reference/math-functions#div)
 
 
 ### sign()
@@ -4308,7 +4308,7 @@ sign(0)     // Returns 0
 - Number: The sign of the input number (-1, 0, or 1).
 
 #### Learn more
-[sign (AQL Doc)](/as-code/reference/math-functions#sign)
+[sign (AQL Doc)](/reference/math-functions#sign)
 
 ### radians()
 
@@ -4339,7 +4339,7 @@ radians(180)  // Returns approximately 3.14159 (π)
 - Number: The angle converted to radians.
 
 #### Learn more
-[radians (AQL Doc)](/as-code/reference/math-functions#radians)
+[radians (AQL Doc)](/reference/math-functions#radians)
 
 #### degrees()
 
@@ -4370,7 +4370,7 @@ degrees(pi())  // Returns 180
 - Number: The angle converted to degrees.
 
 #### Learn more
-[degrees (AQL Doc)](/as-code/reference/math-functions#degrees)
+[degrees (AQL Doc)](/reference/math-functions#degrees)
 
 
 ### pi()
@@ -4401,7 +4401,7 @@ pi()  // Returns approximately 3.14159
 - Number: The value of π.
 
 #### Learn more
-[pi (AQL Doc)](/as-code/reference/math-functions#pi)
+[pi (AQL Doc)](/reference/math-functions#pi)
 
 
 ### acos()
@@ -4433,7 +4433,7 @@ acos(cos(pi()))  // Returns approximately 3.14159
 - Number: The arccosine of the input number.
 
 #### Learn more
-[acos (AQL Doc)](/as-code/reference/math-functions#acos)
+[acos (AQL Doc)](/reference/math-functions#acos)
 
 ### asin()
 
@@ -4464,7 +4464,7 @@ asin(sin(pi() / 2))  // Returns approximately 1.5708
 - Number: The arcsine of the input number.
 
 #### Learn more
-[asin (AQL Doc)](/as-code/reference/math-functions#asin)
+[asin (AQL Doc)](/reference/math-functions#asin)
 
 ### atan()
 
@@ -4495,7 +4495,7 @@ atan(tan(pi() / 4))  // Returns approximately 0.7854
 - Number: The arctangent of the input number.
 
 #### Learn more
-[atan (AQL Doc)](/as-code/reference/math-functions#atan)
+[atan (AQL Doc)](/reference/math-functions#atan)
 
 ### atan2()
 
@@ -4527,7 +4527,7 @@ atan2(2, pi())  // Returns a specific angle
 - Number: The angle in radians.
 
 #### Learn more
-[atan2 (AQL Doc)](/as-code/reference/math-functions#atan2)
+[atan2 (AQL Doc)](/reference/math-functions#atan2)
 
 
 ### cos()
@@ -4559,7 +4559,7 @@ cos(pi())  // Returns -1
 - Number: The cosine of the input number.
 
 #### Learn more
-[cos (AQL Doc)](/as-code/reference/math-functions#cos)
+[cos (AQL Doc)](/reference/math-functions#cos)
 
 ### sin()
 
@@ -4590,7 +4590,7 @@ sin(pi() / 2)  // Returns 1
 - Number: The sine of the input number.
 
 #### Learn more
-[sin (AQL Doc)](/as-code/reference/math-functions#sin)
+[sin (AQL Doc)](/reference/math-functions#sin)
 
 ### tan()
 
@@ -4621,7 +4621,7 @@ tan(pi() / 4) // => 1
 - Number: The tangent of the input number.
 
 #### Learn more
-[tan (AQL Doc)](/as-code/reference/math-functions#tan)
+[tan (AQL Doc)](/reference/math-functions#tan)
 
 ### cot()
 
@@ -4652,7 +4652,7 @@ cot(pi() / 4) // => 1
 - Number: The cotangent of the input number.
 
 #### Learn more
-[cot (AQL Doc)](/as-code/reference/math-functions#cot)
+[cot (AQL Doc)](/reference/math-functions#cot)
 
 
 <!-- group-description
@@ -4706,7 +4706,7 @@ orders
 - Text: The AI-generated response
 
 #### Learn more
-[ai_complete (AQL Doc)](/as-code/reference/ai-functions#ai_complete)
+[ai_complete (AQL Doc)](/reference/ai-functions#ai_complete)
 
 
 ### ai_similarity()
@@ -4750,7 +4750,7 @@ products
 - Number: Similarity score between 0 and 1
 
 #### Learn more
-[ai_similarity (AQL Doc)](/as-code/reference/ai-functions#ai_similarity)
+[ai_similarity (AQL Doc)](/reference/ai-functions#ai_similarity)
 
 
 ### ai_classify()
@@ -4794,7 +4794,7 @@ support_tickets
 - Text: The selected category
 
 #### Learn more
-[ai_classify (AQL Doc)](/as-code/reference/ai-functions#ai_classify)
+[ai_classify (AQL Doc)](/reference/ai-functions#ai_classify)
 
 
 ### ai_summarize()
@@ -4837,7 +4837,7 @@ product_reviews
 - Text: The generated summary
 
 #### Learn more
-[ai_summarize (AQL Doc)](/as-code/reference/ai-functions#ai_summarize)
+[ai_summarize (AQL Doc)](/reference/ai-functions#ai_summarize)
 
 
 <!-- group-description
@@ -4879,7 +4879,7 @@ sql_text('CONCAT_WS', '-', users.first_name, users.last_name)
 - Text: The result from the SQL function
 
 #### Learn more
-[sql_text (AQL Doc)](/as-code/reference/sql-passthrough-functions#sql_text)
+[sql_text (AQL Doc)](/reference/sql-passthrough-functions#sql_text)
 
 
 ### sql_number()
@@ -4916,7 +4916,7 @@ sql_number('GREATEST', orders.quantity, 1)
 - Number: The result from the SQL function
 
 #### Learn more
-[sql_number (AQL Doc)](/as-code/reference/sql-passthrough-functions#sql_number)
+[sql_number (AQL Doc)](/reference/sql-passthrough-functions#sql_number)
 
 
 ### sql_datetime()
@@ -4953,7 +4953,7 @@ sql_datetime('CONVERT_TZ', orders.created_at, '+00:00', '+07:00')
 - Datetime: The result from the SQL function
 
 #### Learn more
-[sql_datetime (AQL Doc)](/as-code/reference/sql-passthrough-functions#sql_datetime)
+[sql_datetime (AQL Doc)](/reference/sql-passthrough-functions#sql_datetime)
 
 
 ### sql_date()
@@ -4990,7 +4990,7 @@ sql_date('DATE', orders.created_at)
 - Date: The result from the SQL function
 
 #### Learn more
-[sql_date (AQL Doc)](/as-code/reference/sql-passthrough-functions#sql_date)
+[sql_date (AQL Doc)](/reference/sql-passthrough-functions#sql_date)
 
 
 ### sql_truefalse()
@@ -5027,7 +5027,7 @@ sql_truefalse('STARTS_WITH', users.name, 'John')
 - Truefalse: The result from the SQL function
 
 #### Learn more
-[sql_truefalse (AQL Doc)](/as-code/reference/sql-passthrough-functions#sql_truefalse)
+[sql_truefalse (AQL Doc)](/reference/sql-passthrough-functions#sql_truefalse)
 
 
 ### agg_text()
@@ -5065,7 +5065,7 @@ agg_text(users, 'STRING_AGG', users.email, ',')
 - Text: The result from the SQL aggregate function
 
 #### Learn more
-[agg_text (AQL Doc)](/as-code/reference/sql-passthrough-functions#agg_text)
+[agg_text (AQL Doc)](/reference/sql-passthrough-functions#agg_text)
 
 
 ### agg_number()
@@ -5103,7 +5103,7 @@ agg_number(sales, 'VAR_POP', sales.revenue)
 - Number: The result from the SQL aggregate function
 
 #### Learn more
-[agg_number (AQL Doc)](/as-code/reference/sql-passthrough-functions#agg_number)
+[agg_number (AQL Doc)](/reference/sql-passthrough-functions#agg_number)
 
 
 ### agg_datetime()
@@ -5141,7 +5141,7 @@ agg_datetime(users, 'MIN', users.registered_at)
 - Datetime: The result from the SQL aggregate function
 
 #### Learn more
-[agg_datetime (AQL Doc)](/as-code/reference/sql-passthrough-functions#agg_datetime)
+[agg_datetime (AQL Doc)](/reference/sql-passthrough-functions#agg_datetime)
 
 
 ### agg_date()
@@ -5179,7 +5179,7 @@ agg_date(events, 'MIN', events.event_date)
 - Date: The result from the SQL aggregate function
 
 #### Learn more
-[agg_date (AQL Doc)](/as-code/reference/sql-passthrough-functions#agg_date)
+[agg_date (AQL Doc)](/reference/sql-passthrough-functions#agg_date)
 
 
 ### agg_truefalse()
@@ -5217,7 +5217,7 @@ agg_truefalse(users, 'BOOL_OR', users.is_active)
 - Truefalse: The result from the SQL aggregate function
 
 #### Learn more
-[agg_truefalse (AQL Doc)](/as-code/reference/sql-passthrough-functions#agg_truefalse)
+[agg_truefalse (AQL Doc)](/reference/sql-passthrough-functions#agg_truefalse)
 
 
 <!-- group-description
@@ -5255,7 +5255,7 @@ cast('2000', 'int')
 - Any: the value cast to the specified type.
 
 #### Learn more
-[cast (AQL Doc)](/as-code/reference/miscellaneous-functions#cast)
+[cast (AQL Doc)](/reference/miscellaneous-functions#cast)
 
 
 ### concat()
@@ -5287,7 +5287,7 @@ concat('Hello', ' ', 'World')
 - Text: The concatenated string.
 
 #### Learn more
-[concat (AQL Doc)](/as-code/reference/text-functions#concat)
+[concat (AQL Doc)](/reference/text-functions#concat)
 
 ### find()
 
@@ -5330,7 +5330,7 @@ find('Hello World', 'Universe')  // Returns 0
 find_index()
 
 #### Learn more
-[find (AQL Doc)](/as-code/reference/text-functions#find)
+[find (AQL Doc)](/reference/text-functions#find)
 
 ### left()
 
@@ -5366,7 +5366,7 @@ left('Hello', 10)  // Returns 'Hello'
 - Text: The leftmost characters of the text string.
 
 #### Learn more
-[left (AQL Doc)](/as-code/reference/text-functions#left)
+[left (AQL Doc)](/reference/text-functions#left)
 
 ### right()
 
@@ -5402,7 +5402,7 @@ right('Hello', 10)  // Returns 'Hello'
 - Text: The rightmost characters of the text string.
 
 #### Learn more
-[right (AQL Doc)](/as-code/reference/text-functions#right)
+[right (AQL Doc)](/reference/text-functions#right)
 
 ### mid()
 
@@ -5439,7 +5439,7 @@ mid('Hello World', 3, 3)  // Returns 'llo'
 - Text: The extracted substring.
 
 #### Learn more
-[mid (AQL Doc)](/as-code/reference/text-functions#mid)
+[mid (AQL Doc)](/reference/text-functions#mid)
 
 ### len()
 
@@ -5474,7 +5474,7 @@ len('')  // Returns 0
 - Number: The length of the text string.
 
 #### Learn more
-[len (AQL Doc)](/as-code/reference/text-functions#len)
+[len (AQL Doc)](/reference/text-functions#len)
 
 ### lower()
 
@@ -5509,7 +5509,7 @@ lower('HELLO')  // Returns 'hello'
 - Text: The lowercase version of the text string.
 
 #### Learn more
-[lower (AQL Doc)](/as-code/reference/text-functions#lower)
+[lower (AQL Doc)](/reference/text-functions#lower)
 
 ### upper()
 
@@ -5544,7 +5544,7 @@ upper('hello')  // Returns 'HELLO'
 - Text: The uppercase version of the text string.
 
 #### Learn more
-[upper (AQL Doc)](/as-code/reference/text-functions#upper)
+[upper (AQL Doc)](/reference/text-functions#upper)
 
 ### trim()
 
@@ -5579,7 +5579,7 @@ trim(' Hello ')  // Returns 'Hello'
 - Text: The text string with leading and trailing whitespace removed.
 
 #### Learn more
-[trim (AQL Doc)](/as-code/reference/text-functions#trim)
+[trim (AQL Doc)](/reference/text-functions#trim)
 
 ### ltrim()
 
@@ -5614,7 +5614,7 @@ ltrim(' Hello ')  // Returns 'Hello '
 - Text: The text string with leading whitespace removed.
 
 #### Learn more
-[ltrim (AQL Doc)](/as-code/reference/text-functions#ltrim)
+[ltrim (AQL Doc)](/reference/text-functions#ltrim)
 
 ### rtrim()
 
@@ -5649,7 +5649,7 @@ rtrim(' Hello ')  // Returns ' Hello'
 - Text: The text string with trailing whitespace removed.
 
 #### Learn more
-[rtrim (AQL Doc)](/as-code/reference/text-functions#rtrim)
+[rtrim (AQL Doc)](/reference/text-functions#rtrim)
 
 ### lpad()
 
@@ -5690,7 +5690,7 @@ lpad('Hello World', 10, '0')  // Returns 'Hello Worl'
 - Text: The padded text string.
 
 #### Learn more
-[lpad (AQL Doc)](/as-code/reference/text-functions#lpad)
+[lpad (AQL Doc)](/reference/text-functions#lpad)
 
 ### rpad()
 
@@ -5731,7 +5731,7 @@ rpad('Hello World', 10, '0')  // Returns 'Hello Worl'
 - Text: The padded text string.
 
 #### Learn more
-[rpad (AQL Doc)](/as-code/reference/text-functions#rpad)
+[rpad (AQL Doc)](/reference/text-functions#rpad)
 
 ### replace()
 
@@ -5768,7 +5768,7 @@ replace('Hello World', 'o', '0')  // Returns 'Hell0 W0rld'
 - Text: The text string with the replacements made.
 
 #### Learn more
-[replace (AQL Doc)](/as-code/reference/text-functions#replace)
+[replace (AQL Doc)](/reference/text-functions#replace)
 
 ### split_part()
 
@@ -5805,7 +5805,7 @@ split_part('Hello World', ' ', 1)  // Returns 'Hello'
 - Text: The specified part of the split string.
 
 #### Learn more
-[split_part (AQL Doc)](/as-code/reference/text-functions#split_part)
+[split_part (AQL Doc)](/reference/text-functions#split_part)
 
 ### regexp_extract()
 
@@ -5852,7 +5852,7 @@ regexp_extract('Product123.3', '(\\d+)\\.\\d+', group: 1) // Returns '123'
 - Text: The extracted substring, or NULL if no match is found.
 
 #### Learn more
-[regexp_extract (AQL Doc)](/as-code/reference/text-functions#regexp_extract)
+[regexp_extract (AQL Doc)](/reference/text-functions#regexp_extract)
 
 ### regexp_like()
 
@@ -5889,7 +5889,7 @@ regexp_like('Hello World', '^hello', flags: 'i')  // Returns true
 - Truefalse: True if the text string matches the regular expression pattern, otherwise false.
 
 #### Learn more
-[regexp_like (AQL Doc)](/as-code/reference/text-functions#regexp_like)
+[regexp_like (AQL Doc)](/reference/text-functions#regexp_like)
 
 ### regexp_replace()
 
@@ -5931,7 +5931,7 @@ regexp_replace('John Doe', '(\\w+) (\\w+)', '\\2, \\1')  // Returns 'Doe, John'
 - Text: The text with the replacements made.
 
 #### Learn more
-[regexp_replace (AQL Doc)](/as-code/reference/text-functions#regexp_replace)
+[regexp_replace (AQL Doc)](/reference/text-functions#regexp_replace)
 
 ### is_at_level()
 
@@ -5968,7 +5968,7 @@ case(
 - Truefalse: Whether the dimension is active in the current LoD context or not
 
 #### Learn more
-[is_at_level (AQL Doc)](/as-code/reference/miscellaneous-functions#is_at_level)
+[is_at_level (AQL Doc)](/reference/miscellaneous-functions#is_at_level)
 
 
 </div>

@@ -3,11 +3,12 @@ title: 'nth_value'
 description: >
   AQL Window Function: Returns the value of an expression from the Nth row
   of the window frame, where N is a positive integer.
+slug: '/reference/nth_value'
 ---
 
 :::tip Knowledge Checkpoint
 Readings that will help you understand this documentation better:
-- [Window Functions Overview](/as-code/reference/window-function)
+- [Window Functions Overview](/reference/window-function)
 :::
 
 ## Definition
@@ -35,11 +36,11 @@ nth_value(sales, 5, order: 'x_axis' | desc())                 // 5th value in re
 **Input**
 - `expr` (**required**): The expression to retrieve the Nth value from.
 - `index` (**required**, **number**): The index of the row from which to retrieve the value (1-based).
-- `order` (**required**, **repeatable**): A field that is used for ordering. The order defaults to ascending. The order can be set explicitly with `asc()` or `desc()`. You can also use [axis references](/as-code/reference/window-function#axis-aware-window-functions):
+- `order` (**required**, **repeatable**): A field that is used for ordering. The order defaults to ascending. The order can be set explicitly with `asc()` or `desc()`. You can also use [axis references](/reference/window-function#axis-aware-window-functions):
   - `'rows'` or `'x_axis'`: Order by dimensions mapped to rows/x-axis
   - `'columns'` or `'legend'`: Order by dimensions mapped to columns/legend
   - E.g. `nth_value(count(orders.id), 2, order: users.created_at | desc())` or `nth_value(revenue, 3, order: 'rows')`
-- `partition` (**repeatable**, **optional**): A field that is used for partitioning the table. You can also use [axis references](/as-code/reference/window-function#axis-aware-window-functions) like `'rows'`, `'columns'`, `'x_axis'`, or `'legend'`. E.g. `nth_value(count(orders.id), 2, order: users.created_at, partition: orders.status)` or `nth_value(revenue, 2, order: 'columns', partition: 'rows')`
+- `partition` (**repeatable**, **optional**): A field that is used for partitioning the table. You can also use [axis references](/reference/window-function#axis-aware-window-functions) like `'rows'`, `'columns'`, `'x_axis'`, or `'legend'`. E.g. `nth_value(count(orders.id), 2, order: users.created_at, partition: orders.status)` or `nth_value(revenue, 2, order: 'columns', partition: 'rows')`
 
 **Output**
 

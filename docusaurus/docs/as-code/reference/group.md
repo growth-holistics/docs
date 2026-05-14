@@ -1,6 +1,7 @@
 ---
 title: 'group'
 description: 'AQL Syntax: Group data into one or multiple dimensions'
+slug: '/reference/group'
 ---
 
 ### Definition
@@ -34,7 +35,7 @@ import { example1 } from './group.js';
 
 <SampleCode rawResult={example1} />
 
-The special thing about [group](#) is that, it allow you to use [Aggregation Functions](/as-code/reference/aggregator-functions) in the context of a row of the grouped table. For example, if you want to create a table with the Total Product for each Product Category, you can use [group](#) and then use the [sum](/as-code/reference/aggregator-functions#sum) function inside [select](/as-code/reference/select) to get the total product for each category:
+The special thing about [group](#) is that, it allow you to use [Aggregation Functions](/reference/aggregator-functions) in the context of a row of the grouped table. For example, if you want to create a table with the Total Product for each Product Category, you can use [group](#) and then use the [sum](/reference/aggregator-functions#sum) function inside [select](/reference/select) to get the total product for each category:
 
 import { example2 } from './group.js';
 

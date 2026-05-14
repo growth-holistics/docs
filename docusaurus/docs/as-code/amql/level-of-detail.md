@@ -5,8 +5,8 @@ description: 'Concept: Calculate metrics with different grains/dimensions/LoD th
 
 :::tip Knowledge Checkpoint
 This documentation assumes you are familiar with the following concepts:
-- [Dimension](/as-code/reference/type-dimension)
-- [Measure](/as-code/reference/type-measure)
+- [Dimension](/reference/type-dimension)
+- [Measure](/reference/type-measure)
 :::
 
 
@@ -53,10 +53,10 @@ Before we dive into the details, we will need to establish some concepts and ter
 
 Currently, Holistics AQL supports the calculation on different LoD via the following features:
 
-- [`of_all()`](/as-code/reference/of_all) function: Used when your Calculation LoD is **lower** than Visualization LoD
+- [`of_all()`](/reference/of_all) function: Used when your Calculation LoD is **lower** than Visualization LoD
 - [**Nested Aggregation**](/as-code/guides/aql-nested-aggregation): Used when your Calculation LoD is **higher** than Visualization LoD
-- [`dimensionalize()`](/as-code/reference/dimensionalize) function: Used when you want your metrics to **always be evaluated against certain dimensions**, and turn the metric into a dimension itself.
-- [`is_at_level()`](/as-code/reference/miscellaneous-functions#is_at_level) function: Used when you want to conditionally modify the behavior of a measure based on the active dimensions in the Level of Detail (LoD) context.
+- [`dimensionalize()`](/reference/dimensionalize) function: Used when you want your metrics to **always be evaluated against certain dimensions**, and turn the metric into a dimension itself.
+- [`is_at_level()`](/reference/miscellaneous-functions#is_at_level) function: Used when you want to conditionally modify the behavior of a measure based on the active dimensions in the Level of Detail (LoD) context.
 
 In the next part, we will go through the usage of each feature.
 
@@ -269,7 +269,7 @@ Imagine you have a Pivot Table with three hierarchical levels: `Continent`, `Cou
 - **Country to Continent**
 - **Continent to Grand Total**
 
-To achieve this, the [`is_at_level`](/as-code/reference/miscellaneous-functions#is_at_level) function can identify the active dimension in the LoD context, allowing you to compute the correct percentage.
+To achieve this, the [`is_at_level`](/reference/miscellaneous-functions#is_at_level) function can identify the active dimension in the LoD context, allowing you to compute the correct percentage.
 
 Here's how you can implement this logic:
 

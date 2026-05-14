@@ -1,10 +1,11 @@
 ---
 title: AQL Error Reference
+slug: '/reference/error-reference'
 ---
 
 This is one of three documents aimed at helping answer common questions about AQL:
 1. [Troubleshooting](/as-code/reference/troubleshooting)
-2. [AQL Error Reference](/as-code/reference/error-reference) (this doc)
+2. [AQL Error Reference](/reference/error-reference) (this doc)
 
 This page contains explanations for common errors from AQL to help you quickly debug and resolve issues.
 
@@ -111,7 +112,7 @@ Model orders {
      }
    }
    ```
-3. In some cases, both tables are on the "many" side with a "one" table in the middle. You can use [unique](/as-code/reference/unique) to obtain a table with the cartesian product of the relevant fields:
+3. In some cases, both tables are on the "many" side with a "one" table in the middle. You can use [unique](/reference/unique) to obtain a table with the cartesian product of the relevant fields:
    ```aml
    // users have many wishlist_products, and many (bought) products
    unique(wishlist_products.price, products.price)
@@ -120,26 +121,26 @@ Model orders {
    ```
 
 ## ERR-105: Model in aql field not found {#ERR-105}
-**Description:** Same as [ERR-103](/as-code/reference/error-reference#ERR-103) - the model referenced in an AQL field cannot be found.
+**Description:** Same as [ERR-103](/reference/error-reference#ERR-103) - the model referenced in an AQL field cannot be found.
 
 ## ERR-106: Relationship path not found {#ERR-106}
-**Description:** Same as [ERR-101](/as-code/reference/error-reference#ERR-101) - the relationship path between models cannot be found.
+**Description:** Same as [ERR-101](/reference/error-reference#ERR-101) - the relationship path between models cannot be found.
 
 ## ERR-200: Invalid function argument count {#ERR-200}
 **Description:** The function was called with an incorrect number of arguments.
 
 **Example:**
-[div](/as-code/reference/math-functions#div) called as `div(4)` instead of `div(4, 2)`.
+[div](/reference/math-functions#div) called as `div(4)` instead of `div(4, 2)`.
 
 **Solution:**
 - Check the function documentation to see how many arguments it requires
 - Make sure you're providing all required arguments
 
 ## ERR-201: Invalid argument type {#ERR-201}
-**Description:** Same as [ERR-240](/as-code/reference/error-reference#ERR-240) - the type of argument provided to a function is not compatible with what the function expects.
+**Description:** Same as [ERR-240](/reference/error-reference#ERR-240) - the type of argument provided to a function is not compatible with what the function expects.
 
 ## ERR-202: Unknown identifier {#ERR-202}
-**Description:** The model, field, or metric referenced in the query does not exist in the current scope. This can also be due to the same error as [ERR-102](/as-code/reference/error-reference#ERR-102).
+**Description:** The model, field, or metric referenced in the query does not exist in the current scope. This can also be due to the same error as [ERR-102](/reference/error-reference#ERR-102).
 
 **Example:**
 ```aml
@@ -164,7 +165,7 @@ concat(users.last_name, " ", users.first_name)
 ```
 
 **Solution:**
-Check the table of supported operators for the type you're using, such as [Text Operators](/as-code/reference/type-text#text-operator).
+Check the table of supported operators for the type you're using, such as [Text Operators](/reference/type-text#text-operator).
 
 ## ERR-204: Type mismatch {#ERR-204}
 **Description:** AQL expected a specific data type in this position but found a different one instead.
@@ -325,7 +326,7 @@ users | where({users.id, count_orders} in /* some table */)
 ```
 
 **Solution:**
-Remove the measure from the row expression and filter it in a separate step with [filter](/as-code/reference/filter).
+Remove the measure from the row expression and filter it in a separate step with [filter](/reference/filter).
 
 ## ERR-226: Invalid row column subset {#ERR-226}
 **Description:** The target table does not contain the field you want to filter.
@@ -442,10 +443,10 @@ date_part('unix_time', users.created_date)
 ```
 
 **Solution:**
-Consult the documentation for [datetime functions](/as-code/reference/time-intelligence-functions) to use the correct units.
+Consult the documentation for [datetime functions](/reference/time-intelligence-functions) to use the correct units.
 
 ## ERR-236: Invalid conditional expression {#ERR-236}
-**Description:** Conditions must follow specific forms to be valid in AQL. See [Condition Types](/as-code/reference/where#condition-types) in the `where()` documentation for detailed explanations of each condition type.
+**Description:** Conditions must follow specific forms to be valid in AQL. See [Condition Types](/reference/where#condition-types) in the `where()` documentation for detailed explanations of each condition type.
 
 **Valid Simple Conditions:**
 - **Constant Condition** - `dimension operator constant_value`:
@@ -510,7 +511,7 @@ Consult the documentation for [datetime functions](/as-code/reference/time-intel
 Check for typos and refer to the [function cheatsheet](/as-code/aql/aql-cheatsheet/functions) for all available functions.
 
 ## ERR-246: No primary key found for model {#ERR-246}
-**Description:** This error occurs when using a [Single Model Condition](/as-code/reference/where#single-model-condition) on a model that doesn't have a primary key defined.
+**Description:** This error occurs when using a [Single Model Condition](/reference/where#single-model-condition) on a model that doesn't have a primary key defined.
 
 **Example:**
 ```aml

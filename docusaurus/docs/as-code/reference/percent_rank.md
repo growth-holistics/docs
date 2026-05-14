@@ -3,11 +3,12 @@ title: 'percent_rank'
 description: >
   AQL Window Function: Returns the relative percentile of a row within a
   partition of a table. The value is between 0 and 1, inclusive.
+slug: '/reference/percent_rank'
 ---
 
 :::tip Knowledge Checkpoint
 Readings that will help you understand this documentation better:
-- [Window Functions Overview](/as-code/reference/window-function)
+- [Window Functions Overview](/reference/window-function)
 :::
 
 ## Definition
@@ -33,11 +34,11 @@ percent_rank(order: revenue | desc(), partition: 'rows') // Percentile rank with
 ```
 
 **Input**
-- `order` (**required**, **repeatable**): A field that is used for ordering. The order defaults to ascending. The order can be set explicitly with `asc()` or `desc()`. You can also use [axis references](/as-code/reference/window-function#axis-aware-window-functions):
+- `order` (**required**, **repeatable**): A field that is used for ordering. The order defaults to ascending. The order can be set explicitly with `asc()` or `desc()`. You can also use [axis references](/reference/window-function#axis-aware-window-functions):
   - `'rows'` or `'x_axis'`: Order by dimensions mapped to rows/x-axis
   - `'columns'` or `'legend'`: Order by dimensions mapped to columns/legend
   - E.g. `percent_rank(order: count(orders.id) | desc())` or `percent_rank(order: 'rows')`
-- `partition` (**repeatable**, **optional**): A field that is used for partitioning the table. You can also use [axis references](/as-code/reference/window-function#axis-aware-window-functions) like `'rows'`, `'columns'`, `'x_axis'`, or `'legend'`. E.g. `percent_rank(order: count(orders.id), partition: orders.status)` or `percent_rank(order: revenue, partition: 'rows')`
+- `partition` (**repeatable**, **optional**): A field that is used for partitioning the table. You can also use [axis references](/reference/window-function#axis-aware-window-functions) like `'rows'`, `'columns'`, `'x_axis'`, or `'legend'`. E.g. `percent_rank(order: count(orders.id), partition: orders.status)` or `percent_rank(order: revenue, partition: 'rows')`
 
 **Output**
 

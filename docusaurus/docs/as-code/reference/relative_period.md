@@ -1,6 +1,7 @@
 ---
 title: "relative_period"
 description: "AQL Function: A function to calculate a metric in the active time-range shifted by a specified interval"
+slug: '/reference/relative_period'
 ---
 
 :::tip

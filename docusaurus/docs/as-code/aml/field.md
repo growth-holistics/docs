@@ -21,7 +21,7 @@ type                | Specifies the data type you want to apply to the dimension
 description         | Describes the semantic of the dimension
 hidden              | Hides dimension from the Exploration interface of Dataset and Report. This is **not a Security Feature** ([Reason](/as-code/aml/field#should-i-use-the-hidden-property-in-dimensionmeasure-for-data-restriction-purposes))
 definition          | Determines how the dimension will be calculated using SQL-based syntax or [AQL](/as-code/aql/) syntax.
-primary_key         | Marks this dimension as the primary key of the model. This enables query optimization and supports [Single Model Conditions](/as-code/reference/where#single-model-condition) in AQL. Only one dimension per model should have `primary_key: true`.
+primary_key         | Marks this dimension as the primary key of the model. This enables query optimization and supports [Single Model Conditions](/reference/where#single-model-condition) in AQL. Only one dimension per model should have `primary_key: true`.
 
 ### Definition of dimension
 
@@ -99,7 +99,7 @@ definition          | Determines how the measure will be calculated using [AQL](
 
 You can use either `@sql` or `@aql` to define measures, but we recommend using `@aql` for most cases as it provides better syntax suggestions, typechecking, and validation.
 
-AQL provides built-in aggregation functions such as `count()`, `sum()`, `avg()`, `min()`, `max()`, `count_distinct()`, `median()`, and more. For a full list, see the [Aggregation Functions](/as-code/reference/aggregator-functions) reference.
+AQL provides built-in aggregation functions such as `count()`, `sum()`, `avg()`, `min()`, `max()`, `count_distinct()`, `median()`, and more. For a full list, see the [Aggregation Functions](/reference/aggregator-functions) reference.
 
 **Syntax forms:** There are two equivalent ways to write an AQL aggregation:
 

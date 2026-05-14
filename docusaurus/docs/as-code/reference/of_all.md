@@ -1,7 +1,7 @@
 ---
 title: 'of_all'
 description: 'AQL Function: Evaluate expression without certain dimensions or grains. Aliases: of_all, exclude_grains'
-slug: '/as-code/reference/of_all'
+slug: '/reference/of_all'
 ---
 
 ## Definition

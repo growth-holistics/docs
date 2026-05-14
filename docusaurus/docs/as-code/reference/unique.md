@@ -1,10 +1,11 @@
 ---
 title: 'unique'
 description: 'AQL Syntax: To return unique values'
+slug: '/reference/unique'
 ---
 
 ## Definition
-Return a new table with all unique combination of values in the specified dimensions. It is similar to [group](/as-code/reference/group) but without the need to specify a source table. The difference is that [group](/as-code/reference/group) will only return combination of values that exist with respect to the source table, while [unique](/as-code/reference/unique) will choose the source table with the most number of rows.
+Return a new table with all unique combination of values in the specified dimensions. It is similar to [group](/reference/group) but without the need to specify a source table. The difference is that [group](/reference/group) will only return combination of values that exist with respect to the source table, while [unique](/reference/unique) will choose the source table with the most number of rows.
 
 **Syntax**
 ```aml
@@ -32,7 +33,7 @@ import { example1 } from './unique.js';
 
 <SampleCode title="Unique orders.id and products.id" rawResult={example1} />
 
-Using [unique](/as-code/reference/unique) with [select](/as-code/reference/select) just like [group](/as-code/reference/group):
+Using [unique](/reference/unique) with [select](/reference/select) just like [group](/reference/group):
 
 import { example2 } from './unique.js';
 

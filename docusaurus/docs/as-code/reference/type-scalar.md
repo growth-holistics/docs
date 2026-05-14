@@ -1,5 +1,6 @@
 ---
 title: 'Scalar Type'
+slug: '/reference/type-scalar'
 ---
 
 <!-- Deprecated -->

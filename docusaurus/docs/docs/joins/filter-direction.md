@@ -125,7 +125,7 @@ For 1:1 relationships, `filter_direction` is always `two_way` and cannot be chan
 
 ## Overriding filter direction at the metric level
 
-Sometimes you want to keep `one_way` as the default for safety, but allow specific metrics to traverse in the reverse direction. You can do this using [`with_relationships()`](/as-code/reference/with_relationships) to override the filter direction for individual metrics.
+Sometimes you want to keep `one_way` as the default for safety, but allow specific metrics to traverse in the reverse direction. You can do this using [`with_relationships()`](/reference/with_relationships) to override the filter direction for individual metrics.
 
 For example, say you want to answer: "What's the latest user sign-up date for each order status?" This query needs to go from `fact_orders.status` to `dim_users.sign_up_date`, which is the reverse of the normal dimension to fact flow. If the relationship is set to `one_way`, this query would be blocked.
 

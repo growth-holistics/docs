@@ -275,6 +275,7 @@ Datetime
 from_unixtime(1528795609)
 ```
 
+slug: '/reference/time-intelligence-functions'
 ---
 
 ### last_day

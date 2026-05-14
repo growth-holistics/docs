@@ -8,7 +8,7 @@ slug: "/docs/modeling/dynamic-metric-definition"
 :::tip knowledge checkpoint
 A grasp of these concepts will help you understand this documentation better:
 - [Parameter Fields](/docs/modeling/param-fields)
-- [AQL Expression](/as-code/reference/expression)
+- [AQL Expression](/reference/expression)
 :::
 
 ## Introduction

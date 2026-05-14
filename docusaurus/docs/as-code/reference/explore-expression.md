@@ -1,5 +1,6 @@
 ---
 title: 'Explore Expressions'
+slug: '/reference/explore-expression'
 ---
 
 Explore expressions are expressions that represent a Holistics [Explore](/docs/data-exploration).

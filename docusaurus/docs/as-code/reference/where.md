@@ -1,7 +1,7 @@
 ---
 title: 'where'
 description: 'AQL Syntax: Apply filtering conditions to measure'
-slug: '/as-code/reference/where'
+slug: '/reference/where'
 ---
 
 ## Definition
@@ -234,7 +234,7 @@ orders
 
 ### What is the difference between `where()` vs `filter()`
 
-To understand when should you use `where()` or `filter()` to apply filtering condition to a transformation, please visit this document: [where vs filter](/as-code/reference/where-vs-filter)
+To understand when should you use `where()` or `filter()` to apply filtering condition to a transformation, please visit this document: [where vs filter](/reference/where-vs-filter)
 
 ### I can't apply `where()` to a dimensionalized metric?
 

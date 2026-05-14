@@ -17,7 +17,7 @@ products | sum(products.price * products.discount)
 avg(order_items.quantity)
 ```
 
-### Metrics that [involve conditions](/as-code/reference/where)
+### Metrics that [involve conditions](/reference/where)
 
 ```js title="Average Ordered Quantity of Order Items over the Last 3 Months"
 avg(order_items.quantity)
@@ -60,7 +60,7 @@ sum(orders.value) | running_total()
   / (sum(orders.value) | running_total())
 ```
 
-### Metrics with [window functions](/as-code/reference/window-function)
+### Metrics with [window functions](/reference/window-function)
 
 ```js title="Running Sum of Count over Order Status"
 window_sum(count(orders.id), order: orders.status)
@@ -70,7 +70,7 @@ window_sum(count(orders.id), order: orders.status)
 ```js title="Average GMV per Customer"
 orders | group(users.id) | select(sum(orders.value)) | avg()
 ```
-### Metrics with [custom relationships](/as-code/reference/with_relationships)
+### Metrics with [custom relationships](/reference/with_relationships)
 ```js title="Sum of revenue using custom relationships"
 sum(order_items.revenue)
 | with_relationships(

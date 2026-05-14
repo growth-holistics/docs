@@ -4,9 +4,9 @@ title: "Moving Average"
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 
-- [Window Functions Overview](/as-code/reference/window-function)
-- [trailing_period](/as-code/reference/trailing_period)
-- [window_avg](/as-code/reference/window_avg)
+- [Window Functions Overview](/reference/window-function)
+- [trailing_period](/reference/trailing_period)
+- [window_avg](/reference/window_avg)
 
 :::
 
@@ -138,9 +138,9 @@ Dataset e_commerce {
 3. **Visualize**
 
 :::info
-The key difference between `trailing_period()` and `window_avg()` is that, `trailing_period()` works at the time-series level, and ensures that the aggregation is done over a specified time window, regardless the table rows. You can see more details about how it works [here](/as-code/reference/trailing_period#frequently-asked-questions).
+The key difference between `trailing_period()` and `window_avg()` is that, `trailing_period()` works at the time-series level, and ensures that the aggregation is done over a specified time window, regardless the table rows. You can see more details about how it works [here](/reference/trailing_period#frequently-asked-questions).
 
-On the other hand, `window_avg()` works at the table rows level, and we must ensure that the table rows contain the correct data for the secondary aggregation to be meaningful. You can see more details about how it works [here](/as-code/reference/window-function).
+On the other hand, `window_avg()` works at the table rows level, and we must ensure that the table rows contain the correct data for the secondary aggregation to be meaningful. You can see more details about how it works [here](/reference/window-function).
 
 Thus,`trailing_period` can handle gap in data. A **trailing period** measure of 2 months will use the calendar months to calculate the moving average. On the other hand, the **window_avg** function will use the previous row and the current row to calculate the moving average.
 

@@ -42,6 +42,7 @@ Returns the square root of a number.
 
 Number
 
+slug: '/reference/math-functions'
 ---
 
 ### ceil

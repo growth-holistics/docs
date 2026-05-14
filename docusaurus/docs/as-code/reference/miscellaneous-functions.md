@@ -1,6 +1,7 @@
 ---
 title: "Miscellaneous Functions"
 description: "This page provides a list of miscellaneous functions that are not categorized into other groups."
+slug: '/reference/miscellaneous-functions'
 ---
 
 ### cast
@@ -24,7 +25,7 @@ cast('2000', 'int') // -> 2000
   - `truefalse`
   - `int` or `integer` (special cases of the `number` type)
 
-  **Note:** The `int` and `integer` types are treated as `number` but will be cast to the integer type of the underlying database. Use `int` or `integer` when you need to ensure the value is an integer, especially for functions that require integer input (e.g., [mod](/as-code/reference/math-functions#mod)).
+  **Note:** The `int` and `integer` types are treated as `number` but will be cast to the integer type of the underlying database. Use `int` or `integer` when you need to ensure the value is an integer, especially for functions that require integer input (e.g., [mod](/reference/math-functions#mod)).
 
 **Output**
 

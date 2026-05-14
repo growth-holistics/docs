@@ -530,6 +530,7 @@ This function is not supported in the following databases:
 - Redshift
 - SQL Server
 
+slug: '/reference/aggregator-functions'
 ---
 
 ### max_by

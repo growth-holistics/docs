@@ -1,5 +1,6 @@
 ---
 title: 'Table Type'
+slug: '/reference/type-table'
 ---
 
 :::tip Knowledge Checkpoint

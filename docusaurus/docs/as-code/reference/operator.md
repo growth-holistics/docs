@@ -1,5 +1,6 @@
 ---
 title: 'AQL Operators'
+slug: '/reference/operator'
 ---
 
 A key component of AQL's query syntax involves the utilization of operators to generate more precise metrics. 
@@ -7,7 +8,7 @@ A key component of AQL's query syntax involves the utilization of operators to g
 <!-- TODO: Add Arithmetic operators -->
 
 ## Logical Operator
-These operators serve to compare values and yield a [truefalse](/as-code/reference/type-truefalse) result.
+These operators serve to compare values and yield a [truefalse](/reference/type-truefalse) result.
 
 ### Text
 | Operator | Example | Description |
@@ -52,7 +53,7 @@ Right hand side of datetime operator takes a [datetime scalar type](/as-code/dat
 
 :::tip
 For more information on datetime, please refer to:
-- [Datetime Literals](/as-code/reference/datetime-literal)
+- [Datetime Literals](/reference/datetime-literal)
 - [Natural Time Expression](/docs/datetimes/relative-dates)
 :::
 
@@ -132,4 +133,4 @@ _Example_:
 orders | filter(orders.country = 'Singapore') | sum(orders.total_value)
 ```
 
-Check [AQL Pipe](/as-code/reference/pipe) for more information on using pipe
+Check [AQL Pipe](/reference/pipe) for more information on using pipe

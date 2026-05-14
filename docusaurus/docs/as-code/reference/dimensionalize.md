@@ -1,7 +1,7 @@
 ---
 title: 'dimensionalize (previously exact_grains)'
 description: 'AQL Syntax: always evaluate an expression using certain grains; Dimensionalized Measure'
-slug: '/as-code/reference/dimensionalize'
+slug: '/reference/dimensionalize'
 ---
 
 :::info

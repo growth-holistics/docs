@@ -5,6 +5,7 @@ description: >
   you can apply this computation to determine the total orders you have accumulated
   in sales from the beginning of the year up until the present date, also known as
   Year-to-Date(YTD) metric
+slug: '/reference/period_to_date'
 ---
 
 import SampleCode from '@site/src/components/SampleCode';

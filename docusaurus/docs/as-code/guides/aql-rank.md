@@ -3,10 +3,10 @@ title: "Multiple Levels Ranking"
 ---
 :::tip Knowledge Checkpoint
 This documentation assumes you are familiar with the following concepts:
-- [Measure](/as-code/reference/type-measure)
-- [Dimension](/as-code/reference/type-dimension)
-- [Rank](/as-code/reference/rank)
-- [Dimensionalize](/as-code/reference/dimensionalize)
+- [Measure](/reference/type-measure)
+- [Dimension](/reference/type-dimension)
+- [Rank](/reference/rank)
+- [Dimensionalize](/reference/dimensionalize)
 :::
 
 ## Introduction
@@ -523,7 +523,7 @@ Dataset e_commerce {
 }
 ```
 
-For more details about this process of **dimensionalize a metric**, please refer to our [dimensionalize](/as-code/reference/dimensionalize) doc.
+For more details about this process of **dimensionalize a metric**, please refer to our [dimensionalize](/reference/dimensionalize) doc.
 
 
 #### 2. Visualization

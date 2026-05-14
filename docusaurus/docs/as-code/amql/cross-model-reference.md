@@ -51,7 +51,7 @@ The short answer is: **you can't**. This is because the many-side of a relations
 _Here since we are operating on the `orders` model, we cannot reference columns from the `order_items` model directly._
 
 
-The long answer is: **you can, but you have to aggregate the many-side of the relationship first**. This is done by using the [sum](/as-code/reference/aggregator-functions#sum) function (or other [aggregator functions](/as-code/reference/aggregator-functions)) to aggregate the many-side of the relationship into a single value. E.g. `sum(order_items.value)` will return the total value of all `order_items` in the current `orders` row.
+The long answer is: **you can, but you have to aggregate the many-side of the relationship first**. This is done by using the [sum](/reference/aggregator-functions#sum) function (or other [aggregator functions](/reference/aggregator-functions)) to aggregate the many-side of the relationship into a single value. E.g. `sum(order_items.value)` will return the total value of all `order_items` in the current `orders` row.
 
 import SampleCode from '@site/src/components/SampleCode';
 

@@ -143,7 +143,7 @@ Dataset e_commerce {
 }
 ```
 
-The dimension only works when you aggregate the many-side with an [aggregator function](/as-code/reference/aggregator-functions), like using the `min()` function in the `acquisition_month_cohort` example above.
+The dimension only works when you aggregate the many-side with an [aggregator function](/reference/aggregator-functions), like using the `min()` function in the `acquisition_month_cohort` example above.
 
 :::tip
 For more in-depth explanation of this behavior, please refer to the following documents:

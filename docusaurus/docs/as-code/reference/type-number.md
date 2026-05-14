@@ -1,5 +1,6 @@
 ---
 title: 'Number'
+slug: '/reference/type-number'
 ---
 
 

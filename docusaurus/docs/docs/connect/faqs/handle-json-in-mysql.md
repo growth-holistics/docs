@@ -57,7 +57,7 @@ The JSON value on each row is a single object or scalar, so you can read a field
 
 **Option A: SQL passthrough in a dataset**
 
-Quick and ad-hoc - no model changes needed. Use [SQL passthrough](/as-code/reference/sql-passthrough-functions) to extract fields directly in the dataset:
+Quick and ad-hoc - no model changes needed. Use [SQL passthrough](/reference/sql-passthrough-functions) to extract fields directly in the dataset:
 
 ```aml
 sql_number('JSON_VALUE', customer_orders.customer, '$.id')           // customer_id

@@ -1,5 +1,6 @@
 ---
 title: 'Truefalse'
+slug: '/reference/type-truefalse'
 ---
 
 

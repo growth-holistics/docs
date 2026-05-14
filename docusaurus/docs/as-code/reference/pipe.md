@@ -1,6 +1,7 @@
 ---
 title: 'Pipe Operator (|)'
 description: 'AQL Syntax: chain expressions together'
+slug: '/reference/pipe'
 ---
 
 ## Introduction
@@ -51,8 +52,8 @@ Dataset ecommerce {
 ```
 
 We need to perform two specific operations:
-- [filter()](/as-code/reference/filter): To isolate orders from Singapore.
-- [sum()](/as-code/reference/aggregator-functions#sum): To calculate the total value of those specific orders.
+- [filter()](/reference/filter): To isolate orders from Singapore.
+- [sum()](/reference/aggregator-functions#sum): To calculate the total value of those specific orders.
 
 ```aml
 filter(table_expr, filter condition) // -> Table

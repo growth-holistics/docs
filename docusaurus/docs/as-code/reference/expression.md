@@ -1,16 +1,17 @@
 ---
 title: 'AQL Expression'
+slug: '/reference/expression'
 ---
 
-An AQL expression is a structured combination of [data types](/as-code/reference/type-index), [operators](/as-code/reference/operator), and [functions](/as-code/reference/function), allowing you to [query your database](/as-code/reference/table-expression) or define [reusable metrics](/as-code/reference/metric-expression).
+An AQL expression is a structured combination of [data types](/reference/type-index), [operators](/reference/operator), and [functions](/reference/function), allowing you to [query your database](/reference/table-expression) or define [reusable metrics](/reference/metric-expression).
 
 ### Types
 There are two main types of AQL expressions:
-* **[Table expressions](/as-code/reference/table-expression)**: Expressions that represent a query that returns a table output, similar to SQL
-* **[Metric expressions](/as-code/reference/metric-expression)**: Expressions that represent a reusable metric, which is basically some aggregation logic with added context
+* **[Table expressions](/reference/table-expression)**: Expressions that represent a query that returns a table output, similar to SQL
+* **[Metric expressions](/reference/metric-expression)**: Expressions that represent a reusable metric, which is basically some aggregation logic with added context
 
 ### Structure
-A typical AQL expression often is a combination of AQL functions combined together using the [AQL pipe operator](/as-code/reference/pipe), like the followings:
+A typical AQL expression often is a combination of AQL functions combined together using the [AQL pipe operator](/reference/pipe), like the followings:
 
 A query that returns the sum of values of all orders from a `order_items` table:
 ```aml

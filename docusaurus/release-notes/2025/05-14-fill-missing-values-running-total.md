@@ -14,7 +14,7 @@ Ever created a running total that worked perfectly in a simple table, but showed
 
 ## Learn more
 
-See the full documentation: [running_total function reference](/as-code/reference/running_total#fill-missing-values-due-to-pivot-mechanism)
+See the full documentation: [running_total function reference](/reference/running_total#fill-missing-values-due-to-pivot-mechanism)
 
 :::info Note
 The `fill_missing` parameter defaults to `false` to maintain backward compatibility with existing queries. Add `fill_missing: true` only when you need to fill missing pivot combinations.

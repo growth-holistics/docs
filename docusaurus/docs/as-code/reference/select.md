@@ -1,6 +1,7 @@
 ---
 title: 'select'
 description: 'AQL Syntax: Retrieves one or multiple fields'
+slug: '/reference/select'
 ---
 import SampleCode from '@site/src/components/SampleCode';
 

@@ -1,7 +1,7 @@
 ---
 title: 'keep_grains'
 description: 'AQL syntax: Evaluate a metric against specific grain(s)/dimension(s), excluding others.'
-slug: '/as-code/reference/keep'
+slug: '/reference/keep'
 ---
 
 ## Definition
@@ -11,7 +11,7 @@ The `keep_grains()` function is used when you want your metric to **only be eval
 
 :::tip Knowledge Checkpoint
 This documentation assumes you are familiar with the following concepts:
-- [Expressions](/as-code/reference/expression)
+- [Expressions](/reference/expression)
 - [Context](/as-code/amql/aql-concepts-context)
 :::
 

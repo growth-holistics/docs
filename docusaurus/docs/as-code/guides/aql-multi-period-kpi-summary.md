@@ -8,9 +8,9 @@ slug: "/as-code/guides/aql-multi-period-kpi-summary"
 :::tip Knowledge checkpoint
 A grasp of these concepts will help you understand this documentation better:
 
-- [Logical Functions (case)](/as-code/reference/logical-functions)
-- [where](/as-code/reference/where)
-- [relative_period](/as-code/reference/relative_period)
+- [Logical Functions (case)](/reference/logical-functions)
+- [where](/reference/where)
+- [relative_period](/reference/relative_period)
 - [Natural Time Expressions](/docs/datetimes/relative-dates)
 - [Query Model](/docs/query-models)
 - [AML Function](/as-code/aml/func)

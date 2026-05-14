@@ -81,6 +81,7 @@ Classifies the input text into one of the provided categories using AI. The func
 
 Text
 
+slug: '/reference/ai-functions'
 ---
 
 ### ai_summarize

@@ -5,11 +5,11 @@ title: "Perform Semi-additive Calculation"
 A grasp of these concepts will help you understand this documentation better:
 
 - [Cross-Model Reference](/as-code/amql/cross-model-reference)
-- [aggregator-functions](/as-code/reference/aggregator-functions)
-- [where](/as-code/reference/where)
-- [of_all](/as-code/reference/of_all)
-- [unique](/as-code/reference/unique)
-- [select](/as-code/reference/select)
+- [aggregator-functions](/reference/aggregator-functions)
+- [where](/reference/where)
+- [of_all](/reference/of_all)
+- [unique](/reference/unique)
+- [select](/reference/select)
 
 :::
 

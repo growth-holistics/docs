@@ -1,10 +1,11 @@
 ---
 title: 'top'
 description: 'AQL Syntax: To return top rows'
+slug: '/reference/top'
 ---
 
 ## Definition
-Find the top N values of a [dimension](/as-code/reference/type-dimension), based on specified measures. The top rows are determined by the specified measures, in descending order. Default to use 'skip' logic, which is the same as the [rank](/as-code/reference/rank) function. To use 'dense' logic, use the `logic: 'dense'` parameter.
+Find the top N values of a [dimension](/reference/type-dimension), based on specified measures. The top rows are determined by the specified measures, in descending order. Default to use 'skip' logic, which is the same as the [rank](/reference/rank) function. To use 'dense' logic, use the `logic: 'dense'` parameter.
 
 **Syntax**
 ```aml
@@ -45,7 +46,7 @@ import { example2 } from './top.js';
 
 <SampleCode title="Top 5 users by Number of Orders using Dense Rank" rawResult={example2} />
 
-Top is especially useful when used with [where](/as-code/reference/where) to filter measure to only include the top values.
+Top is especially useful when used with [where](/reference/where) to filter measure to only include the top values.
 
 import { example3 } from './top.js';
 

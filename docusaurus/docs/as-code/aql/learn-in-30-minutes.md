@@ -49,7 +49,7 @@ avg(users, users.age)
 ```
 
 ## The pipe operator
-Unlike SQL where the whole query requires to be a fixed pattern (select...from...where...group by...), AQL allows a query to be broken down into smaller components joined by the "[pipe operator](/as-code/reference/pipe)". We believe this syntax allows for a more natural way to map user's mental model to the resulting query. Generally pipe works like this: `users | avg(users.age)` is equivalent to `avg(users, users.age)`. In general, this means **the part before the pipe is fed into the function behind the pipe as the first argument**.
+Unlike SQL where the whole query requires to be a fixed pattern (select...from...where...group by...), AQL allows a query to be broken down into smaller components joined by the "[pipe operator](/reference/pipe)". We believe this syntax allows for a more natural way to map user's mental model to the resulting query. Generally pipe works like this: `users | avg(users.age)` is equivalent to `avg(users, users.age)`. In general, this means **the part before the pipe is fed into the function behind the pipe as the first argument**.
 
 ```aml
 // Same select expression but with pipe 
@@ -113,7 +113,7 @@ users
 | group(users.gender)
 ```
 
-For more details, you can read the [reference page](/as-code/reference/group) for `group` function.
+For more details, you can read the [reference page](/reference/group) for `group` function.
 
 ## Reusing aggregation with measure
 We want to reuse count(users.id) for later use
@@ -138,9 +138,9 @@ users
 The previous change doesn't seem to gain much benefit for us given the hassle of modifying the AML code. We will see, however, the benefits in subsequent examples.
 
 ## Table expression vs Metric expression
-In the previous query examples, we always started with a table and ended with a table. Those are a kind of AQL expression called _[Table Expression](/as-code/reference/table-expression)_. Functions like `select`, `filter`, `group` works on table and returns new table and so they are called [Table Functions](/as-code/reference/table-function).
+In the previous query examples, we always started with a table and ended with a table. Those are a kind of AQL expression called _[Table Expression](/reference/table-expression)_. Functions like `select`, `filter`, `group` works on table and returns new table and so they are called [Table Functions](/reference/table-function).
 
-We also saw how an aggregation i.e. `count(users.id)` can be reused by putting it into the AML measure definition. This kind of aggregation code is call _[Metric Expression](/as-code/reference/metric-expression)_, representing a reusable business metric. In addition, the functions that work on metrics and returns new metrics are called [Metrics Functions](/as-code/reference/metric-function). We will learn more complex examples of metric expressions and functions in the next examples.
+We also saw how an aggregation i.e. `count(users.id)` can be reused by putting it into the AML measure definition. This kind of aggregation code is call _[Metric Expression](/reference/metric-expression)_, representing a reusable business metric. In addition, the functions that work on metrics and returns new metrics are called [Metrics Functions](/reference/metric-function). We will learn more complex examples of metric expressions and functions in the next examples.
 
 Let's say we want to count number of female users, grouped by country. You can use **table expression** like so:
 
@@ -181,13 +181,13 @@ Can you see the benefits? By pushing the logic into the reused metric definition
 
 
 :::info
-In contrast to SQL, where the focus is primarily on tables, AQL treats table expressions as a means to an end: **defining metrics**. In particular, a table expression often serves as the [source table expression](/as-code/reference/metric-expression#source-table-expression) within the metric expression definition. Although we started this tutorial with table expressions to cater to SQL users' familiarity, it’s important to emphasize that [metric expressions](/as-code/reference/metric-expression) are the central component of AQL.
+In contrast to SQL, where the focus is primarily on tables, AQL treats table expressions as a means to an end: **defining metrics**. In particular, a table expression often serves as the [source table expression](/reference/metric-expression#source-table-expression) within the metric expression definition. Although we started this tutorial with table expressions to cater to SQL users' familiarity, it’s important to emphasize that [metric expressions](/reference/metric-expression) are the central component of AQL.
 :::
 
 ## What is a metric
-A metric is basically just a piece of aggregation logic (represented by [aggregation functions](/as-code/reference/aggregator-functions) such as `sum`, `count`, `avg`, etc.) attached with some [context](/as-code/amql/aql-concepts-context). In the case above, the context is simply the condition of `users.gender == 'Male'`, which is attached to the aggregation logic by the `where` function. 
+A metric is basically just a piece of aggregation logic (represented by [aggregation functions](/reference/aggregator-functions) such as `sum`, `count`, `avg`, etc.) attached with some [context](/as-code/amql/aql-concepts-context). In the case above, the context is simply the condition of `users.gender == 'Male'`, which is attached to the aggregation logic by the `where` function. 
 
-There are [other functions](/as-code/reference/metric-function) that allow you to manipulate the context of a metric. You can [change the condition](/as-code/reference/where), the [relationship](/as-code/reference/with_relationships), adding window logic to a metrics with these functions. In the next part we will discuss another type of context modifier called **Level of Detail**.
+There are [other functions](/reference/metric-function) that allow you to manipulate the context of a metric. You can [change the condition](/reference/where), the [relationship](/reference/with_relationships), adding window logic to a metrics with these functions. In the next part we will discuss another type of context modifier called **Level of Detail**.
 
 ## Level of Detail
 A metric by itself is basically just a piece of aggregation calculation logic and can't returns data. Only when used in the context of a query with accompanying `group` and `select` that we can get a table data result. When we allow  defining an independent metric with metric expression, however, sometimes it makes sense to add a fixed "grouping" to  that metrics, which we call "grains".
@@ -207,7 +207,7 @@ users
 
 Notice 2 things from the above example:
 * We can create a new metric by creating a ratio of two metrics
-* [`of_all`](/as-code/reference/of_all) is a [metric function](/as-code/reference/metric-function) that allow a metric to "ignore" all the grouping/filtering part of the query. In this case, it allows the users count to be calculated across all countries and makes percentage calculation possible.
+* [`of_all`](/reference/of_all) is a [metric function](/reference/metric-function) that allow a metric to "ignore" all the grouping/filtering part of the query. In this case, it allows the users count to be calculated across all countries and makes percentage calculation possible.
 
 The key advantage of this over the SQL solutions is the fact that with this new approach, it is crystal clear that the requirement is basically about creating a new ratio metric where **the denominator is the same as the numerator except for the "grains", or "level of detail"**. The logic also totally decoupled from how it is calculated and can even be made reusable:
 
@@ -231,6 +231,6 @@ Dataset users_countries {
 You can learn more about [Level of Detail here](/as-code/amql/level-of-detail).
 
 ## Conclusion
-Hope you have a taste of AQL and its power! There are a lot more to learn about AQL. You can read more about [Table Expressions](/as-code/reference/table-expression) and [Metric Expression](/as-code/reference/metric-expression), [AQL Functions](/as-code/reference/function) to build up those expressions. You can also check out the analytic use cases such as [Percent of Total](/as-code/guides/aql-percent-of-total) or [Cohort Analysis](/as-code/guides/aql-cohort-analysis) to see more AQL in action.
+Hope you have a taste of AQL and its power! There are a lot more to learn about AQL. You can read more about [Table Expressions](/reference/table-expression) and [Metric Expression](/reference/metric-expression), [AQL Functions](/reference/function) to build up those expressions. You can also check out the analytic use cases such as [Percent of Total](/as-code/guides/aql-percent-of-total) or [Cohort Analysis](/as-code/guides/aql-cohort-analysis) to see more AQL in action.
 
 Cheers!

@@ -1,5 +1,6 @@
 ---
 title: 'Text'
+slug: '/reference/type-text'
 ---
 
 

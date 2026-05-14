@@ -223,6 +223,7 @@ Calls a native SQL aggregate function that returns a boolean/truefalse value. Th
 
 Truefalse
 
+slug: '/reference/sql-passthrough-functions'
 ---
 
 ## Important Notes

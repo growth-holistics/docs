@@ -5,7 +5,7 @@ title: "Analyze Customer Order Frequency"
 A grasp of these concepts will help you understand this documentation better:
 
 - [Cross-Model Reference](/as-code/amql/cross-model-reference)
-- [dimensionalize](/as-code/reference/dimensionalize)
+- [dimensionalize](/reference/dimensionalize)
 
 :::
 

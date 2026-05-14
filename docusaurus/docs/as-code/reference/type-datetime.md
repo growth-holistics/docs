@@ -1,5 +1,6 @@
 ---
 title: 'Datetime'
+slug: '/reference/type-datetime'
 ---
 
 

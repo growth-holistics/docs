@@ -1,5 +1,6 @@
 ---
 title: 'Measure'
+slug: '/reference/type-measure'
 ---
 
 

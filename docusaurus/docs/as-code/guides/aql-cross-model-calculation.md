@@ -89,7 +89,7 @@ $$
 \text{total value} = \sum_{\text{item} \in \text{order items}} \text{item value}
 $$
 
-This time, since you already defined the relationship between the `order_items` model and the `products` model, you can simply use the [sum](/as-code/reference/aggregator-functions#sum) function to aggregate the `value` dimension you defined in the previous example.
+This time, since you already defined the relationship between the `order_items` model and the `products` model, you can simply use the [sum](/reference/aggregator-functions#sum) function to aggregate the `value` dimension you defined in the previous example.
 
 ```aml
 Model order_items {
