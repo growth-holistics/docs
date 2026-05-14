@@ -11,9 +11,9 @@ A focused recipe for nesting aggregations across multiple models. For the underl
 
 Three grains are in play:
 
-- **Order item** (`order_items`) — the raw fact rows.
-- **User** (`users`) — we aggregate AOV per user.
-- **Country** (`cities.country_name`) — we take the max user AOV per country.
+- **Order item** (`order_items`): the raw fact rows.
+- **User** (`users`): we aggregate AOV per user.
+- **Country** (`cities.country_name`): we take the max user AOV per country.
 
 ## Models and relationships
 
@@ -39,7 +39,7 @@ Dataset e_commerce {
 }
 ```
 
-## Step 1 — the inner metric (AOV)
+## Step 1: the inner metric (AOV)
 
 AOV is total order value divided by distinct order count:
 
@@ -54,7 +54,7 @@ metric aov {
 }
 ```
 
-## Step 2 — nest it at the user grain, then take the max
+## Step 2: nest it at the user grain, then take the max
 
 ```aml
 metric max_user_aov {
@@ -76,7 +76,7 @@ Walking through:
 3. `| select(aov)`: compute AOV per user.
 4. `| max()`: take the largest of those per-user AOVs.
 
-## Step 3 — use it with a coarser dimension
+## Step 3: use it with a coarser dimension
 
 In a report, drop `max_user_aov` alongside `cities.country_name`:
 

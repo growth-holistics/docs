@@ -23,4 +23,4 @@ Holistics AI remembers your conversations from the last 10 conversations, so you
 
 ## Give feedback on AI answers
 
-Use the 👍 / 👎 buttons on any AI response to signal whether the answer met your expectations. AI uses this feedback to learn your preferences across future sessions (in your personal workspace) — for example, consistently downvoting verbose answers will shift it toward more concise responses over time.
+Use the 👍 / 👎 buttons on any AI response to signal whether the answer met your expectations. AI uses this feedback to learn your preferences across future sessions (in your personal workspace): for example, consistently downvoting verbose answers will shift it toward more concise responses over time.

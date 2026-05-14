@@ -61,7 +61,7 @@ If a step expects a table and you hand it a scalar (or vice versa), the chain br
 
 ## When pipes shine
 
-- Long chains (3+ steps) — readable top-to-bottom instead of nested.
+- Long chains (3+ steps): readable top-to-bottom instead of nested.
 - Reusable fragments — `users | filter(users.is_active)` can be a building block.
 - Debugging -- comment out a single line to see the intermediate result.
 

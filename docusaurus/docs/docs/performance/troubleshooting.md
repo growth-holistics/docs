@@ -44,14 +44,14 @@ Try to narrow down to one of the more specific symptoms below (Pending, Running 
 ### Notes
 - How to validate the cause:
     - Compare Holistics Job Logs against your Data Warehouse logs (Holistics Job Logs are in [Job Monitoring](/docs/monitoring/job-monitoring#monitoring-jobs))
-    - Compare against the execution/query plan on the Data Warehouse (e.g. using `EXPLAIN ANALYZE`) — see [Run EXPLAIN ANALYZE on slow/suspected queries](#run-explain-analyze-on-slowsuspected-queries)
+    - Compare against the execution/query plan on the Data Warehouse (e.g. using `EXPLAIN ANALYZE`): see [Run EXPLAIN ANALYZE on slow/suspected queries](#run-explain-analyze-on-slowsuspected-queries)
     - Try downloading the data from the Data Warehouse console and time the download
 
 ## "My query takes too long to run on the data warehouse"
 
 ### Causes
 - The query is costly/complex and slow by itself
-    - Check the execution/query plan on the Data Warehouse (e.g. `EXPLAIN ANALYZE`) — see [Run EXPLAIN ANALYZE on slow/suspected queries](#run-explain-analyze-on-slowsuspected-queries)
+    - Check the execution/query plan on the Data Warehouse (e.g. `EXPLAIN ANALYZE`): see [Run EXPLAIN ANALYZE on slow/suspected queries](#run-explain-analyze-on-slowsuspected-queries)
     - Possible optimizations:
       - Pre-aggregate data, manually or with [Aggregate Awareness](/docs/aggregate-awareness/)
       - Use [Query Parameters](/docs/query-parameters) to push down predicates and use database indexing more efficiently
