@@ -136,8 +136,8 @@ If you're new to AQL, the AQL Quick Reference helps you write queries faster wit
 <img src="https://media.holistics.io/a5cb7363-aql-quick-reference.png" width="1214" height="1080" alt="AQL Quick Reference" />
 
 Besides, there are handy cheatsheets you can read anytime:
-- [AQL Cheatsheet - Functions](/as-code/aql/aql-cheatsheet/functions)
-- [AQL Cheatsheet - Operators](/as-code/aql/aql-cheatsheet/operators)
+- [AQL Cheatsheet - Functions](/reference/aql/functions)
+- [AQL Cheatsheet - Operators](/reference/aql/operators)
 
 
 #### Walkthrough

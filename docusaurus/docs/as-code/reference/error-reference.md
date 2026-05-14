@@ -508,7 +508,7 @@ Consult the documentation for [datetime functions](/reference/time-intelligence-
 **Description:** The function being called does not exist.
 
 **Solution:**
-Check for typos and refer to the [function cheatsheet](/as-code/aql/aql-cheatsheet/functions) for all available functions.
+Check for typos and refer to the [function cheatsheet](/reference/aql/functions) for all available functions.
 
 ## ERR-246: No primary key found for model {#ERR-246}
 **Description:** This error occurs when using a [Single Model Condition](/reference/where#single-model-condition) on a model that doesn't have a primary key defined.

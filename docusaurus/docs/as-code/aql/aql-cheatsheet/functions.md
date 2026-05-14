@@ -1,12 +1,13 @@
 ---
 title: 'AQL Functions Cheatsheet'
 description: "Flat scannable index of every AQL function. Ctrl-F to find one; click the name for full docs and examples."
+slug: '/reference/aql/functions'
 image: "https://media.holistics.io/if23iy-aql-quick-reference-background-2025031901.png"
 ---
 
 Every AQL function in one place. Use this page to scan; jump to the dedicated reference page for full signatures, parameter details, and examples.
 
-See also: [Operators Cheatsheet](/as-code/aql/aql-cheatsheet/operators) · [AQL Functions Overview](/reference/function).
+See also: [Operators Cheatsheet](/reference/aql/operators) · [AQL Functions Overview](/reference/function).
 
 ## Table Function
 

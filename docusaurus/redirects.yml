@@ -2319,3 +2319,9 @@ redirects:
   # 2026-05-15: renamed filter-auto-apply release note to auto-run-on-changes
   - src: /release-notes/filter-auto-apply
     dst: /release-notes/auto-run-on-changes
+
+  # 2026-05-14: AQL cheatsheets moved under /reference/aql/
+  - src: /as-code/aql/aql-cheatsheet/functions
+    dst: /reference/aql/functions
+  - src: /as-code/aql/aql-cheatsheet/operators
+    dst: /reference/aql/operators

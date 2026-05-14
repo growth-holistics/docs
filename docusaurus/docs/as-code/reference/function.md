@@ -23,6 +23,6 @@ This page is the entry point for all AQL functions. Each category below links to
 
 ## See also
 
-- [AQL Cheatsheet — Functions](/as-code/aql/aql-cheatsheet/functions) — flat alphabetical list to Ctrl-F
+- [AQL Cheatsheet — Functions](/reference/aql/functions) — flat alphabetical list to Ctrl-F
 - [Operators](/reference/operator) — `==`, `+`, `between`, `like`, etc.
 - [Pipe operator](/reference/pipe) — how functions chain together
