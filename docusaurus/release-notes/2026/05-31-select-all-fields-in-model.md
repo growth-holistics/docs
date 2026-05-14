@@ -2,7 +2,7 @@
 slug: select-all-fields-in-model
 title: "✅ Select all fields in a model"
 description: "Click a single checkbox to select or deselect all fields in a model, folder, or sub-folder in the field picker."
-date: 2026-06-04
+date: 2026-05-31
 tags: [enhancement]
 ---
 
