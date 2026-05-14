@@ -1356,12 +1356,9 @@ const sidebars = {
       collapsible: false,
       items: [
         {
-          type: "category",
-          label: "Cheatsheets",
-          items: [
-            "as-code/aql/aql-cheatsheet/functions",
-            "as-code/aql/aql-cheatsheet/operators",
-          ],
+          type: "doc",
+          id: "as-code/reference/aql-index",
+          label: "Overview",
         },
         {
           type: "category",
@@ -1513,6 +1510,16 @@ const sidebars = {
               ],
             },
           ],
+        },
+        {
+          type: "doc",
+          id: "as-code/aql/aql-cheatsheet/functions",
+          label: "Functions Cheatsheet",
+        },
+        {
+          type: "doc",
+          id: "as-code/aql/aql-cheatsheet/operators",
+          label: "Operators Cheatsheet",
         },
       ],
     },
