@@ -94,3 +94,11 @@ Plot as bar chart
 <div style={{textAlign: 'center'}}>
   <img src="https://cdn.holistics.io/docs/as-code/exact-period-example-4.png" width="1205" height="635" />
 </div>
+
+## See also
+
+- [`relative_period()`](/reference/relative_period)
+- [`trailing_period()`](/reference/trailing_period)
+- [`period_to_date()`](/reference/period_to_date)
+- [`running_total()`](/reference/running_total)
+- [Time Comparisons](/as-code/aql/learn/time-comparisons)

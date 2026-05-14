@@ -240,3 +240,10 @@ Result:
 Even when we add another dimension like Order Status, the Customer AOV metric will still only be calculated for Customers, and remain unaffected by the new dimension:
 
 <img alt="keep-02" title="" src="https://cdn.holistics.io/docs/keep-02.png" width="2000" height="923" />
+
+## See also
+
+- [`of_all()`](/reference/of_all) — opposite operation: exclude specified grains
+- [`dimensionalize()`](/reference/dimensionalize)
+- [Level of Detail](/as-code/aql/learn/level-of-detail)
+- [Order of Operations](/as-code/aql/order-of-operations)

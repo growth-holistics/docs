@@ -38,3 +38,9 @@ Using [unique](/reference/unique) with [select](/reference/select) just like [gr
 import { example2 } from './unique.js';
 
 <SampleCode title="Total product by product category" rawResult={example2} />
+
+## See also
+
+- [`group()`](/reference/group)
+- [`select()`](/reference/select)
+- [Pipe operator](/reference/pipe)

@@ -109,3 +109,10 @@ This approach is particularly useful when:
 - Your visualization structure might change dynamically
 - You want calculations to automatically adapt to different groupings
 - You need to respect the visualization's sort order
+
+## See also
+
+- [`window_sum()`](/reference/window_sum)
+- [`window_count()`](/reference/window_count)
+- [Aggregator Functions](/reference/aggregator-functions)
+- [Window Functions](/reference/window-function)

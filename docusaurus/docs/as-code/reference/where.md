@@ -264,3 +264,10 @@ dimension dimensionalized_metric {
     definition: @aql min(orders.created_at | month()) | where(orders.country == 'Vietnam') | dimensionalize(users.id);;
 }
 ```
+
+## See also
+
+- [`filter()`](/reference/filter) — table-level analog
+- [where vs filter](/reference/where-vs-filter)
+- [AQL Condition](/reference/aql-condition)
+- [Order of Operations](/as-code/aql/order-of-operations)

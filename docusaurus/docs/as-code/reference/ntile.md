@@ -45,3 +45,10 @@ ntile(5, order: revenue | desc(), partition: 'rows') // Divide into 5 groups wit
 **Output**
 
 The rank group (or bucket number) the current row belongs to, between 1 and `ranks`. If no partition is specified, the whole table is considered as a single partition.
+
+## See also
+
+- [`rank()`](/reference/rank)
+- [`dense_rank()`](/reference/dense_rank)
+- [`percent_rank()`](/reference/percent_rank)
+- [Window Functions](/reference/window-function)

@@ -66,3 +66,10 @@ import { example1 } from './previous.js'
 
 If you work with time series data, please consider using [relative_period](/reference/relative_period) instead.
 :::
+
+## See also
+
+- [`next()`](/reference/next)
+- [`first_value()`](/reference/first_value)
+- [`last_value()`](/reference/last_value)
+- [Window Functions](/reference/window-function)

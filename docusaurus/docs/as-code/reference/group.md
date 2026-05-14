@@ -46,3 +46,10 @@ This is especially useful when you want to create a metric with nested aggregati
 import { example3 } from './group.js';
 
 <SampleCode title="Average total product by product category" rawResult={example3} />
+
+## See also
+
+- [`select()`](/reference/select)
+- [`filter()`](/reference/filter)
+- [`unique()`](/reference/unique)
+- [Pipe operator](/reference/pipe)

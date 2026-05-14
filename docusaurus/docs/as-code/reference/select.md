@@ -57,3 +57,10 @@ import { example2 } from './select.js';
   title="Use select to create an intermediate table for a metric"
   rawResult={example2}
 />
+
+## See also
+
+- [`filter()`](/reference/filter)
+- [`group()`](/reference/group)
+- [`unique()`](/reference/unique)
+- [Pipe operator](/reference/pipe)

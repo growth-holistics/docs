@@ -44,3 +44,10 @@ first_value(sales, order: 'x_axis' | desc())                 // First value in r
 **Output**
 
 The value of the expression from the first row of the window frame. If no partition is specified, the whole table is considered as a single partition.
+
+## See also
+
+- [`last_value()`](/reference/last_value)
+- [`nth_value()`](/reference/nth_value)
+- [`previous()`](/reference/previous)
+- [Window Functions](/reference/window-function)

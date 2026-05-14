@@ -57,3 +57,10 @@ You can also use it for nested aggregation, such as finding the bottom 5 users b
 import { example4 } from './bottom.js';
 
 <SampleCode title="Average Value of the bottom 5 Users by Number of Orders" rawResult={example4} />
+
+## See also
+
+- [`top()`](/reference/top)
+- [`group()`](/reference/group)
+- [`rank()`](/reference/rank)
+- [Pipe operator](/reference/pipe)

@@ -60,3 +60,9 @@ The (population) variance of the current row and the rows within the specified r
 ## Sample Usages
 
 Please refer to the sample usages in [window_stdev](/reference/window_stdev#sample-usages).
+
+## See also
+
+- [`window_var()`](/reference/window_var)
+- [`window_stdevp()`](/reference/window_stdevp)
+- [Window Functions](/reference/window-function)

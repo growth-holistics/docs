@@ -80,3 +80,10 @@ You can also use it in `filter()` to filter out the top 10 users by age:
 import { example4 } from './dense_rank.js'
 
 <SampleCode title="Filter top 1 Youngest Users" rawResult={example4} />
+
+## See also
+
+- [`rank()`](/reference/rank) — same value gets same rank, but next rank skips ahead
+- [`percent_rank()`](/reference/percent_rank)
+- [`ntile()`](/reference/ntile)
+- [Window Functions](/reference/window-function)

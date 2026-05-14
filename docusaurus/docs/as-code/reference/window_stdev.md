@@ -74,3 +74,9 @@ import SampleCode from '@site/src/components/SampleCode'
 import { example1 } from './window_stdev.js'
 
 <SampleCode title="Process Behavior Chart AQL" rawResult={example1} />
+
+## See also
+
+- [`window_stdevp()`](/reference/window_stdevp)
+- [`window_var()`](/reference/window_var)
+- [Window Functions](/reference/window-function)

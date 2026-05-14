@@ -60,3 +60,11 @@ Any expression that can be used in [select](/reference/select) column, can be us
   title="List Order Status with more than 1000 orders"
   rawResult={example2}
 />
+
+## See also
+
+- [`where()`](/reference/where) — applies on metrics, not tables
+- [`select()`](/reference/select)
+- [`group()`](/reference/group)
+- [where vs filter](/reference/where-vs-filter)
+- [Pipe operator](/reference/pipe)

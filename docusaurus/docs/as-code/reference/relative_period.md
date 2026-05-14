@@ -142,3 +142,10 @@ For all the examples below, the filter on reporting is set as `orders.created_at
 <div style={{textAlign: 'center'}}>
   <img src="https://cdn.holistics.io/docs/as-code/relative_period/example-6.png" width="492" height="163" />
 </div>
+
+## See also
+
+- [`exact_period()`](/reference/exact_period)
+- [`trailing_period()`](/reference/trailing_period)
+- [`period_to_date()`](/reference/period_to_date)
+- [Time Comparisons](/as-code/aql/learn/time-comparisons)

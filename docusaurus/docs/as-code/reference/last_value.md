@@ -44,3 +44,10 @@ last_value(sales, order: 'x_axis' | desc())                 // Last value in rev
 **Output**
 
 The value of the expression from the last row of the window frame. If no partition is specified, the whole table is considered as a single partition.
+
+## See also
+
+- [`first_value()`](/reference/first_value)
+- [`nth_value()`](/reference/nth_value)
+- [`next()`](/reference/next)
+- [Window Functions](/reference/window-function)

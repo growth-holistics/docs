@@ -64,3 +64,9 @@ The (sample) variance of the current row and the rows within the specified range
 ## Sample Usages
 
 Please refer to the sample usages in [window_stdev](/reference/window_stdev#sample-usages).
+
+## See also
+
+- [`window_varp()`](/reference/window_varp)
+- [`window_stdev()`](/reference/window_stdev)
+- [Window Functions](/reference/window-function)

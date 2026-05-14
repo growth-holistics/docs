@@ -60,3 +60,10 @@ The max of the current row and the rows within the specified range.
 ## Sample Usages
 
 Refer to the sample usages in [window_sum](/reference/window_sum#sample-usages).
+
+## See also
+
+- [`window_min()`](/reference/window_min)
+- [`window_avg()`](/reference/window_avg)
+- [Aggregator Functions](/reference/aggregator-functions)
+- [Window Functions](/reference/window-function)

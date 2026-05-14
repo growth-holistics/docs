@@ -49,3 +49,9 @@ The value of the expression from the Nth row of the window frame. If no partitio
 **Notes**
 
 This function is not supported in SQL Server.
+
+## See also
+
+- [`first_value()`](/reference/first_value)
+- [`last_value()`](/reference/last_value)
+- [Window Functions](/reference/window-function)

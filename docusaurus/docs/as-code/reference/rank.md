@@ -82,3 +82,10 @@ You can also use it in `filter()` to filter out the top 10 users by age:
 import { example4 } from './rank.js'
 
 <SampleCode title="Filter top 1 Youngest Users" rawResult={example4} />
+
+## See also
+
+- [`dense_rank()`](/reference/dense_rank) — same value gets same rank, no gaps
+- [`percent_rank()`](/reference/percent_rank)
+- [`ntile()`](/reference/ntile)
+- [Window Functions](/reference/window-function)

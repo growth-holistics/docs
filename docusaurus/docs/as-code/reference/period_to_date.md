@@ -60,3 +60,11 @@ For example:
 
 - For a Year-to-Date Metric displayed as a KPI Metric (a single number), the metric will be calculated from January 1st, 2022, to March 31st, 2022 (assuming the last date in the dataset is in March 2022).
 <img src="https://holistics-cdn.s3.amazonaws.com/docs/as-code/period_to_date/year_to_date_no_grains.png" width="463"  height=" 82"/>
+
+## See also
+
+- [`running_total()`](/reference/running_total)
+- [`exact_period()`](/reference/exact_period)
+- [`relative_period()`](/reference/relative_period)
+- [`trailing_period()`](/reference/trailing_period)
+- [Time Comparisons](/as-code/aql/learn/time-comparisons)

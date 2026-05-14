@@ -110,3 +110,10 @@ With that, we can see that, while United States only contributes to 11% of all s
 <div style={{textAlign: 'center'}}>
   <img src="https://cdn.holistics.io/docs/as-code/of_all/of_all_filtered.png" width="620" height="219" />
 </div>
+
+## See also
+
+- [`keep()`](/reference/keep) — opposite operation: restrict to specified grains
+- [`dimensionalize()`](/reference/dimensionalize) — pin a metric to a specific grain
+- [Level of Detail](/as-code/aql/learn/level-of-detail)
+- [Order of Operations](/as-code/aql/order-of-operations)

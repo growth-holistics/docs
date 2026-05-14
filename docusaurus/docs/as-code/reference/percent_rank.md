@@ -43,3 +43,10 @@ percent_rank(order: revenue | desc(), partition: 'rows') // Percentile rank with
 **Output**
 
 The percentile rank of the current row within its partition, as a value between 0 and 1. If no partition is specified, the whole table is considered as a single partition.
+
+## See also
+
+- [`rank()`](/reference/rank)
+- [`dense_rank()`](/reference/dense_rank)
+- [`ntile()`](/reference/ntile)
+- [Window Functions](/reference/window-function)

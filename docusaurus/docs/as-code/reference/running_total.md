@@ -108,3 +108,11 @@ running_total(
 ```
 
 ![](https://media.holistics.io/f872c9cd-fill-missing.png)
+
+## See also
+
+- [`period_to_date()`](/reference/period_to_date)
+- [`exact_period()`](/reference/exact_period)
+- [`relative_period()`](/reference/relative_period)
+- [`trailing_period()`](/reference/trailing_period)
+- [Time Comparisons](/as-code/aql/learn/time-comparisons)
