@@ -5,7 +5,7 @@ title: "Customer Order Frequency"
 
 This guide builds a **cumulative order-frequency distribution**: a chart that answers "what percent of our orders contain ≤ N items?" The X-axis is quantity-per-order, the Y-axis is order count, and a secondary line plots the running percentage.
 
-Along the way, it walks through four reusable AQL building blocks — `dimensionalize`, percent-of-total, nested aggregation, and `running_total` — chained on top of each other.
+Along the way, it walks through four reusable AQL building blocks: `dimensionalize`, percent-of-total, nested aggregation, and `running_total`, all chained on top of each other.
 
 <div style={{textAlign: 'center'}}>
   <img src="https://cdn.holistics.io/guides/aql-cus-ord-frequency/cus-ord-frequency-7.png" width="1501" height="1177" />

@@ -5,7 +5,7 @@ description: 'Worked examples of Level of Detail in AQL: nested aggregation, dim
 
 For the concept, vocabulary, and decision table, see **[Learn AQL → Level of Detail](/as-code/aql/learn/level-of-detail)**. This page walks through four real-world patterns end to end.
 
-The simplest LoD case. percent of total with `of_all()` — has its own dedicated page: **[Percent of Total](/as-code/guides/aql-percent-of-total)**. The patterns below cover the trickier shapes.
+The simplest LoD case (percent of total with `of_all()`) has its own dedicated page: **[Percent of Total](/as-code/guides/aql-percent-of-total)**. The patterns below cover the trickier shapes.
 
 ## Nested aggregation vs `dimensionalize()`
 

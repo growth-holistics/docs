@@ -59,7 +59,7 @@ Walking through:
 3. `| select(new_customers)`: count customers in each month.
 4. `| average()`: average those monthly counts.
 
-Notice the metric has no year-specific logic. Drop it into a report grouped by year and you get the average monthly acquisition *for each year*. Drop it into a report grouped by country and you get average monthly acquisition *per country*. Same metric, adapts to context — [the usual AQL story](/as-code/aql/learn/metric-context).
+Notice the metric has no year-specific logic. Drop it into a report grouped by year and you get the average monthly acquisition *for each year*. Drop it into a report grouped by country and you get average monthly acquisition *per country*. Same metric, adapts to context -- [the usual AQL story](/as-code/aql/learn/metric-context).
 
 ## When you need this vs LoD
 

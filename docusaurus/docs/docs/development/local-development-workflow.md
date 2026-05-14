@@ -213,7 +213,7 @@ The [Holistics MCP Server](/docs/ai/mcp-server) gives AI coding agents (Claude C
 
 The [holistics/skills](https://github.com/holistics/skills) repo packages reusable AML/AQL/analytics workflows as plugins. Relevant for local AMQL development:
 
-- `holistics-development` — building AMQL projects (models, datasets, dashboards) with coding agents
+- `holistics-development`: building AMQL projects (models, datasets, dashboards) with coding agents
 
 Install in Claude Code via the plugin marketplace:
 

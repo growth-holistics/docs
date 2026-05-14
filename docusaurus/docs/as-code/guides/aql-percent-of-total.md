@@ -43,7 +43,7 @@ You may see the use of `measure` in code snippets throughout this article. In Ho
 
 :::
 
-We'll show two equivalent ways to define `percent_of_total` — pick whichever style suits the metric:
+We'll show two equivalent ways to define `percent_of_total`. Pick whichever style suits the metric:
 
 <Tabs defaultValue="reusable"
 values={[

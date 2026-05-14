@@ -9,10 +9,10 @@ You can write AQL in three places: on a model, on a dataset, or ad-hoc inside a 
 
 | Type | Example | Best home | Why |
 | --- | --- | --- | --- |
-| **Simple aggregation / single-model metric** | Total orders | [Model — `measure`](#on-a-model) | Calculation lives where the data does; reusable wherever the model is reused |
-| **Single-model dimension transform** | Age group from `users.age` | [Model — `dimension`](#on-a-model) | Travels with the model |
-| **Cross-model metric** | Revenue per user | [Dataset — `metric`](#on-a-dataset) | Needs the dataset's relationships to join |
-| **Cross-model dimension** | Customer segment based on purchases | [Dataset — `dimension`](#on-a-dataset) | Same reason -- needs the join graph |
+| **Simple aggregation / single-model metric** | Total orders | [Model: `measure`](#on-a-model) | Calculation lives where the data does; reusable wherever the model is reused |
+| **Single-model dimension transform** | Age group from `users.age` | [Model: `dimension`](#on-a-model) | Travels with the model |
+| **Cross-model metric** | Revenue per user | [Dataset: `metric`](#on-a-dataset) | Needs the dataset's relationships to join |
+| **Cross-model dimension** | Customer segment based on purchases | [Dataset: `dimension`](#on-a-dataset) | Same reason: needs the join graph |
 | **One-off analysis** | Q4 sales spike investigation | [Ad-hoc in exploration](#ad-hoc-in-an-exploration) | Not worth persisting |
 
 ## How the three placements compare

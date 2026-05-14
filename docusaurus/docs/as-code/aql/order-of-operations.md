@@ -30,7 +30,7 @@ Setup: an e-commerce store with orders, order items, products, merchants, and ca
 You want two metrics side by side:
 
 - **Total Orders**: `count(orders.id)`
-- **Total Orders per Category**: `count(orders.id) | of_all(merchants.name)` — ignores the Merchant dimension so the per-category total stays constant across merchants.
+- **Total Orders per Category**: `count(orders.id) | of_all(merchants.name)` -- ignores the Merchant dimension so the per-category total stays constant across merchants.
 
 ```aql
 // Total Orders

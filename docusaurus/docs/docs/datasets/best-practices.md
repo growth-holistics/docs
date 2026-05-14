@@ -9,7 +9,7 @@ Dataset is the product of the data builder, and it is the interface that end-use
 
 ## What makes a good dataset?
 
-Understanding the *basics* of building dataset is easy — ”just join together your data models by setting up the relationships and paths!”
+Understanding the *basics* of building dataset is easy: just join together your data models by setting up the relationships and paths.
 
 But there are three things you should be optimizing for when building your dataset:
 
