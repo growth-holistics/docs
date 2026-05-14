@@ -5,7 +5,7 @@ description: "A skim-friendly tour of AQL. Each section is a 30-second preview w
 
 This is the fast-track tour. Read top to bottom in about 5 minutes for a working mental model; click into any Learn page when you want the full treatment.
 
-For the slow path with one concept per page, start at **[Learn AQL](/as-code/aql/learn)**.
+For the slow path with one concept per page, see the **[learning roadmap](/as-code/aql/#learning-roadmap)** on the AQL overview.
 
 ## Prerequisites
 
@@ -21,13 +21,7 @@ Dataset e_commerce {
 }
 ```
 
-## 1. Tables and rows
-
-AQL walks tables row by row. The row currently being processed is the **current row**, and you reference columns on it by name (`users.age`).
-
-→ [Full page](/as-code/aql/learn/tables-and-rows)
-
-## 2. The pipe operator
+## 1. The pipe operator
 
 `|` chains operations left-to-right. `x | f(args)` is the same as `f(x, args)`.
 
@@ -37,7 +31,7 @@ users | avg(users.age)   // average age of all users
 
 → [Full page](/as-code/aql/learn/pipe)
 
-## 3. Filtering
+## 2. Filtering
 
 Two filters:
 
@@ -54,7 +48,7 @@ count(users.id) | where(users.gender == 'Female')
 
 → [Full page](/as-code/aql/learn/filtering)
 
-## 4. Grouping and aggregation
+## 3. Grouping and aggregation
 
 `group()` collapses by a dimension; the next aggregator gives you one number per group.
 
@@ -65,6 +59,16 @@ users
 ```
 
 → [Full page](/as-code/aql/learn/grouping)
+
+## 4. Cross-model queries
+
+Because relationships are declared in the dataset, you reference columns from related models without writing joins:
+
+```aml
+users | select(users.name, countries.name)
+```
+
+→ [Full page](/as-code/aql/learn/cross-model)
 
 ## 5. Defining a metric
 
@@ -88,17 +92,7 @@ A metric doesn't carry a fixed number. It evaluates against the surrounding dime
 
 → [Full page](/as-code/aql/learn/metric-context)
 
-## 7. Cross-model queries
-
-Because relationships are declared in the dataset, you reference columns from related models without writing joins:
-
-```aml
-users | select(users.name, countries.name)
-```
-
-→ [Full page](/as-code/aql/learn/cross-model)
-
-## 8. Level of detail
+## 7. Level of detail
 
 Make a metric ignore some grouping (`of_all`), force a fixed grain (`exclude`), or turn an aggregation into a dimension (`dimensionalize`). Classic use: percent-of-total.
 
@@ -108,7 +102,7 @@ count(users.id) / (count(users.id) | of_all(countries))
 
 → [Full page](/as-code/aql/learn/level-of-detail)
 
-## 9. Nested aggregation
+## 8. Nested aggregation
 
 When the answer needs aggregation-of-aggregation (average monthly new customers, best month for revenue):
 
@@ -118,7 +112,7 @@ users | group(users.created_at | month()) | select(count(users.id)) | average()
 
 → [Full page](/as-code/aql/learn/nested-aggregation)
 
-## 10. Time comparisons
+## 9. Time comparisons
 
 Shift a metric back in time and the comparison just becomes arithmetic:
 

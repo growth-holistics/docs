@@ -60,13 +60,30 @@ The root cause of the problem is due to the [limitation of SQL in terms of compo
 - **Query performance**: Semantic understanding of metrics enables more [fine-grained performance optimization](/docs/aggregate-awareness).
 - **Complement, not a replacement of SQL**: AQL is not designed to replace SQL, but to cover [SQL's gap](https://www.holistics.io/blog/metrics-deserve-better-composition/#composition-in-sql) when it comes to metrics.
 
-## What to read next
+## Learning roadmap
 
-If you're new to AQL, work through the sidebar from the top:
+If you want the firehose version, start with **[AQL in 30 Minutes](/as-code/aql/learn-in-30-minutes)** — a skim-friendly tour of every concept.
 
-1. **[AQL in 30 Minutes](/as-code/aql/learn-in-30-minutes)** — a hands-on tutorial covering the essentials.
-2. **[Where to Define AQL](/as-code/aql/where-to-define-aql)** — decide whether your expression belongs on a model, a dataset, or in an ad-hoc field.
-3. Coming from SQL? Read **[AQL vs SQL](/as-code/aql/aql-vs-sql)** and **[Learn AQL from SQL Background](/as-code/aql/from-sql)**.
-4. Then **Core Concepts** for how AQL actually evaluates expressions, and **Metrics** for the metric-building narrative.
+For the slow path, work through these pages in order. Each one introduces a single concept with a small, working example. Every page also has a matching hands-on exercise in the [AQL Playground](https://play.amql.org/learn/welcome).
 
-For copy-paste-ready patterns, jump to **[Patterns & Examples](/as-code/amql/metrics-by-example)**. For function and operator signatures, see the **[Reference](/reference/function)** top-nav.
+**Foundations**
+
+1. **[The pipe operator](/as-code/aql/learn/pipe)** — `|` chains steps left-to-right.
+2. **[Filtering](/as-code/aql/learn/filtering)** — `where()` vs `filter()`.
+3. **[Grouping and aggregation](/as-code/aql/learn/grouping)** — turn many rows into one number per group.
+
+**Metrics**
+
+4. **[Cross-model queries](/as-code/aql/learn/cross-model)** — reference columns from related models without writing joins.
+5. **[Defining a metric](/as-code/aql/learn/defining-a-metric)** — name an aggregation so you can reuse it.
+6. **[Metric context](/as-code/aql/learn/metric-context)** — why the same metric returns different numbers in different reports.
+
+**Advanced patterns**
+
+7. **[Level of detail](/as-code/aql/learn/level-of-detail)** — `of_all()`, `exclude()`, `dimensionalize()`.
+8. **[Nested aggregation](/as-code/aql/learn/nested-aggregation)** — aggregate already-aggregated data.
+9. **[Time comparisons](/as-code/aql/learn/time-comparisons)** — period-over-period without rewriting the metric.
+
+Then **[Where to Define AQL](/as-code/aql/where-to-define-aql)** for the model-vs-dataset-vs-ad-hoc decision. Coming from SQL? Read **[AQL vs SQL](/as-code/aql/aql-vs-sql)** and **[Learn AQL from SQL Background](/as-code/aql/from-sql)**.
+
+For copy-paste-ready patterns, jump to **[Examples & Recipes](/as-code/amql/metrics-by-example)**. For function and operator signatures, see the **[Reference](/reference/function)** top-nav.

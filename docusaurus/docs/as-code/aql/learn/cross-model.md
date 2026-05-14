@@ -75,4 +75,4 @@ sum(order_items.revenue)
 
 ## Next
 
-→ [Level of detail](/as-code/aql/learn/level-of-detail) — controlling what grain a metric is aggregated at.
+→ [Defining a metric](/as-code/aql/learn/defining-a-metric) — name an aggregation so you can reuse it instead of writing it out every time.

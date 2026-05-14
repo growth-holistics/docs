@@ -2115,6 +2115,7 @@ redirects:
     dst: /reference/aql-condition
   - src: /as-code/reference/bottom
     dst: /reference/bottom
+  - src: /as-code/reference/datetime-literal
     dst: /reference/datetime-literal
   - src: /as-code/reference/dense_rank
     dst: /reference/dense_rank
@@ -2198,6 +2199,7 @@ redirects:
     dst: /reference/time-intelligence-functions
   - src: /as-code/reference/top
     dst: /reference/top
+  - src: /as-code/reference/type-date
     dst: /reference/type-date
   - src: /as-code/reference/type-datetime
     dst: /reference/type-datetime
@@ -2274,4 +2276,8 @@ redirects:
     dst: /as-code/aql/learn/cross-model
   - src: /as-code/amql/aql-concepts-context
     dst: /as-code/aql/learn/metric-context
+
+  # 2026-05-14: learn/index folded into AQL Overview as the learning roadmap
+  - src: /as-code/aql/learn
+    dst: /as-code/aql/
 

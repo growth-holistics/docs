@@ -66,4 +66,4 @@ Same rule as SQL's "column must appear in GROUP BY or be aggregated".
 
 ## Next
 
-→ [Defining a metric](/as-code/aql/learn/defining-a-metric) — name an aggregation so you can reuse it instead of writing it out every time.
+→ [Cross-model queries](/as-code/aql/learn/cross-model) — how AQL reaches into related models without you writing joins.

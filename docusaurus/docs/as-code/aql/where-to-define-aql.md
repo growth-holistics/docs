@@ -1,58 +1,50 @@
 ---
-title: 'Where to Define AQL Expressions'
-description: 'Learn the best places to define AQL metrics and dimensions, whether at the dataset level, model level, or for ad-hoc analysis.'
+title: 'Where to define AQL expressions'
+description: 'Decide whether an AQL metric or dimension belongs at the model level, dataset level, or in an ad-hoc exploration.'
 ---
+
+You can write AQL in three places: inside a model, inside a dataset, or ad-hoc during a dataset exploration. Each has a different blast radius — pick based on who needs the expression and how reusable it should be.
 
 :::tip
 Don't see where to define AQL expressions? If you signed up before April 19, 2024, you may need to [enable AQL for your datasets](/as-code/aql/enabling-aql).
 :::
 
-## Quick Summary
+## Where AQL metrics go
 
-### AQL Metrics - Where to Define
-
-| Metric Type | Example | Best Defined At | Why |
+| Metric type | Example | Best defined at | Why |
 | --- | --- | --- | --- |
-| **Cross-model KPIs** | Revenue per User | [Dataset Level](#inside-dataset-definition) | Requires joining orders and users data |
-| **Simple Aggregations** | Total Orders | [Model Level (Measure)](#inside-model-definition) | Single table calculation |
-| **One-off Analysis** | Q4 Sales Spike | [Dataset Exploration](#ad-hoc-via-dataset-exploration) | Temporary ad-hoc analysis |
+| **Cross-model KPIs** | Revenue per user | [Dataset level](#inside-dataset-definition) | Requires joining orders and users |
+| **Simple aggregations** | Total orders | [Model level (measure)](#inside-model-definition) | Single-table calculation |
+| **One-off analysis** | Q4 sales spike | [Dataset exploration](#ad-hoc-via-dataset-exploration) | Temporary, not worth saving |
 
-### AQL Dimensions - Where to Define
+## Where AQL dimensions go
 
-| Dimension Type | Example | Best Defined At | Why |
+| Dimension type | Example | Best defined at | Why |
 | --- | --- | --- | --- |
-| **Simple Transformations** | Age Group | [Model Level](#inside-model-definition) | Direct field calculation |
-| **Cross-model Logic** | Customer Segment | [Dataset Level](#inside-dataset-definition) | Based on purchase history |
-| **Quick Groupings** | Test Categories | [Dataset Exploration](#ad-hoc-via-dataset-exploration) | Experimental analysis |
+| **Simple transformations** | Age group | [Model level](#inside-model-definition) | Direct field calculation |
+| **Cross-model logic** | Customer segment | [Dataset level](#inside-dataset-definition) | Based on purchase history |
+| **Quick groupings** | Test categories | [Dataset exploration](#ad-hoc-via-dataset-exploration) | Experimental |
 
-## Where to define AQL Expression
-AQL Expressions can be defined at two main levels: inside Dataset Definition or ad hoc in a Dataset Explore
+## Inside dataset definition
 
-### Inside Dataset definition
-
-AQL Expressions, when defined within a Dataset, are visible to all end-users who have permissions to access that dataset.
+AQL expressions defined inside a Dataset are visible to all end-users with access to that dataset. Use this when the expression spans multiple models.
 
 ```aml
 Dataset ecommerce_aql {
   __engine__: 'aql'
   models: [ ]
   relationships: [ ]
-  // Define AQL Dimensions here
+
   dimension aql_dimension {
     model: model_of_dimension
-    label: 'AQL Dimesion Label'
-    type: 'text' | 'number' | 'datetime' | 'date' | 'truefalse'
-    description: 'AQL Dimension description'
+    type: 'text'
     definition: @aql
       // AQL definition here
     ;;
   }
 
-  // Define AQL Metrics here
   metric aql_metrics {
-    label: 'AQL Metrics Label'
-    type: 'text' | 'number' | 'datetime' | 'date' | 'truefalse'
-    description: 'AQL Metrics description'
+    type: 'number'
     definition: @aql
       // AQL definition here
     ;;
@@ -62,115 +54,39 @@ Dataset ecommerce_aql {
 
 <img alt="AQL Metrics in Dataset" title="" src="https://cdn.holistics.io/docs/v4/amql/aql_metrics_dataset.png" width="1876" height="1153" />
 
-### Inside Model definition
+## Inside model definition
 
-AQL Expressions can be defined inside a Model as a Dimension or Measure
+When the expression only touches one model, define it on that model as a `dimension` or `measure`. It travels with the model wherever it's reused.
 
 ```aml
 Model model_name {
   data_source_name: 'your datasource name'
-    dimension dim_name {
-    label: 'Dim Name'
-    type: 'text' | 'number' | 'datetime' | 'date' | 'truefalse'
+
+  dimension dim_name {
+    type: 'text'
     definition: @aql
-      //aql_expressions_here
+      // AQL expression here
     ;;
   }
 
   measure measure_name {
-    label: 'Measure Name'
-    type: 'text' | 'number' | 'datetime' | 'date' | 'truefalse'
+    type: 'number'
     definition: @aql
-      //aql_expressions_here
+      // AQL expression here
     ;;
   }
 }
 ```
 
-### Ad-hoc via Dataset Exploration
+## Ad-hoc via dataset exploration
 
-When AQL Expressions are defined on an ad-hoc basis during Dataset Exploration, they're only retained if the exploration is saved as a Report.
+For one-off calculations, write AQL directly in a dataset exploration. The expression only persists if the exploration is saved as a report.
 
-This ad-hoc approach is beneficial for quick calculations or when users, who don't have access to the modeling layer, need to conduct quick analysis.
+Useful for quick analysis or when users without modeling-layer access need to compute something on the fly.
 
 <VideoPlayer src="https://cdn.holistics.io/docs/v4/amql/demo_aql_adhoc_metrics.mp4" />
 
-## Types of AQL Fields
+## See also
 
-An AQL Expression could be used as the definition of Dimensions or Metrics.
-
-### AQL Metrics
-
-AQL Metrics are aggregations computed over a dataset. This aggregation results in a singular value that quantifies an attribute or process within the data.
-
-Metrics Example
-
-- active users
-- monthly recurring revenue (mrr)
-- sales
-
-AQL Metrics syntax:
-
-```aml
-metric aql_metrics {
-  label: 'AQL Metrics Label'
-  type: 'text' | 'number' | 'datetime' | 'date' | 'truefalse'
-  description: 'AQL Metrics description'
-  definition: @aql
-    // AQL definition here
-  ;;
-}
-```
-
-In Holistics, both Measures and Metrics return a single value. However, they differ in their scope and complexity.
-
-- Metrics allow cross-model calculations and can be used at the Dataset level, providing broader and more complex analyses.
-- In contrast, [Measures](/as-code/aml/field#measure) are defined at the Model level and support only single-model calculations, making them suitable for simpler, model-specific computations.
-
-| Parameter name | Description |
-| --- | --- |
-| label | Specifies how the metrics will appear in the Dataset |
-| type | Specifies the data type you want to apply to the measure (currently Holistics only support text/number/date/datetime/truefalse) |
-| description | Add metrics description |
-| definition | Determines how the measure will be defined or calculated based on the AQL Expressions |
-
-### AQL Dimensions
-
-AQL Dimensions are categories or characteristics used to segment, classify, or contextualize data. They provide the perspectives or axes by which you can analyze or aggregate facts (measurable quantities) in your data.
-
-Dimensions example
-
-- Age Group
-- Acquisition Cohort
-- Country Name
-
-AQL Dimension Syntax:
-
-```aml
-dimension aql_dimension {
-  model: model_of_dimension // only require if it's defined in Dataset instead of model
-  label: 'AQL Dimesion Label'
-  type: 'text' | 'number' | 'datetime' | 'date' | 'truefalse'
-  description: 'AQL Dimension description'
-  definition: @aql
-    // AQL definition here
-  ;;
-}
-```
-
-In Holistics, AQL Dimensions can be defined at both the Model and Dataset levels. However, there are key differences:
-
-- When defining a Dimension in a Dataset, you enable cross-model calculations. This approach requires specification of the model that will house the dimension.
-- Conversely, defining a [Dimension](/as-code/aml/field#dimension) within a Model limits calculations to that single model and doesn't necessitate specifying a storage model, as it's inherently linked to the model where it's defined.
-
-| Parameter name | Description |
-| --- | --- |
-| model | Model that stores the dimension and will be used as the context of the dimension |
-| label | Specifies how the dimension will appear in the Dataset  |
-| type | Specifies the data type you want to apply to the dimension (currently Holistics only support text/number/date/datetime/truefalse) |
-| description | Add dimension description |
-| definition | Determines how the dimension will be defined or calculated based on AQL Expressions |
-
-<!-- ## What next?
-
-For advanced analytics and metric definition using AQL, please consult our documentation on [Common Patterns] and [AQL Syntax]. This will provide the necessary guidance to further leverage AQL in your analysis -->
+- [Defining a metric](/as-code/aql/learn/defining-a-metric) — the conceptual intro
+- [`metric` and `dimension` field reference](/as-code/aml/field) — full parameter list

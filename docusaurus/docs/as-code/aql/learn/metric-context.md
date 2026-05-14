@@ -87,4 +87,4 @@ Most "advanced" AQL is about *modifying context*. Period-over-period comparisons
 
 ## Next
 
-→ [Cross-model queries](/as-code/aql/learn/cross-model) — how AQL reaches into related models without you writing joins.
+→ [Level of detail](/as-code/aql/learn/level-of-detail) — controlling what grain a metric is aggregated at.
