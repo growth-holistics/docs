@@ -1,68 +1,24 @@
 ---
 title: 'Metric Functions Overview'
 slug: '/reference/metric-function'
+description: "Metric functions transform a metric expression by modifying its context — its filters, relationships, level of detail, or time window."
 ---
 
-Metric functions transform an input metric expression into another metric expression, usually through modifying the [context](/as-code/aql/learn/metric-context) of that input expression. These functions are broken down into these categories:
-* [Condition Functions](/reference/metric-function#condition-functions)
-* [Relationship Functions](/reference/metric-function#relationship-functions)
-* [LOD Functions](/reference/metric-function#lod-functions)
-* [Window Functions](/reference/metric-function#window-functions)
+Metric functions transform an input metric expression into another metric expression, usually by modifying the [context](/as-code/aql/learn/metric-context) that the input is evaluated in — its filters, its relationships, its level of detail, or its time window.
 
-### Condition Functions
-Condition Functions restrict the values to be aggregated for a metric based on specified conditions.
+They split into five categories:
 
-| Function                          | Syntax                      | Purpose                                |
-|-----------------------------------|-----------------------------|----------------------------------------|
-| [where](/reference/where) | `where(measure, condition)` | Apply condition(s) to original measure |
+| Category | When to reach for it | Functions |
+| --- | --- | --- |
+| **Condition** | Restrict which rows feed into the metric. | [`where`](/reference/where) |
+| **Relationship** | Override the dataset's default joins for a specific metric. | [`with_relationships`](/reference/with_relationships) |
+| **Level of Detail** | Force the metric to compute at a specific grain — independent of the report's grouping. | [`of_all`](/reference/of_all), [`keep`](/reference/keep), [`dimensionalize`](/reference/dimensionalize), [`percent_of_total`](/reference/percent_of_total) |
+| **Time-based** | Shift, accumulate, or compare across time periods. | [`running_total`](/reference/running_total), [`period_to_date`](/reference/period_to_date), [`exact_period`](/reference/exact_period), [`relative_period`](/reference/relative_period), [`trailing_period`](/reference/trailing_period) |
+| **Window** | Rank, navigate to neighboring rows, or aggregate across a moving frame. Analogous to SQL window functions — see the [Window Functions overview](/reference/window-function). | `rank`, `dense_rank`, `ntile`, `percent_rank`, `first_value`, `last_value`, `nth_value`, `previous`, `next`, `window_sum`, `window_avg`, `window_min`, `window_max`, `window_count`, `window_stdev`, `window_stdevp`, `window_var`, `window_varp` |
 
-### Relationship Functions
-Relationship Functions change the default relationships defined at dataset level for a specific metric.
+## See also
 
-| Function                                                    | Syntax                                      | Purpose                                                                      |
-|-------------------------------------------------------------|---------------------------------------------|------------------------------------------------------------------------------|
-| [with_relationships](/reference/with_relationships) | `with_relationships(measure, relationship)` | Specifies what existing relationship(s) to used for this measure calculation |
-
-### LOD Functions
-LOD Functions modify the [Level of Detail](/as-code/amql/level-of-detail) of a metric to serve specific analytics needs.
-
-| Function                                                      | Syntax                              | Purpose                                                 |
-|---------------------------------------------------------------|-------------------------------------|---------------------------------------------------------|
-| [exclude, exclude_grains, of_all](/reference/of_all) | `of_all(expression, model, dim)`    | Exclude dimension(s) from a measure calculation         |
-| [keep, keep_grains](/reference/keep)                 | `keep_grains(measure, model, dim)` | Keep only dimension(s) for this measure calculation      |
-| [dimensionalize](/reference/dimensionalize)               | `dimensionalize(measure, model, dim)` | Choose exact dimension(s) for this measure calculation  |
-
-### Time-based Functions
-Time-based Functions are functions that change the time context of a metric to serve analytics needs like cumulative total, period-to-date, comparison with previous periods, etc.
-
-| Function                                              | Syntax                                               | Purpose                                             |
-|-------------------------------------------------------|------------------------------------------------------|-----------------------------------------------------|
-| [running_total](/reference/running_total)     | `running_total(measure, running_dimension)`          | Calculates a running total measure                  |
-| [period_to_date](/reference/period_to_date)   | `period_to_date(measure, date_part, date_dimension)` | Calculates a cumulative period to date measure      |
-| [exact_period](/reference/exact_period)       | `exact_period(measure, time_dimension, time_range) ` | Calculates a measure in a custom period             |
-| [relative_period](/reference/relative_period) | `relative_period(measure, time_dimension, interval)` | Calculates a measure with in a relative time period |
-| [trailing_period](/reference/trailing_period) | `trailing_period(measure, date_dimension, periods)`  | Calculates a measure in trailing periods            |
-
-### Window Functions
-AQL Window Functions provide ways to do secondary calculations like navigating (previous, next), ranking, or aggregating (sum, avg, etc.) across a subset of rows of a table. These are analogous to SQL window functions. For detailed information about how Window Functions work in general, see [Window Functions Overview](/reference/window-function).
-
-| Function                                          | Syntax                                        | Purpose                                                        |
-|---------------------------------------------------|-----------------------------------------------|----------------------------------------------------------------|
-| [rank](/reference/rank)                    | `rank(order, partition)`                      | Calculates the (skip) rank of a value                          |
-| [dense_rank](/reference/dense_rank)        | `dense_rank(order, partition)`                | Calculates the dense rank of a value                           |
-| [ntile](/reference/ntile)                  | `ntile(ranks, order, partition)`              | Divides rows into ranked groups                                 |
-| [percent_rank](/reference/percent_rank)    | `percent_rank(order, partition)`              | Calculates the relative percentile rank of a value             |
-| [first_value](/reference/first_value)      | `first_value(expr, order, partition)`         | Returns the value from the first row of the window frame       |
-| [last_value](/reference/last_value)        | `last_value(expr, order, partition)`          | Returns the value from the last row of the window frame        |
-| [nth_value](/reference/nth_value)          | `nth_value(expr, index, order, partition)`    | Returns the value from the Nth row of the window frame         |
-| [previous](/reference/previous)           | `previous(value, order_by)`                   | Calculates the value in the previous row                       |
-| [next](/reference/next)                   | `next(value, order_by)`                       | Calculates the value in the next row                           |
-| [window_sum](/reference/window_sum)       | `window_sum(measure, order_by, partition)`    | Calculates the sum of measure values                           |
-| [window_avg](/reference/window_avg)       | `window_avg(measure, order_by, partition)`    | Calculates the average of measure values                       |
-| [window_min](/reference/window_min)       | `window_min(measure, order_by, partition)`    | Calculates the minimum of measure values                       |
-| [window_max](/reference/window_max)       | `window_max(measure, order_by, partition)`    | Calculates the maximum of measure values                       |
-| [window_count](/reference/window_count)   | `window_count(measure, order_by, partition)`  | Calculates the count of measure values                         |
-| [window_stdev](/reference/window_stdev)   | `window_stdev(measure, order_by, partition)`  | Calculates the standard deviation of measure values            |
-| [window_stdevp](/reference/window_stdevp) | `window_stdevp(measure, order_by, partition)` | Calculates the population standard deviation of measure values |
-| [window_var](/reference/window_var)       | `window_var(measure, order_by, partition)`    | Calculates the variance of measure values                      |
-| [window_varp](/reference/window_varp)     | `window_varp(measure, order_by, partition)`   | Calculates the population variance of measure values           |
+- [Level of Detail](/as-code/aql/learn/level-of-detail) — conceptual guide to LoD functions
+- [Time Comparisons](/as-code/aql/learn/time-comparisons) — conceptual guide to time-based functions
+- [Window Functions](/reference/window-function) — conceptual + reference for window functions
+- [Order of Operations](/as-code/aql/order-of-operations) — when each function category fires in the pipeline
