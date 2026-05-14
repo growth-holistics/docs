@@ -203,7 +203,7 @@ Dashboard ecommerce_dashboard {
 If you want your created themes to be reusable by other team members, you can convert them to custom themes using code. 
 
 To create a reusable custom theme, simply follow these steps:
-* **Step 1:** Declare a reusable variable for the PageTheme using [AML Constant](/as-code/aml/constant). 
+* **Step 1:** Declare a reusable variable for the PageTheme using [AML Constant](/reference/aml/constant). 
 * **Step 2:** Apply the custom theme from the Themes menu; or call the variable at the dashboard's `theme` parameter.
 
 :::tip Best Practice
@@ -400,7 +400,7 @@ PageTheme classic {
 ```
 
 ## Reusing themes with AML reusability
-You can use [AML reusability](/as-code/aml/reusability-overview) features to make it easier to modify and reuse themes. For examples:
+You can use [AML reusability](/reference/aml/reusability-overview) features to make it easier to modify and reuse themes. For examples:
 
 ### Make it easier to change color and font family without worrying about consistency
 

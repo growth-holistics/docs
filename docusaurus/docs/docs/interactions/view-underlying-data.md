@@ -153,7 +153,7 @@ block v23: VizBlock {
 
 - Assign a clear and intuitive `label` to each view to improve the end-user experience.
 - Arrange fields in the `view` according to the preferred order, as this will determine how they appear in the underlying table.
-- Use `const` ([AML Constant](/as-code/aml/constant)) to define a reusable field list for the `view`. It can be utilized across various metrics and visualizations, enhancing consistency and efficiency. See example below:
+- Use `const` ([AML Constant](/reference/aml/constant)) to define a reusable field list for the `view`. It can be utilized across various metrics and visualizations, enhancing consistency and efficiency. See example below:
 
 ```aml
 // highlight-start

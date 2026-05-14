@@ -15,5 +15,5 @@ Models are typically declared in the model files (one model per file). Dimension
 
 Types of Model:
 
-- [Table Model](/as-code/aml/table-model)
-- [Query Model](/as-code/aml/query-model)
+- [Table Model](/reference/aml/table-model)
+- [Query Model](/reference/aml/query-model)

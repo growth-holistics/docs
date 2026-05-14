@@ -7,7 +7,7 @@ description: "A practical guide on how to migrate your Looker views to Holistics
 
 A view in Looker corresponds to a model in Holistics.
 
-A view in Looker represents a database table or a derived table. In Holistics, this is equivalent to a [Table Model or Query Model](/as-code/aml/model). Holistics Model has the equivalent common concepts like table name, dimension, and measure.
+A view in Looker represents a database table or a derived table. In Holistics, this is equivalent to a [Table Model or Query Model](/reference/aml/model). Holistics Model has the equivalent common concepts like table name, dimension, and measure.
 
 
 ![Looker View to Holistics Model](https://cdn.holistics.io/product/modeling-looker-view-holistics-model-20250211-611.png)
@@ -56,7 +56,7 @@ Model orders {
 }
 ```
 
-For more details on table model, see [Table Model](/as-code/aml/table-model).
+For more details on table model, see [Table Model](/reference/aml/table-model).
 
 #### For SQL-based derived views
 
@@ -90,7 +90,7 @@ Model active_users {
 }
 ```
 
-For more details on query model, see [Query Model](/as-code/aml/query-model).
+For more details on query model, see [Query Model](/reference/aml/query-model).
 
 #### For extended views
 
@@ -117,7 +117,7 @@ Model extended_orders = orders.extend({
 })
 ```
 
-For more details on extended model, see [AML Extend](/as-code/aml/extend).
+For more details on extended model, see [AML Extend](/reference/aml/extend).
 
 ### Step 3: Add Data Source Name to Your Models
 
@@ -222,23 +222,23 @@ For more details on migrating models and explores, see the following guides:
 |-----------------|---------|----------------------|-----------------------------------|
 | **Structural Parameters** | | | |
 | drill_fields | Control which fields to show when drilling/clicking a field | ❌ | Holistics currently supports drilling between dashboards as in [Drill Through](/docs/interactions/drill-through), but we haven't supported field-level control yet |
-| extend (for view) | Build a new View based on an existing View | ✅ | Holistics [AML Extend](/as-code/aml/extend) |
-| extension | Force using `extends` on a view | 🧪 (partial) | Holistics doesn't support this exact concept but we can rebuild this via [Function](/as-code/aml/func) |
+| extend (for view) | Build a new View based on an existing View | ✅ | Holistics [AML Extend](/reference/aml/extend) |
+| extension | Force using `extends` on a view | 🧪 (partial) | Holistics doesn't support this exact concept but we can rebuild this via [Function](/reference/aml/func) |
 | include | Add files to a view |  |  |
 | test | Creates a data test to verify your model's logic. | ❌ | Holistics doesn't support this feature yet. |
 | set | Defines a set of dimensions and measures to be used in other parameters | ❌ | Holistics doesn't support this feature yet. |
-| view | Create a view | ✅ | Holistics [data model](/as-code/aml/model) |
+| view | Create a view | ✅ | Holistics [data model](/reference/aml/model) |
 | **Display Parameters** | | | |
 | label | The label of the view | ✅ | Holistics model's label `label: 'Your Model Label'` |
-| fields_hidden_by_default | When set to yes, hides all fields in the view by default. | 🧪 (partial) | Holistics doesn't support this exact concept but we can [extend](/as-code/aml/extend#override-nested-properties) a Model to hide fields |
+| fields_hidden_by_default | When set to yes, hides all fields in the view by default. | 🧪 (partial) | Holistics doesn't support this exact concept but we can [extend](/reference/aml/extend#override-nested-properties) a Model to hide fields |
 | **Field Parameters** | | | |
 | suggestions (for view) | Enables or disables suggestions for all dimensions on this view | ❌ | |
 | **Query Parameters** | | | |
 | required_access_grants (for view) | 	Limits access to the view to only users whose user attribute values match the access grants | ❌ | |
 | sql_table_name (for view) | Changes the SQL table on which a view is based | ✅ | - `data_source_name`: for specifying the data source name<br/>- `table_name`: for specifying the table name in TableModel<br/>- For dynamic schema, see [our doc here](/docs/development/dynamic-schema)|
 | **Derived Table Parameters** | | | |
-| derived_table | A table based on a query | ✅ | [Query Model](/as-code/aml/query-model) |
-| sql (for derived_table) | Declares the SQL query for a derived table | ✅ | Using `query: @sql your_query_here ;;` parameter in [Query Model](/as-code/aml/query-model) |
+| derived_table | A table based on a query | ✅ | [Query Model](/reference/aml/query-model) |
+| sql (for derived_table) | Declares the SQL query for a derived table | ✅ | Using `query: @sql your_query_here ;;` parameter in [Query Model](/reference/aml/query-model) |
 | explore_source | Defines a native derived table based on an [Explore](https://cloud.google.com/looker/docs/creating-ndts) | ❌ | Holistics doesn't support this feature yet. |
 | sql_create | Defines a SQL CREATE statement to create a PDT on a database dialect that requires custom DDL commands | ✅ | [Custom Persistence DDL](/docs/persistence#custom-persistence-ddl)
 | datagroup_trigger | Specifies the datagroup to use for the PDT rebuilding policy | ✔️ <br/> (partial) | Holistics doesn't have the exact concept of [datagroup](https://cloud.google.com/looker/docs/reference/param-model-datagroup), but we can set [schedule trigger](/docs/persistence#2-create-persistence-schedule) on individual query model | 
@@ -250,7 +250,7 @@ For more details on migrating models and explores, see the following guides:
 | dimension | list of dimensions | ✅ | [Dimension migration guide](/docs/from-others/looker/dimension-migration) |
 | measure | list of measures | ✅ | [Measure migration guide](/docs/from-others/looker/measure-migration) |
 | dimension_group | Creates several time-based dimensions at the same time | ✅ | Holistics has several equivalent options: <br/>- [Date Drill](/docs/interactions/date-drills) <br/>- [Date Part](/docs/datetimes/date-parts) <br/>- [Time Intelligence Functions](/reference/aql/time-intelligence-functions) |
-| sets | Define a set of dimensions and measures to be used in other parameters | ✅ | Holistics doesn't have the exact set concept, but we a wide range of reusability features such as: <br/>- [Constant](/as-code/aml/constant)<br/>- [Function](/as-code/aml/func)<br/>- [Extend](/as-code/aml/extend)<br/>- [String Interpolation](/as-code/aml/string-interpolation) |
+| sets | Define a set of dimensions and measures to be used in other parameters | ✅ | Holistics doesn't have the exact set concept, but we a wide range of reusability features such as: <br/>- [Constant](/reference/aml/constant)<br/>- [Function](/reference/aml/func)<br/>- [Extend](/reference/aml/extend)<br/>- [String Interpolation](/reference/aml/string-interpolation) |
 | parameter, filter for Templated filters | Creates a filter-only field that can be used to filter Explores, Looks, and dashboards but that cannot be added to a result set. | ✅ | [Query Parameter](/docs/query-parameters) |
 
 (*) Looker Parameters that are not mentioned in this table are generally not supported

@@ -104,7 +104,7 @@ When defining custom dimensions or measures, to refer to a dimension or measure 
 ### `{{#SOURCE.column_name}}` syntax usage
 
 :::info
-This syntax is mostly used to create [4.0 Field definitions](/as-code/aml/field).
+This syntax is mostly used to create [4.0 Field definitions](/reference/aml/field).
 :::
 
 `{{ #SOURCE.column_name }}` references a column in the table that is connected to the table model you’re working on.

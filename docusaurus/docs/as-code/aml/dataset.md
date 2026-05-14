@@ -32,11 +32,11 @@ label                                       | Specifies how the dataset will app
 description                                 | Add dataset description
 owner                                       | Define who should be in charge of managing the current dataset
 data_source_name                            | Specify the database that Holistics will execute the generated query against (in the dataset)
-[relationships](/as-code/aml/relationship)  | Specify relationship and their configuration among added models
-[models](/as-code/aml/model)                | Specify which models will be used in the dataset
+[relationships](/reference/aml/relationship)  | Specify relationship and their configuration among added models
+[models](/reference/aml/model)                | Specify which models will be used in the dataset
 [view](/docs/datasets/custom-views)                  | Define how models and fields are displayed in Preview / Dataset Exploration
-[dimension](/as-code/aml/dataset-field#dimension)   | Define cross-model dimensions in the dataset |
-[metric](/as-code/aml/dataset-field#metric)        | Define metrics to be used in the dataset
+[dimension](/reference/aml/dataset-field#dimension)   | Define cross-model dimensions in the dataset |
+[metric](/reference/aml/dataset-field#metric)        | Define metrics to be used in the dataset
 context                                            | Configure analysis interactions for the dataset, including [breakdown dimension lists](/docs/interactions/drill-down#customize-at-dataset-level) and [underlying data views](/docs/interactions/view-underlying-data#in-dataset)
 settings                                           | Configure dataset-level settings, such as [enabling or disabling analysis interactions](/docs/interactions/drill-down#disable-the-feature)
 [pre_aggregates](/docs/aggregate-awareness/persistence) | Define pre-aggregated tables for [Aggregate Awareness](/docs/aggregate-awareness), with built-in or external persistence
@@ -75,7 +75,7 @@ Dataset ecommerce {
 
 ### Dimensions and metrics
 
-You can define cross-model dimensions and metrics directly in the dataset using [AQL](/as-code/aql/) expressions. For full details, see [Dataset Fields](/as-code/aml/dataset-field).
+You can define cross-model dimensions and metrics directly in the dataset using [AQL](/as-code/aql/) expressions. For full details, see [Dataset Fields](/reference/aml/dataset-field).
 
 ```aml
 Dataset ecommerce {

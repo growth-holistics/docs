@@ -6,7 +6,7 @@ sidebar_label: "AML Function"
 ---
 
 :::caution
-AML Function cannot return models and datasets for now due to internal technical limitations. You can use [AML Extend](/as-code/aml/extend) to reuse models and datasets instead.
+AML Function cannot return models and datasets for now due to internal technical limitations. You can use [AML Extend](/reference/aml/extend) to reuse models and datasets instead.
 :::
 
 ## Introduction
@@ -22,7 +22,7 @@ Func <function-name>(
   <function_body_block>
 }
 ```
-* The return [type](/as-code/aml/types) is optional as most of the time it can be inferred
+* The return [type](/reference/aml/types) is optional as most of the time it can be inferred
 * The last expression will be returned as the output, there is no explicit `return` keyword
 
 * Parameters can declare default values using `= <default_value>`
@@ -224,7 +224,7 @@ VizBlock {
 ## Use cases
 - [Reusable components in Canvas Dashboard](/docs/canvas-dashboard/reusable-components)
 - [Build a Dashboard with Multiple Similar Charts](/docs/canvas-dashboard/build-similar-dashboards)
-- Combine function with other constructs (i.e. [string interpolation](/as-code/aml/string-interpolation), if-else) to create powerful reusable templates:
+- Combine function with other constructs (i.e. [string interpolation](/reference/aml/string-interpolation), if-else) to create powerful reusable templates:
     ```tsx
     Func greet(name: 'John' | 'Alice') {
         "Hello, ${if (name == 'John') { 'sir' } else { 'madam'} }!"

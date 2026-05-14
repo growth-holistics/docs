@@ -49,7 +49,7 @@ Always specify `primary_key` (typically the same as `incremental_column`) to ens
 
 **Note:** The column names in `incremental_column` and `primary_key` refer to columns in the PreAggregate, not the source models.
 
-For full syntax details, see [AML Persistence](/as-code/aml/persistence).
+For full syntax details, see [AML Persistence](/reference/aml/persistence).
 
 ---
 
@@ -171,7 +171,7 @@ The countdown resets when:
 
 ### Learn more
 
-- [AML Persistence syntax reference](/as-code/aml/persistence)
+- [AML Persistence syntax reference](/reference/aml/persistence)
 - [Query Model Persistence](/docs/persistence) (similar concepts)
 
 ---

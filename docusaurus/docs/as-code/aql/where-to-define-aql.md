@@ -104,5 +104,5 @@ If you don't see the option to define AQL expressions and your account signed up
 ## See also
 
 - [Defining a Metric](/as-code/aql/learn/defining-a-metric): conceptual intro
-- [`metric` and `dimension` field reference](/as-code/aml/field): full parameter list
+- [`metric` and `dimension` field reference](/reference/aml/field): full parameter list
 - [AQL Best Practices](/as-code/aql/best-practices): guidance on metric and model design

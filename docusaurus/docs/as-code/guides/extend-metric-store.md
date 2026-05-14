@@ -6,7 +6,7 @@ sidebar_label: "Implement Reusable Metric Store"
 
 ## Overview
 
-With [AML Extend](/as-code/aml/extend), you can define metrics once and reuse them across multiple datasets. This approach helps you:
+With [AML Extend](/reference/aml/extend), you can define metrics once and reuse them across multiple datasets. This approach helps you:
 - Avoid duplicating logic for every new business question
 - Manage important business logic in one central place
 - Maintain a lean analytics codebase that's easier for new team members to learn
@@ -179,7 +179,7 @@ Dataset store_analytics = store
 
 ## Advanced: Parameterized Metrics with Functions
 
-When you need to reuse the same metric logic across different contexts (e.g., different regions, product lines, or data models), you can use [AML Functions](/as-code/aml/func) to create parameterized metrics.
+When you need to reuse the same metric logic across different contexts (e.g., different regions, product lines, or data models), you can use [AML Functions](/reference/aml/func) to create parameterized metrics.
 
 ### The Problem: Duplicated Metric Logic
 

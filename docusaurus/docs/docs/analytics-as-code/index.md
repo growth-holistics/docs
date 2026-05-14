@@ -5,7 +5,7 @@ slug: "/docs/analytics-as-code/"
 description: "Analytics-as-code is the durability backbone behind Holistics' expressive semantic layer. Every definition is code, version-controlled, and reviewable, which unlocks governance, composability, developer ergonomics, AI extensibility, and automation."
 ---
 
-Analytics-as-code is the **durability backbone** behind Holistics' programmable semantic layer ([AML](/as-code/aml/)) and composable query language ([AQL](/as-code/aql/)). The semantic layer is what lets AI and humans reason from real business definitions; analytics-as-code is what keeps those definitions durable, evolvable, and useful inside modern engineering workflows.
+Analytics-as-code is the **durability backbone** behind Holistics' programmable semantic layer ([AML](/reference/aml/)) and composable query language ([AQL](/as-code/aql/)). The semantic layer is what lets AI and humans reason from real business definitions; analytics-as-code is what keeps those definitions durable, evolvable, and useful inside modern engineering workflows.
 
 For the full positioning argument, see [Why Holistics](/docs/difference).
 
@@ -13,7 +13,7 @@ For the full positioning argument, see [Why Holistics](/docs/difference).
 
 Every definition in Holistics is **code, in a Git repository**:
 
-- **Models, datasets, dashboards, relationships**: written in [AML](/as-code/aml/), the typed declarative language
+- **Models, datasets, dashboards, relationships**: written in [AML](/reference/aml/), the typed declarative language
 - **Metrics**: written in [AQL](/as-code/aql/), composable and reusable
 - **Permissions, user attributes, environments**: also defined declaratively in code
 
@@ -24,7 +24,7 @@ You can edit through the GUI or write code directly in [AML Studio](/docs/develo
 Many BI tools offer "Git export" or YAML modeling as a developer-experience add-on. In Holistics, code is the substrate, which means several capabilities follow at once:
 
 - **Governance.** Every definition has history, authorship, review, branches, environments, and rollback. The same engineering rigor that protects production code now protects business logic. ([See below](#governance-durable-reviewable-traceable-business-logic).)
-- **Composability and reuse.** Many BI tools call themselves "analytics-as-code" but use YAML, which is schemaless, untyped, and forces Jinja-template workarounds for any reuse. [AML](/as-code/aml/) is a typed language built for analytics: real types, real abstractions ([modules](/as-code/aml/module), [extends](/as-code/aml/extend), [partials](/as-code/aml/partial), [constants](/as-code/aml/constant), [string interpolation](/as-code/aml/string-interpolation), [conditionals](/as-code/aml/if-else)), and real IDE tooling. See [AML vs YAML](/as-code/amql/aml-vs-yaml) for the full argument.
+- **Composability and reuse.** Many BI tools call themselves "analytics-as-code" but use YAML, which is schemaless, untyped, and forces Jinja-template workarounds for any reuse. [AML](/reference/aml/) is a typed language built for analytics: real types, real abstractions ([modules](/reference/aml/module), [extends](/reference/aml/extend), [partials](/reference/aml/partial), [constants](/reference/aml/constant), [string interpolation](/reference/aml/string-interpolation), [conditionals](/reference/aml/if-else)), and real IDE tooling. See [AML vs YAML](/as-code/amql/aml-vs-yaml) for the full argument.
 - **Developer ergonomics.** Type checking at compile time, autocomplete and go-to-definition in [AML Studio](/docs/development/aml-studio), [inspectable compiled SQL](/as-code/aql/), and a [CLI](/docs/cli/) for local development against the editor of your choice.
 - **AI extensibility.** AI agents can read, write, and edit structured code; that's far harder against opaque GUI configurations. Holistics AI generates AQL against the same code your team wrote, and external tools can drive the system through the [MCP server](/docs/ai/mcp-server) or [API](/api/).
 - **Automation.** [CI/CD validation](/docs/continuous-integration/), [auto-publish on merge](/docs/continuous-integration/auto-publish), programmatic deploys, and [dynamic environments per branch](/docs/continuous-integration/dynamic-dev-prod-environment).

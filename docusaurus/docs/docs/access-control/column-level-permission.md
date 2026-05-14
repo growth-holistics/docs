@@ -27,7 +27,7 @@ In this post, we'll share with you how to implement the PII access example above
 Once set up, whenever a user views the Orders report or dataset, appropriate PII check will take place to determine the user can see the customer information.
 
 ## Implementation
-The key idea is to make the dimension's SQL definition dynamic based on user attributes. We achieve this using [AML If-else expression](/as-code/aml/if-else) and [string interpolation](/as-code/aml/string-interpolation) directly in a [Table Model](/docs/table-models).
+The key idea is to make the dimension's SQL definition dynamic based on user attributes. We achieve this using [AML If-else expression](/reference/aml/if-else) and [string interpolation](/reference/aml/string-interpolation) directly in a [Table Model](/docs/table-models).
 
 Here's how it works:
 

@@ -514,8 +514,8 @@ Note: Holistics uses Markdown syntax for text formatting, providing a more famil
 | title (for dashboard) | Change the way a dashboard name appears to users. | ✅ | Using `title: 'Dashboard Title'` |	
 | description (for dashboard) | Add a description to a dashboard. | ✅ | Using `description: 'Dashboard description'` |
 | enable_viz_full_screen | Define whether dashboard viewers can see dashboard tiles in full-screen and expanded views. | ❌ | Users can see full-screen VizBlock by default and admins/analysts cannot control this |
-| extends	| Base the LookML dashboard on another LookML dashboard. | ✅ | Using Holistics [AML Extend](/as-code/aml/extend) |
-| extension	| Require that the dashboard is extended by another dashboard. | ✔️ <br/> (partial) | No direct equivalent, but can create [AML Func](/as-code/aml/func) for a Dashboard|
+| extends	| Base the LookML dashboard on another LookML dashboard. | ✅ | Using Holistics [AML Extend](/reference/aml/extend) |
+| extension	| Require that the dashboard is extended by another dashboard. | ✔️ <br/> (partial) | No direct equivalent, but can create [AML Func](/reference/aml/func) for a Dashboard|
 | layout	| Start a section of LookML to define the elements that should go into each row of a layout: grid dashboard. | ❌ | Not supported yet, but default, our dashboard will be layout as canvas. |
 | elements (for rows) | Define the elements that should go into a row of a `layout: grid` dashboard. | ❌ | Holistics doesn't support grid layout. | 
 | height (for rows)	| Define the height of a row for a `layout: grid` dashboard. | ❌ | Holistics doesn't support grid layout. |

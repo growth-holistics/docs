@@ -14,7 +14,7 @@ This paradigm shift is what makes the semantic layer **expressive**. And express
 
 ## What AQL is
 
-AQL is both a **query language and a metric definition language**. It leverages the data semantic model defined with [AML](/as-code/aml/) to query data at a higher level of abstraction, with composable metric-based queries as the centerpiece.
+AQL is both a **query language and a metric definition language**. It leverages the data semantic model defined with [AML](/reference/aml/) to query data at a higher level of abstraction, with composable metric-based queries as the centerpiece.
 
 What you get:
 

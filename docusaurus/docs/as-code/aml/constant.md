@@ -14,7 +14,7 @@ An AML constant allows you to specify a value that can be reused throughout a pr
 
 ## Syntax
 
-There are two equivalent ways to declare a new constant. You can declare the constant using the `const` keyword without explicit [type](/as-code/aml/types):
+There are two equivalent ways to declare a new constant. You can declare the constant using the `const` keyword without explicit [type](/reference/aml/types):
 
 ```aml
 const <constant_name> = <expression>
@@ -57,7 +57,7 @@ Dataset my_dataset {
 ```
 
 :::tip
-[String interpolation](/as-code/aml/string-interpolation) is a common way to reuse basic constant types.
+[String interpolation](/reference/aml/string-interpolation) is a common way to reuse basic constant types.
 :::
 
 ### Lists and dictionaries

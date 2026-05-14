@@ -4,7 +4,7 @@ description: "This document describes how to use AML Extend to reuse a data mode
 sidebar_label: "Reuse models but dynamically modify dimensions"
 ---
 
-You can use [AML Extend](/as-code/aml/extend) to reuse the same model but modify its dimensions.
+You can use [AML Extend](/reference/aml/extend) to reuse the same model but modify its dimensions.
 
 Let's say that you have a product model that contains a description dimension, and you want to truncate this to the first 50 characters. You can use SQL to re-define the dimension definition in AML Extend like this:
 

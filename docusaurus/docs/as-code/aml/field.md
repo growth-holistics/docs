@@ -20,7 +20,7 @@ Parameter name      | Description
 label               | Specifies how the dimension will appear in the Ready-to-explore Dataset
 type                | Specifies the data type you want to apply to the dimension. Possible values: `'text'`, `'number'`, `'date'`, `'datetime'`, `'truefalse'`
 description         | Describes the semantic of the dimension
-hidden              | Hides dimension from the Exploration interface of Dataset and Report. This is **not a Security Feature** ([Reason](/as-code/aml/field#should-i-use-the-hidden-property-in-dimensionmeasure-for-data-restriction-purposes))
+hidden              | Hides dimension from the Exploration interface of Dataset and Report. This is **not a Security Feature** ([Reason](/reference/aml/field#should-i-use-the-hidden-property-in-dimensionmeasure-for-data-restriction-purposes))
 definition          | Determines how the dimension will be calculated using SQL-based syntax or [AQL](/as-code/aql/) syntax.
 primary_key         | Marks this dimension as the primary key of the model. This enables query optimization and supports [Single Model Conditions](/reference/aql/where#single-model-condition) in AQL. Only one dimension per model should have `primary_key: true`.
 
@@ -93,7 +93,7 @@ Parameter name      | Description
 label               | Specifies how the measure will appear in the Ready-to-explore Dataset
 type                | Specifies the data type of the measure. Possible values: `'text'`, `'number'`, `'date'`, `'datetime'`, `'truefalse'`
 description         | Describes the semantic of the measure
-hidden              | Hides measure from the Exploration interface of Dataset and Report. This is **not a Security Feature** ([Reason](/as-code/aml/field#should-i-use-the-hidden-property-in-dimensionmeasure-for-data-restriction-purposes))
+hidden              | Hides measure from the Exploration interface of Dataset and Report. This is **not a Security Feature** ([Reason](/reference/aml/field#should-i-use-the-hidden-property-in-dimensionmeasure-for-data-restriction-purposes))
 definition          | Determines how the measure will be calculated using [AQL](/as-code/aql/) expressions. Learn more below.
 
 ### AQL definition of measure

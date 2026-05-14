@@ -50,7 +50,7 @@ Once added, your block automatically appears in the library and becomes availabl
 
 ### What happens under the hood
 
-When you add a block to the library through the UI, Holistics automatically refactors your chart into a [reusable function](/as-code/aml/func) and registers it with the `@template` decorator. The function is created under the `library/blocks` folder in your project:
+When you add a block to the library through the UI, Holistics automatically refactors your chart into a [reusable function](/reference/aml/func) and registers it with the `@template` decorator. The function is created under the `library/blocks` folder in your project:
 
 ```
 //highlight-start
@@ -109,7 +109,7 @@ However, the block currently uses the same data and settings as the original cha
 
 ### Define parameters
 
-To make your block adaptable for different use cases, replace hardcoded values with parameters. You can use any of the [AML Types](/as-code/aml/types) for parameters.
+To make your block adaptable for different use cases, replace hardcoded values with parameters. You can use any of the [AML Types](/reference/aml/types) for parameters.
 
 ```aml title="mrr_pop_growth.block.aml"
 // Before: Hardcoded values
@@ -161,7 +161,7 @@ When dashboard builders edit a block, they will see the default values you provi
 
 ### Implement parameter references
 
-Once you've defined parameters, update your function to actually use them. Use [string interpolation](/as-code/aml/string-interpolation) to incorporate parameters in AQL field definitions.
+Once you've defined parameters, update your function to actually use them. Use [string interpolation](/reference/aml/string-interpolation) to incorporate parameters in AQL field definitions.
 
 ```aml title="mrr_pop_growth.block.aml"
 Func mrr_breakdown(

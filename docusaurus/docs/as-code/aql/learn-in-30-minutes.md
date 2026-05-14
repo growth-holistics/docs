@@ -9,7 +9,7 @@ For the slow path with one concept per page, see the **[learning roadmap](/as-co
 
 ## Prerequisites
 
-AQL works against [AML](/as-code/aml/) data models. You'll need a dataset with a few models and relationships defined. Quick example:
+AQL works against [AML](/reference/aml/) data models. You'll need a dataset with a few models and relationships defined. Quick example:
 
 ```aml
 Model users { dimension id {} dimension gender {} dimension age {} }

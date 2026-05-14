@@ -13,22 +13,22 @@ This page serves as a quick lookup for commonly used AML patterns.
     <tr>
         <td align="left"><b>AML Dataset File</b></td>
         <td align="left"><a href="#dataset-file">Jump to example</a></td>
-        <td align="left"><a href="/as-code/aml/dataset">Go to Reference Page</a></td>
+        <td align="left"><a href="/reference/aml/dataset">Go to Reference Page</a></td>
     </tr>
     <tr>
         <td align="left"><b>AML Field File</b></td>
         <td align="left"><a href="#field-file">Jump to example</a></td>
-        <td align="left"><a href="/as-code/aml/field">Go to Reference Page</a></td>
+        <td align="left"><a href="/reference/aml/field">Go to Reference Page</a></td>
     </tr>
     <tr>
         <td align="left"><b>AML Model File</b></td>
         <td align="left"><a href="#model-file">Jump to example</a></td>
-        <td align="left"><a href="/as-code/aml/model">Go to Reference Page</a></td>
+        <td align="left"><a href="/reference/aml/model">Go to Reference Page</a></td>
     </tr>
      <tr>
         <td align="left"><b>AML Relationship File</b></td>
         <td align="left"><a href="#relationship-file">Jump to example</a></td>
-        <td align="left"><a href="/as-code/aml/relationship">Go to Reference Page</a></td>
+        <td align="left"><a href="/reference/aml/relationship">Go to Reference Page</a></td>
     </tr>
 </table> -->
 

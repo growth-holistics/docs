@@ -272,7 +272,7 @@ count(users, users.id) / 2
 **Description:** You referenced a non-existent member of an AML module.
 
 **Solution:**
-Double-check if the referenced member actually exists in the module. See [AML Module](/as-code/aml/module) for more information.
+Double-check if the referenced member actually exists in the module. See [AML Module](/reference/aml/module) for more information.
 
 ## ERR-215: User attribute not found {#ERR-215}
 **Description:** The user attribute referenced in the query does not exist.

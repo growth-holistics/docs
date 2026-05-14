@@ -122,7 +122,7 @@ For example, if you rename “Marketing Dept” to “Marketing,” all dashboar
 
 ### Tags of extended items
 
-When you extend an item from a master item using [AML Extend](/as-code/aml/extend), the extended item automatically inherits all tags from its master. However, if you add new tags directly to the extended item using code, these new tags will override the inherited tags. 
+When you extend an item from a master item using [AML Extend](/reference/aml/extend), the extended item automatically inherits all tags from its master. However, if you add new tags directly to the extended item using code, these new tags will override the inherited tags. 
 
 For example, imagine you have a master dashboard called “**Original Ecommerce**” with two tags `status/WIP` and `high-level metrics` .
 

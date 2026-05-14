@@ -5,7 +5,7 @@ description: "Guide to utilize AML's Reusability Features"
 ---
 
 # AML Reusability Guide
-[AML](/as-code/aml/) provides [several features](/as-code/aml/reusability-overview#features) to reuse code and logic across different objects, improving maintainability and efficiency in analytics development. Almost _anything_ created in AML can be defined once and reused by any other AML object.
+[AML](/reference/aml/) provides [several features](/reference/aml/reusability-overview#features) to reuse code and logic across different objects, improving maintainability and efficiency in analytics development. Almost _anything_ created in AML can be defined once and reused by any other AML object.
 
 Here are some reusability use cases that you may be interested in:
 * [Create a chart once and use it in multiple dashboards](/docs/canvas-dashboard/reusable-components)
@@ -32,12 +32,12 @@ In order to reuse logic in AML, you should first identify **the logic to be reus
 * etc.
 
 ## Step 2: Extract the reused logic to const or Partial
-Top level objects in AML with explicit types (e.g. DataModel, Dataset, Dashboard, etc.) are already **AML constants** and ready to be reused, thus **no further extraction** is needed. An object's properties (Dashboard's blocks, Model's dimensions, etc.) are also ready to be **reused individually** (see [step 3](/as-code/aml/reusability-guide#step-3-refer-to-the-reused-object-or-its-properties) for details).
+Top level objects in AML with explicit types (e.g. DataModel, Dataset, Dashboard, etc.) are already **AML constants** and ready to be reused, thus **no further extraction** is needed. An object's properties (Dashboard's blocks, Model's dimensions, etc.) are also ready to be **reused individually** (see [step 3](/reference/aml/reusability-guide#step-3-refer-to-the-reused-object-or-its-properties) for details).
 
 There are 3 cases when extracting reused logic is necessary:
 * For reusing primitive values such as numbers, strings, etc.
 * For reusing non-top level objects in AML such as `VizBlock`, you can extract them to a const object.
-* For reusing parts of an object, you can extract them to a [Partial](/as-code/aml/extend#reuse-extended-logic-with-aml-partials) object.
+* For reusing parts of an object, you can extract them to a [Partial](/reference/aml/extend#reuse-extended-logic-with-aml-partials) object.
 
 
 **Primitive values** can be extracted to const objects. For example:
@@ -56,7 +56,7 @@ VizBlock my_block {
 }
 ```
 
-**Multiple properties of objects** (such as dataset's metrics, data model's fields) can be extracted together, at once, to a [Partial](/as-code/aml/extend#reuse-extended-logic-with-aml-partials) object. Note that **any subset of an object**'s properties can be put in a partial.
+**Multiple properties of objects** (such as dataset's metrics, data model's fields) can be extracted together, at once, to a [Partial](/reference/aml/extend#reuse-extended-logic-with-aml-partials) object. Note that **any subset of an object**'s properties can be put in a partial.
 
 ```aml title="Extracting a group of dataset metrics to a PartialDataset"
 PartialDataset my_dataset {
@@ -82,14 +82,14 @@ PartialModel my_model {
 }
 ```
 
-To reuse `Partial` objects, you can use `extend` function. Please refer to [step 4](/as-code/aml/reusability-guide#step-4-optional-extend-an-existing-object) for details.
+To reuse `Partial` objects, you can use `extend` function. Please refer to [step 4](/reference/aml/reusability-guide#step-4-optional-extend-an-existing-object) for details.
 
 :::tip Use AML Module to group extracted objects
-Extracted objects can quickly clutter your project files, making it difficult to navigate your work. To improve organization, consider grouping extracted AML objects and functions into an [AML module](/as-code/aml/module). An AML module is essentially a directory that serves as a container for these related items, helping you maintain a cleaner and more structured project.
+Extracted objects can quickly clutter your project files, making it difficult to navigate your work. To improve organization, consider grouping extracted AML objects and functions into an [AML module](/reference/aml/module). An AML module is essentially a directory that serves as a container for these related items, helping you maintain a cleaner and more structured project.
 :::
 
 ## Step 3: Refer to the reused object or its properties
-For **primitive values**, you can refer to them directly by their name, or use [string interpolation](/as-code/aml/string-interpolation) feature.
+For **primitive values**, you can refer to them directly by their name, or use [string interpolation](/reference/aml/string-interpolation) feature.
 ```aml title="Refer to a const value"
 const my_const = 123
 const color_blue = "#0000FF"
@@ -181,7 +181,7 @@ Model base_model {
 Model another_model = base_model.extend(my_partial_model)
 ```
 
-More details about `extend` function can be found in the [AML Extend](/as-code/aml/extend) page.
+More details about `extend` function can be found in the [AML Extend](/reference/aml/extend) page.
 
 ## Step 5 (optional): Parameterize logic with Func
 When you need to customize the reused logic with different parameters, you can use `Func` to parameterize the logic. `Func` is a reusable block of code designed to perform a specific task. It can take parameters and return a value.
@@ -220,7 +220,7 @@ Dashboard my_dashboard {
 }
 ```
 
-More details about `Func` can be found in the [AML Func](/as-code/aml/func) page.
+More details about `Func` can be found in the [AML Func](/reference/aml/func) page.
 
 ## Conclusion
-By following the steps above, you can effectively reuse logic in AML, making your analytics development process more efficient and maintainable. For more details on AML's reusability features, please refer to the [AML Reusability Overview](/as-code/aml/reusability-overview).
+By following the steps above, you can effectively reuse logic in AML, making your analytics development process more efficient and maintainable. For more details on AML's reusability features, please refer to the [AML Reusability Overview](/reference/aml/reusability-overview).

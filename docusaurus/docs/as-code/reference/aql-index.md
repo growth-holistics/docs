@@ -28,4 +28,4 @@ If you already know what you're looking for:
 ## See also
 
 - [AQL & Metrics](/as-code/aql/): conceptual guides and learning material
-- [AML Reference](/as-code/aml/): the modeling DSL that AQL queries against
+- [AML Reference](/reference/aml/): the modeling DSL that AQL queries against

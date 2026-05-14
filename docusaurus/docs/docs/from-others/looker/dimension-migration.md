@@ -26,7 +26,7 @@ Looker dimensions and Holistics dimensions serve similar purposes but have some 
 
 ### Step 1: Set Up Your Environment
 1. Open your Looker view file containing the dimensions
-2. Create a new Holistics [model file](/as-code/aml/model)
+2. Create a new Holistics [model file](/reference/aml/model)
 3. Have the [type mapping reference](#type-mapping) ready
 
 ### Step 2: Migrate Dimensions
@@ -200,7 +200,7 @@ The following Looker features don't have direct equivalents in Holistics:
 | LookML Parameter | Purpose | Support | Holistics Equivalent & Implementation |
 |-----------------|---------|----------|-----------------------------------|
 | **Structural Parameters** | | | |
-| `dimension` | Creates a dimension field | ✅ | Holistics [dimension](/as-code/aml/field) |
+| `dimension` | Creates a dimension field | ✅ | Holistics [dimension](/reference/aml/field) |
 | `dimension_group` | Creates several time-based dimensions at the same time | ✅ | Holistics has several equivalent options: <br/>- [Date Drill](/docs/interactions/date-drills) <br/>- [Date Part](/docs/datetimes/date-parts) <br/>- [Time Intelligence Functions](/reference/aql/time-intelligence-functions) |
 | **Action and Linking Parameters** | | | |
 | `action` | Creates clickable actions on dimension values | ✔️ (partial) | Holistics [Actions](/docs/actions) <hr/> Note: Holistics Actions can only be defined in Dashboard layer |

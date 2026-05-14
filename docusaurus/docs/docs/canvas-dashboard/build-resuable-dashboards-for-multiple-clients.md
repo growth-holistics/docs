@@ -52,7 +52,7 @@ Dashboard master_dashboard_template {
 
 ### Build client dashboards from the master dashboard template
 
-Once you define a dashboard template, use [**AML Extend**](/as-code/aml/extend) to build client dashboards. Extending a dashboard lets you inherit all of its properties, including titles, charts, filters, and settings.
+Once you define a dashboard template, use [**AML Extend**](/reference/aml/extend) to build client dashboards. Extending a dashboard lets you inherit all of its properties, including titles, charts, filters, and settings.
 
 ```tsx
 // In client_dashboard.page.aml
@@ -92,7 +92,7 @@ You should see changes being reflected in the client dashboard.
 ![Edit and propagate](https://holistics-cdn.s3.amazonaws.com/aql/edit-and-propagate.png)
 
 :::warning Important Note
-Please note that, **once you use [Extend](/as-code/aml/extend), [Const](/as-code/aml/constant), or [Function](/as-code/aml/func), you need to define charts, layouts, and positions as code instead of UI**. Editing in UI mode will not work if your code contains AML Extend. This is a known limitation that we're working on removing in the near future.
+Please note that, **once you use [Extend](/reference/aml/extend), [Const](/reference/aml/constant), or [Function](/reference/aml/func), you need to define charts, layouts, and positions as code instead of UI**. Editing in UI mode will not work if your code contains AML Extend. This is a known limitation that we're working on removing in the near future.
 :::
 
 By extending the master dashboard template, you can add/edit the template and have changes propagated to all client dashboards automatically.
@@ -120,7 +120,7 @@ Now the client dashboard will use the bar chart instead of the pie chart. This d
 
 ![Replace pie chart with bar chart](https://holistics-cdn.s3.amazonaws.com/aql/customize_replace_pie_with_bar_chart.png)
 
-Finally, you can use [AML Function](/as-code/aml/func) that accepts a dataset parameter and returns a pie chart. This will allow you to dynamically point any chart to a specific client's data source.
+Finally, you can use [AML Function](/reference/aml/func) that accepts a dataset parameter and returns a pie chart. This will allow you to dynamically point any chart to a specific client's data source.
 
 ```tsx
 // In client_dashboard.page.aml

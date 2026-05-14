@@ -6,7 +6,7 @@ description: Learn how to create cross-model dimension in datasets.
 
 :::tip Useful resources
 The following resources may help you grasp the concept of this document better:
-- [AML Dimension & Measure](/as-code/aml/field)
+- [AML Dimension & Measure](/reference/aml/field)
 - [Cross-Model Calculation](/as-code/aql/learn/cross-model)
 :::
 

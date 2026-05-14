@@ -5,7 +5,7 @@ slug: '/reference/aql/type-dimension'
 
 ## Definition
 
-Some functions in AQL require the input to be a reference to a predefined [dimension](/as-code/aml/field#dimension) in AML. This means these functions cannot accept arbitrary expressions but only accept AQL in the form of `model.field_name`.
+Some functions in AQL require the input to be a reference to a predefined [dimension](/reference/aml/field#dimension) in AML. This means these functions cannot accept arbitrary expressions but only accept AQL in the form of `model.field_name`.
 
 :::info
 `date_trunc` and its short-hand functions (`year`, `month`, `day` etc) are the "exceptions" to this. You can think that they accept a reference to a time dimension and return a reference to a derived time-dimension.

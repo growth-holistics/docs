@@ -24,7 +24,7 @@ Looker measures and Holistics measures serve similar purposes but have some key 
 
 ### Step 1: Set Up Your Environment
 1. Open your Looker view file containing the measures
-2. Create a new Holistics [model file](/as-code/aml/model)
+2. Create a new Holistics [model file](/reference/aml/model)
 3. Have the [type mapping reference](#type-mapping) ready
 
 ### Step 2: Migrate Measures
@@ -224,7 +224,7 @@ Model model_name {
 | LookML Parameter | Purpose | Support | Holistics Equivalent & Implementation |
 |-----------------|---------|----------|-----------------------------------|
 | **Structural Parameters** | | | |
-| `measure` | Creates a measure field | ✅ | Holistics [measure](/reference/aql/type-measure) and [metric](/as-code/aml/dataset-field#metric) |
+| `measure` | Creates a measure field | ✅ | Holistics [measure](/reference/aql/type-measure) and [metric](/reference/aml/dataset-field#metric) |
 | **Action and Linking Parameters** | | | |
 | `action` | Creates clickable actions on measure values | ✔️ (partial) | Holistics [Actions](/docs/actions) <hr/> Note: Holistics Actions can only be defined in Dashboard layer |
 | `drill_fields` | Specifies fields to show when drilling into measure | 🛠️ (will support soon) | Holistics [Drill Down](/docs/interactions/drill-down) |

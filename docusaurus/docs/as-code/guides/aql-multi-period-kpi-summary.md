@@ -200,7 +200,7 @@ As you add more metrics, this **copy-paste pattern quickly becomes hard to maint
 
 #### Reduce repetition with AML Func
 
-Instead of duplicating this block for every metric, we can use an [AML Function](/as-code/aml/func) with [string interpolation](/as-code/aml/string-interpolation) to extract the pattern into a reusable function.
+Instead of duplicating this block for every metric, we can use an [AML Function](/reference/aml/func) with [string interpolation](/reference/aml/string-interpolation) to extract the pattern into a reusable function.
 
 Define the function in a separate file (or at the top of your dataset file):
 
@@ -231,7 +231,7 @@ The function takes three parameters:
 - `metric_label`: the display label (e.g., `'GMV'`, `'Total Orders'`)
 - `format`: the number format string
 
-Inside the function, `${metric_name}` and `${metric_label}` are injected into the metric definition via [string interpolation](/as-code/aml/string-interpolation).
+Inside the function, `${metric_name}` and `${metric_label}` are injected into the metric definition via [string interpolation](/reference/aml/string-interpolation).
 
 Now each metric declaration becomes a single line:
 

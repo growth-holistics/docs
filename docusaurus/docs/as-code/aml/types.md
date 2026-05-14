@@ -6,7 +6,7 @@ sidebar_label: "AML Types"
 ---
 
 ## Introduction
-AML includes a powerful type system that enables both a real-time feedback to analysts to help them avoid errors early, and as the basis for sophisticated reusability features such as [constant declaration](/as-code/aml/constant), [functions](/as-code/aml/func), and [extend](/as-code/aml/extend).
+AML includes a powerful type system that enables both a real-time feedback to analysts to help them avoid errors early, and as the basis for sophisticated reusability features such as [constant declaration](/reference/aml/constant), [functions](/reference/aml/func), and [extend](/reference/aml/extend).
 
 ## Basic types
 ### Number

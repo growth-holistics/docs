@@ -41,14 +41,14 @@ Alternatively, you can also write the `.dataset.aml` file from scratch. In the n
 ## Dataset components
 
 :::info Reference
-Please refer to [AML Dataset Reference](/as-code/aml/dataset) to learn more about all available parameters and their example usage.
+Please refer to [AML Dataset Reference](/reference/aml/dataset) to learn more about all available parameters and their example usage.
 :::
 
 In general, a dataset has the following components:
 
 - **Dataset metadata:** dataset labels, descriptions, owners, and the data source that the dataset will query from.
 - [**Data models**](/docs/data-model) included in the dataset.
-- [**Relationships**](/as-code/aml/relationship) between the included models.
+- [**Relationships**](/reference/aml/relationship) between the included models.
 - [**Metrics**](/as-code/aql/learn/what-aql-is-for) for complex aggregations.
 - [**Dimension**](/docs/dimensions-in-datasets) for complex cross-model reporting use cases.
 - [**Dataset Views**](/docs/datasets/custom-views) for customizing the look of the dataset.

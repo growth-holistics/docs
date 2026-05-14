@@ -4,7 +4,7 @@ description: "This document describes how to use AML Extend to expose different 
 sidebar_label: "Expose different data to different teams"
 ---
 
-You can use [AML Extend](/as-code/aml/extend) to reuse the same model but hide certain fields for different purposes.
+You can use [AML Extend](/reference/aml/extend) to reuse the same model but hide certain fields for different purposes.
 
 Let’s say that you have a data model that represents employee information that you want to let the  HR department and the Finance department use for different purposes.
 

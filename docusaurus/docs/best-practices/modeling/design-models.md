@@ -11,7 +11,7 @@ In this document, you can find some tips and best practices in designing models 
 
 ## Declare reusable model relationships
 
-Aside from the option to specify [ad-hoc model relationships](/docs/datasets/dataset-relationships) when building dataset, you can also declare [reusable model relationships](/as-code/aml/relationship#defining-reusable-relationships) in a `relationships.aml` file
+Aside from the option to specify [ad-hoc model relationships](/docs/datasets/dataset-relationships) when building dataset, you can also declare [reusable model relationships](/reference/aml/relationship#defining-reusable-relationships) in a `relationships.aml` file
 
 ## When to use custom metrics
 

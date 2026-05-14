@@ -23,7 +23,7 @@ Holistics handles the BI tier in your stack: the semantic layer plus everything 
 
 Unlike SQL-to-chart BI tools where users write queries and turn results into charts, Holistics introduces a **semantic layer** between the warehouse and the people (and AI) that consume data.
 
-The semantic layer itself is written in **[AML (Analytics Modeling Language)](/as-code/aml/)**: a typed language purpose-built for analytics modeling. Models, dimensions, measures, datasets, and relationships are first-class language constructs (not the YAML key-value structures most BI tools use), and modules, extends, and constants keep code DRY at scale. AML is what makes the semantic layer **programmable**, the way YAML configs cannot be. See [AML vs YAML](/as-code/amql/aml-vs-yaml) for the structural contrast.
+The semantic layer itself is written in **[AML (Analytics Modeling Language)](/reference/aml/)**: a typed language purpose-built for analytics modeling. Models, dimensions, measures, datasets, and relationships are first-class language constructs (not the YAML key-value structures most BI tools use), and modules, extends, and constants keep code DRY at scale. AML is what makes the semantic layer **programmable**, the way YAML configs cannot be. See [AML vs YAML](/as-code/amql/aml-vs-yaml) for the structural contrast.
 
 Layered on top of the AML-defined semantic layer is **[AQL (Analytics Query Language)](/as-code/aql/)**: a composable query language for metrics. Metrics are first-class objects, not SQL strings, so logic like period comparisons, cohort retention, and ratios across grains stays *inside* the metric layer instead of leaking into derived tables and spreadsheets. See [AQL vs SQL](/as-code/aql/aql-vs-sql) for the structural contrast.
 

@@ -81,7 +81,7 @@ Model {
 
 ```
 ## Reuse extended logic with AML Partials
-When you want to **reuse the extended logic**, you can use **[AML Partial](/as-code/aml/partial)**, which represents a partial AML object. For example, you can create a `PartialDataset` that contains a bunch of metrics, then reuse them in other datasets, like below:
+When you want to **reuse the extended logic**, you can use **[AML Partial](/reference/aml/partial)**, which represents a partial AML object. For example, you can create a `PartialDataset` that contains a bunch of metrics, then reuse them in other datasets, like below:
 
 ```tsx
 // Define a Partial Type of Dataset which contains a group of metrics

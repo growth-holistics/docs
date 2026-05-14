@@ -40,7 +40,7 @@ Model users_base {
 Model users = users_base.extend(partial_timestamps)
 ```
 
-AML Partial is commonly used in conjunction with [AML Extend](/as-code/aml/extend). See syntax and example usages below for more details.
+AML Partial is commonly used in conjunction with [AML Extend](/reference/aml/extend). See syntax and example usages below for more details.
 
 Many Holistics' built-in types support AML Partial: `PartialModel`, `PartialTableModel`, `PartialQueryModel`, `PartialDataset`, `PartialDashboard`, `PartialVizBlock`, `PartialPageTheme` and `PartialBlockTheme`.
 
