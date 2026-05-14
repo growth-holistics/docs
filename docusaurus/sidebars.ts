@@ -667,7 +667,7 @@ const sidebars = {
             },
             {
               type: "doc",
-              id: "as-code/amql/aql-order-of-executions",
+              id: "as-code/aql/order-of-operations",
               label: "Order of Operations",
             },
           ],

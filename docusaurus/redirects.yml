@@ -2305,3 +2305,7 @@ redirects:
   # 2026-05-14: AQL by Example router merged into Cookbook landing
   - src: /as-code/aql/in-action
     dst: /as-code/amql/metrics-by-example
+
+  # 2026-05-14: order-of-executions renamed to order-of-operations, moved from /amql/ to /aql/
+  - src: /as-code/amql/aql-order-of-executions
+    dst: /as-code/aql/order-of-operations

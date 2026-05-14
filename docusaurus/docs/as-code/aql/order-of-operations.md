@@ -7,23 +7,23 @@ description: "When filters fire, when metrics evaluate, and why an of_all() can 
 Filters on **dimensions** are applied *before* aggregation. Filters on **metrics** are applied *after*. When a metric uses [`of_all()`](/reference/of_all) to exclude a dimension, filters on that excluded dimension are ignored too — that's the gotcha this page exists for.
 :::
 
-## Order of Operations
+## The pipeline
 
-This sequence runs every time you retrieve data or perform a calculation:
+Every time AQL produces a result, this sequence runs:
 
 1. Create model [CTEs](https://www.atlassian.com/data/sql/using-common-table-expressions).
 2. Apply [query params](/docs/query-parameters) (for [query models](/docs/query-models) only).
-3. Execute AQL dim (if any).
-4. **Ignore excluded dimensions from filters** — filters on dimensions that a metric excludes via `of_all`/`exclude` are dropped.
-5. Apply filters to dimensions that are not excluded.
-6. Execute aggregation / metric logic.
-7. Apply any filters on measures/metrics.
+3. Execute AQL dimensions.
+4. **Ignore excluded dimensions from filters** — filters on dimensions that a metric excludes via `of_all`/`exclude` are dropped *for that metric*.
+5. Apply filters to dimensions that aren't excluded.
+6. Execute aggregations and metric logic.
+7. Apply any filters on measures and metrics.
 
-Step 4 is the one most people get bitten by. The rest of this page is one worked example showing why.
+Step 4 is the one that bites most people. The rest of this page is one worked example showing why.
 
 ## Example: Total Orders per Category for a specific Merchant
 
-Setup: an ecommerce store with orders, order items, products, merchants, and categories.
+Setup: an e-commerce store with orders, order items, products, merchants, and categories.
 
 ![Data setup](https://cdn.holistics.io/product/aql-order-of-operations-data-setup-20241101-365.png)
 
@@ -96,7 +96,7 @@ Both solutions move the merchant filter out of step 5 (where it's dropped) and i
 
 ### Solution 1 — filter via a metric
 
-Create a metric that just returns the merchant name, then filter on *that* metric instead of the dimension.
+Create a metric that returns the merchant name, then filter on *that* metric instead of the dimension.
 
 ![Filter on a merchant-name metric](https://cdn.holistics.io/product/aql-order-of-operations-total-orders-of-all-with-metric-filters-20241101-369.png)
 
@@ -163,6 +163,50 @@ WHERE total_users_per_cate IS NOT NULL;
 
 </details>
 
+## Window functions in dimensions evaluate before filters
+
+Window functions in dimensions — `rank()`, `ntile()`, `previous()`, etc. — always run on the full underlying table at step 3, *before* any filter is applied at step 5. So a `rank` dimension defined on `orders` ranks across all orders, not just the ones visible in your report.
+
+```aml
+dimension revenue_rank {
+  model: orders
+  definition: @aql rank(order: orders.amount | desc()) ;;
+  // Ranks ALL orders. If the report is filtered to 2024,
+  // you may see non-consecutive ranks like 145, 203, 567.
+}
+```
+
+Two patterns to limit the ranking to a filtered scope:
+
+```aml
+// Pattern 1 — push the filter into the metric and dimensionalize
+dimension revenue_rank_2024 {
+  model: orders
+  definition: @aql
+    rank(order: min(orders.amount) | where(orders.created_at >= @2024) | desc())
+    | dimensionalize(orders.id, orders.amount)
+  ;;
+}
+
+// Pattern 2 — use case() to control which rows participate
+dimension revenue_rank_2024_only {
+  model: orders
+  definition: @aql
+    case(
+      when: orders.created_at >= @2024,
+      then: rank(order: case(
+        when: orders.created_at >= @2024,
+        then: orders.amount,
+        else: 999999999  // push non-2024 orders to the bottom
+      ) | desc()),
+      else: null
+    )
+  ;;
+}
+```
+
+For broader LoD patterns (per-customer aggregates, percent of total), see [Level of Detail](/as-code/aql/learn/level-of-detail).
+
 ## FAQ
 
 **Are filters on dimensions and metrics applied at the same time, since they live in the same UI panel?**
@@ -170,3 +214,16 @@ No. Dimension filters run before aggregation (step 5); metric filters run after 
 
 **Can I filter data *before* any dimension is computed?**
 Yes — use a [Query Model](/docs/query-models) with [Query Params](/docs/query-parameters). Those run at step 2, before anything else.
+
+**Why does my rank dimension show non-consecutive numbers after I filter?**
+Because window functions in dimensions evaluate at step 3, before filters at step 5. See [Window functions in dimensions](#window-functions-in-dimensions-evaluate-before-filters) above.
+
+**How does this interact with PreAggregates?**
+PreAggregates compute a materialized version of metrics ahead of time. They sit conceptually between step 6 and step 7 — the aggregated rows are pre-baked, then filters in step 7 still apply against the result.
+
+## See also
+
+- [Level of Detail](/as-code/aql/learn/level-of-detail) — `of_all`, `dimensionalize`, `exclude`
+- [Metric Context](/as-code/aql/learn/metric-context) — how filters and grouping flow into metrics
+- [AQL Validation Rules](/as-code/aql/validation-rules) — hard constraints
+- [AQL Best Practices](/as-code/aql/best-practices) — advisory guidance
