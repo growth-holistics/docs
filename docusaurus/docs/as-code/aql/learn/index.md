@@ -9,6 +9,10 @@ This is the slow path through AQL. Each page introduces one concept with a small
 
 If you want the firehose version instead, try [AQL in 30 minutes](/as-code/aql/learn-in-30-minutes).
 
+:::tip Try it interactively
+Every page in this arc has a matching hands-on exercise in the [AQL Playground](https://play.amql.org/learn/welcome) — open it in another tab and run the snippets as you read.
+:::
+
 ## The arc
 
 1. **[Tables and rows](/as-code/aql/learn/tables-and-rows)** — what AQL operates on.

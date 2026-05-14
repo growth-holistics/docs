@@ -15,6 +15,10 @@ By default, a metric is calculated at whatever grain the surrounding report is u
 
 AQL has three functions for these. They're all "context modifiers" in the sense of [metric context](/as-code/aql/learn/metric-context).
 
+:::tip Try it interactively
+Practice in the AQL Playground: [Level of Detail](https://play.amql.org/learn/level-of-detail) · [Function: of_all](https://play.amql.org/learn/function-of_all) · [Function: dimensionalize](https://play.amql.org/learn/function-dimensionalize).
+:::
+
 ## of_all() — drop dimensions out of the calculation
 
 `of_all(<model>)` tells a metric to ignore any dimension from that model. Percent of total:

@@ -7,6 +7,10 @@ sidebar_label: "Grouping and Aggregation"
 
 Grouping is how you go from "every row" to "one row per category". It works the same way as SQL's `GROUP BY`, but in AQL it's its own pipe-able step.
 
+:::tip Try it interactively
+Practice in the AQL Playground: [Aggregate Functions](https://play.amql.org/learn/aggregate-functions) · [Dimensions & Measures](https://play.amql.org/learn/dimensions-measures) · [Function: select & group](https://play.amql.org/learn/function-select-group).
+:::
+
 ## group() on its own
 
 [`group()`](/reference/group) takes a table and returns one row per distinct value of the dimension you pass:

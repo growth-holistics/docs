@@ -12,6 +12,10 @@ AQL has two ways to apply a filter. They sound the same, but they target differe
 
 You'll use both. The difference matters once you start defining reusable metrics.
 
+:::tip Try it interactively
+Practice in the AQL Playground: [Filters](https://play.amql.org/learn/filters) · [Function: filter](https://play.amql.org/learn/function-filter) · [where() vs filter() vs explore filters](https://play.amql.org/learn/where-filter-filters).
+:::
+
 ## filter() — narrow down a table
 
 `filter()` is the SQL `WHERE` clause. Give it a table, give it a condition, get back a smaller table.

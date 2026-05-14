@@ -9,6 +9,10 @@ A metric on its own is just an aggregation formula. The actual number depends on
 
 This is why one metric can power many reports — and why it's worth understanding what's in that context and how to bend it.
 
+:::tip Try it interactively
+Practice in the AQL Playground: [Metric vs Explore (1)](https://play.amql.org/learn/metric-vs-explore) · [Metric vs Explore (2)](https://play.amql.org/learn/metric-vs-explore-2).
+:::
+
 ## The same metric, three contexts
 
 Take a basic revenue metric:

@@ -13,6 +13,10 @@ Some questions are aggregations of aggregations:
 
 In SQL you'd use a subquery or CTE. In AQL, you do it inline with `group() + select()` wrapped in another aggregator.
 
+:::tip Try it interactively
+Practice in the AQL Playground: [Nested Aggregations (1)](https://play.amql.org/learn/nested-aggregations) · [Nested Aggregations (2)](https://play.amql.org/learn/nested-aggregations-2) · [Nested Aggregations (3)](https://play.amql.org/learn/nested-aggregations-3).
+:::
+
 ## The pattern
 
 ```aml

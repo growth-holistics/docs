@@ -9,6 +9,10 @@ AQL is a data query language. Like SQL or Excel, it operates on **tables** — c
 
 <VideoPlayer src="https://cdn.holistics.io/docs/as-code/concepts/row/table.mp4" />
 
+:::tip Try it interactively
+Practice in the AQL Playground: [Metric Expressions](https://play.amql.org/learn/metric-expressions).
+:::
+
 ## The current row
 
 Unlike Excel, you can't point at a single cell. The smallest thing AQL works on is a **row**. When AQL processes a table, it walks through the rows one at a time. The row it's currently looking at is called the **current row**.

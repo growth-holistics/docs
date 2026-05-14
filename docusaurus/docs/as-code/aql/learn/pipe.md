@@ -13,6 +13,10 @@ users | avg(users.age)
 avg(users, users.age)
 ```
 
+:::tip Try it interactively
+Practice in the AQL Playground: [Pipe (1)](https://play.amql.org/learn/pipe) · [Pipe (2)](https://play.amql.org/learn/pipe-2).
+:::
+
 ## Why it matters
 
 SQL forces one shape: `SELECT ... FROM ... WHERE ... GROUP BY ...`. AQL doesn't. You break a query into small steps and chain them, so the code reads in the same order you think about it: start with a table, narrow it down, aggregate.

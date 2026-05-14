@@ -7,6 +7,10 @@ sidebar_label: "Time Comparisons"
 
 "Revenue this year vs last year" is one of the most common things a dashboard needs. In SQL it's an annoying self-join. In AQL it's a context modifier: take your existing metric, shift its time context, compare.
 
+:::tip Try it interactively
+Practice in the AQL Playground: [Function: date_trunc](https://play.amql.org/learn/function-date_trunc) · [Date/Time Expressions](https://play.amql.org/learn/datetime-expressions).
+:::
+
 ## relative_period() — shift the metric back in time
 
 `relative_period(<time dim>, interval(-1 year))` says "evaluate this metric one year earlier than the surrounding report".

@@ -7,6 +7,10 @@ sidebar_label: "Defining a Metric"
 
 So far we've been writing aggregations inline. The moment you want to reuse one, you give it a name and stash it somewhere — that's a **metric**.
 
+:::tip Try it interactively
+Practice in the AQL Playground: [Reading & Writing Metrics](https://play.amql.org/learn/reading-writing-metrics).
+:::
+
 ## The simplest possible metric
 
 ```aml

@@ -7,6 +7,10 @@ sidebar_label: "Cross-Model Queries"
 
 In SQL, every query that touches more than one table starts with a `JOIN`. AQL flips that around: relationships are declared once in your dataset, then any query just references the columns it needs.
 
+:::tip Try it interactively
+Practice in the AQL Playground: [Relationships](https://play.amql.org/learn/relationships).
+:::
+
 ## The basic move
 
 You're querying `order_items`. You want each item's product name (which lives on `products`). Just ask:
