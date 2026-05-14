@@ -2475,8 +2475,6 @@ redirects:
     dst: /reference/aql/operator#pipe
 
   # 2026-05-14: AML Reference moved to /reference/aml/ namespace
-  - src: /as-code/aml
-    dst: /reference/aml/
   - src: /as-code/aml/constant
     dst: /reference/aml/constant
   - src: /as-code/aml/dashboard
