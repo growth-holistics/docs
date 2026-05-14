@@ -69,4 +69,4 @@ For the full signature and edge cases, see the [pipe reference](/reference/pipe)
 
 ## Next
 
-→ [Filtering](/as-code/aql/learn/filtering) — `where()` vs `filter()`, and when each one applies.
+→ [Filtering](/as-code/aql/learn/filtering): `where()` vs `filter()`, and when each one applies.

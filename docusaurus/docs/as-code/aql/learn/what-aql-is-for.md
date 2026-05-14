@@ -49,12 +49,12 @@ Same definition. Three different numbers, three different shapes. That's the par
 
 To write metrics like `total_revenue`, you need to know the primitives that go inside the definition:
 
-- **[The pipe operator](/as-code/aql/learn/pipe)** — how steps chain together.
-- **[Filtering](/as-code/aql/learn/filtering)** — narrowing rows before or inside an aggregation.
-- **[Grouping and aggregation](/as-code/aql/learn/grouping)** — turning many rows into a single number.
+- **[The pipe operator](/as-code/aql/learn/pipe)**: how steps chain together.
+- **[Filtering](/as-code/aql/learn/filtering)**: narrowing rows before or inside an aggregation.
+- **[Grouping and aggregation](/as-code/aql/learn/grouping)**: turning many rows into a single number.
 
 Once those click, the [Metrics](/as-code/aql/#learning-roadmap) group covers how metrics interact with related models, how to name and reuse them, and how the surrounding report context shapes what they return.
 
 ## Next
 
-→ [The pipe operator](/as-code/aql/learn/pipe) — the single biggest reason AQL reads differently from SQL.
+→ [The pipe operator](/as-code/aql/learn/pipe): the single biggest reason AQL reads differently from SQL.

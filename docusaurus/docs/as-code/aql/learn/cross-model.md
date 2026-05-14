@@ -52,7 +52,7 @@ Here AQL walks `order_items → products → merchants`. One item belongs to one
 You can reference the "one" side of a relationship freely. The "many" side is different — there isn't a single row to point at. From an `orders` row, `order_items` is a *collection*, not a value:
 
 ```aml
-// This doesn't work — order_items.value is many rows
+// This doesn't work: order_items.value is many rows
 orders | select(orders.id, orders.discount * order_items.value)
 ```
 
@@ -75,4 +75,4 @@ sum(order_items.revenue)
 
 ## Next
 
-→ [Defining a metric](/as-code/aql/learn/defining-a-metric) — name an aggregation so you can reuse it instead of writing it out every time.
+→ [Defining a metric](/as-code/aql/learn/defining-a-metric): name an aggregation so you can reuse it instead of writing it out every time.

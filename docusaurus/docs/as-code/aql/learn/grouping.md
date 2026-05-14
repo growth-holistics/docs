@@ -66,4 +66,4 @@ Same rule as SQL's "column must appear in GROUP BY or be aggregated".
 
 ## Next
 
-→ [Cross-model queries](/as-code/aql/learn/cross-model) — how AQL reaches into related models without you writing joins.
+→ [Cross-model queries](/as-code/aql/learn/cross-model): how AQL reaches into related models without you writing joins.
