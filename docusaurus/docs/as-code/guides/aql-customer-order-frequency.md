@@ -2,9 +2,10 @@
 title: "Customer Order Frequency"
 ---
 ## Introduction
-Understanding customer order frequency is essential for businesses seeking to optimize their sales and marketing strategies. By analyzing how often customers make purchases, businesses can uncover valuable insights into customer behavior, loyalty, and revenue potential. 
 
-In this guide, we will walk you through how to produce effectively reusable metrics and visualizations in Holistics to showcase *Order Frequency* metrics
+This guide builds a **cumulative order-frequency distribution**: a chart that answers "what percent of our orders contain ≤ N items?" The X-axis is quantity-per-order, the Y-axis is order count, and a secondary line plots the running percentage.
+
+Along the way, it walks through four reusable AQL building blocks — `dimensionalize`, percent-of-total, nested aggregation, and `running_total` — chained on top of each other.
 
 <div style={{textAlign: 'center'}}>
   <img src="https://cdn.holistics.io/guides/aql-cus-ord-frequency/cus-ord-frequency-7.png" width="1501" height="1177" />
@@ -77,7 +78,7 @@ Dataset e_commerce {
 1. **Dimensionalize the metric**:  We already have a `quantity` dimension in `order_items`,  and we’ll extract the same dimension for `orders` without making any changes upstream. This dimension will serve as the X-axis later on.
 2. **Create `Count Orders` metric**: This metric will be used for the Y-Axis bar  
 3. **Create percent of total metric**: This metric will be used to calculate cumulative percent.  
-4. **Create nested aggregation and cumulative metric** : Once we have `Percent of Total` metric, we can use the `running_total` function to compute `Cumulative %` by running it on `Quanity per Order` dimension. This metric will be used for the second Y-Axis line
+4. **Create nested aggregation and cumulative metric** : Once we have `Percent of Total` metric, we can use the `running_total` function to compute `Cumulative %` by running it on `Quantity per Order` dimension. This metric will be used for the second Y-Axis line
 
 <div style={{textAlign: 'center'}}>
   <img src="https://cdn.holistics.io/guides/aql-cus-ord-frequency/cus-ord-frequency-1.png" width="2479" height="2908" />
