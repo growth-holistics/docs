@@ -29,7 +29,7 @@ config:
   release: 2023-05-01 # String or date?
 ```
 
-What actually gets parsed for `versions`? `["test", 10.5, 100000]` . The version number becomes a floating-point number, and the product code is interpreted as scientific notation — completely corrupting your intended data structure (all should be strings).
+What actually gets parsed for `versions`? `["test", 10.5, 100000]` . The version number becomes a floating-point number, and the product code is interpreted as scientific notation -- completely corrupting your intended data structure (all should be strings).
 
 Also, **the same YAML document parses differently** depending on which parser and version you use. Try parsing this identical YAML in Python vs Node.js. Python returns `True` (boolean) for the field `enabled`, whereas NodeJS returns `'yes'` (string).
 
@@ -105,13 +105,13 @@ dashboard:
       **# Oops! chart_type is missing, but YAML doesn't care**
 ```
 
-Without schema validation, YAML **silently accepts missing required properties**. These issues only surface at runtime—typically after production deployment—and often manifest as silent corruptions where charts display convincing but entirely wrong data.
+Without schema validation, YAML **silently accepts missing required properties**. These issues only surface at runtime -- typically after production deployment -- and often manifest as silent corruptions where charts display convincing but entirely wrong data.
 
 ### No autocomplete and inline documentations
 
 Furthermore, YAML's schemaless nature creates a development experience that lacks two critical productivity features: **autocomplete and inline documentation**.
 
-Without code suggestions or inline docs, analysts must memorize property names, valid values, and structure details—or constantly refer to external documentation.
+Without code suggestions or inline docs, analysts must memorize property names, valid values, and structure details -- or constantly refer to external documentation.
 
 ```yaml
 metrics:
@@ -192,7 +192,7 @@ metrics:
     sql: "SELECT COUNT(DISTINCT user_id) FROM events WHERE event_date >= CURRENT_DATE - 30"
 ```
 
-This approach is not only tedious but dangerously error-prone. When business logic changes (like how you define an "active" user), you must find and update every copy of the logic. Also, you *can’t build derived metrics* like “daily active users in Europe” that reference and extend existing metric — instead, you’re forced to recreate the entire calculation from scratch.
+This approach is not only tedious but dangerously error-prone. When business logic changes (like how you define an "active" user), you must find and update every copy of the logic. Also, you *can’t build derived metrics* like “daily active users in Europe” that reference and extend existing metric -- instead, you’re forced to recreate the entire calculation from scratch.
 
 ### The templating trap: YAML + Jinja
 
@@ -223,7 +223,7 @@ The fact that teams resort to this approach highlights how desperately they need
 
 ## AMQL is fully programmable and reusable
 
-AMQL takes a fundamentally different approach by being a **true programming language designed specifically for analytics**. This means you can express both structure and computation in a single, coherent language with proper abstractions, control flow, and composition—eliminating the need for these dangerous workarounds.
+AMQL takes a fundamentally different approach by being a **true programming language designed specifically for analytics**. This means you can express both structure and computation in a single, coherent language with proper abstractions, control flow, and composition -- eliminating the need for these dangerous workarounds.
 
 AMQL supports features like:
 

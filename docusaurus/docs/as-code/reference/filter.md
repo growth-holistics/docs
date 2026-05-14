@@ -63,7 +63,7 @@ Any expression that can be used in [select](/reference/aql/select) column, can b
 
 ## See also
 
-- [`where()`](/reference/aql/where) — applies on metrics, not tables
+- [`where()`](/reference/aql/where): applies on metrics, not tables
 - [`select()`](/reference/aql/select)
 - [`group()`](/reference/aql/group)
 - [where vs filter](/reference/aql/where-vs-filter)

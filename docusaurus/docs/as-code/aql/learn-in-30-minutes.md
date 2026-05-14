@@ -35,8 +35,8 @@ users | avg(users.age)   // average age of all users
 
 Two filters:
 
-- **`filter()`** narrows a table — like SQL `WHERE`.
-- **`where()`** narrows a metric — the filter rides with the aggregation.
+- **`filter()`** narrows a table -- like SQL `WHERE`.
+- **`where()`** narrows a metric -- the filter rides with the aggregation.
 
 ```aml
 // Drop rows before aggregating

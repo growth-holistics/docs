@@ -28,7 +28,7 @@ primary_key         | Marks this dimension as the primary key of the model. This
 You can define dimensions using either `@sql` or `@aql` syntax. As a rule of thumb:
 
 - Use **`@sql`** when referencing underlying table columns directly.
-- Use **`@aql`** for calculations or transformations based on existing dimensions in the model — it provides better syntax suggestions, typechecking, and validation.
+- Use **`@aql`** for calculations or transformations based on existing dimensions in the model -- it provides better syntax suggestions, typechecking, and validation.
 
 #### SQL definition
 
@@ -40,7 +40,7 @@ You can define dimensions using either `@sql` or `@aql` syntax. As a rule of thu
 #### AQL definition
 
 - `@aql` definitions can reference existing dimensions in the current model using the `model.dimension_name` syntax.
-- Unlike `@sql`, AQL definitions **cannot** reference underlying table columns directly — only dimensions that are already defined in the model.
+- Unlike `@sql`, AQL definitions **cannot** reference underlying table columns directly -- only dimensions that are already defined in the model.
 
 
 ### Example of dimension syntax
@@ -123,7 +123,7 @@ AQL provides built-in aggregation functions such as `count()`, `sum()`, `avg()`,
     }
     ```
 
-Both produce the same result — use whichever feels more natural.
+Both produce the same result -- use whichever feels more natural.
 
 **Referencing other measures:** You can create derived measures by referencing other measures in the same model:
 

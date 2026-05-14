@@ -129,7 +129,7 @@ The definition of "revenue" is now scattered across three queries. If the formul
 
 ## AQL metrics are first-class, composable objects
 
-In AQL, metrics are named objects that can be referenced, filtered, and composed — just like functions in a programming language.
+In AQL, metrics are named objects that can be referenced, filtered, and composed -- just like functions in a programming language.
 
 ```aml
 // Single source of truth

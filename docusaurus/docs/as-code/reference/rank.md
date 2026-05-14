@@ -85,7 +85,7 @@ import { example4 } from './rank.js'
 
 ## See also
 
-- [`dense_rank()`](/reference/aql/dense_rank) — same value gets same rank, no gaps
+- [`dense_rank()`](/reference/aql/dense_rank): same value gets same rank, no gaps
 - [`percent_rank()`](/reference/aql/percent_rank)
 - [`ntile()`](/reference/aql/ntile)
 - [Window Functions](/reference/aql/window-function)

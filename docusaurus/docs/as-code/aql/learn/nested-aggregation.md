@@ -7,9 +7,9 @@ sidebar_label: "Nested Aggregation"
 
 Some questions are aggregations of aggregations:
 
-- "Average **monthly** new customers" — first count per month, then average those counts.
-- "Best month for revenue" — first sum per month, then take the max.
-- "Median customer's lifetime value" — first sum per customer, then take the median.
+- "Average **monthly** new customers" -- first count per month, then average those counts.
+- "Best month for revenue" -- first sum per month, then take the max.
+- "Median customer's lifetime value" -- first sum per customer, then take the median.
 
 In SQL you'd use a subquery or CTE. In AQL, you do it inline with `group() + select()` wrapped in another aggregator.
 
@@ -73,7 +73,7 @@ A rough rule: if the outer step needs to *see all the inner results as separate 
 
 ## More examples
 
-- Cookbook: [Max user AOV by country](/as-code/guides/aql-nested-aggregation) — a cross-model nesting walkthrough (order items → user grain → country max).
+- Cookbook: [Max user AOV by country](/as-code/guides/aql-nested-aggregation): a cross-model nesting walkthrough (order items → user grain → country max).
 
 ## Next
 

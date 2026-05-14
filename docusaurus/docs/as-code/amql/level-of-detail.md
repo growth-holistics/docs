@@ -125,7 +125,7 @@ case(
 
 ## See also
 
-- [`of_all()`](/reference/aql/of_all) — function reference
-- [`dimensionalize()`](/reference/aql/dimensionalize) — function reference
+- [`of_all()`](/reference/aql/of_all): function reference
+- [`dimensionalize()`](/reference/aql/dimensionalize): function reference
 - [Nested aggregation guide](/as-code/guides/aql-nested-aggregation)
 - [Percent of total guide](/as-code/guides/aql-percent-of-total)

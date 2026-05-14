@@ -59,7 +59,7 @@ dimension is_vip_customer {
 }
 ```
 
-Now `users.is_vip_customer` works like any other dimension — filter on it, group by it.
+Now `users.is_vip_customer` works like any other dimension -- filter on it, group by it.
 
 ## Choosing between them
 
@@ -71,7 +71,7 @@ Pick by how Calculation LoD relates to Visualization LoD:
 | **Higher** (aggregate of an aggregate) | [Nested aggregation](/as-code/aql/learn/nested-aggregation) with `group()` + `select()` |
 | **Fixed** (a reusable dimension at a set grain) | `dimensionalize()` |
 | **Single grain regardless of report** | `exclude()` |
-| **Switches by which dimension is active in a pivot** | [`is_at_level()`](/reference/aql/miscellaneous-functions#is_at_level) — see [Cookbook use case 4](/as-code/amql/level-of-detail#use-case-4-per-level-percentages--is_at_level) |
+| **Switches by which dimension is active in a pivot** | [`is_at_level()`](/reference/aql/miscellaneous-functions#is_at_level): see [Cookbook use case 4](/as-code/amql/level-of-detail#use-case-4-per-level-percentages--is_at_level) |
 
 For worked end-to-end examples, see [Level of Detail Patterns](/as-code/amql/level-of-detail) in the cookbook.
 

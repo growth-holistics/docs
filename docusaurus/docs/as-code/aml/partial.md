@@ -10,7 +10,7 @@ Partial allows you to **extract the shared logic into a new object**, making it 
 
 ```aml {title='Example: Model partial to reuse timestamp dimensions'}
 // highlight-start
-// partial_timestamps.aml — Reusable timestamp dimensions
+// partial_timestamps.aml -- Reusable timestamp dimensions
 PartialModel partial_timestamps {
   dimension created_at {
     type: 'datetime'
@@ -23,7 +23,7 @@ PartialModel partial_timestamps {
 }
 // highlight-end
 
-// users_base.model.aml — Base model
+// users_base.model.aml -- Base model
 Model users_base {
   type: 'table'
   table_name: 'public.users'
@@ -34,7 +34,7 @@ Model users_base {
   dimension email { ... }
 }
 
-// users.model.aml — Final model composing base + timestamps
+// users.model.aml -- Final model composing base + timestamps
 // highlight-next-line
 Model users = users_base.extend(partial_timestamps)
 ```

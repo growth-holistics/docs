@@ -12,7 +12,7 @@ You can write AQL in three places: on a model, on a dataset, or ad-hoc inside a 
 | **Simple aggregation / single-model metric** | Total orders | [Model — `measure`](#on-a-model) | Calculation lives where the data does; reusable wherever the model is reused |
 | **Single-model dimension transform** | Age group from `users.age` | [Model — `dimension`](#on-a-model) | Travels with the model |
 | **Cross-model metric** | Revenue per user | [Dataset — `metric`](#on-a-dataset) | Needs the dataset's relationships to join |
-| **Cross-model dimension** | Customer segment based on purchases | [Dataset — `dimension`](#on-a-dataset) | Same reason — needs the join graph |
+| **Cross-model dimension** | Customer segment based on purchases | [Dataset — `dimension`](#on-a-dataset) | Same reason -- needs the join graph |
 | **One-off analysis** | Q4 sales spike investigation | [Ad-hoc in exploration](#ad-hoc-in-an-exploration) | Not worth persisting |
 
 ## How the three placements compare
@@ -27,7 +27,7 @@ You can write AQL in three places: on a model, on a dataset, or ad-hoc inside a 
 
 ## On a model
 
-When the calculation only touches one model, put it on the model — as a `measure` (aggregation) or `dimension` (per-row transform). It then travels with the model wherever it's reused.
+When the calculation only touches one model, put it on the model -- as a `measure` (aggregation) or `dimension` (per-row transform). It then travels with the model wherever it's reused.
 
 ```aml
 Model orders {
@@ -103,6 +103,6 @@ If you don't see the option to define AQL expressions and your account signed up
 
 ## See also
 
-- [Defining a Metric](/as-code/aql/learn/defining-a-metric) — conceptual intro
-- [`metric` and `dimension` field reference](/as-code/aml/field) — full parameter list
-- [AQL Best Practices](/as-code/aql/best-practices) — guidance on metric and model design
+- [Defining a Metric](/as-code/aql/learn/defining-a-metric): conceptual intro
+- [`metric` and `dimension` field reference](/as-code/aml/field): full parameter list
+- [AQL Best Practices](/as-code/aql/best-practices): guidance on metric and model design

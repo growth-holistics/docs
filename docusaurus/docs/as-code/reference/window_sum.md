@@ -108,5 +108,5 @@ This approach is particularly useful when:
 
 - [`window_avg()`](/reference/aql/window_avg)
 - [`window_count()`](/reference/aql/window_count)
-- [Aggregator Functions](/reference/aql/aggregator-functions) — non-windowed equivalents
+- [Aggregator Functions](/reference/aql/aggregator-functions): non-windowed equivalents
 - [Window Functions](/reference/aql/window-function)

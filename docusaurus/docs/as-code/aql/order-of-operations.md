@@ -223,7 +223,7 @@ PreAggregates compute a materialized version of metrics ahead of time. They sit 
 
 ## See also
 
-- [Level of Detail](/as-code/aql/learn/level-of-detail) — `of_all`, `dimensionalize`, `exclude`
-- [Metric Context](/as-code/aql/learn/metric-context) — how filters and grouping flow into metrics
-- [AQL Validation Rules](/as-code/aql/validation-rules) — hard constraints
-- [AQL Best Practices](/as-code/aql/best-practices) — advisory guidance
+- [Level of Detail](/as-code/aql/learn/level-of-detail): `of_all`, `dimensionalize`, `exclude`
+- [Metric Context](/as-code/aql/learn/metric-context): how filters and grouping flow into metrics
+- [AQL Validation Rules](/as-code/aql/validation-rules): hard constraints
+- [AQL Best Practices](/as-code/aql/best-practices): advisory guidance

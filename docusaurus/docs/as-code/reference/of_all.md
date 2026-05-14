@@ -113,7 +113,7 @@ With that, we can see that, while United States only contributes to 11% of all s
 
 ## See also
 
-- [`keep()`](/reference/aql/keep) — opposite operation: restrict to specified grains
-- [`dimensionalize()`](/reference/aql/dimensionalize) — pin a metric to a specific grain
+- [`keep()`](/reference/aql/keep): opposite operation: restrict to specified grains
+- [`dimensionalize()`](/reference/aql/dimensionalize): pin a metric to a specific grain
 - [Level of Detail](/as-code/aql/learn/level-of-detail)
 - [Order of Operations](/as-code/aql/order-of-operations)

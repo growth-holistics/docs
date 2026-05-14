@@ -267,7 +267,7 @@ dimension dimensionalized_metric {
 
 ## See also
 
-- [`filter()`](/reference/aql/filter) — table-level analog
+- [`filter()`](/reference/aql/filter): table-level analog
 - [where vs filter](/reference/aql/where-vs-filter)
 - [AQL Condition](/reference/aql/aql-condition)
 - [Order of Operations](/as-code/aql/order-of-operations)

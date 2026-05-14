@@ -1,6 +1,6 @@
 ---
 title: 'Metrics by Example'
-description: 'Find the AQL pattern that fits your question — by intent, by metric shape, or by copy-paste snippet. Built on a shared e-commerce schema.'
+description: 'Find the AQL pattern that fits your question -- by intent, by metric shape, or by copy-paste snippet. Built on a shared e-commerce schema.'
 slug: /as-code/amql/metrics-by-example
 ---
 
@@ -178,4 +178,4 @@ See [Semi-Additive Calculation](/as-code/guides/aql-semi-additive-calculation).
 
 ---
 
-In Holistics, data exploration is typically done through the UI, which generates AQL queries in the [`explore { }`](/reference/aql/explore-expression) format. The examples here show AML metric definitions — in practice, you define metrics once in AML and the UI generates the explore syntax for you.
+In Holistics, data exploration is typically done through the UI, which generates AQL queries in the [`explore { }`](/reference/aql/explore-expression) format. The examples here show AML metric definitions -- in practice, you define metrics once in AML and the UI generates the explore syntax for you.

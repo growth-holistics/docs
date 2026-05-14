@@ -104,7 +104,7 @@ Plot revenue and the moving average together -- the smoothed line makes the tren
 
 ## See also
 
-- [`trailing_period`](/reference/aql/trailing_period) — function reference
-- [`window_avg`](/reference/aql/window_avg) — function reference
-- [Cumulative Metrics](/as-code/guides/aql-cumulative-metrics) — running totals and accumulation
-- [Period Comparison](/as-code/guides/aql-period-comparison) — YoY, QoQ, and CAGR
+- [`trailing_period`](/reference/aql/trailing_period): function reference
+- [`window_avg`](/reference/aql/window_avg): function reference
+- [Cumulative Metrics](/as-code/guides/aql-cumulative-metrics): running totals and accumulation
+- [Period Comparison](/as-code/guides/aql-period-comparison): YoY, QoQ, and CAGR

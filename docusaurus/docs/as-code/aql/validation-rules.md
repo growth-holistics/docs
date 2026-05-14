@@ -3,13 +3,13 @@ title: "AQL Validation Rules"
 description: "Hard constraints that AQL expressions must follow. Violating these either fails validation or produces deterministically wrong results."
 ---
 
-This page lists the constraints AQL enforces — rules that fail validation or produce wrong results when broken. For advisory guidance on writing maintainable AQL, see [AQL Best Practices](/as-code/aql/best-practices). For the mental model of when filters and metrics fire, see [Order of Operations](/as-code/aql/order-of-operations).
+This page lists the constraints AQL enforces -- rules that fail validation or produce wrong results when broken. For advisory guidance on writing maintainable AQL, see [AQL Best Practices](/as-code/aql/best-practices). For the mental model of when filters and metrics fire, see [Order of Operations](/as-code/aql/order-of-operations).
 
 ## Model rules
 
 **Dimension types must match the underlying column type**
 
-Mismatched types cause runtime errors and incorrect results. Holistics does not auto-cast — consistent casting between incompatible types (text to datetime, for example) isn't always possible, and silent casts hide performance and correctness problems.
+Mismatched types cause runtime errors and incorrect results. Holistics does not auto-cast -- consistent casting between incompatible types (text to datetime, for example) isn't always possible, and silent casts hide performance and correctness problems.
 
 ```aml
 // ✅ Good
@@ -217,7 +217,7 @@ metric percent_of_total {
 
 ## See also
 
-- [AQL Best Practices](/as-code/aql/best-practices) — advisory guidance and pitfalls
-- [Order of Operations](/as-code/aql/order-of-operations) — how AQL evaluates filters, metrics, and LoD
-- [Error Reference](/reference/error-reference) — full list of validation error codes
-- [Common Relationship Problems](/as-code/reference/common-relationships-problems) — debugging ambiguous paths and fan-out
+- [AQL Best Practices](/as-code/aql/best-practices): advisory guidance and pitfalls
+- [Order of Operations](/as-code/aql/order-of-operations): how AQL evaluates filters, metrics, and LoD
+- [Error Reference](/reference/error-reference): full list of validation error codes
+- [Common Relationship Problems](/as-code/reference/common-relationships-problems): debugging ambiguous paths and fan-out

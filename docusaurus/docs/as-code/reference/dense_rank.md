@@ -83,7 +83,7 @@ import { example4 } from './dense_rank.js'
 
 ## See also
 
-- [`rank()`](/reference/aql/rank) — same value gets same rank, but next rank skips ahead
+- [`rank()`](/reference/aql/rank): same value gets same rank, but next rank skips ahead
 - [`percent_rank()`](/reference/aql/percent_rank)
 - [`ntile()`](/reference/aql/ntile)
 - [Window Functions](/reference/aql/window-function)

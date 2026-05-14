@@ -197,6 +197,6 @@ AQL returns null (not 0) when a filter matches nothing. Plan for that with `coal
 
 ## See also
 
-- [AQL Validation Rules](/as-code/aql/validation-rules) — hard constraints
-- [Order of Operations](/as-code/aql/order-of-operations) — when filters and metrics evaluate
-- [Cookbook](/as-code/amql/metrics-by-example) — worked examples of the patterns above
+- [AQL Validation Rules](/as-code/aql/validation-rules): hard constraints
+- [Order of Operations](/as-code/aql/order-of-operations): when filters and metrics evaluate
+- [Cookbook](/as-code/amql/metrics-by-example): worked examples of the patterns above

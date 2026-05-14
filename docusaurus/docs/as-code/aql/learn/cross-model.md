@@ -26,7 +26,7 @@ No join. AQL sees that `order_items` is related to `products`, generates the rig
 
 ## Why this works
 
-A dataset isn't just a list of tables — it's tables plus the **relationships** between them. Each model represents a business entity; each relationship records how those entities connect:
+A dataset isn't just a list of tables -- it's tables plus the **relationships** between them. Each model represents a business entity; each relationship records how those entities connect:
 
 - An `order_items` row belongs to one `orders` row.
 - An `orders` row belongs to one `customers` row.
@@ -43,13 +43,13 @@ order_items
 | select(order_items.id, merchants.name)
 ```
 
-Here AQL walks `order_items → products → merchants`. One item belongs to one product, which belongs to one merchant — so the chain is unambiguous.
+Here AQL walks `order_items → products → merchants`. One item belongs to one product, which belongs to one merchant -- so the chain is unambiguous.
 
 <VideoPlayer src="https://cdn.holistics.io/docs/as-code/concepts/cross-model/multi-hop-relationship.mp4" />
 
 ## The one rule: many-to-one only
 
-You can reference the "one" side of a relationship freely. The "many" side is different — there isn't a single row to point at. From an `orders` row, `order_items` is a *collection*, not a value:
+You can reference the "one" side of a relationship freely. The "many" side is different -- there isn't a single row to point at. From an `orders` row, `order_items` is a *collection*, not a value:
 
 ```aml
 // This doesn't work: order_items.value is many rows

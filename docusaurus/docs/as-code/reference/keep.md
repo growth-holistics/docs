@@ -243,7 +243,7 @@ Even when we add another dimension like Order Status, the Customer AOV metric wi
 
 ## See also
 
-- [`of_all()`](/reference/aql/of_all) — opposite operation: exclude specified grains
+- [`of_all()`](/reference/aql/of_all): opposite operation: exclude specified grains
 - [`dimensionalize()`](/reference/aql/dimensionalize)
 - [Level of Detail](/as-code/aql/learn/level-of-detail)
 - [Order of Operations](/as-code/aql/order-of-operations)

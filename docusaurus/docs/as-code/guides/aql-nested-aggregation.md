@@ -88,5 +88,5 @@ Because nested aggregation respects surrounding context, AQL evaluates the inner
 
 ## See also
 
-- [Learn AQL → Nested Aggregation](/as-code/aql/learn/nested-aggregation) — the concept and the simpler "average monthly signups" example
-- [Learn AQL → Cross-Model Queries](/as-code/aql/learn/cross-model) — how AQL resolves the order_items → users → cities chain
+- [Learn AQL → Nested Aggregation](/as-code/aql/learn/nested-aggregation): the concept and the simpler "average monthly signups" example
+- [Learn AQL → Cross-Model Queries](/as-code/aql/learn/cross-model): how AQL resolves the order_items → users → cities chain
