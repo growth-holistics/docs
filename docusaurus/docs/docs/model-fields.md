@@ -112,7 +112,7 @@ To add a Measure in your Data Model:
 2. Input field name and definition (SQL or AQL formula).
 3. Click **Create**, and a new measure will be created
 
-You can define a measure using either SQL or [AQL](/as-code/aql), but we recommend using AQL for most cases as it provides better syntax suggestions, typechecking, and validation. For more details, refer to [how to define metrics in AQL](/docs/what-is-a-metric#how-are-metrics-defined-in-aql).
+You can define a measure using either SQL or [AQL](/as-code/aql), but we recommend using AQL for most cases as it provides better syntax suggestions, typechecking, and validation. For more details, refer to [how to define metrics in AQL](/as-code/aql/learn/defining-a-metric).
 
 ```aml title="model_name.model.aml"
 Model model_name {

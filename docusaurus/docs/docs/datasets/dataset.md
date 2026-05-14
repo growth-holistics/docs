@@ -49,7 +49,7 @@ In general, a dataset has the following components:
 - **Dataset metadata:** dataset labels, descriptions, owners, and the data source that the dataset will query from.
 - [**Data models**](/docs/data-model) included in the dataset.
 - [**Relationships**](/as-code/aml/relationship) between the included models.
-- [**Metrics**](/docs/what-is-a-metric) for complex aggregations.
+- [**Metrics**](/as-code/aql/learn/what-aql-is-for) for complex aggregations.
 - [**Dimension**](/docs/dimensions-in-datasets) for complex cross-model reporting use cases.
 - [**Dataset Views**](/docs/datasets/custom-views) for customizing the look of the dataset.
 

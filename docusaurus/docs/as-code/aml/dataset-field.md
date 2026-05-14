@@ -6,7 +6,7 @@ description: Introducing concepts about Dimensions and Metrics in a Dataset.
 :::tip Knowledge Checkpoint
 This documentation assumes you are familiar with the following concepts:
 - [Dimension in Dataset](/docs/dimensions-in-datasets)
-- [Metrics introduction](/docs/what-is-a-metric)
+- [Metrics introduction](/as-code/aql/learn/what-aql-is-for)
 - [Cross-model Reference](/as-code/aql/learn/cross-model)
 :::
 
@@ -109,4 +109,4 @@ Similarly, even though it is possible to define a certain aggregation in both th
 - If the aggregation transforms **fields within the same model**, it should be a **Model Measure**.
 - If the aggregation transforms **fields across multiple models**, it should be a **Dataset Metric**
 
-As mentioned earlier, although Dataset Metric is analogous to Model Measure, it is actually much more powerful. For a more extensive discussion of metrics, see [**What is a metric?**](/docs/what-is-a-metric) and [**Create metrics in datasets**](/docs/metrics-in-datasets).
+As mentioned earlier, although Dataset Metric is analogous to Model Measure, it is actually much more powerful. For a more extensive discussion of metrics, see [**What is a metric?**](/as-code/aql/learn/what-aql-is-for) and [**Create metrics in datasets**](/docs/metrics-in-datasets).
