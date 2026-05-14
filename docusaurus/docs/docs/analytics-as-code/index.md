@@ -59,26 +59,26 @@ See [Why Holistics AI is reliable](/docs/ai/architecture) for the mechanism in d
 ## Where to go from here
 
 ### The basics
-- [Version Control with Git](/docs/git-version-control/) — branches, history, rollback
-- [Quickstart](/docs/quickstart) — end-to-end: connect, model, develop, publish
-- [Code Deployment (Dev/Prod)](/docs/development/dev-prod-mode) — how dev and prod separation works
+- [Version Control with Git](/docs/git-version-control/): branches, history, rollback
+- [Quickstart](/docs/quickstart): end-to-end: connect, model, develop, publish
+- [Code Deployment (Dev/Prod)](/docs/development/dev-prod-mode): how dev and prod separation works
 
 ### Code review
-- [Pull Request Workflow](/docs/continuous-integration/pr-workflow-auto-deploy) — the PR loop in Holistics
-- [GitHub PR Workflow](/docs/continuous-integration/github-pr-workflow) — connect with GitHub
-- [GitLab MR Workflow](/docs/continuous-integration/gitlab-mr-workflow) — connect with GitLab
-- [Code Search](/docs/development/code-search) — search across your analytics code base
+- [Pull Request Workflow](/docs/continuous-integration/pr-workflow-auto-deploy): the PR loop in Holistics
+- [GitHub PR Workflow](/docs/continuous-integration/github-pr-workflow): connect with GitHub
+- [GitLab MR Workflow](/docs/continuous-integration/gitlab-mr-workflow): connect with GitLab
+- [Code Search](/docs/development/code-search): search across your analytics code base
 
 ### CI/CD
-- [CI/CD Overview](/docs/continuous-integration/) — automated validation and deployment
-- [Validation API](/docs/continuous-integration/validation-api) — validate AML changes in your CI pipeline
-- [Auto-publish](/docs/continuous-integration/auto-publish) — automatic deployment after merge
+- [CI/CD Overview](/docs/continuous-integration/): automated validation and deployment
+- [Validation API](/docs/continuous-integration/validation-api): validate AML changes in your CI pipeline
+- [Auto-publish](/docs/continuous-integration/auto-publish): automatic deployment after merge
 
 ### Multi-environment
-- [Dynamic Data Sources](/docs/development/dynamic-data-source) — different warehouses per environment
-- [Dynamic Schemas](/docs/development/dynamic-schema) — different schemas per environment
-- [Dynamic Environments](/docs/continuous-integration/dynamic-dev-prod-environment) — full env promotion patterns
+- [Dynamic Data Sources](/docs/development/dynamic-data-source): different warehouses per environment
+- [Dynamic Schemas](/docs/development/dynamic-schema): different schemas per environment
+- [Dynamic Environments](/docs/continuous-integration/dynamic-dev-prod-environment): full env promotion patterns
 
 ### Integrations
-- [dbt Integration](/docs/dbt-integration/) — work alongside dbt for transformation
-- [Local Development](/docs/development/local-development-workflow) — work in your editor with the Holistics CLI
+- [dbt Integration](/docs/dbt-integration/): work alongside dbt for transformation
+- [Local Development](/docs/development/local-development-workflow): work in your editor with the Holistics CLI

@@ -33,9 +33,9 @@ Drill down is a filtered breakdown applied to a specific data point. **Right-cli
 ### Break down context and configuration
 
 As your needs grow, you can:
-- [Customize the dimension list](#customize-the-dimension-list) — Organize dimensions into logical groups and control which ones appear
-- [Disable the feature](#disable-the-feature) — Turn off drill down and break down for specific datasets or visualizations
-- [Help AI understand your data](#bonus-help-ai-understand-your-data) — Your breakdown configuration also improves AI suggestions
+- [Customize the dimension list](#customize-the-dimension-list): Organize dimensions into logical groups and control which ones appear
+- [Disable the feature](#disable-the-feature): Turn off drill down and break down for specific datasets or visualizations
+- [Help AI understand your data](#bonus-help-ai-understand-your-data): Your breakdown configuration also improves AI suggestions
 
 ## Customize the dimension list
 

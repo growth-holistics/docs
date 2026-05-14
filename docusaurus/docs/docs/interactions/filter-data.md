@@ -1,13 +1,13 @@
 ---
 title: "Filter Data"
-description: "Focus on what matters by narrowing your dashboard results with filters — across all visualization blocks or specific visualizations"
+description: "Focus on what matters by narrowing your dashboard results with filters -- across all visualization blocks or specific visualizations"
 sidebar_label: "Filter Data"
 slug: /docs/filter-data
 ---
 
 # Filter Data
 
-Holistics supports filtering, allowing you to narrow down results by time, customer segment, product category, or any other dimension. This helps you focus on exactly what matters — without rebuilding your dashboards.
+Holistics supports filtering, allowing you to narrow down results by time, customer segment, product category, or any other dimension. This helps you focus on exactly what matters. without rebuilding your dashboards.
 
 With Holistics filters, you can:
 - Filter a single visualization without affecting others
@@ -90,7 +90,7 @@ What you can do with the **controls & filters panel**:
 
 ## Share dashboard with filters
 
-When you apply dashboard filters, the URL automatically updates to include your filter state (e.g., `dashboard/sales-overview?_fstate=qKs9pdVM`). Share this URL with others to give them the exact same filtered view — perfect for highlighting specific insights or focusing discussions on relevant data.
+When you apply dashboard filters, the URL automatically updates to include your filter state (e.g., `dashboard/sales-overview?_fstate=qKs9pdVM`). Share this URL with others to give them the exact same filtered view -- perfect for highlighting specific insights or focusing discussions on relevant data.
 <img alt="" title="" src="https://media.holistics.io/e870ed41-Share-dashboard-with-filter.png" width="1089" height="625" />
 
 ## Advanced Filtering Options
