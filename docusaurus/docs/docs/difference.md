@@ -16,7 +16,7 @@ Both failures share one root cause.
 
 ## The semantic ceiling
 
-Most BI tools have a **semantic layer** — the place where metrics, dimensions, and relationships get defined so that everyone queries the same logic. The problem is that most semantic layers can only express **first-order queries**: pick a metric, slice it by a dimension, filter it, group it.
+Most BI tools have a **semantic layer**: the place where metrics, dimensions, and relationships get defined so that everyone queries the same logic. The problem is that most semantic layers can only express **first-order queries**: pick a metric, slice it by a dimension, filter it, group it.
 
 The moment a real analytical question shows up, the semantic layer can't carry it. Period-over-period comparisons, cohort retention, ratios across grains, nested aggregations: the logic leaks out into derived tables, spreadsheets, dashboard formulas, one-off SQL. We call this the **semantic ceiling**, and the leakage is **semantic leakage**.
 
@@ -96,5 +96,5 @@ Every BI tool advertises these outcomes. The foundations above are why ours hold
 - **[Holistics AI](/docs/ai)**: how the AI is structurally different, and what it's good at
 - **[AQL Overview](/as-code/aql/)**: the language behind the expressive semantic layer
 - **[Analytics-as-Code](/docs/analytics-as-code/)**: how the foundation stays durable
-- **[AML vs YAML](/as-code/amql/aml-vs-yaml)** and **[AQL vs SQL](/as-code/aql/aql-vs-sql)** — why we built our own languages
+- **[AML vs YAML](/as-code/amql/aml-vs-yaml)** and **[AQL vs SQL](/as-code/aql/aql-vs-sql)**: why we built our own languages
 - **[Coming from Looker?](/docs/from-others/looker)**: the structural comparison and migration guide

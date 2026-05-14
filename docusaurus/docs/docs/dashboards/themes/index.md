@@ -128,7 +128,7 @@ Each level allows for the definition of its associated properties. (See [Syntax 
 ## How-to
 
 :::tip Use the Theme Builder
-Themes are currently configured in AML code with no built-in visual editor. To make this easier, use the **[external Theme Builder](/docs/canvas-dashboard/guides/use-external-theme-builder)** — an interactive sandbox to design and preview your theme visually, then copy the generated AML code into Holistics.
+Themes are currently configured in AML code with no built-in visual editor. To make this easier, use the **[external Theme Builder](/docs/canvas-dashboard/guides/use-external-theme-builder)**: an interactive sandbox to design and preview your theme visually, then copy the generated AML code into Holistics.
 :::
 
 ### Apply pre-built themes
