@@ -225,7 +225,7 @@ pre_aggregates: {
 }
 ```
 
-Check out the [full example here](/reference/aml/use-cases/build-multiple-pre-aggregates).
+Check out the [full example here](/as-code/aml/use-cases/build-multiple-pre-aggregates).
 
 
 

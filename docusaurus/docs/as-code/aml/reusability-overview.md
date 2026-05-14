@@ -17,13 +17,13 @@ These reusability mechanisms enable analysts to factor out and abstract repeated
 ## Features
 
 Here are the list of reusability features that AML supports:
-* [AML Constant](/as-code/aml/constant): An AML constant allows you to specify a value that can be reused throughout a project.
-* [AML Function](/as-code/aml/func): An AML function is a reusable block of code designed to perform a specific task.
-* [AML Module](/as-code/aml/module): An AML module is a directory containing related AML objects and functions together.
-* [AML Extend](/as-code/aml/extend): AML Extend is a function that can be applied on an analytics object to produce a new object that takes on the original properties.
-* [AML Partial](/as-code/aml/partial): AML Partial lets you extract shared logic (such as common dimensions or measures) into a reusable object that can be composed into multiple models.
-* [AML String Interpolation](/as-code/aml/string-interpolation): String interpolation is a feature that allows embedding variable values directly into strings.
-* [AML If-else](/as-code/aml/if-else): A control-flow expression that conditionally evaluates and returns values, enabling reusable definitions that branch on configuration.
+* [AML Constant](/reference/aml/constant): An AML constant allows you to specify a value that can be reused throughout a project.
+* [AML Function](/reference/aml/func): An AML function is a reusable block of code designed to perform a specific task.
+* [AML Module](/reference/aml/module): An AML module is a directory containing related AML objects and functions together.
+* [AML Extend](/reference/aml/extend): AML Extend is a function that can be applied on an analytics object to produce a new object that takes on the original properties.
+* [AML Partial](/reference/aml/partial): AML Partial lets you extract shared logic (such as common dimensions or measures) into a reusable object that can be composed into multiple models.
+* [AML String Interpolation](/reference/aml/string-interpolation): String interpolation is a feature that allows embedding variable values directly into strings.
+* [AML If-else](/reference/aml/if-else): A control-flow expression that conditionally evaluates and returns values, enabling reusable definitions that branch on configuration.
 
 ## Use Cases
 * [Implementing role-playing dimensions](/docs/modeling/modeling-patterns/role-playing-dimensions#approach-2-using-extend)
@@ -34,4 +34,4 @@ Here are the list of reusability features that AML supports:
 * [Build Reusable Dashboards for Multiple Clients](/docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients)
 
 ## Guide
-Please refer to the [AML Reusability Guide](/as-code/aml/reusability-guide) for detailed steps on how to utilize AML's reusability features.
+Please refer to the [AML Reusability Guide](/reference/aml/reusability-guide) for detailed steps on how to utilize AML's reusability features.

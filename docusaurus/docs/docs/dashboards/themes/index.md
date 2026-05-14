@@ -400,7 +400,7 @@ PageTheme classic {
 ```
 
 ## Reusing themes with AML reusability
-You can use [AML reusability](/reference/aml/reusability-overview) features to make it easier to modify and reuse themes. For examples:
+You can use [AML reusability](/as-code/aml/reusability-overview) features to make it easier to modify and reuse themes. For examples:
 
 ### Make it easier to change color and font family without worrying about consistency
 
