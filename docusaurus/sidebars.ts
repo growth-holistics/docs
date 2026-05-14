@@ -655,18 +655,7 @@ const sidebars = {
             "as-code/guides/aql-customer-order-frequency",
           ],
         },
-        {
-          type: "category",
-          label: "Walkthrough",
-          link: { type: "doc", id: "as-code/aql/in-action/index" },
-          items: [
-            "as-code/aql/in-action/reusable-metrics-and-filters",
-            "as-code/aql/in-action/cross-model-and-ratios",
-            "as-code/aql/in-action/dimensionalize",
-            "as-code/aql/in-action/level-of-detail-and-nesting",
-            "as-code/aql/in-action/windows-and-time",
-          ],
-        },
+        "as-code/aql/in-action/index",
         {
           type: "category",
           label: "Mechanics & Best Practices",

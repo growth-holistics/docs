@@ -2285,3 +2285,15 @@ redirects:
   - src: /docs/what-is-a-metric
     dst: /as-code/aql/learn/what-aql-is-for
 
+  # 2026-05-14: AQL in-action walkthrough subpages retired; content folded into Foundations + Cookbook, index repurposed as router
+  - src: /as-code/aql/in-action/reusable-metrics-and-filters
+    dst: /as-code/aql/learn/defining-a-metric
+  - src: /as-code/aql/in-action/cross-model-and-ratios
+    dst: /as-code/aql/learn/cross-model
+  - src: /as-code/aql/in-action/dimensionalize
+    dst: /as-code/amql/level-of-detail
+  - src: /as-code/aql/in-action/level-of-detail-and-nesting
+    dst: /as-code/aql/learn/level-of-detail
+  - src: /as-code/aql/in-action/windows-and-time
+    dst: /as-code/aql/learn/time-comparisons
+
