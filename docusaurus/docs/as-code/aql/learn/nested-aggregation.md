@@ -71,6 +71,10 @@ Notice the metric has no year-specific logic. Drop it into a report grouped by y
 
 A rough rule: if the outer step needs to *see all the inner results as separate numbers* (to average, max, median, etc.), it's nested. If the outer step just needs the *total ignoring some dimension*, it's LoD.
 
+## More examples
+
+- Cookbook: [Max user AOV by country](/as-code/guides/aql-nested-aggregation) — a cross-model nesting walkthrough (order items → user grain → country max).
+
 ## Next
 
 → [Time comparisons](/as-code/aql/learn/time-comparisons) — the last big context modifier.
