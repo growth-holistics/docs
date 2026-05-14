@@ -2250,3 +2250,10 @@ redirects:
   - src: /as-code/reference/trailing_period
     dst: /reference/trailing_period
 
+  # 2026-05-14: getting-started consolidated into the AQL overview; the
+  # separate intro page duplicated the overview's framing without adding
+  # unique content. Quick-example and learning-path bullets moved into
+  # the overview.
+  - src: /as-code/aql/getting-started
+    dst: /as-code/aql/
+
