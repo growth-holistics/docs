@@ -532,7 +532,7 @@ const sidebars = {
     {
       type: "category",
       collapsible: false,
-      label: "AQL",
+      label: "AQL & Metrics",
       items: [
         {
           type: "doc",
