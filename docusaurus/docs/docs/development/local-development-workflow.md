@@ -128,6 +128,8 @@ Then, from the project root, start continuous bidirectional sync between your lo
 holistics sync-code .
 ```
 
+<VideoPlayer src="https://media.holistics.io/b13f5d0b-CleanShot-2026-05-14-at-16-49-16.gif" width="100%" />
+
 Leave this running in a terminal tab while you work. Local file saves push to the cloud within seconds, and the browser preview updates without a manual refresh. Edits made in the Holistics UI flow back to your local files automatically.
 
 To stop the sync, press `Ctrl+C`.
