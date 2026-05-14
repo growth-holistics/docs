@@ -1,81 +1,149 @@
 ---
 title: "AQL Best Practices"
-description: "Guidance for writing performant, maintainable AQL: when to use PreAggregates, how to organize metric definitions, and pitfalls to avoid."
+description: "Advisory guidance for writing AQL: model design, metric design, performance, and the SQL-to-AQL pitfalls that catch people most often."
 ---
 
-This page collects practical advice for writing AQL well. Unlike [AQL Validation Rules](/as-code/aql/validation-rules) — which lists constraints you must follow — these are recommendations that help you build a maintainable semantic layer over time.
+This page collects practical advice for writing AQL well. Unlike [AQL Validation Rules](/as-code/aql/validation-rules) — which lists hard constraints — these are recommendations. Following them keeps your semantic layer maintainable as it grows.
 
+## Model design
 
-## Performance
+**Define a primary key on every model**
 
-**Use PreAggregates for frequently accessed metrics**
-
-PreAggregates significantly improve query performance by pre-computing and storing aggregated data. They're especially valuable for metrics that are accessed frequently or involve complex calculations across large datasets. For implementation details and best practices, see [Aggregate Awareness](/docs/aggregate-awareness/quick-start) and [Building Multiple PreAggregates](/as-code/aml/use-cases/build-multiple-pre-aggregates).
-
-
-## Maintainability
-
-**Document complex logic**
-
-Add descriptions to explain business logic, especially for complex calculations.
+Not strictly required, but strongly recommended. A primary key lets AQL determine the grain of your data, drop unnecessary `GROUP BY` clauses, and support [Single Model Conditions](/reference/where#single-model-condition). Without one, queries are less efficient and more prone to fan-out.
 
 ```aml
 // ✅ Good
-metric customer_churn_rate {
-  label: 'Customer Churn Rate'
-  description: 'Percentage of customers who cancelled in the period'
+Model orders {
+  dimension id {
+    type: 'number'
+    primary_key: true
+  }
+}
+
+// ⚠️ Works, but no grain information
+Model orders {
+  dimension id { type: 'number' }
+}
+```
+
+## Metric design
+
+**Don't reference dimensions without aggregating them**
+
+A metric that returns a raw dimension value is fragile — it only works when that dimension is also in the explore, and end users typically expect a metric to be a single number. Always aggregate.
+
+```aml
+// ✅ Good
+metric total_revenue {
+  definition: @aql sum(orders.amount) ;;
+}
+
+// ❌ Bad — returns raw values, breaks when dimension isn't grouped
+metric total_revenue {
+  definition: @aql orders.amount ;;
+}
+```
+
+**Don't hard-code time periods or dimensions into metric definitions**
+
+Metrics should adapt to whatever grouping the end user chooses. Hard-coding a `group(... | month())` inside the metric turns it into a *table*, not a scalar, and locks downstream reports into that grain. Use grouping inside a metric only when the grouping is essential to the calculation itself (e.g., nested aggregation).
+
+```aml
+// ❌ Bad — returns a table of monthly values, not a single number
+metric monthly_sales {
   definition: @aql
-    safe_divide(
-      count(users.id) | where(users.status == 'churned') * 100,
-      count(users.id) | where(users.created_at < first(users.period_param))
-    )
+    orders
+    | group(orders.created_at | month())
+    | select(sum(orders.amount))
+  ;;
+}
+
+// ✅ Good — let the user pick the time grain in the report
+metric sales {
+  definition: @aql sum(orders.amount) ;;
+}
+
+// ✅ Good — grouping is essential because we want avg-of-monthly-totals
+metric avg_monthly_sales {
+  definition: @aql
+    orders
+    | group(orders.created_at | month())
+    | select(sum(orders.amount))
+    | avg()
   ;;
 }
 ```
 
 **Reuse metrics instead of duplicating logic**
 
-Build complex metrics from simpler ones to maintain consistency and reduce errors.
+Build complex metrics from simpler ones. One source of truth means one place to fix bugs.
 
 ```aml
-// ✅ Good - reusing base metrics
-metric revenue { 
-  definition: @aql sum(order_items.amount) ;; 
+// ✅ Good
+metric revenue {
+  definition: @aql sum(order_items.amount) ;;
 }
 
 metric revenue_last_month {
   definition: @aql revenue | relative_period(orders.created_at, interval(-1 month)) ;;
 }
 
-// ✅ Good - reusing base metrics
 metric revenue_vs_last_month {
   definition: @aql revenue - revenue_last_month ;;
 }
 
-// ❌ Bad - duplicating logic  
+// ❌ Bad — duplicating the base logic
 metric revenue_vs_last_month {
-  definition: @aql 
+  definition: @aql
     sum(order_items.amount)
     - (sum(order_items.amount) | relative_period(orders.created_at, interval(-1 month)))
   ;;
 }
 ```
 
-## Data Quality
+**Document complex logic**
 
-**Handle null values appropriately**
-
-Use safe functions to prevent division by zero and handle nulls gracefully. Important difference: Unlike SQL, AQL returns null (not 0) when no data matches a filter. Use `coalesce` to provide default values when needed.
+Add a `description` for any metric whose definition isn't self-explanatory. Future you, and every downstream analyst, will thank you.
 
 ```aml
-// ✅ Good - handles division by zero
+metric customer_churn_rate {
+  label: 'Customer Churn Rate'
+  description: 'Percentage of customers who cancelled in the period'
+  definition: @aql
+    safe_divide(
+      (count(users.id) | where(users.status == 'churned')) * 100,
+      count(users.id) | where(users.created_at < first(users.period_param))
+    )
+  ;;
+}
+```
+
+## Data quality
+
+**Use `safe_divide` instead of `/` for ratios**
+
+`safe_divide` returns null when the denominator is zero. Plain `/` raises a runtime error.
+
+```aml
+// ✅ Good
 metric average_order_value {
   definition: @aql safe_divide(revenue, order_count) ;;
 }
 
-// ✅ Good - handles null from filters
+// ❌ Bad — explodes when order_count is 0
+metric average_order_value {
+  definition: @aql revenue / order_count ;;
+}
+```
+
+**Wrap counts in `coalesce` when "no rows matched" should mean zero**
+
+Unlike SQL, AQL returns null (not 0) when a filter matches no rows. If your visualization expects 0, use `coalesce`.
+
+```aml
+// ✅ Good — returns 0 when no completed orders exist
 metric completed_orders {
-  definition: @aql 
+  definition: @aql
     coalesce(
       count(orders.id) | where(orders.status == 'completed'),
       0
@@ -83,49 +151,52 @@ metric completed_orders {
   ;;
 }
 
-// ❌ Bad - division by zero risk
-metric average_order_value {
-  definition: @aql revenue / order_count ;;
-}
-
-// ❌ Bad - returns null when no completed orders exist
+// ❌ Bad — returns null, which charts handle inconsistently
 metric completed_orders {
   definition: @aql count(orders.id) | where(orders.status == 'completed') ;;
 }
 ```
 
-## Common Pitfalls to Avoid
+## Performance
 
-### Choosing the wrong source table for aggregation
+**Use PreAggregates for frequently accessed or expensive metrics**
 
-In most cases, AQL can automatically infer the correct source table from your expression, so you don't need to specify it explicitly. However, when you DO specify a source table, make sure it matches what you're trying to aggregate.
+PreAggregates pre-compute and store aggregated data, dramatically reducing query latency. They're especially valuable for dashboard metrics over large fact tables, or for metrics that involve complex multi-step calculations.
+
+Start with [Aggregate Awareness](/docs/aggregate-awareness/quick-start) for the concept, then [Building Multiple PreAggregates](/as-code/aml/use-cases/build-multiple-pre-aggregates) for the patterns.
+
+## Common pitfalls
+
+### Don't pick a wrong source table when one is needed
+
+In most cases, AQL infers the source table from the expression and you don't need to specify it. When you *do* specify one (because the expression mixes models), make sure it matches the grain you're measuring.
 
 ```aml
-// ✅ Good - let AQL infer the source table
+// ✅ Good — let AQL infer
 metric order_count {
   definition: @aql count(orders.id) ;;
-  // AQL knows to use 'orders' table
 }
 
-// ✅ Good - let AQL infer for calculations too
-metric revenue {
-  definition: @aql sum(order_items.quantity * order_items.price) ;;
-  // AQL knows to use 'order_items' table
-}
-
-// ❌ Bad - explicitly choosing the wrong source table
-metric order_count {
-  definition: @aql count(order_items, orders.id) ;;
-  // This counts order_items rows, not orders!
-  // If an order has 5 items, it gets counted 5 times
-}
-
-// ✅ Good - explicit source table when mixing models
+// ✅ Good — explicit because fields span two models
 metric revenue {
   definition: @aql sum(order_items, order_items.quantity * products.price) ;;
-  // Explicit source needed when fields come from different models
+}
+
+// ❌ Bad — explicit source contradicts what's being counted
+metric order_count {
+  definition: @aql count(order_items, orders.id) ;;
+  // Counts order_items rows, so an order with 5 items is counted 5 times
 }
 ```
 
-The rule of thumb: Let AQL infer the source table unless you're mixing fields from different models. When you do specify it explicitly, ensure it matches the grain of what you're measuring.
+Rule of thumb: let AQL infer unless fields come from multiple models. When you do specify, the source table is the grain you're aggregating over.
 
+### Don't assume null behaves like SQL
+
+AQL returns null (not 0) when a filter matches nothing. Plan for that with `coalesce` or `safe_divide` where it matters — see [Data quality](#data-quality) above.
+
+## See also
+
+- [AQL Validation Rules](/as-code/aql/validation-rules) — hard constraints
+- [Order of Operations](/as-code/aql/order-of-operations) — when filters and metrics evaluate
+- [Cookbook](/as-code/amql/metrics-by-example) — worked examples of the patterns above
