@@ -624,6 +624,11 @@ const sidebars = {
               id: "as-code/aql/order-of-operations",
               label: "Order of Operations",
             },
+            {
+              type: "doc",
+              id: "as-code/reference/where-vs-filter",
+              label: "where vs filter",
+            },
           ],
         },
         {
@@ -1352,7 +1357,7 @@ const sidebars = {
       items: [
         {
           type: "category",
-          label: "Quick Reference",
+          label: "Cheatsheets",
           items: [
             "as-code/aql/aql-cheatsheet/functions",
             "as-code/aql/aql-cheatsheet/operators",
@@ -1360,7 +1365,7 @@ const sidebars = {
         },
         {
           type: "category",
-          label: "AQL Components",
+          label: "Building Blocks",
           items: [
             {
               type: "category",
@@ -1402,9 +1407,9 @@ const sidebars = {
         },
         {
           type: "category",
-          label: "AQL Functions",
+          label: "Functions",
+          link: { type: "doc", id: "as-code/reference/function" },
           items: [
-            "as-code/reference/function",
             {
               type: "category",
               label: "Table Functions",
@@ -1418,20 +1423,12 @@ const sidebars = {
                 "as-code/reference/bottom",
               ],
             },
-            "as-code/reference/metric-function",
             {
               type: "category",
               label: "Condition Functions",
-              items: [
-                "as-code/reference/where",
-                "as-code/reference/where-vs-filter",
-              ],
+              items: ["as-code/reference/where"],
             },
-            {
-              type: "category",
-              label: "Relationship Functions",
-              items: ["as-code/reference/with_relationships"],
-            },
+            "as-code/reference/with_relationships",
             {
               type: "category",
               label: "LOD Functions",
@@ -1455,39 +1452,68 @@ const sidebars = {
             },
             {
               type: "category",
-              link: { type: "doc", id: "as-code/reference/window-function" },
               label: "Window Functions",
+              link: { type: "doc", id: "as-code/reference/window-function" },
               items: [
-                "as-code/reference/window-function",
-                "as-code/reference/rank",
-                "as-code/reference/dense_rank",
-                "as-code/reference/ntile",
-                "as-code/reference/percent_rank",
-                "as-code/reference/first_value",
-                "as-code/reference/last_value",
-                "as-code/reference/nth_value",
-                "as-code/reference/previous",
-                "as-code/reference/next",
-                "as-code/reference/window_sum",
-                "as-code/reference/window_avg",
-                "as-code/reference/window_min",
-                "as-code/reference/window_max",
-                "as-code/reference/window_count",
-                "as-code/reference/window_stdev",
-                "as-code/reference/window_stdevp",
-                "as-code/reference/window_var",
-                "as-code/reference/window_varp",
+                {
+                  type: "category",
+                  label: "Ranking",
+                  items: [
+                    "as-code/reference/rank",
+                    "as-code/reference/dense_rank",
+                    "as-code/reference/percent_rank",
+                    "as-code/reference/ntile",
+                  ],
+                },
+                {
+                  type: "category",
+                  label: "Navigation",
+                  items: [
+                    "as-code/reference/previous",
+                    "as-code/reference/next",
+                  ],
+                },
+                {
+                  type: "category",
+                  label: "Position",
+                  items: [
+                    "as-code/reference/first_value",
+                    "as-code/reference/last_value",
+                    "as-code/reference/nth_value",
+                  ],
+                },
+                {
+                  type: "category",
+                  label: "Aggregates",
+                  items: [
+                    "as-code/reference/window_sum",
+                    "as-code/reference/window_avg",
+                    "as-code/reference/window_min",
+                    "as-code/reference/window_max",
+                    "as-code/reference/window_count",
+                    "as-code/reference/window_stdev",
+                    "as-code/reference/window_stdevp",
+                    "as-code/reference/window_var",
+                    "as-code/reference/window_varp",
+                  ],
+                },
               ],
             },
-            "as-code/reference/aggregator-functions",
-            "as-code/reference/logical-functions",
-            "as-code/reference/math-functions",
-            "as-code/reference/text-functions",
-            "as-code/reference/ai-functions",
-            "as-code/reference/time-intelligence-functions",
-            "as-code/reference/null-and-zero-functions",
-            "as-code/reference/sql-passthrough-functions",
-            "as-code/reference/miscellaneous-functions",
+            {
+              type: "category",
+              label: "Inline reference",
+              items: [
+                "as-code/reference/aggregator-functions",
+                "as-code/reference/logical-functions",
+                "as-code/reference/math-functions",
+                "as-code/reference/text-functions",
+                "as-code/reference/ai-functions",
+                "as-code/reference/time-intelligence-functions",
+                "as-code/reference/null-and-zero-functions",
+                "as-code/reference/sql-passthrough-functions",
+                "as-code/reference/miscellaneous-functions",
+              ],
+            },
           ],
         },
       ],
