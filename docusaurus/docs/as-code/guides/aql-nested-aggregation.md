@@ -1,5 +1,5 @@
 ---
-title: "Nested aggregation: Max user AOV by country"
+title: "Nested Aggregation"
 description: "A worked cookbook example: aggregate an order-level metric up to the user grain, then take the max per country."
 ---
 

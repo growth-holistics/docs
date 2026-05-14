@@ -1,5 +1,5 @@
 ---
-title: "Analyze Customer Order Frequency"
+title: "Customer Order Frequency"
 ---
 ## Introduction
 Understanding customer order frequency is essential for businesses seeking to optimize their sales and marketing strategies. By analyzing how often customers make purchases, businesses can uncover valuable insights into customer behavior, loyalty, and revenue potential. 

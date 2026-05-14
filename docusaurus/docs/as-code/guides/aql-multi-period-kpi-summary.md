@@ -1,5 +1,5 @@
 ---
-title: "Build a multi-period KPI summary"
+title: "Multi-Period KPI Summary"
 description: "Build report showing key business metrics (like GMV, AOV, and Total Orders) across time windows like Week, MTD, and YTD — all in one summary table."
 sidebar_label: "Multi-Period KPI Summary"
 slug: "/as-code/guides/aql-multi-period-kpi-summary"

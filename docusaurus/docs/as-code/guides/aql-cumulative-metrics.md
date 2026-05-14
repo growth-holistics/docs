@@ -1,5 +1,5 @@
 ---
-title: "Create Cumulative Metrics"
+title: "Cumulative Metrics"
 ---
 ## Introduction
 

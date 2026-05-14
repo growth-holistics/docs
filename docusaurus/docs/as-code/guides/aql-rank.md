@@ -1,5 +1,5 @@
 ---
-title: "Multiple Levels Ranking"
+title: "Ranking"
 ---
 ## Introduction
 

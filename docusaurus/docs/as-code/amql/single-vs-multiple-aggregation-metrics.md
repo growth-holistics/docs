@@ -1,5 +1,5 @@
 ---
-title: 'Single vs Multiple-aggregation metrics'
+title: 'Single vs Multi-Aggregation Metrics'
 ---
 
 ## Overview

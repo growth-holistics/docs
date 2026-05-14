@@ -1,5 +1,5 @@
 ---
-title: "Compare Between Periods"
+title: "Period Comparison"
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

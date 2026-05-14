@@ -1,5 +1,5 @@
 ---
-title: 'Metrics By Examples'
+title: 'Metrics by Example'
 ---
 
 ### Simple aggregation

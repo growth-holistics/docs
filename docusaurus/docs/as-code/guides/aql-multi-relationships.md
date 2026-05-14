@@ -1,5 +1,5 @@
 ---
-title: "Manage Relationships Ambiguity in Dataset"
+title: "Relationship Ambiguity"
 ---
 
 <!-- Moved to /docs/dsets/dataset-path-ambiguity -->

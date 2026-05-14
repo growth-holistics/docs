@@ -1,5 +1,5 @@
 ---
-title: "Perform Semi-additive Calculation"
+title: "Semi-Additive Calculation"
 ---
 ## Introduction
 

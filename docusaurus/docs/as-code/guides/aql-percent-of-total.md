@@ -1,5 +1,5 @@
 ---
-title: "Calculate Percent of Total"
+title: "Percent of Total"
 description: "A detailed walkthrough on how to calculate the distribution of a metric using AQL."
 tags: [analysis-techniques]
 ---

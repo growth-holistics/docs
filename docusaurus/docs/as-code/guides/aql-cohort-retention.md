@@ -1,5 +1,5 @@
 ---
-title: "Create Cohort Retention"
+title: "Cohort Retention"
 description: "This step-by-step tutorial helps you understand and apply AQL for solving the Cohort Retention Analysis use case"
 image: "https://media.holistics.io/04d0d4ca-cohort-retention-background.png"
 ---

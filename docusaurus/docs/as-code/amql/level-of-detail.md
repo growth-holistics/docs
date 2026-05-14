@@ -1,5 +1,5 @@
 ---
-title: 'LoD: Real-World Patterns'
+title: 'Level of Detail Patterns'
 description: 'Worked examples of Level of Detail in AQL: of_all(), nested aggregation, dimensionalize(), and is_at_level().'
 ---
 

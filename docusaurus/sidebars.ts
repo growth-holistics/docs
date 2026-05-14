@@ -626,11 +626,7 @@ const sidebars = {
               id: "as-code/amql/single-vs-multiple-aggregation-metrics",
               label: "Choosing a Metric Pattern",
             },
-            {
-              type: "doc",
-              id: "as-code/amql/level-of-detail",
-              label: "LoD: Real-World Patterns",
-            },
+            "as-code/amql/level-of-detail",
             {
               type: "category",
               label: "Time-based Calculations",
@@ -640,6 +636,7 @@ const sidebars = {
                 "as-code/guides/aql-cohort-retention",
                 "as-code/guides/aql-cumulative-metrics",
                 "as-code/guides/aql-multi-period-kpi-summary",
+                "as-code/guides/aql-customer-order-frequency",
               ],
             },
             {
@@ -649,10 +646,9 @@ const sidebars = {
                 "as-code/guides/aql-percent-of-total",
                 "as-code/guides/aql-nested-aggregation",
                 "as-code/guides/aql-rank",
+                "as-code/guides/aql-semi-additive-calculation",
               ],
             },
-            "as-code/guides/aql-semi-additive-calculation",
-            "as-code/guides/aql-customer-order-frequency",
           ],
         },
         "as-code/aql/in-action/index",
