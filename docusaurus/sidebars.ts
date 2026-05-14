@@ -535,6 +535,16 @@ const sidebars = {
           label: "Overview",
         },
         {
+          type: "doc",
+          id: "as-code/aql/aql-vs-sql",
+          label: "AQL vs SQL",
+        },
+        {
+          type: "doc",
+          id: "as-code/aql/from-sql",
+          label: "Learn AQL from SQL Background",
+        },
+        {
           type: "category",
           label: "Quick Start",
           items: [
@@ -547,22 +557,6 @@ const sidebars = {
               type: "doc",
               id: "as-code/aql/where-to-define-aql",
               label: "Where to Define AQL",
-            },
-          ],
-        },
-        {
-          type: "category",
-          label: "For SQL Users",
-          items: [
-            {
-              type: "doc",
-              id: "as-code/aql/aql-vs-sql",
-              label: "AQL vs SQL",
-            },
-            {
-              type: "doc",
-              id: "as-code/aql/from-sql",
-              label: "Learn AQL from SQL Background",
             },
           ],
         },
