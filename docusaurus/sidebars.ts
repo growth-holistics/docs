@@ -646,7 +646,6 @@ const sidebars = {
             },
           ],
         },
-        "as-code/aql/in-action/index",
         {
           type: "category",
           label: "Mechanics & Best Practices",

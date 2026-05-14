@@ -131,6 +131,5 @@ metric revenue_yoy_pct {
 
 ## Where to go next
 
-- **[Examples & Recipes](/as-code/amql/metrics-by-example)** — copy-paste-ready patterns.
-- **[Walkthrough](/as-code/aql/in-action)** — full e-commerce model worked end to end.
+- **[Examples & Recipes](/as-code/amql/metrics-by-example)** — copy-paste-ready patterns on a shared e-commerce schema.
 - **[Reference](/reference/function)** — every function and operator.

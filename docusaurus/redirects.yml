@@ -2301,3 +2301,7 @@ redirects:
   # 2026-05-14: Single vs Multi-Aggregation Metrics page folded into Cookbook landing
   - src: /as-code/amql/single-vs-multiple-aggregation-metrics
     dst: /as-code/amql/metrics-by-example
+
+  # 2026-05-14: AQL by Example router merged into Cookbook landing
+  - src: /as-code/aql/in-action
+    dst: /as-code/amql/metrics-by-example

@@ -68,7 +68,6 @@ This is the payoff of [metric context](/as-code/aql/learn/metric-context): once 
 
 You've now seen every major piece of AQL. From here:
 
-- **[Examples & Recipes](/as-code/amql/metrics-by-example)** — short, copy-paste patterns.
-- **[Walkthrough](/as-code/aql/in-action)** — a full e-commerce dataset worked end to end.
+- **[Examples & Recipes](/as-code/amql/metrics-by-example)** — short, copy-paste patterns on a shared e-commerce schema.
 - **[Reference](/reference/function)** — function signatures.
 - **[AQL Best Practices](/as-code/aql/best-practices)** — what to do and not do.
