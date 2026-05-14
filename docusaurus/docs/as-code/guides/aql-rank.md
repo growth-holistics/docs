@@ -24,44 +24,6 @@ The first two questions can be answered by a ranking metric (dynamic ranking), w
 
 In this example, the `e_commerce` dataset will contain the following models: `order_items` , `products` .
 
-<Tabs defaultValue="1.0"
-values={[
-  {label: "Initial Setup", value: '1.0'},
-  {label: "Final Setup", value: '2.0'},
-]}>
-
-<TabItem value = "1.0">
-
-```aml
-// order_items.model.aml
-Model order_items.model.aml {
-  ...
-  dimension order_id {...}
-  dimension product_id {...}
-  dimension quantity {...}
-}
-
-// products.model.aml
-Model products {
-  ...
-  dimension id {...}
-  dimension price {...}
-  dimension category_id {...}
-}
-
-// e_commerce.dataset.aml
-Dataset e_commerce {
-  ...
-  models: [order_items, products]
-  relationships: [
-    relationship(order_items.product_id > products.id, true)
-  ]
-}
-```
-</TabItem>
-
-<TabItem value = "2.0">
-
 ```aml
 // order_items.model.aml
 Model order_items.model.aml {
@@ -102,9 +64,6 @@ Dataset e_commerce {
 }
 ```
 
-</TabItem>
-
-</Tabs>
 
 
 ### High-level flow
@@ -180,62 +139,6 @@ Sometimes knowing what sells the most across the whole platform is not insightfu
 
 The setup will be quite similar to Example 1. The only difference is that we will add the `categories` model to the dataset:
 
-<Tabs defaultValue="1.0"
-values={[
-  {label: "Initial Setup", value: '1.0'},
-  {label: "Final Setup", value: '2.0'},
-]}>
-
-<TabItem value = "1.0">
-
-```aml
-// order_items.model.aml
-Model order_items.model.aml {
-  ...
-  dimension order_id {...}
-  dimension product_id {...}
-  dimension quantity {...}
-}
-
-// products.model.aml
-Model products {
-  ...
-  dimension id {...}
-  dimension price {...}
-  dimension category_id {...}
-}
-
-// merchants.model.aml
-Model merchants {
-  ...
-  dimension id {...}
-  dimension name {...}
-}
-
-// categories.model.aml
-Model categories {
-  ...
-  dimension id {...}
-  dimension name {...}
-}
-
-// e_commerce.dataset.aml
-Dataset e_commerce {
-  ...
-  models: [order_items, products, merchants]
-  relationships: [
-    relationship(order_items.product_id > products.id, true)
-    relationship(products.merchant_id > merchants.id, true)
-    relationship(products.category_id > categories.id, true)
-  ]
-}
-```
-
-</TabItem>
-
-
-<TabItem value = "2.0">
-
 ```aml
 // order_items.model.aml
 Model order_items.model.aml {
@@ -291,9 +194,6 @@ Dataset e_commerce {
 }
 ```
 
-</TabItem>
-
-</Tabs>
 
     
 ### High-level flow
@@ -369,60 +269,6 @@ What if we want to display only Products in the Snacks category, but still retai
 
 The only difference with the other examples is how we create the ranking field. In previous examples, the ranking fields are **metrics,** but in static ranking, the field will be a **dimension**.
 
-<Tabs defaultValue="1.0"
-values={[
-  {label: "Initial Setup", value: '1.0'},
-  {label: "Final Setup", value: '2.0'},
-]}>
-
-<TabItem value = "1.0">
-
-```aml
-// order_items.model.aml
-Model order_items.model.aml {
-  ...
-  dimension order_id {...}
-  dimension product_id {...}
-  dimension quantity {...}
-}
-
-// products.model.aml
-Model products {
-  ...
-  dimension id {...}
-  dimension price {...}
-  dimension category_id {...}
-}
-
-// merchants.model.aml
-Model merchants {
-  ...
-  dimension id {...}
-  dimension name {...}
-}
-
-// categories.model.aml
-Model categories {
-  ...
-  dimension id {...}
-  dimension name {...}
-}
-
-// e_commerce.dataset.aml
-Dataset e_commerce {
-  ...
-  models: [order_items, products, merchants]
-  relationships: [
-    relationship(order_items.product_id > products.id, true)
-    relationship(products.merchant_id > merchants.id, true)
-    relationship(products.category_id > categories.id, true)
-  ]
-}
-```
-</TabItem>
-
-<TabItem value = "2.0">
-
 ```aml
   // order_items.model.aml
   Model order_items.model.aml {
@@ -479,9 +325,7 @@ Dataset e_commerce {
   
   }
 ```
-</TabItem>
 
-</Tabs>
 
 
 

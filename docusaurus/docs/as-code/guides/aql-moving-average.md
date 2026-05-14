@@ -11,53 +11,6 @@ In this tutorial, we will create a report that visualizes both the monthly reven
 
 In this guide, we will use the familiar `e_commerce` dataset:
 
-<Tabs defaultValue="1.0"
-values={[
-  {label: "Initial Setup", value: '1.0'},
-  {label: "Final Setup", value: '2.0'},
-]}>
-
-<TabItem value = "1.0">
-
-```aml
-// orders.model.aml
-Model orders {
-  ...
-  dimension id {...}
-  dimension user_id {...}
-  dimension created_at {...}
-}
-
-// order_items.model.aml
-Model order_items.model.aml {
-  ...
-  dimension order_id {...}
-  dimension product_id {...}
-  dimension quantity {...}
-}
-
-// products.model.aml
-Model products {
-  ...
-  dimension id {...}
-  dimension price {...}
-  dimension categor_id {...}
-}
-
-// e_commerce.dataset.aml
-Dataset e_commerce {
-  ...
-  models: [orders, order_items, products]
-  relationships: [
-    relationship(order_items.order_id > orders.id, true),
-    relationship(order_items.product_id > products.id, true)
-  ]
-}
-```
-</TabItem>
-
-<TabItem value = "2.0">
-
 ```aml
 // orders.model.aml
 Model orders {
@@ -114,9 +67,7 @@ Dataset e_commerce {
   
 }
   ```
-</TabItem>
-
-</Tabs>  
+  
 
 
 ## High-level Flow

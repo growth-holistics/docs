@@ -15,41 +15,6 @@ In this guide, we will walk you through how to produce effectively reusable metr
 
 ## Setup 
 For this use case, we will work with `order_items` and `orders` tables from `e_commerce` datasets. `orders_items` has an N-1 relationship with orders 
-<Tabs defaultValue="1.0"
-values={[
-{label: "Initial Setup", value: '1.0'},
-{label: "Final Setup", value: '2.0'},
-]}>
-
-  <TabItem value = "1.0">
-
-```aml
-// order_items.model.aml
-Model order_items {
-  ...
-  dimension id {...}
-  dimension name {...}
-}
-// orders.model.aml
-Model orders {
-  ...
-  dimension id {...}
-  dimension created_at {}
-}
-// e_commerce.dataset.aml
-Dataset e_commerce {
-  ...
-  models: [order_items, orders]
-  relationships: [
-    relationship(order_items.user_id > orders.id, true)
-  ]
-}
-```
-
-  </TabItem>
-
-  <TabItem value = "2.0">
-
 ```aml
 // order_items.model.aml
 Model order_items {
@@ -105,8 +70,8 @@ Dataset e_commerce {
 }
 ```
 
-  </TabItem>
-</Tabs>
+  
+
 
 ## High-level flow 
 1. **Dimensionalize the metric**:  We already have a `quantity` dimension in `order_items`,  and we’ll extract the same dimension for `orders` without making any changes upstream. This dimension will serve as the X-axis later on.

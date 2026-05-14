@@ -43,28 +43,15 @@ You may see the use of `measure` in code snippets throughout this article. In Ho
 
 :::
 
-<Tabs defaultValue="1.0"
+We'll show two equivalent ways to define `percent_of_total` — pick whichever style suits the metric:
+
+<Tabs defaultValue="reusable"
 values={[
-{label: "Initial Setup", value: '1.0'},
-{label: "Final Setup (Resuable Components)", value: '2.0'},
-{label: "Final Setup (Single Line)", value: '3.0'},
+  {label: "Reusable Components", value: 'reusable'},
+  {label: "Single Line", value: 'single'},
 ]}>
-  
-  <TabItem value = "1.0">
 
-```aml
-Model order_items {
-  ...
-  dimension id {...}
-  dimension product {...}
-  dimension amount {...}
-
-}
-```
-
-  </TabItem>
-
-  <TabItem value = "2.0">
+<TabItem value="reusable">
 
 ```aml
 Model order_items {
@@ -93,14 +80,13 @@ Model order_items {
 }
 ```
 
-  </TabItem>
+</TabItem>
 
-  <TabItem value = "3.0">
+<TabItem value="single">
 
 ```aml
 Model order_items {
   ...
-  
   dimension id {...}
   dimension product {...}
   dimension amount {...}
@@ -113,10 +99,9 @@ Model order_items {
 }
 ```
 
-  </TabItem>
+</TabItem>
 
 </Tabs>
-
 
 ## Implementation
 **1. Define the aggregation**

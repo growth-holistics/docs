@@ -18,54 +18,6 @@ We will work with the familiar `ecommerce` dataset, and use the `running_total()
 
 In this example, the `ecommerce` dataset will contain only the `orders`, `order_items`, and `products` models.
 
-<Tabs defaultValue="1.0"
-values={[
-  {label: "Initial Setup", value: '1.0'},
-  {label: "Final Setup", value: '2.0'},
-]}>
-
-<TabItem value = "1.0">
-
-```aml
-// orders.model.aml
-Model orders {
-  ...
-  dimension id {...}
-  dimension user_id {...}
-  dimension created_at {...}
-}
-
-// order_items.model.aml
-Model order_items.model.aml {
-  ...
-  dimension order_id {...}
-  dimension product_id {...}
-  dimension quantity {...}
-}
-
-// products.model.aml
-Model products {
-  ...
-  dimension id {...}
-  dimension price {...}
-  dimension category_id {...}
-}
-
-// e_commerce.dataset.aml
-Dataset e_commerce {
-  ...
-  models: [orders, order_items, products]
-  relationships: [
-    relationship(order_items.order_id > orders.id, true),
-    relationship(order_items.product_id > products.id, true)
-  ]
-}
-```
-
-</TabItem>
-
-<TabItem value = "2.0">
-
 ```aml
 // orders.model.aml
 Model orders {
@@ -120,9 +72,6 @@ Dataset e_commerce {
 }
 ```
 
-</TabItem>
-
-</Tabs>
 
 ### High-level flow
 
@@ -219,68 +168,6 @@ Sometimes, simply looking at how a metric change over time is not enough - you m
 
 In this example, we will add the `categories` model to the `ecommerce` dataset.
 
-<Tabs defaultValue="1.0"
-values={[
-  {label: "Initial Setup", value: '1.0'},
-  {label: "Final Setup", value: '2.0'},
-]}>
-
-<TabItem value = "1.0">
-
-```aml
-// orders.model.aml
-Model orders {
-  ...
-  dimension id {...}
-  dimension user_id {...}
-  dimension created_at {..}
-}
-
-// order_items.model.aml
-Model order_items.model.aml {
-  ...
-  dimension order_id {...}
-  dimension product_id {...}
-  dimension quantity {...}
-}
-
-// products.model.aml
-Model products {
-  ...
-  dimension id {...}
-  dimension price {...}
-  dimension category_id {...}
-}
-
-// categories.model.aml
-Model categories {
-  ...
-  dimension id {...}
-  dimension name {...}
-  dimension parent_id {...}
-}
-
-// e_commerce.dataset.aml
-Dataset e_commerce {
-  ...
-  models: [orders, order_items, products, categories]
-  relationships: [
-    relationship(order_items.order_id > orders.id, true),
-    relationship(order_items.product_id > products.id, true),
-    relationship(products.category_id > categories.id, true)
-  ]
-	
-  metric revenue {
-    label: 'Revenue'
-    type: 'number'
-    definition: @aql order_items | sum(order_items.quantity * products.price) ;;
-  }
-}
-```
-</TabItem>
-
-<TabItem value = "2.0">
-
 ```aml
 // orders.model.aml
 Model orders {
@@ -350,9 +237,7 @@ Dataset e_commerce {
   }
 }
 ```
-</TabItem>
 
-</Tabs>
 
 ### High-level Flow
 

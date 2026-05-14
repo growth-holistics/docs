@@ -33,43 +33,6 @@ For this tutorial, we will be using an e-commerce dataset that consists of two m
 Before diving into the implementation, let's take a quick look at our dataset setup. Additionally, the dataset also includes a pre-defined metric called `revenue`, which will be utilized in this tutorial for further analysis.
 
 
-<Tabs defaultValue="1.0"
-values={[
-{label: "Initial Setup", value: '1.0'},
-{label: "Final Setup", value: '2.0'},
-]}>
-<TabItem value = "1.0">
-
-```aml
-// orders.model.aml
-Model orders {
-  ...
-  dimension id {...}
-  dimension user_id {}
-  dimension created_at {}
-}
-// users.model.aml
-Model users {
-  ...
-  dimension id {...}
-  dimension name {...}
-}
-
-// e_commerce.dataset.aml
-Dataset e_commerce {
-  ...
-  models: [orders, users]
-  relationships: [
-    relationship(orders.user_id > users.id, true)
-  ]
-
-  metric revenue {...}
-}
-```
-
-</TabItem>
-<TabItem value = "2.0">
-
 ```aml
 // orders.model.aml
 Model orders {
@@ -112,10 +75,6 @@ Dataset e_commerce {
 }
 ```
 
-
-</TabItem>
-
-</Tabs>
 
 _Sample data _
 <img alt="" title="" src="https://cdn.holistics.io/guides/aql-acquisition-cohort/context-data-preview.png" width="1069" height="436" />
