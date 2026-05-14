@@ -619,6 +619,11 @@ const sidebars = {
               id: "as-code/aql/learn/time-comparisons",
               label: "Time Comparisons",
             },
+            {
+              type: "doc",
+              id: "as-code/aql/order-of-operations",
+              label: "Order of Operations",
+            },
           ],
         },
         {
@@ -653,22 +658,17 @@ const sidebars = {
         },
         {
           type: "category",
-          label: "Mechanics & Best Practices",
+          label: "Rules & Best Practices",
           items: [
             {
               type: "doc",
               id: "as-code/aql/validation-rules",
-              label: "AQL Validation Rules",
+              label: "Validation Rules",
             },
             {
               type: "doc",
               id: "as-code/aql/best-practices",
-              label: "AQL Best Practices",
-            },
-            {
-              type: "doc",
-              id: "as-code/aql/order-of-operations",
-              label: "Order of Operations",
+              label: "Best Practices",
             },
           ],
         },
