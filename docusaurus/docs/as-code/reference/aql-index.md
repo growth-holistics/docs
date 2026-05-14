@@ -14,7 +14,7 @@ AQL has a small grammar and a large function library. The sidebar reflects that:
 
 - **[AQL Expressions](/reference/aql/expression)**: the three kinds of expression you can write: table, metric, and explore.
 - **[Operators](/reference/aql/operator)**: `==`, `+`, `between`, `like`, `is null`, and the rest.
-- **[Pipe](/reference/aql/pipe)**: the `|` that chains functions together.
+- **[Pipe](/reference/aql/operator#pipe)**: the `|` that chains functions together.
 - **[AQL Types](/reference/aql/type-index)**: the type system: scalars, tables, dimensions, fields, measures.
 - **[Functions](/reference/aql/function)**: the function library, grouped by category.
 

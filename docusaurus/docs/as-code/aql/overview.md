@@ -54,7 +54,7 @@ The root cause of the problem is due to the [limitation of SQL in terms of compo
 ## Design principles
 
 - **Locality**: Common metrics-based analytics use cases can be done **locally within the metric definition**, without the need to modify the underlying data models and datasets using custom SQL.
-- **Composability**: Metrics logic can be [broken down into smaller components and incrementally composed](/reference/aql/pipe). This enhances maintainability and reusability.
+- **Composability**: Metrics logic can be [broken down into smaller components and incrementally composed](/reference/aql/operator#pipe). This enhances maintainability and reusability.
 - **Built-in analytical abilities**: Most common metrics analytics use cases can be done using a [single pre-built AQL function](/reference/aql/metric-function); more complex ones are composed from a few functions.
 - **Instant feedback**: A robust type system and IDE allow a faster feedback loop during development compared to SQL.
 - **Query performance**: Semantic understanding of metrics enables more [fine-grained performance optimization](/docs/aggregate-awareness).

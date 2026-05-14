@@ -203,7 +203,7 @@ orders
 ```
 
 :::tip Knowledge Checkpoint
-The pipe operator (`|`) chains operations on expressions. In this example, `orders | group(...)` takes `orders` and applies a group on `orders.id` to it. Learn more about [pipe operators in AQL](/reference/aql/pipe).
+The pipe operator (`|`) chains operations on expressions. In this example, `orders | group(...)` takes `orders` and applies a group on `orders.id` to it. Learn more about [pipe operators in AQL](/reference/aql/operator#pipe).
 :::
 
 When choosing the source table, always choose the one that makes logical sense for your aggregation. For example, `count(order_items, orders.id)` would count order items instead of orders.

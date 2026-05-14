@@ -1,5 +1,6 @@
 ---
 title: "AML String Interpolation"
+slug: "/reference/aml/string-interpolation"
 description: "This document describes the string interpolation feature of AML"
 sidebar_label: "AML String Interpolation"
 ---

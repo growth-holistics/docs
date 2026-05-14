@@ -1,5 +1,6 @@
 ---
 title: "AML Dataset"
+slug: "/reference/aml/dataset"
 description: "Introducing Dataset definition syntax in AML"
 ---
 :::tip Knowledge Checkpoint

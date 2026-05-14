@@ -63,4 +63,4 @@ import { example2 } from './select.js';
 - [`filter()`](/reference/aql/filter)
 - [`group()`](/reference/aql/group)
 - [`unique()`](/reference/aql/unique)
-- [Pipe operator](/reference/aql/pipe)
+- [Pipe operator](/reference/aql/operator#pipe)

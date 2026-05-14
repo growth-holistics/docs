@@ -2469,3 +2469,49 @@ redirects:
     dst: /reference/aql/window_varp
   - src: /reference/with_relationships
     dst: /reference/aql/with_relationships
+
+  # 2026-05-14: pipe operator folded into operators reference
+  - src: /reference/aql/pipe
+    dst: /reference/aql/operator#pipe
+
+  # 2026-05-14: AML Reference moved to /reference/aml/ namespace
+  - src: /as-code/aml
+    dst: /reference/aml/
+  - src: /as-code/aml/constant
+    dst: /reference/aml/constant
+  - src: /as-code/aml/dashboard
+    dst: /reference/aml/dashboard
+  - src: /as-code/aml/dataset-field
+    dst: /reference/aml/dataset-field
+  - src: /as-code/aml/dataset
+    dst: /reference/aml/dataset
+  - src: /as-code/aml/examples
+    dst: /reference/aml/examples
+  - src: /as-code/aml/extend
+    dst: /reference/aml/extend
+  - src: /as-code/aml/field
+    dst: /reference/aml/field
+  - src: /as-code/aml/func
+    dst: /reference/aml/func
+  - src: /as-code/aml/if-else
+    dst: /reference/aml/if-else
+  - src: /as-code/aml/model
+    dst: /reference/aml/model
+  - src: /as-code/aml/module
+    dst: /reference/aml/module
+  - src: /as-code/aml/partial
+    dst: /reference/aml/partial
+  - src: /as-code/aml/persistence
+    dst: /reference/aml/persistence
+  - src: /as-code/aml/query-model
+    dst: /reference/aml/query-model
+  - src: /as-code/aml/reusability-guide
+    dst: /reference/aml/reusability-guide
+  - src: /as-code/aml/string-interpolation
+    dst: /reference/aml/string-interpolation
+  - src: /as-code/aml/table-model
+    dst: /reference/aml/table-model
+  - src: /as-code/aml/types
+    dst: /reference/aml/types
+  - src: /as-code/aml/relationship
+    dst: /reference/aml/relationship

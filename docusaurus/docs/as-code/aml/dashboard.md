@@ -1,5 +1,6 @@
 ---
 title: "AML Dashboard"
+slug: "/reference/aml/dashboard"
 description: "Reference syntax for AML Dashboard"
 ---
 :::tip Knowledge Checkpoint

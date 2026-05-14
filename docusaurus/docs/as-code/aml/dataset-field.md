@@ -1,5 +1,6 @@
 ---
 title: AML Dataset Fields
+slug: "/reference/aml/dataset-field"
 description: Introducing concepts about Dimensions and Metrics in a Dataset.
 ---
 

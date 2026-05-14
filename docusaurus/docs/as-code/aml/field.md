@@ -1,5 +1,6 @@
 ---
 title: "AML Model Fields"
+slug: "/reference/aml/field"
 description: "This documentation helps you understand the basic syntax of Dimensions and Measures used in Holistics 4.0"
 ---
 :::tip Knowledge Checkpoint

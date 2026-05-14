@@ -92,7 +92,7 @@ _Sample data _
 
 Let’s define the acquisition cohort as the year that users made their first purchase.
 
-Since  `created_at` in  model `orders` is involved in the expression, `orders` is needed to be placed before [pipe](/reference/aql/pipe) further calculations. This allows `orders` left join `users` based on the relationship we've already defined in the dataset setup. 
+Since  `created_at` in  model `orders` is involved in the expression, `orders` is needed to be placed before [pipe](/reference/aql/operator#pipe) further calculations. This allows `orders` left join `users` based on the relationship we've already defined in the dataset setup. 
 
 [`dimensionalize()`](/reference/aql/dimensionalize) is also applied to group users within the same acquisition period together
 

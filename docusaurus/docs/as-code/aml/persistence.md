@@ -1,5 +1,6 @@
 ---
 title: AML Persistence
+slug: "/reference/aml/persistence"
 description: Reference for Query Model persistence Syntax
 ---
 

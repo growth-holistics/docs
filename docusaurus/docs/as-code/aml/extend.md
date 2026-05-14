@@ -1,5 +1,6 @@
 ---
 title: "AML Extend"
+slug: "/reference/aml/extend"
 description: "This document describes how to use AML Extend to enhance reusability in Holistics projects"
 sidebar_label: "AML Extend"
 ---

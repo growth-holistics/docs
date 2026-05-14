@@ -4,7 +4,7 @@ slug: '/reference/aql/function'
 description: "Index of all AQL function categories. Each category links to its own reference page listing every function in detail."
 ---
 
-AQL functions are the main building blocks of an AQL expression. They transform an input into an output based on specified arguments, and are typically combined using the [pipe operator](/reference/aql/pipe).
+AQL functions are the main building blocks of an AQL expression. They transform an input into an output based on specified arguments, and are typically combined using the [pipe operator](/reference/aql/operator#pipe).
 
 This page is the entry point for all AQL functions. Each category below links to its own reference page with the full list of functions, their signatures, and examples.
 
@@ -25,4 +25,4 @@ This page is the entry point for all AQL functions. Each category below links to
 
 - [AQL Cheatsheet -- Functions](/reference/aql/functions): flat alphabetical list to Ctrl-F
 - [Operators](/reference/aql/operator): `==`, `+`, `between`, `like`, etc.
-- [Pipe operator](/reference/aql/pipe): how functions chain together
+- [Pipe operator](/reference/aql/operator#pipe): how functions chain together

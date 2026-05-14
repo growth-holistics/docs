@@ -1,5 +1,6 @@
 ---
 title: "AML If-else"
+slug: "/reference/aml/if-else"
 description: "Control-flow expression to conditionally evaluate and return values in AML."
 sidebar_label: "AML If-else"
 ---

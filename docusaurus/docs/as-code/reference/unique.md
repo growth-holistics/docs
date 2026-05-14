@@ -43,4 +43,4 @@ import { example2 } from './unique.js';
 
 - [`group()`](/reference/aql/group)
 - [`select()`](/reference/aql/select)
-- [Pipe operator](/reference/aql/pipe)
+- [Pipe operator](/reference/aql/operator#pipe)

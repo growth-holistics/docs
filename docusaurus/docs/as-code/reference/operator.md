@@ -7,6 +7,23 @@ A key component of AQL's query syntax involves the utilization of operators to g
 
 <!-- TODO: Add Arithmetic operators -->
 
+## Pipe
+
+The pipe operator `|` chains expressions left-to-right by passing the left side as the first positional argument to the function on the right.
+
+```aml
+expr | fn(args)    // equivalent to:
+fn(expr, args)
+```
+
+Example:
+
+```aml
+orders | filter(orders.country = 'Singapore') | sum(orders.total_value)
+```
+
+For the conceptual treatment -- when pipes shine, the table-vs-scalar mental model, debugging tips -- see [The pipe operator](/as-code/aql/learn/pipe).
+
 ## Logical Operator
 These operators serve to compare values and yield a [truefalse](/reference/aql/type-truefalse) result.
 
@@ -124,13 +141,3 @@ For more information on datetime, please refer to:
     </tr>
   </tbody>
 </table>
-
-## Pipe Operator
-In AQL, we use the pipe `|` operator to combine multiple expressions into a pipeline in which the output of the previous expression will become the input for the next expression.
-
-_Example_:  
-```aml
-orders | filter(orders.country = 'Singapore') | sum(orders.total_value)
-```
-
-Check [AQL Pipe](/reference/aql/pipe) for more information on using pipe

@@ -65,7 +65,7 @@ If a step expects a table and you hand it a scalar (or vice versa), the chain br
 - Reusable fragments: `users | filter(users.is_active)` can be a building block.
 - Debugging: comment out a single line to see the intermediate result.
 
-For the full signature and edge cases, see the [pipe reference](/reference/aql/pipe).
+For the full signature and edge cases, see the [pipe reference](/reference/aql/operator#pipe).
 
 ## Next
 

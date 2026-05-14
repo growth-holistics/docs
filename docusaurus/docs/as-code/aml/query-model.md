@@ -1,5 +1,6 @@
 ---
 title: "Query Model"
+slug: "/reference/aml/query-model"
 sidebar_label: 'Query Model'
 ---
 

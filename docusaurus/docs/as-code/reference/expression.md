@@ -11,7 +11,7 @@ There are two main types of AQL expressions:
 * **[Metric expressions](/reference/aql/metric-expression)**: Expressions that represent a reusable metric, which is basically some aggregation logic with added context
 
 ### Structure
-A typical AQL expression often is a combination of AQL functions combined together using the [AQL pipe operator](/reference/aql/pipe), like the followings:
+A typical AQL expression often is a combination of AQL functions combined together using the [AQL pipe operator](/reference/aql/operator#pipe), like the followings:
 
 A query that returns the sum of values of all orders from a `order_items` table:
 ```aml

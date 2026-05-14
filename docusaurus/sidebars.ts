@@ -1377,7 +1377,6 @@ const sidebars = {
           id: "as-code/reference/operator",
           label: "Operators",
         },
-        "as-code/reference/pipe",
         {
           type: "category",
           label: "AQL Types",

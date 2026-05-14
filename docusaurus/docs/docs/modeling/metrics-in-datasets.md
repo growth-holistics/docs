@@ -118,7 +118,7 @@ table | aggregate_function(table.field)
 :::info Notes
 - Please refer to [**Aggregate Functions**](/reference/aql/aggregator-functions) document for more details on different forms of aggregation functions.
 - Please refer to [**Table Expression**](/reference/aql/table-expression) document for more details on how to construct table expressions. In this guide, we will work with a simple table expression consisting of **only a model name**.
-- The `|` symbol is the [**pipe operator**](/reference/aql/pipe) that take the result of the expression on the left and pass it as the first argument to the function on the right.
+- The `|` symbol is the [**pipe operator**](/reference/aql/operator#pipe) that take the result of the expression on the left and pass it as the first argument to the function on the right.
 :::
 
 ## Create Metrics

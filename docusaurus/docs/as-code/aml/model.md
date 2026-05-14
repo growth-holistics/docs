@@ -1,5 +1,6 @@
 ---
 title: "AML Data Model Introduction"
+slug: "/reference/aml/model"
 sidebar_label: "AML Data Model Introduction"
 ---
 

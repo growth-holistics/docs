@@ -1,5 +1,6 @@
 ---
 title: "AML Function"
+slug: "/reference/aml/func"
 description: "This document describes how to use AML Func to declare and reuse logic across an AML project"
 sidebar_label: "AML Function"
 ---

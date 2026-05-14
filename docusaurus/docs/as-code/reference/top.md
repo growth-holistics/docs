@@ -63,4 +63,4 @@ import { example4 } from './top.js';
 - [`bottom()`](/reference/aql/bottom)
 - [`group()`](/reference/aql/group)
 - [`rank()`](/reference/aql/rank)
-- [Pipe operator](/reference/aql/pipe)
+- [Pipe operator](/reference/aql/operator#pipe)

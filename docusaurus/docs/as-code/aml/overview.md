@@ -1,6 +1,6 @@
 ---
 title: "AML Overview"
-slug: "/as-code/aml/"
+slug: "/reference/aml/"
 description: "Analytical Modeling Language (AML) is used to describe data semantic model and business metrics within Holistics."
 ---
 

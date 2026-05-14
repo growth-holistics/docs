@@ -67,4 +67,4 @@ Any expression that can be used in [select](/reference/aql/select) column, can b
 - [`select()`](/reference/aql/select)
 - [`group()`](/reference/aql/group)
 - [where vs filter](/reference/aql/where-vs-filter)
-- [Pipe operator](/reference/aql/pipe)
+- [Pipe operator](/reference/aql/operator#pipe)

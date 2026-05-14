@@ -52,4 +52,4 @@ import { example3 } from './group.js';
 - [`select()`](/reference/aql/select)
 - [`filter()`](/reference/aql/filter)
 - [`unique()`](/reference/aql/unique)
-- [Pipe operator](/reference/aql/pipe)
+- [Pipe operator](/reference/aql/operator#pipe)

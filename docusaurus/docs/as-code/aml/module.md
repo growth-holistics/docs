@@ -1,5 +1,6 @@
 ---
 title: "AML Module"
+slug: "/reference/aml/module"
 description: "Use Module to group similar AMQL objects and functions together. Enable better structuring and future code reusability."
 ---
 
