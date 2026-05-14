@@ -1,15 +1,6 @@
 ---
 title: "Moving Average"
 ---
-:::tip Knowledge Checkpoint
-A grasp of these concepts will help you understand this documentation better:
-
-- [Window Functions Overview](/reference/window-function)
-- [trailing_period](/reference/trailing_period)
-- [window_avg](/reference/window_avg)
-
-:::
-
 ## Introduction
 
 Moving Average is a powerful analytical tool used to help identifying trends in time series data. By averaging the values of a variable over a rolling window, we can smooth out fluctuations and help the actual trend stands out better.

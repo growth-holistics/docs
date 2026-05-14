@@ -3,14 +3,6 @@ title: "Create Cohort Retention"
 description: "This step-by-step tutorial helps you understand and apply AQL for solving the Cohort Retention Analysis use case"
 image: "https://media.holistics.io/04d0d4ca-cohort-retention-background.png"
 ---
-:::tip Knowledge Checkpoint
-A grasp of these concepts will help you understand this documentation better:
-
-- [dimensionalize](/reference/dimensionalize)
-- [of_all](/reference/of_all)
-
-:::
-
 :::info Options to build a retention heatmap in Holistics
 We support multiple ways to build a retention heatmap. Here's a quick comparison to help you pick the right one:
 

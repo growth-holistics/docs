@@ -1,18 +1,6 @@
 ---
 title: "Perform Semi-additive Calculation"
 ---
-:::tip Knowledge Checkpoint
-A grasp of these concepts will help you understand this documentation better:
-
-- [Cross-Model Reference](/as-code/aql/learn/cross-model)
-- [aggregator-functions](/reference/aggregator-functions)
-- [where](/reference/where)
-- [of_all](/reference/of_all)
-- [unique](/reference/unique)
-- [select](/reference/select)
-
-:::
-
 ## Introduction
 
 Any calculations can be either Additive, Semi-additive, or Non-additive. 

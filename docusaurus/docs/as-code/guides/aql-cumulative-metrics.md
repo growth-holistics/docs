@@ -1,14 +1,6 @@
 ---
 title: "Create Cumulative Metrics"
 ---
-:::tip Knowledge Checkpoint
-A grasp of these concepts will help you understand this documentation better:
-
-- [Cross-Model Reference](/as-code/aql/learn/cross-model)
-- [running_total](/reference/running_total)
-
-:::
-
 ## Introduction
 
 In business analytics, aside from typical aggregation metrics, cumulative metric is an indispensable tool to understand the performance of your business over time.

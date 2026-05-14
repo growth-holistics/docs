@@ -5,18 +5,6 @@ sidebar_label: "Multi-Period KPI Summary"
 slug: "/as-code/guides/aql-multi-period-kpi-summary"
 ---
 
-:::tip Knowledge checkpoint
-A grasp of these concepts will help you understand this documentation better:
-
-- [Logical Functions (case)](/reference/logical-functions)
-- [where](/reference/where)
-- [relative_period](/reference/relative_period)
-- [Natural Time Expressions](/docs/datetimes/relative-dates)
-- [Query Model](/docs/query-models)
-- [AML Function](/as-code/aml/func)
-- [String Interpolation](/as-code/aml/string-interpolation)
-:::
-
 ## Introduction
 
 Stakeholders often want a single summary view showing key **business metrics side-by-side across several time windows**, much like an executive scorecard or a KPI summary sheet in a spreadsheet. 

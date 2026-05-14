@@ -1,14 +1,6 @@
 ---
 title: "Multiple Levels Ranking"
 ---
-:::tip Knowledge Checkpoint
-This documentation assumes you are familiar with the following concepts:
-- [Measure](/reference/type-measure)
-- [Dimension](/reference/type-dimension)
-- [Rank](/reference/rank)
-- [Dimensionalize](/reference/dimensionalize)
-:::
-
 ## Introduction
 
 The requirement to rank items in a report is a common business requirement. For example, you need to know the top-performing products in a certain aspect so you can double-down on them, or knowing the worst performing items so you can investigate for further problems.
