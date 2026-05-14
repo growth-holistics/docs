@@ -3,7 +3,7 @@ title: "AQL Best Practices"
 description: "Advisory guidance for writing AQL: model design, metric design, performance, and the SQL-to-AQL pitfalls that catch people most often."
 ---
 
-This page collects practical advice for writing AQL well. Unlike [AQL Validation Rules](/as-code/aql/validation-rules) — which lists hard constraints — these are recommendations. Following them keeps your semantic layer maintainable as it grows.
+This page collects practical advice for writing AQL well. Unlike [AQL Validation Rules](/as-code/aql/validation-rules) (which lists hard constraints), these are recommendations. Following them keeps your semantic layer maintainable as it grows.
 
 ## Model design
 
@@ -30,7 +30,7 @@ Model orders {
 
 **Don't reference dimensions without aggregating them**
 
-A metric that returns a raw dimension value is fragile — it only works when that dimension is also in the explore, and end users typically expect a metric to be a single number. Always aggregate.
+A metric that returns a raw dimension value is fragile. It only works when that dimension is also in the explore, and end users typically expect a metric to be a single number. Always aggregate.
 
 ```aml
 // ✅ Good
@@ -38,7 +38,7 @@ metric total_revenue {
   definition: @aql sum(orders.amount) ;;
 }
 
-// ❌ Bad — returns raw values, breaks when dimension isn't grouped
+// ❌ Bad: returns raw values, breaks when dimension isn't grouped
 metric total_revenue {
   definition: @aql orders.amount ;;
 }
@@ -49,7 +49,7 @@ metric total_revenue {
 Metrics should adapt to whatever grouping the end user chooses. Hard-coding a `group(... | month())` inside the metric turns it into a *table*, not a scalar, and locks downstream reports into that grain. Use grouping inside a metric only when the grouping is essential to the calculation itself (e.g., nested aggregation).
 
 ```aml
-// ❌ Bad — returns a table of monthly values, not a single number
+// ❌ Bad: returns a table of monthly values, not a single number
 metric monthly_sales {
   definition: @aql
     orders
@@ -58,12 +58,12 @@ metric monthly_sales {
   ;;
 }
 
-// ✅ Good — let the user pick the time grain in the report
+// ✅ Good: let the user pick the time grain in the report
 metric sales {
   definition: @aql sum(orders.amount) ;;
 }
 
-// ✅ Good — grouping is essential because we want avg-of-monthly-totals
+// ✅ Good: grouping is essential because we want avg-of-monthly-totals
 metric avg_monthly_sales {
   definition: @aql
     orders
@@ -92,7 +92,7 @@ metric revenue_vs_last_month {
   definition: @aql revenue - revenue_last_month ;;
 }
 
-// ❌ Bad — duplicating the base logic
+// ❌ Bad: duplicating the base logic
 metric revenue_vs_last_month {
   definition: @aql
     sum(order_items.amount)
@@ -130,7 +130,7 @@ metric average_order_value {
   definition: @aql safe_divide(revenue, order_count) ;;
 }
 
-// ❌ Bad — explodes when order_count is 0
+// ❌ Bad: explodes when order_count is 0
 metric average_order_value {
   definition: @aql revenue / order_count ;;
 }
@@ -141,7 +141,7 @@ metric average_order_value {
 Unlike SQL, AQL returns null (not 0) when a filter matches no rows. If your visualization expects 0, use `coalesce`.
 
 ```aml
-// ✅ Good — returns 0 when no completed orders exist
+// ✅ Good: returns 0 when no completed orders exist
 metric completed_orders {
   definition: @aql
     coalesce(
@@ -151,7 +151,7 @@ metric completed_orders {
   ;;
 }
 
-// ❌ Bad — returns null, which charts handle inconsistently
+// ❌ Bad: returns null, which charts handle inconsistently
 metric completed_orders {
   definition: @aql count(orders.id) | where(orders.status == 'completed') ;;
 }
@@ -172,17 +172,17 @@ Start with [Aggregate Awareness](/docs/aggregate-awareness/quick-start) for the 
 In most cases, AQL infers the source table from the expression and you don't need to specify it. When you *do* specify one (because the expression mixes models), make sure it matches the grain you're measuring.
 
 ```aml
-// ✅ Good — let AQL infer
+// ✅ Good: let AQL infer
 metric order_count {
   definition: @aql count(orders.id) ;;
 }
 
-// ✅ Good — explicit because fields span two models
+// ✅ Good: explicit because fields span two models
 metric revenue {
   definition: @aql sum(order_items, order_items.quantity * products.price) ;;
 }
 
-// ❌ Bad — explicit source contradicts what's being counted
+// ❌ Bad: explicit source contradicts what's being counted
 metric order_count {
   definition: @aql count(order_items, orders.id) ;;
   // Counts order_items rows, so an order with 5 items is counted 5 times
@@ -193,7 +193,7 @@ Rule of thumb: let AQL infer unless fields come from multiple models. When you d
 
 ### Don't assume null behaves like SQL
 
-AQL returns null (not 0) when a filter matches nothing. Plan for that with `coalesce` or `safe_divide` where it matters — see [Data quality](#data-quality) above.
+AQL returns null (not 0) when a filter matches nothing. Plan for that with `coalesce` or `safe_divide` where it matters -- see [Data quality](#data-quality) above.
 
 ## See also
 
