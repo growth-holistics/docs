@@ -21,17 +21,6 @@ This page is the entry point for all AQL functions. Each category below links to
 | [SQL Passthrough Functions](/reference/aql/sql-passthrough-functions) | Escape hatch to call native database functions when AQL doesn't cover what you need. |
 | [Miscellaneous Functions](/reference/aql/miscellaneous-functions) | `cast`, `is_at_level`, and other one-offs. |
 
-## Dedicated pages vs. grouped pages
-
-Not every AQL function has its own reference page. A function gets a dedicated page when it has non-trivial semantics -- Level of Detail, window framing, time shifting -- or interacts with other AQL machinery like filters, grain, or relationships. Pure scalar helpers (math, text manipulation, casts, null handling) stay on their category page, where you can scan them all at once.
-
-The split, concretely:
-
-- **Has its own page**: Table, Condition, Relationship, LOD, Time-based, and Window functions. Each has its own URL under `/reference/{name}`.
-- **Lives on a category page**: Aggregation, Logical, Math, Text, AI, Time Intelligence, Null/Zero, SQL Passthrough, and Miscellaneous functions. Find them via anchors like `/reference/aql/math-functions#round`.
-
-If a function feels under-documented for the depth you need, that's the right signal to file an issue -- the tier rule should make documents easier to navigate, not gate useful detail.
-
 ## See also
 
 - [AQL Cheatsheet -- Functions](/reference/aql/functions): flat alphabetical list to Ctrl-F
