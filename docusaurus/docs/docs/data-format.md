@@ -93,7 +93,10 @@ A Boolean value of either a True or False. We do not support formatting for this
 
 ## Data format
 
-In Holistics, you can set a field’s data format in the **Visualization settings** or in **Data Modeling** layer. Please note that different [Data Types](/docs/data-types) will have different Data formats.
+In Holistics, you can set a field's data format in the **Visualization settings** or in the **Data Modeling** layer. Please note that:
+
+- Different [data types](/docs/data-types) will have different Data formats.
+- Data formats only affect how values appear visually in charts and tables. Dashboard interactions like filtering, sorting, and drill-through operate on the original (unformatted) data values.
 
 ### Data format in Visualization settings
 

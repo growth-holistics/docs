@@ -1,109 +1,76 @@
 ---
 title: "Local development with external IDEs"
 sidebar_label: "Local Development"
-description: "Develop Holistics analytics code locally using VS Code, Cursor, or any IDE of your choice"
+description: "Develop Holistics analytics code locally using VS Code, Cursor, or any IDE of your choice, with continuous bidirectional sync between local and cloud via the Holistics CLI."
 ---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
 ## Introduction
 
-Holistics is built for development outside the UI. Everything in Holistics (models, datasets, metrics, dashboards) is defined as code, version controlled in Git, and can be managed through CLI and API.
+This guide walks you through a typical local development workflow using your preferred IDE, with continuous 2-way sync between your local files and Holistics.
 
-This guide walks you through a typical local development workflow using your preferred IDE.
+<VideoPlayer src="https://media.holistics.io/bdbd3a0f--Captions--Local-dev-experience.mp4" width="100%" />
 
 ## Prerequisites
 
 Before you begin, make sure you have:
 
 - A Holistics project [connected to an external Git repository](/docs/git-version-control/external-git) (GitHub, GitLab, Bitbucket, etc.)
-- Git installed on your local machine
-- An IDE of your choice (VSCode, Cursor, etc.)
-- _(Optional)_ [Holistics CLI](/docs/cli) installed
-  - Not required, but helpful for validating AML code locally when switching between the Holistics UI and your editor
+- [Holistics CLI](/docs/cli) installed and authenticated
 
 ## Development workflow
 
-Here's the typical workflow for developing Holistics analytics code locally:
+Here's the typical workflow for developing Holistics locally:
 
 ```mermaid
 sequenceDiagram
     actor Dev as Developer
     participant IDE as Local IDE
-    participant Repo as Remote Repository<br/>(GitHub/GitLab/Bitbucket)
     participant H as Holistics
+    participant Repo as Remote Git Repository
 
-    Note over IDE,H: One-time Setup
-    H->>Repo: Connect project to external Git
-    Repo->>IDE: git clone
-    IDE->>IDE: git checkout -b feature/branch
+    Note over IDE,H: Git Setup
+    IDE->>IDE: holistics sync-code .
 
     rect rgb(240, 248, 255)
-    Note over IDE,H: Local → Remote → Holistics
-        IDE->>IDE: Edit AML files
-        IDE->>IDE: Validate (holistics aml validate)
-        IDE->>Repo: git commit & push
-        Repo-->>H: Sync changes
-        Dev->>H: Switch to branch & refresh
+    Note over IDE,H: Active development (continuous bidirectional sync)
+        IDE->>H: Save AML file → sync to dev branch
+        Dev->>H: Preview / edit in Holistics UI
+        H->>IDE: Sync changes back to local file
     end
 
     rect rgb(255, 245, 238)
-    Note over IDE,H: Holistics → Remote → Local
-        Dev->>H: Make changes in UI<br/>(e.g. reposition dashboard widgets)
-        Dev->>H: Commit changes in Holistics
-        H->>Repo: Auto-push to branch
-        Repo->>IDE: git pull
+    Note over IDE,Repo: Ship to production
+        IDE->>Repo: git add / commit / push
+        Repo->>Repo: Review & merge PR
+        Repo-->>H: Auto-publish or manual deploy
     end
-
-    Note over IDE,H: Ship
-    IDE->>Repo: Create Pull Request
-    Repo->>Repo: Review & merge
-    Repo-->>H: Auto-publish or manual deploy
 ```
 
-How it works:
+### 1. Enable Git Workflow and connect repository
 
-- **One-time setup:**
-  - [Connect your Holistics project to an external Git repo](/docs/git-version-control/external-git)
-  - Clone and create a branch
-- **2 ways to develop:**
-  - **Local → Remote → Holistics:**
-    - Edit AML files in your IDE, validate with the CLI, then commit and push
-    - Holistics syncs your changes automatically
-  - **Holistics → Remote → Local:**
-    - Make changes directly in Holistics (for example, reposition dashboard widgets)
-    - Commit in Holistics
-    - `git pull` locally
-- **Ship:**
-  - Create a pull request
-  - Review and merge
-  - Publish via the UI or [API](/docs/continuous-integration/auto-publish)
+In Holistics, enable **Git Workflow** for your project and connect it to an external Git repository (GitHub, GitLab, or Bitbucket).
 
-:::tip
-Unlike purely local-first tools, Holistics supports **making changes in both the UI and your local IDE** because **some tasks like repositioning dashboard widgets are easier in the UI**. Just commit in Holistics, it will automatically sync to remote repository, and from there you can pull locally.
-:::
+This is a one-time setup per project.
 
-### 1. Clone your repository
+See [Connect to an external Git repository](/docs/git-version-control/external-git) for the full guide.
 
-Clone your Holistics project repository to your local machine:
+### 2. Set up your local project
+
+Clone the repository, create a branch, and open it in your IDE:
 
 ```bash
-git clone git@github.com:your-org/your-holistics-repo.git
-cd your-holistics-repo
-```
-
-### 2. Create a development branch
-
-Create a new branch for your changes:
-
-```bash
+git clone git@github.com:your-org/your-holistics-repository.git
+cd your-holistics-repository
 git checkout -b feature/add-new-dashboard
 ```
 
-### 3. Make changes in your IDE
-
-Open the project in your preferred IDE and start editing AML files. Your project structure typically looks like:
+A typical project structure looks like:
 
 ```
-your-holistics-repo/
+your-holistics-repository/
 ├── models/
 │   ├── orders.model.aml
 │   └── users.model.aml
@@ -113,9 +80,93 @@ your-holistics-repo/
     └── sales_overview.page.aml
 ```
 
-### 4. (Optional) Validate your code
+### 3. Authenticate the CLI and start the sync
 
-Before pushing, validate your changes using one of these methods:
+First, authenticate the CLI with your Holistics API key (find it under `Users > Settings` in the Holistics app). Pick your region:
+
+<p className="picker-label">App domain</p>
+
+<Tabs groupId="holistics-region" queryString className="tabs--button">
+  <TabItem value="apac" label="APAC (secure.holistics.io)">
+
+    ```bash
+    holistics auth secure <api_key>
+    ```
+
+  </TabItem>
+  <TabItem value="us" label="US (us.holistics.io)">
+
+    ```bash
+    holistics auth us <api_key>
+    ```
+
+  </TabItem>
+  <TabItem value="eu" label="EU (eu.holistics.io)">
+
+    ```bash
+    holistics auth eu <api_key>
+    ```
+
+  </TabItem>
+</Tabs>
+
+A successful auth prints:
+
+```
+Logging into https://<secure/us/eu>.holistics.io
+Authentication successful. Info:
+- ID: 12345
+- Email: user@acme.com
+- Server URL: https://<secure/us/eu>.holistics.io
+```
+
+See [Holistics CLI](/docs/cli) for full auth options.
+
+Then, from the project root, start continuous bidirectional sync between your local files and the Holistics cloud dev branch:
+
+```bash
+holistics sync-code .
+```
+
+![](https://media.holistics.io/b13f5d0b-CleanShot-2026-05-14-at-16-49-16.gif)
+
+Leave this running in a terminal tab while you work. Local file saves push to the cloud within seconds, and the browser preview updates without a manual refresh. Edits made in the Holistics UI flow back to your local files automatically.
+
+To stop the sync, press `Ctrl+C`.
+
+### 4. Ship to production
+
+When your change is ready for review, commit and push your branch:
+
+```bash
+git add .
+git commit -m "Add new sales dashboard"
+git push -u origin feature/add-new-dashboard
+```
+
+Then open a pull request through:
+
+- Your Git tooling (`gh pr create`, GitLab CLI, etc.)
+- Your Git host's web UI (GitHub, GitLab, etc.)
+- The [Holistics web UI](/docs/continuous-integration/github-pr-workflow)
+
+### 5. Code review and merge
+
+Have your team review the changes. Once approved, merge to your master branch.
+
+### 6. Publish
+
+Publish either:
+
+- Manually through the Holistics UI
+- Set up a GitHub Action to auto-publish on merge using the [Publish API](/docs/continuous-integration/auto-publish)
+- Call the Publish API locally
+
+## Tooling
+
+### Validation
+
+You can validate your AML at any time, either locally with the CLI or in CI/CD with the Validation API:
 
 - **[CLI validation](/docs/cli/aml#validate)** for local validation:
 
@@ -136,48 +187,11 @@ Before pushing, validate your changes using one of these methods:
 
 Both approaches integrate cleanly into CI/CD workflows. For example, you can set up a GitHub Action to run `holistics aml validate` on every push to ensure code quality before merging.
 
-### 5. Push and preview
-
-Push your changes to your branch:
-
-```bash
-git add .
-git commit -m "Add new sales dashboard"
-git push -u origin feature/add-new-dashboard
-```
-
-In the Holistics web UI, switch to your branch to preview your changes.
-
-### 6. Create a pull request
-
-Create a pull request either:
-
-- Locally via your Git tooling (`gh pr create`, GitLab CLI, etc.)
-- Through your Git hosting provider's web UI (GitHub, GitLab, etc.)
-- Through the [Holistics web UI](/docs/continuous-integration/github-pr-workflow)
-
-### 7. Code review and merge
-
-Have your team review the changes. Once approved, merge to your master branch.
-
-### 8. Publish
-
-Publish either:
-
-- Manually through the Holistics UI
-- Set up a GitHub Action to auto-publish on merge using the [Publish API](/docs/continuous-integration/auto-publish)
-- Call the Publish API locally
-
-## IDE tooling
-
 ### VS Code extension
 
-We offer a [VS Code extension](https://marketplace.visualstudio.com/items?itemName=holistics.holistics-aml-vscode-ext) that enhances your local development experience with:
+We offer a [VS Code extension](https://marketplace.visualstudio.com/items?itemName=holistics.holistics-aml-vscode-ext) that supports syntax highlighting, autocomplete, hover information, and go-to-definition.
 
-- **Syntax highlighting** for AML files
-- **Autocomplete** for AML keywords and properties
-- **Hover information** showing documentation for AML elements
-- **Go-to-definition** to navigate between models, datasets, and dashboards
+![Holistics VS Code extension](https://media.holistics.io/e9134fc2-holistics-vscode-extension.png)
 
 To install, search for "Holistics" in the VS Code Extensions marketplace, or run:
 
@@ -185,27 +199,69 @@ To install, search for "Holistics" in the VS Code Extensions marketplace, or run
 code --install-extension holistics.holistics-aml-vscode-ext
 ```
 
-### Other IDEs
+### MCP Server
 
-AML files are plain text, so any IDE works for editing. Popular choices include:
+The [Holistics MCP Server](/docs/ai/mcp-server) gives AI coding agents (Claude Code, Cursor, Codex, etc.) live access to your Holistics workspace. It exposes tools to:
 
-- **Cursor**
-- **JetBrains IDEs**
-- **Vim/Neovim**
-- **Zed**
+- Explore datasets, models, and dimensions
+- Execute AQL queries
+- Execute visualizations
+- Inspect data sources and table schemas
+- Search Holistics docs
 
-### AI-assisted development
+### AI Skills
 
-Use AI coding tools like Claude Code or Cursor with Holistics' [MCP Server](/docs/ai/mcp-server) to:
+The [holistics/skills](https://github.com/holistics/skills) repo packages reusable AML/AQL/analytics workflows as plugins. Relevant for local AMQL development:
 
-- Query your data using natural language
+- `holistics-development` — building AMQL projects (models, datasets, dashboards) with coding agents
+
+Install in Claude Code via the plugin marketplace:
+
+```
+/plugin marketplace add holistics/skills
+```
+
+Then install the plugins you need via `/plugin` > `Marketplaces` > `holistics-skills` > `Browse plugins` > `holistics-development`.
+
+For other AI agents, import the skill files directly from the repo.
+
+### Lineage
+
+:::tip Coming soon
+`holistics aml lineage` will let you dump your project's lineage graph as JSON for refactor planning and integrations with external metadata tools. Stay tuned.
+:::
+
+### Publish API
+
+Trigger a publish from a script or CI/CD using the [`submit_publish` endpoint](/api/v2/reference/aml-studio-projects-submit-deploy). The endpoint returns a job ID that you can poll via `/jobs/<id>/result` for completion.
+
+```bash
+curl -X POST \
+  -H "X-Holistics-Key: $HOLISTICS_API_KEY" \
+  -H "Content-Type: application/json" \
+  "https://<your-holistics-domain>/api/v2/aml_studio/projects/submit_publish"
+```
+
+Expected response:
+
+```json
+{
+  "job": {
+    "id": "abc123",
+    "status": "running"
+  }
+}
+```
+
+Pair this with the [Validation API](/docs/continuous-integration/validation-api) on PRs and an auto-publish action on merge for end-to-end CI/CD. See [Auto-publish on merge](/docs/continuous-integration/auto-publish) for a full GitHub Action example.
 
 ## Troubleshooting
 
 ### Changes not appearing in Holistics
 
-- Make sure you've pushed to the correct branch
-- In the Holistics UI, switch to your branch and click refresh
+- Confirm `holistics sync-code .` is still running in your terminal (it stops on `Ctrl+C` or when the terminal closes)
+- Make sure you're previewing the same branch the sync is configured for
+- If `sync-code` is not running, you can fall back to `git commit && git push` and switch branches in the Holistics UI to preview
 
 ### Validation errors
 
@@ -214,7 +270,7 @@ Use AI coding tools like Claude Code or Cursor with Holistics' [MCP Server](/doc
 
 ### Merge conflicts
 
-- If both local and UI changes were made on the same branch, resolve conflicts locally with `git pull` before pushing
+- If both local and UI changes were made on the same branch, resolve conflicts locally with `git pull --rebase` before pushing
 
 ## What's next
 

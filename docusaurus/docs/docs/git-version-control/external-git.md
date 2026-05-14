@@ -29,7 +29,7 @@ When you connect an external repository, Holistics mirrors your analytics code t
 
 Holistics supports two connection methods. Pick the one that fits your setup:
 
-### [Upcoming] GitHub App (recommended for GitHub users)
+### GitHub App (recommended for GitHub users)
 
 Connect at the **organization level**. One setup enables both code sync and PR workflow, with no SSH keys or personal access tokens to manage. The integration belongs to the organization, so team changes don't break anything.
 

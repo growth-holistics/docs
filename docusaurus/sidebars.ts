@@ -1169,7 +1169,7 @@ const sidebars = {
           items: [
             { type: "doc", id: "docs/authentication/sso/index", label: "Overview" },
             { type: "doc", id: "docs/authentication/sso/okta", label: "Okta" },
-            { type: "doc", id: "docs/authentication/sso/azure-active-directory", label: "Azure AD" },
+            { type: "doc", id: "docs/authentication/sso/entra-id", label: "Entra ID (Azure AD)" },
           ],
         },
         {
@@ -1760,6 +1760,7 @@ const sidebars = {
       link: { type: "doc", id: "docs/cli/index" },
       items: [
         { type: "doc", id: "docs/cli/index", label: "CLI Overview" },
+        { type: "doc", id: "docs/cli/sync-code", label: "sync-code Command" },
         { type: "doc", id: "docs/cli/aml", label: "AML Commands" },
         { type: "doc", id: "docs/cli/dbt", label: "dbt Commands" },
       ],

@@ -1601,7 +1601,7 @@ redirects:
 
   # 2025-05-16
   - src: /docs/sso-integration-with-azure
-    dst: /docs/authentication/sso/azure-active-directory
+    dst: /docs/authentication/sso/entra-id
 
   # 2025-05-16
   - src: /docs/sso-integration-with-okta
@@ -2090,6 +2090,12 @@ redirects:
   - src: /docs/ai/roadmap
     dst: /docs/ai
 
+  # 2026-05-08: Azure AD SSO doc renamed to Entra ID following Microsoft rebrand
+  - src: /docs/authentication/sso/azure-active-directory
+    dst: /docs/authentication/sso/entra-id
+  - src: /docs/authentication/sso/azure-ad
+    dst: /docs/authentication/sso/entra-id
+
   # 2026-05-14: Stub aql-error page removed; canonical error reference is /as-code/reference/error-reference
   - src: /as-code/reference/aql-error
     dst: /as-code/reference/error-reference
@@ -2309,3 +2315,7 @@ redirects:
   # 2026-05-14: order-of-executions renamed to order-of-operations, moved from /amql/ to /aql/
   - src: /as-code/amql/aql-order-of-executions
     dst: /as-code/aql/order-of-operations
+
+  # 2026-05-15: renamed filter-auto-apply release note to auto-run-on-changes
+  - src: /release-notes/filter-auto-apply
+    dst: /release-notes/auto-run-on-changes
