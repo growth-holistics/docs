@@ -213,7 +213,7 @@ The result:
 
 The moving average value of the first two rows is low because we only take 1 and 2 months’ revenue and divide by 3. In visualization, we can filter them out if it makes more sense for our report.
 
-#### 2.1. Using `window_avg()`
+#### 2.2. Using `window_avg()`
 
 With `window_avg()`, we will need to specify the following:
 - **Aggregation window:** `-2..0` means "from 2 previous rows to the current row"

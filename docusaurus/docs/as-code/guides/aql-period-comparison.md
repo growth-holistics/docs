@@ -82,7 +82,7 @@ You may consider writing measure that relatively changes based on the present pe
   measure percent_change_previous_year {
     label: "Percent Change Previous Year"
     type: "number"
-    definition: @aql safe_divde(
+    definition: @aql safe_divide(
         (orders.count_orders - orders.count_orders_previous_year)*1.0,
         orders.count_orders_previous_year
       );;
