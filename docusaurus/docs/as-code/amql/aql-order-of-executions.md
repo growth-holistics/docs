@@ -1,5 +1,5 @@
 ---
-title: 'Order of Operations — Deep Dive'
+title: 'Order of Operations'
 description: "When filters fire, when metrics evaluate, and why an of_all() can make a dimension filter look ignored."
 ---
 

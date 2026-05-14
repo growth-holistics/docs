@@ -27,18 +27,7 @@ Model orders {
 
 Now anywhere you used to write `count(orders.id)`, you can just write `orders.total_orders`. Reports show the same number. Change the formula here once, every report updates.
 
-## Why this is a bigger deal than it looks
-
-A metric isn't just shorthand. The same metric **adapts to whatever context you put it in**:
-
-```aml
-// In a report grouped by country → revenue per country
-// In a report grouped by month  → revenue per month
-// In a report with no grouping  → grand total revenue
-revenue
-```
-
-That's the part SQL can't do cleanly. In SQL you'd write three different queries; here it's one definition.
+This is the *"same metric, three reports"* behavior previewed in [What AQL Is For](/as-code/aql/learn/what-aql-is-for) — you've now seen the syntax that makes it work. [Metric Context](/as-code/aql/learn/metric-context) (next page) explains how the adaptation actually happens.
 
 ## Metrics can include their own filter
 
@@ -65,6 +54,8 @@ metric orders_per_user {
 This is the heart of the language. You build a small vocabulary of trusted metrics, then derive everything else from them.
 
 ## Two homes for a metric
+
+Holistics uses two words deliberately: a **measure** is defined on a model, a **metric** is defined on a dataset. They're the same kind of thing — a named, reusable AQL expression — at different scopes.
 
 - **In a model** as a `measure {}` — when the metric is naturally tied to that one table.
 - **In a dataset** as a `metric {}` — when the metric spans multiple models (e.g. revenue = sum of `order_items.quantity * products.price`).

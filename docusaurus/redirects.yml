@@ -2281,3 +2281,7 @@ redirects:
   - src: /as-code/aql/learn
     dst: /as-code/aql/
 
+  # 2026-05-14: what-is-a-metric retired; terminology folded into defining-a-metric, narrative covered by overview + aql-vs-sql + what-aql-is-for
+  - src: /docs/what-is-a-metric
+    dst: /as-code/aql/learn/what-aql-is-for
+

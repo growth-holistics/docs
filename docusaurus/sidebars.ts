@@ -324,6 +324,11 @@ const sidebars = {
               id: "docs/modeling/dimensions-in-datasets",
               label: "Build Dataset Dimensions",
             },
+            {
+              type: "doc",
+              id: "docs/modeling/metrics-in-datasets",
+              label: "Create Dataset Metrics",
+            },
           ],
         },
         {
@@ -547,7 +552,7 @@ const sidebars = {
         {
           type: "doc",
           id: "as-code/aql/from-sql",
-          label: "Learn AQL from SQL Background",
+          label: "From SQL",
         },
         {
           type: "category",
@@ -573,17 +578,17 @@ const sidebars = {
               id: "as-code/aql/learn/grouping",
               label: "Grouping and Aggregation",
             },
+            {
+              type: "doc",
+              id: "as-code/aql/learn/cross-model",
+              label: "Cross-Model Queries",
+            },
           ],
         },
         {
           type: "category",
           label: "Metrics",
           items: [
-            {
-              type: "doc",
-              id: "as-code/aql/learn/cross-model",
-              label: "Cross-Model Queries",
-            },
             {
               type: "doc",
               id: "as-code/aql/learn/defining-a-metric",
@@ -618,61 +623,59 @@ const sidebars = {
           ],
         },
         {
-          type: "doc",
-          id: "as-code/aql/where-to-define-aql",
-          label: "Where to Define AQL",
-        },
-        {
           type: "category",
-          label: "Examples & Recipes",
+          label: "Cookbook",
           items: [
+            "as-code/amql/metrics-by-example",
             {
-              type: "category",
-              label: "Cookbook",
-              items: [
-                "as-code/amql/metrics-by-example",
-                {
-                  type: "doc",
-                  id: "as-code/amql/single-vs-multiple-aggregation-metrics",
-                  label: "Choosing a Metric Pattern",
-                },
-              ],
+              type: "doc",
+              id: "as-code/amql/single-vs-multiple-aggregation-metrics",
+              label: "Choosing a Metric Pattern",
             },
-            {
-              type: "category",
-              label: "Walkthrough",
-              link: { type: "doc", id: "as-code/aql/in-action/index" },
-              items: [
-                "as-code/aql/in-action/reusable-metrics-and-filters",
-                "as-code/aql/in-action/cross-model-and-ratios",
-                "as-code/aql/in-action/dimensionalize",
-                "as-code/aql/in-action/level-of-detail-and-nesting",
-                "as-code/aql/in-action/windows-and-time",
-              ],
-            },
-          ],
-        },
-        {
-          type: "category",
-          label: "Deep Dives",
-          items: [
             {
               type: "doc",
               id: "as-code/amql/level-of-detail",
-              label: "Level of Detail (full)",
+              label: "LoD: Real-World Patterns",
             },
             {
-              type: "doc",
-              id: "as-code/amql/aql-order-of-executions",
-              label: "Order of Operations",
+              type: "category",
+              label: "Time-based Calculations",
+              items: [
+                "as-code/guides/aql-moving-average",
+                "as-code/guides/aql-period-comparison",
+                "as-code/guides/aql-cohort-retention",
+                "as-code/guides/aql-cumulative-metrics",
+                "as-code/guides/aql-multi-period-kpi-summary",
+              ],
             },
-            "docs/modeling/what-is-a-metric",
-            "docs/modeling/metrics-in-datasets",
+            {
+              type: "category",
+              label: "Multi-aggregation Metrics",
+              items: [
+                "as-code/guides/aql-percent-of-total",
+                "as-code/guides/aql-nested-aggregation",
+                "as-code/guides/aql-rank",
+              ],
+            },
+            "as-code/guides/aql-semi-additive-calculation",
+            "as-code/guides/aql-customer-order-frequency",
           ],
         },
         {
           type: "category",
-          label: "Rules & Best Practices",
+          label: "Walkthrough",
+          link: { type: "doc", id: "as-code/aql/in-action/index" },
+          items: [
+            "as-code/aql/in-action/reusable-metrics-and-filters",
+            "as-code/aql/in-action/cross-model-and-ratios",
+            "as-code/aql/in-action/dimensionalize",
+            "as-code/aql/in-action/level-of-detail-and-nesting",
+            "as-code/aql/in-action/windows-and-time",
+          ],
+        },
+        {
+          type: "category",
+          label: "Mechanics & Best Practices",
           items: [
             {
               type: "doc",
@@ -683,6 +686,16 @@ const sidebars = {
               type: "doc",
               id: "as-code/aql/best-practices",
               label: "AQL Best Practices",
+            },
+            {
+              type: "doc",
+              id: "as-code/aql/where-to-define-aql",
+              label: "Where to Define AQL",
+            },
+            {
+              type: "doc",
+              id: "as-code/amql/aql-order-of-executions",
+              label: "Order of Operations",
             },
           ],
         },
@@ -1027,34 +1040,7 @@ const sidebars = {
           type: "category",
           label: "Popular Use Cases",
           items: [
-            {
-              type: "category",
-              label: "Time-based Calculations",
-              items: [
-                "as-code/guides/aql-moving-average",
-                "as-code/guides/aql-period-comparison",
-                "as-code/guides/aql-cohort-retention",
-                "as-code/guides/aql-cumulative-metrics",
-                "as-code/guides/aql-multi-period-kpi-summary",
-              ],
-            },
-            {
-              type: "category",
-              label: "Non and semi-additive metrics",
-              items: [
-                "docs/modeling/non-additive-metrics",
-                "as-code/guides/aql-semi-additive-calculation",
-              ],
-            },
-            {
-              type: "category",
-              label: "Multiple-aggregation metrics",
-              items: [
-                "as-code/guides/aql-percent-of-total",
-                "as-code/guides/aql-nested-aggregation",
-                "as-code/guides/aql-rank",
-              ],
-            },
+            "docs/modeling/non-additive-metrics",
             {
               type: "category",
               label: "Analytics reusability use cases",
@@ -1072,7 +1058,6 @@ const sidebars = {
             "guides/setting-goal-metric-in-holistics",
             "guides/adding-annotations-to-charts",
             "guides/filter-array-field",
-            "as-code/guides/aql-customer-order-frequency",
             "docs/show-all-dim-values",
           ],
         },

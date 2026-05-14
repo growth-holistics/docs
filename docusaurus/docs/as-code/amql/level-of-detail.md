@@ -1,10 +1,10 @@
 ---
-title: 'Level of Detail (LoD) — Deep Dive'
-description: 'In-depth treatment of Level of Detail in AQL: of_all(), nested aggregation, dimensionalize(), and is_at_level().'
+title: 'LoD: Real-World Patterns'
+description: 'Worked examples of Level of Detail in AQL: of_all(), nested aggregation, dimensionalize(), and is_at_level().'
 ---
 
 :::tip Short version
-For the concept-first intro, see **[Learn AQL → Level of Detail](/as-code/aql/learn/level-of-detail)**. This page is the long-form deep dive with all four real-world patterns.
+For the concept-first intro, see **[Learn AQL → Level of Detail](/as-code/aql/learn/level-of-detail)**. This page walks through four real-world patterns end to end.
 :::
 
 ## What LoD is
