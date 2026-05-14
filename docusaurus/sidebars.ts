@@ -328,13 +328,27 @@ const sidebars = {
         },
         {
           type: "category",
-          label: "Build Metrics",
+          label: "Modeling as Code (AML)",
           items: [
-            "docs/modeling/what-is-a-metric",
-            "docs/modeling/metrics-in-datasets",
-            "as-code/amql/single-vs-multiple-aggregation-metrics",
-            "as-code/amql/level-of-detail",
-            "as-code/amql/metrics-by-example",
+            "as-code/aml/overview",
+            "as-code/amql/aml-vs-yaml",
+            "as-code/amql/design-principles",
+            "as-code/aml/examples",
+            {
+              type: "category",
+              label: "Reusability",
+              link: { type: "doc", id: "as-code/aml/reusability-overview" },
+              items: [
+                "as-code/aml/reusability-guide",
+                "as-code/aml/constant",
+                "as-code/aml/func",
+                "as-code/aml/extend",
+                "as-code/aml/partial",
+                "as-code/aml/string-interpolation",
+                "as-code/aml/if-else",
+                "as-code/aml/module",
+              ],
+            },
           ],
         },
         {
@@ -507,77 +521,126 @@ const sidebars = {
       ],
     },
 
-    // ===== AML & AQL (concepts, getting started, troubleshooting) =====
-    // Pure-lookup material (language elements, function signatures, types,
-    // error codes) lives in the separate Reference topnav. This section is
-    // for readers learning the languages or hitting a problem.
+    // ===== AQL (querying language; metric-centric learning track) =====
+    // AML (the modeling DSL) lives in the Semantic Layer & Modeling section as
+    // "Modeling as Code". Pure-lookup material lives in the Reference topnav.
     {
       type: "category",
       collapsible: false,
-      label: "AML & AQL",
+      label: "AQL",
       items: [
         {
-          type: "category",
-          label: "AMQL",
-          items: [
-            "as-code/amql/index",
-            "as-code/amql/design-principles",
-          ],
+          type: "doc",
+          id: "as-code/aql/overview",
+          label: "Overview",
         },
         {
           type: "category",
-          label: "AML (Modeling Language)",
+          label: "Quick Start",
           items: [
-            "as-code/aml/overview",
-            "as-code/aml-vs-yaml",
-            "as-code/aml/examples",
-            "as-code/aml/reusability-overview",
-          ],
-        },
-        {
-          type: "category",
-          label: "AQL (Querying Language)",
-          items: [
-            "as-code/aql/overview",
-            "as-code/aql/aql-vs-sql",
             {
-              type: "category",
-              label: "Getting Started",
-              link: { type: "doc", id: "as-code/aql/getting-started" },
-              items: [
-                {
-                  type: "doc",
-                  id: "as-code/aql/where-to-define-aql",
-                  label: "Where to Define AQL",
-                },
-                {
-                  type: "doc",
-                  id: "as-code/aql/aql-in-action",
-                  label: "AQL in Action",
-                },
-                {
-                  type: "doc",
-                  id: "as-code/aql/from-sql",
-                  label: "From SQL Background",
-                },
-              ],
+              type: "doc",
+              id: "as-code/aql/learn-in-30-minutes",
+              label: "AQL in 30 Minutes",
             },
             {
               type: "doc",
-              id: "as-code/aql/validation-rules-best-practices",
-              label: "Rules & Best Practices",
+              id: "as-code/aql/where-to-define-aql",
+              label: "Where to Define AQL",
+            },
+          ],
+        },
+        {
+          type: "category",
+          label: "For SQL Users",
+          items: [
+            {
+              type: "doc",
+              id: "as-code/aql/aql-vs-sql",
+              label: "AQL vs SQL",
             },
             {
-              type: "category",
-              label: "Concepts",
-              link: { type: "doc", id: "as-code/amql/aql-concepts" },
-              items: [
-                "as-code/amql/aql-concepts-row",
-                "as-code/amql/cross-model-reference",
-                "as-code/amql/aql-concepts-grouping",
-                "as-code/amql/aql-concepts-context",
-                "as-code/amql/aql-order-of-executions",
-              ],
+              type: "doc",
+              id: "as-code/aql/from-sql",
+              label: "Learn AQL from SQL Background",
+            },
+          ],
+        },
+        {
+          type: "category",
+          label: "Core Concepts",
+          link: { type: "doc", id: "as-code/amql/aql-concepts" },
+          items: [
+            {
+              type: "doc",
+              id: "as-code/amql/aql-concepts-row",
+              label: "Current Row",
+            },
+            {
+              type: "doc",
+              id: "as-code/amql/cross-model-reference",
+              label: "Cross-Model Calculation",
+            },
+            {
+              type: "doc",
+              id: "as-code/amql/aql-concepts-grouping",
+              label: "Grouping & Aggregation",
+            },
+            {
+              type: "doc",
+              id: "as-code/amql/aql-concepts-context",
+              label: "Metric Context",
+            },
+            {
+              type: "doc",
+              id: "as-code/amql/level-of-detail",
+              label: "Level of Detail",
+            },
+            {
+              type: "doc",
+              id: "as-code/amql/aql-order-of-executions",
+              label: "Order of Operations",
+            },
+          ],
+        },
+        {
+          type: "category",
+          label: "Metrics",
+          items: [
+            "docs/modeling/what-is-a-metric",
+            "docs/modeling/metrics-in-datasets",
+            {
+              type: "doc",
+              id: "as-code/amql/single-vs-multiple-aggregation-metrics",
+              label: "Choosing a Metric Pattern",
+            },
+          ],
+        },
+        {
+          type: "category",
+          label: "Patterns & Examples",
+          items: [
+            "as-code/amql/metrics-by-example",
+            {
+              type: "doc",
+              id: "as-code/aql/aql-in-action",
+              label: "AQL in Action",
+            },
+          ],
+        },
+        {
+          type: "category",
+          label: "Rules & Best Practices",
+          items: [
+            {
+              type: "doc",
+              id: "as-code/aql/validation-rules",
+              label: "AQL Validation Rules",
+            },
+            {
+              type: "doc",
+              id: "as-code/aql/best-practices",
+              label: "AQL Best Practices",
             },
           ],
         },
@@ -1269,6 +1332,7 @@ const sidebars = {
         {
           type: "category",
           label: "Reusability Primitives",
+          link: { type: "doc", id: "as-code/aml/reusability-overview" },
           items: [
             "as-code/aml/constant",
             "as-code/aml/func",
@@ -1313,6 +1377,11 @@ const sidebars = {
             "as-code/reference/operator",
             "as-code/reference/pipe",
             {
+              type: "doc",
+              id: "as-code/aql/validation-rules",
+              label: "Validation Rules",
+            },
+            {
               type: "category",
               label: "AQL Types",
               link: { type: "doc", id: "as-code/reference/type-index" },
@@ -1330,6 +1399,8 @@ const sidebars = {
                 },
                 "as-code/reference/type-table",
                 "as-code/reference/type-dimension",
+                "as-code/reference/type-field",
+                "as-code/reference/type-measure",
               ],
             },
           ],
