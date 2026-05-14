@@ -6,7 +6,7 @@ description: "Control which dashboards each user role sees by creating multiple 
 
 ## Introduction
 
-Control which dashboards each user sees based on their role. On a marketplace platform, sellers see sales and inventory dashboards, buyers see order history and spending analytics, and admins get a platform-wide overview — each sees only what's relevant to them.
+Control which dashboards each user sees based on their role. On a marketplace platform, sellers see sales and inventory dashboards, buyers see order history and spending analytics, and admins get a platform-wide overview -- each sees only what's relevant to them.
 
 | Role | What they see |
 |------|---------------|
@@ -19,9 +19,9 @@ This is different from [row-level permissions](/embedded/embed-portal/permission
 
 ## How it works
 
-1. **Create a portal for each role** — Each portal contains only the dashboards that role needs
-2. **Your backend selects the portal** — When generating the embed token, set `object_name` to the appropriate portal based on the user's role
-3. **Users see their dashboards** — The embedded portal shows only the dashboards you've assigned
+1. **Create a portal for each role**: Each portal contains only the dashboards that role needs
+2. **Your backend selects the portal**: When generating the embed token, set `object_name` to the appropriate portal based on the user's role
+3. **Users see their dashboards**: The embedded portal shows only the dashboards you've assigned
 
 ```
 User logs in → Backend checks role → Selects portal → User sees their dashboards
@@ -95,7 +95,7 @@ Portal selection happens inside the [embed payload](/embedded/embed-portal/#step
 
 ### Step 3: Embed in your frontend
 
-The frontend code is exactly the same as a single-portal setup. No changes needed — the portal selection is entirely handled by the backend.
+The frontend code is exactly the same as a single-portal setup. No changes needed -- the portal selection is entirely handled by the backend.
 
 ```html
 <iframe
@@ -149,12 +149,12 @@ For more on setting up row-level permissions, see the [Row-level Permission guid
 
 The same technique works for subscription-based access. Create a portal for each tier (Basic, Pro, Enterprise) and select based on the user's plan instead of their role.
 
-For a complete guide on monetizing analytics with subscription tiers — including how to gate features like data exploration and Ask AI — see [SaaS Tiered Plans](/embedded/saas-tiered-plans).
+For a complete guide on monetizing analytics with subscription tiers (including how to gate features like data exploration and Ask AI), see [SaaS Tiered Plans](/embedded/saas-tiered-plans).
 
 
 ## Best practices
 
-- **Combine with row-level permissions** — Portal selection controls which dashboards a user sees, while row-level permissions control which data they see. Use both together for the most secure setup.
-- **Name portals descriptively** — Use names like `seller_portal` or `buyer_portal` rather than `portal_1` or `portal_a`. It makes your code and AML definitions easier to maintain.
-- **Test each portal** — Preview each portal in the Holistics development environment before publishing. Make sure every role sees the right set of dashboards.
-- **Reuse dashboards across portals** — A dashboard can belong to multiple portals. You don't need to duplicate dashboards just because two roles need to see the same one.
+- **Combine with row-level permissions**: Portal selection controls which dashboards a user sees, while row-level permissions control which data they see. Use both together for the most secure setup.
+- **Name portals descriptively**: Use names like `seller_portal` or `buyer_portal` rather than `portal_1` or `portal_a`. It makes your code and AML definitions easier to maintain.
+- **Test each portal**: Preview each portal in the Holistics development environment before publishing. Make sure every role sees the right set of dashboards.
+- **Reuse dashboards across portals**: A dashboard can belong to multiple portals. You don't need to duplicate dashboards just because two roles need to see the same one.
