@@ -17,6 +17,7 @@ docusaurus/docs/api/v2/reference/
 # IDE
 .idea
 **/.vscode/*
+.obsidian/
 
 # Misc
 .DS_Store
