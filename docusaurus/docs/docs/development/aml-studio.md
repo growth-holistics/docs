@@ -119,7 +119,7 @@ values={[
 
 </Tabs>
 
-The two modes write to the same underlying file. Behavior differs by file type — see the dedicated docs for each feature in the table above.
+The two modes write to the same underlying file. Behavior differs by file type -- see the dedicated docs for each feature in the table above.
 
 ## Project structure
 
