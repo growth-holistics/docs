@@ -1,6 +1,5 @@
 ---
 title: "AML Constant"
-slug: "/reference/aml/constant"
 description: "This document describes how to use AML Constant to declare and reuse values across an AML project"
 sidebar_label: "AML Constant"
 ---

@@ -1,6 +1,5 @@
 ---
 title: "AML Reusability Guide"
-slug: "/reference/aml/reusability-guide"
 description: "Guide to utilize AML's Reusability Features"
 ---
 

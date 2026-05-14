@@ -1,6 +1,5 @@
 ---
 title: "Table Model"
-slug: "/reference/aml/table-model"
 sidebar_label: 'Table Model'
 ---
 

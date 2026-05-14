@@ -1,6 +1,5 @@
 ---
 title: "AML Types"
-slug: "/reference/aml/types"
 description: "This document describes the built-in types supported by AML"
 sidebar_label: "AML Types"
 ---

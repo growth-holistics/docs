@@ -1,6 +1,5 @@
 ---
 title: "AML Examples"
-slug: "/reference/aml/examples"
 description: Quick examples for AML syntax
 ---
 

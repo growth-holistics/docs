@@ -1,6 +1,5 @@
 ---
 title: "AML Partial"
-slug: "/reference/aml/partial"
 description: "Use AML Partial to extract the shared logic into a new object, making it ready for reuse across multiple objects"
 sidebar_label: "AML Partial"
 ---
