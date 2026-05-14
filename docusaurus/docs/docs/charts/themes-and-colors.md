@@ -38,7 +38,7 @@ Once you create a color palette, it is available in the Edit or Explore modal. T
 
 ### Assign specific colors to data values
 
-Within a palette, you can tie a specific color to a data value — so that value always shows up in the same color. This is useful for brand colors or values that need to be instantly recognizable.
+Within a palette, you can tie a specific color to a data value -- so that value always shows up in the same color. This is useful for brand colors or values that need to be instantly recognizable.
 
 In this example, let's try to always show **Face Treatment** in green and **Guess Jeans** in purple.
 

@@ -15,9 +15,9 @@ We support multiple ways to build a retention heatmap. Here's a quick comparison
 
 | Option | Custom colors | Auto color scale* | Maintenance |
 |--------|---------------|-------------------|-------------|
-| Built-in, legacy Retention Heatmap *(this page)* | No | Yes | Low — built-in visualization |
-| [Pivot Table](/as-code/guides/aql-cohort-retention) with conditional formatting *(recommended)* | Yes | Coming soon | Low — built-in visualization |
-| [Dynamic Content Block](/docs/charts/dynamic-content-blocks/gallery/retention-heatmap) | Yes | Yes | Higher — you maintain the HTML/CSS yourself |
+| Built-in, legacy Retention Heatmap *(this page)* | No | Yes | Low -- built-in visualization |
+| [Pivot Table](/as-code/guides/aql-cohort-retention) with conditional formatting *(recommended)* | Yes | Coming soon | Low -- built-in visualization |
+| [Dynamic Content Block](/docs/charts/dynamic-content-blocks/gallery/retention-heatmap) | Yes | Yes | Higher -- you maintain the HTML/CSS yourself |
 
 **(*) Auto color scale**: Color intensity adjusts automatically to the current data range. Without it, a heatmap built for a max of 1,000 will look washed out when a user's data only goes up to 80, or when a time filter reduces the range.
 :::
@@ -29,7 +29,7 @@ We support multiple ways to build a retention heatmap. Here's a quick comparison
 - **Cohort**: A group of users who share a common starting point, like signup month. For example: users who first purchased in September 2021.
 - **Retention**: How many of those users come back. If 100 users sign up but only 20 return the next month, your retention rate is 20%.
 
-The most common way to visualize this is a heatmap — rows represent cohorts, columns represent time elapsed, and cell colors reflect retention rates, making it easy to spot trends at a glance.
+The most common way to visualize this is a heatmap -- rows represent cohorts, columns represent time elapsed, and cell colors reflect retention rates, making it easy to spot trends at a glance.
 
 <img alt="Example of a cohort retention heatmap" title="" src="https://cdn.holistics.io/docs/readme/77f0f82-retention_heatmap.png" width="1514" height="706" />
 
@@ -58,7 +58,7 @@ Then, we transform it into a table with these columns:
 <img alt="Example of transformed data for cohort retention analysis" title="" src="https://cdn.holistics.io/docs/guides/cohort-retention/cohort-transformdata.png" width="1440" height="527" />
 
 
-Here's a diagram of the transformation process — we need to build 4 query models that feed into each other:
+Here's a diagram of the transformation process -- we need to build 4 query models that feed into each other:
 
 <img alt="Diagram of the 4 query models for cohort retention" title="" src="https://cdn.holistics.io/docs/guides/cohort-retention/cohort_diagram.png" width="1589" height="668" />
 
@@ -120,7 +120,7 @@ Create a 3rd query model `retention_by_user_by_month (user_id, month_number)` th
 
 - User X belongs to cohort Sep 2019
 - X makes a repeat purchase on Nov 2019
-- There will be a record `(X, 2)` — 2 months between September and November
+- There will be a record `(X, 2)`: 2 months between September and November
 
 A sample table would look like:
 

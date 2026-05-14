@@ -13,14 +13,14 @@ We support multiple ways to build a retention heatmap. Here's a quick comparison
 
 | Option | Custom colors | Auto color scale* | Maintenance |
 |--------|---------------|-------------------|-------------|
-| [Built-in, legacy Retention Heatmap](/docs/charts/cohort-retention) | No | Yes | Low — built-in visualization |
-| [Pivot Table](/as-code/guides/aql-cohort-retention) with conditional formatting *(recommended)* | Yes | Coming soon | Low — built-in visualization |
-| **Dynamic Content Block** *(this page)* | Yes | Yes | Higher — you maintain the HTML/CSS yourself |
+| [Built-in, legacy Retention Heatmap](/docs/charts/cohort-retention) | No | Yes | Low -- built-in visualization |
+| [Pivot Table](/as-code/guides/aql-cohort-retention) with conditional formatting *(recommended)* | Yes | Coming soon | Low -- built-in visualization |
+| **Dynamic Content Block** *(this page)* | Yes | Yes | Higher -- you maintain the HTML/CSS yourself |
 
 **(*) Auto color scale**: Color intensity adjusts automatically to the current data range. Without it, a heatmap built for a max of 1,000 will look washed out when a user's data only goes up to 80, or when a time filter reduces the range.
 :::
 
-A cohort retention heatmap where the color intensity dynamically adjusts based on actual data values, and you have full control over the color scheme — combining the best of both built-in options.
+A cohort retention heatmap where the color intensity dynamically adjusts based on actual data values, and you have full control over the color scheme -- combining the best of both built-in options.
 
 **Best for**: Cohort retention analysis, user engagement tracking, subscription churn monitoring
 
@@ -30,10 +30,10 @@ A cohort retention heatmap where the color intensity dynamically adjusts based o
 
 ## How this template handles auto color scale
 
-A fixed color scale causes problems when your data range varies — either across different users or different time filters:
+A fixed color scale causes problems when your data range varies -- either across different users or different time filters:
 
 - **Across different users**: If your color scale is fixed at max = 1,000, Client A with max = 1,000 looks great. But Client B with max = 80 sees a washed-out heatmap because the scale wasn't built for their data range.
-- **Across different time filters**: With a "last year" filter, max = 1,000 fills the darkest color. Switch to "last month" and max drops to 200 — but it renders as a pale shade because the scale was designed for 1,000.
+- **Across different time filters**: With a "last year" filter, max = 1,000 fills the darkest color. Switch to "last month" and max drops to 200: but it renders as a pale shade because the scale was designed for 1,000.
 
 This template solves both by adding a `Heat Intensity` field to your data query, normalized to a 0–1 range. The CSS then maps this value to color intensity, so the darkest color always reflects your current maximum.
 
@@ -47,7 +47,7 @@ This template solves both by adding a `Heat Intensity` field to your data query,
     overflow-x: auto;
     padding: 1rem;
 
-    /* Centralized color scale settings — change these to customize */
+    /* Centralized color scale settings -- change these to customize */
     --hue: 201;
     --saturation: 96%;
   }
@@ -157,7 +157,7 @@ The color magic happens through CSS custom properties and `hsl()` calculations. 
 
 ```css
 .cohort-container {
-  --hue: 201;        /* Blue — change this to pick your color */
+  --hue: 201;        /* Blue -- change this to pick your color */
   --saturation: 96%; /* Color richness */
 }
 ```
@@ -178,7 +178,7 @@ The color magic happens through CSS custom properties and `hsl()` calculations. 
 background-color: hsl(var(--hue) var(--saturation) calc(var(--bg-lightness) * 1%));
 ```
 
-The text color also adjusts — darker text on light cells, lighter text on dark cells — so values stay readable at any intensity.
+The text color also adjusts -- darker text on light cells, lighter text on dark cells -- so values stay readable at any intensity.
 
 Since `--percentage` comes from a normalized field in your query (`value / max_value`), the scale always maps your current data range to the full color spectrum, regardless of the absolute numbers.
 

@@ -240,7 +240,7 @@ We're working on a sparkline component that will let you embed inline trend char
 
 ## How It Works
 
-The tree is built with pure CSS Grid — no JavaScript needed. Each level is a grid row, and connector lines between levels are drawn using CSS pseudo-elements (`:before` and `:after`).
+The tree is built with pure CSS Grid -- no JavaScript needed. Each level is a grid row, and connector lines between levels are drawn using CSS pseudo-elements (`:before` and `:after`).
 
 **Layout structure:**
 - Each level (`level-1` through `level-4`) is a CSS Grid with a set number of columns
@@ -268,7 +268,7 @@ The tree is built with pure CSS Grid — no JavaScript needed. Each level is a g
 
 ### Setting Up the Block
 
-In the Visualization Block definition, add the time dimension as a **Row** field and all metrics as **Value** fields with `aggregation: 'sum'`. Enable **Show Column Total** in the block settings — the template reads from `col_totals` to display the aggregated values.
+In the Visualization Block definition, add the time dimension as a **Row** field and all metrics as **Value** fields with `aggregation: 'sum'`. Enable **Show Column Total** in the block settings. the template reads from `col_totals` to display the aggregated values.
 
 ## Sample Data
 

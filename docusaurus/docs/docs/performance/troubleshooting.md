@@ -66,7 +66,7 @@ For deeper warehouse-side diagnosis, see [Diagnose data warehouse issues](#diagn
 <img alt="performance-perf-process-result" title="performance-perf-process-result" src="https://cdn.holistics.io/product/performance-perf-process-result-20241022-346.png" width="1734" height="776" />
 
 ### Causes
-- The query result is too big — slow to cache or render in Holistics
+- The query result is too big: slow to cache or render in Holistics
 
 ### Resolution
 - [Reduce data points](/docs/performance#reduce-the-number-of-data-points-on-a-report)
@@ -76,7 +76,7 @@ For deeper warehouse-side diagnosis, see [Diagnose data warehouse issues](#diagn
 <img alt="performance-perf-loading" title="performance-perf-loading" src="https://cdn.holistics.io/product/performance-perf-loading-20241022-341.png" width="1734" height="776" />
 
 Possible causes:
-- Holistics is taking long on report pre-processing — usually because your modeling code is large or complex
+- Holistics is taking long on report pre-processing: usually because your modeling code is large or complex
 - The browser is slow to communicate with Holistics servers, typically because:
     - Your internet connection
     - You're physically distant from Holistics Data Center → consider [migrating to a closer Data Center](/docs/security-compliance/data-centers#migrating-to-another-region)
@@ -116,7 +116,7 @@ If your performance issue doesn't match any symptom above, or the suggested solu
 
 ## Diagnose data warehouse issues
 
-This section covers warehouse-side investigation methods — long-running jobs, repeated failures, CPU usage, and query plans. Use it together with the symptom-based diagnosis above when the issue points back to your data warehouse.
+This section covers warehouse-side investigation methods -- long-running jobs, repeated failures, CPU usage, and query plans. Use it together with the symptom-based diagnosis above when the issue points back to your data warehouse.
 
 ### Investigation methods
 
@@ -124,7 +124,7 @@ This section covers warehouse-side investigation methods — long-running jobs, 
 See [Job Monitoring](/docs/monitoring/job-monitoring).
 
 #### Check if there are many failed jobs with the same errors
-If multiple jobs fail in a short window, the cause is often systemic — usually in the data warehouse layer. Common patterns:
+If multiple jobs fail in a short window, the cause is often systemic -- usually in the data warehouse layer. Common patterns:
 
 - DB fails to write Persisted Models
 - DB out of memory
@@ -168,13 +168,13 @@ To investigate:
 
 #### Run EXPLAIN ANALYZE on slow/suspected queries {#run-explain-analyze-on-slowsuspected-queries}
 
-`EXPLAIN ANALYZE` reveals the query plan — useful for identifying which parts of a slow query take the most time.
+`EXPLAIN ANALYZE` reveals the query plan -- useful for identifying which parts of a slow query take the most time.
 
 ##### General instructions
 
 1. **In Holistics, get the generated SQL of your slow job.**
 
-    Go to [Job Monitoring](/docs/monitoring/job-monitoring) and find the slow job's logs. Copy the generated SQL — Holistics-generated SQL has a `/* - Job ID: xxxxxxxxxx* */` comment at the top.
+    Go to [Job Monitoring](/docs/monitoring/job-monitoring) and find the slow job's logs. Copy the generated SQL. Holistics-generated SQL has a `/* - Job ID: xxxxxxxxxx* */` comment at the top.
 
     <img alt="" title="" src="https://cdn.holistics.io/docs/db-performance/03.png" width="1684" height="1338" />
 
@@ -206,7 +206,7 @@ To investigate:
    Click the SQL to open the **Query Detail** view.
     <img alt="" title="" src="https://cdn.holistics.io/docs/db-performance/06.png" width="2282" height="1053" />
 
-    Navigate to the **Query Profile** tab — there can be multiple profile tabs, check all of them.
+    Navigate to the **Query Profile** tab -- there can be multiple profile tabs, check all of them.
     <img alt="" title="" src="https://cdn.holistics.io/docs/db-performance/07.png" width="2756" height="1232" />
 
 ##### References
@@ -249,7 +249,7 @@ Indexes can dramatically improve query speed and reduce CPU usage on your wareho
    - [Add clustering keys for Snowflake](https://docs.snowflake.com/en/user-guide/tables-clustering-keys.html#defining-a-clustering-key-for-a-table)
 2. Run `EXPLAIN ANALYZE` again to confirm the indexes are used.
 
-Adding indexes speeds up reads but slows inserts and uses extra disk. Consider trade-offs — see [this overview](https://www.scaler.com/topics/sql/advantages-and-disadvantages-of-indexing-in-sql/#disadvantages-of-indexes-in-sql).
+Adding indexes speeds up reads but slows inserts and uses extra disk. Consider trade-offs -- see [this overview](https://www.scaler.com/topics/sql/advantages-and-disadvantages-of-indexing-in-sql/#disadvantages-of-indexes-in-sql).
 
 #### Increase data warehouse computing resources
 Each data warehouse has its own scaling tools. A few examples:

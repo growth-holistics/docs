@@ -6,12 +6,12 @@ description: "How report performance works in Holistics, common ways to optimize
 
 Holistics report performance is bound by the slowest of these stages:
 
-1. **Pre-query processing** — parsing, permission checks, query plan
-2. **Job queuing** — waiting for an available worker
-3. **Query execution** — running on your data warehouse
-4. **Result transfer** — moving the result set from your data warehouse to Holistics
-5. **Post-query processing** — caching and result assembly
-6. **Browser render** — drawing the visualization
+1. **Pre-query processing**: parsing, permission checks, query plan
+2. **Job queuing**: waiting for an available worker
+3. **Query execution**: running on your data warehouse
+4. **Result transfer**: moving the result set from your data warehouse to Holistics
+5. **Post-query processing**: caching and result assembly
+6. **Browser render**: drawing the visualization
 
 For the full breakdown, see [Report Running Mechanism](/docs/performance/report-running-mechanism).
 
@@ -20,7 +20,7 @@ For the full breakdown, see [Report Running Mechanism](/docs/performance/report-
 A few high-leverage ways to make things faster, before going deep into diagnosis.
 
 ### Optimize the underlying datasets and models
-Optimizing datasets and models will help optimize the report's SQL execution — usually the biggest bottleneck. See [Dataset Performance Tips](/docs/datasets/best-practices#performance-tips).
+Optimizing datasets and models will help optimize the report's SQL execution -- usually the biggest bottleneck. See [Dataset Performance Tips](/docs/datasets/best-practices#performance-tips).
 
 ### Reduce the number of data points on a report
 Fewer data points means:
@@ -48,12 +48,12 @@ For frequently-queried slices over large fact tables, [Aggregate Awareness](/doc
 [Canal Engine](/docs/performance/canal-engine) speeds up result transfer between your data warehouse and Holistics. Most useful when results are large or your warehouse is far from a Holistics region.
 
 ### Optimize your data warehouse
-Holistics runs your queries on your warehouse — so the warehouse's processing power and configuration set the ceiling. See [Diagnose data warehouse issues](/docs/performance/troubleshooting#diagnose-data-warehouse-issues) for warehouse-side investigation.
+Holistics runs your queries on your warehouse. so the warehouse's processing power and configuration set the ceiling. See [Diagnose data warehouse issues](/docs/performance/troubleshooting#diagnose-data-warehouse-issues) for warehouse-side investigation.
 
 ## Diagnosing problems
 
 - **Symptom-based diagnosis**: [Performance Troubleshooting](/docs/performance/troubleshooting) walks through what each report-loading status means and how to fix it.
-- **Slow jobs you can't pin down**: [Report Slow-Running Jobs](/docs/jobs/report-slow-jobs) — how to file an actionable support request.
+- **Slow jobs you can't pin down**: [Report Slow-Running Jobs](/docs/jobs/report-slow-jobs): how to file an actionable support request.
 
 If none of this matches what you're seeing, contact [support@holistics.io](mailto:support@holistics.io) with the URL, the slow status, and a screenshot/recording.
 
