@@ -13,7 +13,7 @@ Previously, selecting every field in a model meant checking each one individuall
 
 A checkbox appears next to each model name in the field picker. Clicking it selects all fields in that model. Click again to deselect.
 
-The same behavior extends to folders and sub-folders, so you can bulk-select entire groups of models at once.
+The same behavior extends to folders and sub-folders, so you can bulk-select all fields within those groups at once.
 
 The checkbox is available for **Table visualization only**.
 
