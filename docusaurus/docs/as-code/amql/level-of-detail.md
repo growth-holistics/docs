@@ -124,7 +124,29 @@ Dataset ecommerce {
 
 Same shape as use case 2, but the AOV is locked to the user grain — see the [comparison note above](#nested-aggregation-vs-dimensionalize) for when this matters.
 
-## Use case 4: per-level percentages — `is_at_level()`
+## Use case 4: customer segmentation flag — `dimensionalize()` for filtering
+
+**Question:** "Identify VIP customers (lifetime revenue > $10k and 5+ orders), then break down orders by VIP vs. non-VIP."
+
+This is `dimensionalize()` applied to a *boolean expression* — the aggregation collapses to a per-customer flag that other reports can filter and group by.
+
+```aml
+dimension is_vip_customer {
+  model: users
+  label: 'Is VIP Customer'
+  type: 'truefalse'
+  definition: @aql
+    (sum_revenue > 10000 and count(orders.id) >= 5)
+    | dimensionalize(users.id)
+  ;;
+}
+```
+
+Now any report can filter on `users.is_vip_customer is true` or group by it. The flag is fixed to the user grain regardless of what the surrounding report does — that's the point of `dimensionalize()`.
+
+Same shape as use case 3, but the output is a category, not a number.
+
+## Use case 5: per-level percentages — `is_at_level()`
 
 **Question:** In a pivot with `Continent → Country → City`, compute percent-of-parent at every level.
 
