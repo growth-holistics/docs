@@ -11,7 +11,7 @@ sidebar_label: "Time Comparisons"
 Practice in the AQL Playground: [Function: date_trunc](https://play.amql.org/learn/function-date_trunc) · [Date/Time Expressions](https://play.amql.org/learn/datetime-expressions).
 :::
 
-## relative_period() — shift the metric back in time
+## relative_period(): shift the metric back in time
 
 `relative_period(<time dim>, interval(-1 year))` says "evaluate this metric one year earlier than the surrounding report".
 
@@ -68,6 +68,6 @@ This is the payoff of [metric context](/as-code/aql/learn/metric-context): once 
 
 You've now seen every major piece of AQL. From here:
 
-- **[Examples & Recipes](/as-code/amql/metrics-by-example)** — short, copy-paste patterns on a shared e-commerce schema.
-- **[Reference](/reference/function)** — function signatures.
-- **[AQL Best Practices](/as-code/aql/best-practices)** — what to do and not do.
+- **[Examples & Recipes](/as-code/amql/metrics-by-example)**: short, copy-paste patterns on a shared e-commerce schema.
+- **[Reference](/reference/function)**: function signatures.
+- **[AQL Best Practices](/as-code/aql/best-practices)**: what to do and not do.

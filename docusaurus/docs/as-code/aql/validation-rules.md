@@ -30,10 +30,10 @@ dimension created_at {
 Marking a many-to-many as many-to-one produces wrong aggregations (fan-out, double-counting). Verify cardinality against the data, not against your assumption of the schema.
 
 ```aml
-// ✅ Good — verified many-to-one
+// ✅ Good: verified many-to-one
 relationship(orders.user_id > users.id, true)
 
-// ❌ Bad — actually many-to-many
+// ❌ Bad: actually many-to-many
 relationship(users.id > products.id, true)
 ```
 
@@ -47,7 +47,7 @@ Model orders { dimension user_id { type: 'number' } }
 Model users  { dimension id      { type: 'number', primary_key: true } }
 relationship(orders.user_id > users.id, true)
 
-// ❌ Bad — customer_id doesn't exist on orders
+// ❌ Bad: customer_id doesn't exist on orders
 relationship(orders.customer_id > users.id, true)
 ```
 
@@ -56,10 +56,10 @@ relationship(orders.customer_id > users.id, true)
 Fan-out prevention relies on uniqueness of the key on the "one" side. Non-unique keys produce incorrect aggregations.
 
 ```aml
-// ✅ Good — cities.id is a primary key
+// ✅ Good: cities.id is a primary key
 relationship(users.city_id > cities.id, true)
 
-// ❌ Bad — cities.name isn't unique (many cities share names)
+// ❌ Bad: cities.name isn't unique (many cities share names)
 relationship(users.city_name > cities.name, true)
 ```
 
@@ -68,11 +68,11 @@ relationship(users.city_name > cities.name, true)
 Multiple paths between the same pair of models create ambiguity AQL can't resolve. See [Common Relationship Problems](/as-code/reference/common-relationships-problems) for worked examples.
 
 ```aml
-// ❌ Bad — circular reference creates two paths between orders and users
+// ❌ Bad: circular reference creates two paths between orders and users
 relationship(orders.user_id        > users.id, true)
 relationship(users.current_order_id > orders.id, true)
 
-// ✅ Good — clear hierarchy
+// ✅ Good: clear hierarchy
 relationship(orders.user_id      > users.id,  true)
 relationship(order_items.order_id > orders.id, true)
 ```
@@ -84,25 +84,25 @@ relationship(order_items.order_id > orders.id, true)
 A dimension can reach its own model's fields plus any model connected via a many-to-one (or chain of many-to-one) relationship. Reaching the "many" side directly fails.
 
 ```aml
-// ✅ Good — direct many-to-one
+// ✅ Good: direct many-to-one
 dimension customer_name {
   model: orders
   definition: @aql users.name ;;
 }
 
-// ✅ Good — transitive many-to-one chain
+// ✅ Good: transitive many-to-one chain
 dimension customer_city {
   model: orders
   definition: @aql cities.name ;;  // orders → users → cities
 }
 
-// ❌ Bad — trying to reach the many side
+// ❌ Bad: trying to reach the many side
 dimension user_orders {
   model: users
   definition: @aql orders.id ;;  // a user has many orders
 }
 
-// ❌ Bad — no relationship path
+// ❌ Bad: no relationship path
 dimension product_category {
   model: users
   definition: @aql products.category ;;
@@ -120,7 +120,7 @@ dimension total_spent {
   definition: @aql sum(orders.amount) | dimensionalize(users.id) ;;
 }
 
-// ❌ Bad — direct access to many side
+// ❌ Bad: direct access to many side
 dimension last_order_amount {
   model: users
   definition: @aql orders.amount ;;
@@ -138,7 +138,7 @@ dimension customer_lifetime_value {
   definition: @aql sum(orders.amount) | dimensionalize(users.id) ;;
 }
 
-// ❌ Bad — nested dimensionalize
+// ❌ Bad: nested dimensionalize
 dimension complex_calc {
   model: users
   definition: @aql
@@ -147,7 +147,7 @@ dimension complex_calc {
   ;;
 }
 
-// ❌ Bad — dimensionalize not at top level
+// ❌ Bad: dimensionalize not at top level
 dimension avg_order_by_category {
   model: categories
   definition: @aql
@@ -163,12 +163,12 @@ dimension avg_order_by_category {
 When the expression combines fields from multiple models, AQL can't infer which table sets the aggregation grain. State it explicitly.
 
 ```aml
-// ✅ Good — explicit source table
+// ✅ Good: explicit source table
 metric revenue {
   definition: @aql sum(order_items, order_items.quantity * products.price) ;;
 }
 
-// ❌ Bad — ambiguous source
+// ❌ Bad: ambiguous source
 metric revenue {
   definition: @aql sum(order_items.quantity * products.price) ;;
 }
@@ -209,7 +209,7 @@ metric percent_of_total {
   definition: @aql safe_divide(revenue * 100, revenue | of_all(products)) ;;
 }
 
-// ❌ Bad — 'product' doesn't exist; the model is 'products'
+// ❌ Bad: 'product' doesn't exist; the model is 'products'
 metric percent_of_total {
   definition: @aql safe_divide(revenue * 100, revenue | of_all(product)) ;;
 }

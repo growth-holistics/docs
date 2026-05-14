@@ -14,7 +14,7 @@ Every time AQL produces a result, this sequence runs:
 1. Create model [CTEs](https://www.atlassian.com/data/sql/using-common-table-expressions).
 2. Apply [query params](/docs/query-parameters) (for [query models](/docs/query-models) only).
 3. Execute AQL dimensions.
-4. **Ignore excluded dimensions from filters** — filters on dimensions that a metric excludes via `of_all`/`exclude` are dropped *for that metric*.
+4. **Ignore excluded dimensions from filters**: filters on dimensions that a metric excludes via `of_all`/`exclude` are dropped *for that metric*.
 5. Apply filters to dimensions that aren't excluded.
 6. Execute aggregations and metric logic.
 7. Apply any filters on measures and metrics.
@@ -29,8 +29,8 @@ Setup: an e-commerce store with orders, order items, products, merchants, and ca
 
 You want two metrics side by side:
 
-- **Total Orders** — `count(orders.id)`
-- **Total Orders per Category** — `count(orders.id) | of_all(merchants.name)` — ignores the Merchant dimension so the per-category total stays constant across merchants.
+- **Total Orders**: `count(orders.id)`
+- **Total Orders per Category**: `count(orders.id) | of_all(merchants.name)` — ignores the Merchant dimension so the per-category total stays constant across merchants.
 
 ```aql
 // Total Orders
@@ -179,7 +179,7 @@ dimension revenue_rank {
 Two patterns to limit the ranking to a filtered scope:
 
 ```aml
-// Pattern 1 — push the filter into the metric and dimensionalize
+// Pattern 1: push the filter into the metric and dimensionalize
 dimension revenue_rank_2024 {
   model: orders
   definition: @aql
@@ -188,7 +188,7 @@ dimension revenue_rank_2024 {
   ;;
 }
 
-// Pattern 2 — use case() to control which rows participate
+// Pattern 2: use case() to control which rows participate
 dimension revenue_rank_2024_only {
   model: orders
   definition: @aql

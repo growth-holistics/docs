@@ -9,15 +9,15 @@ By default, a metric is calculated at whatever grain the surrounding report is u
 
 **Level of detail (LoD)** is when you want a metric to aggregate at a *different* grain than the surrounding report uses. Three terms worth pinning down:
 
-- **Data LoD** — the grain of the rows you have. `order_items` is high (one row per item); `monthly_sales` is low.
-- **Visualization LoD** — the dimensions in the report.
-- **Calculation LoD** — the dimensions the metric actually uses. Usually equal to Visualization LoD; LoD functions are how you make them differ.
+- **Data LoD**: the grain of the rows you have. `order_items` is high (one row per item); `monthly_sales` is low.
+- **Visualization LoD**: the dimensions in the report.
+- **Calculation LoD**: the dimensions the metric actually uses. Usually equal to Visualization LoD; LoD functions are how you make them differ.
 
 Three classic cases where Calc LoD ≠ Viz LoD:
 
-1. **Percent of total** — denominator is "across everything", regardless of the current grouping (Calc LoD *lower* than Viz LoD).
-2. **Max of per-customer metric by country** — AOV per customer first, then max within country (Calc LoD *higher* than Viz LoD).
-3. **Fixed-grain dimension** — a customer's lifetime revenue, used as a filter or category (Calc LoD *fixed*, independent of Viz LoD).
+1. **Percent of total**: denominator is "across everything", regardless of the current grouping (Calc LoD *lower* than Viz LoD).
+2. **Max of per-customer metric by country**: AOV per customer first, then max within country (Calc LoD *higher* than Viz LoD).
+3. **Fixed-grain dimension**: a customer's lifetime revenue, used as a filter or category (Calc LoD *fixed*, independent of Viz LoD).
 
 AQL has functions for each. They're all "context modifiers" in the sense of [metric context](/as-code/aql/learn/metric-context).
 
@@ -25,7 +25,7 @@ AQL has functions for each. They're all "context modifiers" in the sense of [met
 Practice in the AQL Playground: [Level of Detail](https://play.amql.org/learn/level-of-detail) · [Function: of_all](https://play.amql.org/learn/function-of_all) · [Function: dimensionalize](https://play.amql.org/learn/function-dimensionalize).
 :::
 
-## of_all() — drop dimensions out of the calculation
+## of_all(): drop dimensions out of the calculation
 
 `of_all(<model>)` tells a metric to ignore any dimension from that model. Percent of total:
 
@@ -40,11 +40,11 @@ metric country_share {
 
 The numerator follows the report's grouping (per country). The denominator ignores `countries` and stays the global total.
 
-## exclude() — same idea, different angle
+## exclude(): same idea, different angle
 
 Where `of_all(countries)` says "ignore *only* countries", [`exclude(<model>)`](/reference/of_all) says "ignore everything *except* this model's grain". Useful when the report has many dimensions and you want one to win.
 
-## dimensionalize() — make an aggregation usable as a dimension
+## dimensionalize(): make an aggregation usable as a dimension
 
 `dimensionalize(<grain>)` evaluates an aggregation at a fixed grain, then exposes the result as a dimension. This is how you build things like "VIP customer" flags:
 
@@ -77,4 +77,4 @@ For worked end-to-end examples, see [Level of Detail Patterns](/as-code/amql/lev
 
 ## Next
 
-→ [Nested aggregation](/as-code/aql/learn/nested-aggregation) — when you need to aggregate the results of an aggregation.
+→ [Nested aggregation](/as-code/aql/learn/nested-aggregation): when you need to aggregate the results of an aggregation.

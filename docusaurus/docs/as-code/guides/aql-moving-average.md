@@ -48,8 +48,8 @@ Dataset e_commerce {
 
 `trailing_period()` re-aggregates `revenue` over a moving calendar window. Two things to decide:
 
-- **The time dimension** — the field that defines "which period a row belongs to." Use `orders.created_at` (no need to convert to month grain; the interval argument handles that).
-- **The window** — `interval(3 months)` for a 3-month trailing window.
+- **The time dimension**: the field that defines "which period a row belongs to." Use `orders.created_at` (no need to convert to month grain; the interval argument handles that).
+- **The window**: `interval(3 months)` for a 3-month trailing window.
 
 Because `trailing_period()` returns the *sum* over the window, divide by 3 to get the average:
 
@@ -69,8 +69,8 @@ The first two rows look low because only 1 and 2 months of revenue exist within 
 
 `window_avg()` averages adjacent rows. You need to tell it:
 
-- **The frame** — `-2..0` means "from 2 rows back through the current row" (3 rows total).
-- **The order** — `orders.created_at | month()` so rows are ordered by month before the window is applied.
+- **The frame**: `-2..0` means "from 2 rows back through the current row" (3 rows total).
+- **The order**: `orders.created_at | month()` so rows are ordered by month before the window is applied.
 
 ```aml
 metric moving_avg_revenue_3m_wa {

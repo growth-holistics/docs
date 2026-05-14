@@ -54,10 +54,10 @@ metric avg_monthly_acquisition {
 
 Walking through:
 
-1. `users` — start from the users table.
-2. `| group(users.created_at | month())` — bucket by month.
-3. `| select(new_customers)` — count customers in each month.
-4. `| average()` — average those monthly counts.
+1. `users`: start from the users table.
+2. `| group(users.created_at | month())`: bucket by month.
+3. `| select(new_customers)`: count customers in each month.
+4. `| average()`: average those monthly counts.
 
 Notice the metric has no year-specific logic. Drop it into a report grouped by year and you get the average monthly acquisition *for each year*. Drop it into a report grouped by country and you get average monthly acquisition *per country*. Same metric, adapts to context — [the usual AQL story](/as-code/aql/learn/metric-context).
 
@@ -77,4 +77,4 @@ A rough rule: if the outer step needs to *see all the inner results as separate 
 
 ## Next
 
-→ [Time comparisons](/as-code/aql/learn/time-comparisons) — the last big context modifier.
+→ [Time comparisons](/as-code/aql/learn/time-comparisons): the last big context modifier.

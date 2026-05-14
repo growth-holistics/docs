@@ -71,10 +71,10 @@ metric max_user_aov {
 
 Walking through:
 
-1. `order_items` — start from order items, the finest grain.
-2. `| group(users.id)` — bucket by user.
-3. `| select(aov)` — compute AOV per user.
-4. `| max()` — take the largest of those per-user AOVs.
+1. `order_items`: start from order items, the finest grain.
+2. `| group(users.id)`: bucket by user.
+3. `| select(aov)`: compute AOV per user.
+4. `| max()`: take the largest of those per-user AOVs.
 
 ## Step 3 — use it with a coarser dimension
 

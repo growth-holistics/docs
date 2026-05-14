@@ -43,7 +43,7 @@ Dataset ecommerce {
     relationship(order_items.order_id > orders.id, true),
     relationship(order_items.product_id > products.id, true),
     relationship(orders.created_date > date_dim.date_key, true)
-    // No relationship for time_type — it's intentionally standalone
+    // No relationship for time_type: it's intentionally standalone
   ]
 
   // --- Base metrics (these are what we'll wrap with time-period logic) ---
@@ -121,7 +121,7 @@ Dataset ecommerce {
   models: [
     orders, users, order_items, products, date_dim,
     // highlight-next-line
-    time_type  // standalone — no relationship needed
+    time_type  // standalone: no relationship needed
   ]
 
   relationships: [

@@ -18,10 +18,10 @@ AQL is both a **query language and a metric definition language**. It leverages 
 
 What you get:
 
-- **Reusable metrics** — define once, use everywhere.
-- **Context-aware** — metrics adapt automatically to filters, grouping, and time periods.
-- **Composable** — build complex metrics from simpler ones.
-- **Business-friendly** — express logic in terms users understand.
+- **Reusable metrics**: define once, use everywhere.
+- **Context-aware**: metrics adapt automatically to filters, grouping, and time periods.
+- **Composable**: build complex metrics from simpler ones.
+- **Business-friendly**: express logic in terms users understand.
 
 With AQL, you can implement analytics use cases that are typically painful in SQL: [percent of total](/as-code/guides/aql-percent-of-total), [nested aggregations](/as-code/amql/level-of-detail#use-case-1-higher-lod--nested-aggregation), [levels of detail](/as-code/amql/level-of-detail), period-over-period comparisons, cohort retention, running totals — all without falling back to custom SQL.
 
@@ -45,7 +45,7 @@ This metric can be used in any report, automatically adapting to whatever dimens
 
 ## Why AQL
 
-In the previous version of Holistics' semantic layer (3.0), [**metrics were defined using SQL**](https://docs-v3.holistics.io/docs/model-fields#adding-measures-to-data-model). This approach had the advantage of being familiar to data analysts and addressed SQL's scalability and reusability issues. However, our experience with common yet more advanced analytics use cases — such as [time comparisons](/reference/metric-function#time-based-functions) and metrics with varied [levels of detail](/as-code/amql/level-of-detail) — reveals that the effort required is still not ideal.
+In the previous version of Holistics' semantic layer (3.0), [**metrics were defined using SQL**](https://docs-v3.holistics.io/docs/model-fields#adding-measures-to-data-model). This approach had the advantage of being familiar to data analysts and addressed SQL's scalability and reusability issues. However, our experience with common yet more advanced analytics use cases: such as [time comparisons](/reference/metric-function#time-based-functions) and metrics with varied [levels of detail](/as-code/amql/level-of-detail) — reveals that the effort required is still not ideal.
 
 To solve those use cases, instead of working directly with the SQL definition of a metric, users often need to return to [build additional models and datasets](https://www.holistics.io/blog/metrics-deserve-better-composition/#use-case-metric-with-nested-aggregation) as a foundation for the metric to function properly. This not only increases the maintenance burden for data analysts but also requires business users to remember to use the correct dataset for each specific use case. This adds mental friction to the adoption of self-service analytics.
 
@@ -62,25 +62,25 @@ The root cause of the problem is due to the [limitation of SQL in terms of compo
 
 ## Learning roadmap
 
-If you want the firehose version, start with **[AQL in 30 Minutes](/as-code/aql/learn-in-30-minutes)** — a skim-friendly tour of every concept.
+If you want the firehose version, start with **[AQL in 30 Minutes](/as-code/aql/learn-in-30-minutes)**: a skim-friendly tour of every concept.
 
 For the slow path, work through these pages in order. Each one introduces a single concept with a small, working example. Every page also has a matching hands-on exercise in the [AQL Playground](https://play.amql.org/learn/welcome).
 
 **Foundations**
 
-1. **[What AQL is for](/as-code/aql/learn/what-aql-is-for)** — the destination: metrics defined once, queried anywhere.
-2. **[The pipe operator](/as-code/aql/learn/pipe)** — `|` chains steps left-to-right.
-3. **[Filtering](/as-code/aql/learn/filtering)** — `where()` vs `filter()`.
-4. **[Grouping and aggregation](/as-code/aql/learn/grouping)** — turn many rows into one number per group.
-5. **[Cross-model queries](/as-code/aql/learn/cross-model)** — reference columns from related models without writing joins.
-6. **[Defining a metric](/as-code/aql/learn/defining-a-metric)** — name an aggregation so you can reuse it.
-7. **[Metric context](/as-code/aql/learn/metric-context)** — why the same metric returns different numbers in different reports.
+1. **[What AQL is for](/as-code/aql/learn/what-aql-is-for)**: the destination: metrics defined once, queried anywhere.
+2. **[The pipe operator](/as-code/aql/learn/pipe)**: `|` chains steps left-to-right.
+3. **[Filtering](/as-code/aql/learn/filtering)**: `where()` vs `filter()`.
+4. **[Grouping and aggregation](/as-code/aql/learn/grouping)**: turn many rows into one number per group.
+5. **[Cross-model queries](/as-code/aql/learn/cross-model)**: reference columns from related models without writing joins.
+6. **[Defining a metric](/as-code/aql/learn/defining-a-metric)**: name an aggregation so you can reuse it.
+7. **[Metric context](/as-code/aql/learn/metric-context)**: why the same metric returns different numbers in different reports.
 
 **Advanced patterns**
 
-8. **[Level of detail](/as-code/aql/learn/level-of-detail)** — `of_all()`, `exclude()`, `dimensionalize()`.
-9. **[Nested aggregation](/as-code/aql/learn/nested-aggregation)** — aggregate already-aggregated data.
-10. **[Time comparisons](/as-code/aql/learn/time-comparisons)** — period-over-period without rewriting the metric.
+8. **[Level of detail](/as-code/aql/learn/level-of-detail)**: `of_all()`, `exclude()`, `dimensionalize()`.
+9. **[Nested aggregation](/as-code/aql/learn/nested-aggregation)**: aggregate already-aggregated data.
+10. **[Time comparisons](/as-code/aql/learn/time-comparisons)**: period-over-period without rewriting the metric.
 
 Then **[Where to Define AQL](/as-code/aql/where-to-define-aql)** for the model-vs-dataset-vs-ad-hoc decision. Coming from SQL? Read **[AQL vs SQL](/as-code/aql/aql-vs-sql)** and **[Learn AQL from SQL Background](/as-code/aql/from-sql)**.
 

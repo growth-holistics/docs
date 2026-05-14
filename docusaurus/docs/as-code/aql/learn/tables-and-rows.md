@@ -5,7 +5,7 @@ slug: /as-code/aql/learn/tables-and-rows
 sidebar_label: "Tables and Rows"
 ---
 
-AQL is a data query language. Like SQL or Excel, it operates on **tables** — collections of rows, where each row has columns. Before we touch any function, it helps to get precise about what AQL actually does as it reads your data.
+AQL is a data query language. Like SQL or Excel, it operates on **tables**: collections of rows, where each row has columns. Before we touch any function, it helps to get precise about what AQL actually does as it reads your data.
 
 <VideoPlayer src="https://cdn.holistics.io/docs/as-code/concepts/row/table.mp4" />
 
@@ -33,7 +33,7 @@ Unlike Excel, you can't point at a single cell. The smallest thing AQL works on 
 
 Inside the current row, you refer to columns by name. So `order_items.quantity` means "the quantity column of whatever row I'm on right now". As AQL walks the table above, that expression evaluates to `2`, then `5`, then `1`.
 
-You can combine columns too. `order_items.quantity * order_items.price` is a **row-level expression** — it runs once per row, giving `20`, then `10`, then `25`.
+You can combine columns too. `order_items.quantity * order_items.price` is a **row-level expression**: it runs once per row, giving `20`, then `10`, then `25`.
 
 ## Iteration
 
@@ -54,4 +54,4 @@ Don't worry about the `|` yet — that's the next page. The point for now: any e
 
 ## Next
 
-→ [The pipe operator](/as-code/aql/learn/pipe) — how AQL chains operations together.
+→ [The pipe operator](/as-code/aql/learn/pipe): how AQL chains operations together.

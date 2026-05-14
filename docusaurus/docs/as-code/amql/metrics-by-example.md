@@ -6,9 +6,9 @@ slug: /as-code/amql/metrics-by-example
 
 The Cookbook landing page. Three ways to find what you need:
 
-- **[By question](#by-question)** — "I want to do X" → the page that shows you how.
-- **[By metric shape](#by-metric-shape)** — what shape is the metric, and which function handles it.
-- **[Snippet gallery](#snippet-gallery)** — copy-paste AML for the most common patterns.
+- **[By question](#by-question)**: "I want to do X" → the page that shows you how.
+- **[By metric shape](#by-metric-shape)**: what shape is the metric, and which function handles it.
+- **[Snippet gallery](#snippet-gallery)**: copy-paste AML for the most common patterns.
 
 ## Shared e-commerce schema
 

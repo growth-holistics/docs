@@ -22,7 +22,7 @@ A concrete difference: with a filter like `orders.created_at matches 'last month
 
 Two-step calculation:
 
-1. AOV per customer (high Calc LoD — needs `users.id`).
+1. AOV per customer (high Calc LoD: needs `users.id`).
 2. Max of those AOVs grouped by country.
 
 The customer-level AOV measure:

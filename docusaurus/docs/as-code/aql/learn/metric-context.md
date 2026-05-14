@@ -53,13 +53,13 @@ Each of these is a function you pipe a metric through to override one piece of i
 
 ## Quick demos
 
-**Override the condition** — count only male users, no matter what the report filters on:
+**Override the condition**: count only male users, no matter what the report filters on:
 
 ```aml
 count(users.id) | where(users.gender == 'Male')
 ```
 
-**Override the relationship** — when two paths exist between models, pick one:
+**Override the relationship**: when two paths exist between models, pick one:
 
 ```aml
 sum(order_items.revenue)
@@ -69,13 +69,13 @@ sum(order_items.revenue)
   )
 ```
 
-**Override the level of detail** — total order value across *all* dimensions, ignoring what the report is grouping by:
+**Override the level of detail**: total order value across *all* dimensions, ignoring what the report is grouping by:
 
 ```aml
 sum(products.price * order_items.quantity) | exclude(order_items)
 ```
 
-**Add a window** — running total of orders by month:
+**Add a window**: running total of orders by month:
 
 ```aml
 count(orders.id) | running_total(run: orders.created_at | month())
@@ -87,4 +87,4 @@ Most "advanced" AQL is about *modifying context*. Period-over-period comparisons
 
 ## Next
 
-→ [Level of detail](/as-code/aql/learn/level-of-detail) — controlling what grain a metric is aggregated at.
+→ [Level of detail](/as-code/aql/learn/level-of-detail): controlling what grain a metric is aggregated at.
