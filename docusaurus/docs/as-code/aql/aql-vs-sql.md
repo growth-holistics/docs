@@ -1,13 +1,13 @@
 ---
 title: "AQL vs SQL"
-description: "AQL is a purpose-built query language for analytics. This page is the structural argument for why SQL — designed in the 1970s for querying tables — is not a fit for defining and composing business metrics, and what AQL does differently."
+description: "AQL is a purpose-built query language for analytics. This page is the structural argument for why SQL (designed in the 1970s for querying tables) is not a fit for defining and composing business metrics, and what AQL does differently."
 ---
 
 ## Introduction
 
 *"SQL is the universal language of data. Why did Holistics have to create a new query language instead of just using SQL?"*
 
-SQL is powerful, universal, and battle-tested. It's the right tool for ad-hoc data exploration, data transformation, and building data pipelines. AQL compiles to SQL under the hood — it's designed to **complement SQL, not replace it**.
+SQL is powerful, universal, and battle-tested. It's the right tool for ad-hoc data exploration, data transformation, and building data pipelines. AQL compiles to SQL under the hood -- it's designed to **complement SQL, not replace it**.
 
 But SQL was designed in the 1970s for *querying tables*, not for *defining and composing business metrics*. When analytics teams try to build a reusable metrics layer using SQL, they run into fundamental limitations that no amount of CTEs or window functions can fix.
 
@@ -15,7 +15,7 @@ This document explains the **limitations of SQL for metrics-based analytics**, a
 
 ## SQL buries business intent in mechanical complexity
 
-SQL requires you to solve a series of mechanical puzzles — which tables to join, what keys to use, what to GROUP BY — before you can express the actual business question. The intent gets buried under plumbing.
+SQL requires you to solve a series of mechanical puzzles (which tables to join, what keys to use, what to GROUP BY) before you can express the actual business question. The intent gets buried under plumbing.
 
 ### Joins, GROUP BY, and ORDER BY for every query
 
@@ -32,7 +32,7 @@ GROUP BY c.name
 ORDER BY revenue DESC
 ```
 
-Out of 7 lines, only one (`SUM(oi.quantity * p.price)`) is actual business logic. The rest is mechanical plumbing: 2 JOINs, a GROUP BY, and an ORDER BY. And if someone later wants revenue by *merchant* instead of *category*, they need to rewrite the query — different joins, different GROUP BY — even though the business logic hasn't changed at all.
+Out of 7 lines, only one (`SUM(oi.quantity * p.price)`) is actual business logic. The rest is mechanical plumbing: 2 JOINs, a GROUP BY, and an ORDER BY. And if someone later wants revenue by *merchant* instead of *category*, they need to rewrite the query with different joins and different GROUP BY, even though the business logic hasn't changed at all.
 
 ### CTEs for anything non-trivial
 
@@ -65,7 +65,7 @@ AQL separates the *what* from the *how*. Relationships between tables are define
 Here's the same revenue-by-category question:
 
 ```aml
-// Relationships defined once in the dataset — no need to repeat in queries
+// Relationships defined once in the dataset: no need to repeat in queries
 // relationship(order_items.product_id > products.id, true)
 // relationship(products.category_id > categories.id, true)
 
@@ -74,7 +74,7 @@ metric revenue {
 }
 ```
 
-No joins. The same `revenue` metric works whether you slice by category, merchant, country, or time period — just change the dimension in your exploration. The metric definition stays the same.
+No joins. The same `revenue` metric works whether you slice by category, merchant, country, or time period. Just change the dimension in your exploration -- the metric definition stays the same.
 
 And the monthly variance? Three named, reusable components instead of a monolithic CTE query:
 
@@ -101,7 +101,7 @@ Each metric has a name, a clear definition, and can be reused independently. The
 
 ## SQL metrics are trapped inside queries
 
-In SQL, a metric like "revenue" is just an expression — `SUM(amount)` — embedded inside a query. It has no name you can reference later, no way to compose it with other metrics, no single source of truth. When another team member needs a variant, they copy-paste and modify.
+In SQL, a metric like "revenue" is just an expression (`SUM(amount)`) embedded inside a query. It has no name you can reference later, no way to compose it with other metrics, no single source of truth. When another team member needs a variant, they copy-paste and modify.
 
 ### The copy-paste problem
 
@@ -125,7 +125,7 @@ FROM order_items oi
 JOIN products p ON oi.product_id = p.id;
 ```
 
-The definition of "revenue" is now scattered across three queries. If the formula changes — say, you need to exclude refunds — you must hunt down and update every copy. Miss one, and your dashboards silently disagree with each other.
+The definition of "revenue" is now scattered across three queries. If the formula changes (say, you need to exclude refunds), you must hunt down and update every copy. Miss one, and your dashboards silently disagree with each other.
 
 ## AQL metrics are first-class, composable objects
 
@@ -137,7 +137,7 @@ metric revenue {
   definition: @aql sum(order_items, order_items.quantity * products.price) ;;
 }
 
-// Filtered variants — references the original, not a copy
+// Filtered variants: references the original, not a copy
 metric delivered_revenue {
   definition: @aql revenue | where(orders.status == 'delivered') ;;
 }
@@ -146,17 +146,17 @@ metric cancelled_revenue {
   definition: @aql revenue | where(orders.status == 'cancelled') ;;
 }
 
-// Derived metrics — composed from existing building blocks
+// Derived metrics: composed from existing building blocks
 metric revenue_per_order {
   definition: @aql safe_divide(revenue, count(orders.id)) ;;
 }
 ```
 
-When the definition of `revenue` changes, **all derived metrics update automatically**. This isn't string substitution — AQL understands the semantic structure. You build a library of metrics that grows more powerful over time, rather than a collection of isolated queries that drift apart.
+When the definition of `revenue` changes, **all derived metrics update automatically**. This isn't string substitution -- AQL understands the semantic structure. You build a library of metrics that grows more powerful over time, rather than a collection of isolated queries that drift apart.
 
 ## SQL lacks built-in analytics patterns
 
-Percent of total, year-over-year comparisons, and nested aggregations are bread-and-butter analytics operations. Yet in SQL, each one requires a verbose, error-prone pattern — window functions, self-joins, or deeply nested subqueries. These patterns are so common that they should be built-in primitives, not puzzles to solve from scratch every time.
+Percent of total, year-over-year comparisons, and nested aggregations are bread-and-butter analytics operations. Yet in SQL, each one requires a verbose, error-prone pattern: window functions, self-joins, or deeply nested subqueries. These patterns are so common that they should be built-in primitives, not puzzles to solve from scratch every time.
 
 ### Percent of total
 
@@ -173,7 +173,7 @@ JOIN products p ON oi.product_id = p.id
 GROUP BY p.name
 ```
 
-`SUM(SUM(...)) OVER ()` — a nested window function over an aggregate. Many analysts struggle to write this correctly, and it's nearly impossible to read at a glance.
+`SUM(SUM(...)) OVER ()`: a nested window function over an aggregate. Many analysts struggle to write this correctly, and it's nearly impossible to read at a glance.
 
 ### Year-over-year comparison
 
@@ -194,7 +194,7 @@ LEFT JOIN monthly prev
   ON curr.month = prev.month + INTERVAL '1 year'
 ```
 
-A self-join on a CTE with date arithmetic — fragile and easy to get wrong. Want month-over-month too? Write it all again with a different interval.
+A self-join on a CTE with date arithmetic. Fragile and easy to get wrong. Want month-over-month too? Write it all again with a different interval.
 
 ### Nested aggregation
 
@@ -213,7 +213,7 @@ Even this relatively simple case requires a subquery. More complex nested aggreg
 
 The same three questions in AQL:
 
-**Percent of total** — one line with `of_all()`:
+**Percent of total**: one line with `of_all()`
 
 ```aml
 metric pct_of_total {
@@ -225,7 +225,7 @@ metric pct_of_total {
 
 `of_all(products)` is a declarative statement: *"calculate revenue ignoring the product dimension."* No window functions, no nested aggregates.
 
-**Year-over-year** — one function with `relative_period()`:
+**Year-over-year**: one function with `relative_period()`
 
 ```aml
 metric revenue_last_year {
@@ -241,9 +241,9 @@ metric yoy_change {
 }
 ```
 
-The same metric works at any time granularity — daily, monthly, quarterly. Want month-over-month? Just change `interval(-1 year)` to `interval(-1 month)`.
+The same metric works at any time granularity: daily, monthly, quarterly. Want month-over-month? Just change `interval(-1 year)` to `interval(-1 month)`.
 
-**Nested aggregation** — a pipe chain that reads like a sentence:
+**Nested aggregation**: a pipe chain that reads like a sentence
 
 ```aml
 metric avg_monthly_new_customers {
@@ -260,7 +260,7 @@ metric avg_monthly_new_customers {
 
 ## Conclusion
 
-SQL remains the right tool for ad-hoc data exploration and data transformation. But when it comes to building a scalable analytics layer — where metrics need to be defined once, reused everywhere, and composed into increasingly sophisticated analyses — SQL's limitations become structural barriers, not just inconveniences.
+SQL remains the right tool for ad-hoc data exploration and data transformation. But when it comes to building a scalable analytics layer (where metrics need to be defined once, reused everywhere, and composed into increasingly sophisticated analyses), SQL's limitations become structural barriers, not just inconveniences.
 
 We designed AQL to systematically address every limitation of SQL for metrics-based analytics. Where SQL falls short because it was designed for *querying tables*, AQL succeeds because it was designed for *defining and composing metrics*, built on three foundational principles:
 
