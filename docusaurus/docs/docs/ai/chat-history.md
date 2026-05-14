@@ -4,7 +4,7 @@ sidebar_label: "Chat History"
 description: "Access your previous AI conversations anytime"
 ---
 
-Holistics automatically saves every conversation, so you can pick up where you left off — whether you closed your browser, switched tabs, or came back the next day.
+Holistics automatically saves every conversation, so you can pick up where you left off -- whether you closed your browser, switched tabs, or came back the next day.
 
 <VideoPlayer src="https://cdn.holistics.io/product/ai-chat-history-20260414-872.mp4" autoPlay={false} />
 
@@ -16,7 +16,7 @@ Holistics keeps chat history in Reporting and Development separate. Conversation
 
 ## Who can view your chats
 
-Only you can see your chat history. Your organization admins can also view your chats if you share the link with them — for example, for debugging or troubleshooting purposes.
+Only you can see your chat history. Your organization admins can also view your chats if you share the link with them -- for example, for debugging or troubleshooting purposes.
 
 ## Retention
 

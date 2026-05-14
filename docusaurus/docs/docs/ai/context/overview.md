@@ -18,7 +18,7 @@ Holistics AI draws from five types of context:
 | **Conversation context** | Pinned objects, inline references, chat memory | Individual users |
 | **Built-in context** | Holistics product knowledge, AQL foundations, AI role & scope | Holistics Engineering |
 
-The first four are within your control — improving them is the most effective way to get better AI results. See details and how to enrich them here:
+The first four are within your control -- improving them is the most effective way to get better AI results. See details and how to enrich them here:
 
 - [Semantic and reporting layers](/docs/ai/context/semantic-and-reporting-layers)
 - [Custom context](/docs/ai/context/custom-context)

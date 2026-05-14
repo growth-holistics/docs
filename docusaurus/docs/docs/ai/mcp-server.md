@@ -133,7 +133,7 @@ Either:
 ### Prerequisites
 1. Enable Holistics AI and MCP server in your Holistics workspace [settings](/docs/ai/ai-settings)
 <img alt="ai-mcp-setting" title="ai-mcp-setting" src="https://cdn.holistics.io/product/ai-mcp-setting-20250910-807.png" width="2464" height="744" />
-2. Build your `<MCP_SERVER_ADDRESS>` [connection URL](#connection-url) — pick your data center region and target environment. For example: `https://mcp-apac.holistics.io/reporting/mcp`
+2. Build your `<MCP_SERVER_ADDRESS>` [connection URL](#connection-url). pick your data center region and target environment. For example: `https://mcp-apac.holistics.io/reporting/mcp`
 3. *(API Key auth only)* Obtain a [Holistics API key](/api/v2/getting-started) for `<YOUR_HOLISTICS_API_KEY>`
 
 ### Using Claude.ai
@@ -162,7 +162,7 @@ To use it in a chat, click the **tools icon** (to the left of the message field)
 3. Click **Create app**. Enter a name, your `<MCP_SERVER_ADDRESS>`, and select **OAuth** as the authentication method
 
     <img src="https://media.holistics.io/e7cef613-pasted-image-1777441625989.png" alt="pasted-image-1777441625989.png" width="842" height="1473" style={{width: 400}} />
-4. Click **Save** — the app appears under **Drafts** in **Settings** > **Apps**
+4. Click **Save**: the app appears under **Drafts** in **Settings** > **Apps**
 
 To use it in a chat, click **+** in the composer > **More** > **Developer mode**, then select your app.
 
@@ -192,7 +192,7 @@ Example supported tools:
 
 Please refer to their linked docs for more details on how to configure.
 
-**With OAuth** — the MCP client handles the authentication flow automatically:
+**With OAuth**: the MCP client handles the authentication flow automatically:
 
 ```json
 {
@@ -228,7 +228,7 @@ Example supported tools:
 
 Please refer to their linked docs for more details on how to configure.
 
-**With OAuth** — the MCP client handles the authentication flow automatically:
+**With OAuth**: the MCP client handles the authentication flow automatically:
 
 ```json
 {
@@ -324,7 +324,7 @@ Steps:
 2. Configure Holistics MCP:
     1. Choose **Transport Type**: `Streamable HTTP`
     2. Enter **URL**: `<MCP_SERVER_ADDRESS>`
-    3. Configure **Authentication** — choose one:
+    3. Configure **Authentication**: choose one:
         * **OAuth**: Click **Connect** and follow the OAuth flow
         * **API Key**: Select **API Token Authentication**, set **Header Name** to `X-Holistics-Key`, and enter your API key as the **Bearer Token**
 3. Click **Connect** button

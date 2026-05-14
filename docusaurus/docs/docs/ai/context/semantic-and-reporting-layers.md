@@ -6,7 +6,7 @@ description: "How your semantic layer powers Holistics AI and how to enrich it"
 image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
 ---
 
-In Holistics, your entire analytics stack is defined as code — fields, data models, datasets, visualizations, and dashboards. **This is what makes Holistics AI particularly effective: it can read the full context of your semantic and reporting layers, directly from code.**
+In Holistics, your entire analytics stack is defined as code -- fields, data models, datasets, visualizations, and dashboards. **This is what makes Holistics AI particularly effective: it can read the full context of your semantic and reporting layers, directly from code.**
 
 ## What AI reads from your semantic layer
 
@@ -25,7 +25,7 @@ In Holistics, your entire analytics stack is defined as code — fields, data mo
 
 ## Best practices for enriching context
 
-Investing in well-documented analytics assets pays off for everyone — not just AI. Better documentation means business users find the right data faster, and AI gives more accurate answers with less hand-holding.
+Investing in well-documented analytics assets pays off for everyone -- not just AI. Better documentation means business users find the right data faster, and AI gives more accurate answers with less hand-holding.
 
 
 ### Write clear, descriptive names
@@ -38,7 +38,7 @@ AI prioritizes `endorsed` datasets and deprioritizes `archived` ones. Tag your d
 
 ### Encode business logic in formulas
 
-Ambiguous terms are a leading cause of wrong AI answers. If "active user" means something specific in your business, define it in a metric formula — that formula becomes the ground truth AI uses for every related query.
+Ambiguous terms are a leading cause of wrong AI answers. If "active user" means something specific in your business, define it in a metric formula -- that formula becomes the ground truth AI uses for every related query.
 
 ```aml
 metric active_user_count {
@@ -74,4 +74,4 @@ When you define underlying tables and common breakdowns for a metric, AI uses th
 
 ### Use AI to speed up documentation
 
-You don't have to document everything manually. Holistics AI can help you enrich your semantic layer faster — for example, generating field descriptions in bulk, generating tag descriptions, or creating metrics and dimensions from natural language. See [What you can do with Holistics AI](/docs/ai/capabilities) for the full list of capabilities.
+You don't have to document everything manually. Holistics AI can help you enrich your semantic layer faster -- for example, generating field descriptions in bulk, generating tag descriptions, or creating metrics and dimensions from natural language. See [What you can do with Holistics AI](/docs/ai/capabilities) for the full list of capabilities.
