@@ -4,11 +4,12 @@ sidebar_label: "Local Development"
 description: "Develop Holistics analytics code locally using VS Code, Cursor, or any IDE of your choice, with continuous bidirectional sync between local and cloud via the Holistics CLI."
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 ## Introduction
 
-Holistics is built for development outside the UI. Everything in Holistics (models, datasets, metrics, dashboards) is defined as code, version controlled in Git, and can be managed through CLI and API.
-
-This guide walks you through a typical local development workflow using your preferred IDE, with continuous bidirectional sync between your local files and the Holistics cloud via the `holistics sync-code` CLI command.
+This guide walks you through a typical local development workflow using your preferred IDE, with continuous 2-way sync between your local files and Holistics.
 
 <VideoPlayer src="https://media.holistics.io/bdbd3a0f--Captions--Local-dev-experience.mp4" width="100%" />
 
@@ -17,23 +18,11 @@ This guide walks you through a typical local development workflow using your pre
 Before you begin, make sure you have:
 
 - A Holistics project [connected to an external Git repository](/docs/git-version-control/external-git) (GitHub, GitLab, Bitbucket, etc.)
-- [Holistics CLI](/docs/cli) installed and authenticated (`holistics auth <api_key>`) — required for `sync-code` and `aml validate`
-
-## Quickstart
-
-Five commands to get up and running. Detailed steps below for reference.
-
-```bash
-git clone <your-holistics-repo>
-cd <your-holistics-repo>
-git checkout -b feature/my-change
-holistics sync-code .   # leave running; edit AML in your IDE, preview in browser
-git push -u origin feature/my-change   # when ready, open a PR
-```
+- [Holistics CLI](/docs/cli) installed and authenticated
 
 ## Development workflow
 
-Here's the typical workflow for developing Holistics analytics code locally:
+Here's the typical workflow for developing Holistics locally:
 
 ```mermaid
 sequenceDiagram
@@ -60,23 +49,21 @@ sequenceDiagram
     end
 ```
 
-:::tip
-With `holistics sync-code` running, you can mix surfaces freely. Some tasks (repositioning dashboard widgets, browsing warehouse schema) are easier in the Holistics UI; others (refactors, bulk edits) are easier in your IDE. Both stay in sync without manual pushes or pulls.
-:::
+### 1. Enable Git Workflow and connect repository
 
-### 1. Enable Git Workflow and connect your repository
+In Holistics, enable **Git Workflow** for your project and connect it to an external Git repository (GitHub, GitLab, or Bitbucket).
 
-In Holistics, enable **Git Workflow** for your project and connect it to an external Git repository (GitHub, GitLab, or Bitbucket). This is a one-time setup per project.
+This is a one-time setup per project.
 
-See [Connect to an external Git repository](/docs/git-version-control/external-git) for the full walkthrough.
+See [Connect to an external Git repository](/docs/git-version-control/external-git) for the full guide.
 
 ### 2. Set up your local project
 
-Clone the repo, create a feature branch, and open it in your IDE:
+Clone the repository, create a branch, and open it in your IDE:
 
 ```bash
-git clone git@github.com:your-org/your-holistics-repo.git
-cd your-holistics-repo
+git clone git@github.com:your-org/your-holistics-repository.git
+cd your-holistics-repository
 git checkout -b feature/add-new-dashboard
 ```
 
@@ -95,19 +82,33 @@ your-holistics-repository/
 
 ### 3. Authenticate the CLI and start the sync
 
-First, authenticate the CLI with your Holistics API key (find it under **Users > Settings** in the Holistics app):
+First, authenticate the CLI with your Holistics API key (find it under `Users > Settings` in the Holistics app). Pick your region:
 
-```bash
-holistics auth <api_key>
-```
+<p className="picker-label">App domain</p>
 
-If your account is on the EU or US server, prepend the region:
+<Tabs groupId="holistics-region" queryString className="tabs--button">
+  <TabItem value="apac" label="APAC (secure.holistics.io)">
 
-```bash
-holistics auth secure <api_key>   # APAC server
-holistics auth eu <api_key>   # EU server
-holistics auth us <api_key>   # US server
-```
+    ```bash
+    holistics auth secure <api_key>
+    ```
+
+  </TabItem>
+  <TabItem value="us" label="US (us.holistics.io)">
+
+    ```bash
+    holistics auth us <api_key>
+    ```
+
+  </TabItem>
+  <TabItem value="eu" label="EU (eu.holistics.io)">
+
+    ```bash
+    holistics auth eu <api_key>
+    ```
+
+  </TabItem>
+</Tabs>
 
 A successful auth prints:
 
@@ -119,7 +120,7 @@ Authentication successful. Info:
 - Server URL: https://<secure/us/eu>.holistics.io
 ```
 
-Your API key is saved to `~/.holistics.yml` for subsequent commands. See [Holistics CLI](/docs/cli) for full auth options.
+See [Holistics CLI](/docs/cli) for full auth options.
 
 Then, from the project root, start continuous bidirectional sync between your local files and the Holistics cloud dev branch:
 
@@ -127,11 +128,9 @@ Then, from the project root, start continuous bidirectional sync between your lo
 holistics sync-code .
 ```
 
-Leave this running in a terminal tab while you work. Local file saves push to the cloud within seconds, and the browser preview updates without a manual refresh. Edits made in the Holistics UI flow back to your local files automatically. To stop the sync, press `Ctrl+C`.
+Leave this running in a terminal tab while you work. Local file saves push to the cloud within seconds, and the browser preview updates without a manual refresh. Edits made in the Holistics UI flow back to your local files automatically.
 
-:::info Before and after
-Previously, you had to `git commit` and `git push` to preview a change in the browser. With `holistics sync-code`, that's no longer needed for active development. Git push is now reserved for the production-deploy step (pull request and merge).
-:::
+To stop the sync, press `Ctrl+C`.
 
 ### 4. Ship to production
 
@@ -188,12 +187,9 @@ Both approaches integrate cleanly into CI/CD workflows. For example, you can set
 
 ### VS Code extension
 
-We offer a [VS Code extension](https://marketplace.visualstudio.com/items?itemName=holistics.holistics-aml-vscode-ext) that enhances your local development experience with:
+We offer a [VS Code extension](https://marketplace.visualstudio.com/items?itemName=holistics.holistics-aml-vscode-ext) that supports syntax highlighting, autocomplete, hover information, and go-to-definition.
 
-- **Syntax highlighting** for AML files
-- **Autocomplete** for AML keywords and properties
-- **Hover information** showing documentation for AML elements
-- **Go-to-definition** to navigate between models, datasets, and dashboards
+![Holistics VS Code extension](https://media.holistics.io/e9134fc2-holistics-vscode-extension.png)
 
 To install, search for "Holistics" in the VS Code Extensions marketplace, or run:
 
@@ -201,13 +197,9 @@ To install, search for "Holistics" in the VS Code Extensions marketplace, or run
 code --install-extension holistics.holistics-aml-vscode-ext
 ```
 
-### AI-assisted development
+### MCP Server
 
-Pair AI coding agents (Claude Code, Cursor, Codex, etc.) with two Holistics integrations to speed up local development:
-
-**1. MCP Server**
-
-The [Holistics MCP Server](/docs/ai/mcp-server) exposes tools to:
+The [Holistics MCP Server](/docs/ai/mcp-server) gives AI coding agents (Claude Code, Cursor, Codex, etc.) live access to your Holistics workspace. It exposes tools to:
 
 - Explore datasets, models, and dimensions
 - Execute AQL queries
@@ -215,7 +207,7 @@ The [Holistics MCP Server](/docs/ai/mcp-server) exposes tools to:
 - Inspect data sources and table schemas
 - Search Holistics docs
 
-**2. Skills**
+### AI Skills
 
 The [holistics/skills](https://github.com/holistics/skills) repo packages reusable AML/AQL/analytics workflows as plugins. Relevant for local AMQL development:
 
