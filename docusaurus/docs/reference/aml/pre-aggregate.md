@@ -1,7 +1,7 @@
 ---
 title: "AML PreAggregate"
 sidebar_label: "AML PreAggregate"
-description: "Reference for the PreAggregate object -- maps model fields to pre-aggregated tables for Aggregate Awareness."
+description: "Reference for the PreAggregate object, which maps model fields to pre-aggregated tables for Aggregate Awareness."
 ---
 
 `PreAggregate` maps your model's fields to columns in a pre-aggregated table, enabling Holistics to automatically use that table for matching queries instead of scanning the raw data.
@@ -156,9 +156,9 @@ See [Build multiple pre-aggregates](/as-code/aml/use-cases/build-multiple-pre-ag
 
 ## See also
 
-- [Aggregate Awareness](/docs/aggregate-awareness) -- concept guide and how the query rewriting works
-- [Quick Start](/docs/aggregate-awareness/quick-start) -- step-by-step setup guide
-- [Pre-aggregate Persistence](/docs/aggregate-awareness/persistence) -- built-in vs external persistence
-- [AML Persistence](/reference/aml/persistence) -- `FullPersistence` and `IncrementalPersistence` parameter reference
-- [AML Dataset](/reference/aml/dataset) -- the `pre_aggregates` block lives here
-- [Build multiple pre-aggregates](/as-code/aml/use-cases/build-multiple-pre-aggregates) -- using Extend to reduce repetition
+- [Aggregate Awareness](/docs/aggregate-awareness): concept guide and how the query rewriting works
+- [Quick Start](/docs/aggregate-awareness/quick-start): step-by-step setup guide
+- [Pre-aggregate Persistence](/docs/aggregate-awareness/persistence): built-in vs external persistence
+- [AML Persistence](/reference/aml/persistence): `FullPersistence` and `IncrementalPersistence` parameter reference
+- [AML Dataset](/reference/aml/dataset): the `pre_aggregates` block lives here
+- [Build multiple pre-aggregates](/as-code/aml/use-cases/build-multiple-pre-aggregates): using Extend to reduce repetition
