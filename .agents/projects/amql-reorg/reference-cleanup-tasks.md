@@ -32,6 +32,11 @@ After moving AML reference files to `/reference/aml`, a review identified that m
   - **What was done**: Renamed "Use-cases" sections to "See also" in both files. Removed generic bullets, kept guide links. In func.md, separated inline example into "Combining with other features" section.
   - **Commit**: `docs(aml): rename use-cases to "See also" in reference pages`
 
+- [x] **Task #6: Standardize "Knowledge Checkpoint" boxes in reference files**
+  - **Status**: Completed 2026-05-15
+  - **What was done**: Standardized wording across all Knowledge Checkpoint boxes. Fixed query-model.md ("Related docs:" → standard wording) and dataset-field.md ("This documentation assumes..." → standard wording).
+  - **Commit**: `docs(aml): standardize Knowledge Checkpoint box wording`
+
 ### 🔴 Pending
 
 - [ ] **Task #1: Move reusability-guide.md out of /reference/aml**
@@ -58,16 +63,9 @@ After moving AML reference files to `/reference/aml`, a review identified that m
   - **Note**: This file is actually pretty good, just verbose in places
 
 - [ ] **Task #6: Standardize "Knowledge Checkpoint" boxes in reference files**
-  - **Revised approach**: Keep these boxes - they help users understand prerequisites and are common in good reference docs
-  - **Action**: Standardize wording across files (query-model.md says "Related docs:" while others say "A grasp of these concepts..."). Verify all links point to foundational concepts.
-  - **Files affected**:
-    - `reference/aml/field.md`
-    - `reference/aml/dataset.md`
-    - `reference/aml/dataset-field.md`
-    - `reference/aml/dashboard.md`
-    - `reference/aml/table-model.md`
-    - `reference/aml/query-model.md` (needs wording update)
-    - `reference/aml/relationship.mdx`
+  - ~~**Revised approach**: Keep these boxes, standardize wording~~
+  - ~~**Action**: Fixed query-model.md and dataset-field.md~~
+  - **COMPLETED**: See Task #6 above
 
 - [ ] **Task #7: Review and trim other use-cases/guide links from reference files**
   - **Issue**: Several files have "Use cases" or similar sections that link to guides/tutorials
