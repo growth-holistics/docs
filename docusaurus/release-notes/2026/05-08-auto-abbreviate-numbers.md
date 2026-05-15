@@ -7,7 +7,7 @@ date: 2026-05-12
 tags: [new-feature, enhancement]
 ---
 
-<img alt="Auto-abbreviate number to compact unit" title="Auto-abbreviate numbers (K/M/B)" src="https://media.holistics.io/f8cf5175-Thumbnail-auto-abbreviate-number-to-a-compact-unit.png" />
+<VideoPlayer src="https://media.holistics.io/8f35c74a-auto-abbreviation-demo.mp4" />
 
 **Auto-abbreviation** is available for **Number (Normal and Currency)** fields. Holistics helps you pick the right unit (K, M, or B) based on the value's magnitude - no more `0.00M` or `1,000K`.
 
