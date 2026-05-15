@@ -289,17 +289,17 @@ const sidebars = {
         },
         {
           type: "category",
-          label: "AML Overview",
-          link: { type: "doc", id: "as-code/aml/overview" },
-          items: [
-            { type: "doc", id: "as-code/amql/aml-vs-yaml", label: "Why AML vs YAML" },
-            { type: "doc", id: "as-code/amql/design-principles", label: "AML Design Principles" },
-          ],
-        },
-        {
-          type: "category",
           label: "Build Data Models",
           items: [
+            {
+              type: "category",
+              label: "AML Basics",
+              link: { type: "doc", id: "as-code/aml/overview" },
+              items: [
+                { type: "doc", id: "as-code/amql/aml-vs-yaml", label: "Why AML vs YAML" },
+                { type: "doc", id: "as-code/amql/design-principles", label: "AML Design Principles" },
+              ],
+            },
             { type: "doc", id: "docs/data-model" },
             { type: "doc", id: "docs/table-models", label: "Table Models" },
             {
@@ -329,24 +329,35 @@ const sidebars = {
             { type: "doc", id: "docs/data-types", label: "Data Types" },
           ],
         },
+        { type: "doc", id: "docs/relationships", label: "Build Relationships" },
         {
           type: "category",
           label: "Build Datasets",
           items: [
             { type: "doc", id: "docs/datasets/dataset" },
-            { type: "doc", id: "docs/relationships", label: "Relationships" },
             { type: "doc", id: "docs/datasets/custom-views" },
             {
               type: "doc",
               id: "docs/modeling/dimensions-in-datasets",
               label: "Build Dataset Dimensions",
             },
+          ],
+        },
+        {
+          type: "category",
+          label: "Build Metrics",
+          items: [
             {
               type: "doc",
               id: "docs/modeling/metrics-in-datasets",
               label: "Create Dataset Metrics",
             },
-            "docs/datasets/best-practices",
+            { type: "doc", id: "docs/modeling/non-additive-metrics", label: "Non-Additive Metrics" },
+            {
+              type: "doc",
+              id: "docs/modeling/dynamic-metric-definition/index",
+              label: "Dynamic Metrics",
+            },
           ],
         },
         {
@@ -409,7 +420,7 @@ const sidebars = {
         },
         {
           type: "category",
-          label: "AML Reusability",
+          label: "Reuse & Extend Models",
           link: { type: "doc", id: "as-code/aml/reusability-overview" },
           items: [
             "as-code/aml/reusability-guide",
@@ -451,6 +462,7 @@ const sidebars = {
             "best-practices/modeling/design-models",
             "best-practices/modeling/write-transform",
             "best-practices/modeling/meaning-name",
+            "docs/datasets/best-practices",
           ],
         },
         { type: "doc", id: "docs/import-csv" },
