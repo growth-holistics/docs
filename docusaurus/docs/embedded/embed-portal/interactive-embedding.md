@@ -15,7 +15,7 @@ Interactive embedding goes beyond displaying static dashboards in your app. It *
 
 ## Data exploration
 
-A drag-and-drop interface that lets embed users modify charts or build their own visualizations on the fly -- change visualization types, add filters, group data differently, and adjust time ranges.
+A drag-and-drop interface that lets embed users modify charts or build their own visualizations on the fly: change visualization types, add filters, group data differently, and adjust time ranges.
 
 <VideoPlayer src="https://media.holistics.io/599b94a0-embed-portal-explore-data.mp4" />
 
@@ -87,7 +87,7 @@ Navigate between related dashboards while automatically carrying over filters fo
 <VideoPlayer src="https://media.holistics.io/6e08d07b-embed-portal-drill-through.mp4" />
 
 
-**How to set up:** First, [configure drill-through paths](/docs/interactions/drill-through#set-up-drill-through-at-the-target-dashboards) between your dashboards in Holistics -- define which dashboard connects to which (e.g., "Sales Overview" drills to "Product Details").
+**How to set up:** First, [configure drill-through paths](/docs/interactions/drill-through#set-up-drill-through-at-the-target-dashboards) between your dashboards in Holistics. Define which dashboard connects to which (e.g., "Sales Overview" drills to "Product Details").
 
 Then include all connected dashboards in your embed portal:
 

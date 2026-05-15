@@ -7,7 +7,7 @@ description: "Define ad-hoc fields when building reports"
 
 Ad-hoc Fields give you the flexibility to create custom calculations on the fly without modifying your data models.
 
-When building a report, you might need a formula that isn’t available in your dataset. Instead of waiting for the Data Team to prepare new fields in the datasets, you can create custom metrics and dimensions -- called Ad-hoc Fields -- directly in your report.
+When building a report, you might need a formula that isn’t available in your dataset. Instead of waiting for the Data Team to prepare new fields in the datasets, you can create custom metrics and dimensions (called Ad-hoc Fields) directly in your report.
 
 This is especially useful for quick analyses and one-off calculations.
 

@@ -43,7 +43,7 @@ When naming each data source, use a unique and meaningful identifier (e.g., `cus
 
 ### Step 2: Create user attributes
 
-Before you can pass user attributes in your embed payload, an admin must manually create them in Holistics first. User attributes are not auto-created -- **if you pass a user attribute in the embed payload that doesn't exist in Holistics, it will be ignored**.
+Before you can pass user attributes in your embed payload, an admin must manually create them in Holistics first. User attributes are not auto-created. **If you pass a user attribute in the embed payload that doesn't exist in Holistics, it will be ignored**.
 
 For dynamic data sources, you'll typically create a user attribute named `data_source` (or any name you prefer, as long as it matches what you reference in your AML code).
 
@@ -126,7 +126,7 @@ embed_payload = {
 }
 ```
 
-Each user attribute value is an **array of strings** -- even when you're passing a single value. These values become accessible in your AML code via `H.current_user.<attribute_name>` (e.g., `H.current_user.data_source`, `H.current_user.region`).
+Each user attribute value is an **array of strings** (even when you're passing a single value). These values become accessible in your AML code via `H.current_user.<attribute_name>` (e.g., `H.current_user.data_source`, `H.current_user.region`).
 
 Your backend logic should determine the correct user attribute values based on your customer identification system.
 
@@ -136,7 +136,7 @@ Your AML changes (dynamic variables, dataset configuration) only take effect in 
 
 ## Alternative: Dynamic schema
 
-If your customers share the same database but use different schemas (common in multi-tenant architectures), you can use `schema` instead of `data_source`. The setup follows the same pattern -- the key difference is where you apply the variable.
+If your customers share the same database but use different schemas (common in multi-tenant architectures), you can use `schema` instead of `data_source`. The setup follows the same pattern. The key difference is where you apply the variable.
 
 Instead of setting `data_source_name` at the **dataset** level, you interpolate the schema into `table_name` or `query` at the **model** level:
 

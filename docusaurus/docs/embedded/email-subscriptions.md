@@ -102,7 +102,7 @@ When an embed user accesses the embedded iframe, Holistics stores:
 - Row-level permission attributes: `user_attributes`. Used to apply row-level permissions during subscription execution
 - `permissions` and `settings`: Used to validate what the embed user can export when generating the subscription output (dashboard access and available formats).
 
-When a subscription runs, Holistics uses the latest stored embed user context to generate and deliver the email. Holistics only stores what’s needed to execute embedded queries and subscriptions -- no additional user profile data.
+When a subscription runs, Holistics uses the latest stored embed user context to generate and deliver the email. Holistics only stores what’s needed to execute embedded queries and subscriptions (no additional user profile data).
 
 ### How users are identified
 
@@ -110,7 +110,7 @@ Holistics identifies an embed user using `embed_org_id` + `embed_user_id` (see [
 
 ### How updates are applied
 
-When an embed user accesses the embedded iframe, Holistics updates the stored embed user context from the latest payload -- including embed_user_email, user_attributes, permissions, and settings.
+When an embed user accesses the embedded iframe, Holistics updates the stored embed user context from the latest payload (including embed_user_email, user_attributes, permissions, and settings).
 
 As a result, updates in the embed payload take effect starting with **the next scheduled subscription run after that iframe access**.
 
@@ -142,6 +142,6 @@ Emails will be delivered to the **updated address** starting with the **next sch
 
 ### Can embed users change the delivery email themselves?
 
-**No.** The delivery email is controlled by **your application** via `embed_user_email` in the embed payload -- embed users **cannot edit it** in the subscription UI. This is intentional to keep email delivery under your control and reduce the risk of data being sent to an unintended address.
+**No.** The delivery email is controlled by **your application** via `embed_user_email` in the embed payload. Embed users **cannot edit it** in the subscription UI. This is intentional to keep email delivery under your control and reduce the risk of data being sent to an unintended address.
 
 

@@ -20,7 +20,7 @@ For the full breakdown, see [Report Running Mechanism](/docs/performance/report-
 A few high-leverage ways to make things faster, before going deep into diagnosis.
 
 ### Optimize the underlying datasets and models
-Optimizing datasets and models will help optimize the report's SQL execution -- usually the biggest bottleneck. See [Dataset Performance Tips](/docs/datasets/best-practices#performance-tips).
+Optimizing datasets and models will help optimize the report's SQL execution (usually the biggest bottleneck). See [Dataset Performance Tips](/docs/datasets/best-practices#performance-tips).
 
 ### Reduce the number of data points on a report
 Fewer data points means:

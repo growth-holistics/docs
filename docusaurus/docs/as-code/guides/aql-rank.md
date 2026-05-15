@@ -375,7 +375,7 @@ Now if we add **Category Name is “Audio Gadget”** filter, we can see that th
 
 ## Example 4: Performance tiers with `ntile()`
 
-Sometimes you don't want exact ranks -- you want to bucket items into tiers (top 25%, bottom quartile, etc.). [`ntile()`](/reference/aql/ntile) splits an ordered set into N equal-sized buckets.
+Sometimes you don't want exact ranks. You want to bucket items into tiers (top 25%, bottom quartile, etc.). [`ntile()`](/reference/aql/ntile) splits an ordered set into N equal-sized buckets.
 
 The setup is the same as Example 1. We define a dimension on `products` that assigns each product to a quartile based on revenue:
 
@@ -401,7 +401,7 @@ Dataset e_commerce {
 }
 ```
 
-`ntile(4, order: revenue | desc())` ranks products by revenue and divides them into 4 buckets -- bucket 1 contains the top 25%. We wrap it in `dimensionalize(products.id)` so the tier is fixed to each product and reusable as a regular dimension.
+`ntile(4, order: revenue | desc())` ranks products by revenue and divides them into 4 buckets. Bucket 1 contains the top 25%. We wrap it in `dimensionalize(products.id)` so the tier is fixed to each product and reusable as a regular dimension.
 
 Use it to analyze the distribution of products across tiers:
 

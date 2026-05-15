@@ -193,7 +193,7 @@ Rule of thumb: let AQL infer unless fields come from multiple models. When you d
 
 ### Don't assume null behaves like SQL
 
-AQL returns null (not 0) when a filter matches nothing. Plan for that with `coalesce` or `safe_divide` where it matters -- see [Data quality](#data-quality) above.
+AQL returns null (not 0) when a filter matches nothing. Plan for that with `coalesce` or `safe_divide` where it matters: see [Data quality](#data-quality) above.
 
 ## See also
 

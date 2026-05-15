@@ -84,5 +84,5 @@ For per-chart-type parameters, the AML editor shows accepted values on hover. Yo
 
 ## See also
 
-- [AML Dashboard](/reference/aml/dashboard) -- full dashboard syntax
-- [AML Theme](/reference/aml/theme) -- `BlockTheme` and `VizTheme` reference
+- [AML Dashboard](/reference/aml/dashboard): full dashboard syntax
+- [AML Theme](/reference/aml/theme): `BlockTheme` and `VizTheme` reference

@@ -105,5 +105,5 @@ block region_filter: FilterBlock {
 
 ## See also
 
-- [AML Dashboard](/reference/aml/dashboard) -- full dashboard syntax including interactions
-- [Parameter Fields](/docs/modeling/param-fields) -- bind filters to model param fields
+- [AML Dashboard](/reference/aml/dashboard): full dashboard syntax including interactions
+- [Parameter Fields](/docs/modeling/param-fields): bind filters to model param fields

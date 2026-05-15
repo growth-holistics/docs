@@ -1,7 +1,7 @@
 ---
 title: "Monetize Analytics with Subscription Tiers"
 sidebar_label: "SaaS Tiered Plans"
-description: "Differentiate your analytics offering by subscription tier -- Basic users view dashboards, Pro users explore data, Enterprise users get AI"
+description: "Differentiate your analytics offering by subscription tier: Basic users view dashboards, Pro users explore data, Enterprise users get AI"
 ---
 
 ## Introduction
@@ -114,7 +114,7 @@ function generateEmbedUrl(user) {
 
 ### Step 3: Embed in your frontend
 
-The frontend code is the same regardless of tier -- all the logic is in your backend.
+The frontend code is the same regardless of tier. All the logic is in your backend.
 
 ```html
 <iframe

@@ -47,7 +47,7 @@ order_items
 
 ## A subtle thing about group()
 
-Inside a `group()`, when you reference rows from other models, you get **all rows related to the current group**, not just one. That's what makes the aggregation work -- `count(order_items.id)` inside a group sees every order item for that product, not just one.
+Inside a `group()`, when you reference rows from other models, you get **all rows related to the current group**, not just one. That's what makes the aggregation work: `count(order_items.id)` inside a group sees every order item for that product, not just one.
 
 This is the same trick that powers nested aggregation later. For now, just know: after `group()`, references to related rows fan out into collections that aggregators can collapse.
 

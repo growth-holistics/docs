@@ -1,6 +1,6 @@
 ---
 title: "What AQL is for"
-description: "AQL exists to define and query metrics -- reusable aggregations that adapt to wherever you drop them. Everything else in Foundations is the plumbing that makes that possible."
+description: "AQL exists to define and query metrics: reusable aggregations that adapt to wherever you drop them. Everything else in Foundations is the plumbing that makes that possible."
 slug: /as-code/aql/learn/what-aql-is-for
 sidebar_label: "What AQL Is For"
 ---
@@ -19,7 +19,7 @@ metric total_revenue {
 }
 ```
 
-That's it. No `GROUP BY`, no `JOIN`, no per-report scaffolding -- just the calculation. The metric travels with its definition.
+That's it. No `GROUP BY`, no `JOIN`, no per-report scaffolding. Just the calculation. The metric travels with its definition.
 
 ## Same metric, three reports
 
@@ -43,7 +43,7 @@ explore {
 // → Jan 2024: $312K, Feb 2024: $358K, ...
 ```
 
-Same definition. Three different numbers, three different shapes. That's the part SQL can't do cleanly -- in SQL you'd write three separate queries with copy-pasted aggregation logic, and any change to "what revenue means" would mean editing all three.
+Same definition. Three different numbers, three different shapes. That's the part SQL can't do cleanly. In SQL you'd write three separate queries with copy-pasted aggregation logic, and any change to "what revenue means" would mean editing all three.
 
 ## What the rest of Foundations teaches
 

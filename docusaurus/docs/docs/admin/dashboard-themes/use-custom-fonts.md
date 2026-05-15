@@ -8,7 +8,7 @@ image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 
 ## Overview
 
-Typography is one of the strongest signals of brand identity in a dashboard. [Dashboard themes](/docs/admin/dashboard-themes/index.md) let you set the fonts used across your workspace -- pick from web-safe defaults, or import a custom font to match your company's typography.
+Typography is one of the strongest signals of brand identity in a dashboard. [Dashboard themes](/docs/admin/dashboard-themes/index.md) let you set the fonts used across your workspace: pick from web-safe defaults, or import a custom font to match your company's typography.
 
 In this guide, you'll learn:
 - How to use web-safe fonts

@@ -63,5 +63,5 @@ For dynamic, data-driven text content that updates with your data, see [Dynamic 
 
 ## See also
 
-- [AML Dashboard](/reference/aml/dashboard) -- full dashboard syntax
-- [AML Theme](/reference/aml/theme) -- `BlockTheme` parameter reference
+- [AML Dashboard](/reference/aml/dashboard): full dashboard syntax
+- [AML Theme](/reference/aml/theme): `BlockTheme` parameter reference

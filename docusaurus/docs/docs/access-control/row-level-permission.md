@@ -31,7 +31,7 @@ Row-level Permission rules are **not enforced** for:
 - **Admins**
 - **Analysts with data source access**
 
-These users can query raw data directly via the [SQL Editor](/docs/query-editor), so restricting their dashboard view would be inconsistent -- they'd see filtered data in dashboards but full data in SQL Editor.
+These users can query raw data directly via the [SQL Editor](/docs/query-editor), so restricting their dashboard view would be inconsistent. They'd see filtered data in dashboards but full data in SQL Editor.
 
 RLP rules **are enforced** for: Explorers, Viewers, Analysts without data source access, and embedded users.
 

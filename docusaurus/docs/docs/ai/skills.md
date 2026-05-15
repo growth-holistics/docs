@@ -8,7 +8,7 @@ description: "Reusable, packaged instructions that teach Holistics AI how to per
 
 AI Skills are reusable, packaged instructions that teach your AI agent how to perform a specific task.
 
-Think of them as playbooks the AI can pull off the shelf at the right moment. Instead of writing a long prompt every time to explain how you want a task done, you invoke the skill -- or the AI invokes it automatically based on context -- and the job gets done consistently.
+Think of them as playbooks the AI can pull off the shelf at the right moment. Instead of writing a long prompt every time to explain how you want a task done, you invoke the skill (or the AI invokes it automatically based on context) and the job gets done consistently.
 
 **Why this matters:**
 
@@ -54,7 +54,7 @@ Skill fin_profit_and_loss {
 
   description: '''
     Produces a P&L for a given period.
-    Use when a user asks for a P&L, income statement, or profitability -- e.g., "show me the P&L for Q2," "how profitable were we last month," "income statement YTD."
+    Use when a user asks for a P&L, income statement, or profitability (e.g., "show me the P&L for Q2," "how profitable were we last month," "income statement YTD").
   '''
 
   content: @md

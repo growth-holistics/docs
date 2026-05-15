@@ -264,7 +264,7 @@ import { example_3c } from './aql_period_over_period.js';
 
 For multi-year growth, a single year-over-year number can be misleading. CAGR smooths growth across N years into one figure, useful for "average annual growth across the period" headlines.
 
-Build it from two `relative_period()` metrics -- current revenue and revenue N years ago -- then apply the CAGR formula:
+Build it from two `relative_period()` metrics (current revenue and revenue N years ago). Then apply the CAGR formula:
 
 ```aml
 metric revenue_2_years_ago {
@@ -287,4 +287,4 @@ metric revenue_2y_cagr {
 
 The formula is `(end / start)^(1/n) - 1`. For an N-year CAGR, replace the `2`s with N. Multiply by 100 to express as a percent.
 
-This composes with any dimension -- drop `revenue_2y_cagr` alongside `merchants.name` to see each merchant's 2-year growth rate, or `categories.name` for category-level CAGR.
+This composes with any dimension. Drop `revenue_2y_cagr` alongside `merchants.name` to see each merchant's 2-year growth rate, or `categories.name` for category-level CAGR.

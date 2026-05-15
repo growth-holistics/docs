@@ -28,7 +28,7 @@ You can write AQL in four places: on a model, on a dataset, as a standalone `Met
 
 ## On a model
 
-When the calculation only touches one model, put it on the model -- as a `measure` (aggregation) or `dimension` (per-row transform). It then travels with the model wherever it's reused.
+When the calculation only touches one model, put it on the model (as a `measure` for aggregation, or `dimension` for per-row transform). It then travels with the model wherever it's reused.
 
 ```aml
 Model orders {
@@ -120,7 +120,7 @@ Dataset sales_with_metrics = sales.extend({
 })
 ```
 
-The same `gmv` definition can be attached to a `finance` dataset, a `marketing` dataset, and so on -- a single source of truth for the calculation. For organizing groups of related metrics (e.g. a thematic `PartialDataset` of finance metrics), see [Implement Reusable Metric Store](/as-code/guides/extend-metric-store).
+The same `gmv` definition can be attached to a `finance` dataset, a `marketing` dataset, and so on. It's a single source of truth for the calculation. For organizing groups of related metrics (e.g. a thematic `PartialDataset` of finance metrics), see [Implement Reusable Metric Store](/as-code/guides/extend-metric-store).
 
 ## Ad-hoc in an exploration
 

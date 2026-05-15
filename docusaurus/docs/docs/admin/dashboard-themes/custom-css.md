@@ -96,7 +96,7 @@ block t2: custom_header_block(title: "Q2 Sales Performance")
 
 ### 2. Leverage Holistics' Semantic Classes
 
-Use Holistics-provided semantic classes to style dashboard elements consistently. These classes are preserved by Holistics and are stable -- they won't change between updates, making them safe for long-term use.
+Use Holistics-provided semantic classes to style dashboard elements consistently. These classes are preserved by Holistics and are stable: they won't change between updates, making them safe for long-term use.
 
 **Example:**
 ```tsx

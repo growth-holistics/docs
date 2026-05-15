@@ -64,7 +64,7 @@ No. Each schedule will export data from a single chart widget into a single shee
 
 #### My Google Sheets export fails with "Invalid Request" error, what should I do?
 
-This is often caused by a cell value exceeding Google Sheets’ **50,000 character limit per cell**. When any single cell in your exported data contains more than 50,000 characters, the entire export will fail with an “invalid request” error -- even if the row count is well under the 15,000 row limit.
+This is often caused by a cell value exceeding Google Sheets’ **50,000 character limit per cell**. When any single cell in your exported data contains more than 50,000 characters, the entire export will fail with an “invalid request” error (even if the row count is well under the 15,000 row limit).
 
 To fix this, identify the column with long text values and truncate it in your query. For example:
 

@@ -11,7 +11,7 @@ analytics portal) directly into your own application. Your users get analytics
 that look and feel like a native part of your product, without ever leaving your app.
 
 Under the hood, it works by generating a signed URL that you load in an iframe. The
-URL identifies the content, the viewer, and their permissions -- so each user only
+URL identifies the content, the viewer, and their permissions. Each user only
 sees the data they're allowed to.
 
 Think: customer usage dashboards in your SaaS app, per-client reports filtered to
@@ -75,6 +75,6 @@ Holistics offers two ways to embed analytics: **Single Dashboard** and **Embed P
 - **No** → Use [Single Dashboard](/embedded/single-dashboard/index.md)
 
 :::tip Not sure which to pick?
-Start with **Single Dashboard** -- it takes about 5 minutes to set up. You can upgrade to Embed Portal later without losing any work.
+Start with **Single Dashboard**. It takes about 5 minutes to set up. You can upgrade to Embed Portal later without losing any work.
 :::
 

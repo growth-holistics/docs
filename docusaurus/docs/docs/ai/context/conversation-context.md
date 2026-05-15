@@ -8,12 +8,12 @@ Beyond the semantic layer and organization settings, you can add context directl
 
 ## Add context to your conversation
 
-Reference specific objects -- datasets, dashboards and visualizations -- to help AI narrow its focus and avoid guesswork.
+Reference specific objects (datasets, dashboards, and visualizations) to help AI narrow its focus and avoid guesswork.
 
 - **Inline reference**: Type `@` in your message to reference an object for that question only.
 - **Pin context**: Click `+ Context` to pin an object for the entire conversation.
 
-**Example:** Instead of "What's our revenue this month?", try "What's our revenue this month? @ecommerce_orders_dataset" -- this tells AI exactly which dataset to use.
+**Example:** Instead of "What's our revenue this month?", try "What's our revenue this month? @ecommerce_orders_dataset". This tells AI exactly which dataset to use.
 
 ## Chat memory
 

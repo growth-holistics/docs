@@ -1,6 +1,6 @@
 ---
 title: "Filter Data"
-description: "Focus on what matters by narrowing your dashboard results with filters -- across all visualization blocks or specific visualizations"
+description: "Focus on what matters by narrowing your dashboard results with filters (across all visualization blocks or specific visualizations)"
 sidebar_label: "Filter Data"
 slug: /docs/filter-data
 ---
@@ -73,7 +73,7 @@ When you need multiple conditions or want to see all available filter options, u
 
 ## Track and manage filters across dashboard
 
-When working with dashboards containing a large number of visualizations and filter mappings, understanding which filters affect which visualizations can become challenging -- especially as you navigate between tabs.
+When working with dashboards containing a large number of visualizations and filter mappings, understanding which filters affect which visualizations can become challenging (especially as you navigate between tabs).
 
 The **controls & filters panel** provides a centralized view to help you manage this complexity.
 
@@ -90,7 +90,7 @@ What you can do with the **controls & filters panel**:
 
 ## Share dashboard with filters
 
-When you apply dashboard filters, the URL automatically updates to include your filter state (e.g., `dashboard/sales-overview?_fstate=qKs9pdVM`). Share this URL with others to give them the exact same filtered view -- perfect for highlighting specific insights or focusing discussions on relevant data.
+When you apply dashboard filters, the URL automatically updates to include your filter state (e.g., `dashboard/sales-overview?_fstate=qKs9pdVM`). Share this URL with others to give them the exact same filtered view (perfect for highlighting specific insights or focusing discussions on relevant data).
 <img alt="" title="" src="https://media.holistics.io/e870ed41-Share-dashboard-with-filter.png" width="1089" height="625" />
 
 ## Advanced Filtering Options

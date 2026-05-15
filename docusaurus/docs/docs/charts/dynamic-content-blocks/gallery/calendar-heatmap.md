@@ -218,7 +218,7 @@ Each day is one row in your dataset. The template uses CSS Grid to place cells b
 - **Day-of-week labels** (Mon, Wed, Fri) sit in a fixed column to the left
 - The whole grid scrolls horizontally for multi-month ranges
 
-**Hover tooltips** are built with a CSS `::after` pseudo-element reading from the `data-tip` attribute -- no JavaScript needed.
+**Hover tooltips** are built with a CSS `::after` pseudo-element reading from the `data-tip` attribute. No JavaScript needed.
 
 ## Required Data Fields
 

@@ -6,7 +6,7 @@ slug: "/docs/ai/bring-your-own-llm"
 image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
 ---
 
-Holistics lets you connect your own OpenAI, Anthropic, or Gemini account -- you control cost, usage, and which models power your AI workflows.
+Holistics lets you connect your own OpenAI, Anthropic, or Gemini account. You control cost, usage, and which models power your AI workflows.
 
 :::warning SECURITY NOTE
 You are responsible for configuring your own data and security controls with your provider.

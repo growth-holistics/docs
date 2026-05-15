@@ -21,7 +21,7 @@ Example:
 orders | filter(orders.country = 'Singapore') | sum(orders.total_value)
 ```
 
-For the conceptual treatment -- when pipes shine, the table-vs-scalar mental model, debugging tips -- see [The pipe operator](/as-code/aql/learn/pipe).
+For the conceptual treatment (when pipes shine, the table-vs-scalar mental model, debugging tips), see [The pipe operator](/as-code/aql/learn/pipe).
 
 ## Logical Operator
 These operators serve to compare values and yield a [truefalse](/reference/aql/type-truefalse) result.

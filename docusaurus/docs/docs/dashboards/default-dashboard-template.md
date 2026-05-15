@@ -80,7 +80,7 @@ Once your template is created, set it as the default for all new dashboards.
 - **Onboard faster**: New team members can create professional dashboards immediately with ready-to-use structures
 
 #### When to create templates
-Templates work best when you're building similar dashboards regularly -- like weekly reports, regional analytics, or team scorecards -- or when you need to enforce design standards across your organization.
+Templates work best when you're building similar dashboards regularly (like weekly reports, regional analytics, or team scorecards) or when you need to enforce design standards across your organization.
 
 #### Real-world use cases
 - Marketing teams create weekly campaign dashboards in 2 minutes instead of 30 using their standard performance template

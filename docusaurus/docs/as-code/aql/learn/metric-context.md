@@ -1,6 +1,6 @@
 ---
 title: "Metric context"
-description: "A metric doesn't carry a fixed value -- it gets evaluated against the dimensions and filters around it. That surrounding state is the metric's context."
+description: "A metric doesn't carry a fixed value. It gets evaluated against the dimensions and filters around it. That surrounding state is the metric's context."
 slug: /as-code/aql/learn/metric-context
 sidebar_label: "Metric Context"
 ---
@@ -36,7 +36,7 @@ explore { dimensions { orders.created_at | month() } measures { revenue } }
 explore { measures { revenue } filters { orders.created_at matches @2024 } }
 ```
 
-Same definition. The context -- dimensions and filters -- gives it a different shape each time.
+Same definition. The context (dimensions and filters) gives it a different shape each time.
 
 ## What's in the context
 

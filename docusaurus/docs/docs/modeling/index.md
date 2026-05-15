@@ -4,7 +4,7 @@ slug: /docs/modeling/
 description: "The semantic layer is where business logic lives as code. This section covers building it: connecting your warehouse, defining models and relationships in AML, curating datasets, and the patterns that keep modeling DRY."
 ---
 
-The **semantic layer** is the layer between your warehouse and everything that consumes data -- dashboards, AI, embedded analytics, self-service. It's where models, dimensions, measures, datasets, and relationships are defined as composable code objects, and it's the substrate the rest of Holistics reasons from.
+The **semantic layer** is the layer between your warehouse and everything that consumes data (dashboards, AI, embedded analytics, self-service). It's where models, dimensions, measures, datasets, and relationships are defined as composable code objects, and it's the substrate the rest of Holistics reasons from.
 
 Holistics's semantic layer is written in **[AML](/as-code/aml/)**, a typed language purpose-built for analytics modeling: first-class language constructs for models, datasets, and relationships, not YAML key-value structures. The companion query language **[AQL](/as-code/aql/)** queries the semantic layer; it gets its own section.
 

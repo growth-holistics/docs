@@ -7,7 +7,7 @@ description: "Get your first Holistics dashboard embedded in ~10 minutes"
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-In this guide, you'll embed a live Holistics dashboard into your web app using **Single Dashboard** embedding -- the fastest way to get started. (Not sure which approach fits your use case? See [Two approaches to embedding](/embedded#two-approaches-to-embedding).)
+In this guide, you'll embed a live Holistics dashboard into your web app using **Single Dashboard** embedding (the fastest way to get started). Not sure which approach fits your use case? See [Two approaches to embedding](/embedded#two-approaches-to-embedding).
 
 ## Prerequisites
 
@@ -45,7 +45,7 @@ You'll get two values:
 
 ### Step 2: Generate a token (backend)
 
-On your server, build a JWT payload with basic settings and sign it with your secret key. Here's a minimal example -- no permissions or filters, just enough to get the dashboard on screen:
+On your server, build a JWT payload with basic settings and sign it with your secret key. Here's a minimal example: no permissions or filters, just enough to get the dashboard on screen.
 
 <Tabs>
 <TabItem value="javascript" label="JavaScript">
@@ -167,7 +167,7 @@ EmbedPortal my_portal {
 
 ### Step 3: Generate credentials and embed
 
-The backend/frontend pattern is similar -- generate a JWT token and load it in an iframe. The key difference is that the payload references your portal object instead of a single dashboard.
+The backend/frontend pattern is similar. Generate a JWT token and load it in an iframe. The key difference is that the payload references your portal object instead of a single dashboard.
 
 For the full walkthrough (including preview, publishing, and credential generation), head to the **[Embed Portal](/embedded/embed-portal/#getting-started)** guide.
 

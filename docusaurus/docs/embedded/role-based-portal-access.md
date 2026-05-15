@@ -6,7 +6,7 @@ description: "Control which dashboards each user role sees by creating multiple 
 
 ## Introduction
 
-Control which dashboards each user sees based on their role. On a marketplace platform, sellers see sales and inventory dashboards, buyers see order history and spending analytics, and admins get a platform-wide overview -- each sees only what's relevant to them.
+Control which dashboards each user sees based on their role. On a marketplace platform, sellers see sales and inventory dashboards, buyers see order history and spending analytics, and admins get a platform-wide overview. Each sees only what's relevant to them.
 
 | Role | What they see |
 |------|---------------|
@@ -95,7 +95,7 @@ Portal selection happens inside the [embed payload](/embedded/embed-portal/#step
 
 ### Step 3: Embed in your frontend
 
-The frontend code is exactly the same as a single-portal setup. No changes needed -- the portal selection is entirely handled by the backend.
+The frontend code is exactly the same as a single-portal setup. No changes needed. The portal selection is entirely handled by the backend.
 
 ```html
 <iframe

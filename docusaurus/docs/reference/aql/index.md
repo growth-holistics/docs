@@ -6,7 +6,7 @@ description: "Signatures, grammar, and per-function details for the Analytics Qu
 
 This is the reference for AQL: the signatures, the grammar, the function-by-function details. Use it to look something up.
 
-For *concepts* -- what AQL is for, how metrics work, how to think about Level of Detail, time comparisons, the order of operations -- head to [AQL & Metrics](/as-code/aql/) in the Documentation section.
+For *concepts* (what AQL is for, how metrics work, how to think about Level of Detail, time comparisons, the order of operations), head to [AQL & Metrics](/as-code/aql/) in the Documentation section.
 
 ## How this section is organized
 

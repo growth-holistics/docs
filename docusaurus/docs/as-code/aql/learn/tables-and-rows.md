@@ -27,7 +27,7 @@ Three rows, five columns. AQL operates on tables like this one.
 
 ## The current row
 
-Unlike Excel, you can't point at a single cell. The smallest thing AQL works on is a **row**. When AQL processes a table, it walks through the rows one at a time -- and the row it's currently looking at is called the **current row**.
+Unlike Excel, you can't point at a single cell. The smallest thing AQL works on is a **row**. When AQL processes a table, it walks through the rows one at a time. The row it's currently looking at is called the **current row**.
 
 <VideoPlayer src="https://cdn.holistics.io/docs/as-code/concepts/row/iteration2.mp4" />
 
@@ -50,7 +50,7 @@ order_items | sum(order_items.quantity * order_items.price)
 // walks all 3 rows, computes 20 + 10 + 25 = 55
 ```
 
-Don't worry about the `|` yet -- that's the next page. The point for now: any expression you hand to one of these functions is evaluated **once per row**.
+Don't worry about the `|` yet (that's the next page). The point for now: any expression you hand to one of these functions is evaluated **once per row**.
 
 ## Next
 

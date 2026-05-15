@@ -5,7 +5,7 @@ description: "Define organization-wide context for Holistics AI using context.am
 slug: "/docs/ai/context/custom-context"
 ---
 
-Custom context lets admins define a shared knowledge base for every AI interaction across your organization -- business background, internal terminology, data conventions, and response preferences that your semantic layer can't express on its own.
+Custom context lets admins define a shared knowledge base for every AI interaction across your organization: business background, internal terminology, data conventions, and response preferences that your semantic layer can't express on its own.
 
 ## Where to find it
 

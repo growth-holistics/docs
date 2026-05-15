@@ -7,7 +7,7 @@ description: "AQL is a purpose-built query language for analytics. This page is 
 
 *"SQL is the universal language of data. Why did Holistics have to create a new query language instead of just using SQL?"*
 
-SQL is powerful, universal, and battle-tested. It's the right tool for ad-hoc data exploration, data transformation, and building data pipelines. AQL compiles to SQL under the hood -- it's designed to **complement SQL, not replace it**.
+SQL is powerful, universal, and battle-tested. It's the right tool for ad-hoc data exploration, data transformation, and building data pipelines. AQL compiles to SQL under the hood. It's designed to **complement SQL, not replace it**.
 
 But SQL was designed in the 1970s for *querying tables*, not for *defining and composing business metrics*. When analytics teams try to build a reusable metrics layer using SQL, they run into fundamental limitations that no amount of CTEs or window functions can fix.
 
@@ -74,7 +74,7 @@ metric revenue {
 }
 ```
 
-No joins. The same `revenue` metric works whether you slice by category, merchant, country, or time period. Just change the dimension in your exploration -- the metric definition stays the same.
+No joins. The same `revenue` metric works whether you slice by category, merchant, country, or time period. Just change the dimension in your exploration. The metric definition stays the same.
 
 And the monthly variance? Three named, reusable components instead of a monolithic CTE query:
 
@@ -129,7 +129,7 @@ The definition of "revenue" is now scattered across three queries. If the formul
 
 ## AQL metrics are first-class, composable objects
 
-In AQL, metrics are named objects that can be referenced, filtered, and composed -- just like functions in a programming language.
+In AQL, metrics are named objects that can be referenced, filtered, and composed (just like functions in a programming language).
 
 ```aml
 // Single source of truth
@@ -152,7 +152,7 @@ metric revenue_per_order {
 }
 ```
 
-When the definition of `revenue` changes, **all derived metrics update automatically**. This isn't string substitution -- AQL understands the semantic structure. You build a library of metrics that grows more powerful over time, rather than a collection of isolated queries that drift apart.
+When the definition of `revenue` changes, **all derived metrics update automatically**. This isn't string substitution. AQL understands the semantic structure. You build a library of metrics that grows more powerful over time, rather than a collection of isolated queries that drift apart.
 
 ## SQL lacks built-in analytics patterns
 

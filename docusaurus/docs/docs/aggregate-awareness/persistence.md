@@ -134,7 +134,7 @@ const schedules = [
 ]
 ```
 
-**API refresh:** Coming soon -- integrate with your existing orchestration tools.
+**API refresh:** Coming soon (integrate with your existing orchestration tools).
 
 ---
 
@@ -147,7 +147,7 @@ Holistics generates a unique key for each pre-aggregate based on its semantics:
 - Relevant relationships in the dataset
 - Data source connection
 
-If you change any of these (e.g., modify a dimension's definition), the key changes and Holistics will no longer use the old persisted table -- you'll need to run persistence again.
+If you change any of these (e.g., modify a dimension's definition), the key changes and Holistics will no longer use the old persisted table. You'll need to run persistence again.
 
 **Cross-branch reuse:** Pre-aggregates in different git branches can share the same persisted table if they have identical semantics.
 

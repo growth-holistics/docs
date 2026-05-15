@@ -104,7 +104,7 @@ Default styling for data visualizations. Currently supports table-based visualiz
 
 #### viz.table
 
-**Note:** Table styling has an override hierarchy -- `general` styles are overridden by `header`, then `sub_header`, then `sub_title`.
+**Note:** Table styling has an override hierarchy: `general` styles are overridden by `header`, then `sub_header`, then `sub_title`.
 
 | Parameter | Description | Accepted values |
 | --- | --- | --- |

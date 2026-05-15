@@ -17,7 +17,7 @@ To generate accurate, context-aware responses, Holistics AI may use three types 
 
 ## Data shared by feature
 
-Each AI feature uses only the data it needs. Enabling optional data types -- sample data and result data -- gives AI more to work with and leads to more accurate, insightful responses.
+Each AI feature uses only the data it needs. Enabling optional data types (sample data and result data) gives AI more to work with and leads to more accurate, insightful responses.
 
 For example, when exploring data: metadata is always required, sample data improves filtering accuracy, and result data enables automated summaries and post-query analysis.
 
@@ -59,7 +59,7 @@ If you use [your own AI provider](/docs/ai/bring-your-own-llm), you are responsi
 
 ### How queries are executed
 
-All queries are executed by Holistics on behalf of the requesting user. This means your existing [permission controls](/docs/admin/permission-system): user roles, row-level permissions, and column-level permissions -- apply exactly as they would in normal Holistics usage.
+All queries are executed by Holistics on behalf of the requesting user. This means your existing [permission controls](/docs/admin/permission-system) (user roles, row-level permissions, and column-level permissions) apply exactly as they would in normal Holistics usage.
 
 The AI provider:
 - Does not have direct access to your database

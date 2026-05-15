@@ -1,6 +1,6 @@
 ---
 title: "Time comparisons"
-description: "Year-over-year, month-over-month, period-to-date -- all expressed as 'evaluate this metric in a shifted time context'."
+description: "Year-over-year, month-over-month, period-to-date: all expressed as 'evaluate this metric in a shifted time context'."
 slug: /as-code/aql/learn/time-comparisons
 sidebar_label: "Time Comparisons"
 ---

@@ -24,7 +24,7 @@ Parameter | Description
 
 ## Connecting to visualization blocks
 
-A `DateDrillBlock` alone does nothing -- it must be wired to visualization blocks using a `DateDrillInteraction` in the dashboard's `interactions` list. Each `CustomMapping` specifies which block responds and which date field gets transformed.
+A `DateDrillBlock` alone does nothing. It must be wired to visualization blocks using a `DateDrillInteraction` in the dashboard's `interactions` list. Each `CustomMapping` specifies which block responds and which date field gets transformed.
 
 ```aml
 Dashboard sales {
@@ -56,5 +56,5 @@ Dashboard sales {
 
 ## See also
 
-- [AML Dashboard](/reference/aml/dashboard) -- full dashboard syntax
-- [Date Drill Controls](/docs/dashboards/date-drill-controls) -- how date drill works in the UI
+- [AML Dashboard](/reference/aml/dashboard): full dashboard syntax
+- [Date Drill Controls](/docs/dashboards/date-drill-controls): how date drill works in the UI

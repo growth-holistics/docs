@@ -59,7 +59,7 @@ dimension is_vip_customer {
 }
 ```
 
-Now `users.is_vip_customer` works like any other dimension -- filter on it, group by it.
+Now `users.is_vip_customer` works like any other dimension (filter on it, group by it).
 
 ## Choosing between them
 

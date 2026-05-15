@@ -16,7 +16,7 @@ Version Restore acts as your project's safety net. Whether you're refactoring mo
 
 ### Key Benefits
 
-- **Non-destructive rollback**: Restoring doesn't delete your version history -- it creates a new version with the old code, so nothing is lost
+- **Non-destructive rollback**: Restoring doesn't delete your version history. It creates a new version with the old code, so nothing is lost
 - **Fully reversible**: Changed your mind? You can restore again to get back to where you were
 - **Zero downtime**: Quickly recover from mistakes without disrupting your team's work
 

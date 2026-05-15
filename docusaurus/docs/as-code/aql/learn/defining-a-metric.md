@@ -5,7 +5,7 @@ slug: /as-code/aql/learn/defining-a-metric
 sidebar_label: "Defining a Metric"
 ---
 
-So far we've been writing aggregations inline -- that's the **explore** style: write an AQL expression directly into a report and get an answer. The moment you want to reuse the same aggregation elsewhere, you give it a name and stash it somewhere. That's a **metric**.
+So far we've been writing aggregations inline. That's the **explore** style: write an AQL expression directly into a report and get an answer. The moment you want to reuse the same aggregation elsewhere, you give it a name and stash it somewhere. That's a **metric**.
 
 The two are a pair. An explore expression is a one-shot AQL query. A metric is the same expression named and saved, ready to be referenced from any report. Same language, two ways to use it.
 

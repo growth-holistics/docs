@@ -1,7 +1,7 @@
 ---
 title: "AML CanvasLayout"
 sidebar_label: "AML CanvasLayout"
-description: "Reference for CanvasLayout -- the view type that positions blocks on an AML Dashboard."
+description: "Reference for CanvasLayout (the view type that positions blocks on an AML Dashboard)."
 ---
 
 `CanvasLayout` is the value for the `view` parameter in a `Dashboard`. It defines the canvas dimensions and positions each block using pixel coordinates.
@@ -32,7 +32,7 @@ Parameter | Description
 
 ## Block positioning
 
-Each block declared in the dashboard must be positioned inside `CanvasLayout` using `pos(left, top, width, height)` -- all values in pixels, measured from the top-left corner of the canvas.
+Each block declared in the dashboard must be positioned inside `CanvasLayout` using `pos(left, top, width, height)` (all values in pixels, measured from the top-left corner of the canvas).
 
 ```aml
 block v1 { position: pos(left, top, width, height) }
@@ -80,5 +80,5 @@ In `auto` mode (the default), Holistics arranges blocks left-to-right, top-to-bo
 
 ## See also
 
-- [AML Dashboard](/reference/aml/dashboard) -- full dashboard syntax including interactions and settings
-- [Mobile responsiveness](/docs/canvas-dashboard/mobile-responsive) -- guide with visual examples of mobile modes
+- [AML Dashboard](/reference/aml/dashboard): full dashboard syntax including interactions and settings
+- [Mobile responsiveness](/docs/canvas-dashboard/mobile-responsive): guide with visual examples of mobile modes

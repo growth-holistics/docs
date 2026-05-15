@@ -6,7 +6,7 @@ description: "Syntax, types, and object definitions for the Analytics Modeling L
 
 This is the reference for AML: the syntax, the types, the object-by-object details. Use it to look something up.
 
-For *concepts* -- what AML is for, design principles, reusability patterns, and how it fits with AQL -- head to [AML Overview](/as-code/aml/) in the Documentation section.
+For *concepts* (what AML is for, design principles, reusability patterns, and how it fits with AQL), head to [AML Overview](/as-code/aml/) in the Documentation section.
 
 ## How this section is organized
 
