@@ -22,6 +22,11 @@ After moving AML reference files to `/reference/aml`, a review identified that m
   - **What was done**: Expanded from 18-line intro to proper reference page with common parameters table, basic syntax example, and See Also section
   - **Commit**: `docs(aml): expand model.md into proper reference page`
 
+- [x] **Task #3: Trim extend.md to reference-only content**
+  - **Status**: Completed 2026-05-15
+  - **What was done**: Moved "How AML Extend works" section to reusability-overview.md as "Understanding AML Extend". Removed "Use cases" section. Added Syntax section and See Also links.
+  - **Commit**: `docs(aml): trim extend.md to reference-only content`
+
 ### 🔴 Pending
 
 - [ ] **Task #1: Move reusability-guide.md out of /reference/aml**
@@ -31,13 +36,10 @@ After moving AML reference files to `/reference/aml`, a review identified that m
   - **Follow-up**: Update sidebar, add redirect to `redirects.yml`
 
 - [ ] **Task #3: Trim extend.md to reference-only content**
-  - **Issue**: Contains "How AML Extend works" conceptual section with 3-step process, plus "Use cases for AML Extend" section with 6 guide links
-  - **Action**: 
-    - Remove "How AML Extend works" explanation
-    - Remove "Use cases for AML Extend" section
-    - Keep: syntax, parameters, 2-3 focused examples
-  - **Files**: `reference/aml/extend.md` (155 lines)
-  - **Consider**: Move conceptual content to `/docs` if needed
+  - ~~**Issue**: Contains "How AML Extend works" conceptual section with 3-step process, plus "Use cases for AML Extend" section with 6 guide links~~
+  - ~~**Action**: Moved to reusability-overview.md~~
+  - ~~**Files**: `reference/aml/extend.md` (155 lines)~~
+  - **COMPLETED**: See Task #3 above
 
 - [ ] **Task #4: Remove use-cases section from constant.md**
   - **Issue**: Has "Use-cases" section with 3 guide links at the end
