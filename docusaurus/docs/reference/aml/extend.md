@@ -34,51 +34,14 @@ Model anonymizedUsers = users.extend({
 
 Without AML Extend, you would have to duplicate the model code multiple times, which is error-prone and requires careful maintenance.
 
-## How AML Extend works
-
-AML Extend has the following properties:
-- **Inheritance**. When you edit properties in the base objects, and these changes will be propagated to all extending objects.
-- **Additive**. You can add new properties to the extending objects that do not exist in the base objects.
-- **Overriding**. You can modify properties that the extending objects inherit from the base objects, without modifying the original properties.
-
-
-AML extend will follow these steps when being used:
-1. Clone the object that is being extended. 
-2. Create a new extending object from the extending code.
-3. Merge and resolve any conflicts between these two objects. If a field is defined in both objects, AML always uses the version in the extending object (**overriding**).
-
-Example:
+## Syntax
 
 ```aml
-Model users {
-	label: 'Users'
-	dimension id { ... }
-}
-
-// highlight-next-line
-Model activatedUsers = users.extend({
-	label: 'Activated users'
-    dimension activated_at { ... }
+<Type> <newName> = <existingObject>.extend({
+  // properties to add or override
 })
-
-// Steps:
-// 1. Clone the "users" object into a new copy (users_cloned)
-// 2. Create a new extending object from the extending code block
-//    { 
-//      label: 'Activated users' 
-//      dimension activated_at { ... }
-//    }
-// 3. Merge users_cloned to the newly extending object. 
-// The 'label' field will be overridden by the new value.
-
-// Final result:
-Model {
-	label: 'Activated users'
-	dimension id { ... }
-	dimension activated_at { ... }
-}
-
 ```
+
 ## Reuse extended logic with AML Partials
 When you want to **reuse the extended logic**, you can use **[AML Partial](/reference/aml/partial)**, which represents a partial AML object. For example, you can create a `PartialDataset` that contains a bunch of metrics, then reuse them in other datasets, like below:
 
@@ -141,15 +104,7 @@ Model employeeInfoWithoutSalary = employeeInfo.extend({
 Extend cannot be used to completely remove properties from objects. The above example only hides the dimension away by modifying its existing hidden property.
 :::
 
+## See also
 
-## Use cases for AML Extend
-
-As your Holistics project grows in size and complexity, you’ll likely encounter similar situations where it’s useful to define and extend new analytics logic based on existing ones without duplication.
-
-Some use cases for AML Extend:
-- [Implementing role-playing dimensions](/docs/modeling/modeling-patterns/role-playing-dimensions#approach-2-using-extend)
-- [Implement a metric store](/as-code/guides/extend-metric-store)
-- [Expose different data for different teams](/as-code/guides/extend-reuse-modify-expose-data)
-- [Reuse models but dynamically dimensions](/as-code/guides/extend-reuse-modify-values)
-- [Compose new data from existing dimensions and measure](/as-code/guides/extend-create-new-models-on-the-fly)
-- [Build Reusable Dashboards for Multiple Clients](/docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients)
+- [AML Reusability Overview](/as-code/aml/reusability-overview) - Conceptual overview and use cases
+- [AML Partial](/reference/aml/partial) - Extract shared logic for reuse

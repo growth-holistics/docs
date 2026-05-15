@@ -25,6 +25,50 @@ Here are the list of reusability features that AML supports:
 * [AML String Interpolation](/reference/aml/string-interpolation): String interpolation is a feature that allows embedding variable values directly into strings.
 * [AML If-else](/reference/aml/if-else): A control-flow expression that conditionally evaluates and returns values, enabling reusable definitions that branch on configuration.
 
+## Understanding AML Extend
+
+AML Extend is one of the most powerful reusability features. It has three key properties:
+
+- **Inheritance**: When you edit properties in the base objects, these changes propagate to all extending objects.
+- **Additive**: You can add new properties to the extending objects that do not exist in the base objects.
+- **Overriding**: You can modify properties that the extending objects inherit from the base objects, without modifying the original properties.
+
+When you use `extend()`, AML follows these steps:
+1. Clone the object that is being extended
+2. Create a new extending object from the extending code
+3. Merge and resolve any conflicts between these two objects. If a field is defined in both objects, AML always uses the version in the extending object (**overriding**)
+
+Example:
+
+```aml
+Model users {
+	label: 'Users'
+	dimension id { ... }
+}
+
+Model activatedUsers = users.extend({
+	label: 'Activated users'
+    dimension activated_at { ... }
+})
+
+// Steps:
+// 1. Clone the "users" object into a new copy (users_cloned)
+// 2. Create a new extending object from the extending code block
+//    { 
+//      label: 'Activated users' 
+//      dimension activated_at { ... }
+//    }
+// 3. Merge users_cloned to the newly extending object. 
+// The 'label' field will be overridden by the new value.
+
+// Final result:
+Model {
+	label: 'Activated users'
+	dimension id { ... }
+	dimension activated_at { ... }
+}
+```
+
 ## Use Cases
 * [Implementing role-playing dimensions](/docs/modeling/modeling-patterns/role-playing-dimensions#approach-2-using-extend)
 * [Implement a metric store](/as-code/guides/extend-metric-store)
