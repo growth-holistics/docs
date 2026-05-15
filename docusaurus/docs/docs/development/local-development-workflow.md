@@ -1,7 +1,7 @@
 ---
 title: "Local development with external IDEs"
 sidebar_label: "Local Development"
-description: "Develop Holistics analytics code locally using VS Code, Cursor, or any IDE of your choice, with continuous bidirectional sync between local and cloud via the Holistics CLI."
+description: "Develop Holistics analytics code locally using VS Code, Cursor, or any IDE of your choice, with continuous bidirectional/2-way sync between local and cloud via the Holistics CLI."
 ---
 
 import Tabs from '@theme/Tabs';
@@ -82,7 +82,11 @@ your-holistics-repository/
 
 ### 3. Authenticate the CLI and start the sync
 
-First, authenticate the CLI with your Holistics API key (find it under `Users > Settings` in the Holistics app). Pick your region:
+First, authenticate the CLI with your Holistics API key (find it under `Account Settings` in Holistics).
+
+![](https://media.holistics.io/4a2b763e-account-settings.png)
+
+Pick your region:
 
 <p className="picker-label">App domain</p>
 
@@ -105,6 +109,15 @@ First, authenticate the CLI with your Holistics API key (find it under `Users > 
 
     ```bash
     holistics auth eu <api_key>
+    ```
+
+  </TabItem>
+  <TabItem value="custom" label="Custom domain">
+
+    Pass the full custom domain as the address:
+
+    ```bash
+    holistics auth <your-domain>.holistics.io <api_key>
     ```
 
   </TabItem>
@@ -187,51 +200,7 @@ You can validate your AML at any time, either locally with the CLI or in CI/CD w
 
 Both approaches integrate cleanly into CI/CD workflows. For example, you can set up a GitHub Action to run `holistics aml validate` on every push to ensure code quality before merging.
 
-### VS Code extension
-
-We offer a [VS Code extension](https://marketplace.visualstudio.com/items?itemName=holistics.holistics-aml-vscode-ext) that supports syntax highlighting, autocomplete, hover information, and go-to-definition.
-
-![Holistics VS Code extension](https://media.holistics.io/e9134fc2-holistics-vscode-extension.png)
-
-To install, search for "Holistics" in the VS Code Extensions marketplace, or run:
-
-```bash
-code --install-extension holistics.holistics-aml-vscode-ext
-```
-
-### MCP Server
-
-The [Holistics MCP Server](/docs/ai/mcp-server) gives AI coding agents (Claude Code, Cursor, Codex, etc.) live access to your Holistics workspace. It exposes tools to:
-
-- Explore datasets, models, and dimensions
-- Execute AQL queries
-- Execute visualizations
-- Inspect data sources and table schemas
-- Search Holistics docs
-
-### AI Skills
-
-The [holistics/skills](https://github.com/holistics/skills) repo packages reusable AML/AQL/analytics workflows as plugins. Relevant for local AMQL development:
-
-- `holistics-development`: building AMQL projects (models, datasets, dashboards) with coding agents
-
-Install in Claude Code via the plugin marketplace:
-
-```
-/plugin marketplace add holistics/skills
-```
-
-Then install the plugins you need via `/plugin` > `Marketplaces` > `holistics-skills` > `Browse plugins` > `holistics-development`.
-
-For other AI agents, import the skill files directly from the repo.
-
-### Lineage
-
-:::tip Coming soon
-`holistics aml lineage` will let you dump your project's lineage graph as JSON for refactor planning and integrations with external metadata tools. Stay tuned.
-:::
-
-### Publish API
+### Publish
 
 Trigger a publish from a script or CI/CD using the [`submit_publish` endpoint](/api/v2/reference/aml-studio-projects-submit-deploy). The endpoint returns a job ID that you can poll via `/jobs/<id>/result` for completion.
 
@@ -254,6 +223,50 @@ Expected response:
 ```
 
 Pair this with the [Validation API](/docs/continuous-integration/validation-api) on PRs and an auto-publish action on merge for end-to-end CI/CD. See [Auto-publish on merge](/docs/continuous-integration/auto-publish) for a full GitHub Action example.
+
+### AI Skills
+
+The [holistics/skills](https://github.com/holistics/skills) repo packages reusable AML/AQL/analytics workflows as plugins. Relevant for local AMQL development:
+
+- `holistics-development`: building AMQL projects (models, datasets, dashboards) with coding agents
+
+Install in Claude Code via the plugin marketplace:
+
+```
+/plugin marketplace add holistics/skills
+```
+
+Then install the plugins you need via `/plugin` > `Marketplaces` > `holistics-skills` > `Browse plugins` > `holistics-development`.
+
+For other AI agents, import the skill files directly from the repo.
+
+### MCP Server
+
+The [Holistics MCP Server](/docs/ai/mcp-server) gives AI coding agents (Claude Code, Cursor, Codex, etc.) live access to your Holistics workspace. It exposes tools to:
+
+- Explore datasets, models, and dimensions
+- Execute AQL queries
+- Execute visualizations
+- Inspect data sources and table schemas
+- Search Holistics docs
+
+### VS Code extension
+
+We offer a [VS Code extension](https://marketplace.visualstudio.com/items?itemName=holistics.holistics-aml-vscode-ext) that supports syntax highlighting, autocomplete, hover information, and go-to-definition.
+
+![Holistics VS Code extension](https://media.holistics.io/e9134fc2-holistics-vscode-extension.png)
+
+To install, search for "Holistics" in the VS Code Extensions marketplace, or run:
+
+```bash
+code --install-extension holistics.holistics-aml-vscode-ext
+```
+
+### Lineage
+
+:::tip Coming soon
+`holistics aml lineage` will let you dump your project's lineage graph as JSON for refactor planning and integrations with external metadata tools. Stay tuned.
+:::
 
 ## Troubleshooting
 
