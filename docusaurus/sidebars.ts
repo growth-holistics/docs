@@ -341,22 +341,10 @@ const sidebars = {
               id: "docs/modeling/dimensions-in-datasets",
               label: "Build Dataset Dimensions",
             },
-          ],
-        },
-        {
-          type: "category",
-          label: "Build Metrics",
-          items: [
             {
               type: "doc",
               id: "docs/modeling/metrics-in-datasets",
-              label: "Create Dataset Metrics",
-            },
-            { type: "doc", id: "docs/modeling/non-additive-metrics", label: "Non-Additive Metrics" },
-            {
-              type: "doc",
-              id: "docs/modeling/dynamic-metric-definition/index",
-              label: "Dynamic Metrics",
+              label: "Build Dataset Metrics",
             },
           ],
         },
@@ -410,6 +398,11 @@ const sidebars = {
               type: "doc",
               id: "docs/modeling/modeling-patterns/role-playing-dimensions",
               label: "Role-Playing Dimensions",
+            },
+            {
+              type: "doc",
+              id: "docs/modeling/non-additive-metrics",
+              label: "Non-Additive Metrics",
             },
             {
               type: "doc",
@@ -1004,7 +997,6 @@ const sidebars = {
           type: "category",
           label: "Popular Use Cases",
           items: [
-            "docs/modeling/non-additive-metrics",
             "guides/setting-goal-metric-in-holistics",
             "guides/adding-annotations-to-charts",
             "guides/filter-array-field",
