@@ -1,12 +1,15 @@
 ---
 title: "AML Metric"
 sidebar_label: "AML Metric"
-description: "Reference for the top-level AML Metric object, used to define standalone metrics that can be attached to multiple datasets."
+description: "Reference for the AML Metric object — an aggregated business measure that can be defined inside a dataset or as a standalone, reusable definition."
 ---
 
-A `Metric` is a top-level AML object that defines a reusable, aggregated business measure independently of any dataset. Once defined, the same metric can be attached to multiple datasets via [`extend`](/reference/aml/extend), giving you a single source of truth for the calculation.
+A `Metric` defines an aggregated business measure in [AQL](/as-code/aql/). The same `Metric` type can be defined in two places:
 
-For an in-model equivalent (a measure defined inside a `Model`), see [Measure](/reference/aml/field#measure). For organizing groups of metrics, see [Implement Reusable Metric Store](/as-code/guides/extend-metric-store).
+- **Inline inside a dataset** — quickest if the metric is only used by one dataset.
+- **Standalone at the top level** — reusable; attach the same definition to multiple datasets via [`extend`](/reference/aml/extend).
+
+Both forms share the same parameters and the same `definition` semantics. For an in-model equivalent (a measure defined inside a `Model`), see [Measure](/reference/aml/field#measure). For patterns on organizing reusable metrics, see [Implement Reusable Metric Store](/as-code/guides/extend-metric-store).
 
 ## Parameter definition
 
@@ -18,6 +21,48 @@ definition          | Yes      | The metric expression, written in [AQL](/as-cod
 description         | No       | Describes the semantic of the metric. Surfaced in tooltips in the exploration UI.
 format              | No       | Display format for the metric's value. See [Number Format](/reference/aml/number-format) and [Date Format](/reference/aml/date-format).
 hidden              | No       | Default `false`. Hides the metric from the Exploration interface when attached. Not a security feature ([reason](/reference/aml/field#should-i-use-the-hidden-property-in-dimensionmeasure-for-data-restriction-purposes)).
+
+## Where to define
+
+The body of a `Metric` is identical whether you write it inline in a dataset or as a standalone top-level object.
+
+**Inline in a dataset:**
+
+```aml title="ecommerce.dataset.aml"
+Dataset ecommerce {
+  // ... models, relationships, dimensions ...
+
+  metric count_orders {
+    label: "Count Orders"
+    type: "number"
+    definition: @aql count(orders.id) ;;
+  }
+
+  metric sum_order_value {
+    label: "Sum Order Values"
+    type: "number"
+    definition: @aql sum(order_items, order_items.quantity * products.price) ;;
+  }
+}
+```
+
+**Standalone, then attached to a dataset:**
+
+```aml title="metrics.aml"
+Metric count_orders {
+  label: "Count Orders"
+  type: "number"
+  definition: @aql count(orders.id) ;;
+}
+```
+
+```aml title="ecommerce.dataset.aml"
+Dataset ecommerce_with_metrics = ecommerce.extend({
+  metric count_orders: count_orders
+})
+```
+
+Prefer the standalone form when the same metric is needed across more than one dataset — change the definition once and every dataset that references it picks up the update. See [Where to define AQL](/as-code/aql/where-to-define-aql) for a fuller comparison.
 
 ## Definition
 
