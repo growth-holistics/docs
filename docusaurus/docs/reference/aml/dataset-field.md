@@ -26,14 +26,15 @@ In Dataset Dimension, you can combine dimensions from **one or more models**. In
 
 ### Parameter Definition
 
-Parameter name      | Description
---------------      | ------------
-label               | Specifies how the dimension will appear in the exploration UI
-type                | Specifies the data type you want to apply to the dimension. Possible values: `'text'`, `'number'`, `'date'`, `'datetime'`, `'truefalse'`
-description         | Describes the semantic of the dimension
-hidden              | Hides the dimension from the Exploration interface of Dataset and Report. This is **not a Security Feature**
-model               | Specifies the **source model** of the cross-model reference. The dimension will also appear under this model in the exploration UI.
-definition          | Determines how the dimension will be calculated using SQL-based syntax or [AQL](/as-code/aql/) syntax.
+Parameter name      | Required | Description
+--------------      | -------- | ------------
+model               | Yes      | The **source model** of the cross-model reference. The dimension also appears under this model in the exploration UI.
+label               | Yes      | How the dimension appears in the exploration UI.
+type                | Yes      | Data type of the dimension. Possible values: `'text'`, `'number'`, `'date'`, `'datetime'`, `'truefalse'`, `'json'`, `'unknown'`.
+definition          | No       | How the dimension is calculated, using `@sql` or [`@aql`](/as-code/aql/) syntax.
+description         | No       | Describes the semantic of the dimension.
+hidden              | No       | Default `false`. Hides the dimension from the Exploration interface of Dataset and Report. This is **not a Security Feature** ([reason](/reference/aml/field#should-i-use-the-hidden-property-in-dimensionmeasure-for-data-restriction-purposes)).
+format              | No       | Display format for the dimension's value. See [Number Format](/reference/aml/number-format) and [Date Format](/reference/aml/date-format).
 
 ### Example of Dataset Dimension Definition
 
@@ -59,41 +60,9 @@ Dataset e_commerce {
 
 ## Metric
 
-Dataset Metric represents an aggregation that is calculated across **one or more models**. Dataset Metric's declaration is similar to that of Model Measure, except that it is only written using AQL.
+Datasets can also expose **Metrics**: aggregations defined in AQL that can span multiple models.
 
-### Parameter Definition
-
-Parameter name      | Description
---------------      | ------------
-label               | Specifies how the measure will appear in the Ready-to-explore Dataset
-type                | Specifies the data type you want to apply to the dimension. Possible values: `'number'`, `'date'`, `'datetime'`
-description         | Describes the semantic of the measure
-hidden              | Hides measure from the Exploration interface of Dataset and Report. This is **not a Security Feature**
-aggregation_type    | Specifies the aggregate function of the Metric. Supported functions: **count, count distinct, sum, avg, max, min, max, median, stdev, stdevp, var, varp, custom** (for when the expression in `definition` is not already an aggregation). This is optional.
-definition          | Determines how the metric will be calculated using AQL expressions
-
-
-### Example of Dataset Metric Definition
-
-```aml
-Dataset ecommerce {
-  (...)
-
-  // 1. Simple aggregation
-  metric count_orders {
-    label: 'Count Orders'
-    type: 'number'
-    definition: @aql count(orders.id) ;;
-  }
-
-  // 2. Cross-model aggregation:
-  metric sum_order_value {
-    label: 'Sum Order Values'
-    type: 'number'
-    definition: @aql sum(order_items, order_items.quantity * products.price) ;;
-  }
-}
-```
+Metrics defined inline inside a `Dataset { ... }` block use the same `Metric` type as standalone, reusable metric definitions. For the full parameter list, examples, and how to organize them, see **[AML Metric](/reference/aml/metric)**.
 
 ## Notes
 
