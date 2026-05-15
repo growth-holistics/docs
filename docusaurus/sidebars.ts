@@ -447,17 +447,6 @@ const sidebars = {
           ],
         },
         { type: "doc", id: "docs/import-csv" },
-        {
-          type: "category",
-          label: "Find & Organize Content",
-          items: [
-            "docs/find-organize/search-and-bookmark",
-            "docs/find-organize/tags",
-            "docs/find-organize/content-endorsement",
-            "docs/find-organize/archive",
-            "best-practices/tagging",
-          ],
-        },
         { type: "doc", id: "docs/open-semantic-layer", label: "Open Semantic Layer" },
       ],
     },
@@ -1048,6 +1037,22 @@ const sidebars = {
             },
           ],
         },
+      ],
+    },
+
+    // ===== Find & Organize Content =====
+    // Workspace UX for finding and organizing dashboards, datasets, and
+    // models. Cross-cuts all content types; not modeling, not admin-only.
+    {
+      type: "category",
+      label: "Find & Organize Content",
+      collapsible: false,
+      items: [
+        "docs/find-organize/search-and-bookmark",
+        "docs/find-organize/tags",
+        "docs/find-organize/content-endorsement",
+        "docs/find-organize/archive",
+        "best-practices/tagging",
       ],
     },
 
