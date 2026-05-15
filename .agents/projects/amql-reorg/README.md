@@ -19,18 +19,28 @@ Secondary goals picked up along the way:
 - Strip em dashes site-wide per the new `CLAUDE.md` punctuation rule.
 - Add a writing-style guideline so future writes don't reintroduce them.
 
-## Current sidebar shape (as of 2026-05-15)
+## Current sidebar shape (as of 2026-05-15, post-reframe)
 
 See `docusaurus/sidebars.ts`. Three relevant top-level sections:
 
 ### `docs` sidebar
-- **Semantic Layer & Modeling** (lines ~150–477)
-  - Connect / Build Data Models / Relationships / Build Datasets
-  - **Modeling as Code (AML)** subcategory (lines 334–358) — under review
-    (see "Open items" below). Currently has: overview, aml-vs-yaml,
-    design-principles, examples, Reusability (overview + guide + 7
-    reference-page duplicates).
-  - Modeling Patterns / Aggregate Awareness / Date & Time / Joins / etc.
+- **AML & Semantic Layer** (renamed from "Semantic Layer & Modeling" in
+  `bd8fab57`). Flow: setup → language → building blocks → patterns →
+  reusability → operations.
+  - Overview (`/docs/modeling/`, rewritten in `fc541f48`)
+  - Connect Database
+  - AML language intro pages (promoted to top level after dissolving the
+    "Modeling as Code (AML)" subcategory): AML Overview, Why AML vs YAML,
+    AML Design Principles, AML Examples.
+  - Building blocks: Build Data Models, Relationships, Build Datasets
+  - Patterns: Modeling Patterns, Aggregate Awareness
+  - AML Reusability (top-level): Overview + Reusability Guide + nested
+    "Use Cases" subcategory holding the relocated const/extend guides.
+    The 7 programmable-construct dupes were dropped from main nav in
+    `633de91b` (they remain in Reference > Programmable Constructs).
+  - Operations: Date & Time, Joins, Best Practices
+  - Import CSV and Find & Organize Content sit at the end before Open
+    Semantic Layer (still flagged as outliers; see Open items).
 - **AQL & Metrics** (lines 532–689) — reshaped into a learning track:
   Overview → Why AQL vs SQL → 30-min tour → From SQL → Where to Define
   → Foundations → Advanced Patterns → Cookbook → Rules & Best Practices
@@ -104,54 +114,28 @@ overrides could be dropped:
 8. **Pipe-page strengthening** (`868e3b00`) — Foundations: rewrote
    `as-code/aql/learn/pipe.md` to frame pipe as the signal of AQL's
    composability with an inside-out alternative shown.
+9. **AML & Semantic Layer reframe** (`a72b4051`, `633de91b`, `bd8fab57`,
+   `fc541f48`, `b48732c8`, `54b93185`) — Parent section renamed parallel
+   to "AQL & Metrics". Dissolved the "Modeling as Code (AML)"
+   subcategory; promoted intro pages (Overview, Why AML vs YAML, Design
+   Principles, Examples). Lifted Reusability to top-level with nested
+   "Use Cases" holding relocated const/extend guides (previously
+   misplaced under Popular Use Cases). Dropped 7 programmable-construct
+   dupes from main nav. Rewrote `/docs/modeling/index.md` with the new
+   "setup → language → building blocks → patterns → operations" framing;
+   old content archived to `.agents/projects/amql-reorg/archive/`. Moved
+   reusability-guide out of `reference/aml/` (it's a guide, not lookup).
 
 ## Open items
 
-### AML category reframe (in flight)
+### Step 2 of the AML reframe (not yet done)
 
-The "Modeling as Code (AML)" subcategory at `sidebars.ts:334–358` still
-reads as a feature-bag rather than a learning track. Discussion in the
-current session converged on **renaming the parent section** from
-"Semantic Layer & Modeling" to **"AML & Semantic Layer"**, parallel to
-"AQL & Metrics" (language + the thing it expresses).
-
-Proposed shape (not yet executed):
-
-```
-AML & Semantic Layer
-├── Overview
-├── Connect Database
-├── ── AML Language ──
-│   Why AML vs YAML
-│   Design Principles
-│   AML Examples
-├── ── Building blocks ──
-│   Build Data Models
-│   Relationships
-│   Build Datasets
-├── ── Patterns ──
-│   Modeling Patterns
-│   Aggregate Awareness
-├── ── Reusability ──
-│   AML Reusability
-│     ├── Overview
-│     └── Reusability Guide
-│     (constant/func/extend/partial/etc.
-│      stay in Reference topnav only)
-├── ── Operations ──
-│   Date & Time
-│   Joins
-│   Best Practices
-└── Open Semantic Layer
-```
-
-Key moves:
-1. Rename section to "AML & Semantic Layer".
-2. Dissolve "Modeling as Code (AML)" subcategory; promote intro pages.
-3. Drop the 7 programmable-construct dupes from main nav (already in
-   Reference > Programmable Constructs).
-4. Move `as-code/amql/aml-vs-yaml` and `design-principles` from the
-   legacy `amql/` folder to `as-code/aml/` (with redirects).
+Move `docusaurus/docs/as-code/amql/aml-vs-yaml.md` and
+`docusaurus/docs/as-code/amql/design-principles.md` to
+`docusaurus/docs/as-code/aml/` with redirects in `redirects.yml`. The
+sidebar already references them by docid so no sidebar changes needed,
+but the legacy `amql/` folder should be emptied once these last two
+pages move.
 
 ### Outliers flagged but not actioned
 
