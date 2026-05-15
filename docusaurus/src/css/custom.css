@@ -135,12 +135,14 @@
 
   /* Other Settings */
   --ifm-code-font-size: 85%;
+  --ifm-font-size-base: 15px;
   --ifm-spacing-horizontal: calc(1.5 * var(--ifm-global-spacing, 1rem));
-  --ifm-menu-link-padding-vertical: 4px;
+  --ifm-menu-link-padding-vertical: 2px;
   --ifm-menu-link-padding-horizontal: 8px;
   --ifm-breadcrumb-border-radius: 4px;
   --ifm-list-item-margin: .5rem;
-  --ifm-navbar-item-padding-vertical: .5rem;
+  --ifm-navbar-height: 48px;
+  --ifm-navbar-item-padding-vertical: .375rem;
   --ifm-line-height-base: 1.5;
   --ifm-heading-line-height: 1.25;
   --ifm-heading-font-weight: var(--font-weight-semibold);
@@ -451,7 +453,7 @@ img {
 
 .navbar__logo img {
   border: none;
-  height: 28px;
+  height: 22px;
 }
 
 .feature_gap_table{

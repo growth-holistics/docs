@@ -1,11 +1,11 @@
 .menu li.theme-doc-sidebar-item-category-level-1,
 .menu li.theme-doc-sidebar-item-link-level-1 {
-  margin-top: 20px;
+  margin-top: 12px;
 }
 
 .menu li.theme-doc-sidebar-item-category-level-1:first-child,
 .menu li.theme-doc-sidebar-item-link-level-1:first-child {
-  margin-top: 8px;
+  margin-top: 4px;
 }
 
 .menu li.theme-doc-sidebar-item-category-level-1 > div > a.menu__link {
@@ -64,8 +64,8 @@ nav.menu {
 
 .menu__link {
   padding-inline: 0;
-  font-size: .875rem;
-  line-height: 1.25rem;
+  font-size: .8125rem;
+  line-height: 1.15rem;
   border-radius: 6px;
   position: relative;
 }
