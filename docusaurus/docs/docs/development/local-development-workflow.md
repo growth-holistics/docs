@@ -112,11 +112,13 @@ Pick your region:
     ```
 
   </TabItem>
-  <TabItem value="custom domain" label="Custom domain (<custom>.holistics.io)">
+  <TabItem value="custom" label="Custom domain">
 
-    :::note
-    Please contact [support@holistics.io](mailto:support@holistics.io) for your MCP server address.
-    :::
+    Pass the full custom domain as the address:
+
+    ```bash
+    holistics auth <your-domain>.holistics.io <api_key>
+    ```
 
   </TabItem>
 </Tabs>
