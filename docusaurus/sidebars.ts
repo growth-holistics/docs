@@ -1333,9 +1333,9 @@ const sidebars = {
         "reference/aml/field",
         {
           type: "category",
-          label: "AML Dataset",
-          link: { type: "doc", id: "reference/aml/dataset" },
+          label: "Dataset",
           items: [
+            "reference/aml/dataset",
             "reference/aml/dataset-field",
             "reference/aml/pre-aggregate",
             "reference/aml/relationship",
@@ -1344,9 +1344,9 @@ const sidebars = {
         "reference/aml/metric",
         {
           type: "category",
-          label: "AML Dashboard",
-          link: { type: "doc", id: "reference/aml/dashboard" },
+          label: "Dashboard",
           items: [
+            "reference/aml/dashboard",
             {
               type: "category",
               label: "AML Dashboard Blocks",
