@@ -1322,9 +1322,9 @@ const sidebars = {
         },
         {
           type: "category",
-          label: "AML Model",
-          link: { type: "doc", id: "reference/aml/model" },
+          label: "Model",
           items: [
+            "reference/aml/model",
             "reference/aml/table-model",
             "reference/aml/query-model",
             "reference/aml/persistence",
