@@ -335,7 +335,6 @@ const sidebars = {
           items: [
             { type: "doc", id: "docs/datasets/dataset" },
             { type: "doc", id: "docs/relationships", label: "Relationships" },
-            { type: "doc", id: "docs/datasets/dataset-relationships" },
             { type: "doc", id: "docs/datasets/custom-views" },
             {
               type: "doc",

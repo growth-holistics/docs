@@ -2529,3 +2529,7 @@ redirects:
   # 2026-05-15: reusability-guide is a guide, not reference
   - src: /reference/aml/reusability-guide
     dst: /as-code/aml/reusability-guide
+
+  # 2026-05-15: dataset-relationships merged into relationships
+  - src: /docs/datasets/dataset-relationships
+    dst: /docs/relationships
