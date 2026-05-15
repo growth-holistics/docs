@@ -147,3 +147,10 @@ Dashboard myDashboard {
 ## Theme syntax
 
 Dashboard themes are defined using `PageTheme`, `BlockTheme`, and `VizTheme` AML objects. See [AML Theme](/reference/aml/theme) for the full parameter reference.
+
+## See also
+
+- [Dashboard Blocks](/reference/aml/dashboard-blocks) -- TextBlock, VizBlock, FilterBlock, DateDrillBlock parameter reference
+- [Dashboard Interactions](/reference/aml/dashboard-interactions) -- DateDrillInteraction and CustomMapping reference
+- [CanvasLayout](/reference/aml/canvas-layout) -- view layout and block positioning reference
+- [Canvas Dashboards](/docs/dashboards/) -- concept guide and UI walkthrough

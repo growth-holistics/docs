@@ -1336,6 +1336,8 @@ const sidebars = {
             "reference/aml/date-drill-block",
           ],
         },
+        "reference/aml/dashboard-interactions",
+        "reference/aml/canvas-layout",
         "reference/aml/theme",
         "reference/aml/types",
         {
