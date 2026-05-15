@@ -1,5 +1,5 @@
 ---
-title: "Model"
+title: "AML Model"
 sidebar_label: "Model"
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "Query Model"
+title: "AML Query Model"
 sidebar_label: 'Query Model'
 ---
 

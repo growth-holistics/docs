@@ -1,5 +1,5 @@
 ---
-title: "Table Model"
+title: "AML Table Model"
 sidebar_label: 'Table Model'
 ---
 
