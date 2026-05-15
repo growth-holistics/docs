@@ -1,7 +1,7 @@
 ---
 title: "AML Dashboard Interactions"
 sidebar_label: "AML Dashboard Interactions"
-description: "Reference for the interactions list in AML Dashboard -- DateDrillInteraction, CustomMapping."
+description: "Reference for the interactions list in AML Dashboard: DateDrillInteraction and CustomMapping."
 ---
 
 The `interactions` list in a dashboard wires control blocks to visualization blocks. When a viewer interacts with a control (e.g. a `DateDrillBlock`), Holistics applies the change to all mapped visualization blocks.
@@ -16,7 +16,7 @@ Dashboard my_dashboard {
 }
 ```
 
-Currently, `DateDrillInteraction` is the interaction type configurable in AML. Other interactions -- cross-filtering, drill-through, drill-down -- are configured through the dashboard UI, not AML.
+Currently, `DateDrillInteraction` is the interaction type configurable in AML. Other interactions (cross-filtering, drill-through, drill-down) are configured through the dashboard UI, not AML.
 
 ## DateDrillInteraction
 
@@ -25,7 +25,7 @@ Currently, `DateDrillInteraction` is the interaction type configurable in AML. O
 Parameter | Description
 --- | ---
 `from` | Name of the `DateDrillBlock` that drives this interaction.
-`to` | List of `CustomMapping` objects -- one per target visualization block.
+`to` | List of `CustomMapping` objects, one per target visualization block.
 
 ### CustomMapping
 
@@ -77,6 +77,6 @@ These interactions are configured through the dashboard UI rather than AML code:
 
 ## See also
 
-- [DateDrillBlock](/reference/aml/date-drill-block) -- the control block for this interaction
-- [Date drills](/docs/interactions/date-drills) -- concept guide and UI setup
-- [AML Dashboard](/reference/aml/dashboard) -- full dashboard syntax
+- [DateDrillBlock](/reference/aml/date-drill-block): the control block for this interaction
+- [Date drills](/docs/interactions/date-drills): concept guide and UI setup
+- [AML Dashboard](/reference/aml/dashboard): full dashboard syntax
