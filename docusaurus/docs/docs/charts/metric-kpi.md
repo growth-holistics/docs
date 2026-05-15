@@ -52,7 +52,7 @@ In Style tab, you can start with general styling options that allow you to chang
 - **Metric Value**: Change the font size and font color of Metric value.
 
 :::info
-This styling is only available in [Canvas dashboard](/docs/dashboards). If you save a KPI Metric to a [quick dashboard](/docs/dashboards/quick-dashboards), this styling won't carry over — only the default styling will be applied.
+This styling is only available in [Canvas dashboard](/docs/dashboards). If you save a KPI Metric to a [quick dashboard](/docs/dashboards/quick-dashboards), this styling won't carry over. Only the default styling will be applied.
 :::
 
 ### Comparison Type

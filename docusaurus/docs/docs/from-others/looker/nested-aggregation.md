@@ -16,8 +16,8 @@ Looker **handles nested aggregation by creating derived tables, which limits sel
 | Feature | Looker (LookML) | Holistics (AQL) |
 |---------|-----------------|-----------------|
 | **Logic Placement** | Spread across Views and Derived Tables | Encapsulated entirely within the Metric definition |
-| **Grain Control** | Fixed at the View level (Hardcoded dimensions) | Dynamic—metric defines its own inner grain |
-| **Self-Service** | Limited—new dimensions require new derived tables | High—dimensions can be changed freely in the UI |
+| **Grain Control** | Fixed at the View level (Hardcoded dimensions) | Dynamic: metric defines its own inner grain |
+| **Self-Service** | Limited: new dimensions require new derived tables | High: dimensions can be changed freely in the UI |
 | **Code Bloat** | High (Dozens of "Fact" views for different grains) | Low (One metric handles multiple dimensional contexts) |
 
 
@@ -77,7 +77,7 @@ GROUP BY 1;
 
 ## Looker's Solution: Derived Table
 
-Looker *can* generate subqueries—but it doesn't do it automatically for measure-on-measure calculations.
+Looker *can* generate subqueries. But it doesn't do it automatically for measure-on-measure calculations.
 
 Looker's approach is to **"dimensionalize" the inner measure**. You first turn the sum into a dimension using a Native Derived Table (NDT) or Persistent Derived Table (PDT), then aggregate over that dimension. The pattern looks like this:
 
@@ -118,7 +118,7 @@ view: user_order_facts {
 The downside of this approach is flexibility. Once the derived table is created, its dimensions are fixed:
 
 - **Hard-coded dimensions:** The `country` dimension is baked into the derived table. If a user wants to slice the same median by "Marketing Source" or "Age Group," a developer must create a new derived table.
-- **Model bloat:** You end up with a "Fact View" for every nested grain—dozens of nearly-identical views cluttering the field picker.
+- **Model bloat:** You end up with a "Fact View" for every nested grain. Dozens of nearly-identical views clutter the field picker.
 - **No dynamic filtering:** Filters applied to the main explore don't automatically pass through to the derived table's inner SQL without complex `templated_filters`.
 
 ## Holistics' Approach: Encapsulate the Nested Logic in the Metric

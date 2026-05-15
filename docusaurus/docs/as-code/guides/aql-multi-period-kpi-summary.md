@@ -1,21 +1,9 @@
 ---
-title: "Build a multi-period KPI summary"
-description: "Build report showing key business metrics (like GMV, AOV, and Total Orders) across time windows like Week, MTD, and YTD — all in one summary table."
+title: "Multi-Period KPI Summary"
+description: "Build report showing key business metrics (like GMV, AOV, and Total Orders) across time windows like Week, MTD, and YTD: all in one summary table."
 sidebar_label: "Multi-Period KPI Summary"
 slug: "/as-code/guides/aql-multi-period-kpi-summary"
 ---
-
-:::tip Knowledge checkpoint
-A grasp of these concepts will help you understand this documentation better:
-
-- [Logical Functions (case)](/as-code/reference/logical-functions)
-- [where](/as-code/reference/where)
-- [relative_period](/as-code/reference/relative_period)
-- [Natural Time Expressions](/docs/datetimes/relative-dates)
-- [Query Model](/docs/query-models)
-- [AML Function](/as-code/aml/func)
-- [String Interpolation](/as-code/aml/string-interpolation)
-:::
 
 ## Introduction
 
@@ -55,7 +43,7 @@ Dataset ecommerce {
     relationship(order_items.order_id > orders.id, true),
     relationship(order_items.product_id > products.id, true),
     relationship(orders.created_date > date_dim.date_key, true)
-    // No relationship for time_type — it's intentionally standalone
+    // No relationship for time_type: it's intentionally standalone
   ]
 
   // --- Base metrics (these are what we'll wrap with time-period logic) ---
@@ -133,7 +121,7 @@ Dataset ecommerce {
   models: [
     orders, users, order_items, products, date_dim,
     // highlight-next-line
-    time_type  // standalone — no relationship needed
+    time_type  // standalone: no relationship needed
   ]
 
   relationships: [
@@ -212,7 +200,7 @@ As you add more metrics, this **copy-paste pattern quickly becomes hard to maint
 
 #### Reduce repetition with AML Func
 
-Instead of duplicating this block for every metric, we can use an [AML Function](/as-code/aml/func) with [string interpolation](/as-code/aml/string-interpolation) to extract the pattern into a reusable function.
+Instead of duplicating this block for every metric, we can use an [AML Function](/reference/aml/func) with [string interpolation](/reference/aml/string-interpolation) to extract the pattern into a reusable function.
 
 Define the function in a separate file (or at the top of your dataset file):
 
@@ -243,7 +231,7 @@ The function takes three parameters:
 - `metric_label`: the display label (e.g., `'GMV'`, `'Total Orders'`)
 - `format`: the number format string
 
-Inside the function, `${metric_name}` and `${metric_label}` are injected into the metric definition via [string interpolation](/as-code/aml/string-interpolation).
+Inside the function, `${metric_name}` and `${metric_label}` are injected into the metric definition via [string interpolation](/reference/aml/string-interpolation).
 
 Now each metric declaration becomes a single line:
 

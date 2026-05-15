@@ -1,7 +1,7 @@
 ---
 title: "Embed events: Control embedded dashboards with JavaScript"
 sidebar_label: "Embed Events"
-description: "Control embedded Holistics dashboards with JavaScript — sync filters, navigate between dashboards, and handle errors through the postMessage API"
+description: "Control embedded Holistics dashboards with JavaScript: sync filters, navigate between dashboards, and handle errors through the postMessage API"
 ---
 
 :::info Upcoming Feature
@@ -10,13 +10,13 @@ This feature is under development and will be coming soon!
 
 ## Introduction
 
-**Embed events** let you control embedded Holistics dashboards from your application using JavaScript. Send commands, listen for user interactions, and keep your app and dashboard in sync — all through the browser's standard [`postMessage`](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage) API.
+**Embed events** let you control embedded Holistics dashboards from your application using JavaScript. Send commands, listen for user interactions, and keep your app and dashboard in sync, all through the browser's standard [`postMessage`](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage) API.
 
 Use cases include:
 
 - **Filter sync:** Push filter values from your app into the dashboard, or listen when users change filters inside the iframe and apply those values elsewhere in your app.
 - **Dashboard navigation:** Build a custom menu (horizontal nav, tab-style switcher) in your app that triggers dashboard changes inside the iframe with a smooth, no-reload experience.
-- **Error handling & token refresh:** React to errors from the iframe -- show contextual messages to users, notify admins, or automatically refresh an expired JWT token to keep the session alive.
+- **Error handling & token refresh:** React to errors from the iframe by showing contextual messages to users, notifying admins, or automatically refreshing an expired JWT token to keep the session alive.
 
 ## How it works
 
@@ -129,7 +129,7 @@ window.addEventListener("message", (event) => {
 
 ### Navigate between dashboards without reloading the iframe
 
-You may want to build your own navigation for embedded dashboards -- a tab-style switcher, a sidebar menu, or dashboards nested inside your app's existing navigation hierarchy. Instead of reloading the iframe each time, use `navigate_object` to switch dashboards seamlessly.
+You may want to build your own navigation for embedded dashboards: a tab-style switcher, a sidebar menu, or dashboards nested inside your app's existing navigation hierarchy. Instead of reloading the iframe each time, use `navigate_object` to switch dashboards seamlessly.
 
 **Example:** A SaaS platform has a horizontal tab bar with "Overview", "Sales", and "Support" tabs. Each tab maps to a different embedded dashboard. Clicking a tab sends a `navigate_object` command, and the iframe swaps the dashboard instantly without a full reload.
 
@@ -197,7 +197,7 @@ window.addEventListener("message", (event) => {
 
 ### Handle errors and refresh expired tokens
 
-The iframe emits `embed_error` events when something goes wrong -- invalid object name, permission denied, or an expired token. Your app can listen for these and respond accordingly: show a contextual error message, notify an admin, or automatically refresh the token to keep the session alive.
+The iframe emits `embed_error` events when something goes wrong (invalid object name, permission denied, or an expired token). Your app can listen for these and respond accordingly: show a contextual error message, notify an admin, or automatically refresh the token to keep the session alive.
 
 ```js
 const iframe = document.getElementById("holistics-embed");

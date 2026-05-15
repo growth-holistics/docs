@@ -65,7 +65,7 @@ Model  model_name {
 ```
 
 :::info
-Please refer to [AML Dimension Reference](/as-code/aml/field#dimension) to learn more about all available parameters and their example usage.
+Please refer to [AML Dimension Reference](/reference/aml/field#dimension) to learn more about all available parameters and their example usage.
 :::
 
 
@@ -103,7 +103,7 @@ Measures let you define reusable aggregation logic. Here's how to create them.
 ### Adding new measures
 
 :::info
-Please refer to [AML Measure Reference](/as-code/aml/field#measure) to learn more about all available parameters and their example usage.
+Please refer to [AML Measure Reference](/reference/aml/field#measure) to learn more about all available parameters and their example usage.
 :::
 
 To add a Measure in your Data Model:
@@ -112,7 +112,7 @@ To add a Measure in your Data Model:
 2. Input field name and definition (SQL or AQL formula).
 3. Click **Create**, and a new measure will be created
 
-You can define a measure using either SQL or [AQL](/as-code/aql), but we recommend using AQL for most cases as it provides better syntax suggestions, typechecking, and validation. For more details, refer to [how to define metrics in AQL](/docs/what-is-a-metric#how-are-metrics-defined-in-aql).
+You can define a measure using either SQL or [AQL](/as-code/aql), but we recommend using AQL for most cases as it provides better syntax suggestions, typechecking, and validation. For more details, refer to [how to define metrics in AQL](/as-code/aql/learn/defining-a-metric).
 
 ```aml title="model_name.model.aml"
 Model model_name {
@@ -170,8 +170,8 @@ Measures are useful when you have aggregation logic that the basic aggregation i
 
 ## Important notes
 
-- Manually defined dimensions and measures can only refer to fields **within the same model**. If you need to create a **cross-model field**, use Holistics's [Cross-model Calculation feature](/as-code/amql/cross-model-reference) with AQL metrics at the Dataset level. More details can be found in [creating metrics in datasets](/docs/metrics-in-datasets).
-- The value of manually defined dimensions and measures are calculated **at run time**, and when you use [Persistence](/as-code/aml/persistence) feature, they are not recorded to your database.
+- Manually defined dimensions and measures can only refer to fields **within the same model**. If you need to create a **cross-model field**, use Holistics's [Cross-model Calculation feature](/as-code/aql/learn/cross-model) with AQL metrics at the Dataset level. More details can be found in [creating metrics in datasets](/docs/metrics-in-datasets).
+- The value of manually defined dimensions and measures are calculated **at run time**, and when you use [Persistence](/reference/aml/persistence) feature, they are not recorded to your database.
 
 ## Advanced Use Case
 

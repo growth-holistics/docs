@@ -32,7 +32,7 @@ Benefits:
 2. **Publish & Integrate:** After publishing, integrate the portal into your web application using a single embed secret key and iframe.
 3. **Access Control:** Row-level permissions defined in datasets apply automatically to all embedded content, with user attributes in the payload determining what data is visible.
 4. **User Organization:** Embedded users and organizations are identified via `embed_user_id` and `embed_org_id` parameters, enabling personal workspaces and shared organizational environments.
-5. **Self-service Analytics:** Embedded users can explore data, create dashboards, and collaborate based on their permissions—all within your application.
+5. **Self-service Analytics:** Embedded users can explore data, create dashboards, and collaborate based on their permissions (all within your application).
 
 ![embed portal overview diagram](https://media.holistics.io/347e2a6d-embed-portal-getting-started.png)
 
@@ -84,9 +84,9 @@ EmbedPortal sales_portal { // object with a unique name
 
 ### Choosing what to embed
 
-- **Dashboards**: Deliver instant, actionable insights through pre-built reports—no configuration required.
+- **Dashboards**: Deliver instant, actionable insights through pre-built reports (no configuration required).
 
-- **Datasets**: Enable powerful data exploration—let users slice and dice data to create custom visualizations on demand.
+- **Datasets**: Enable powerful data exploration (let users slice and dice data to create custom visualizations on demand).
 
 ### Preview in development
 

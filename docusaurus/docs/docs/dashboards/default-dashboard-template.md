@@ -64,7 +64,7 @@ Once your template is created, set it as the default for all new dashboards.
 
 :::info       
 - When you create a dashboard from a template, Holistics creates an **independent copy**. There is no ongoing link between the template and the dashboards created from it, or between the dashboards themselves.
-- Currently, [reused blocks](/docs/reused-blocks) and [extend function](/as-code/aml/extend) in templates become independent copies when you [create dashboards in Reporting](/docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting). Support for preserving these connections will be added in a future release.
+- Currently, [reused blocks](/docs/reused-blocks) and [extend function](/reference/aml/extend) in templates become independent copies when you [create dashboards in Reporting](/docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting). Support for preserving these connections will be added in a future release.
 - If the default template contains [visualization blocks](/docs/dashboards/visualization-blocks) using datasets that dashboard creators don't have access to, those blocks will appear invalid. Creators must remove these blocks before they can save the dashboard.
 :::
 
@@ -80,7 +80,7 @@ Once your template is created, set it as the default for all new dashboards.
 - **Onboard faster**: New team members can create professional dashboards immediately with ready-to-use structures
 
 #### When to create templates
-Templates work best when you're building similar dashboards regularly — like weekly reports, regional analytics, or team scorecards — or when you need to enforce design standards across your organization.
+Templates work best when you're building similar dashboards regularly (like weekly reports, regional analytics, or team scorecards) or when you need to enforce design standards across your organization.
 
 #### Real-world use cases
 - Marketing teams create weekly campaign dashboards in 2 minutes instead of 30 using their standard performance template
@@ -90,7 +90,7 @@ Templates work best when you're building similar dashboards regularly — like w
 ## Template components
 Templates can include everything you need to build a complete dashboard, including:
 - **Dashboard layouts**: Predefined component positioning and arrangements
-- **[Visual themes](/docs/dashboards/themes/index.md)**: Standardized colors, fonts, and styling
+- **[Visual themes](/docs/admin/dashboard-themes/index.md)**: Standardized colors, fonts, and styling
 - **Pre-configured blocks**: Ready-to-use charts, filters, and text elements
 - **Block interactions**: Pre-established connections and filters between components
 

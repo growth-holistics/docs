@@ -13,7 +13,7 @@ The Holistics app allows users to create custom color palettes to be applied to 
 
 Holistics allows you to define and customize dashboard themes. 
 
-For more info, please see: [Dashboard Themes](/docs/dashboards/themes/index.md)
+For more info, please see: [Dashboard Themes](/docs/admin/dashboard-themes/index.md)
 
 ## Setting Chart Colors
 
@@ -38,7 +38,7 @@ Once you create a color palette, it is available in the Edit or Explore modal. T
 
 ### Assign specific colors to data values
 
-Within a palette, you can tie a specific color to a data value — so that value always shows up in the same color. This is useful for brand colors or values that need to be instantly recognizable.
+Within a palette, you can tie a specific color to a data value. That value always shows up in the same color, which is useful for brand colors or values that need to be instantly recognizable.
 
 In this example, let's try to always show **Face Treatment** in green and **Guess Jeans** in purple.
 

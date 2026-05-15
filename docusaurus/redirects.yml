@@ -85,15 +85,15 @@ redirects:
 
   # 2023-08-12
   - src: /docs/as-code/data-format
-    dst: /as-code/data-format
+    dst: /reference/aml/data-format
 
   # 2023-08-12
   - src: /docs/as-code/date-format
-    dst: /as-code/date-format
+    dst: /reference/aml/date-format
 
   # 2023-08-12
   - src: /docs/as-code/number-format
-    dst: /as-code/number-format
+    dst: /reference/aml/number-format
 
   # 2023-08-12
   - src: /docs/as-code/aml/dataset
@@ -1120,7 +1120,7 @@ redirects:
 
   # 2024-06-29
   - src: /as-code/amql/creating-using-metrics
-    dst: /docs/metrics/metrics-in-datasets
+    dst: /docs/metrics-in-datasets
 
   # 2024-07-05
   - src: /as-code/dataset-view
@@ -1665,24 +1665,24 @@ redirects:
   # Jun 17, 2025: Redirect to the correct dashboard themes doc
   # 2025-07-01
   - src: /as-code/canvas-dashboard/dashboard-themes
-    dst: /docs/dashboards/themes/
+    dst: /docs/admin/dashboard-themes/
   - src: /as-code/canvas-dashboard/page-themes
-    dst: /docs/dashboards/themes/
+    dst: /docs/admin/dashboard-themes/
   - src: /docs/canvas-dashboard/dashboard-themes
-    dst: /docs/dashboards/themes/
+    dst: /docs/admin/dashboard-themes/
   # 2025-06-17
   - src: /docs/canvas-dashboard/themes/dashboard-themes
-    dst: /docs/dashboards/themes/
+    dst: /docs/admin/dashboard-themes/
   # 2025-07-01
   - src: /docs/dashboards/themes/index
-    dst: /docs/dashboards/themes/
+    dst: /docs/admin/dashboard-themes/
 
   # 2025-07-01
   - src: /docs/canvas-dashboard/guides/use-custom-fonts
-    dst: /docs/dashboards/themes/use-custom-fonts
+    dst: /docs/admin/dashboard-themes/use-custom-fonts
   # 2025-06-17
   - src: /docs/canvas-dashboard/themes/use-custom-fonts
-    dst: /docs/dashboards/themes/use-custom-fonts
+    dst: /docs/admin/dashboard-themes/use-custom-fonts
 
 
   # 2025-06-23
@@ -2096,6 +2096,266 @@ redirects:
   - src: /docs/authentication/sso/azure-ad
     dst: /docs/authentication/sso/entra-id
 
+  # 2026-05-14: Stub aql-error page removed; canonical error reference is AQL Error Reference
+  - src: /as-code/reference/aql-error
+    dst: /reference/aql/error-reference
+
+  # 2026-05-14: amql/aql-metrics (15-line stub) and amql/creating-using-metrics removed; metric content now lives in the AQL learning arc.
+  - src: /as-code/amql/aql-metrics
+    dst: /as-code/aql/learn/what-aql-is-for
+
+  # 2026-05-14: aml-vs-yaml moved under amql/ to sit with other structural-argument pages (design-principles, reusability-overview).
+  - src: /as-code/aml-vs-yaml
+    dst: /as-code/amql/aml-vs-yaml
+
+  # 2026-05-14: validation-rules-best-practices split into validation-rules (reference) and best-practices (explanation). The combined page was mixing two intents.
+  - src: /as-code/aql/validation-rules-best-practices
+    dst: /as-code/aql/best-practices
+
+  # 2026-05-14: AQL/AML reference pages re-slugged from /as-code/reference/* to /reference/aql/* (and /reference/aml/* for AML constructs). Pure-lookup material now lives under /reference/ to match the Reference top-nav.
+  - src: /as-code/reference/aggregator-functions
+    dst: /reference/aql/aggregator-functions
+  - src: /as-code/reference/ai-functions
+    dst: /reference/aql/ai-functions
+  - src: /as-code/reference/aql-condition
+    dst: /reference/aql/aql-condition
+  - src: /as-code/reference/bottom
+    dst: /reference/aql/bottom
+  - src: /as-code/reference/datetime-literal
+    dst: /reference/aql/datetime-literal
+  - src: /as-code/reference/dense_rank
+    dst: /reference/aql/dense_rank
+  - src: /as-code/reference/dimensionalize
+    dst: /reference/aql/dimensionalize
+  - src: /as-code/reference/error-reference
+    dst: /reference/aql/error-reference
+  - src: /as-code/reference/eval
+    dst: /reference/aql/eval
+  - src: /as-code/reference/exact_period
+    dst: /reference/aql/exact_period
+  - src: /as-code/reference/explore-expression
+    dst: /reference/aql/explore-expression
+  - src: /as-code/reference/expression
+    dst: /reference/aql/expression
+  - src: /as-code/reference/filter
+    dst: /reference/aql/filter
+  - src: /as-code/reference/first_value
+    dst: /reference/aql/first_value
+  - src: /as-code/reference/function
+    dst: /reference/aql/function
+  - src: /as-code/reference/group
+    dst: /reference/aql/group
+  - src: /as-code/reference/keep
+    dst: /reference/aql/keep
+  - src: /as-code/reference/last_value
+    dst: /reference/aql/last_value
+  - src: /as-code/reference/logical-functions
+    dst: /reference/aql/logical-functions
+  - src: /as-code/reference/macros
+    dst: /reference/aql/macros
+  - src: /as-code/reference/math-functions
+    dst: /reference/aql/math-functions
+  - src: /as-code/reference/metric-expression
+    dst: /reference/aql/metric-expression
+  - src: /as-code/reference/metric-function
+    dst: /reference/aql/metric-function
+  - src: /as-code/reference/miscellaneous-functions
+    dst: /reference/aql/miscellaneous-functions
+  - src: /as-code/reference/next
+    dst: /reference/aql/next
+  - src: /as-code/reference/nth_value
+    dst: /reference/aql/nth_value
+  - src: /as-code/reference/ntile
+    dst: /reference/aql/ntile
+  - src: /as-code/reference/null-and-zero-functions
+    dst: /reference/aql/null-and-zero-functions
+  - src: /as-code/reference/of_all
+    dst: /reference/aql/of_all
+  - src: /as-code/reference/operator
+    dst: /reference/aql/operator
+  - src: /as-code/reference/percent_of_total
+    dst: /reference/aql/percent_of_total
+  - src: /as-code/reference/percent_rank
+    dst: /reference/aql/percent_rank
+  - src: /as-code/reference/period_to_date
+    dst: /reference/aql/period_to_date
+  - src: /as-code/reference/pipe
+    dst: /reference/aql/operator#pipe
+  - src: /as-code/reference/previous
+    dst: /reference/aql/previous
+  - src: /as-code/reference/rank
+    dst: /reference/aql/rank
+  - src: /as-code/reference/relative_period
+    dst: /reference/aql/relative_period
+  - src: /as-code/reference/running_total_all
+    dst: /reference/aql/running_total_all
+  - src: /as-code/reference/running_total
+    dst: /reference/aql/running_total
+  - src: /as-code/reference/select
+    dst: /reference/aql/select
+  - src: /as-code/reference/sql-passthrough-functions
+    dst: /reference/aql/sql-passthrough-functions
+  - src: /as-code/reference/table-expression
+    dst: /reference/aql/table-expression
+  - src: /as-code/reference/table-function
+    dst: /reference/aql/table-function
+  - src: /as-code/reference/text-functions
+    dst: /reference/aql/text-functions
+  - src: /as-code/reference/time-intelligence-functions
+    dst: /reference/aql/time-intelligence-functions
+  - src: /as-code/reference/top
+    dst: /reference/aql/top
+  - src: /as-code/reference/type-date
+    dst: /reference/aql/type-date
+  - src: /as-code/reference/type-datetime
+    dst: /reference/aql/type-datetime
+  - src: /as-code/reference/type-dimension
+    dst: /reference/aql/type-dimension
+  - src: /as-code/reference/type-field
+    dst: /reference/aql/type-field
+  - src: /as-code/reference/type-index
+    dst: /reference/aql/type-index
+  - src: /as-code/reference/type-measure
+    dst: /reference/aql/type-measure
+  - src: /as-code/reference/type-number
+    dst: /reference/aql/type-number
+  - src: /as-code/reference/type-scalar
+    dst: /reference/aql/type-scalar
+  - src: /as-code/reference/type-table
+    dst: /reference/aql/type-table
+  - src: /as-code/reference/type-text
+    dst: /reference/aql/type-text
+  - src: /as-code/reference/type-truefalse
+    dst: /reference/aql/type-truefalse
+  - src: /as-code/reference/unique
+    dst: /reference/aql/unique
+  - src: /as-code/reference/where-vs-filter
+    dst: /reference/aql/where-vs-filter
+  - src: /as-code/reference/where
+    dst: /reference/aql/where
+  - src: /as-code/reference/window_avg
+    dst: /reference/aql/window_avg
+  - src: /as-code/reference/window_count
+    dst: /reference/aql/window_count
+  - src: /as-code/reference/window_max
+    dst: /reference/aql/window_max
+  - src: /as-code/reference/window_min
+    dst: /reference/aql/window_min
+  - src: /as-code/reference/window_stdev
+    dst: /reference/aql/window_stdev
+  - src: /as-code/reference/window_stdevp
+    dst: /reference/aql/window_stdevp
+  - src: /as-code/reference/window_sum
+    dst: /reference/aql/window_sum
+  - src: /as-code/reference/window_var
+    dst: /reference/aql/window_var
+  - src: /as-code/reference/window_varp
+    dst: /reference/aql/window_varp
+  - src: /as-code/reference/window-function
+    dst: /reference/aql/window-function
+  - src: /as-code/reference/with_relationships
+    dst: /reference/aql/with_relationships
+  - src: /as-code/reference/trailing_period
+    dst: /reference/aql/trailing_period
+
+  # 2026-05-14: getting-started consolidated into the AQL overview; quick-example and learning-path bullets moved into the overview.
+  - src: /as-code/aql/getting-started
+    dst: /as-code/aql/
+
+  # 2026-05-14: aql-in-action.md retired; router merged into Cookbook landing.
+  - src: /as-code/aql/aql-in-action
+    dst: /as-code/amql/metrics-by-example
+
+  # 2026-05-14: AQL concept pages superseded by the numbered Learn arc under /as-code/aql/learn/. Old verbose tutorial pages deleted.
+  - src: /as-code/amql/aql-concepts
+    dst: /as-code/aql/
+  - src: /as-code/amql/aql-concepts-row
+    dst: /as-code/aql/learn/tables-and-rows
+  - src: /as-code/amql/aql-concepts-grouping
+    dst: /as-code/aql/learn/grouping
+  - src: /as-code/amql/cross-model-reference
+    dst: /as-code/aql/learn/cross-model
+  - src: /as-code/amql/aql-concepts-context
+    dst: /as-code/aql/learn/metric-context
+
+  # 2026-05-14: what-is-a-metric retired; terminology folded into defining-a-metric, narrative covered by overview + aql-vs-sql + what-aql-is-for
+  - src: /docs/what-is-a-metric
+    dst: /as-code/aql/learn/what-aql-is-for
+
+  # 2026-05-14: Single vs Multi-Aggregation Metrics page folded into Cookbook landing
+  - src: /as-code/amql/single-vs-multiple-aggregation-metrics
+    dst: /as-code/amql/metrics-by-example
+
+  # 2026-05-14: order-of-executions renamed to order-of-operations, moved from /amql/ to /aql/
+  - src: /as-code/amql/aql-order-of-executions
+    dst: /as-code/aql/order-of-operations
+
   # 2026-05-15: renamed filter-auto-apply release note to auto-run-on-changes
   - src: /release-notes/filter-auto-apply
     dst: /release-notes/auto-run-on-changes
+
+  # 2026-05-14: AQL cheatsheets moved under /reference/aql/
+  - src: /as-code/aql/aql-cheatsheet/functions
+    dst: /reference/aql/functions
+  - src: /as-code/aql/aql-cheatsheet/operators
+    dst: /reference/aql/operators
+
+  # 2026-05-14: AML Reference moved to /reference/aml/ namespace
+  - src: /as-code/aml/constant
+    dst: /reference/aml/constant
+  - src: /as-code/aml/dashboard
+    dst: /reference/aml/dashboard
+  - src: /as-code/aml/dataset-field
+    dst: /reference/aml/dataset-field
+  - src: /as-code/aml/dataset
+    dst: /reference/aml/dataset
+  - src: /as-code/aml/examples
+    dst: /reference/aml/examples
+  - src: /as-code/aml/extend
+    dst: /reference/aml/extend
+  - src: /as-code/aml/field
+    dst: /reference/aml/field
+  - src: /as-code/aml/func
+    dst: /reference/aml/func
+  - src: /as-code/aml/if-else
+    dst: /reference/aml/if-else
+  - src: /as-code/aml/model
+    dst: /reference/aml/model
+  - src: /as-code/aml/module
+    dst: /reference/aml/module
+  - src: /as-code/aml/partial
+    dst: /reference/aml/partial
+  - src: /as-code/aml/persistence
+    dst: /reference/aml/persistence
+  - src: /as-code/aml/query-model
+    dst: /reference/aml/query-model
+  - src: /as-code/aml/string-interpolation
+    dst: /reference/aml/string-interpolation
+  - src: /as-code/aml/table-model
+    dst: /reference/aml/table-model
+  - src: /as-code/aml/types
+    dst: /reference/aml/types
+  - src: /as-code/aml/relationship
+    dst: /reference/aml/relationship
+
+  # 2026-05-14: AML Data Format moved under AML Reference namespace
+  - src: /as-code/data-format
+    dst: /reference/aml/data-format
+  - src: /as-code/date-format
+    dst: /reference/aml/date-format
+  - src: /as-code/number-format
+    dst: /reference/aml/number-format
+
+  # 2026-05-15: dataset-relationships merged into relationships
+  - src: /docs/datasets/dataset-relationships
+    dst: /docs/relationships
+
+  # 2026-05-15: dashboard themes moved from Build Dashboards to Admin → Look & Feel
+  - src: /docs/dashboards/themes
+    dst: /docs/admin/dashboard-themes
+  - src: /docs/dashboards/themes/use-custom-fonts
+    dst: /docs/admin/dashboard-themes/use-custom-fonts
+  - src: /docs/dashboards/themes/custom-css
+    dst: /docs/admin/dashboard-themes/custom-css
+  - src: /docs/canvas-dashboard/guides/use-external-theme-builder
+    dst: /docs/admin/dashboard-themes/theme-builder

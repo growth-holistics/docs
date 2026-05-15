@@ -1,5 +1,5 @@
 ---
-title: "Create Cohort Analysis"
+title: "Cohort Analysis"
 description: "This step-by-step tutorial helps you understand and apply AQL for solving the Cohort Analysis use case"
 ---
 
@@ -13,8 +13,8 @@ description: "This step-by-step tutorial helps you understand and apply AQL for 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 
-- [Cross-Model Reference](/as-code/amql/cross-model-reference)
-- [Dimensionalize](/as-code/reference/dimensionalize)
+- [Cross-Model Reference](/as-code/aql/learn/cross-model)
+- [Dimensionalize](/reference/aql/dimensionalize)
 
 :::
 
@@ -32,43 +32,6 @@ For this tutorial, we will be using an e-commerce dataset that consists of two m
 
 Before diving into the implementation, let's take a quick look at our dataset setup. Additionally, the dataset also includes a pre-defined metric called `revenue`, which will be utilized in this tutorial for further analysis.
 
-
-<Tabs defaultValue="1.0"
-values={[
-{label: "Initial Setup", value: '1.0'},
-{label: "Final Setup", value: '2.0'},
-]}>
-<TabItem value = "1.0">
-
-```aml
-// orders.model.aml
-Model orders {
-  ...
-  dimension id {...}
-  dimension user_id {}
-  dimension created_at {}
-}
-// users.model.aml
-Model users {
-  ...
-  dimension id {...}
-  dimension name {...}
-}
-
-// e_commerce.dataset.aml
-Dataset e_commerce {
-  ...
-  models: [orders, users]
-  relationships: [
-    relationship(orders.user_id > users.id, true)
-  ]
-
-  metric revenue {...}
-}
-```
-
-</TabItem>
-<TabItem value = "2.0">
 
 ```aml
 // orders.model.aml
@@ -113,10 +76,6 @@ Dataset e_commerce {
 ```
 
 
-</TabItem>
-
-</Tabs>
-
 _Sample data _
 <img alt="" title="" src="https://cdn.holistics.io/guides/aql-acquisition-cohort/context-data-preview.png" width="1069" height="436" />
 
@@ -133,9 +92,9 @@ _Sample data _
 
 Let’s define the acquisition cohort as the year that users made their first purchase.
 
-Since  `created_at` in  model `orders` is involved in the expression, `orders` is needed to be placed before [pipe](/as-code/reference/pipe) further calculations. This allows `orders` left join `users` based on the relationship we've already defined in the dataset setup. 
+Since  `created_at` in  model `orders` is involved in the expression, `orders` is needed to be placed before [pipe](/reference/aql/operator#pipe) further calculations. This allows `orders` left join `users` based on the relationship we've already defined in the dataset setup. 
 
-[`dimensionalize()`](/as-code/reference/dimensionalize) is also applied to group users within the same acquisition period together
+[`dimensionalize()`](/reference/aql/dimensionalize) is also applied to group users within the same acquisition period together
 
 ```aml
 Dataset e_commerce {

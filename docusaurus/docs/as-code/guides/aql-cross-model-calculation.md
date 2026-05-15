@@ -1,5 +1,5 @@
 ---
-title: "Create Cross-Model Calculation"
+title: "Cross-Model Calculation"
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -8,20 +8,20 @@ import SampleCode from '@site/src/components/SampleCode';
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 
-- [Cross-Model Reference](/as-code/amql/cross-model-reference)
+- [Cross-Model Reference](/as-code/aql/learn/cross-model)
 
 :::
 
 ## Overview
-In most analytic setups, data are organized across multiple [models](/as-code/aml/model). Thus, it is often necessary to perform calculations that involve data from multiple models. For example, in an e-commerce dataset, you may want to make calculations that involves data from orders, users, and products models. In AQL, this is called **cross-model calculation**.
+In most analytic setups, data are organized across multiple [models](/reference/aml/model). Thus, it is often necessary to perform calculations that involve data from multiple models. For example, in an e-commerce dataset, you may want to make calculations that involves data from orders, users, and products models. In AQL, this is called **cross-model calculation**.
 
-In this guide, you will learn how to perform cross-model calculation in AQL. If you want to learn more about the concepts behind cross-model calculation, please refer to its [reference](/as-code/amql/cross-model-reference) page.
+In this guide, you will learn how to perform cross-model calculation in AQL. If you want to learn more about the concepts behind cross-model calculation, please refer to its [reference](/as-code/aql/learn/cross-model) page.
 
 ## Prerequisites
 This guide assumes that you have a basic understanding of the following concepts:
-- How to [define data models](/as-code/aml/model)
-- How to [define data sets](/as-code/aml/dataset)
-- How to [define relationships](/as-code/aml/relationship)
+- How to [define data models](/reference/aml/model)
+- How to [define data sets](/reference/aml/dataset)
+- How to [define relationships](/reference/aml/relationship)
 
 ## Setup
 To start, visit the following AQL playground ([link](https://go.holistics.io/U6L8M)) and examine the `ecommerce` dataset. This dataset contains 4 models: `users`, `products`, `orders`, and `order_items`. The relationships between these models are defined as follows:
@@ -89,7 +89,7 @@ $$
 \text{total value} = \sum_{\text{item} \in \text{order items}} \text{item value}
 $$
 
-This time, since you already defined the relationship between the `order_items` model and the `products` model, you can simply use the [sum](/as-code/reference/aggregator-functions#sum) function to aggregate the `value` dimension you defined in the previous example.
+This time, since you already defined the relationship between the `order_items` model and the `products` model, you can simply use the [sum](/reference/aql/aggregator-functions#sum) function to aggregate the `value` dimension you defined in the previous example.
 
 ```aml
 Model order_items {
@@ -127,4 +127,4 @@ Model order_items {
 
 
 ## Conclusion
-In this guide, you have learned how to make cross-model calculation in AQL. If you want to learn more about the concepts behind cross-model calculation, please refer to its [reference](/as-code/amql/cross-model-reference) page.
+In this guide, you have learned how to make cross-model calculation in AQL. If you want to learn more about the concepts behind cross-model calculation, please refer to its [reference](/as-code/aql/learn/cross-model) page.

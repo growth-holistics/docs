@@ -1,5 +1,5 @@
 ---
-title: "Calculate Percent of Total"
+title: "Percent of Total"
 description: "A detailed walkthrough on how to calculate the distribution of a metric using AQL."
 tags: [analysis-techniques]
 ---
@@ -20,7 +20,7 @@ The Percent of Total analysis is a commonly used reporting technique that helps 
 In SQL, you have to divide your calculation into multiple CTEs (Common Table Expressions) and then cross-join those together to perform Percent of Total. Whereas with AQL, you can achieve this calculation in a more concise and reusable way by focusing on the business logic rather than the technical semantics.
 
 :::tip Recommended Prerequisites
-- [of_all](/as-code/reference/of_all): Exclude your metric from being evaluated against certain dimensions/grains.
+- [of_all](/reference/aql/of_all): Exclude your metric from being evaluated against certain dimensions/grains.
 :::
 
 ## Video Tutorial
@@ -39,32 +39,19 @@ To make it simple, we'll be working on the `order_items` modeling definition onl
 
 :::tip Measures and Metrics
 
-You may see the use of `measure` in code snippets throughout this article. In Holistics, metrics defined inside data models are syntactically referred to as `measure`. We will use the word "metric" outside of code snippets to avoid confusions. [Read more about Metrics here](/docs/what-is-a-metric)
+You may see the use of `measure` in code snippets throughout this article. In Holistics, metrics defined inside data models are syntactically referred to as `measure`. We will use the word "metric" outside of code snippets to avoid confusions. [Read more about Metrics here](/as-code/aql/learn/defining-a-metric)
 
 :::
 
-<Tabs defaultValue="1.0"
+We'll show two equivalent ways to define `percent_of_total`. Pick whichever style suits the metric:
+
+<Tabs defaultValue="reusable"
 values={[
-{label: "Initial Setup", value: '1.0'},
-{label: "Final Setup (Resuable Components)", value: '2.0'},
-{label: "Final Setup (Single Line)", value: '3.0'},
+  {label: "Reusable Components", value: 'reusable'},
+  {label: "Single Line", value: 'single'},
 ]}>
-  
-  <TabItem value = "1.0">
 
-```aml
-Model order_items {
-  ...
-  dimension id {...}
-  dimension product {...}
-  dimension amount {...}
-
-}
-```
-
-  </TabItem>
-
-  <TabItem value = "2.0">
+<TabItem value="reusable">
 
 ```aml
 Model order_items {
@@ -93,14 +80,13 @@ Model order_items {
 }
 ```
 
-  </TabItem>
+</TabItem>
 
-  <TabItem value = "3.0">
+<TabItem value="single">
 
 ```aml
 Model order_items {
   ...
-  
   dimension id {...}
   dimension product {...}
   dimension amount {...}
@@ -113,10 +99,9 @@ Model order_items {
 }
 ```
 
-  </TabItem>
+</TabItem>
 
 </Tabs>
-
 
 ## Implementation
 **1. Define the aggregation**
@@ -469,7 +454,7 @@ FROM
 CROSS JOIN aql__2
 `
 
-Total sales of all order items is also needed to be used as denominator for the percent of total. This metric can be definied by using [`of_all()`](/as-code/reference/of_all) metric function.
+Total sales of all order items is also needed to be used as denominator for the percent of total. This metric can be definied by using [`of_all()`](/reference/aql/of_all) metric function.
 
   ```aml
   Model order_items {

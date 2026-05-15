@@ -8,12 +8,12 @@ Beyond the semantic layer and organization settings, you can add context directl
 
 ## Add context to your conversation
 
-Reference specific objects — datasets, dashboards and visualizations — to help AI narrow its focus and avoid guesswork.
+Reference specific objects (datasets, dashboards, and visualizations) to help AI narrow its focus and avoid guesswork.
 
 - **Inline reference**: Type `@` in your message to reference an object for that question only.
 - **Pin context**: Click `+ Context` to pin an object for the entire conversation.
 
-**Example:** Instead of "What's our revenue this month?", try "What's our revenue this month? @ecommerce_orders_dataset" — this tells AI exactly which dataset to use.
+**Example:** Instead of "What's our revenue this month?", try "What's our revenue this month? @ecommerce_orders_dataset". This tells AI exactly which dataset to use.
 
 ## Chat memory
 
@@ -23,4 +23,4 @@ Holistics AI remembers your conversations from the last 10 conversations, so you
 
 ## Give feedback on AI answers
 
-Use the 👍 / 👎 buttons on any AI response to signal whether the answer met your expectations. AI uses this feedback to learn your preferences across future sessions (in your personal workspace) — for example, consistently downvoting verbose answers will shift it toward more concise responses over time.
+Use the 👍 / 👎 buttons on any AI response to signal whether the answer met your expectations. AI uses this feedback to learn your preferences across future sessions (in your personal workspace): for example, consistently downvoting verbose answers will shift it toward more concise responses over time.

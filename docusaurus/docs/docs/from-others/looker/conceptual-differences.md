@@ -16,7 +16,7 @@ Here's how Looker concepts map to the equivalent Holistics concepts:
 | [Looker view](https://cloud.google.com/looker/docs/lookml-terms-and-concepts#view) (.view.lkml) | [Holistics model](/docs/data-model) (.model.aml) | Similar purpose, different syntax. Looker views (Holistics models) are your basic building blocks for defining business logic. Both represent a database table or a derived table. |
 | [Looker model](https://cloud.google.com/looker/docs/lookml-terms-and-concepts#model) (.model.lkml) | [Holistics dataset](/docs/datasets) (.dataset.aml) | Both represent an abstraction on top of a database to enable self-service exploration. Holistics datasets are more flexible - they don't require a root view and use automatic join paths. |
 | [Looker explore](https://cloud.google.com/looker/docs/lookml-terms-and-concepts#explore) (inside model file) | [Holistics dataset](/docs/datasets)     | Looker defines `explore` as a `view` user can query. Unlike Looker, in Holistics, user can query from any model in a dataset. |
-| [Looker project](https://cloud.google.com/looker/docs/what-is-lookml#lookml_projects)    | [Holistics module](/as-code/aml/module) | Holistics only contain one "project" but can segregate code through use of `module`.                                          |
+| [Looker project](https://cloud.google.com/looker/docs/what-is-lookml#lookml_projects)    | [Holistics module](/reference/aml/module) | Holistics only contain one "project" but can segregate code through use of `module`.                                          |
 
 
 

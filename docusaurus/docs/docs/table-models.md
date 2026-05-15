@@ -64,7 +64,7 @@ Model model_name {
 ```
 
 :::info
-Please refer to [AML Table Model Reference](/as-code/aml/table-model) to learn more about all available parameters and their example usage.
+Please refer to [AML Table Model Reference](/reference/aml/table-model) to learn more about all available parameters and their example usage.
 :::
 
 

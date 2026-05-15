@@ -16,7 +16,7 @@ Both failures share one root cause.
 
 ## The semantic ceiling
 
-Most BI tools have a **semantic layer** — the place where metrics, dimensions, and relationships get defined so that everyone queries the same logic. The problem is that most semantic layers can only express **first-order queries**: pick a metric, slice it by a dimension, filter it, group it.
+Most BI tools have a **semantic layer**: the place where metrics, dimensions, and relationships get defined so that everyone queries the same logic. The problem is that most semantic layers can only express **first-order queries**: pick a metric, slice it by a dimension, filter it, group it.
 
 The moment a real analytical question shows up, the semantic layer can't carry it. Period-over-period comparisons, cohort retention, ratios across grains, nested aggregations: the logic leaks out into derived tables, spreadsheets, dashboard formulas, one-off SQL. We call this the **semantic ceiling**, and the leakage is **semantic leakage**.
 
@@ -44,7 +44,7 @@ Holistics raises the semantic ceiling with a uniquely expressive semantic layer,
 
 The semantic layer itself is written in **AML**, a typed modeling language with first-class abstractions, not YAML configs. Layered on top, **AQL** is a composable query language for metrics. The two operate at different levels of the stack: AML makes the semantic layer programmable; AQL makes the query/metric layer composable. Both are typed and IDE-supported, both designed because YAML configs and SQL strings can't carry real analytics logic.
 
-**AML, typed modeling language.** Most BI tools that call themselves "analytics-as-code" use YAML, but YAML is not a programming language. It's schemaless (no type checking until runtime), ambiguous (`enabled: yes` parses as a boolean in Python and a string in Node), and offers no abstractions, so reuse degrades into Jinja templating that breaks at runtime. [AML (Analytics Modeling Language)](/as-code/aml/) is a typed language purpose-built for analytics. Models, dimensions, measures, datasets, and relationships are first-class language constructs, not generic key-value structures. Modules, extends, partials, constants, and functions keep analytics code DRY at scale. The full IDE experience (autocomplete, inline docs, go-to-definition, instant compile-time errors) comes with the language. See [AML vs YAML](/as-code/aml-vs-yaml) for the structural argument.
+**AML, typed modeling language.** Most BI tools that call themselves "analytics-as-code" use YAML, but YAML is not a programming language. It's schemaless (no type checking until runtime), ambiguous (`enabled: yes` parses as a boolean in Python and a string in Node), and offers no abstractions, so reuse degrades into Jinja templating that breaks at runtime. [AML (Analytics Modeling Language)](/reference/aml/) is a typed language purpose-built for analytics. Models, dimensions, measures, datasets, and relationships are first-class language constructs, not generic key-value structures. Modules, extends, partials, constants, and functions keep analytics code DRY at scale. The full IDE experience (autocomplete, inline docs, go-to-definition, instant compile-time errors) comes with the language. See [AML vs YAML](/as-code/amql/aml-vs-yaml) for the structural argument.
 
 **AQL, composable metric language.** In most BI tools, a metric is a SQL string tagged with metadata. [AQL (Analytics Query Language)](/as-code/aql/) treats metrics as **first-class composable objects** instead. A metric like `revenue` isn't just a `SUM(...)` expression; it's an object that can be combined with time logic, level-of-detail modifiers, period comparisons, and other metrics, all without falling back to SQL. Cohort retention, period-over-period comparison, percent-of-total, running totals, nested aggregations: these stay inside the semantic layer instead of leaking out. AQL compiles deterministically to SQL, and the compiled output is inspectable, so engineers can verify exactly what runs against the warehouse. See [AQL vs SQL](/as-code/aql/aql-vs-sql) for the structural argument.
 
@@ -96,5 +96,5 @@ Every BI tool advertises these outcomes. The foundations above are why ours hold
 - **[Holistics AI](/docs/ai)**: how the AI is structurally different, and what it's good at
 - **[AQL Overview](/as-code/aql/)**: the language behind the expressive semantic layer
 - **[Analytics-as-Code](/docs/analytics-as-code/)**: how the foundation stays durable
-- **[AML vs YAML](/as-code/aml-vs-yaml)** and **[AQL vs SQL](/as-code/aql/aql-vs-sql)** — why we built our own languages
+- **[AML vs YAML](/as-code/amql/aml-vs-yaml)** and **[AQL vs SQL](/as-code/aql/aql-vs-sql)**: why we built our own languages
 - **[Coming from Looker?](/docs/from-others/looker)**: the structural comparison and migration guide

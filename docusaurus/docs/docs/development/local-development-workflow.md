@@ -228,7 +228,7 @@ Pair this with the [Validation API](/docs/continuous-integration/validation-api)
 
 The [holistics/skills](https://github.com/holistics/skills) repo packages reusable AML/AQL/analytics workflows as plugins. Relevant for local AMQL development:
 
-- `holistics-development` — building AMQL projects (models, datasets, dashboards) with coding agents
+- `holistics-development`: building AMQL projects (models, datasets, dashboards) with coding agents
 
 Install in Claude Code via the plugin marketplace:
 

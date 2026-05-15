@@ -56,7 +56,7 @@ Dataset ecommerce {
 }
 ```
 
-Now, when a manager logs in, they will only see data for their assigned region—enforced automatically at the dataset level.
+Now, when a manager logs in, they will only see data for their assigned region (enforced automatically at the dataset level).
 
 ## Caveats & limitations
 - **No Testing in Development:** Row-level Permission as-code can't be tested while in the Development workspace. Permissions will only take effect after the dataset is published to production.

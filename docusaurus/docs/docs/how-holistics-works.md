@@ -23,9 +23,9 @@ Holistics handles the BI tier in your stack: the semantic layer plus everything 
 
 Unlike SQL-to-chart BI tools where users write queries and turn results into charts, Holistics introduces a **semantic layer** between the warehouse and the people (and AI) that consume data.
 
-The semantic layer itself is written in **[AML (Analytics Modeling Language)](/as-code/aml/)** — a typed language purpose-built for analytics modeling. Models, dimensions, measures, datasets, and relationships are first-class language constructs (not the YAML key-value structures most BI tools use), and modules, extends, and constants keep code DRY at scale. AML is what makes the semantic layer **programmable**, the way YAML configs cannot be. See [AML vs YAML](/as-code/aml-vs-yaml) for the structural contrast.
+The semantic layer itself is written in **[AML (Analytics Modeling Language)](/reference/aml/)**: a typed language purpose-built for analytics modeling. Models, dimensions, measures, datasets, and relationships are first-class language constructs (not the YAML key-value structures most BI tools use), and modules, extends, and constants keep code DRY at scale. AML is what makes the semantic layer **programmable**, the way YAML configs cannot be. See [AML vs YAML](/as-code/amql/aml-vs-yaml) for the structural contrast.
 
-Layered on top of the AML-defined semantic layer is **[AQL (Analytics Query Language)](/as-code/aql/)** — a composable query language for metrics. Metrics are first-class objects, not SQL strings, so logic like period comparisons, cohort retention, and ratios across grains stays *inside* the metric layer instead of leaking into derived tables and spreadsheets. See [AQL vs SQL](/as-code/aql/aql-vs-sql) for the structural contrast.
+Layered on top of the AML-defined semantic layer is **[AQL (Analytics Query Language)](/as-code/aql/)**: a composable query language for metrics. Metrics are first-class objects, not SQL strings, so logic like period comparisons, cohort retention, and ratios across grains stays *inside* the metric layer instead of leaking into derived tables and spreadsheets. See [AQL vs SQL](/as-code/aql/aql-vs-sql) for the structural contrast.
 
 When a user asks a question (through drag-and-drop, through AQL, or through Holistics AI), the request is resolved against the semantic layer, compiled to native SQL, and executed against your warehouse.
 
@@ -44,7 +44,7 @@ That means:
 - **History** for every change: who, when, and why
 - **Inspectable compiled SQL** so engineers can see exactly what runs
 
-You can edit through the GUI or write code directly in [AML Studio](/docs/development/aml-studio) — both write to the same code base. See [Version Control with Git](/docs/git-version-control/) and the [Analytics-as-Code overview](/docs/analytics-as-code/) for details.
+You can edit through the GUI or write code directly in [AML Studio](/docs/development/aml-studio): both write to the same code base. See [Version Control with Git](/docs/git-version-control/) and the [Analytics-as-Code overview](/docs/analytics-as-code/) for details.
 
 ## What's next
 

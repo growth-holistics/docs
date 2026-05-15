@@ -131,7 +131,7 @@ After configuration, test that Aggregate Awareness is active:
 
 1. Open an exploration using your model
 2. Query dimensions and measures that exist in your pre-aggregate
-3. Check the generated SQL—it should reference your pre-aggregated table, not the raw table
+3. Check the generated SQL. It should reference your pre-aggregated table, not the raw table
 
 <img src="https://cdn.holistics.io/performance/aggregate-awareness-quick-example-query-with-pre-aggregate.png" width="1600" height="2018" alt="Query using pre-aggregate" />
 
@@ -141,5 +141,6 @@ After configuration, test that Aggregate Awareness is active:
 
 ## Next steps {#next-steps}
 
-- [Built-in Persistence](/docs/aggregate-awareness/persistence) — Learn how to create and refresh Holistics-managed tables
-- [Build Multiple Pre-aggregates](/as-code/aml/use-cases/build-multiple-pre-aggregates) — Use AML Extend to create pre-aggregates at different granularities
+- [Built-in Persistence](/docs/aggregate-awareness/persistence): Learn how to create and refresh Holistics-managed tables
+- [Build Multiple Pre-aggregates](/as-code/aml/use-cases/build-multiple-pre-aggregates): Use AML Extend to create pre-aggregates at different granularities
+- [PreAggregate reference](/reference/aml/pre-aggregate): Full parameter reference for the `PreAggregate` AML object

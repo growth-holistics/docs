@@ -12,5 +12,5 @@ tags: [new-feature]
 
 Previously, configuring themes required switching to Development, which added friction and blocked explorers entirely. Now you can do it right in Reporting.
 
-Learn more: [Dashboard themes](/docs/dashboards/themes#apply-pre-built-themes)
+Learn more: [Dashboard themes](/docs/admin/dashboard-themes#apply-pre-built-themes)
 

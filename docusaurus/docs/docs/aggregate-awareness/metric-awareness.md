@@ -6,7 +6,7 @@ image: "https://cdn.holistics.io/product/performance-aggregate-awareness-metric-
 
 ## Introduction
 
-Rather than being limited to basic aggregations, Holistics is also **aware** of and leverages pre-aggregates to calculate more complex [**metrics**](/docs/what-is-a-metric).
+Rather than being limited to basic aggregations, Holistics is also **aware** of and leverages pre-aggregates to calculate more complex [**metrics**](/as-code/aql/learn/what-aql-is-for).
 
 Let’s say we have this report of **Count of Ratings** by **Year**:
 

@@ -40,3 +40,5 @@ Once enabled for a widget(s), Dashboard Date Drill will apply date transformatio
 ## Learn More
 
 To understand how Date Drill Controls work under the hood and how they interact with widget-level date drills, see [Date Drills mechanism](/docs/interactions/date-drills#mechanism).
+
+For the AML syntax to define date drill controls in code, see [DateDrillBlock](/reference/aml/date-drill-block) and [DateDrillInteraction](/reference/aml/dashboard-interactions).

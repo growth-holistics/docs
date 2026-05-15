@@ -41,6 +41,6 @@ We’re excited to introduce some fresh functions to enhance your data manipulat
 - **ntile:** `ntile(n)` — Divides rows into ranked groups.
 - **percent_rank:** `percent_rank()` — Calculates the relative percentile rank of a value.
 
-:star: **Learn more:** You can see all AQL functions in [our cheatsheet](/as-code/aql/aql-cheatsheet/functions).
+:star: **Learn more:** You can see all AQL functions in [our cheatsheet](/reference/aql/functions).
 
 **Got questions or feedback?** We’d love to hear from you! Your input helps us make Holistics better every day. :blush:

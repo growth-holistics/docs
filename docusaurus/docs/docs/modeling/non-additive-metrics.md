@@ -8,7 +8,7 @@ slug: /docs/non-additive-metrics
 A grasp of these concepts will help you understand this documentation better:
 - [Holistics Modeling Layer](/docs/modeling/)
 - [Dimensions & measures](/docs/model-fields)
-- [What is a Metric?](/docs/what-is-a-metric)
+- [What is a Metric?](/as-code/aql/learn/what-aql-is-for)
 :::
 
 

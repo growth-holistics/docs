@@ -27,9 +27,9 @@ Where business logic lives as code. Models, datasets, metrics, and relationships
 | [**Dimension**](/docs/model-fields) | A non-aggregate field that references an underlying column or is derived using non-aggregate functions. |
 | [**Measure**](/docs/model-fields#measures) | An aggregating field created with aggregate functions (SUM, COUNT, etc.). Defined inside a model. |
 | [**Dataset**](/docs/datasets) | A curated collection of data models and their relationships. Datasets are the unit of self-service; business users explore datasets, and dashboards and charts build on top of them. |
-| [**Metric**](/docs/what-is-a-metric) | A full aggregation query written in AQL: composable, reusable, and independent of any single dataset or visualization. Metrics are first-class objects you can combine, transform, and reuse. |
+| [**Metric**](/as-code/aql/learn/what-aql-is-for) | A full aggregation query written in AQL: composable, reusable, and independent of any single dataset or visualization. Metrics are first-class objects you can combine, transform, and reuse. |
 | [**AMQL**](/as-code/amql/) | The analytics-as-code language behind Holistics' expressive semantic layer. Two parts: AML for modeling the semantic layer; AQL for querying it. |
-| [**AML**](/as-code/aml/) | Analytics Modeling Language. The typed declarative language the semantic layer itself is written in: models, datasets, dashboards, and relationships. AML is what makes the semantic layer **programmable** (vs YAML configs). |
+| [**AML**](/reference/aml/) | Analytics Modeling Language. The typed declarative language the semantic layer itself is written in: models, datasets, dashboards, and relationships. AML is what makes the semantic layer **programmable** (vs YAML configs). |
 | [**AQL**](/as-code/aql/) | Analytics Query Language. The composable query language layered on top of the AML-defined semantic layer. Metrics are first-class objects, not SQL strings. Compiles deterministically to SQL. |
 
 :::info

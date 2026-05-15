@@ -33,7 +33,7 @@ Key features of Holistics canvas dashboards:
 Canvas dashboards combine two key concepts: **[Block](#block)**, and **[Layout](#layout)**.
 
 ### Block
-A canvas dashboard is composed of modular units called **analytics blocks**. Think of it like constructing a LEGO castle from individual bricks — each block serves a specific purpose and can be combined in countless ways.
+A canvas dashboard is composed of modular units called **analytics blocks**. Think of it like constructing a LEGO castle from individual bricks. each block serves a specific purpose and can be combined in countless ways.
 
 Holistics provides a wide range of blocks:
 - **[Text block](/docs/canvas-dashboard/text-block):** To incorporate context and information into your dashboards. They support Markdown, images, and embedded videos. 
@@ -116,7 +116,7 @@ Holistics 4.0 is fully backward compatible for your account, so you can continue
 
 #### 3. I'm using both canvas dashboards and quick dashboards. Is the older version going to be deprecated, and when?
 
-Quick dashboards have already been deprecated for all new accounts created after *February 10, 2026*. For existing accounts, *there is no forced deprecation timeline* — your quick dashboards will continue to work as normal.
+Quick dashboards have already been deprecated for all new accounts created after *February 10, 2026*. For existing accounts, *there is no forced deprecation timeline*. your quick dashboards will continue to work as normal.
 
 However, if you'd like to simplify your workspace and go canvas-only, you can disable it via the Administration settings. [Learn more](/docs/dashboards/quick-dashboards#how-to-deprecate-the-quick-dashboard).
 
