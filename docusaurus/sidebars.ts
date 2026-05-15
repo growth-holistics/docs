@@ -184,6 +184,11 @@ const sidebars = {
             { type: "doc", id: "docs/connect/create-db-user" },
             { type: "doc", id: "docs/connect/dont-have-sql-database" },
             {
+              type: "doc",
+              id: "docs/datetimes/database-setup-for-timezones",
+              label: "Database Setup for Timezones",
+            },
+            {
               type: "category",
               label: "Supported Databases",
               link: { type: "doc", id: "docs/connect/databases-supported" },
@@ -404,16 +409,6 @@ const sidebars = {
                 "as-code/guides/extend-create-new-models-on-the-fly",
               ],
             },
-          ],
-        },
-        {
-          type: "category",
-          label: "Date & Time",
-          items: [
-            "docs/datetimes/timezones",
-            "docs/datetimes/database-setup-for-timezones",
-            "docs/datetimes/week-start-day",
-            "docs/datetimes/date-parts",
           ],
         },
         {
@@ -827,6 +822,7 @@ const sidebars = {
             },
             "docs/actions",
             { type: "doc", id: "docs/data-format" },
+            { type: "doc", id: "docs/datetimes/date-parts", label: "Date Parts" },
           ],
         },
         {
@@ -1245,6 +1241,8 @@ const sidebars = {
       items: [
         { type: "doc", id: "docs/admin/row-limits" },
         { type: "doc", id: "docs/admin/maintenance-mode" },
+        { type: "doc", id: "docs/datetimes/timezones", label: "Timezone Settings" },
+        { type: "doc", id: "docs/datetimes/week-start-day", label: "Week Start Day" },
       ],
     },
 
