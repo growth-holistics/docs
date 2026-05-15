@@ -27,6 +27,11 @@ After moving AML reference files to `/reference/aml`, a review identified that m
   - **What was done**: Moved "How AML Extend works" section to reusability-overview.md as "Understanding AML Extend". Removed "Use cases" section. Added Syntax section and See Also links.
   - **Commit**: `docs(aml): trim extend.md to reference-only content`
 
+- [x] **Task #4: Rename use-cases to "See also" in constant.md and func.md**
+  - **Status**: Completed 2026-05-15
+  - **What was done**: Renamed "Use-cases" sections to "See also" in both files. Removed generic bullets, kept guide links. In func.md, separated inline example into "Combining with other features" section.
+  - **Commit**: `docs(aml): rename use-cases to "See also" in reference pages`
+
 ### 🔴 Pending
 
 - [ ] **Task #1: Move reusability-guide.md out of /reference/aml**
@@ -41,10 +46,10 @@ After moving AML reference files to `/reference/aml`, a review identified that m
   - ~~**Files**: `reference/aml/extend.md` (155 lines)~~
   - **COMPLETED**: See Task #3 above
 
-- [ ] **Task #4: Remove use-cases section from constant.md**
-  - **Issue**: Has "Use-cases" section with 3 guide links at the end
-  - **Action**: Remove use-cases section, keep just syntax, types, and basic examples
-  - **Files**: `reference/aml/constant.md` (153 lines)
+- [ ] **Task #4: Rename use-cases to "See also" in constant.md and func.md**
+  - ~~**Issue**: Has "Use-cases" section with guide links~~
+  - ~~**Action**: Renamed to "See also", kept helpful links~~
+  - **COMPLETED**: See Task #4 above
 
 - [ ] **Task #5: Tighten func.md conceptual sections**
   - **Issue**: 231 lines with extensive scope/parameter explanations. Mostly good but could be more concise
