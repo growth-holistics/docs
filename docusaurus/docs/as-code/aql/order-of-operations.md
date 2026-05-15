@@ -4,7 +4,7 @@ description: "When filters fire, when metrics evaluate, and why an of_all() can 
 ---
 
 :::tip Short version
-Filters on **dimensions** are applied *before* aggregation. Filters on **metrics** are applied *after*. When a metric uses [`of_all()`](/reference/aql/of_all) to exclude a dimension, filters on that excluded dimension are ignored too. that's the gotcha this page exists for.
+Filters on **dimensions** are applied *before* aggregation. Filters on **metrics** are applied *after*. When a metric uses [`of_all()`](/reference/aql/of_all) to exclude a dimension, filters on that excluded dimension are ignored too. That's the gotcha this page exists for.
 :::
 
 ## The pipeline
@@ -30,7 +30,7 @@ Setup: an e-commerce store with orders, order items, products, merchants, and ca
 You want two metrics side by side:
 
 - **Total Orders**: `count(orders.id)`
-- **Total Orders per Category**: `count(orders.id) | of_all(merchants.name)` -- ignores the Merchant dimension so the per-category total stays constant across merchants.
+- **Total Orders per Category**: `count(orders.id) | of_all(merchants.name)`. This ignores the Merchant dimension so the per-category total stays constant across merchants.
 
 ```aql
 // Total Orders
@@ -100,7 +100,7 @@ Create a metric that returns the merchant name, then filter on *that* metric ins
 
 ![Filter on a merchant-name metric](https://cdn.holistics.io/product/aql-order-of-operations-total-orders-of-all-with-metric-filters-20241101-369.png)
 
-Because the filter is now on a metric, it lands in step 7. applied to the final result after both branches have computed.
+Because the filter is now on a metric, it lands in step 7, applied to the final result after both branches have computed.
 
 <details>
 <summary>Generated SQL (abridged)</summary>
@@ -135,7 +135,7 @@ case(
 )
 ```
 
-Now the metric returns null for every merchant *except* Abernathy. Then filter "is not null" on the metric. again, that filter runs in step 7.
+Now the metric returns null for every merchant *except* Abernathy. Then filter "is not null" on the metric. Again, that filter runs in step 7.
 
 ![Case-when version](https://cdn.holistics.io/product/aql-order-of-operations-total-orders-case-when-20241101-371.png)
 
@@ -213,13 +213,13 @@ For broader LoD patterns (per-customer aggregates, percent of total), see [Level
 No. Dimension filters run before aggregation (step 5); metric filters run after (step 7). Same panel, different stages.
 
 **Can I filter data *before* any dimension is computed?**
-Yes. use a [Query Model](/docs/query-models) with [Query Params](/docs/query-parameters). Those run at step 2, before anything else.
+Yes. Use a [Query Model](/docs/query-models) with [Query Params](/docs/query-parameters). Those run at step 2, before anything else.
 
 **Why does my rank dimension show non-consecutive numbers after I filter?**
 Because window functions in dimensions evaluate at step 3, before filters at step 5. See [Window functions in dimensions](#window-functions-in-dimensions-evaluate-before-filters) above.
 
 **How does this interact with PreAggregates?**
-PreAggregates compute a materialized version of metrics ahead of time. They sit conceptually between step 6 and step 7. the aggregated rows are pre-baked, then filters in step 7 still apply against the result.
+PreAggregates compute a materialized version of metrics ahead of time. They sit conceptually between step 6 and step 7. The aggregated rows are pre-baked, then filters in step 7 still apply against the result.
 
 ## See also
 

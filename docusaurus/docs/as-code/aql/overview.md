@@ -14,7 +14,7 @@ This paradigm shift is what makes the semantic layer **expressive**. And express
 
 ## What AQL is
 
-AQL is both a **query language and a metric definition language**. It leverages the data semantic model defined with [AML](/reference/aml/) to query data at a higher level of abstraction, with composable metric-based queries as the centerpiece.
+AQL is both a **query language and a metric definition language**. It uses the data semantic model defined with [AML](/reference/aml/) to query data at a higher level of abstraction, with composable metric-based queries as the centerpiece.
 
 What you get:
 
@@ -23,7 +23,7 @@ What you get:
 - **Composable**: build complex metrics from simpler ones.
 - **Business-friendly**: express logic in terms users understand.
 
-With AQL, you can implement analytics use cases that are typically painful in SQL: [percent of total](/as-code/guides/aql-percent-of-total), [nested aggregations](/as-code/amql/level-of-detail#use-case-1-higher-lod--nested-aggregation), [levels of detail](/as-code/amql/level-of-detail), period-over-period comparisons, cohort retention, running totals. all without falling back to custom SQL.
+With AQL, you can implement analytics use cases that are typically painful in SQL: [percent of total](/as-code/guides/aql-percent-of-total), [nested aggregations](/as-code/amql/level-of-detail#use-case-1-higher-lod--nested-aggregation), [levels of detail](/as-code/amql/level-of-detail), period-over-period comparisons, cohort retention, and running totals. All without falling back to custom SQL.
 
 When executed, AQL compiles deterministically to SQL and works with most SQL databases. Currently supported: PostgreSQL, Amazon Redshift, Google BigQuery, Snowflake, Databricks, Microsoft SQL Server, Clickhouse, with more being added. The compiled SQL is inspectable, which makes it useful both for debugging and for building trust in AI-generated queries.
 
@@ -45,7 +45,7 @@ This metric can be used in any report, automatically adapting to whatever dimens
 
 ## Why AQL
 
-In the previous version of Holistics' semantic layer (3.0), [**metrics were defined using SQL**](https://docs-v3.holistics.io/docs/model-fields#adding-measures-to-data-model). This approach had the advantage of being familiar to data analysts and addressed SQL's scalability and reusability issues. However, our experience with common yet more advanced analytics use cases: such as [time comparisons](/reference/aql/metric-function#time-based-functions) and metrics with varied [levels of detail](/as-code/amql/level-of-detail). reveals that the effort required is still not ideal.
+In the previous version of Holistics' semantic layer (3.0), [**metrics were defined using SQL**](https://docs-v3.holistics.io/docs/model-fields#adding-measures-to-data-model). This approach had the advantage of being familiar to data analysts and addressed SQL's scalability and reusability issues. However, our experience with common yet more advanced analytics use cases (such as [time comparisons](/reference/aql/metric-function#time-based-functions) and metrics with varied [levels of detail](/as-code/amql/level-of-detail)) reveals that the effort required is still not ideal.
 
 To solve those use cases, instead of working directly with the SQL definition of a metric, users often need to return to [build additional models and datasets](https://www.holistics.io/blog/metrics-deserve-better-composition/#use-case-metric-with-nested-aggregation) as a foundation for the metric to function properly. This not only increases the maintenance burden for data analysts but also requires business users to remember to use the correct dataset for each specific use case. This adds mental friction to the adoption of self-service analytics.
 
@@ -56,7 +56,7 @@ The root cause of the problem is due to the [limitation of SQL in terms of compo
 - **Locality**: Common metrics-based analytics use cases can be done **locally within the metric definition**, without the need to modify the underlying data models and datasets using custom SQL.
 - **Composability**: Metrics logic can be [broken down into smaller components and incrementally composed](/reference/aql/operator#pipe). This enhances maintainability and reusability.
 - **Built-in analytical abilities**: Most common metrics analytics use cases can be done using a [single pre-built AQL function](/reference/aql/metric-function); more complex ones are composed from a few functions.
-- **Instant feedback**: A robust type system and IDE allow a faster feedback loop during development compared to SQL.
+- **Instant feedback**: A strong type system and IDE allow a faster feedback loop during development compared to SQL.
 - **Query performance**: Semantic understanding of metrics enables more [fine-grained performance optimization](/docs/aggregate-awareness).
 - **Complement, not a replacement of SQL**: AQL is not designed to replace SQL, but to cover [SQL's gap](https://www.holistics.io/blog/metrics-deserve-better-composition/#composition-in-sql) when it comes to metrics.
 

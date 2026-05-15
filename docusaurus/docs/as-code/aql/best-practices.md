@@ -46,7 +46,7 @@ metric total_revenue {
 
 **Don't hard-code time periods or dimensions into metric definitions**
 
-Metrics should adapt to whatever grouping the end user chooses. Hard-coding a `group(... | month())` inside the metric turns it into a *table*, not a scalar, and locks downstream reports into that grain. Use grouping inside a metric only when the grouping is essential to the calculation itself (e.g., nested aggregation).
+Metrics should adapt to whatever grouping the end user chooses. Hard-coding a `group(... | month())` inside the metric turns it into a *table* rather than a scalar and locks downstream reports into that grain. Use grouping inside a metric only when the grouping is essential to the calculation itself (e.g., nested aggregation).
 
 ```aml
 // ❌ Bad: returns a table of monthly values, not a single number
