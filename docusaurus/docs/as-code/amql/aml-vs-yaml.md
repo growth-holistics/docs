@@ -29,7 +29,7 @@ config:
   release: 2023-05-01 # String or date?
 ```
 
-What actually gets parsed for `versions`? `["test", 10.5, 100000]` . The version number becomes a floating-point number, and the product code is interpreted as scientific notation -- completely corrupting your intended data structure (all should be strings).
+What actually gets parsed for `versions`? `["test", 10.5, 100000]` . The version number becomes a floating-point number, and the product code is interpreted as scientific notation, completely corrupting your intended data structure (all should be strings).
 
 Also, **the same YAML document parses differently** depending on which parser and version you use. Try parsing this identical YAML in Python vs Node.js. Python returns `True` (boolean) for the field `enabled`, whereas NodeJS returns `'yes'` (string).
 
@@ -105,13 +105,13 @@ dashboard:
       **# Oops! chart_type is missing, but YAML doesn't care**
 ```
 
-Without schema validation, YAML **silently accepts missing required properties**. These issues only surface at runtime -- typically after production deployment -- and often manifest as silent corruptions where charts display convincing but entirely wrong data.
+Without schema validation, YAML **silently accepts missing required properties**. These issues only surface at runtime (typically after production deployment) and often manifest as silent corruptions where charts display convincing but entirely wrong data.
 
 ### No autocomplete and inline documentations
 
 Furthermore, YAML's schemaless nature creates a development experience that lacks two critical productivity features: **autocomplete and inline documentation**.
 
-Without code suggestions or inline docs, analysts must memorize property names, valid values, and structure details -- or constantly refer to external documentation.
+Without code suggestions or inline docs, analysts must memorize property names, valid values, and structure details, or constantly refer to external documentation.
 
 ```yaml
 metrics:
@@ -192,7 +192,7 @@ metrics:
     sql: "SELECT COUNT(DISTINCT user_id) FROM events WHERE event_date >= CURRENT_DATE - 30"
 ```
 
-This approach is not only tedious but dangerously error-prone. When business logic changes (like how you define an "active" user), you must find and update every copy of the logic. Also, you *can’t build derived metrics* like “daily active users in Europe” that reference and extend existing metric -- instead, you’re forced to recreate the entire calculation from scratch.
+This approach is not only tedious but dangerously error-prone. When business logic changes (like how you define an "active" user), you must find and update every copy of the logic. Also, you *can’t build derived metrics* like “daily active users in Europe” that reference and extend existing metric. Instead, you’re forced to recreate the entire calculation from scratch.
 
 ### The templating trap: YAML + Jinja
 
@@ -223,7 +223,7 @@ The fact that teams resort to this approach highlights how desperately they need
 
 ## AMQL is fully programmable and reusable
 
-AMQL takes a fundamentally different approach by being a **true programming language designed specifically for analytics**. This means you can express both structure and computation in a single, coherent language with proper abstractions, control flow, and composition -- eliminating the need for these dangerous workarounds.
+AMQL takes a fundamentally different approach by being a **true programming language designed specifically for analytics**. This means you can express both structure and computation in a single, coherent language with proper abstractions, control flow, and composition, eliminating the need for these dangerous workarounds.
 
 AMQL supports features like:
 
@@ -240,7 +240,7 @@ The code sample below in AMQL defines models and datasets for calculating user c
 
 We’re not the first to recognize YAML's limitations for analytics. Even Looker, one of the pioneers of analytics-as-code, eventually abandoned their YAML-based LookML 1.0 in favor of creating their own proprietary language (LookML 2.0). As Looker's [engineering team explained](https://web.archive.org/web/20220702090448/https://community.looker.com/lookml-5/new-lookml-why-3531?postid=6957#post6957) when announcing the change: *"YAML has a lot of sharp edges... Building a parser with YAML wasn't sustainable... YAML is not a standard designed nor intended for data modeling."*
 
-However, while Looker solved YAML's ambiguity and tooling issues, **LookML 2.0 remains essentially a markup language** -- it lacks true programmability features like variables, functions, and composition. AMQL goes further by being a fully programmable language that enables the code reuse and composition that analytics teams desperately need.
+However, while Looker solved YAML's ambiguity and tooling issues, **LookML 2.0 remains essentially a markup language**. It lacks true programmability features like variables, functions, and composition. AMQL goes further by being a fully programmable language that enables the code reuse and composition that analytics teams desperately need.
 
 We designed AMQL to systematically address every limitation of YAML for analytics development. Where YAML fails due to its nature as a general-purpose data format, AMQL succeeds by being purpose-built for analytics from the ground up through three foundational principles:
 
