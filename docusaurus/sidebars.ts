@@ -1305,6 +1305,11 @@ const sidebars = {
           label: "Overview",
         },
         {
+          type: "doc",
+          id: "reference/aml/examples",
+          label: "Quick Reference",
+        },
+        {
           type: "category",
           label: "AML Models",
           link: { type: "doc", id: "reference/aml/model" },

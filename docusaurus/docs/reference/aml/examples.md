@@ -1,35 +1,35 @@
 ---
-title: "AML Examples"
-description: Quick examples for AML syntax
+title: "AML Quick Reference"
+sidebar_label: "Quick Reference"
+description: Quick syntax lookup for commonly used AML patterns
 ---
-
 
 ## Introduction
 
-This page serves as a quick lookup for commonly used AML patterns.
+This page provides condensed code examples for quick reference when writing AML. For detailed explanations and parameter definitions, see the full reference pages linked in the table below.
 
-<!-- <table align="center" class="aml_quick_reference_table">
+<table align="center" class="aml_quick_reference_table">
     <tr>
-        <td align="left"><b>AML Dataset File</b></td>
+        <td align="left"><b>AML Dataset</b></td>
         <td align="left"><a href="#dataset-file">Jump to example</a></td>
-        <td align="left"><a href="/reference/aml/dataset">Go to Reference Page</a></td>
+        <td align="left"><a href="/reference/aml/dataset">Full Reference</a></td>
     </tr>
     <tr>
-        <td align="left"><b>AML Field File</b></td>
-        <td align="left"><a href="#field-file">Jump to example</a></td>
-        <td align="left"><a href="/reference/aml/field">Go to Reference Page</a></td>
-    </tr>
-    <tr>
-        <td align="left"><b>AML Model File</b></td>
+        <td align="left"><b>AML Model</b></td>
         <td align="left"><a href="#model-file">Jump to example</a></td>
-        <td align="left"><a href="/reference/aml/model">Go to Reference Page</a></td>
+        <td align="left"><a href="/reference/aml/model">Full Reference</a></td>
+    </tr>
+    <tr>
+        <td align="left"><b>AML Fields</b></td>
+        <td align="left"><a href="#dimension">Jump to example</a></td>
+        <td align="left"><a href="/reference/aml/field">Full Reference</a></td>
     </tr>
      <tr>
-        <td align="left"><b>AML Relationship File</b></td>
+        <td align="left"><b>AML Relationship</b></td>
         <td align="left"><a href="#relationship-file">Jump to example</a></td>
-        <td align="left"><a href="/reference/aml/relationship">Go to Reference Page</a></td>
+        <td align="left"><a href="/reference/aml/relationship">Full Reference</a></td>
     </tr>
-</table> -->
+</table>
 
 ## Dataset File
 
