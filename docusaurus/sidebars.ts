@@ -327,7 +327,6 @@ const sidebars = {
               label: "Parameter Fields",
             },
             { type: "doc", id: "docs/data-types", label: "Data Types" },
-            { type: "doc", id: "docs/relationships", label: "Relationships" },
           ],
         },
         {
@@ -335,6 +334,7 @@ const sidebars = {
           label: "Build Datasets",
           items: [
             { type: "doc", id: "docs/datasets/dataset" },
+            { type: "doc", id: "docs/relationships", label: "Relationships" },
             { type: "doc", id: "docs/datasets/dataset-relationships" },
             { type: "doc", id: "docs/datasets/custom-views" },
             {
