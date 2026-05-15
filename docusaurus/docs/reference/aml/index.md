@@ -22,6 +22,7 @@ AML is a declarative language for defining semantic models. The sidebar groups b
   - **[Dataset Fields](/reference/aml/dataset-field)**: cross-model dimensions and metrics
   - **[Relationship](/reference/aml/relationship)**: how models join together
 - **[Dashboard](/reference/aml/dashboard)**: dashboard definitions as code
+  - **[Dashboard Blocks](/reference/aml/dashboard-blocks)**: TextBlock, VizBlock, FilterBlock, DateDrillBlock
 - **[Persistence](/reference/aml/persistence)**: pre-aggregates and materialized views
 
 ### Language features

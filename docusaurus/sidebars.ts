@@ -1324,7 +1324,12 @@ const sidebars = {
         "reference/aml/dataset",
         "reference/aml/dataset-field",
         "reference/aml/relationship",
-        "reference/aml/dashboard",
+        {
+          type: "category",
+          label: "AML Dashboard",
+          link: { type: "doc", id: "reference/aml/dashboard" },
+          items: ["reference/aml/dashboard-blocks"],
+        },
         "reference/aml/theme",
         "reference/aml/types",
         {
