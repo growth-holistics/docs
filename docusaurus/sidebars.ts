@@ -147,11 +147,15 @@ const sidebars = {
       ],
     },
 
-    // ===== Semantic Layer & Modeling (was "Analytics Development") =====
+    // ===== AML & Semantic Layer =====
+    // Parallel to "AQL & Metrics": AML is the language, the semantic layer
+    // is what it expresses. The section flows: Connect → AML language →
+    // Building blocks (models, relationships, datasets) → Patterns →
+    // Reusability → Operations → Open Semantic Layer.
     {
       type: "category",
       collapsible: false,
-      label: "Semantic Layer & Modeling",
+      label: "AML & Semantic Layer",
       items: [
         { type: "doc", id: "docs/modeling/index", label: "Overview" },
         {
@@ -278,6 +282,10 @@ const sidebars = {
             },
           ],
         },
+        { type: "doc", id: "as-code/aml/overview", label: "AML Overview" },
+        { type: "doc", id: "as-code/amql/aml-vs-yaml", label: "Why AML vs YAML" },
+        { type: "doc", id: "as-code/amql/design-principles", label: "AML Design Principles" },
+        { type: "doc", id: "reference/aml/examples", label: "AML Examples" },
         {
           type: "category",
           label: "Build Data Models",
@@ -333,35 +341,6 @@ const sidebars = {
         },
         {
           type: "category",
-          label: "Modeling as Code (AML)",
-          items: [
-            "as-code/aml/overview",
-            "as-code/amql/aml-vs-yaml",
-            "as-code/amql/design-principles",
-            "reference/aml/examples",
-            {
-              type: "category",
-              label: "Reusability",
-              link: { type: "doc", id: "as-code/aml/reusability-overview" },
-              items: [
-                "reference/aml/reusability-guide",
-                {
-                  type: "category",
-                  label: "Use Cases",
-                  items: [
-                    "as-code/guides/const-reuse-sql-definitions",
-                    "as-code/guides/extend-metric-store",
-                    "as-code/guides/extend-reuse-modify-expose-data",
-                    "as-code/guides/extend-reuse-modify-values",
-                    "as-code/guides/extend-create-new-models-on-the-fly",
-                  ],
-                },
-              ],
-            },
-          ],
-        },
-        {
-          type: "category",
           label: "Modeling Patterns",
           items: [
             {
@@ -411,16 +390,23 @@ const sidebars = {
             "docs/aggregate-awareness/faqs",
           ],
         },
-        { type: "doc", id: "docs/import-csv" },
-
         {
           type: "category",
-          label: "Find & Organize Content",
+          label: "AML Reusability",
+          link: { type: "doc", id: "as-code/aml/reusability-overview" },
           items: [
-            "docs/find-organize/search-and-bookmark",
-            "docs/find-organize/tags",
-            "docs/find-organize/content-endorsement",
-            "docs/find-organize/archive",
+            "reference/aml/reusability-guide",
+            {
+              type: "category",
+              label: "Use Cases",
+              items: [
+                "as-code/guides/const-reuse-sql-definitions",
+                "as-code/guides/extend-metric-store",
+                "as-code/guides/extend-reuse-modify-expose-data",
+                "as-code/guides/extend-reuse-modify-values",
+                "as-code/guides/extend-create-new-models-on-the-fly",
+              ],
+            },
           ],
         },
         {
@@ -474,6 +460,17 @@ const sidebars = {
             "docs/datasets/best-practices",
             "best-practices/dashboard",
             "best-practices/tagging",
+          ],
+        },
+        { type: "doc", id: "docs/import-csv" },
+        {
+          type: "category",
+          label: "Find & Organize Content",
+          items: [
+            "docs/find-organize/search-and-bookmark",
+            "docs/find-organize/tags",
+            "docs/find-organize/content-endorsement",
+            "docs/find-organize/archive",
           ],
         },
         { type: "doc", id: "docs/open-semantic-layer", label: "Open Semantic Layer" },
