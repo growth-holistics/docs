@@ -9,7 +9,9 @@ A grasp of these concepts will help you understand this documentation better:
 - [Dashboard Themes](/docs/dashboards/themes)
 :::
 
-Dashboard themes in Holistics are defined using three AML objects: `PageTheme`, `BlockTheme`, and `VizTheme`. These can be declared inline in a dashboard file or in a shared file (e.g. `themes.aml`) for reuse across dashboards.
+Dashboard themes in Holistics are defined using three AML objects: `PageTheme`, `BlockTheme`, and `VizTheme`. These can be declared inline in a dashboard file or in a shared file (e.g. `themes.aml`) for reuse across dashboards. Each object maps to a level in the dashboard visual hierarchy:
+
+<img alt="Theme component hierarchy" src="https://media.holistics.io/pqf8w5-Themes_Syntax_Ref.png" />
 
 ```aml
 // Reusable theme declared in themes.aml
