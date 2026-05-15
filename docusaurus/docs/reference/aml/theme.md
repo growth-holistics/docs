@@ -1,6 +1,6 @@
 ---
 title: "AML Theme"
-sidebar_label: "Theme"
+sidebar_label: "AML Theme"
 description: "Reference syntax for PageTheme, BlockTheme, and VizTheme AML objects"
 ---
 
