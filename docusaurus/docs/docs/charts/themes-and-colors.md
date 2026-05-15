@@ -13,7 +13,7 @@ The Holistics app allows users to create custom color palettes to be applied to 
 
 Holistics allows you to define and customize dashboard themes. 
 
-For more info, please see: [Dashboard Themes](/docs/dashboards/themes/index.md)
+For more info, please see: [Dashboard Themes](/docs/admin/dashboard-themes/index.md)
 
 ## Setting Chart Colors
 

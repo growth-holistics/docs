@@ -3,7 +3,7 @@ title: "Custom CSS for Dashboards"
 sidebar_label: "Custom CSS"
 ---
 
-You can use custom CSS to style your dashboards beyond the built-in theme options, enabling brand-specific colors, custom KPI styling, and unique visual treatments that match your organization's design standards. For example, you can build a dashboard like the one below:
+When theme parameters aren't enough to express your workspace's visual identity, you can drop into custom CSS. This is how admins and analysts achieve brand-specific colors, custom KPI styling, and unique visual treatments that match your organization's design standards. For example, you can build a dashboard like the one below:
 
 ![Pokemon Dashboard](https://media.holistics.io/43e1aee4-pokemon-dashboard.png)
 

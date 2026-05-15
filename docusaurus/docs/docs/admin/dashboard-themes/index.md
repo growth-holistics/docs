@@ -2,7 +2,7 @@
 title: "Dashboard Themes"
 description: "Customize dashboard styles, define dashboard themes"
 sidebar_label: "Dashboard Themes"
-slug: /docs/dashboards/themes
+slug: /docs/admin/dashboard-themes
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 toc_max_heading_level: 3
 ---
@@ -10,15 +10,17 @@ toc_max_heading_level: 3
 
 ## Introduction
 
-**Themes** (in Canvas Dashboard) allow greater control over the styling and visual appearance of your dashboards. This feature lets you customize a wide range of elements, including:
+**Themes** control the look and feel of dashboards across your workspace -- typography, colors, spacing, and visualization styling. Use them to align dashboards with your company branding, build a consistent visual language across teams, or create dark-themed dashboards.
+
+Themes can be defined once and reused organization-wide, or applied ad-hoc to a single dashboard. Typically, admins and analysts define reusable themes for the workspace, while any dashboard builder can apply or override them locally.
+
+You can customize:
 
 - **Typography:** Modify the font family, font size of text and data labels
 - **Colors:** Customize the color of dashboard backgrounds, borders, and other elements
 - **Canvas & block styling:** Add paddings, shadows, or even use custom images as backgrounds
 - **Visualization styling:**
     - **Table visualization:** Customize font size, color, and borders of your table visualizations.
-
-With Themes, you can easily create visually appealing dashboards, align your dashboard's color scheme with your branding, and even design dark-themed dashboards.
 
 <!-- <VideoPlayer src="https://cdn.holistics.io/product/canvas-dashboard-canvas-dashboard-creative-themes-v2-20240729-166.mp4" /> -->
 
@@ -67,7 +69,7 @@ There are two types of themes in Holistics: **pre-built themes**, and **local th
 
 ### Theme components
 **Dashboard themes** comprise 4 main levels: Page theme, Canvas theme, Block theme, and Viz theme. 
-Each level allows for the definition of its associated properties. (See [Syntax References](/docs/dashboards/themes/index.md#syntax-reference) for details.)
+Each level allows for the definition of its associated properties. (See [Syntax References](/docs/admin/dashboard-themes/index.md#syntax-reference) for details.)
 <img alt="themes-components" title="Themes components" src="https://media.holistics.io/pqf8w5-Themes_Syntax_Ref.png" />
 
 <table>
@@ -128,7 +130,7 @@ Each level allows for the definition of its associated properties. (See [Syntax 
 ## How-to
 
 :::tip Use the Theme Builder
-Themes are currently configured in AML code with no built-in visual editor. To make this easier, use the **[external Theme Builder](/docs/canvas-dashboard/guides/use-external-theme-builder)**: an interactive sandbox to design and preview your theme visually, then copy the generated AML code into Holistics.
+Themes are currently configured in AML code with no built-in visual editor. To make this easier, use the **[external Theme Builder](/docs/admin/dashboard-themes/theme-builder)**: an interactive sandbox to design and preview your theme visually, then copy the generated AML code into Holistics.
 :::
 
 ### Apply pre-built themes
@@ -386,7 +388,7 @@ block viz_block: VizBlock {
 
 ## Custom CSS
 
-You can include CSS snippets directly in your theme using the custom_css parameter and reuse it across dashboards. [Read more for details and examples](/docs/dashboards/themes/custom-css).
+You can include CSS snippets directly in your theme using the custom_css parameter and reuse it across dashboards. [Read more for details and examples](/docs/admin/dashboard-themes/custom-css).
 
 ```tsx
 PageTheme classic {

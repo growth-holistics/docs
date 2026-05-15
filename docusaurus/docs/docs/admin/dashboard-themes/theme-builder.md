@@ -2,11 +2,11 @@
 title: "Build themes with Theme Builder Sandbox"
 description: "Build dashboard themes with Theme Builder Sandbox and apply them in Holistics"
 sidebar_label: Build Themes with Theme Builder Sandbox
-slug: "/docs/canvas-dashboard/guides/use-external-theme-builder"
+slug: "/docs/admin/dashboard-themes/theme-builder"
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 ---
 
-Building [dashboard themes](/docs/dashboards/themes) in AML code is often a "blind" process without a native live preview. To simplify this, use our **[Theme Builder Sandbox](https://theme-builder.holistics.io/theme-builder)** - an interactive sandbox to design and preview your themes in real-time, then simply copy the generated AML code back into Holistics. 
+Building [dashboard themes](/docs/admin/dashboard-themes) in AML code is often a "blind" process without a native live preview. To simplify this, use our **[Theme Builder Sandbox](https://theme-builder.holistics.io/theme-builder)** - an interactive sandbox to design and preview your themes in real-time, then simply copy the generated AML code back into Holistics. 
 
 Think of it as your design sandbox while we validate the concept before bringing it fully into the app.
 
@@ -16,9 +16,9 @@ Think of it as your design sandbox while we validate the concept before bringing
 
 You will get the most out of this guide if you are familiar with:
 
-- [Dashboard themes overview](/docs/dashboards/themes)
-- [Use custom fonts](/docs/dashboards/themes/use-custom-fonts)
-- [Custom CSS for themes](/docs/dashboards/themes/custom-css)
+- [Dashboard themes overview](/docs/admin/dashboard-themes)
+- [Use custom fonts](/docs/admin/dashboard-themes/use-custom-fonts)
+- [Custom CSS for themes](/docs/admin/dashboard-themes/custom-css)
 
 ## Step 1: Open Theme Builder and choose a starting point
 

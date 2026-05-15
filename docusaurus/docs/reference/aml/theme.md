@@ -6,7 +6,7 @@ description: "Reference syntax for PageTheme, BlockTheme, and VizTheme AML objec
 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
-- [Dashboard Themes](/docs/dashboards/themes)
+- [Dashboard Themes](/docs/admin/dashboard-themes)
 :::
 
 Dashboard themes in Holistics are defined using three AML objects: `PageTheme`, `BlockTheme`, and `VizTheme`. These can be declared inline in a dashboard file or in a shared file (e.g. `themes.aml`) for reuse across dashboards. Each object maps to a level in the dashboard visual hierarchy:
@@ -22,7 +22,7 @@ PageTheme my_theme {
 }
 ```
 
-See [Dashboard Themes](/docs/dashboards/themes) for how-to guides on applying and creating themes.
+See [Dashboard Themes](/docs/admin/dashboard-themes) for how-to guides on applying and creating themes.
 
 ## PageTheme
 
@@ -70,7 +70,7 @@ Default styling applied to all blocks in the dashboard. Can be overridden per bl
 
 | Parameter | Description | Accepted values |
 | --- | --- | --- |
-| `label.font_family` | Font family for block titles | Web-safe or custom fonts. [Learn more](/docs/dashboards/themes/use-custom-fonts) e.g. `"Inter"`, `"Arial, sans-serif"` |
+| `label.font_family` | Font family for block titles | Web-safe or custom fonts. [Learn more](/docs/admin/dashboard-themes/use-custom-fonts) e.g. `"Inter"`, `"Arial, sans-serif"` |
 | `label.font_size` | Font size for block titles | Any valid [CSS `<length>`](https://developer.mozilla.org/en-US/docs/Web/CSS/length) e.g. `14`, `"14px"`, `"2em"` |
 | `label.font_color` | Font color for block titles | Any valid [CSS `<color>`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value) |
 | `label.font_weight` | Font weight for block titles | `"light"`, `"normal"`, `"medium"`, `"semibold"`, `"bold"`, `"extrabold"` |
@@ -78,7 +78,7 @@ Default styling applied to all blocks in the dashboard. Can be overridden per bl
 | `label.letter_spacing` | Letter spacing for block titles | Any valid [CSS `letter-spacing`](https://developer.mozilla.org/en-US/docs/Web/CSS/letter-spacing) e.g. `1`, `"0.05em"` |
 | `label.text_decoration` | Text decoration for block titles | `"underline"`, `"overline"`, `"line-through"` |
 | `label.text_transform` | Text transform for block titles | `"uppercase"`, `"lowercase"`, `"capitalize"` |
-| `text.font_family` | Font family for block text content | Web-safe or custom fonts. [Learn more](/docs/dashboards/themes/use-custom-fonts) |
+| `text.font_family` | Font family for block text content | Web-safe or custom fonts. [Learn more](/docs/admin/dashboard-themes/use-custom-fonts) |
 | `text.font_size` | Font size for block text content | Any valid [CSS `<length>`](https://developer.mozilla.org/en-US/docs/Web/CSS/length) |
 | `text.font_color` | Font color for block text content | Any valid [CSS `<color>`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value) |
 | `text.font_weight` | Font weight for block text content | `"light"`, `"normal"`, `"medium"`, `"semibold"`, `"bold"`, `"extrabold"` |
@@ -141,7 +141,7 @@ PageTheme my_theme {
 }
 ```
 
-See [Custom CSS](/docs/dashboards/themes/custom-css) for details and examples.
+See [Custom CSS](/docs/admin/dashboard-themes/custom-css) for details and examples.
 
 ---
 

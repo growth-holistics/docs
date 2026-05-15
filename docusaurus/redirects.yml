@@ -1665,24 +1665,24 @@ redirects:
   # Jun 17, 2025: Redirect to the correct dashboard themes doc
   # 2025-07-01
   - src: /as-code/canvas-dashboard/dashboard-themes
-    dst: /docs/dashboards/themes/
+    dst: /docs/admin/dashboard-themes/
   - src: /as-code/canvas-dashboard/page-themes
-    dst: /docs/dashboards/themes/
+    dst: /docs/admin/dashboard-themes/
   - src: /docs/canvas-dashboard/dashboard-themes
-    dst: /docs/dashboards/themes/
+    dst: /docs/admin/dashboard-themes/
   # 2025-06-17
   - src: /docs/canvas-dashboard/themes/dashboard-themes
-    dst: /docs/dashboards/themes/
+    dst: /docs/admin/dashboard-themes/
   # 2025-07-01
   - src: /docs/dashboards/themes/index
-    dst: /docs/dashboards/themes/
+    dst: /docs/admin/dashboard-themes/
 
   # 2025-07-01
   - src: /docs/canvas-dashboard/guides/use-custom-fonts
-    dst: /docs/dashboards/themes/use-custom-fonts
+    dst: /docs/admin/dashboard-themes/use-custom-fonts
   # 2025-06-17
   - src: /docs/canvas-dashboard/themes/use-custom-fonts
-    dst: /docs/dashboards/themes/use-custom-fonts
+    dst: /docs/admin/dashboard-themes/use-custom-fonts
 
 
   # 2025-06-23
@@ -2533,3 +2533,13 @@ redirects:
   # 2026-05-15: dataset-relationships merged into relationships
   - src: /docs/datasets/dataset-relationships
     dst: /docs/relationships
+
+  # 2026-05-15: dashboard themes moved from Build Dashboards to Admin → Look & Feel
+  - src: /docs/dashboards/themes
+    dst: /docs/admin/dashboard-themes
+  - src: /docs/dashboards/themes/use-custom-fonts
+    dst: /docs/admin/dashboard-themes/use-custom-fonts
+  - src: /docs/dashboards/themes/custom-css
+    dst: /docs/admin/dashboard-themes/custom-css
+  - src: /docs/canvas-dashboard/guides/use-external-theme-builder
+    dst: /docs/admin/dashboard-themes/theme-builder

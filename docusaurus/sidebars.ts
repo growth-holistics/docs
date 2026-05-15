@@ -856,16 +856,6 @@ const sidebars = {
                 "docs/canvas-dashboard/reusable-components",
               ],
             },
-            {
-              type: "category",
-              label: "Custom Styling",
-              items: [
-                "docs/dashboards/themes/index",
-                "docs/canvas-dashboard/guides/use-external-theme-builder",
-                "docs/dashboards/themes/use-custom-fonts",
-                "docs/dashboards/themes/custom-css",
-              ],
-            },
             "docs/canvas-dashboard/mobile-responsive",
             "docs/dashboards/default-dashboard-template",
             "docs/dashboards/settings",
@@ -1261,6 +1251,19 @@ const sidebars = {
         { type: "doc", id: "docs/admin/maintenance-mode" },
         { type: "doc", id: "docs/datetimes/timezones", label: "Timezone Settings" },
         { type: "doc", id: "docs/datetimes/week-start-day", label: "Week Start Day" },
+      ],
+    },
+
+    // ===== Look & Feel =====
+    {
+      type: "category",
+      label: "Look & Feel",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "docs/admin/dashboard-themes/index", label: "Dashboard Themes" },
+        "docs/admin/dashboard-themes/theme-builder",
+        { type: "doc", id: "docs/admin/dashboard-themes/use-custom-fonts", label: "Custom Fonts" },
+        { type: "doc", id: "docs/admin/dashboard-themes/custom-css", label: "Custom CSS" },
       ],
     },
 
