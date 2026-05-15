@@ -69,10 +69,13 @@ After moving AML reference files to `/reference/aml`, a review identified that m
   - ~~**Action**: Fixed query-model.md and dataset-field.md~~
   - **COMPLETED**: See Task #6 above
 
-- [ ] **Task #7: Review and trim other use-cases/guide links from reference files**
-  - **Issue**: Several files have "Use cases" or similar sections that link to guides/tutorials
-  - **Action**: Audit all `reference/aml/*.md` files for use-case sections and guide links. Remove or move to appropriate locations.
-  - **Files to check**: All files in `reference/aml/`
+- [x] **Task #7: Review and trim other use-cases/guide links from reference files**
+  - **Status**: Completed 2026-05-15 - No changes needed
+  - **What was found**: Reviewed all 22 reference/aml files. All problematic use-case sections were already handled in Tasks #3 and #4. Remaining links (6-8 per file) are appropriate contextual references:
+    - Knowledge Checkpoint boxes pointing to foundational concepts
+    - Parameter table descriptions with "Learn more" links
+    - Brief inline references to related concepts
+    - No excessive tutorial-style content found
 
 ## Files Reviewed
 
