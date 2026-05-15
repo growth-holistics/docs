@@ -32,9 +32,10 @@ There are five components that form a dashboard:
 
 Parameter name                              | Description
 --------------                              | ------------
-dashboard                                   | Specify the dashboard's unique name in the workspace
+dashboard                                   | Specify the dashboard’s unique name in the workspace
 title                                       | Specify the dashboard’s display name in the Reporting layer
 description                                 | Specify dashboard description
+theme                                       | Apply a theme to the dashboard. Accepts a pre-built theme name, a custom `PageTheme` object, or an extended theme. See [AML Theme](/reference/aml/theme)
 block                                       | Define blocks in the dashboard
 interactions                                | Define how blocks interact with each other in the dashboard
 view                                        | Define dashboard layout - how blocks are positioned in the dashboard
@@ -50,7 +51,8 @@ Dashboard myDashboard {
   // metadata
   title: 'My Dashboard'
   description: ''''''
-  
+  theme: my_custom_theme // or: PageTheme { ... } / H.themes.name
+
   // collection of blocks
   block t1: TextBlock {
     content: @md # Hello World!;;
