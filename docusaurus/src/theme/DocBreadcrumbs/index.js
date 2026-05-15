@@ -50,6 +50,51 @@ const SECTION_BREADCRUMBS = [
     href: '/docs/visualizations/',
   },
   {
+    pathPrefix: '/docs/authentication',
+    label: 'Admin',
+    href: '/docs/admin/',
+  },
+  {
+    pathPrefix: '/docs/access-control',
+    label: 'Admin',
+    href: '/docs/admin/',
+  },
+  {
+    pathPrefix: '/docs/admin',
+    label: 'Admin',
+    href: '/docs/admin/',
+  },
+  {
+    pathPrefix: '/docs/billing-and-subscriptions',
+    label: 'Admin',
+    href: '/docs/admin/',
+  },
+  {
+    pathPrefix: '/docs/customer-support',
+    label: 'Admin',
+    href: '/docs/admin/',
+  },
+  {
+    pathPrefix: '/docs/security-compliance',
+    label: 'Admin',
+    href: '/docs/admin/',
+  },
+  {
+    pathPrefix: '/docs/monitoring',
+    label: 'Admin',
+    href: '/docs/admin/',
+  },
+  {
+    pathPrefix: '/docs/jobs',
+    label: 'Admin',
+    href: '/docs/admin/',
+  },
+  {
+    pathPrefix: '/docs/performance',
+    label: 'Admin',
+    href: '/docs/admin/',
+  },
+  {
     pathPrefix: '/as-code',
     label: 'AMQL',
     href: '/as-code/amql/',
