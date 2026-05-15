@@ -17,6 +17,11 @@ After moving AML reference files to `/reference/aml`, a review identified that m
 
 ### ✅ Completed
 
+- [x] **Task #1: Move reusability-guide.md out of /reference/aml**
+  - **Status**: Completed 2026-05-15
+  - **What was done**: Moved from /reference/aml/ to /as-code/aml/. Updated sidebar, added redirect, fixed all internal links.
+  - **Commit**: `docs(aml): move reusability-guide out of reference`
+
 - [x] **Task #2: Expand model.md with proper reference content**
   - **Status**: Completed 2026-05-15
   - **What was done**: Expanded from 18-line intro to proper reference page with common parameters table, basic syntax example, and See Also section
@@ -40,10 +45,9 @@ After moving AML reference files to `/reference/aml`, a review identified that m
 ### 🔴 Pending
 
 - [ ] **Task #1: Move reusability-guide.md out of /reference/aml**
-  - **Issue**: This is a process guide with step-by-step workflows (Step 1, Step 2, Step 3), not reference
-  - **Action**: Move to `/docs/as-code/aml/` or remove if duplicate of existing `reusability-overview`
-  - **Files**: `reference/aml/reusability-guide.md` (225 lines)
-  - **Follow-up**: Update sidebar, add redirect to `redirects.yml`
+  - ~~**Issue**: Process guide, not reference~~
+  - ~~**Action**: Moved to /as-code/aml/~~
+  - **COMPLETED**: See Task #1 above
 
 - [ ] **Task #3: Trim extend.md to reference-only content**
   - ~~**Issue**: Contains "How AML Extend works" conceptual section with 3-step process, plus "Use cases for AML Extend" section with 6 guide links~~
