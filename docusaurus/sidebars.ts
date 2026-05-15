@@ -352,6 +352,28 @@ const sidebars = {
         },
         {
           type: "category",
+          label: "Joins",
+          items: [
+            "docs/joins/how-joins-work",
+            {
+              type: "doc",
+              id: "docs/joins/path-ambiguity",
+              label: "Handle Path Ambiguity",
+            },
+            {
+              type: "doc",
+              id: "docs/joins/filter-direction",
+              label: "Filter Direction",
+            },
+            {
+              type: "doc",
+              id: "docs/joins/troubleshooting-fanout",
+              label: "Fanout Issue",
+            },
+          ],
+        },
+        {
+          type: "category",
           label: "Modeling Patterns",
           items: [
             {
@@ -388,21 +410,6 @@ const sidebars = {
         },
         {
           type: "category",
-          label: "Aggregate Awareness",
-          items: [
-            "docs/aggregate-awareness/overview",
-            "docs/aggregate-awareness/quick-start",
-            "docs/aggregate-awareness/persistence",
-            "docs/aggregate-awareness/dimension-awareness",
-            "docs/aggregate-awareness/join-awareness",
-            "docs/aggregate-awareness/time-granularity-awareness",
-            "docs/aggregate-awareness/metric-awareness",
-            "as-code/aml/use-cases/build-multiple-pre-aggregates",
-            "docs/aggregate-awareness/faqs",
-          ],
-        },
-        {
-          type: "category",
           label: "AML Reusability",
           link: { type: "doc", id: "as-code/aml/reusability-overview" },
           items: [
@@ -422,24 +429,17 @@ const sidebars = {
         },
         {
           type: "category",
-          label: "Joins",
+          label: "Aggregate Awareness",
           items: [
-            "docs/joins/how-joins-work",
-            {
-              type: "doc",
-              id: "docs/joins/path-ambiguity",
-              label: "Handle Path Ambiguity",
-            },
-            {
-              type: "doc",
-              id: "docs/joins/filter-direction",
-              label: "Filter Direction",
-            },
-            {
-              type: "doc",
-              id: "docs/joins/troubleshooting-fanout",
-              label: "Fanout Issue",
-            },
+            "docs/aggregate-awareness/overview",
+            "docs/aggregate-awareness/quick-start",
+            "docs/aggregate-awareness/persistence",
+            "docs/aggregate-awareness/dimension-awareness",
+            "docs/aggregate-awareness/join-awareness",
+            "docs/aggregate-awareness/time-granularity-awareness",
+            "docs/aggregate-awareness/metric-awareness",
+            "as-code/aml/use-cases/build-multiple-pre-aggregates",
+            "docs/aggregate-awareness/faqs",
           ],
         },
         {
