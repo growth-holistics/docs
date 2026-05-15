@@ -57,15 +57,17 @@ After moving AML reference files to `/reference/aml`, a review identified that m
   - **Files**: `reference/aml/func.md` (231 lines)
   - **Note**: This file is actually pretty good, just verbose in places
 
-- [ ] **Task #6: Remove "Knowledge Checkpoint" boxes from reference files**
-  - **Issue**: Multiple files have "Knowledge Checkpoint" tip boxes linking to conceptual `/docs` pages, creating dependencies on conceptual content
-  - **Action**: Remove or replace with brief inline context
+- [ ] **Task #6: Standardize "Knowledge Checkpoint" boxes in reference files**
+  - **Revised approach**: Keep these boxes - they help users understand prerequisites and are common in good reference docs
+  - **Action**: Standardize wording across files (query-model.md says "Related docs:" while others say "A grasp of these concepts..."). Verify all links point to foundational concepts.
   - **Files affected**:
     - `reference/aml/field.md`
     - `reference/aml/dataset.md`
+    - `reference/aml/dataset-field.md`
     - `reference/aml/dashboard.md`
     - `reference/aml/table-model.md`
-    - Possibly others
+    - `reference/aml/query-model.md` (needs wording update)
+    - `reference/aml/relationship.mdx`
 
 - [ ] **Task #7: Review and trim other use-cases/guide links from reference files**
   - **Issue**: Several files have "Use cases" or similar sections that link to guides/tutorials
