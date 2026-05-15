@@ -1341,6 +1341,7 @@ const sidebars = {
             "reference/aml/relationship",
           ],
         },
+        "reference/aml/metric",
         {
           type: "category",
           label: "AML Dashboard",

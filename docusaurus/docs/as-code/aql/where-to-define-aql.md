@@ -136,5 +136,6 @@ If you don't see the option to define AQL expressions and your account signed up
 
 - [Defining a Metric](/as-code/aql/learn/defining-a-metric): conceptual intro
 - [Implement Reusable Metric Store](/as-code/guides/extend-metric-store): patterns for organizing standalone metrics
-- [`metric` and `dimension` field reference](/reference/aml/field): full parameter list
+- [AML `Metric` object reference](/reference/aml/metric): full parameter list for standalone metrics
+- [`metric` and `dimension` field reference](/reference/aml/field): full parameter list for in-model fields
 - [AQL Best Practices](/as-code/aql/best-practices): guidance on metric and model design
