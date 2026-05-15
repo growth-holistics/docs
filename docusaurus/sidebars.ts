@@ -352,6 +352,17 @@ const sidebars = {
                 "reference/aml/string-interpolation",
                 "reference/aml/if-else",
                 "reference/aml/module",
+                {
+                  type: "category",
+                  label: "Use Cases",
+                  items: [
+                    "as-code/guides/const-reuse-sql-definitions",
+                    "as-code/guides/extend-metric-store",
+                    "as-code/guides/extend-reuse-modify-expose-data",
+                    "as-code/guides/extend-reuse-modify-values",
+                    "as-code/guides/extend-create-new-models-on-the-fly",
+                  ],
+                },
               ],
             },
           ],
@@ -1019,20 +1030,6 @@ const sidebars = {
           label: "Popular Use Cases",
           items: [
             "docs/modeling/non-additive-metrics",
-            {
-              type: "category",
-              label: "Analytics reusability use cases",
-              items: [
-                "reference/aml/reusability-guide",
-                "as-code/guides/const-reuse-sql-definitions",
-                "as-code/guides/extend-metric-store",
-                "as-code/guides/extend-reuse-modify-expose-data",
-                "as-code/guides/extend-reuse-modify-values",
-                "as-code/guides/extend-create-new-models-on-the-fly",
-                "docs/canvas-dashboard/build-similar-dashboards",
-                "docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients",
-              ],
-            },
             "guides/setting-goal-metric-in-holistics",
             "guides/adding-annotations-to-charts",
             "guides/filter-array-field",
