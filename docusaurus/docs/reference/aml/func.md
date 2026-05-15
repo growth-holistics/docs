@@ -220,12 +220,17 @@ VizBlock {
     sum_then_double(2, 3) // 10
     ```
 
-## Use cases
+## Combining with other features
+
+Functions can be combined with other AML features like [string interpolation](/reference/aml/string-interpolation) and [if-else](/reference/aml/if-else) to create powerful reusable templates:
+
+```tsx
+Func greet(name: 'John' | 'Alice') {
+    "Hello, ${if (name == 'John') { 'sir' } else { 'madam'} }!"
+}
+```
+
+## See also
+
 - [Reusable components in Canvas Dashboard](/docs/canvas-dashboard/reusable-components)
 - [Build a Dashboard with Multiple Similar Charts](/docs/canvas-dashboard/build-similar-dashboards)
-- Combine function with other constructs (i.e. [string interpolation](/reference/aml/string-interpolation), if-else) to create powerful reusable templates:
-    ```tsx
-    Func greet(name: 'John' | 'Alice') {
-        "Hello, ${if (name == 'John') { 'sir' } else { 'madam'} }!"
-    }
-    ```

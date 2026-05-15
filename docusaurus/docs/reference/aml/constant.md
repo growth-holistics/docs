@@ -147,7 +147,7 @@ const extended_users2 = users.extend({
 }
 ```
 
-## Use-cases
-- Define a set of variables and reuse them in multiple places
+## See also
+
 - [Define & reuse global SQL definitions](/as-code/guides/const-reuse-sql-definitions)
 - [Build a Dashboard with Multiple Similar Charts](/docs/canvas-dashboard/build-similar-dashboards)
