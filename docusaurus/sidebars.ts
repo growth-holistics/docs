@@ -1353,7 +1353,7 @@ const sidebars = {
           items: [
             {
               type: "category",
-              label: "Dashboard Blocks",
+              label: "AML Dashboard Blocks",
               link: { type: "doc", id: "reference/aml/dashboard-blocks" },
               items: [
                 "reference/aml/text-block",

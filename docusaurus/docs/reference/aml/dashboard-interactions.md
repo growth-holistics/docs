@@ -1,6 +1,6 @@
 ---
 title: "AML Dashboard Interactions"
-sidebar_label: "Dashboard Interactions"
+sidebar_label: "AML Dashboard Interactions"
 description: "Reference for the interactions list in AML Dashboard -- DateDrillInteraction, CustomMapping."
 ---
 

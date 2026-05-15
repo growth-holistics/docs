@@ -1,6 +1,6 @@
 ---
 title: "AML Dashboard Blocks"
-sidebar_label: "Dashboard Blocks"
+sidebar_label: "AML Dashboard Blocks"
 description: "Overview of the four block types used in AML dashboards: TextBlock, VizBlock, FilterBlock, and DateDrillBlock."
 ---
 

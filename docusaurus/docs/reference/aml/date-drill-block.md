@@ -1,6 +1,6 @@
 ---
 title: "AML DateDrillBlock"
-sidebar_label: "DateDrillBlock"
+sidebar_label: "AML DateDrillBlock"
 description: "Reference for the DateDrillBlock dashboard block type in AML."
 ---
 

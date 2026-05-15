@@ -1,6 +1,6 @@
 ---
 title: "AML Table Model"
-sidebar_label: 'Table Model'
+sidebar_label: "AML Table Model"
 ---
 
 :::tip Knowledge Checkpoint

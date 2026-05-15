@@ -1,6 +1,6 @@
 ---
 title: "AML Query Model"
-sidebar_label: 'Query Model'
+sidebar_label: "AML Query Model"
 ---
 
 :::tip Knowledge Checkpoint

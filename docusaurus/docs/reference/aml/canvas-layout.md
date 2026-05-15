@@ -1,6 +1,6 @@
 ---
 title: "AML CanvasLayout"
-sidebar_label: "CanvasLayout"
+sidebar_label: "AML CanvasLayout"
 description: "Reference for CanvasLayout -- the view type that positions blocks on an AML Dashboard."
 ---
 

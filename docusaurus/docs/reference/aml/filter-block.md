@@ -1,6 +1,6 @@
 ---
 title: "AML FilterBlock"
-sidebar_label: "FilterBlock"
+sidebar_label: "AML FilterBlock"
 description: "Reference for the FilterBlock dashboard block type in AML."
 ---
 

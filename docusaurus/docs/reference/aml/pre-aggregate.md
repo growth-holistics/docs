@@ -1,6 +1,6 @@
 ---
 title: "AML PreAggregate"
-sidebar_label: "PreAggregate"
+sidebar_label: "AML PreAggregate"
 description: "Reference for the PreAggregate object -- maps model fields to pre-aggregated tables for Aggregate Awareness."
 ---
 

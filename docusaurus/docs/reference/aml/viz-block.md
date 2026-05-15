@@ -1,6 +1,6 @@
 ---
 title: "AML VizBlock"
-sidebar_label: "VizBlock"
+sidebar_label: "AML VizBlock"
 description: "Reference for the VizBlock dashboard block type in AML."
 ---
 

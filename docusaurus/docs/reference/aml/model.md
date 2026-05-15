@@ -1,6 +1,6 @@
 ---
 title: "AML Model"
-sidebar_label: "Model"
+sidebar_label: "AML Model"
 ---
 
 ## Introduction

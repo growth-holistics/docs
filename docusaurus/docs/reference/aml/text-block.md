@@ -1,6 +1,6 @@
 ---
 title: "AML TextBlock"
-sidebar_label: "TextBlock"
+sidebar_label: "AML TextBlock"
 description: "Reference for the TextBlock dashboard block type in AML."
 ---
 
