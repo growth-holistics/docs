@@ -4,7 +4,7 @@ description: Introducing concepts about Dimensions and Metrics in a Dataset.
 ---
 
 :::tip Knowledge Checkpoint
-This documentation assumes you are familiar with the following concepts:
+A grasp of these concepts will help you understand this documentation better:
 - [Dimension in Dataset](/docs/dimensions-in-datasets)
 - [Metrics introduction](/as-code/aql/learn/what-aql-is-for)
 - [Cross-model Reference](/as-code/aql/learn/cross-model)

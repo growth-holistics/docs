@@ -4,7 +4,7 @@ sidebar_label: 'Query Model'
 ---
 
 :::tip Knowledge Checkpoint
-Related docs:
+A grasp of these concepts will help you understand this documentation better:
 - [Query Model](/docs/query-models)
 :::
 
