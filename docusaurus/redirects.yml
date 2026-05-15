@@ -2096,184 +2096,179 @@ redirects:
   - src: /docs/authentication/sso/azure-ad
     dst: /docs/authentication/sso/entra-id
 
-  # 2026-05-14: Stub aql-error page removed; canonical error reference is /as-code/reference/error-reference
+  # 2026-05-14: Stub aql-error page removed; canonical error reference is AQL Error Reference
   - src: /as-code/reference/aql-error
-    dst: /as-code/reference/error-reference
+    dst: /reference/aql/error-reference
 
-  # 2026-05-14: amql/aql-metrics (15-line stub) and amql/creating-using-metrics (deprecated) removed; metric content now lives under AML & AQL > Metrics in the sidebar, pages are /docs/what-is-a-metric and /docs/metrics-in-datasets.
+  # 2026-05-14: amql/aql-metrics (15-line stub) and amql/creating-using-metrics removed; metric content now lives in the AQL learning arc.
   - src: /as-code/amql/aql-metrics
-    dst: /docs/what-is-a-metric
+    dst: /as-code/aql/learn/what-aql-is-for
 
   # 2026-05-14: aml-vs-yaml moved under amql/ to sit with other structural-argument pages (design-principles, reusability-overview).
   - src: /as-code/aml-vs-yaml
     dst: /as-code/amql/aml-vs-yaml
 
-  # 2026-05-14: validation-rules-best-practices split into validation-rules (reference, goes to Reference top-nav) and best-practices (explanation, stays in Docs nav). The combined page was mixing two intents.
+  # 2026-05-14: validation-rules-best-practices split into validation-rules (reference) and best-practices (explanation). The combined page was mixing two intents.
   - src: /as-code/aql/validation-rules-best-practices
     dst: /as-code/aql/best-practices
 
-  # 2026-05-14: Phase 3 — re-slug AQL/AML reference pages from /as-code/reference/* to /reference/*. Pure-lookup material now lives under /reference/ to match the Reference top-nav and resolve the Docs-tab activeBaseRegex collision with /as-code/.
+  # 2026-05-14: AQL/AML reference pages re-slugged from /as-code/reference/* to /reference/aql/* (and /reference/aml/* for AML constructs). Pure-lookup material now lives under /reference/ to match the Reference top-nav.
   - src: /as-code/reference/aggregator-functions
-    dst: /reference/aggregator-functions
+    dst: /reference/aql/aggregator-functions
   - src: /as-code/reference/ai-functions
-    dst: /reference/ai-functions
+    dst: /reference/aql/ai-functions
   - src: /as-code/reference/aql-condition
-    dst: /reference/aql-condition
+    dst: /reference/aql/aql-condition
   - src: /as-code/reference/bottom
-    dst: /reference/bottom
+    dst: /reference/aql/bottom
   - src: /as-code/reference/datetime-literal
-    dst: /reference/datetime-literal
+    dst: /reference/aql/datetime-literal
   - src: /as-code/reference/dense_rank
-    dst: /reference/dense_rank
+    dst: /reference/aql/dense_rank
   - src: /as-code/reference/dimensionalize
-    dst: /reference/dimensionalize
+    dst: /reference/aql/dimensionalize
   - src: /as-code/reference/error-reference
     dst: /reference/aql/error-reference
   - src: /as-code/reference/eval
-    dst: /reference/eval
+    dst: /reference/aql/eval
   - src: /as-code/reference/exact_period
-    dst: /reference/exact_period
+    dst: /reference/aql/exact_period
   - src: /as-code/reference/explore-expression
-    dst: /reference/explore-expression
+    dst: /reference/aql/explore-expression
   - src: /as-code/reference/expression
-    dst: /reference/expression
+    dst: /reference/aql/expression
   - src: /as-code/reference/filter
-    dst: /reference/filter
+    dst: /reference/aql/filter
   - src: /as-code/reference/first_value
-    dst: /reference/first_value
+    dst: /reference/aql/first_value
   - src: /as-code/reference/function
-    dst: /reference/function
+    dst: /reference/aql/function
   - src: /as-code/reference/group
-    dst: /reference/group
+    dst: /reference/aql/group
   - src: /as-code/reference/keep
-    dst: /reference/keep
+    dst: /reference/aql/keep
   - src: /as-code/reference/last_value
-    dst: /reference/last_value
+    dst: /reference/aql/last_value
   - src: /as-code/reference/logical-functions
-    dst: /reference/logical-functions
+    dst: /reference/aql/logical-functions
   - src: /as-code/reference/macros
-    dst: /reference/macros
+    dst: /reference/aql/macros
   - src: /as-code/reference/math-functions
-    dst: /reference/math-functions
+    dst: /reference/aql/math-functions
   - src: /as-code/reference/metric-expression
-    dst: /reference/metric-expression
+    dst: /reference/aql/metric-expression
   - src: /as-code/reference/metric-function
-    dst: /reference/metric-function
+    dst: /reference/aql/metric-function
   - src: /as-code/reference/miscellaneous-functions
-    dst: /reference/miscellaneous-functions
+    dst: /reference/aql/miscellaneous-functions
   - src: /as-code/reference/next
-    dst: /reference/next
+    dst: /reference/aql/next
   - src: /as-code/reference/nth_value
-    dst: /reference/nth_value
+    dst: /reference/aql/nth_value
   - src: /as-code/reference/ntile
-    dst: /reference/ntile
+    dst: /reference/aql/ntile
   - src: /as-code/reference/null-and-zero-functions
-    dst: /reference/null-and-zero-functions
+    dst: /reference/aql/null-and-zero-functions
   - src: /as-code/reference/of_all
-    dst: /reference/of_all
+    dst: /reference/aql/of_all
   - src: /as-code/reference/operator
-    dst: /reference/operator
+    dst: /reference/aql/operator
   - src: /as-code/reference/percent_of_total
-    dst: /reference/percent_of_total
+    dst: /reference/aql/percent_of_total
   - src: /as-code/reference/percent_rank
-    dst: /reference/percent_rank
+    dst: /reference/aql/percent_rank
   - src: /as-code/reference/period_to_date
-    dst: /reference/period_to_date
+    dst: /reference/aql/period_to_date
   - src: /as-code/reference/pipe
-    dst: /reference/pipe
+    dst: /reference/aql/operator#pipe
   - src: /as-code/reference/previous
-    dst: /reference/previous
+    dst: /reference/aql/previous
   - src: /as-code/reference/rank
-    dst: /reference/rank
+    dst: /reference/aql/rank
   - src: /as-code/reference/relative_period
-    dst: /reference/relative_period
+    dst: /reference/aql/relative_period
   - src: /as-code/reference/running_total_all
-    dst: /reference/running_total_all
+    dst: /reference/aql/running_total_all
   - src: /as-code/reference/running_total
-    dst: /reference/running_total
+    dst: /reference/aql/running_total
   - src: /as-code/reference/select
-    dst: /reference/select
+    dst: /reference/aql/select
   - src: /as-code/reference/sql-passthrough-functions
-    dst: /reference/sql-passthrough-functions
+    dst: /reference/aql/sql-passthrough-functions
   - src: /as-code/reference/table-expression
-    dst: /reference/table-expression
+    dst: /reference/aql/table-expression
   - src: /as-code/reference/table-function
-    dst: /reference/table-function
+    dst: /reference/aql/table-function
   - src: /as-code/reference/text-functions
-    dst: /reference/text-functions
+    dst: /reference/aql/text-functions
   - src: /as-code/reference/time-intelligence-functions
-    dst: /reference/time-intelligence-functions
+    dst: /reference/aql/time-intelligence-functions
   - src: /as-code/reference/top
-    dst: /reference/top
+    dst: /reference/aql/top
   - src: /as-code/reference/type-date
-    dst: /reference/type-date
+    dst: /reference/aql/type-date
   - src: /as-code/reference/type-datetime
-    dst: /reference/type-datetime
+    dst: /reference/aql/type-datetime
   - src: /as-code/reference/type-dimension
-    dst: /reference/type-dimension
+    dst: /reference/aql/type-dimension
   - src: /as-code/reference/type-field
-    dst: /reference/type-field
+    dst: /reference/aql/type-field
   - src: /as-code/reference/type-index
-    dst: /reference/type-index
+    dst: /reference/aql/type-index
   - src: /as-code/reference/type-measure
-    dst: /reference/type-measure
+    dst: /reference/aql/type-measure
   - src: /as-code/reference/type-number
-    dst: /reference/type-number
+    dst: /reference/aql/type-number
   - src: /as-code/reference/type-scalar
-    dst: /reference/type-scalar
+    dst: /reference/aql/type-scalar
   - src: /as-code/reference/type-table
-    dst: /reference/type-table
+    dst: /reference/aql/type-table
   - src: /as-code/reference/type-text
-    dst: /reference/type-text
+    dst: /reference/aql/type-text
   - src: /as-code/reference/type-truefalse
-    dst: /reference/type-truefalse
+    dst: /reference/aql/type-truefalse
   - src: /as-code/reference/unique
-    dst: /reference/unique
+    dst: /reference/aql/unique
   - src: /as-code/reference/where-vs-filter
-    dst: /reference/where-vs-filter
+    dst: /reference/aql/where-vs-filter
   - src: /as-code/reference/where
-    dst: /reference/where
+    dst: /reference/aql/where
   - src: /as-code/reference/window_avg
-    dst: /reference/window_avg
+    dst: /reference/aql/window_avg
   - src: /as-code/reference/window_count
-    dst: /reference/window_count
+    dst: /reference/aql/window_count
   - src: /as-code/reference/window_max
-    dst: /reference/window_max
+    dst: /reference/aql/window_max
   - src: /as-code/reference/window_min
-    dst: /reference/window_min
+    dst: /reference/aql/window_min
   - src: /as-code/reference/window_stdev
-    dst: /reference/window_stdev
+    dst: /reference/aql/window_stdev
   - src: /as-code/reference/window_stdevp
-    dst: /reference/window_stdevp
+    dst: /reference/aql/window_stdevp
   - src: /as-code/reference/window_sum
-    dst: /reference/window_sum
+    dst: /reference/aql/window_sum
   - src: /as-code/reference/window_var
-    dst: /reference/window_var
+    dst: /reference/aql/window_var
   - src: /as-code/reference/window_varp
-    dst: /reference/window_varp
+    dst: /reference/aql/window_varp
   - src: /as-code/reference/window-function
-    dst: /reference/window-function
+    dst: /reference/aql/window-function
   - src: /as-code/reference/with_relationships
-    dst: /reference/with_relationships
+    dst: /reference/aql/with_relationships
   - src: /as-code/reference/trailing_period
-    dst: /reference/trailing_period
+    dst: /reference/aql/trailing_period
 
-  # 2026-05-14: getting-started consolidated into the AQL overview; the
-  # separate intro page duplicated the overview's framing without adding
-  # unique content. Quick-example and learning-path bullets moved into
-  # the overview.
+  # 2026-05-14: getting-started consolidated into the AQL overview; quick-example and learning-path bullets moved into the overview.
   - src: /as-code/aql/getting-started
     dst: /as-code/aql/
 
-
-  # 2026-05-14: aql-in-action.md split into 5 pattern-themed pages under in-action/.
+  # 2026-05-14: aql-in-action.md retired; router merged into Cookbook landing.
   - src: /as-code/aql/aql-in-action
-    dst: /as-code/aql/in-action
+    dst: /as-code/amql/metrics-by-example
 
-  # 2026-05-14: AQL concept pages superseded by the numbered Learn arc
-  # under /as-code/aql/learn/. Old verbose tutorial pages deleted.
+  # 2026-05-14: AQL concept pages superseded by the numbered Learn arc under /as-code/aql/learn/. Old verbose tutorial pages deleted.
   - src: /as-code/amql/aql-concepts
-    dst: /as-code/aql/learn
+    dst: /as-code/aql/
   - src: /as-code/amql/aql-concepts-row
     dst: /as-code/aql/learn/tables-and-rows
   - src: /as-code/amql/aql-concepts-grouping
@@ -2283,33 +2278,12 @@ redirects:
   - src: /as-code/amql/aql-concepts-context
     dst: /as-code/aql/learn/metric-context
 
-  # 2026-05-14: learn/index folded into AQL Overview as the learning roadmap
-  - src: /as-code/aql/learn
-    dst: /as-code/aql/
-
   # 2026-05-14: what-is-a-metric retired; terminology folded into defining-a-metric, narrative covered by overview + aql-vs-sql + what-aql-is-for
   - src: /docs/what-is-a-metric
     dst: /as-code/aql/learn/what-aql-is-for
 
-  # 2026-05-14: AQL in-action walkthrough subpages retired; content folded into Foundations + Cookbook, index repurposed as router
-  - src: /as-code/aql/in-action/reusable-metrics-and-filters
-    dst: /as-code/aql/learn/defining-a-metric
-  - src: /as-code/aql/in-action/cross-model-and-ratios
-    dst: /as-code/aql/learn/cross-model
-  - src: /as-code/aql/in-action/dimensionalize
-    dst: /as-code/amql/level-of-detail
-  - src: /as-code/aql/in-action/level-of-detail-and-nesting
-    dst: /as-code/aql/learn/level-of-detail
-  - src: /as-code/aql/in-action/windows-and-time
-    dst: /as-code/aql/learn/time-comparisons
-
-
   # 2026-05-14: Single vs Multi-Aggregation Metrics page folded into Cookbook landing
   - src: /as-code/amql/single-vs-multiple-aggregation-metrics
-    dst: /as-code/amql/metrics-by-example
-
-  # 2026-05-14: AQL by Example router merged into Cookbook landing
-  - src: /as-code/aql/in-action
     dst: /as-code/amql/metrics-by-example
 
   # 2026-05-14: order-of-executions renamed to order-of-operations, moved from /amql/ to /aql/
@@ -2325,154 +2299,6 @@ redirects:
     dst: /reference/aql/functions
   - src: /as-code/aql/aql-cheatsheet/operators
     dst: /reference/aql/operators
-
-  # 2026-05-14: AQL reference pages moved under /reference/aql/
-  - src: /reference/aggregator-functions
-    dst: /reference/aql/aggregator-functions
-  - src: /reference/ai-functions
-    dst: /reference/aql/ai-functions
-  - src: /reference/aql-condition
-    dst: /reference/aql/aql-condition
-  - src: /reference/bottom
-    dst: /reference/aql/bottom
-  - src: /reference/datetime-literal
-    dst: /reference/aql/datetime-literal
-  - src: /reference/dense_rank
-    dst: /reference/aql/dense_rank
-  - src: /reference/dimensionalize
-    dst: /reference/aql/dimensionalize
-  - src: /reference/eval
-    dst: /reference/aql/eval
-  - src: /reference/exact_period
-    dst: /reference/aql/exact_period
-  - src: /reference/explore-expression
-    dst: /reference/aql/explore-expression
-  - src: /reference/expression
-    dst: /reference/aql/expression
-  - src: /reference/filter
-    dst: /reference/aql/filter
-  - src: /reference/first_value
-    dst: /reference/aql/first_value
-  - src: /reference/function
-    dst: /reference/aql/function
-  - src: /reference/group
-    dst: /reference/aql/group
-  - src: /reference/keep
-    dst: /reference/aql/keep
-  - src: /reference/last_value
-    dst: /reference/aql/last_value
-  - src: /reference/logical-functions
-    dst: /reference/aql/logical-functions
-  - src: /reference/macros
-    dst: /reference/aql/macros
-  - src: /reference/math-functions
-    dst: /reference/aql/math-functions
-  - src: /reference/metric-expression
-    dst: /reference/aql/metric-expression
-  - src: /reference/metric-function
-    dst: /reference/aql/metric-function
-  - src: /reference/miscellaneous-functions
-    dst: /reference/aql/miscellaneous-functions
-  - src: /reference/next
-    dst: /reference/aql/next
-  - src: /reference/nth_value
-    dst: /reference/aql/nth_value
-  - src: /reference/ntile
-    dst: /reference/aql/ntile
-  - src: /reference/null-and-zero-functions
-    dst: /reference/aql/null-and-zero-functions
-  - src: /reference/of_all
-    dst: /reference/aql/of_all
-  - src: /reference/operator
-    dst: /reference/aql/operator
-  - src: /reference/percent_of_total
-    dst: /reference/aql/percent_of_total
-  - src: /reference/percent_rank
-    dst: /reference/aql/percent_rank
-  - src: /reference/period_to_date
-    dst: /reference/aql/period_to_date
-  - src: /reference/pipe
-    dst: /reference/aql/pipe
-  - src: /reference/previous
-    dst: /reference/aql/previous
-  - src: /reference/rank
-    dst: /reference/aql/rank
-  - src: /reference/relative_period
-    dst: /reference/aql/relative_period
-  - src: /reference/running_total
-    dst: /reference/aql/running_total
-  - src: /reference/running_total_all
-    dst: /reference/aql/running_total_all
-  - src: /reference/select
-    dst: /reference/aql/select
-  - src: /reference/sql-passthrough-functions
-    dst: /reference/aql/sql-passthrough-functions
-  - src: /reference/table-expression
-    dst: /reference/aql/table-expression
-  - src: /reference/table-function
-    dst: /reference/aql/table-function
-  - src: /reference/text-functions
-    dst: /reference/aql/text-functions
-  - src: /reference/time-intelligence-functions
-    dst: /reference/aql/time-intelligence-functions
-  - src: /reference/top
-    dst: /reference/aql/top
-  - src: /reference/trailing_period
-    dst: /reference/aql/trailing_period
-  - src: /reference/type-date
-    dst: /reference/aql/type-date
-  - src: /reference/type-datetime
-    dst: /reference/aql/type-datetime
-  - src: /reference/type-dimension
-    dst: /reference/aql/type-dimension
-  - src: /reference/type-field
-    dst: /reference/aql/type-field
-  - src: /reference/type-index
-    dst: /reference/aql/type-index
-  - src: /reference/type-measure
-    dst: /reference/aql/type-measure
-  - src: /reference/type-number
-    dst: /reference/aql/type-number
-  - src: /reference/type-scalar
-    dst: /reference/aql/type-scalar
-  - src: /reference/type-table
-    dst: /reference/aql/type-table
-  - src: /reference/type-text
-    dst: /reference/aql/type-text
-  - src: /reference/type-truefalse
-    dst: /reference/aql/type-truefalse
-  - src: /reference/unique
-    dst: /reference/aql/unique
-  - src: /reference/where-vs-filter
-    dst: /reference/aql/where-vs-filter
-  - src: /reference/where
-    dst: /reference/aql/where
-  - src: /reference/window-function
-    dst: /reference/aql/window-function
-  - src: /reference/window_avg
-    dst: /reference/aql/window_avg
-  - src: /reference/window_count
-    dst: /reference/aql/window_count
-  - src: /reference/window_max
-    dst: /reference/aql/window_max
-  - src: /reference/window_min
-    dst: /reference/aql/window_min
-  - src: /reference/window_stdev
-    dst: /reference/aql/window_stdev
-  - src: /reference/window_stdevp
-    dst: /reference/aql/window_stdevp
-  - src: /reference/window_sum
-    dst: /reference/aql/window_sum
-  - src: /reference/window_var
-    dst: /reference/aql/window_var
-  - src: /reference/window_varp
-    dst: /reference/aql/window_varp
-  - src: /reference/with_relationships
-    dst: /reference/aql/with_relationships
-
-  # 2026-05-14: pipe operator folded into operators reference
-  - src: /reference/aql/pipe
-    dst: /reference/aql/operator#pipe
 
   # 2026-05-14: AML Reference moved to /reference/aml/ namespace
   - src: /as-code/aml/constant
@@ -2503,8 +2329,6 @@ redirects:
     dst: /reference/aml/persistence
   - src: /as-code/aml/query-model
     dst: /reference/aml/query-model
-  - src: /as-code/aml/reusability-guide
-    dst: /reference/aml/reusability-guide
   - src: /as-code/aml/string-interpolation
     dst: /reference/aml/string-interpolation
   - src: /as-code/aml/table-model
@@ -2514,10 +2338,6 @@ redirects:
   - src: /as-code/aml/relationship
     dst: /reference/aml/relationship
 
-  # 2026-05-14: AQL Error Reference folded into AQL Reference namespace
-  - src: /reference/error-reference
-    dst: /reference/aql/error-reference
-
   # 2026-05-14: AML Data Format moved under AML Reference namespace
   - src: /as-code/data-format
     dst: /reference/aml/data-format
@@ -2525,10 +2345,6 @@ redirects:
     dst: /reference/aml/date-format
   - src: /as-code/number-format
     dst: /reference/aml/number-format
-
-  # 2026-05-15: reusability-guide is a guide, not reference
-  - src: /reference/aml/reusability-guide
-    dst: /as-code/aml/reusability-guide
 
   # 2026-05-15: dataset-relationships merged into relationships
   - src: /docs/datasets/dataset-relationships
