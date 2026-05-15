@@ -287,7 +287,15 @@ const sidebars = {
             },
           ],
         },
-        { type: "doc", id: "as-code/aml/overview", label: "AML Overview" },
+        {
+          type: "category",
+          label: "AML Overview",
+          link: { type: "doc", id: "as-code/aml/overview" },
+          items: [
+            { type: "doc", id: "as-code/amql/aml-vs-yaml", label: "Why AML vs YAML" },
+            { type: "doc", id: "as-code/amql/design-principles", label: "AML Design Principles" },
+          ],
+        },
         {
           type: "category",
           label: "Build Data Models",

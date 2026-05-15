@@ -60,8 +60,3 @@ To quickly get used to AML, we suggest checking out the following pages:
 - [AML Dashboard](/reference/aml/dashboard)
 
 More documents can be found in the sidebar.
-
-## Further reading
-
-- [Why AML vs YAML](/as-code/amql/aml-vs-yaml): the structural argument for a typed language instead of YAML for analytics modeling.
-- [AML Design Principles](/as-code/amql/design-principles): the principles AML and AQL are built around.
