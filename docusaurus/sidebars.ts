@@ -1325,6 +1325,7 @@ const sidebars = {
         "reference/aml/dataset-field",
         "reference/aml/relationship",
         "reference/aml/dashboard",
+        "reference/aml/theme",
         "reference/aml/types",
         {
           type: "category",

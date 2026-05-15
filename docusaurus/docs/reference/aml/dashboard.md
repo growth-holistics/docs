@@ -141,3 +141,7 @@ Dashboard myDashboard {
 **Output:**
 
 ![aml-dashboard](https://cdn.holistics.io/product/canvas-dashboard-aml-dashboard.png)
+
+## Theme syntax
+
+Dashboard themes are defined using `PageTheme`, `BlockTheme`, and `VizTheme` AML objects. See [AML Theme](/reference/aml/theme) for the full parameter reference.
