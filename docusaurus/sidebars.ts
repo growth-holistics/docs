@@ -283,9 +283,6 @@ const sidebars = {
           ],
         },
         { type: "doc", id: "as-code/aml/overview", label: "AML Overview" },
-        { type: "doc", id: "as-code/amql/aml-vs-yaml", label: "Why AML vs YAML" },
-        { type: "doc", id: "as-code/amql/design-principles", label: "AML Design Principles" },
-        { type: "doc", id: "reference/aml/examples", label: "AML Examples" },
         {
           type: "category",
           label: "Build Data Models",
@@ -317,9 +314,9 @@ const sidebars = {
               label: "Parameter Fields",
             },
             { type: "doc", id: "docs/data-types", label: "Data Types" },
+            { type: "doc", id: "docs/relationships", label: "Relationships" },
           ],
         },
-        "docs/relationships",
         {
           type: "category",
           label: "Build Datasets",
