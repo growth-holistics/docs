@@ -28,6 +28,8 @@ This is the Holistics documentation repository built with Docusaurus 3.x. It con
 
 **Em dashes (—) are an AI writing tell. Avoid them.** Use structured alternatives based on context:
 
+**Do not use double hyphens (`--`) as a substitute for em dashes either.** They're an obvious workaround and read as awkward in prose. Rewrite with one of the structured alternatives below.
+
 **1. Section headers and code comments** → Always use colon (`:`)
 ```markdown
 ## filter(): narrow down a table
@@ -37,20 +39,18 @@ This is the Holistics documentation repository built with Docusaurus 3.x. It con
 **2. Two independent clauses** → Use period (`.`)
 ```markdown
 ❌ Statement A — statement B.
+❌ Statement A -- statement B.
 ✅ Statement A. Statement B.
 ```
 
-**3. Inline asides in body text** → Use double hyphen (`--`)
+**3. Inline asides and parenthetical explanations** → Use parentheses `()`
 ```markdown
-✅ The metric adapts to context -- dimensions and filters give it shape
-```
-
-**4. Parenthetical explanations** → Use parentheses `()`
-```markdown
+❌ The metric adapts to context -- dimensions and filters give it shape
+✅ The metric adapts to context (dimensions and filters give it shape)
 ✅ AQL (designed in the 1970s for querying tables) is not a fit
 ```
 
-**5. Lists with terms** → Use colon (`:`)
+**4. Lists with terms** → Use colon (`:`)
 ```markdown
 - **Term**: definition here
 ```
@@ -58,8 +58,7 @@ This is the Holistics documentation repository built with Docusaurus 3.x. It con
 **Decision tree:**
 - Code comment, section header, or list? → `:`
 - Two complete sentences? → `.`
-- Long parenthetical? → `()`
-- Quick inline aside in body text? → `--`
+- Aside or parenthetical? → `()`
 
 **Why this matters:** Em dashes are overused by AI writing tools and create a distinctive pattern that readers associate with generated content. Using varied, contextually appropriate punctuation makes docs feel more human-authored.
 
