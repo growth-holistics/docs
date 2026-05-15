@@ -1,7 +1,7 @@
 ---
-title: "Build themes with Theme Builder Sandbox"
+title: "Theme Builder"
 description: "Build dashboard themes with Theme Builder Sandbox and apply them in Holistics"
-sidebar_label: Build Themes with Theme Builder Sandbox
+sidebar_label: "Theme Builder"
 slug: "/docs/admin/dashboard-themes/theme-builder"
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 ---
