@@ -160,9 +160,9 @@ const config: Config = {
           position: 'left',
         },
         {
-          to: '/docs/admin',
+          type: 'docSidebar',
+          sidebarId: 'admin',
           label: 'Admin',
-          activeBaseRegex: '^/docs/(authentication|access-control|admin|billing-and-subscriptions|customer-support|security-compliance|monitoring|jobs|performance)',
           position: 'left',
         },
         {
