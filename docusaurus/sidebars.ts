@@ -1327,10 +1327,10 @@ const sidebars = {
             "reference/aml/model",
             "reference/aml/table-model",
             "reference/aml/query-model",
+            "reference/aml/field",
             "reference/aml/persistence",
           ],
         },
-        "reference/aml/field",
         {
           type: "category",
           label: "Dataset",
