@@ -64,8 +64,8 @@ nav.menu {
 
 .menu__link {
   padding-inline: 0;
-  font-size: .8125rem;
-  line-height: 1.15rem;
+  font-size: .875rem;
+  line-height: 1.25rem;
   border-radius: 6px;
   position: relative;
 }
