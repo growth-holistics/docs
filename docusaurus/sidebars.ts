@@ -1100,8 +1100,12 @@ const sidebars = {
   ],
 
   admin: [
-    { type: "doc", id: "docs/admin/index", label: "Admin Overview" },
-
+    {
+      type: "category",
+      label: "Admin",
+      link: { type: "doc", id: "docs/admin/index" },
+      collapsible: false,
+      items: [
     // ===== Users & Roles =====
     {
       type: "category",
@@ -1283,6 +1287,8 @@ const sidebars = {
         { type: "doc", id: "docs/customer-support/training-calls", label: "Training Calls" },
         { type: "doc", id: "docs/customer-support/support-impersonation", label: "Support Access" },
         { type: "doc", id: "docs/customer-support/share-usage-data", label: "Sharing Usage Data" },
+      ],
+    },
       ],
     },
   ],
