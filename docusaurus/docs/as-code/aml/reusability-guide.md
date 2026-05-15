@@ -31,7 +31,7 @@ In order to reuse logic in AML, you should first identify **the logic to be reus
 * etc.
 
 ## Step 2: Extract the reused logic to const or Partial
-Top level objects in AML with explicit types (e.g. DataModel, Dataset, Dashboard, etc.) are already **AML constants** and ready to be reused, thus **no further extraction** is needed. An object's properties (Dashboard's blocks, Model's dimensions, etc.) are also ready to be **reused individually** (see [step 3](/reference/aml/reusability-guide#step-3-refer-to-the-reused-object-or-its-properties) for details).
+Top level objects in AML with explicit types (e.g. DataModel, Dataset, Dashboard, etc.) are already **AML constants** and ready to be reused, thus **no further extraction** is needed. An object's properties (Dashboard's blocks, Model's dimensions, etc.) are also ready to be **reused individually** (see [step 3](/as-code/aml/reusability-guide#step-3-refer-to-the-reused-object-or-its-properties) for details).
 
 There are 3 cases when extracting reused logic is necessary:
 * For reusing primitive values such as numbers, strings, etc.
@@ -81,7 +81,7 @@ PartialModel my_model {
 }
 ```
 
-To reuse `Partial` objects, you can use `extend` function. Please refer to [step 4](/reference/aml/reusability-guide#step-4-optional-extend-an-existing-object) for details.
+To reuse `Partial` objects, you can use `extend` function. Please refer to [step 4](/as-code/aml/reusability-guide#step-4-optional-extend-an-existing-object) for details.
 
 :::tip Use AML Module to group extracted objects
 Extracted objects can quickly clutter your project files, making it difficult to navigate your work. To improve organization, consider grouping extracted AML objects and functions into an [AML module](/reference/aml/module). An AML module is essentially a directory that serves as a container for these related items, helping you maintain a cleaner and more structured project.

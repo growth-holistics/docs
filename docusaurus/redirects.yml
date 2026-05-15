@@ -2525,3 +2525,7 @@ redirects:
     dst: /reference/aml/date-format
   - src: /as-code/number-format
     dst: /reference/aml/number-format
+
+  # 2026-05-15: reusability-guide is a guide, not reference
+  - src: /reference/aml/reusability-guide
+    dst: /as-code/aml/reusability-guide

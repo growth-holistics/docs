@@ -395,7 +395,7 @@ const sidebars = {
           label: "AML Reusability",
           link: { type: "doc", id: "as-code/aml/reusability-overview" },
           items: [
-            "reference/aml/reusability-guide",
+            "as-code/aml/reusability-guide",
             {
               type: "category",
               label: "Use Cases",

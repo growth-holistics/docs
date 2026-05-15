@@ -46,4 +46,4 @@ If you're new to AML:
 
 - [AML Overview](/as-code/aml/): conceptual introduction and design principles
 - [AQL Reference](/reference/aql/): the query language that runs on top of AML models
-- [Reusability Guide](/reference/aml/reusability-guide): patterns for composing and reusing AML code
+- [Reusability Guide](/as-code/aml/reusability-guide): patterns for composing and reusing AML code

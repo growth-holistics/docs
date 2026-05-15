@@ -78,4 +78,4 @@ Model {
 * [Build Reusable Dashboards for Multiple Clients](/docs/canvas-dashboard/build-resuable-dashboards-for-multiple-clients)
 
 ## Guide
-Please refer to the [AML Reusability Guide](/reference/aml/reusability-guide) for detailed steps on how to utilize AML's reusability features.
+Please refer to the [AML Reusability Guide](/as-code/aml/reusability-guide) for detailed steps on how to utilize AML's reusability features.
