@@ -17,16 +17,17 @@ AML is a declarative language for defining semantic models. The sidebar groups b
 - **[Model](/reference/aml/model)**: define table models and query models
   - **[Table Model](/reference/aml/table-model)**: models backed by database tables/views
   - **[Query Model](/reference/aml/query-model)**: models defined by SQL queries
+  - **[Persistence](/reference/aml/persistence)**: materialize model queries as tables
 - **[Fields](/reference/aml/field)**: dimensions and measures inside models
 - **[Dataset](/reference/aml/dataset)**: collections of models with relationships
   - **[Dataset Fields](/reference/aml/dataset-field)**: cross-model dimensions and metrics
   - **[PreAggregate](/reference/aml/pre-aggregate)**: map model fields to pre-aggregated tables for faster queries
   - **[Relationship](/reference/aml/relationship)**: how models join together
 - **[Dashboard](/reference/aml/dashboard)**: dashboard definitions as code
-- **[Dashboard Blocks](/reference/aml/dashboard-blocks)**: TextBlock, VizBlock, FilterBlock, DateDrillBlock
-- **[Dashboard Interactions](/reference/aml/dashboard-interactions)**: DateDrillInteraction, CustomMapping
-- **[CanvasLayout](/reference/aml/canvas-layout)**: block positioning and mobile layout
-- **[Persistence](/reference/aml/persistence)**: pre-aggregates and materialized views
+  - **[Dashboard Blocks](/reference/aml/dashboard-blocks)**: TextBlock, VizBlock, FilterBlock, DateDrillBlock
+  - **[Dashboard Interactions](/reference/aml/dashboard-interactions)**: DateDrillInteraction, CustomMapping
+  - **[CanvasLayout](/reference/aml/canvas-layout)**: block positioning and mobile layout
+  - **[Theme](/reference/aml/theme)**: PageTheme, BlockTheme, VizTheme
 
 ### Language features
 
