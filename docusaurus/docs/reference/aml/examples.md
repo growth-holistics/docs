@@ -24,10 +24,65 @@ This page provides condensed code examples for quick reference when writing AML.
         <td align="left"><a href="#dimension">Jump to example</a></td>
         <td align="left"><a href="/reference/aml/field">Full Reference</a></td>
     </tr>
-     <tr>
+    <tr>
         <td align="left"><b>AML Relationship</b></td>
         <td align="left"><a href="#relationship-file">Jump to example</a></td>
         <td align="left"><a href="/reference/aml/relationship">Full Reference</a></td>
+    </tr>
+    <tr>
+        <td align="left"><b>AML Dashboard</b></td>
+        <td align="left"><a href="#dashboard">Jump to example</a></td>
+        <td align="left"><a href="/reference/aml/dashboard">Full Reference</a></td>
+    </tr>
+    <tr>
+        <td align="left"><b>AML Dataset Fields</b></td>
+        <td align="left"><a href="#dataset-fields">Jump to example</a></td>
+        <td align="left"><a href="/reference/aml/dataset-field">Full Reference</a></td>
+    </tr>
+    <tr>
+        <td align="left"><b>AML Persistence</b></td>
+        <td align="left"><a href="#persistence">Jump to example</a></td>
+        <td align="left"><a href="/reference/aml/persistence">Full Reference</a></td>
+    </tr>
+    <tr>
+        <td align="left"><b>AML Constant</b></td>
+        <td align="left"><a href="#constant">Jump to example</a></td>
+        <td align="left"><a href="/reference/aml/constant">Full Reference</a></td>
+    </tr>
+    <tr>
+        <td align="left"><b>AML Function</b></td>
+        <td align="left"><a href="#function">Jump to example</a></td>
+        <td align="left"><a href="/reference/aml/func">Full Reference</a></td>
+    </tr>
+    <tr>
+        <td align="left"><b>AML Module</b></td>
+        <td align="left"><a href="#module">Jump to example</a></td>
+        <td align="left"><a href="/reference/aml/module">Full Reference</a></td>
+    </tr>
+    <tr>
+        <td align="left"><b>AML Extend</b></td>
+        <td align="left"><a href="#extend">Jump to example</a></td>
+        <td align="left"><a href="/reference/aml/extend">Full Reference</a></td>
+    </tr>
+    <tr>
+        <td align="left"><b>AML Partial</b></td>
+        <td align="left"><a href="#partial">Jump to example</a></td>
+        <td align="left"><a href="/reference/aml/partial">Full Reference</a></td>
+    </tr>
+    <tr>
+        <td align="left"><b>AML If-else</b></td>
+        <td align="left"><a href="#if-else">Jump to example</a></td>
+        <td align="left"><a href="/reference/aml/if-else">Full Reference</a></td>
+    </tr>
+    <tr>
+        <td align="left"><b>AML String Interpolation</b></td>
+        <td align="left"><a href="#string-interpolation">Jump to example</a></td>
+        <td align="left"><a href="/reference/aml/string-interpolation">Full Reference</a></td>
+    </tr>
+    <tr>
+        <td align="left"><b>AML Theme</b></td>
+        <td align="left"><a href="#theme">Jump to example</a></td>
+        <td align="left"><a href="/reference/aml/theme">Full Reference</a></td>
     </tr>
 </table>
 
@@ -240,3 +295,396 @@ relationship(ecommerce_cities.country_code > ecommerce_countries.code, true, 'on
 relationship(ecommerce_merchants.admin_id - ecommerce_users.id, true)
 ```
 
+## Dashboard
+
+Dashboard files use the `.page.aml` extension (e.g. `my_dashboard.page.aml`).
+
+```aml title="my_dashboard.page.aml"
+Dashboard myDashboard {
+  title: 'My Dashboard'
+  description: ''''''
+  theme: my_custom_theme // or inline: PageTheme { ... }
+
+  block t1: TextBlock {
+    content: @md # Hello World!;;
+  }
+
+  block v1: VizBlock {
+    label: 'GMV Over Time'
+    viz: CombinationChart {
+      dataset: demo_ecommerce
+    }
+  }
+
+  block f1: FilterBlock {
+    label: 'Order Created At'
+    type: 'field'
+    source: FieldFilterSource {
+      dataset: demo_ecommerce
+      field: r(order_master.order_created_at)
+    }
+    default {
+      operator: 'matches'
+      value: 'last 2 years'
+    }
+  }
+
+  settings {
+    timezone: 'America/Los_Angeles'
+    cache_duration: 360
+  }
+
+  view: CanvasLayout {
+    label: 'View 1'
+    width: 1080
+    height: 620
+    block t1 { position: pos(30, 30, 250, 60) }
+    block v1 { position: pos(300, 30, 760, 250) }
+    block f1 { position: pos(30, 100, 250, 80) }
+  }
+}
+```
+
+## Dataset Fields
+
+Dataset-level dimensions and metrics support cross-model calculations that span multiple models.
+
+### Dataset Dimension
+
+```aml
+Dataset e_commerce {
+  // ...
+
+  dimension full_name {
+    model: users
+    type: 'text'
+    label: 'Full Name'
+    definition: @aql concat(users.first_name, ' ', users.last_name);;
+  }
+}
+```
+
+### Dataset Metric
+
+```aml
+Dataset ecommerce {
+  // ...
+
+  // Simple aggregation
+  metric count_orders {
+    label: 'Count Orders'
+    type: 'number'
+    definition: @aql count(orders.id) ;;
+  }
+
+  // Cross-model aggregation
+  metric sum_order_value {
+    label: 'Sum Order Values'
+    type: 'number'
+    definition: @aql sum(order_items, order_items.quantity * products.price) ;;
+  }
+}
+```
+
+## Persistence
+
+Persistence is configured inside a Model using `FullPersistence` or `IncrementalPersistence`.
+
+### Full Persistence
+
+```aml
+Model orders {
+  // ...
+  persistence: FullPersistence {
+    schema: 'scratch'
+    view_name: 'pqm_orders' // optional
+  }
+}
+```
+
+### Incremental Persistence
+
+```aml
+Model orders {
+  // ...
+  persistence: IncrementalPersistence {
+    schema: 'scratch'
+    incremental_column: 'updated_at'
+    primary_key: 'id'
+  }
+}
+```
+
+### Schedules
+
+Schedules are defined in a `schedules.aml` file at the root of your AML project.
+
+```aml title="schedules.aml"
+const schedules = [
+  // Persist a Query Model every hour
+  Schedule { cron: '0 * * * *', models: [orders] }
+
+  // Persist a Pre-Aggregate nightly
+  PreAggregateSchedule {
+    cron: '15 20 * * *'
+    object: ecommerce_dataset
+    pre_aggregates: ['agg_transactions']
+  }
+]
+```
+
+## Constant
+
+```aml
+const signup_threshold = 0.6
+const greeting = 'Hello'
+
+// Explicit type
+Number tax_rate = 0.08
+
+// Used in a dataset metric via string interpolation
+Dataset my_dataset {
+  metric active_users {
+    definition: @aql count(*)
+      | where users.signup_rate > ${signup_threshold}
+    ;;
+  }
+}
+```
+
+## Function
+
+```aml
+// Simple function
+Func double(x: Number) {
+  x * 2
+}
+
+// Function that returns a VizBlock
+Func revenue_chart(dataset: String) {
+  VizBlock {
+    label: 'Revenue'
+    viz: BarChart {
+      dataset: dataset
+      series {
+        field { ref: r(orders.revenue), aggregation: 'sum' }
+      }
+    }
+  }
+}
+
+// Call the function
+revenue_chart('ecommerce')
+```
+
+## Module
+
+Modules are directories under `modules/` in your AML project root.
+
+```
+|-- datasets/
+|    |-- ecommerce.dataset.aml
+|-- modules/
+|    |-- cohort/
+|    |    |-- retention.aml
+|    |-- utils/
+|         |-- date_helpers.aml
+```
+
+Reference objects from a submodule using dot notation:
+
+```aml
+// datasets/ecommerce.dataset.aml
+Dataset ecommerce {
+  models: [
+    orders,
+    cohort.retention_table // model from the cohort submodule
+  ]
+}
+```
+
+Import specific objects into the current file's scope with `use`:
+
+```aml
+use cohort { retention_table }
+use utils { date_helpers: dates } // alias date_helpers to dates
+```
+
+## Extend
+
+Extend an existing object to create a new one, adding or overriding properties.
+
+```aml
+Model users {
+  dimension id { type: 'number' }
+  dimension email { type: 'text' }
+  dimension salary { type: 'number', hidden: false }
+}
+
+// Add a new dimension
+Model users_with_activation = users.extend({
+  dimension activated_at { type: 'datetime' }
+})
+
+// Override a property without re-declaring everything
+Model users_anonymized = users.extend({
+  dimension salary { hidden: true }
+})
+```
+
+## Partial
+
+A partial extracts reusable properties that can be applied to multiple objects via `.extend()`.
+
+```aml title="timestamp_fields.aml"
+PartialModel timestamp_fields {
+  dimension created_at {
+    type: 'datetime'
+    definition: @sql {{ #SOURCE.created_at }};;
+  }
+  dimension updated_at {
+    type: 'datetime'
+    definition: @sql {{ #SOURCE.updated_at }};;
+  }
+}
+```
+
+```aml title="users.model.aml"
+Model users_base {
+  type: 'table'
+  table_name: 'public.users'
+  data_source_name: 'demodb'
+  dimension id { type: 'number' }
+}
+
+Model users = users_base.extend(timestamp_fields)
+```
+
+Partials also work at the Dataset and Dashboard levels:
+
+```aml
+PartialDataset revenue_metrics {
+  metric gmv { definition: @aql sum(orders.gmv);; }
+  metric mrr { definition: @aql sum(subscriptions.mrr);; }
+}
+
+Dataset company = company_base.extend(revenue_metrics)
+Dataset store = store_base.extend(revenue_metrics)
+```
+
+## If-else
+
+```aml
+const score = 85
+
+const grade = if (score >= 90) {
+  'A'
+} else if (score >= 75) {
+  'B'
+} else {
+  'C'
+}
+
+// grade is 'B'
+```
+
+Commonly used inside functions to switch logic based on a parameter:
+
+```aml
+Func kpi_block(metric: 'revenue' | 'orders') {
+  const measure_ref = if (metric == 'revenue') {
+    r(orders.revenue)
+  } else {
+    r(orders.id)
+  }
+
+  VizBlock {
+    label: "KPI -- ${metric}"
+    viz: SingleValue {
+      dataset: 'ecommerce'
+      series {
+        field {
+          ref: measure_ref
+          aggregation: if (metric == 'revenue') { 'sum' } else { 'count' }
+        }
+      }
+    }
+  }
+}
+```
+
+## String Interpolation
+
+Embed variable values directly into strings using `${}`.
+
+```aml
+const env = 'production'
+const schema = 'analytics'
+
+// In a string
+const table_path = '${schema}.orders' // 'analytics.orders'
+
+// In a heredoc (SQL definition)
+@sql select * from ${schema}.orders ;;
+
+// In a function label
+Func chart(title: String) {
+  VizBlock {
+    label: 'Chart -- ${title}'
+  }
+}
+
+// Combined with if-else
+Func greet(name: 'John' | 'Alice') {
+  "Hello, ${if (name == 'John') { 'sir' } else { 'madam' }}!"
+}
+```
+
+## Theme
+
+Themes control the visual styling of dashboards. Define a `PageTheme` in a shared file to reuse it across multiple dashboards.
+
+```aml title="themes.aml"
+PageTheme brand_theme {
+  background {
+    bg_color: '#f5f5f5'
+  }
+  canvas {
+    background { bg_color: '#ffffff' }
+    shadow: 'md'
+  }
+  block {
+    border { border_radius: 8, border_color: '#e0e0e0', border_style: 'solid', border_width: 1 }
+    background { bg_color: '#ffffff' }
+    label { font_family: 'Inter', font_weight: 'semibold' }
+  }
+  viz {
+    table {
+      general { bg_color: '#ffffff', font_family: 'Inter' }
+      header { bg_color: '#f0f0f0', font_weight: 'bold' }
+    }
+  }
+}
+```
+
+Apply a theme to a dashboard via the `theme` parameter:
+
+```aml title="my_dashboard.page.aml"
+Dashboard my_dashboard {
+  theme: brand_theme
+
+  // ...
+}
+```
+
+Override the theme for a specific block using `BlockTheme`:
+
+```aml
+block hero: TextBlock {
+  theme: BlockTheme {
+    background { bg_color: '#1a1a2e' }
+    label { font_color: '#ffffff' }
+  }
+  content: @md # Welcome ;;
+}
+```
