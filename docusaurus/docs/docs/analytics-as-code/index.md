@@ -81,4 +81,4 @@ See [Why Holistics AI is reliable](/docs/ai/architecture) for the mechanism in d
 
 ### Integrations
 - [dbt Integration](/docs/dbt-integration/): work alongside dbt for transformation
-- [Local Development](/docs/development/local-development-workflow): work in your editor with the Holistics CLI
+- [Local Agentic Dev](/docs/development/local-agentic-development): work in your editor (or with a coding agent) using the Holistics CLI

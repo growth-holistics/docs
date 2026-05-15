@@ -1,7 +1,7 @@
 ---
-title: "Local development with external IDEs"
-sidebar_label: "Local Development"
-description: "Develop Holistics analytics code locally using VS Code, Cursor, or any IDE of your choice, with continuous bidirectional/2-way sync between local and cloud via the Holistics CLI."
+title: "Local development with AI agents"
+sidebar_label: "Local Agentic Dev"
+description: "Build Holistics projects locally with coding agents like Claude Code, Cursor, or GitHub Copilot — connected to your workspace via MCP and kept in continuous sync with the cloud via the Holistics CLI."
 ---
 
 import Tabs from '@theme/Tabs';
@@ -9,9 +9,19 @@ import TabItem from '@theme/TabItem';
 
 ## Introduction
 
-This guide walks you through a typical local development workflow using your preferred IDE, with continuous 2-way sync between your local files and Holistics.
+Local agentic BI development brings your coding agent (Claude Code, Cursor, GitHub Copilot, Codex) into your Holistics workflow. The agent edits AML on disk. The [MCP server](/docs/ai/mcp-server) gives it live access to your workspace (datasets, models, AQL execution). The [Holistics CLI](/docs/cli) keeps local files in continuous sync with a Holistics dev branch, so your in-app preview updates as the agent works.
 
 <VideoPlayer src="https://media.holistics.io/dbf450db--Captions---thumbnail--Local-dev-experience.mp4" width="100%" />
+
+Three pieces wire this together:
+
+- **Holistics CLI**: continuous bidirectional sync between local files and a Holistics dev branch
+- **MCP server**: live workspace access for the agent (explore models, run AQL, inspect schemas)
+- **Holistics skills**: reusable AML/AQL workflows the agent can invoke
+
+:::tip Prefer a plain IDE, no agent?
+The CLI sync workflow stands on its own. Follow steps 1–3 below to get continuous sync between VS Code (or any editor) and Holistics, and skip the MCP + skills setup in steps 4–5.
+:::
 
 ## Prerequisites
 
@@ -19,15 +29,16 @@ Before you begin, make sure you have:
 
 - A Holistics project [connected to an external Git repository](/docs/git-version-control/external-git) (GitHub, GitLab, Bitbucket, etc.)
 - [Holistics CLI](/docs/cli) installed and authenticated
+- A coding agent (Claude Code, Cursor, GitHub Copilot, Codex). Optional if you only want IDE + sync.
 
-## Development workflow
-
-Here's the typical workflow for developing Holistics locally:
+## How it fits together
 
 ```mermaid
 sequenceDiagram
     actor Dev as Developer
+    participant Agent as Coding Agent
     participant IDE as Local IDE
+    participant MCP as Holistics MCP
     participant H as Holistics
     participant Repo as Remote Git Repository
 
@@ -35,10 +46,14 @@ sequenceDiagram
     IDE->>IDE: holistics sync-code .
 
     rect rgb(240, 248, 255)
-    Note over IDE,H: Active development (continuous bidirectional sync)
-        IDE->>H: Save AML file → sync to dev branch
-        Dev->>H: Preview / edit in Holistics UI
-        H->>IDE: Sync changes back to local file
+    Note over Dev,H: Active development (agent-assisted, continuous sync)
+        Dev->>Agent: Describe change
+        Agent->>MCP: Explore models / run AQL
+        MCP->>H: Live workspace access
+        Agent->>IDE: Edit AML files
+        IDE->>H: Save → sync to dev branch
+        Dev->>H: Preview in Holistics UI
+        H->>IDE: UI edits sync back to local
     end
 
     rect rgb(255, 245, 238)
@@ -48,6 +63,8 @@ sequenceDiagram
         Repo-->>H: Auto-publish or manual deploy
     end
 ```
+
+## Setup
 
 ### 1. Enable Git Workflow and connect repository
 
@@ -147,7 +164,47 @@ Leave this running in a terminal tab while you work. Local file saves push to th
 
 To stop the sync, press `Ctrl+C`.
 
-### 4. Ship to production
+### 4. Connect the MCP server to your agent
+
+The [Holistics MCP Server](/docs/ai/mcp-server) gives your coding agent live, read-only access to your Holistics workspace. With it connected, the agent can:
+
+- Explore datasets, models, and dimensions before suggesting changes
+- Execute AQL queries to validate logic against real data
+- Execute visualizations
+- Inspect data sources and table schemas
+- Search Holistics docs
+
+Without MCP, the agent is guessing at your AML from filenames and conventions. With it, the agent can read your actual models and run AQL before suggesting changes. See the [MCP Server guide](/docs/ai/mcp-server) for setup in Claude Code, Cursor, Codex, and other clients.
+
+### 5. Install Holistics skills
+
+The [holistics/skills](https://github.com/holistics/skills) repo packages reusable AML/AQL/analytics workflows as plugins your agent can invoke. The most relevant one for local development:
+
+- `holistics-development`: building AMQL projects (models, datasets, dashboards) with coding agents
+
+Install in Claude Code via the plugin marketplace:
+
+```
+/plugin marketplace add holistics/skills
+```
+
+Then install via `/plugin` > `Marketplaces` > `holistics-skills` > `Browse plugins` > `holistics-development`.
+
+For other AI agents, import the skill files directly from the repo.
+
+## Daily workflow
+
+With the pieces above wired up, the loop looks like:
+
+1. Open your project in your agent and describe the change you want: a new model, a new metric, a dashboard tweak.
+2. The agent explores your workspace through MCP, edits AML files locally, and follows the patterns from the installed skills.
+3. `sync-code` pushes each save to your Holistics dev branch within seconds.
+4. Preview in the Holistics UI. Any tweaks you make there sync back to your local files.
+5. Iterate with the agent until the change is ready.
+
+## Ship to production
+
+### Commit and push
 
 When your change is ready for review, commit and push your branch:
 
@@ -163,11 +220,11 @@ Then open a pull request through:
 - Your Git host's web UI (GitHub, GitLab, etc.)
 - The [Holistics web UI](/docs/continuous-integration/github-pr-workflow)
 
-### 5. Code review and merge
+### Code review and merge
 
 Have your team review the changes. Once approved, merge to your master branch.
 
-### 6. Publish
+### Publish
 
 Publish either:
 
@@ -224,35 +281,9 @@ Expected response:
 
 Pair this with the [Validation API](/docs/continuous-integration/validation-api) on PRs and an auto-publish action on merge for end-to-end CI/CD. See [Auto-publish on merge](/docs/continuous-integration/auto-publish) for a full GitHub Action example.
 
-### AI Skills
-
-The [holistics/skills](https://github.com/holistics/skills) repo packages reusable AML/AQL/analytics workflows as plugins. Relevant for local AMQL development:
-
-- `holistics-development`: building AMQL projects (models, datasets, dashboards) with coding agents
-
-Install in Claude Code via the plugin marketplace:
-
-```
-/plugin marketplace add holistics/skills
-```
-
-Then install the plugins you need via `/plugin` > `Marketplaces` > `holistics-skills` > `Browse plugins` > `holistics-development`.
-
-For other AI agents, import the skill files directly from the repo.
-
-### MCP Server
-
-The [Holistics MCP Server](/docs/ai/mcp-server) gives AI coding agents (Claude Code, Cursor, Codex, etc.) live access to your Holistics workspace. It exposes tools to:
-
-- Explore datasets, models, and dimensions
-- Execute AQL queries
-- Execute visualizations
-- Inspect data sources and table schemas
-- Search Holistics docs
-
 ### VS Code extension
 
-We offer a [VS Code extension](https://marketplace.visualstudio.com/items?itemName=holistics.holistics-aml-vscode-ext) that supports syntax highlighting, autocomplete, hover information, and go-to-definition.
+We offer a [VS Code extension](https://marketplace.visualstudio.com/items?itemName=holistics.holistics-aml-vscode-ext) that supports syntax highlighting, autocomplete, hover information, and go-to-definition. It's useful for human-authored edits, and agents running inside VS Code or Cursor can pick up the same hover info and definitions as extra context.
 
 ![Holistics VS Code extension](https://media.holistics.io/e9134fc2-holistics-vscode-extension.png)
 
@@ -287,8 +318,8 @@ code --install-extension holistics.holistics-aml-vscode-ext
 
 ## What's next
 
+- [Use AI agents with MCP Server](/docs/ai/mcp-server)
 - [Connect to an external Git repository](/docs/git-version-control/external-git)
 - [Set up PR workflows with GitHub](/docs/continuous-integration/github-pr-workflow)
 - [Configure CI/CD with the Validation API](/docs/continuous-integration/validation-api)
 - [Auto-publish on merge](/docs/continuous-integration/auto-publish)
-- [Use AI agents with MCP Server](/docs/ai/mcp-server)

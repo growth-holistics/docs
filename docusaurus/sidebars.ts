@@ -784,7 +784,7 @@ const sidebars = {
             "docs/continuous-integration/automatic-dbt-integration",
           ],
         },
-        { type: "doc", id: "docs/development/local-development-workflow" },
+        { type: "doc", id: "docs/development/local-agentic-development" },
       ],
     },
 

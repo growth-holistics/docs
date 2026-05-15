@@ -14,4 +14,4 @@ tags: [new-feature]
 
 Local agents bring richer development tooling: git actions, diffs, auto-complete, and inline code suggestions. Pair that with Holistics' semantic layer via MCP and you get a modeling workflow that stays connected to governed data while feeling like the code editor you're used to.
 
-Learn more: [Local development with external IDEs](/docs/development/local-development-workflow)
+Learn more: [Local development with AI agents](/docs/development/local-agentic-development)

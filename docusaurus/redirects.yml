@@ -1842,3 +1842,7 @@ redirects:
     dst: /docs/admin/dashboard-themes/custom-css
   - src: /docs/canvas-dashboard/guides/use-external-theme-builder
     dst: /docs/admin/dashboard-themes/theme-builder
+
+  # 2026-05-15: local development page reframed as local agentic development
+  - src: /docs/development/local-development-workflow
+    dst: /docs/development/local-agentic-development

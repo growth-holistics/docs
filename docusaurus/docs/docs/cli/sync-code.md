@@ -6,7 +6,7 @@ description: 'Sync local AML code with the Holistics cloud dev branch in continu
 
 The `holistics sync-code` command keeps your local AML project in continuous bidirectional sync with the Holistics cloud dev branch. Save a file in your IDE and the cloud preview updates within seconds; edits made in the Holistics UI flow back to your local files automatically.
 
-See the [Local development workflow](/docs/development/local-development-workflow) guide for the full development loop, including the surrounding git workflow for shipping changes to production.
+See the [Local agentic development](/docs/development/local-agentic-development) guide for the full development loop, including the surrounding git workflow for shipping changes to production.
 
 ## Usage
 
