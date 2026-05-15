@@ -345,13 +345,6 @@ const sidebars = {
               link: { type: "doc", id: "as-code/aml/reusability-overview" },
               items: [
                 "reference/aml/reusability-guide",
-                "reference/aml/constant",
-                "reference/aml/func",
-                "reference/aml/extend",
-                "reference/aml/partial",
-                "reference/aml/string-interpolation",
-                "reference/aml/if-else",
-                "reference/aml/module",
                 {
                   type: "category",
                   label: "Use Cases",
