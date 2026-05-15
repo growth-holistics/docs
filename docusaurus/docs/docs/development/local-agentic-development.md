@@ -283,15 +283,7 @@ Pair this with the [Validation API](/docs/continuous-integration/validation-api)
 
 ### VS Code extension
 
-We offer a [VS Code extension](https://marketplace.visualstudio.com/items?itemName=holistics.holistics-aml-vscode-ext) that supports syntax highlighting, autocomplete, hover information, and go-to-definition. It's useful for human-authored edits, and agents running inside VS Code or Cursor can pick up the same hover info and definitions as extra context.
-
-![Holistics VS Code extension](https://media.holistics.io/e9134fc2-holistics-vscode-extension.png)
-
-To install, search for "Holistics" in the VS Code Extensions marketplace, or run:
-
-```bash
-code --install-extension holistics.holistics-aml-vscode-ext
-```
+The [Holistics VS Code extension](/docs/development/vscode-extension) adds IntelliSense, hover docs, go-to-definition, and real-time diagnostics for AML. Useful for human-authored edits, and agents running inside VS Code or Cursor pick up the same hover info and definitions as extra context.
 
 ### Lineage
 
