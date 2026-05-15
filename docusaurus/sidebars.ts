@@ -1323,6 +1323,7 @@ const sidebars = {
         "reference/aml/field",
         "reference/aml/dataset",
         "reference/aml/dataset-field",
+        "reference/aml/pre-aggregate",
         "reference/aml/relationship",
         "reference/aml/dashboard",
         {

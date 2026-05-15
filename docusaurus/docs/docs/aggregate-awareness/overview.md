@@ -90,3 +90,5 @@ Aggregate Awareness is most valuable when:
 ## Next steps
 
 Ready to set it up? Follow the [Quick Start Guide](/docs/aggregate-awareness/quick-start) to configure your first pre-aggregate.
+
+For the full AML syntax, see the [PreAggregate reference](/reference/aml/pre-aggregate).
