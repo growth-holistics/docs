@@ -166,15 +166,15 @@ const config: Config = {
           position: 'left',
         },
         {
-          to: '/api/',
+          type: 'docSidebar',
+          sidebarId: 'api',
           label: 'API',
-          activeBasePath: 'api',
           position: 'left',
         },
         {
-          to: '/embedded/',
+          type: 'docSidebar',
+          sidebarId: 'embedded',
           label: 'Embedding',
-          activeBasePath: 'embedded',
           position: 'left'
         },
         {
@@ -184,8 +184,8 @@ const config: Config = {
           position: 'left',
         },
         {
-          to: '/docs/visualizations/',
-          activeBaseRegex: 'docs/(charts|visualizations)',
+          type: 'docSidebar',
+          sidebarId: 'visualizations',
           label: 'Visualizations',
           position: 'left',
         },
