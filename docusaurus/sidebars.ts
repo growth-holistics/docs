@@ -526,7 +526,7 @@ const sidebars = {
     {
       type: "category",
       collapsible: false,
-      label: "AQL & Metrics",
+      label: "Query with AQL",
       items: [
         {
           type: "doc",
