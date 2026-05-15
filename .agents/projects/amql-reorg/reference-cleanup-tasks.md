@@ -60,11 +60,9 @@ After moving AML reference files to `/reference/aml`, a review identified that m
   - ~~**Action**: Renamed to "See also", kept helpful links~~
   - **COMPLETED**: See Task #4 above
 
-- [ ] **Task #5: Tighten func.md conceptual sections**
-  - **Issue**: 231 lines with extensive scope/parameter explanations. Mostly good but could be more concise
-  - **Action**: Condense conceptual sections while keeping parameter tables
-  - **Files**: `reference/aml/func.md` (231 lines)
-  - **Note**: This file is actually pretty good, just verbose in places
+- [x] **Task #5: Tighten func.md conceptual sections**
+  - **Status**: Deleted - no changes needed
+  - **Reason**: After review, the detailed parameter and scope explanations are appropriate for a function reference. The file is fine as-is.
 
 - [ ] **Task #6: Standardize "Knowledge Checkpoint" boxes in reference files**
   - ~~**Revised approach**: Keep these boxes, standardize wording~~
