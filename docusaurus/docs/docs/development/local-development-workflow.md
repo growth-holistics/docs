@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 This guide walks you through a typical local development workflow using your preferred IDE, with continuous 2-way sync between your local files and Holistics.
 
-<VideoPlayer src="https://media.holistics.io/bdbd3a0f--Captions--Local-dev-experience.mp4" width="100%" />
+<VideoPlayer src="https://media.holistics.io/dbf450db--Captions---thumbnail--Local-dev-experience.mp4" width="100%" />
 
 ## Prerequisites
 
