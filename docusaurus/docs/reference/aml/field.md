@@ -14,14 +14,15 @@ Dimension represents a column in a table or a calculation. You can combine dimen
 
 ### Parameter definition
 
-Parameter name      | Description
---------------      | ------------
-label               | Specifies how the dimension will appear in the Ready-to-explore Dataset
-type                | Specifies the data type you want to apply to the dimension. Possible values: `'text'`, `'number'`, `'date'`, `'datetime'`, `'truefalse'`
-description         | Describes the semantic of the dimension
-hidden              | Hides dimension from the Exploration interface of Dataset and Report. This is **not a Security Feature** ([Reason](/reference/aml/field#should-i-use-the-hidden-property-in-dimensionmeasure-for-data-restriction-purposes))
-definition          | Determines how the dimension will be calculated using SQL-based syntax or [AQL](/as-code/aql/) syntax.
-primary_key         | Marks this dimension as the primary key of the model. This enables query optimization and supports [Single Model Conditions](/reference/aql/where#single-model-condition) in AQL. Only one dimension per model should have `primary_key: true`.
+Parameter name      | Required | Description
+--------------      | -------- | ------------
+label               | Yes      | Specifies how the dimension will appear in the Ready-to-explore Dataset.
+type                | Yes      | Data type of the dimension. Possible values: `'text'`, `'number'`, `'date'`, `'datetime'`, `'truefalse'`, `'json'`, `'unknown'`.
+definition          | No       | How the dimension is calculated, using `@sql` or [`@aql`](/as-code/aql/) syntax. If omitted, Holistics assumes a column with the same name exists in the underlying table.
+description         | No       | Describes the semantic of the dimension.
+hidden              | No       | Default `false`. Hides the dimension from the Exploration interface of Dataset and Report. This is **not a Security Feature** ([Reason](/reference/aml/field#should-i-use-the-hidden-property-in-dimensionmeasure-for-data-restriction-purposes)).
+format              | No       | Display format for the dimension's value. See [Number Format](/reference/aml/number-format) and [Date Format](/reference/aml/date-format).
+primary_key         | No       | Default `false`. Marks this dimension as the primary key of the model. This enables query optimization and supports [Single Model Conditions](/reference/aql/where#single-model-condition) in AQL. Only one dimension per model should have `primary_key: true`.
 
 ### Definition of dimension
 
@@ -87,13 +88,15 @@ Measure represents an aggregation operation in a model.
 
 ### Parameter definition
 
-Parameter name      | Description
---------------      | ------------
-label               | Specifies how the measure will appear in the Ready-to-explore Dataset
-type                | Specifies the data type of the measure. Possible values: `'text'`, `'number'`, `'date'`, `'datetime'`, `'truefalse'`
-description         | Describes the semantic of the measure
-hidden              | Hides measure from the Exploration interface of Dataset and Report. This is **not a Security Feature** ([Reason](/reference/aml/field#should-i-use-the-hidden-property-in-dimensionmeasure-for-data-restriction-purposes))
-definition          | Determines how the measure will be calculated using [AQL](/as-code/aql/) expressions. Learn more below.
+Parameter name      | Required | Description
+--------------      | -------- | ------------
+label               | Yes      | Specifies how the measure will appear in the Ready-to-explore Dataset.
+type                | Yes      | Data type of the measure's result. Possible values: `'text'`, `'number'`, `'date'`, `'datetime'`, `'truefalse'`, `'json'`, `'unknown'`. Typically `'number'`.
+definition          | Yes      | How the measure is calculated. Use `@aql` (recommended) or `@sql`. Learn more below.
+description         | No       | Describes the semantic of the measure.
+hidden              | No       | Default `false`. Hides the measure from the Exploration interface of Dataset and Report. This is **not a Security Feature** ([Reason](/reference/aml/field#should-i-use-the-hidden-property-in-dimensionmeasure-for-data-restriction-purposes)).
+aggregation_type    | No       | Default `'custom'`. Aggregation kind: `'avg'`, `'sum'`, `'count'`, `'count distinct'`, `'min'`, `'max'`, `'median'`, `'stdev'`, `'stdevp'`, `'var'`, `'varp'`, `'running sum'`, `'running avg'`, `'running count'`, `'running min'`, `'running max'`, or `'custom'` (when the `definition` itself is already an aggregation).
+format              | No       | Display format for the measure's value. See [Number Format](/reference/aml/number-format) and [Date Format](/reference/aml/date-format).
 
 ### AQL definition of measure
 
