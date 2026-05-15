@@ -6,7 +6,7 @@ description: "Quickly drill down into a data point to see what makes up its valu
 
 ## Introduction
 
-Drill down and break down give your team instant analytical depth without leaving the dashboard. These interactions transform static charts into exploratory tools -- click any data point to understand what's driving the numbers.
+Drill down and break down give your team instant analytical depth without leaving the dashboard. These interactions transform static charts into exploratory tools. Click any data point to understand what's driving the numbers.
 
 Both features work immediately on your existing dashboards with **zero configuration required**.
 
@@ -16,7 +16,7 @@ Both features work immediately on your existing dashboards with **zero configura
 
 ### Break down
 
-Break down lets you split a metric by any dimension you choose -- product, region, customer segment, and more. Right-click on a chart or use **Analyze** in the toolbar to add or change breakdowns and see different perspectives of the same number.
+Break down lets you split a metric by any dimension you choose: product, region, customer segment, and more. Right-click on a chart or use **Analyze** in the toolbar to add or change breakdowns and see different perspectives of the same number.
 
 ![A user right-clicks a chart to open the 'Break down by' menu](https://media.holistics.io/a757a2e8-breakdown.png)
 
@@ -148,7 +148,7 @@ block v23: VizBlock {
 
 ## Disable the feature
 
-Sometimes you need to turn off drill down and break down -- for example, when a dataset contains sensitive dimensions you don't want users exploring, or when breakdowns don't make sense for certain visualizations.
+Sometimes you need to turn off drill down and break down. For example, when a dataset contains sensitive dimensions you don't want users exploring, or when breakdowns don't make sense for certain visualizations.
 
 You can disable the feature for an entire dataset or a specific visualization:
     
@@ -176,7 +176,7 @@ Note that the most restrictive configuration applies. In other words, for "Drill
 
 ## Bonus: Help AI understand your data
 
-The breakdown groups you configure aren't just for end users -- they also help Holistics AI provide smarter suggestions. When you define meaningful dimension groups, the AI uses this context to better understand your data model and deliver more relevant recommendations.
+The breakdown groups you configure aren't just for end users. They also help Holistics AI provide smarter suggestions. When you define meaningful dimension groups, the AI uses this context to better understand your data model and deliver more relevant recommendations.
 
 Learn more about [Context for AI](/docs/ai/context/overview).
 
@@ -189,6 +189,6 @@ Learn more about [Context for AI](/docs/ai/context/overview).
 
 ## Who has access
 
-Users with permission to explore the associated dataset can access these interactions -- typically those with the [Explorer, Analyst, or Admin roles](/docs/admin/user-roles#roles-in-holistics). To customize or disable these features, you need the Analyst or Admin role.
+Users with permission to explore the associated dataset can access these interactions (typically those with the [Explorer, Analyst, or Admin roles](/docs/admin/user-roles#roles-in-holistics)). To customize or disable these features, you need the Analyst or Admin role.
 
 These features are not supported in [Shareable Links](/docs/delivery/shareable-links).
