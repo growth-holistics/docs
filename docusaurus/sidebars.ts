@@ -785,6 +785,7 @@ const sidebars = {
           ],
         },
         { type: "doc", id: "docs/development/local-agentic-development" },
+        { type: "doc", id: "docs/development/vscode-extension" },
       ],
     },
 
