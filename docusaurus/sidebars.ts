@@ -524,13 +524,15 @@ const sidebars = {
         {
           type: "category",
           collapsible: true,
-          label: "Extensibility & Integrations",
+          label: "Connect External Tools",
           items: [
-            "docs/ai/mcp-server",
-            "docs/ai/guides/running-a-self-hosted-slack-bot",
-            "docs/ai/run-ai-functions",
+            "docs/ai/connect-external-tools/connect-ai-tools",
+            "docs/ai/connect-external-tools/openai-api",
+            "docs/ai/connect-external-tools/slack",
+            "docs/ai/connect-external-tools/mcp-server",
           ],
         },
+        "docs/ai/run-ai-functions",
       ],
     },
 

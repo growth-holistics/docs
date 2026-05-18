@@ -1846,3 +1846,25 @@ redirects:
   # 2026-05-15: local development page reframed as local agentic development
   - src: /docs/development/local-development-workflow
     dst: /docs/development/local-agentic-development
+
+  # 2026-05-15: Extensibility & Integrations → Connect with External Tools
+  - src: /docs/ai/mcp-server
+    dst: /docs/ai/connect-external-tools/mcp-server
+  - src: /docs/ai/guides/running-a-self-hosted-slack-bot
+    dst: /docs/ai/connect-external-tools/slack
+
+  # 2026-05-18: Connect with External Tools restructure — per-tool pages merged into connect-ai-tools
+  - src: /docs/ai/connect-external-tools/claude-ai
+    dst: /docs/ai/connect-external-tools/connect-ai-tools
+  - src: /docs/ai/connect-external-tools/claude-code
+    dst: /docs/ai/connect-external-tools/connect-ai-tools
+  - src: /docs/ai/connect-external-tools/claude-desktop
+    dst: /docs/ai/connect-external-tools/connect-ai-tools
+  - src: /docs/ai/connect-external-tools/cursor
+    dst: /docs/ai/connect-external-tools/connect-ai-tools
+  - src: /docs/ai/connect-external-tools/chatgpt
+    dst: /docs/ai/connect-external-tools/connect-ai-tools
+  - src: /docs/ai/connect-external-tools/troubleshooting
+    dst: /docs/ai/connect-external-tools/mcp-server
+  - src: /docs/ai/connect-external-tools/openai-api
+    dst: /docs/ai/connect-external-tools/build-custom-ai-application

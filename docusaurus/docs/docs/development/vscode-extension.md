@@ -73,7 +73,7 @@ Set this to `false` if you're working with pure AML outside a Holistics project 
 The extension is most useful as part of a full local development setup:
 
 - [Holistics CLI](/docs/cli) and [`sync-code`](/docs/cli/sync-code) — keep your local files in continuous sync with a Holistics dev branch so changes preview live
-- [MCP server](/docs/ai/mcp-server) — give coding agents (Claude Code, Cursor, Copilot) live access to your workspace
+- [MCP server](/docs/ai/connect-external-tools/mcp-server) — give coding agents (Claude Code, Cursor, Copilot) live access to your workspace
 - [Local agentic development](/docs/development/local-agentic-development) — the end-to-end workflow with agents, MCP, and sync
 
 ## Troubleshooting
