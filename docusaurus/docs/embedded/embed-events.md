@@ -56,6 +56,7 @@ Your app sends these commands to control the embedded dashboard:
 | `page:change` | Switch the iframe to a different dashboard or object without reloading |
 | `dashboard:filters:apply` | Push filter values into the embedded dashboard without reloading |
 | `dashboard:run` | Refresh the current dashboard (e.g., after applying new filter values) |
+| `embed:token:refresh` | Pass a new JWT token to extend the embed session without reloading |
 
 ### Iframe to host
 
@@ -216,9 +217,15 @@ window.addEventListener("message", async (event) => {
     const { error } = event.data.payload;
 
     if (error.code === "token_expired") {
-      // Generate a new token and reload the iframe
+      // Generate a new token and push it into the iframe without reloading
       const newToken = await generateEmbedToken();
-      iframe.src = `https://your-holistics-domain.com/embed/EMBED_KEY?_token=${newToken}`;
+      iframe.contentWindow.postMessage(
+        {
+          eventName: "embed:token:refresh",
+          payload: { token: newToken },
+        },
+        "https://your-holistics-domain.com"
+      );
     } else {
       // Show error to the user or notify your team
       showErrorToast(`Embed error: ${error.message}`);
