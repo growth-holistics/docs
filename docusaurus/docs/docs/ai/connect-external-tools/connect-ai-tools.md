@@ -260,7 +260,7 @@ For [OAuth](/docs/ai/connect-external-tools/mcp-server#authentication), omit the
 
 3. Click **Create app**. Enter a name, your connection URL, and select **OAuth** as the authentication method.
 
-   <img src="https://media.holistics.io/e7cef613-pasted-image-1777441625989.png" alt="pasted-image-1777441625989.png" width="842" height="1473" style={{width: 400}} />
+   <img src="https://media.holistics.io/e7cef613-pasted-image-1777441625989.png" alt="Create app dialog in ChatGPT with OAuth selection" width="842" height="1473" style={{width: 400}} />
 
 4. Click **Save** — the app appears under **Drafts** in **Settings > Apps**.
 
