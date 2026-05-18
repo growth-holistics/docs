@@ -133,7 +133,7 @@ https://mcp-<REGION>.holistics.io/<ENV>/mcp
 1. Go to [claude.ai/settings/connectors](https://claude.ai/customize/connectors).
 2. Choose **Add custom connector**.
 
-   <img src="https://cdn.holistics.io/product/ai-claude.ai-add-custom-connector-20260518-887.png" alt="pasted-image-1777449755830.png" style={{border: '2px solid #ebebeb', borderRadius: '8px', width: '480px'}} />
+   <img src="https://cdn.holistics.io/product/ai-claude.ai-add-custom-connector-20260518-887.png" alt="Add custom connector button in Claude.ai settings" style={{border: '2px solid #ebebeb', borderRadius: '8px', width: '480px'}} />
 
 3. Enter a name and your **connection URL** obtained from [Step 2](/docs/ai/connect-external-tools/connect-ai-tools#step-2-select-your-connection-url), then click **Add**.
 
