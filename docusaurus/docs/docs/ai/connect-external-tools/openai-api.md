@@ -55,4 +55,4 @@ async function chat(input: ResponseInput) {
 }
 ```
 
-Replace `<MCP_SERVER_ADDRESS>` with your [data center's MCP address](/docs/ai/connect-external-tools/connect-ai-tools#before-you-start) and `<YOUR_HOLISTICS_API_KEY>` with your API key.
+Replace `<MCP_SERVER_ADDRESS>` with your [data center's MCP address](/docs/ai/connect-external-tools/connect-ai-tools#step-2-select-your-connection-url) and `<YOUR_HOLISTICS_API_KEY>` with your API key.
