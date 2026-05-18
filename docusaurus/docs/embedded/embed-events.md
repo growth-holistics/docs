@@ -54,7 +54,7 @@ Your app sends these commands to control the embedded dashboard:
 | Event | Description |
 |---|---|
 | `page:change` | Switch the iframe to a different dashboard or object without reloading |
-| `dashboard:filters:apply` | Push filter values into the embedded dashboard without reloading |
+| `dashboard:filters:apply` | Apply filter values to the embedded dashboard and reload its data without reloading the iframe |
 | `dashboard:run` | Refresh the current dashboard (e.g., after applying new filter values) |
 | `embed:token:refresh` | Pass a new JWT token to extend the embed session without reloading |
 
