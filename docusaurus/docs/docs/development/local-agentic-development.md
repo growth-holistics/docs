@@ -101,7 +101,9 @@ your-holistics-repository/
 
 ### 3. Authenticate the CLI and start the sync
 
-First, authenticate the CLI with your Holistics API key (find it under `Account Settings` in Holistics).
+First, install the Holistics CLI. See [CLI installation](/docs/cli) for platform-specific instructions.
+
+Then authenticate with your Holistics API key (find it under `Account Settings` in Holistics).
 
 ![](https://media.holistics.io/4a2b763e-account-settings.png)
 
