@@ -128,6 +128,27 @@ const sidebars = {
                 },
               ],
             },
+            {
+              type: "category",
+              label: "Power BI",
+              link: {
+                type: "doc",
+                id: "docs/from-others/power-bi/index",
+              },
+              items: [
+                "docs/from-others/power-bi/index",
+                {
+                  type: "doc",
+                  id: "docs/from-others/power-bi/conceptual-differences",
+                  label: "Conceptual Differences",
+                },
+                {
+                  type: "doc",
+                  id: "docs/from-others/power-bi/migrating-to-holistics",
+                  label: "Migrating to Holistics",
+                },
+              ],
+            },
           ],
         },
         {
