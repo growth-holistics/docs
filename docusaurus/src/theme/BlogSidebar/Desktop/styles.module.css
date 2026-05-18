@@ -45,6 +45,60 @@
   font-weight: 600;
 }
 
+.sidebarGroup {
+  list-style: none;
+}
+
+.sidebarGroupItems {
+  padding-right: 8px;
+  margin-bottom: 16px;
+}
+
+.sidebarGroupTitleCollapsible {
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: inherit;
+  text-align: left;
+  width: 100%;
+}
+
+.sidebarGroupTitleCollapsible:hover {
+  color: var(--ifm-color-primary);
+}
+
+
+.collapseIcon {
+  font-style: normal;
+  transition: transform 0.2s ease;
+  display: inline-block;
+  transform: rotate(90deg);
+}
+
+.collapseIconCollapsed {
+  transform: rotate(0deg);
+}
+
+.groupItems {
+  overflow: hidden;
+}
+
+.groupItemsExpanded {
+  /* cap for max-height transition; content beyond this height will clip */
+  max-height: 1000px;
+  transition: max-height 0.3s ease-in;
+}
+
+.groupItemsCollapsed {
+  max-height: 0;
+  transition: max-height 0.2s ease-out;
+}
+
 .sidebarItemLinkActive {
   color: var(--ifm-menu-color-active) !important;
   background-color: var(--ifm-menu-color-background-active);
