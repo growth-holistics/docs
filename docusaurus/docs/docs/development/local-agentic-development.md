@@ -36,34 +36,21 @@ Before you begin, make sure you have:
 ## How it fits together
 
 ```mermaid
-sequenceDiagram
-    actor Dev as Developer
-    participant Agent as Coding Agent
-    participant IDE as Local IDE
-    participant MCP as Holistics MCP
-    participant H as Holistics
-    participant Repo as Remote Git Repository
-
-    Note over IDE,H: Git Setup
-    IDE->>IDE: holistics sync-code .
-
-    rect rgb(240, 248, 255)
-    Note over Dev,H: Active development (agent-assisted, continuous sync)
-        Dev->>Agent: Describe change
-        Agent->>MCP: Explore models / run AQL
-        MCP->>H: Live workspace access
-        Agent->>IDE: Edit AML files
-        IDE->>H: Save → sync to dev branch
-        Dev->>H: Preview in Holistics UI
-        H->>IDE: UI edits sync back to local
+flowchart LR
+    subgraph local["Your machine"]
+        skills["Skills"] --> agent["Coding Agent"]
+        agent -->|edits| files["Local files"]
     end
 
-    rect rgb(255, 245, 238)
-    Note over IDE,Repo: Ship to production
-        IDE->>Repo: git add / commit / push
-        Repo->>Repo: Review & merge PR
-        Repo-->>H: Auto-publish or manual deploy
+    subgraph cloud["Holistics cloud"]
+        dev["Dev branch\n(live preview)"]
+        prod["Prod branch"]
     end
+
+    files -->|"CLI sync"| dev
+    agent -->|"MCP (read-only)"| dev
+    files <-->|"git clone / push"| repo["Git repo\n(GitHub / GitLab)"]
+    repo -->|"publish on merge"| prod
 ```
 
 ## Setup
