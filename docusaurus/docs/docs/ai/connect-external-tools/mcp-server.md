@@ -150,7 +150,7 @@ API key requests are attributed to the key owner's account — all users of a sh
 
 If your AI tool can't connect, use [MCP Inspector](https://modelcontextprotocol.io/legacy/tools/inspector) to test the server directly.
 
-<img alt="ai-mcp-inspector" title="ai-mcp-inspector" src="https://cdn.holistics.io/product/ai-mcp-inspector-20250910-806.png" width="3286" height="2570" />
+<img alt="MCP Inspector interface showing a successful connection to Holistics" title="ai-mcp-inspector" src="https://cdn.holistics.io/product/ai-mcp-inspector-20250910-806.png" width="3286" height="2570" />
 
 1. Run MCP Inspector in your terminal:
    ```bash
