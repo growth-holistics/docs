@@ -53,10 +53,9 @@ Your app sends these commands to control the embedded dashboard:
 
 | Event | Description |
 |---|---|
-| `navigate_object` | Switch the iframe to a different dashboard or object without reloading |
-| `update_filter` | Push filter values into the embedded dashboard without reloading |
-| `refresh_token` | Pass a new JWT token to extend the embed session without reloading |
-| `refresh_dashboard` | Refresh the current dashboard (e.g., after applying new filter values) |
+| `page:change` | Switch the iframe to a different dashboard or object without reloading |
+| `dashboard:filters:apply` | Push filter values into the embedded dashboard without reloading |
+| `dashboard:run` | Refresh the current dashboard (e.g., after applying new filter values) |
 
 ### Iframe to host
 
@@ -64,11 +63,11 @@ The embedded dashboard emits these events to notify your app:
 
 | Event | Description |
 |---|---|
-| `embed_loaded` | Fires when the embed is ready; provide information about available dashboards and datasets in the embed portal |
-| `dashboard_loaded` | Fires when a dashboard finishes loading; provide information about dashboard height and width so your app can adjust the iframe size (useful for preventing double scrollbars) |
-| `object_changed` | Confirms navigation succeeded; echoes back `requestId` so the host can track which action completed |
-| `filter_changed` | Notifies the host when a user changes a filter inside the embedded dashboard |
-| `embed_error` | Reports errors back to the host (e.g., invalid object name, permission denied, token expired) |
+| `embed:loaded` | Fires when the embed is ready; provide information about available dashboards and datasets in the embed portal |
+| `dashboard:loaded` | Fires when a dashboard finishes loading; provide information about dashboard height and width so your app can adjust the iframe size (useful for preventing double scrollbars) |
+| `page:changed` | Confirms navigation succeeded; echoes back the new page path so the host can track which action completed |
+| `dashboard:filters:applied` | Notifies the host when a filter is applied inside the embedded dashboard |
+| `embed:error` | Reports errors back to the host (e.g., invalid object name, permission denied, token expired) |
 
 ## Use cases
 
@@ -101,26 +100,35 @@ const iframe = document.getElementById("holistics-embed");
 
 iframe.contentWindow.postMessage(
   {
-    type: "update_filter",
+    eventName: "dashboard:filters:apply",
     payload: {
-      filters: { building_id: "123", date_range: "last_30_days" }
-    }
+      filters: {
+        building_id: {
+          operator: "is",
+          values: ["123"],
+        },
+        date_range: {
+          operator: "is_in_the_range",
+          values: ["last_30_days"],
+        },
+      },
+    },
   },
   "https://your-holistics-domain.com"
 );
 ```
 
-**Dashboard to app:** The iframe emits a `filter_changed` event when the user changes a filter inside the dashboard, and your app listens and updates its own state.
+**Dashboard to app:** The iframe emits a `dashboard:filters:applied` event when the user changes a filter inside the dashboard, and your app listens and updates its own state.
 
 ```js
 // Listen for filter changes from the iframe
 window.addEventListener("message", (event) => {
   if (event.origin !== "https://your-holistics-domain.com") return;
 
-  if (event.data?.type === "filter_changed") {
-    const { name, value } = event.data.payload;
+  if (event.data?.eventName === "dashboard:filters:applied") {
+    const { filters } = event.data.payload;
     // Store filter state in your app
-    myApp.filters.set(name, value);
+    myApp.filters.set(filters);
   }
 });
 ```
@@ -129,9 +137,9 @@ window.addEventListener("message", (event) => {
 
 ### Navigate between dashboards without reloading the iframe
 
-You may want to build your own navigation for embedded dashboards: a tab-style switcher, a sidebar menu, or dashboards nested inside your app's existing navigation hierarchy. Instead of reloading the iframe each time, use `navigate_object` to switch dashboards seamlessly.
+You may want to build your own navigation for embedded dashboards: a tab-style switcher, a sidebar menu, or dashboards nested inside your app's existing navigation hierarchy. Instead of reloading the iframe each time, use `page:change` to switch dashboards seamlessly.
 
-**Example:** A SaaS platform has a horizontal tab bar with "Overview", "Sales", and "Support" tabs. Each tab maps to a different embedded dashboard. Clicking a tab sends a `navigate_object` command, and the iframe swaps the dashboard instantly without a full reload.
+**Example:** A SaaS platform has a horizontal tab bar with "Overview", "Sales", and "Support" tabs. Each tab maps to a different embedded dashboard. Clicking a tab sends a `page:change` command, and the iframe swaps the dashboard instantly without a full reload.
 
 ```js
 const iframe = document.getElementById("holistics-embed");
@@ -139,9 +147,8 @@ const iframe = document.getElementById("holistics-embed");
 function switchDashboard(dashboardName) {
   iframe.contentWindow.postMessage(
     {
-      type: "navigate_object",
-      payload: { object_name: dashboardName },
-      requestId: `nav-${Date.now()}`
+      eventName: "page:change",
+      payload: { path: `/objects/${dashboardName}` },
     },
     "https://your-holistics-domain.com"
   );
@@ -153,7 +160,7 @@ document.querySelector('[data-tab="sales"]').onclick = () => switchDashboard("sa
 document.querySelector('[data-tab="support"]').onclick = () => switchDashboard("support_metrics");
 ```
 
-The iframe confirms the navigation with an `object_changed` event, echoing back the `requestId` so your app can track which action completed and update the active tab state.
+The iframe confirms the navigation with a `page:changed` event, echoing back the new path so your app can track which action completed and update the active tab state.
 
 ### Trigger a dashboard refresh after external changes
 
@@ -165,7 +172,7 @@ async function handleFormSubmit(data) {
 
   const iframe = document.getElementById("holistics-embed");
   iframe.contentWindow.postMessage(
-    { type: "refresh_dashboard" },
+    { eventName: "dashboard:run", payload: {} },
     "https://your-holistics-domain.com"
   );
 }
@@ -179,16 +186,16 @@ Listen for events from the embedded dashboard to understand how your users inter
 window.addEventListener("message", (event) => {
   if (event.origin !== "https://your-holistics-domain.com") return;
 
-  const { type, payload } = event.data;
+  const { eventName, payload } = event.data;
 
-  switch (type) {
-    case "filter_changed":
+  switch (eventName) {
+    case "dashboard:filters:applied":
       analytics.track("embed_filter_changed", payload);
       break;
-    case "object_changed":
+    case "page:changed":
       analytics.track("embed_navigation", payload);
       break;
-    case "embed_error":
+    case "embed:error":
       errorTracker.capture("embed_error", payload);
       break;
   }
@@ -197,31 +204,25 @@ window.addEventListener("message", (event) => {
 
 ### Handle errors and refresh expired tokens
 
-The iframe emits `embed_error` events when something goes wrong (invalid object name, permission denied, or an expired token). Your app can listen for these and respond accordingly: show a contextual error message, notify an admin, or automatically refresh the token to keep the session alive.
+The iframe emits `embed:error` events when something goes wrong (invalid object name, permission denied, or an expired token). Your app can listen for these and respond accordingly: show a contextual error message, notify an admin, or automatically refresh the token to keep the session alive.
 
 ```js
 const iframe = document.getElementById("holistics-embed");
 
-window.addEventListener("message", (event) => {
+window.addEventListener("message", async (event) => {
   if (event.origin !== "https://your-holistics-domain.com") return;
 
-  if (event.data?.type === "embed_error") {
-    const { code, message } = event.data.payload;
+  if (event.data?.eventName === "embed:error") {
+    const { error } = event.data.payload;
 
-    if (code === "token_expired") {
-      // Generate a new token and push it into the iframe
+    if (error.code === "token_expired") {
+      // Generate a new token and reload the iframe
       const newToken = await generateEmbedToken();
-      iframe.contentWindow.postMessage(
-        {
-          type: "refresh_token",
-          payload: { token: newToken }
-        },
-        "https://your-holistics-domain.com"
-      );
+      iframe.src = `https://your-holistics-domain.com/embed/EMBED_KEY?_token=${newToken}`;
     } else {
       // Show error to the user or notify your team
-      showErrorToast(`Embed error: ${message}`);
-      notifyAdmin({ code, message });
+      showErrorToast(`Embed error: ${error.message}`);
+      notifyAdmin(error);
     }
   }
 });
