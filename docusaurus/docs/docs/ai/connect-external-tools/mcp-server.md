@@ -1,7 +1,7 @@
 ---
 title: "How it works: MCP Server"
 sidebar_label: "How It Works: MCP Server"
-description: "How the Holistics MCP Server works: connection URLs, authentication methods, and how to test your connection."
+description: "Learn how Holistics AI is connected to external tools via MCP Server"
 slug: "/docs/ai/connect-external-tools/mcp-server"
 image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
 ---
