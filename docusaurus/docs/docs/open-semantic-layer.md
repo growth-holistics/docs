@@ -64,12 +64,12 @@ With programmatic access to your Holistics datasets, you can extend your metrics
 | **Power internal applications** | Serve trusted numbers to operational tools, admin panels, or customer portals |
 | **Connect other BI tools** | Query from Metabase, Looker Studio, or any tool that can make HTTP requests |
 | **Unit test metrics in CI/CD** | Validate metric definitions programmatically before deploying changes |
-| **Enable AI agents** | Feed governed metrics to LLMs and AI assistants using the [MCP Server](/docs/ai/mcp-server) |
+| **Enable AI agents** | Feed governed metrics to LLMs and AI assistants using the [MCP Server](/docs/ai/connect-external-tools/mcp-server) |
 
 **[Get started with the API tutorial →](/api/v2/query-data)**
 
 ## Related capabilities
 
-- **[MCP Server](/docs/ai/mcp-server)** - Let AI agents query your semantic layer directly
+- **[MCP Server](/docs/ai/connect-external-tools/mcp-server)** - Let AI agents query your semantic layer directly
 - **[Embedded Analytics](/embedded/)** - Embed full dashboards in your product
 - **[Validation API](/docs/continuous-integration/validation-api)** - Validate AML changes in CI/CD pipelines

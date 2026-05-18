@@ -10,7 +10,7 @@ import TabItem from '@theme/TabItem';
 
 ## Introduction
 
-Local agentic BI development brings your coding agent (Claude Code, Cursor, GitHub Copilot, Codex) into your Holistics workflow. The agent edits AML on disk. The [MCP server](/docs/ai/mcp-server) gives it live access to your workspace (datasets, models, AQL execution). The [Holistics CLI](/docs/cli) keeps local files in continuous sync with a Holistics dev branch, so your in-app preview updates as the agent works.
+Local agentic BI development brings your coding agent (Claude Code, Cursor, GitHub Copilot, Codex) into your Holistics workflow. The agent edits AML on disk. The [MCP server](/docs/ai/connect-external-tools/mcp-server) gives it live access to your workspace (datasets, models, AQL execution). The [Holistics CLI](/docs/cli) keeps local files in continuous sync with a Holistics dev branch, so your in-app preview updates as the agent works.
 
 <VideoPlayer src="https://media.holistics.io/dbf450db--Captions---thumbnail--Local-dev-experience.mp4" width="100%" />
 
@@ -167,7 +167,7 @@ To stop the sync, press `Ctrl+C`.
 
 ### 4. Connect the MCP server to your agent
 
-The [Holistics MCP Server](/docs/ai/mcp-server) gives your coding agent live, read-only access to your Holistics workspace. With it connected, the agent can:
+The [Holistics MCP Server](/docs/ai/connect-external-tools/mcp-server) gives your coding agent live, read-only access to your Holistics workspace. With it connected, the agent can:
 
 - Explore datasets, models, and dimensions before suggesting changes
 - Execute AQL queries to validate logic against real data
@@ -175,7 +175,7 @@ The [Holistics MCP Server](/docs/ai/mcp-server) gives your coding agent live, re
 - Inspect data sources and table schemas
 - Search Holistics docs
 
-Without MCP, the agent is guessing at your AML from filenames and conventions. With it, the agent can read your actual models and run AQL before suggesting changes. See the [MCP Server guide](/docs/ai/mcp-server) for setup in Claude Code, Cursor, Codex, and other clients.
+Without MCP, the agent is guessing at your AML from filenames and conventions. With it, the agent can read your actual models and run AQL before suggesting changes. See the [MCP Server guide](/docs/ai/connect-external-tools/mcp-server) for setup in Claude Code, Cursor, Codex, and other clients.
 
 ### 5. Install Holistics skills
 
@@ -311,7 +311,7 @@ The [Holistics VS Code extension](/docs/development/vscode-extension) adds Intel
 
 ## What's next
 
-- [Use AI agents with MCP Server](/docs/ai/mcp-server)
+- [Use AI agents with MCP Server](/docs/ai/connect-external-tools/mcp-server)
 - [Connect to an external Git repository](/docs/git-version-control/external-git)
 - [Set up PR workflows with GitHub](/docs/continuous-integration/github-pr-workflow)
 - [Configure CI/CD with the Validation API](/docs/continuous-integration/validation-api)

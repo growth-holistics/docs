@@ -1,11 +1,13 @@
 ---
-title: "Building an analytics Slack chatbot (using Holistics MCP)"
-sidebar_label: "Guide: Build Slack Chatbot"
-description: "Run your own Slack bot to chat with Holistics data"
+title: "Build an AI chatbot in Slack"
+sidebar_label: "Build an AI Chatbot in Slack"
+description: "Run a self-hosted Slack bot that connects to Holistics MCP so your team can query data directly from Slack."
+slug: "/docs/ai/connect-external-tools/slack"
+image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
 ---
 
 ## Introduction
-This document guides you to run your own Slack bot that connects to [Holistics MCP server](/docs/ai/mcp-server), enabling your team to chat with your Holistics data on Slack.
+This guide walks you through running your own Slack bot that connects to [Holistics MCP server](/docs/ai/connect-external-tools/mcp-server), enabling your team to chat with your Holistics data on Slack.
 
 :::warning DISCLAIMER
 This guide uses open-source code (https://github.com/tuannvm/slack-mcp-client) as an example to implement the Slack bot.
@@ -21,7 +23,7 @@ This guide uses open-source code (https://github.com/tuannvm/slack-mcp-client) a
 * **Slack Bot**: The bot runtime that listens and responds to Slack messages.
     * It uses the LLM from the LLM provider to write responses and prepare tool calls.
     * It executes the tool calls on the MCP servers.
-* [**Holistics MCP Server**](/docs/ai/mcp-server): The server that accepts the Bot's tool call requests to perform analytical tasks on Holistics and return the result to the Bot.
+* [**Holistics MCP Server**](/docs/ai/connect-external-tools/mcp-server): The server that accepts the Bot's tool call requests to perform analytical tasks on Holistics and return the result to the Bot.
 
 ## Walkthrough
 ### A. Set up your LLM provider
@@ -47,17 +49,17 @@ LLM providers supported by slack-mcp-client: OpenAI, Anthropic, Ollama.
     * `channels:history`
     * `groups:history`
     * `mpim:history`
-3. Enable **Socket Mode**
+4. Enable **Socket Mode**
     <img alt="ai-slack-enable-socket-mode2" title="ai-slack-enable-socket-mode2" src="https://cdn.holistics.io/product/ai-slack-enable-socket-mode2-20251218-846.png" width="1918" height="1174" />
-4. Enable **Event Subscriptions** and subscribe to these events (make sure to click **Save changes**):
+5. Enable **Event Subscriptions** and subscribe to these events (make sure to click **Save changes**):
     * `app_mention`
     * `messages.im`
 
     <img alt="ai-slack-bot-event-subscriptions" title="ai-slack-bot-event-subscriptions" src="https://cdn.holistics.io/product/ai-slack-bot-event-subscriptions-20251218-847.png" width="1908" height="1640" />
-5. Go to **App Home** and enable **Messages Tab**:
+6. Go to **App Home** and enable **Messages Tab**:
     <img alt="ai-slack-bot-message-tab" title="ai-slack-bot-message-tab" src="https://cdn.holistics.io/product/ai-slack-bot-message-tab-20251218-848.png" width="1413" height="1113" />
-6. Go to **OAuth & Permissions** and click **Install to &lt;Your workspace&gt;** under **OAuth Tokens**
-7. Obtain Slack tokens:
+7. Go to **OAuth & Permissions** and click **Install to &lt;Your workspace&gt;** under **OAuth Tokens**
+8. Obtain Slack tokens:
     * Bot token: In **OAuth & Permissions** tab, under **OAuth Tokens**
     * App-level token: In **Basic Information** tab, under **App-Level Tokens**
 
@@ -111,12 +113,12 @@ LLM providers supported by slack-mcp-client: OpenAI, Anthropic, Ollama.
     ```
 
     **NOTE**:
-    * Make sure to replace `https://mcp-<region>.holistics.io/mcp` with the proper [endpoint](/docs/ai/mcp-server#protocol).
+    * Make sure to replace `https://mcp-<region>.holistics.io/mcp` with the proper [endpoint](/docs/ai/connect-external-tools/mcp-server#connection-url).
     * Configure `providers` according to your LLM provider.
 4. Create `.env` inside `slack-bot`:
     ```shell
-    SLACK_BOT_TOKEN="xoxb..."        # from step B.7
-    SLACK_APP_TOKEN="xapp..."        # from step B.7
+    SLACK_BOT_TOKEN="xoxb..."        # from step B.8
+    SLACK_APP_TOKEN="xapp..."        # from step B.8
     OPENAI_API_KEY="..."             # from step A
     HOLISTICS_API_KEY="..."          # from step C.2
     ```
