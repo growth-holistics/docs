@@ -51,24 +51,252 @@ Embed events are currently under design and development. The event names, payloa
 
 Your app sends these commands to control the embedded dashboard:
 
-| Event | Description |
-|---|---|
-| `page:change` | Switch the iframe to a different dashboard or object without reloading |
-| `dashboard:filters:apply` | Apply filter values to the embedded dashboard and reload its data without reloading the iframe |
-| `dashboard:run` | Refresh the current dashboard
-| `embed:token:refresh` | Pass a new JWT token to extend the embed session without reloading |
+#### `page:change`
+
+Switch the iframe to a different dashboard or object without reloading.
+
+Event structure:
+
+```javascript
+{
+  eventName: "page:change",
+  payload: {
+    path: string,
+  }
+}
+```
+
+Event properties:
+
+<EventProperties>
+  <EventProperty name="path">Path to navigate to. Use <code>/objects/{'{'}object_name{'}'}</code> for a dashboard or dataset, or <code>/ai</code> for the Ask AI page.</EventProperty>
+</EventProperties>
+
+---
+
+#### `dashboard:filters:apply`
+
+Apply filter values to the embedded dashboard and reload its data without reloading the iframe.
+
+Event structure:
+
+```javascript
+{
+  eventName: "dashboard:filters:apply",
+  payload: {
+    filters: {
+      [block_name]: {
+        operator: string,
+        values: string[],
+        modifier?: string,
+      }
+    }
+  }
+}
+```
+
+Event properties:
+
+<EventProperties>
+  <EventProperty name="filters">Map of filter block names to filter values. Each entry includes the following properties:<ul><li><code>operator</code>: Filter operator (e.g., <code>"is"</code>, <code>"is_in_the_range"</code>).</li><li><code>values</code>: Array of filter values to apply.</li><li><code>modifier</code>: Optional. Filter modifier (e.g., for relative date ranges).</li></ul></EventProperty>
+</EventProperties>
+
+---
+
+#### `dashboard:run`
+
+Refresh the current dashboard.
+
+Event structure:
+
+```javascript
+{
+  eventName: "dashboard:run",
+}
+```
+
+No payload required.
+
+---
+
+#### `embed:token:refresh`
+
+Pass a new JWT token to extend the embed session without reloading the iframe.
+
+Event structure:
+
+```javascript
+{
+  eventName: "embed:token:refresh",
+  payload: {
+    token: string,
+  }
+}
+```
+
+Event properties:
+
+<EventProperties>
+  <EventProperty name="token">The new JWT token to replace the current session token.</EventProperty>
+</EventProperties>
+
+---
 
 ### Iframe to host
 
 The embedded dashboard emits these events to notify your app:
 
-| Event | Description |
-|---|---|
-| `embed:loaded` | Fires when the embed is ready; provide information about available dashboards and datasets in the embed portal |
-| `dashboard:loaded` | Fires when a dashboard finishes loading; provides dashboard metadata (id, title) |
-| `page:changed` | Confirms navigation succeeded; echoes back the new page path so the host can track which action completed |
-| `dashboard:filters:applied` | Notifies the host when a filter is applied inside the embedded dashboard |
-| `embed:error` | Reports errors back to the host (e.g., invalid object name, permission denied, token expired) |
+#### `embed:loaded`
+
+Fires when the embed is ready. Provides a list of all dashboards and datasets available in the embed portal, useful for building custom navigation.
+
+Event structure:
+
+```javascript
+{
+  eventName: "embed:loaded",
+  payload: {
+    objects: {
+      dashboards: [
+        {
+          uname: string,
+          id: string,
+          title: string,
+          path: string,
+          workspace?: 'org' | 'personal',
+        }
+      ],
+      datasets: [
+        {
+          uname: string,
+          id: string,
+          title: string,
+        }
+      ],
+    }
+  }
+}
+```
+
+Event properties:
+
+<EventProperties>
+  <EventProperty name="objects.dashboards">List of dashboards available in the embed. Each item includes the following properties:<ul><li><code>uname</code>: Unique identifier for the dashboard.</li><li><code>id</code>: Dashboard ID.</li><li><code>title</code>: Display title.</li><li><code>path</code>: URL path to the dashboard.</li><li><code>workspace</code>: Optional. <code>'org'</code> if the dashboard belongs to the organization workspace, <code>'personal'</code> if it belongs to a personal workspace.</li></ul></EventProperty>
+  <EventProperty name="objects.datasets">List of datasets available in the embed. Each item includes the following properties:<ul><li><code>uname</code>: Unique identifier for the dataset.</li><li><code>id</code>: Dataset ID.</li><li><code>title</code>: Display title.</li></ul></EventProperty>
+</EventProperties>
+
+---
+
+#### `dashboard:loaded`
+
+Fires when a dashboard finishes loading. Provides metadata about the loaded dashboard.
+
+Event structure:
+
+```javascript
+{
+  eventName: "dashboard:loaded",
+  payload: {
+    dashboard: {
+      uname: string,
+      id: string,
+      title: string,
+    }
+  }
+}
+```
+
+Event properties:
+
+<EventProperties>
+  <EventProperty name="dashboard.uname">Unique identifier for the dashboard.</EventProperty>
+  <EventProperty name="dashboard.id">Dashboard ID.</EventProperty>
+  <EventProperty name="dashboard.title">Display title.</EventProperty>
+</EventProperties>
+
+---
+
+#### `page:changed`
+
+Fires after a navigation action completes. Echoes back the current page path so your app can stay in sync.
+
+Event structure:
+
+```javascript
+{
+  eventName: "page:changed",
+  payload: {
+    path: string,
+  }
+}
+```
+
+Event properties:
+
+<EventProperties>
+  <EventProperty name="path">The current page path after navigation (e.g., <code>/objects/{'{'}object_uname{'}'}</code> or <code>/ai</code>).</EventProperty>
+</EventProperties>
+
+---
+
+#### `dashboard:filters:applied`
+
+Fires when filters are applied to the dashboard, either by the user or via `dashboard:filters:apply`. Only the changed filters are included in the payload.
+
+Event structure:
+
+```javascript
+{
+  eventName: "dashboard:filters:applied",
+  payload: {
+    dashboard: {
+      uname: string,
+      id: string,
+      title: string,
+      type: string,
+    },
+    filters: {
+      [block_name]: {
+        operator: string,
+        value: unknown,
+        modifier?: string,
+      }
+    }
+  }
+}
+```
+
+Event properties:
+
+<EventProperties>
+  <EventProperty name="dashboard">Metadata about the dashboard where filters were applied:<ul><li><code>uname</code>: Unique identifier for the dashboard.</li><li><code>id</code>: Dashboard ID.</li><li><code>title</code>: Display title.</li><li><code>type</code>: Dashboard type.</li></ul></EventProperty>
+  <EventProperty name="filters">Map of filter block names to their updated values. Only changed filters are included. Each entry includes the following properties:<ul><li><code>operator</code>: Filter operator.</li><li><code>value</code>: Current filter value.</li><li><code>modifier</code>: Optional. Filter modifier.</li></ul></EventProperty>
+</EventProperties>
+
+---
+
+#### `embed:error`
+
+Fires when an error occurs inside the embed (e.g., invalid object name, permission denied, or token expired).
+
+Event structure:
+
+```javascript
+{
+  eventName: "embed:error",
+  payload: {
+    error: {
+      message: string,
+    }
+  }
+}
+```
+
+Event properties:
+
+<EventProperties>
+  <EventProperty name="error.message">Human-readable description of the error.</EventProperty>
+</EventProperties>
 
 ## Use cases
 
