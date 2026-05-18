@@ -55,7 +55,7 @@ Your app sends these commands to control the embedded dashboard:
 |---|---|
 | `page:change` | Switch the iframe to a different dashboard or object without reloading |
 | `dashboard:filters:apply` | Apply filter values to the embedded dashboard and reload its data without reloading the iframe |
-| `dashboard:run` | Refresh the current dashboard (e.g., after applying new filter values) |
+| `dashboard:run` | Refresh the current dashboard
 | `embed:token:refresh` | Pass a new JWT token to extend the embed session without reloading |
 
 ### Iframe to host
@@ -65,7 +65,7 @@ The embedded dashboard emits these events to notify your app:
 | Event | Description |
 |---|---|
 | `embed:loaded` | Fires when the embed is ready; provide information about available dashboards and datasets in the embed portal |
-| `dashboard:loaded` | Fires when a dashboard finishes loading; provide information about dashboard height and width so your app can adjust the iframe size (useful for preventing double scrollbars) |
+| `dashboard:loaded` | Fires when a dashboard finishes loading; provides dashboard metadata (id, title) |
 | `page:changed` | Confirms navigation succeeded; echoes back the new page path so the host can track which action completed |
 | `dashboard:filters:applied` | Notifies the host when a filter is applied inside the embedded dashboard |
 | `embed:error` | Reports errors back to the host (e.g., invalid object name, permission denied, token expired) |
