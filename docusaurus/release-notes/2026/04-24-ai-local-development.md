@@ -8,7 +8,7 @@ roadmap_status: upcoming
 tags: [new-feature]
 ---
 
-<VideoPlayer src="https://media.holistics.io/dbf450db--Captions---thumbnail--Local-dev-experience.mp4" width="100%" />
+<VideoPlayer src="https://media.holistics.io/10c27b47--Captions--Local-dev-experience.mp4" width="100%" />
 
 **Local Development with AI Agents** will let you use the AI tools you already know — Claude Code, Cursor, GitHub Copilot — alongside Holistics through MCP.
 

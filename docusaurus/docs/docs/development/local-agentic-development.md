@@ -2,7 +2,7 @@
 title: "Local development with AI agents"
 sidebar_label: "Local Agentic Dev"
 description: "Build Holistics projects locally with coding agents like Claude Code, Cursor, or GitHub Copilot — connected to your workspace via MCP and kept in continuous sync with the cloud via the Holistics CLI."
-image: "https://media.holistics.io/fe528f0c-local-ide-background.png"
+image: "https://media.holistics.io/7b14d90e-local-IDE-thumbnail.png"
 ---
 
 import Tabs from '@theme/Tabs';
@@ -12,7 +12,7 @@ import TabItem from '@theme/TabItem';
 
 Local agentic BI development brings your coding agent (Claude Code, Cursor, GitHub Copilot, Codex) into your Holistics workflow. The agent edits AML on disk. The [MCP server](/docs/ai/mcp-server) gives it live access to your workspace (datasets, models, AQL execution). The [Holistics CLI](/docs/cli) keeps local files in continuous sync with a Holistics dev branch, so your in-app preview updates as the agent works.
 
-<VideoPlayer src="https://media.holistics.io/dbf450db--Captions---thumbnail--Local-dev-experience.mp4" width="100%" />
+<VideoPlayer src="https://media.holistics.io/10c27b47--Captions--Local-dev-experience.mp4" width="100%" />
 
 Three pieces wire this together:
 
