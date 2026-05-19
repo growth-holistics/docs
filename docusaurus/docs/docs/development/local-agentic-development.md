@@ -35,23 +35,7 @@ Before you begin, make sure you have:
 
 ## How it fits together
 
-```mermaid
-flowchart LR
-    subgraph local["Your machine"]
-        skills["Skills"] --> agent["Coding Agent"]
-        agent -->|edits| files["Local files"]
-    end
-
-    subgraph cloud["Holistics cloud"]
-        dev["Dev branch\n(live preview)"]
-        prod["Prod branch"]
-    end
-
-    files -->|"CLI sync"| dev
-    agent -->|"MCP (read-only)"| dev
-    files <-->|"git clone / push"| repo["Git repo\n(GitHub / GitLab)"]
-    repo -->|"publish on merge"| prod
-```
+![Local agentic development — how it fits together](/img/local-dev-diagram.svg)
 
 ## Setup
 
