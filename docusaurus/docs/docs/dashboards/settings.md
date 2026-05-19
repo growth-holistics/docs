@@ -55,6 +55,10 @@ These settings are only available in Reporting environment: [User access](#user-
 ### Dashboard auto-run
 Two settings control when the dashboard executes queries. Both are configured in **Dashboard Preferences** > **General**.
 
+:::info
+These settings do not apply to [Shareable links](/docs/delivery/shareable-links), [Embed links](/embedded/single-dashboard/), and dashboard URLs with pre-applied filters.
+:::
+
 #### Auto-run on open
 By default, dashboards run all widgets automatically when opened. You can turn this off to give viewers control over when data loads.
 
@@ -76,10 +80,6 @@ When disabled, the dashboard stays blank until the viewer manually triggers it:
 3. Apply the change:
    - In **Development** mode: Publish your changes to Production
    - In **Reporting** mode: Reload the page
-
-:::caution
-This setting does not apply to [Shareable links](/docs/delivery/shareable-links), [Embed links](/embedded/single-dashboard/), and dashboard URLs with pre-applied filters.
-:::
 
 #### Auto-run on changes
 
