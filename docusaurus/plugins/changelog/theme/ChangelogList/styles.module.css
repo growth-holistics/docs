@@ -7,6 +7,15 @@
   background-color: #fbfbfb;
 }
 
+[data-theme='dark'] .upcomingSection {
+  background-color: var(--ifm-background-surface-color);
+  border-color: var(--ifm-color-emphasis-200);
+}
+
+[data-theme='dark'] .upcomingToggle {
+  border-color: var(--ifm-color-emphasis-200);
+}
+
 .upcomingLabel {
   font-size: 1.25rem;
   font-weight: var(--ifm-heading-font-weight);
