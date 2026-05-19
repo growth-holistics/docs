@@ -162,17 +162,17 @@
     <use href="#holo" x="678" y="171" width="28" height="28"/>
     <!-- Title + live tag row -->
     <text x="726" y="163" font-size="15" font-weight="600" fill="#13151A" letter-spacing="-0.01em">Dev branch</text>
-    <rect x="820" y="149" width="96" height="22" rx="11" fill="#EAF8F2" stroke="#A4E0C8"/>
+    <rect x="820" y="146" width="116" height="22" rx="11" fill="#EAF8F2" stroke="#A4E0C8"/>
     <!-- Pulse rings -->
-    <circle cx="833" cy="160" r="4" fill="rgba(37,155,108,0.3)">
+    <circle cx="831" cy="157" r="4" fill="rgba(37,155,108,0.3)">
       <animate attributeName="r" values="4;9;4" dur="1.8s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0.8;0;0.8" dur="1.8s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="833" cy="160" r="3.5" fill="#259B6C"/>
-    <text x="844" y="164" font-size="11" font-weight="600" fill="#1F815A" letter-spacing="0.05em">LIVE PREVIEW</text>
+    <circle cx="831" cy="157" r="3.5" fill="#259B6C"/>
+    <text x="841" y="162" font-size="11" font-weight="600" fill="#1F815A" letter-spacing="0.05em">LIVE PREVIEW</text>
     <!-- Sub text -->
     <text font-size="12.5" fill="#727685">
-      <tspan x="726" y="183">Updates in the Holistics UI</tspan>
+      <tspan x="726" y="186">Updates in the Holistics UI</tspan>
       <tspan x="726" dy="17">within seconds of each save.</tspan>
     </text>
   </g>
