@@ -54,7 +54,7 @@ These settings are only available in Reporting environment: [User access](#user-
 
 ### Dashboard auto-run
 :::caution
-This setting does not apply to [Shareable links](/docs/delivery/shareable-links), [Embed links](/embedded/single-dashboard/), and dashboard URLs with pre-applied filters.
+These settings do not apply to [Shareable links](/docs/delivery/shareable-links), [Embed links](/embedded/single-dashboard/), and dashboard URLs with pre-applied filters.
 :::
 
 Two settings control when the dashboard executes queries. Both are configured in **Dashboard Preferences** > **General**.
