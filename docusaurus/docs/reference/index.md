@@ -29,5 +29,5 @@ This section is pure lookup material: syntax definitions, type signatures, funct
 - **[Operators](/reference/aql/operator)**: comparison, arithmetic, logical, and pipe operators
 - **[Types](/reference/aql/type-index)**: scalars, tables, dimensions, fields, and measures
 - **[Functions](/reference/aql/function)**: table functions, LOD functions, time-based functions, window functions, and inline functions
-- **[Functions Cheatsheet](/as-code/aql/aql-cheatsheet/functions)**: every function in one scannable table
+- **[Functions Cheatsheet](/reference/aql/functions)**: every function in one scannable table
 - **[Error Reference](/reference/aql/error-reference)**: error codes and how to fix them
