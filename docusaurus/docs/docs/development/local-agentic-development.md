@@ -15,9 +15,9 @@ Local agentic BI development brings your coding agent (Claude Code, Cursor, GitH
 
 <VideoPlayer src="https://media.holistics.io/10c27b47--Captions--Local-dev-experience.mp4" width="100%" />
 
-Three pieces wire this together:
+Three moving parts:
 
-- **Holistics CLI**: continuous bidirectional sync between local files and a Holistics dev branch
+- **Holistics CLI**: bidirectional sync between your local files and a Holistics dev branch
 - **MCP server**: live workspace access for the agent (explore models, run AQL, inspect schemas)
 - **Holistics skills**: reusable AML/AQL workflows the agent can invoke
 
@@ -35,7 +35,7 @@ Before you begin, make sure you have:
 
 ## How it fits together
 
-![Local agentic development — how it fits together](/img/local-dev-diagram.svg)
+![Local agentic development — how it fits together](https://media.holistics.io/b2252252-ai-local-dev-workflow.png)
 
 ## Setup
 
