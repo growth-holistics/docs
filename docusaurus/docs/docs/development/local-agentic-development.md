@@ -35,6 +35,7 @@ Before you begin, make sure you have:
 
 ## How it fits together
 
+<!-- Diagram source: https://claude.ai/design/p/ccad23ff-dfa8-4a3d-8c41-0eac8a160448?file=Local+Dev+Diagram+v2.html -->
 ![Local agentic development — how it fits together](https://media.holistics.io/b2252252-ai-local-dev-workflow.png)
 
 ## Setup
