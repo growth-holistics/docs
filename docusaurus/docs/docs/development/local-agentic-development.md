@@ -3,6 +3,7 @@ title: "Local development with AI agents"
 sidebar_label: "Local Agentic Dev"
 description: "Build Holistics projects locally with coding agents like Claude Code, Cursor, or GitHub Copilot — connected to your workspace via MCP and kept in continuous sync with the cloud via the Holistics CLI."
 image: "https://media.holistics.io/7b14d90e-local-IDE-thumbnail.png"
+slug: "/docs/development/local-agentic-development"
 ---
 
 import Tabs from '@theme/Tabs';
