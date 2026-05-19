@@ -1330,6 +1330,11 @@ const sidebars = {
     // error codes. Concepts and how-tos live in the main Docs nav under
     // "AML & AQL".
     {
+      type: "doc",
+      id: "reference/index",
+      label: "Reference Overview",
+    },
+    {
       type: "category",
       label: "AML Reference",
       collapsible: false,
