@@ -93,7 +93,7 @@ Now configure SCIM provisioning in your identity provider using the **SCIM Base 
 
 :::info Setup Guides
 
-**Okta** — [Set up SCIM with Okta](/docs/authentication/sso/scim-okta)
+**Okta**: [Set up SCIM with Okta](/docs/authentication/sso/scim-okta)
 
 **Microsoft Entra ID (Azure AD):**
 1. In the Azure portal, go to your Holistics enterprise application.

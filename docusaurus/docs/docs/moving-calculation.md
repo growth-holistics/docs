@@ -12,7 +12,7 @@ description: "Use Moving Calculations to add a moving average trend line or cumu
 :::
 
 :::tip Alternative
-This is the built-in, UI-centric functionality to calculate the Moving Calculations. Alternatively, you can use AQL expressions with the window functions as detailed here: [AQL Window Functions](/as-code/reference/window-function).
+This is the built-in, UI-centric functionality to calculate the Moving Calculations. Alternatively, you can use AQL expressions with the window functions as detailed here: [AQL Window Functions](/reference/aql/window-function).
 :::
 
 The **Moving Calculation** feature is flexible and covers many common analytic use cases, such as:

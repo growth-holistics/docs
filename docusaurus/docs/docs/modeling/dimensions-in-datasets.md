@@ -6,8 +6,8 @@ description: Learn how to create cross-model dimension in datasets.
 
 :::tip Useful resources
 The following resources may help you grasp the concept of this document better:
-- [AML Dimension & Measure](/as-code/aml/field)
-- [Cross-Model Calculation](/as-code/amql/cross-model-reference)
+- [AML Dimension & Measure](/reference/aml/field)
+- [Cross-Model Calculation](/as-code/aql/learn/cross-model)
 :::
 
 ## Introduction
@@ -56,7 +56,7 @@ Dataset dataset_name {
 The `model` parameter defines the **source model** from which you will start referencing fields.
 
 :::tip
-For more details relating to **source model** and **field referencing**, please refer to the [Cross-Model Reference](/as-code/amql/cross-model-reference#cross-model-reference) document.
+For more details relating to **source model** and **field referencing**, please refer to the [Cross-Model Reference](/as-code/aql/learn/cross-model#cross-model-reference) document.
 :::
 
 
@@ -117,7 +117,7 @@ Dataset e_commerce {
 In case the models have a **1-1 relationship**, you can freely combine fields. However, in case the models have an **n-1 relationship**, the behavior is a bit more complicated.
 
 :::tip Cross-Model Reference
-For an in-depth explanation of the cross-model reference mechanism, please check our document about [Cross-Model Reference](/as-code/amql/cross-model-reference).
+For an in-depth explanation of the cross-model reference mechanism, please check our document about [Cross-Model Reference](/as-code/aql/learn/cross-model).
 :::
 
 
@@ -143,12 +143,12 @@ Dataset e_commerce {
 }
 ```
 
-The dimension only works when you aggregate the many-side with an [aggregator function](/as-code/reference/aggregator-functions), like using the `min()` function in the `acquisition_month_cohort` example above.
+The dimension only works when you aggregate the many-side with an [aggregator function](/reference/aql/aggregator-functions), like using the `min()` function in the `acquisition_month_cohort` example above.
 
 :::tip
 For more in-depth explanation of this behavior, please refer to the following documents:
 - [Fan-out issues](/docs/joins/troubleshooting-fanout)
-- [Cross-Model Reference](/as-code/amql/cross-model-reference#cross-model-reference)
+- [Cross-Model Reference](/as-code/aql/learn/cross-model#cross-model-reference)
 :::
 
 ### Source model is on the many-side

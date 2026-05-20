@@ -66,7 +66,7 @@ While Holistics can execute queries on a data warehouse in a legacy Hive metasto
 Suggested Solutions/Workarounds:
     
 - Databricks recommends migrating tables managed by the Hive metastore to the Unity Catalog metastore. Guidelines for this process can be found [here](https://docs.databricks.com/en/data-governance/unity-catalog/migrate.html).
-- Although fetching the database schema is not possible, users can construct the modeling by creating [Query Models](/as-code/aml/query-model). However, creating [Table Models](/as-code/aml/table-model) will not be feasible without the database schema.
+- Although fetching the database schema is not possible, users can construct the modeling by creating [Query Models](/reference/aml/query-model). However, creating [Table Models](/reference/aml/table-model) will not be feasible without the database schema.
 
 ### How to query tables from multiple catalogs in Databricks?
 

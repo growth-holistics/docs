@@ -10,6 +10,7 @@ The Holistics CLI tool provides a powerful tooling to interact with Holistics se
 
 With the Holistics CLI, you can:
 
+- Sync local AML code with the Holistics cloud in continuous bidirectional sync
 - Compile AML files into JSON objects
 - Validate AML repositories for errors
 - Integrate and upload dbt models
@@ -128,5 +129,6 @@ The Holistics CLI is organized into several modules, each with its own set of co
 
 | Module | Description |
 |--------|-------------|
+| [`sync-code`](/docs/cli/sync-code) | Continuous bidirectional sync between local AML files and the Holistics cloud dev branch |
 | [`aml`](/docs/cli/aml) | AML-related commands |
 | [`dbt`](/docs/cli/dbt) | dbt-related commands |

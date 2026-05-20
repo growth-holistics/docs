@@ -1,18 +1,11 @@
 ---
-title: "Analyze Customer Order Frequency"
+title: "Customer Order Frequency"
 ---
-:::tip Knowledge Checkpoint
-A grasp of these concepts will help you understand this documentation better:
-
-- [Cross-Model Reference](/as-code/amql/cross-model-reference)
-- [dimensionalize](/as-code/reference/dimensionalize)
-
-:::
-
 ## Introduction
-Understanding customer order frequency is essential for businesses seeking to optimize their sales and marketing strategies. By analyzing how often customers make purchases, businesses can uncover valuable insights into customer behavior, loyalty, and revenue potential. 
 
-In this guide, we will walk you through how to produce effectively reusable metrics and visualizations in Holistics to showcase *Order Frequency* metrics
+This guide builds a **cumulative order-frequency distribution**: a chart that answers "what percent of our orders contain ≤ N items?" The X-axis is quantity-per-order, the Y-axis is order count, and a secondary line plots the running percentage.
+
+Along the way, it walks through four reusable AQL building blocks: `dimensionalize`, percent-of-total, nested aggregation, and `running_total`, all chained on top of each other.
 
 <div style={{textAlign: 'center'}}>
   <img src="https://cdn.holistics.io/guides/aql-cus-ord-frequency/cus-ord-frequency-7.png" width="1501" height="1177" />
@@ -23,41 +16,6 @@ In this guide, we will walk you through how to produce effectively reusable metr
 
 ## Setup 
 For this use case, we will work with `order_items` and `orders` tables from `e_commerce` datasets. `orders_items` has an N-1 relationship with orders 
-<Tabs defaultValue="1.0"
-values={[
-{label: "Initial Setup", value: '1.0'},
-{label: "Final Setup", value: '2.0'},
-]}>
-
-  <TabItem value = "1.0">
-
-```aml
-// order_items.model.aml
-Model order_items {
-  ...
-  dimension id {...}
-  dimension name {...}
-}
-// orders.model.aml
-Model orders {
-  ...
-  dimension id {...}
-  dimension created_at {}
-}
-// e_commerce.dataset.aml
-Dataset e_commerce {
-  ...
-  models: [order_items, orders]
-  relationships: [
-    relationship(order_items.user_id > orders.id, true)
-  ]
-}
-```
-
-  </TabItem>
-
-  <TabItem value = "2.0">
-
 ```aml
 // order_items.model.aml
 Model order_items {
@@ -113,14 +71,14 @@ Dataset e_commerce {
 }
 ```
 
-  </TabItem>
-</Tabs>
+  
+
 
 ## High-level flow 
 1. **Dimensionalize the metric**:  We already have a `quantity` dimension in `order_items`,  and we’ll extract the same dimension for `orders` without making any changes upstream. This dimension will serve as the X-axis later on.
 2. **Create `Count Orders` metric**: This metric will be used for the Y-Axis bar  
 3. **Create percent of total metric**: This metric will be used to calculate cumulative percent.  
-4. **Create nested aggregation and cumulative metric** : Once we have `Percent of Total` metric, we can use the `running_total` function to compute `Cumulative %` by running it on `Quanity per Order` dimension. This metric will be used for the second Y-Axis line
+4. **Create nested aggregation and cumulative metric** : Once we have `Percent of Total` metric, we can use the `running_total` function to compute `Cumulative %` by running it on `Quantity per Order` dimension. This metric will be used for the second Y-Axis line
 
 <div style={{textAlign: 'center'}}>
   <img src="https://cdn.holistics.io/guides/aql-cus-ord-frequency/cus-ord-frequency-1.png" width="2479" height="2908" />

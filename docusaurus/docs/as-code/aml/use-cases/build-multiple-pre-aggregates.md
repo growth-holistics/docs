@@ -116,7 +116,7 @@ As shown in this example, we have to repeat many things: `persistence`, `highest
 
 ## Refactoring using AML Extend
 
-Now let's refactor them for better reusability using [AML Extend](/as-code/aml/extend).
+Now let's refactor them for better reusability using [AML Extend](/reference/aml/extend).
 
 We can update the above codes using 2 steps:
 
@@ -184,7 +184,7 @@ Dataset movie_rating_analysis {
 
 Just like that, we reduced 66 lines of code into 35 lines of code, making it **more maintainable** and **more readable** at the same time.
 
-[AML Extend](/as-code/aml/extend) has made this so convenient!
+[AML Extend](/reference/aml/extend) has made this so convenient!
 
 <!-- 
 

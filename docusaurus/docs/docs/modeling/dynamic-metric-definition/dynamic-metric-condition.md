@@ -8,7 +8,7 @@ slug: "/docs/modeling/dynamic-metric-definition/dynamic-metric-condition"
 :::tip knowledge checkpoint
 A grasp of these concepts will help you understand this documentation better:
 - [Parameter Fields](/docs/modeling/param-fields)
-- [Where Function](/as-code/reference/where)
+- [Where Function](/reference/aql/where)
 :::
 
 ## Introduction
@@ -166,4 +166,4 @@ Dataset ecommerce {
 
 - [Dynamic Explore Conditions](/docs/modeling/dynamic-conditions) - For filtering at the explore level
 - [Dynamic Query Model](/docs/query-parameters) - For filtering at the SQL level
-- [Where Function Reference](/as-code/reference/where)
+- [Where Function Reference](/reference/aql/where)

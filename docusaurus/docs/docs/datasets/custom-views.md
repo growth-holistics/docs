@@ -196,7 +196,7 @@ Notes:
 
 ## Using Models from Modules in Dataset Views
 
-When working with models defined in [AML modules](/as-code/aml/module), you need to import them using the `use` keyword before referencing them in your dataset view.
+When working with models defined in [AML modules](/reference/aml/module), you need to import them using the `use` keyword before referencing them in your dataset view.
 
 Unlike other parts of the dataset definition where you can use the `module.model` syntax, dataset views require explicit imports to reference models from modules.
 

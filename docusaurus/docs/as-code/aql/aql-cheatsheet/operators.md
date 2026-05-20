@@ -1,6 +1,7 @@
 ---
 title: 'AQL Cheatsheet - Operators'
 description: "Quick Reference for AQL Operators"
+slug: '/reference/aql/operators'
 toc_max_heading_level: 2
 image: "https://media.holistics.io/if23iy-aql-quick-reference-background-2025031901.png"
 ---
@@ -86,7 +87,7 @@ products.name is not null
 ```
 
 ### Learn more
-[Text Operators (AQL Doc)](/as-code/reference/operator#text)
+[Text Operators (AQL Doc)](/reference/aql/operator#text)
 
 
 <!-- keywords
@@ -119,7 +120,7 @@ products.name not in ['Dandelion', 'Rock']
 ```
 
 ### Learn more
-[List Operators (AQL Doc)](/as-code/reference/operator#list)
+[List Operators (AQL Doc)](/reference/aql/operator#list)
 
 
 <!-- keywords
@@ -168,7 +169,7 @@ orders.is_paid is not null
 ```
 
 ### Learn more
-[Truefalse Operators (AQL Doc)](/as-code/reference/operator#truefalse)
+[Truefalse Operators (AQL Doc)](/reference/aql/operator#truefalse)
 
 
 <!-- keywords
@@ -283,7 +284,7 @@ products.profit / products.cost
 ```
 
 ### Learn more
-[Number Operators (AQL Doc)](/as-code/reference/operator#number)
+[Number Operators (AQL Doc)](/reference/aql/operator#number)
 
 
 <!-- keywords
@@ -292,7 +293,7 @@ where, filter, case when
 ## Datetime Operators
 
 ### Description
-Right hand side of datetime operator takes [a datetime scalar type](/as-code/date-format) as input and always starts with @ token. Datetimes can be expressed in a fully supported format as @YYYY-MM-DD HH:MM:SS, in shorter variations like @YYYY-MM, or a relative datetime (relative to the current real world time) like @(last 7 days).
+Right hand side of datetime operator takes [a datetime scalar type](/reference/aml/date-format) as input and always starts with @ token. Datetimes can be expressed in a fully supported format as @YYYY-MM-DD HH:MM:SS, in shorter variations like @YYYY-MM, or a relative datetime (relative to the current real world time) like @(last 7 days).
 
 ### Tags
 Operator, Condition
@@ -408,4 +409,4 @@ orders.created_at - interval(-1 month)
 ```
 
 ### Learn more
-[Datetime Operators (AQL Doc)](/as-code/reference/operator#datetime)
+[Datetime Operators (AQL Doc)](/reference/aql/operator#datetime)

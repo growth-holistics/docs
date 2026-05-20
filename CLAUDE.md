@@ -24,6 +24,44 @@ This is the Holistics documentation repository built with Docusaurus 3.x. It con
 - **Page titles**: Use sentence case (e.g., "Embed events")
 - **Sidebar labels**: Use title case (e.g., "Embed Events")
 
+### Punctuation: Using Em Dashes Sparingly
+
+Em dashes (—) are fine in moderation, but **AI writing overuses them** and that pattern is easy to spot. Aim for at most one em dash per page, and only when no other punctuation reads as cleanly. Prefer structured alternatives when they fit.
+
+**Do not use double hyphens (`--`) as a substitute for em dashes.** Either use a real em dash where appropriate, or rewrite with one of the alternatives below.
+
+**1. Section headers and code comments** → Always use colon (`:`)
+```markdown
+## filter(): narrow down a table
+// ✅ Good: explanation here
+```
+
+**2. Two independent clauses** → Use period (`.`)
+```markdown
+❌ Statement A -- statement B.
+✅ Statement A. Statement B.
+```
+
+**3. Inline asides and parenthetical explanations** → Use parentheses `()`
+```markdown
+❌ The metric adapts to context -- dimensions and filters give it shape
+✅ The metric adapts to context (dimensions and filters give it shape)
+✅ AQL (designed in the 1970s for querying tables) is not a fit
+```
+
+**4. Lists with terms** → Use colon (`:`)
+```markdown
+- **Term**: definition here
+```
+
+**Decision tree:**
+- Code comment, section header, or list? → `:`
+- Two complete sentences? → `.`
+- Aside or parenthetical? → `()`
+- None of the above and an em dash genuinely reads best? → `—` (use sparingly)
+
+**Why this matters:** Em dashes are overused by AI writing tools and create a distinctive pattern that readers associate with generated content. Using varied, contextually appropriate punctuation makes docs feel more human-authored.
+
 ## Essential Commands
 
 ### Development

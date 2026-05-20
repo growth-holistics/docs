@@ -3,7 +3,7 @@ title: "Key concepts"
 sidebar_label: "Key Concepts"
 ---
 
-This page defines the frequently used terms and concepts in Holistics, organized by where they sit in the architecture. They map to the two structural foundations described in [Why Holistics](/docs/difference): the expressive semantic layer, and analytics-as-code infrastructure.
+This page defines the frequently used terms and concepts in Holistics, organized by where they sit in the architecture. They map to the structural pieces described in [Why Holistics](/docs/difference): the expressive semantic layer where business logic lives, and the analytics-as-code infrastructure that keeps it durable.
 
 <img alt="Holistics architecture: source, modeling, execution, consumption, foundation layers" src="/img/key-concepts.svg" />
 
@@ -27,10 +27,10 @@ Where business logic lives as code. Models, datasets, metrics, and relationships
 | [**Dimension**](/docs/model-fields) | A non-aggregate field that references an underlying column or is derived using non-aggregate functions. |
 | [**Measure**](/docs/model-fields#measures) | An aggregating field created with aggregate functions (SUM, COUNT, etc.). Defined inside a model. |
 | [**Dataset**](/docs/datasets) | A curated collection of data models and their relationships. Datasets are the unit of self-service; business users explore datasets, and dashboards and charts build on top of them. |
-| [**Metric**](/docs/what-is-a-metric) | A full aggregation query written in AQL: composable, reusable, and independent of any single dataset or visualization. Metrics are first-class objects you can combine, transform, and reuse. |
-| [**AMQL**](/as-code/amql/) | The analytics-as-code language behind Holistics' expressive semantic layer. Has two parts: AML for modeling and AQL for querying. |
-| [**AML**](/as-code/aml/) | Analytics Modeling Language. Declarative language for models, datasets, dashboards, and relationships. Typed, reviewable, version-controllable. |
-| [**AQL**](/as-code/aql/) | Analytics Query Language. Composable query language where metrics are first-class objects. Compiles deterministically to SQL. |
+| [**Metric**](/as-code/aql/learn/what-aql-is-for) | A full aggregation query written in AQL: composable, reusable, and independent of any single dataset or visualization. Metrics are first-class objects you can combine, transform, and reuse. |
+| [**AMQL**](/as-code/amql/) | The analytics-as-code language behind Holistics' expressive semantic layer. Two parts: AML for modeling the semantic layer; AQL for querying it. |
+| [**AML**](/reference/aml/) | Analytics Modeling Language. The typed declarative language the semantic layer itself is written in: models, datasets, dashboards, and relationships. AML is what makes the semantic layer **programmable** (vs YAML configs). |
+| [**AQL**](/as-code/aql/) | Analytics Query Language. The composable query language layered on top of the AML-defined semantic layer. Metrics are first-class objects, not SQL strings. Compiles deterministically to SQL. |
 
 :::info
 **Metric vs. measure.** In the BI world, "metric" and "measure" are often used interchangeably. In Holistics specifically, a [measure is defined in a model](/docs/model-fields#measures), while a [metric is defined at the dataset level](/docs/metrics-in-datasets) and written in AQL.

@@ -54,7 +54,7 @@ Dashboard demo_func_ecommerce {
 
 **Requirements:** Charts must be arranged horizontally in a row.
 
-If you drag and drop charts manually, you'd spend quite some time obsessing over pixels to make sure they're perfectly aligned. A more automatic way is to calculate the arrangement automatically. You can use a combination of [AML Constant](/as-code/aml/constant) and [AML Function](/as-code/aml/func) to compute positions given some parameters such as width, height, padding, the number of charts.
+If you drag and drop charts manually, you'd spend quite some time obsessing over pixels to make sure they're perfectly aligned. A more automatic way is to calculate the arrangement automatically. You can use a combination of [AML Constant](/reference/aml/constant) and [AML Function](/reference/aml/func) to compute positions given some parameters such as width, height, padding, the number of charts.
 
 
 ```tsx

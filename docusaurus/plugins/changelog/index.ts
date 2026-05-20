@@ -40,10 +40,24 @@ const ChangelogPlugin: typeof pluginContentBlog =
       async loadContent() {
         const content = (await blogPlugin.loadContent?.())!;
 
+        // Sort published posts before upcoming ones so pagination fills
+        // page 1 with visible content before any future-dated posts.
+        const now = new Date();
+        const published = content.blogPosts.filter(
+          (p) => new Date(p.metadata.date) <= now,
+        );
+        const upcoming = content.blogPosts.filter(
+          (p) => new Date(p.metadata.date) > now,
+        );
+        content.blogPosts = [...published, ...upcoming];
+
         content.blogPosts.forEach((post, index) => {
-          const pageIndex = Math.floor(
-            index / (options.postsPerPage as number),
-          );
+          // Upcoming posts always link back to page 1 where the collapsible
+          // section lives, rather than the last paginated page.
+          const isUpcoming = new Date(post.metadata.date) > now;
+          const pageIndex = isUpcoming
+            ? 0
+            : Math.floor(index / (options.postsPerPage as number));
           // @ts-expect-error: TODO Docusaurus use interface declaration merging
           post.metadata.listPageLink = normalizeUrl([
             context.baseUrl,
@@ -69,7 +83,21 @@ const ChangelogPlugin: typeof pluginContentBlog =
           })
           .map((post) => post.metadata.permalink);
 
-        args.actions.setGlobalData({backlogPermalinks});
+        // Serializable metadata for upcoming posts so the listing page can
+        // render a collapsible section without needing the per-route MDX
+        // Content components (which aren't available on page 1).
+        const now = new Date();
+        const upcomingPosts = args.content.blogPosts
+          .filter((post) => new Date(post.metadata.date) > now)
+          .map((post) => ({
+            title: post.metadata.title,
+            date: post.metadata.date,
+            formattedDate: post.metadata.formattedDate,
+            permalink: post.metadata.permalink,
+            description: post.metadata.description,
+          }));
+
+        args.actions.setGlobalData({backlogPermalinks, upcomingPosts});
       },
 
       /**

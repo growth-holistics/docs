@@ -8,7 +8,7 @@ slug: /docs/persistence
 A grasp of these concepts will help you understand this documentation better:
 
 - [Query Models](/docs/query-models)
-- [AML Persistence Reference](/as-code/aml/persistence)
+- [AML Persistence Reference](/reference/aml/persistence)
 :::
 
 
@@ -147,7 +147,7 @@ If you want to reuse tables created through Holistics Persistence, we recommend 
 We will go into more details with each persistence type.
 
 :::tip
-Please check out the [AML Persistence](/as-code/aml/persistence) document for full syntax reference.
+Please check out the [AML Persistence](/reference/aml/persistence) document for full syntax reference.
 :::
 
 

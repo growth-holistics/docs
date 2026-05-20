@@ -6,7 +6,7 @@ date: 2026-05-01
 tags: [new-feature]
 ---
 
-<VideoPlayer src="https://media.holistics.io/d2cbb8e2-ask-ai-customization.mp4" />
+<VideoPlayer src="https://media.holistics.io/7ba45eef-white-label-ask-ai.mp4" />
 
 **Customize Ask AI Experience** lets Ask AI feel like a native part of your product.
 

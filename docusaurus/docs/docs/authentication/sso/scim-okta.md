@@ -18,7 +18,7 @@ These are instructions for setting up Holistics SCIM provisioning with Okta. If 
 
 :::warning Important
 
-Set up [group-to-role mapping](/docs/authentication/sso/scim#step-2-configure-group-to-role-mapping) (at least for the Admin role) **before** configuring SCIM in Okta. Otherwise, all synced users — including current admins — will default to the Viewer role, which could lock you out.
+Set up [group-to-role mapping](/docs/authentication/sso/scim#step-2-configure-group-to-role-mapping) (at least for the Admin role) **before** configuring SCIM in Okta. Otherwise, all synced users (including current admins) will default to the Viewer role, which could lock you out.
 
 :::
 
@@ -102,7 +102,7 @@ The group and its members will be synced to Holistics.
 
 :::warning
 
-Users in pushed groups must also be assigned to the Holistics app. Pushing a group alone does not assign its members — make sure each user is individually assigned or assigned through a group in the **Assignments** tab.
+Users in pushed groups must also be assigned to the Holistics app. Pushing a group alone does not assign its members (make sure each user is individually assigned or assigned through a group in the **Assignments** tab).
 
 :::
 

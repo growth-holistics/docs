@@ -62,7 +62,7 @@ Here is the general rule of thumb to help you decide which one to use:
 **Permission Settings** should always be used for security best practices.
 :::
 
-- **Control Settings** is a convenient method to set up default values for your embedded dashboard. It helps you control what data is initially displayed when the dashboard loads. For example, if a user clicks the "Europe" button in your application, you can set the region filter to default to "Europe" — so they see Europe data in dashboard first, but can still change to other values when interacting with the dashboard.
+- **Control Settings** is a convenient method to set up default values for your embedded dashboard. It helps you control what data is initially displayed when the dashboard loads. For example, if a user clicks the "Europe" button in your application, you can set the region filter to default to "Europe". This way, they see Europe data in the dashboard first, but can still change to other values when interacting with the dashboard.
 :::danger Important
 Although we do not provide the UI for the embedded viewers to modify these settings' values, it is still **possible for users to tamper with these values** on their ends.
 :::

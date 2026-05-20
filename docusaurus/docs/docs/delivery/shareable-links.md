@@ -63,14 +63,14 @@ You have a Revenue dashboard and want to share it with two external customers:
 - Customer B should only see revenue from VN
 
 **How to set up**
-1. Create two separate Shareable Links—one for each customer (Link A and Link B).
+1. Create two separate Shareable Links (one for each customer: Link A and Link B).
 2. For each link, define a permission condition in the Permission Settings section.
    - Link A: `country.code = 'US'`
    - Link B: `country.code = 'VN'`
 3. Anyone opening a link will only see the data allowed by its permission condition.
 
 ## Default Filter Settings
-Use **Default filter settings** in the Shareable Link settings to prefill filter values so viewers immediately see them when they first open the link. Prefilled values are only a starting point—viewers can change them as needed.
+Use **Default filter settings** in the Shareable Link settings to prefill filter values so viewers immediately see them when they first open the link. Prefilled values are only a starting point (viewers can change them as needed).
 
 <img alt="Default filter settings for a shareable link" title="" src="https://media.holistics.io/12afb5ae-shareable-link-modal.png" width="1218" height="872" />
 

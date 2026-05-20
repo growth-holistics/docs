@@ -26,7 +26,7 @@ description: "Underlying principles and philosophy behind how AMQL is designed"
 
 ## Reusability
 - Using reusable code makes it significantly easier and quicker to create new analytics logic. Additionally, defining analytics logic in reusable code simplifies maintenance and updates, ensuring that reports and dashboards more likely to remain up-to-date.
-- Unlike pure data serialization formats such as XML, JSON or YAML, AMQL provides ability to define [constants](/as-code/aml/constant), [functions](/as-code/aml/func), [modules](/as-code/aml/module) right inside the language. These mechanisms enable analysts to factor and abstract out repeated logic and reuse them across datasets and dashboards.
+- Unlike pure data serialization formats such as XML, JSON or YAML, AMQL provides ability to define [constants](/reference/aml/constant), [functions](/reference/aml/func), [modules](/reference/aml/module) right inside the language. These mechanisms enable analysts to factor and abstract out repeated logic and reuse them across datasets and dashboards.
 - Unlike SQL, AQL allows you to save query fragments for later reuse. These fragments can then be combined to create new variations of existing queries when the need arises.
 - Holistics will soon provide a packaging system and a central repository that allows users to import reusable code published by others. This will enable cross-organization reusability of analytics logic.
 

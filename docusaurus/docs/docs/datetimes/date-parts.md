@@ -25,7 +25,7 @@ Here's what you can extract from a timestamp like `2021-06-10 14:19:15`:
 
 | Date Parts functions | Output |
 | --- | --- |
-| By Quarter of Year | Q2 2021 |
+| By Quarter of Year | Q2 |
 | By Month of Year | June |
 | By ISO Week | W23 |
 | By Days of Week | Thursday |

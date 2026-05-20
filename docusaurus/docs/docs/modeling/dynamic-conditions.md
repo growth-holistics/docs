@@ -7,12 +7,12 @@ sidebar_label: "Dynamic Conditions"
 :::tip knowledge checkpoint
 A grasp of these concepts will help you understand this documentation better:
 - [Parameter Fields](/docs/modeling/param-fields)
-- [AQL Condition](/as-code/reference/aql-condition)
+- [AQL Condition](/reference/aql/aql-condition)
 :::
 
 ## Introduction
 
-With [AQL Conditions](/as-code/reference/aql-condition), you can filter data in the visualization's filter section using expressions like:
+With [AQL Conditions](/reference/aql/aql-condition), you can filter data in the visualization's filter section using expressions like:
 
 ```aml
 buyers.buyer_gender == 'female' and sellers.seller_gender == 'female'
@@ -92,7 +92,7 @@ Dataset ecom_transactions {
 
 ### Step 3: Use Parameter in AQL Condition
 
-In your visualization, add an [AQL Condition](/as-code/reference/aql-condition) that references the parameter. This filter applies to the entire explore, affecting all dimensions and metrics.
+In your visualization, add an [AQL Condition](/reference/aql/aql-condition) that references the parameter. This filter applies to the entire explore, affecting all dimensions and metrics.
 
 <img alt="UI showing where to add an AQL Condition in the visualization section" src="https://cdn.holistics.io/product/modeling-aql-condition-location-20241211-486.png" />
 
@@ -131,5 +131,5 @@ buyers.buyer_gender in [param_model.gender_param]
 
 - [Dynamic Metric Definition](/docs/modeling/dynamic-metric-definition) - For filtering inside metric definitions
 - [Dynamic Query Model](/docs/query-parameters) - For filtering at the SQL level
-- [AQL Condition Reference](/as-code/reference/aql-condition)
+- [AQL Condition Reference](/reference/aql/aql-condition)
 - [Parameter Fields](/docs/modeling/param-fields)

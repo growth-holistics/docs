@@ -3,6 +3,10 @@ title: "Date drills"
 description: "Date drills allow viewers to quickly change the time granularity of reports"
 ---
 
+:::tip AML Reference
+Writing date drill in code? See [DateDrillBlock](/reference/aml/date-drill-block) and [DateDrillInteraction](/reference/aml/dashboard-interactions).
+:::
+
 ## Introduction
 
 Date Drills allow viewers to quickly change the time granularity (year, quarter, month, week, day, hour, minute) of reports. This is useful when you need to **zoom out** to identify a trend or **zoom in** to examine the details in day-to-day operations.

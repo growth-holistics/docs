@@ -4,6 +4,10 @@ sidebar_label: "Mobile Responsiveness"
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 ---
 
+:::tip AML Reference
+For the full `CanvasLayout` syntax including mobile parameters, see [CanvasLayout](/reference/aml/canvas-layout).
+:::
+
 ## Introduction
 **Mobile view** (in Canvas dashboard) automatically adjusts the dashboards for different screen sizes across desktop and mobile devices.
 

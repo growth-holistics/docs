@@ -24,12 +24,12 @@ This means you cannot have multiple active relationships from `fct_orders` to `d
 
 Holistics provides two approaches to handle role-playing dimensions:
 
-1. **Using [`with_relationships()`](/as-code/reference/with_relationships)** - Define multiple relationships (only one active) and explicitly specify which relationship each metric should use
-2. **Using [`extend()`](/as-code/aml/extend)** - Create separate extended models for each role, avoiding the one-active-relationship limitation
+1. **Using [`with_relationships()`](/reference/aql/with_relationships)** - Define multiple relationships (only one active) and explicitly specify which relationship each metric should use
+2. **Using [`extend()`](/reference/aml/extend)** - Create separate extended models for each role, avoiding the one-active-relationship limitation
 
 Let's explore both approaches.
 
-## Approach 1: Using [`with_relationships()`](/as-code/reference/with_relationships)
+## Approach 1: Using [`with_relationships()`](/reference/aql/with_relationships)
 
 This approach uses a single date dimension with multiple relationships, where you explicitly specify which relationship to use for each metric.
 
@@ -179,7 +179,7 @@ This approach gives you:
 
 ## Approach 2: Using `extend()`
 
-[AML extend](/as-code/aml/extend) provides a cleaner way to implement role-playing dimensions without the one-active-relationship limitation. Instead of managing multiple relationships to one model, you create separate extended models for each role.
+[AML extend](/reference/aml/extend) provides a cleaner way to implement role-playing dimensions without the one-active-relationship limitation. Instead of managing multiple relationships to one model, you create separate extended models for each role.
 
 ### How it works
 
@@ -288,5 +288,5 @@ This approach offers:
 ## Additional resources
 
 - [Back to overview](/docs/modeling-patterns)
-- [AML extend documentation](/as-code/aml/extend)
-- [`with_relationships()` reference](/as-code/reference/with_relationships)
+- [AML extend documentation](/reference/aml/extend)
+- [`with_relationships()` reference](/reference/aql/with_relationships)

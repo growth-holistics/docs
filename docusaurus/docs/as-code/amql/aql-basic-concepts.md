@@ -15,12 +15,12 @@ On this page, we will go through a few basic concepts that you will encounter th
 ### Expression
 A “sentence” written in AQL code that, after being evaluated, will return something, like a table, a table column, or a scalar value. 
 
-For more details, please check out the [Expressions](/as-code/reference/expression) page.
+For more details, please check out the [Expressions](/reference/aql/expression) page.
 
 ### Model
 An abstract layer on top of your physical database tables that is defined in a `.model.aml` file in the AML modeling layer. A model contains information about the source type (table, or query), its dimensions, measures, and other meta-data like model documents, owners…
 
-For more details, please check out the [AML Data Model](/as-code/aml/model) page.
+For more details, please check out the [AML Data Model](/reference/aml/model) page.
 
 ### Iterate
 In AQL, “iterate” on a table means going through all rows of that table, and apply the same operation on each row.
@@ -47,9 +47,9 @@ This is one of the core features of AQL, that requires more reading to grasp. Bu
 ### Context
 Context encapsulates the necessary information to evaluate an expression, like the dimensions, relationships, and the filter condition that should be applied to the calculation…
 
-For a more detailed explanation, please check out the [Context](/as-code/amql/aql-concepts-context) page.    
+For a more detailed explanation, please check out the [Context](/as-code/aql/learn/metric-context) page.    
 
 ### Types
 Type can be understood as the “blueprint”, or the “category” of an object in AQL. Depending on its type, an object can have certain properties.
 
-For more detailed explanation, please check out the [Types](/as-code/reference/type-index) page.
+For more detailed explanation, please check out the [Types](/reference/aql/type-index) page.

@@ -8,7 +8,7 @@ description: "Embed a single Holistics dashboard into your own web application."
 
 ## Introduction
 
-Single Dashboard embedding lets you **embed a single Holistics dashboard** into your web application via an iframe. Your users see the dashboard directly inside your app — no separate login required. You control what data each viewer can access through row-level permissions.
+Single Dashboard embedding lets you **embed a single Holistics dashboard** into your web application via an iframe. Your users see the dashboard directly inside your app with no separate login required. You control what data each viewer can access through row-level permissions.
 
 If you need to embed multiple dashboards or enable self-service analytics for your users, check out [Embed Portal](/embedded/embed-portal/).
 
@@ -25,9 +25,9 @@ On the **backend**, your server generates the `token` using a secret key. The to
 
 Here's the high-level flow:
 
-1. **Create an embed link** — From your dashboard's settings, generate an `embed_code` (identifies the dashboard) and a `secret_key` (used to sign tokens).
-2. **Generate a token on your backend** — Build a JWT payload with settings, permissions, and filters, then sign it with the secret key. The Embedded Analytics Sandbox helps you generate this code interactively.
-3. **Embed the iframe in your frontend** — Construct the embed URL with `embed_code` and `token`, and add it to your page via an iframe.
+1. **Create an embed link**: From your dashboard's settings, generate an `embed_code` (identifies the dashboard) and a `secret_key` (used to sign tokens).
+2. **Generate a token on your backend**: Build a JWT payload with settings, permissions, and filters, then sign it with the secret key. The Embedded Analytics Sandbox helps you generate this code interactively.
+3. **Embed the iframe in your frontend**: Construct the embed URL with `embed_code` and `token`, and add it to your page via an iframe.
 
 :::tip Ready to implement?
 Head to the **[Quickstart](/embedded/quickstart)** for a full walkthrough with code examples in JavaScript, Python, and Ruby.

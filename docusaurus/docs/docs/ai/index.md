@@ -56,7 +56,7 @@ Admins can enable AI, control user access, configure data sharing, and connect c
 
 ## Extensibility
 
-Connect Holistics AI to your own tools using the [MCP Server](/docs/ai/mcp-server), or use [AI functions directly in your data warehouse](/docs/ai/run-ai-functions).
+Connect Holistics AI to your own tools using the [MCP Server](/docs/ai/connect-external-tools/mcp-server), or use [AI functions directly in your data warehouse](/docs/ai/run-ai-functions).
 
 ## Roadmap
 

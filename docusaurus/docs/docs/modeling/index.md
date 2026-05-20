@@ -1,28 +1,29 @@
 ---
-title: "Data Modeling Layer"
+title: "AML & Semantic Layer"
 slug: /docs/modeling/
+description: "The semantic layer is where business logic lives as code. This section covers building it: connecting your warehouse, defining models and relationships in AML, curating datasets, and the patterns that keep modeling DRY."
 ---
 
-## Introduction
+The **semantic layer** is the layer between your warehouse and everything that consumes data (dashboards, AI, embedded analytics, self-service). It's where models, dimensions, measures, datasets, and relationships are defined as composable code objects, and it's the substrate the rest of Holistics reasons from.
 
-At the core of Holistics is a **Data Modeling** layer. This modeling layer is where the data producers translate business logic into data logic, for example, dictating how metrics should be calculated from certain tables, or what tables can be joined together...
+Holistics's semantic layer is written in **[AML](/as-code/aml/)**, a typed language purpose-built for analytics modeling: first-class language constructs for models, datasets, and relationships, not YAML key-value structures. The companion query language **[AQL](/as-code/aql/)** queries the semantic layer; it gets its own section.
 
-Based on these mappings of business and data logic, when a non-technical user accesses certain metrics, Holistics uses them to construct SQL queries against your data warehouse.
+![Holistics architecture: source, modeling, execution, consumption](https://media.holistics.io/2fe4ecff-modeling-how-it-works.png)
 
+## What's in this section
 
-![Data Modeling Layer](https://cdn.holistics.io/guidebook/data-modeling-layer.png)
+The flow runs setup → language → building blocks → patterns → operations:
 
-## Overall architecture
+- **[Connect Database](/docs/connect/)**: plumb your warehouse so models have something to read from.
+- **[AML Overview](/as-code/aml/)**, **[Why AML vs YAML](/as-code/amql/aml-vs-yaml)**, **[Design Principles](/as-code/amql/design-principles)**: the language itself.
+- **[Build Data Models](/docs/data-model)** and **[Relationships](/docs/relationships)**: the atoms. Tables become models; foreign keys become declarative relationships.
+- **[Build Datasets](/docs/datasets)**: the unit of self-service. A dataset curates models into something business users can explore.
+- **[Modeling Patterns](/docs/modeling-patterns)** and **[Aggregate Awareness](/docs/aggregate-awareness)**: higher-level structures.
+- **[AML Reusability](/as-code/aml/reusability-overview)**: constants, functions, modules, extends, partials. The language features that keep large models DRY.
+- **[Date & Time](/docs/datetimes/timezones)**, **[Joins](/docs/joins/how-joins-work)**, **[Best Practices](/best-practices/modeling/intro)**: operational knowledge for production semantic layers.
 
-Holistics's Data Modeling Layer is the interface between your SQL database and the data exploration/reporting surface.
+## Where to start
 
-![Data Workflow](https://cdn.holistics.io/docs/readme/a29dd19-data-workflow.png)
-
-
-## Start modeling
-
-To get started with modeling in Holistics, please refer to the following documents:
-- [Development workspace](/docs/development/aml-studio): Overview of the workspace in which you will model your data
-- [Data Models](/docs/data-model): Introducing the concept of Data Model in Holistics
-- [Datasets](/docs/datasets): Introducing the concept of Dataset in Holistics
-
+- **New to Holistics?** Start with [Connect Database](/docs/connect/), then [Build Data Models](/docs/data-model).
+- **Coming from YAML-based tools?** Read [Why AML vs YAML](/as-code/amql/aml-vs-yaml) first.
+- **Migrating from Looker?** See the [Looker migration guide](/docs/from-others/looker/migration-guide).

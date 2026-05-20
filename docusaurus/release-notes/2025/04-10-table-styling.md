@@ -17,4 +17,4 @@ Whether you want subtle alignment with your brand or bold, eye-catching data dis
 
 <VideoPlayer src="https://cdn.holistics.io/product/docs-table-styling-20250307-681.mp4" />
 
-For more details, check out this doc: [Theme for Canvas Dashboard](https://docs.holistics.io/docs/dashboards/themes). 
+For more details, check out this doc: [Theme for Canvas Dashboard](https://docs.holistics.io/docs/admin/dashboard-themes). 
