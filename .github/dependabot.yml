@@ -1,0 +1,41 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /docusaurus
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      docusaurus:
+        patterns:
+          - "@docusaurus/*"
+          - "docusaurus-*"
+      babel:
+        patterns:
+          - "@babel/*"
+      react:
+        patterns:
+          - "react"
+          - "react-dom"
+          - "react-*"
+          - "@mdx-js/*"
+      emotion-mui:
+        patterns:
+          - "@emotion/*"
+          - "@mui/*"
+      security-patches:
+        update-types:
+          - "patch"
+    ignore:
+      - dependency-name: "react"
+        versions: ["19.x"]
+      - dependency-name: "react-dom"
+        versions: ["19.x"]
+      - dependency-name: "ag-grid-react"
+        versions: ["32.x", "33.x", "34.x", "35.x"]
+      - dependency-name: "@mui/material"
+        versions: ["6.x", "7.x", "8.x", "9.x"]
+      - dependency-name: "clsx"
+        versions: ["2.x"]
+      - dependency-name: "react-tooltip"
+        versions: ["5.x", "6.x"]
