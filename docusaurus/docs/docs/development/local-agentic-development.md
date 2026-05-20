@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 ## Introduction
 
-Local agentic BI development brings your coding agent (Claude Code, Cursor, GitHub Copilot, Codex) into your Holistics workflow. The agent edits AML on disk. The [MCP server](/docs/ai/connect-external-tools/mcp-server) gives it live access to your workspace (datasets, models, AQL execution). The [Holistics CLI](/docs/cli) keeps local files in continuous sync with a Holistics dev branch, so your in-app preview updates as the agent works.
+Holistics supports using a coding agent (Claude Code, Cursor, GitHub Copilot, Codex) for BI development. You edit AML locally in your IDE, the [Holistics CLI](/docs/cli) keeps those files in continuous sync with a cloud dev branch, and the [MCP server](/docs/ai/connect-external-tools/mcp-server) gives the agent access to your workspace to run queries, get sample data, or inspect data warehouse schemas.
 
 <VideoPlayer src="https://media.holistics.io/10c27b47--Captions--Local-dev-experience.mp4" width="100%" />
 
