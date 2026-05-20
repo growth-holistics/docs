@@ -546,3 +546,53 @@ html[data-theme='dark'] .columnBadgeReleased {
     transition: none;
   }
 }
+
+/* Expanded video overlay — rendered in parent document above the roadmap modal */
+.videoExpandOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.videoExpandContent {
+  position: relative;
+  width: 90%;
+  max-width: 1600px;
+}
+
+.videoExpandClose {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.videoExpandClose:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.videoExpandClose svg {
+  width: 16px;
+  height: 16px;
+}
+
+.videoExpandPlayer {
+  width: 100%;
+  height: auto;
+  max-height: 90vh;
+  border-radius: 8px;
+  object-fit: contain;
+}

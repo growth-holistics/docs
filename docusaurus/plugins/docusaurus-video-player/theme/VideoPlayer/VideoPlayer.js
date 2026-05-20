@@ -2,6 +2,10 @@ import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import styles from './styles.module.css';
 
+function isInIframe() {
+  try { return window.self !== window.top; } catch { return true; }
+}
+
 const VideoPlayer = ({ src, width, height, muted = true, loop = true, autoPlay = true }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const inlineVideoRef = useRef(null);
@@ -30,6 +34,17 @@ const VideoPlayer = ({ src, width, height, muted = true, loop = true, autoPlay =
       setWasPlaying(!inlineVideoRef.current.paused);
       inlineVideoRef.current.pause();
       setCurrentTime(inlineVideoRef.current.currentTime);
+    }
+    if (isInIframe()) {
+      try {
+        window.parent.postMessage(
+          { type: 'video-expand', src },
+          window.location.origin,
+        );
+      } catch {
+        setIsExpanded(true);
+      }
+      return;
     }
     setIsExpanded(true);
   };
