@@ -143,7 +143,7 @@ You can also explore a report / dashboard widget's result by clicking on it and 
 
 ### Share dataset
 
-Just like with your reports, dashboard or KPI metric sheets, you can share Datasets to specific users or groups. Sharing a folder will automatically share all items inside.
+You can share datasets to specific users or groups. Note that while you can group dashboards or reports into a folder and share them all at once, this is not supported for datasets — each dataset must be shared individually. This is because datasets represent the underlying data model and can expose large portions of your database or multiple tables at once.
 
 <!-- <img alt="" title="" src="https://cdn.holistics.io/docs/readme/614d7f0-share_ds.png" width="786" height="474" /> -->
 
