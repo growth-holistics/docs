@@ -373,6 +373,11 @@ const sidebars = {
           type: "category",
           label: "Joins",
           items: [
+            {
+              type: "doc",
+              id: "docs/joins/relationships-vs-joins",
+              label: "Relationships vs Joins",
+            },
             "docs/joins/how-joins-work",
             {
               type: "doc",
