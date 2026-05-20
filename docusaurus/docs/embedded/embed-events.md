@@ -47,6 +47,18 @@ Communication flows in two directions between your application (the host) and th
 Embed events are currently under design and development. The event names, payloads, and behavior described below may change before general availability.
 :::
 
+| Event | Direction | Description |
+|-------|-----------|-------------|
+| [`embed:loaded`](#embedloaded) | **iframe** to **host** | Fires when the embed is ready. Includes a list of all available dashboards and datasets. |
+| [`page:change`](#pagechange) | **host** to **iframe** | Switch the iframe to a different dashboard or object without reloading. |
+| [`page:changed`](#pagechanged) | **iframe** to **host** | Fires after a navigation action completes. Echoes back the current page path. |
+| [`dashboard:run`](#dashboardrun) | **host** to **iframe** | Refresh the current dashboard. |
+| [`dashboard:loaded`](#dashboardloaded) | **iframe** to **host** | Fires when a dashboard finishes loading. |
+| [`dashboard:filters:apply`](#dashboardfiltersapply) | **host** to **iframe** | Apply filter values to the embedded dashboard. |
+| [`dashboard:filters:applied`](#dashboardfiltersapplied) | **iframe** to **host** | Fires when filters are applied, either by the user or via `dashboard:filters:apply`. |
+| [`embed:token:refresh`](#embedtokenrefresh) | **host** to **iframe** | Pass a new JWT token to extend the embed session. |
+| [`embed:error`](#embederror) | **iframe** to **host** | Fires when an error occurs inside the embed. |
+
 ### Host to iframe
 
 Your app sends these commands to control the embedded dashboard:
