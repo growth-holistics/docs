@@ -6,7 +6,11 @@ image: "https://cdn.holistics.io/product/modeling-dev-prod-intro-20240911-268.pn
 ---
 
 :::info
-Holistics support this thanks to our ability to define [dynamic data sources](/docs/development/dynamic-data-source).
+Holistics supports this thanks to our ability to define [dynamic data sources](/docs/development/dynamic-data-source).
+:::
+
+:::warning Model Persistence
+Dynamic Dev/Prod Environment does not support Query Model Persistence. Please check your data model persistence before using this feature.
 :::
 
 ## Introduction
