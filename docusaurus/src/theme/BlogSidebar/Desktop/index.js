@@ -3,6 +3,7 @@ import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import {translate} from '@docusaurus/Translate';
 import {usePluginData} from '@docusaurus/useGlobalData';
+import {useLocation} from '@docusaurus/router';
 import ChevronIcon from '@site/src/components/icons/ChevronIcon';
 import styles from './styles.module.css';
 
@@ -10,7 +11,12 @@ const UPCOMING_LABEL = 'Upcoming releases';
 
 function CollapsibleGroup({group, isBacklog}) {
   const isUpcoming = group.title === UPCOMING_LABEL;
-  const [collapsed, setCollapsed] = useState(isUpcoming);
+  const {pathname} = useLocation();
+  const normalize = (p) => p.replace(/\/$/, '');
+  const containsActive = group.items.some(
+    (item) => normalize(item.permalink) === normalize(pathname),
+  );
+  const [collapsed, setCollapsed] = useState(isUpcoming && !containsActive);
 
   const titleContent = (
     <>
