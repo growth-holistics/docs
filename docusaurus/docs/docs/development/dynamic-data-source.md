@@ -4,6 +4,10 @@ description: "Point your dashboards/reports to different data source dynamically
 image: "https://cdn.holistics.io/product/modeling-dynamic-ds-new-20241021-332.png"
 ---
 
+:::warning Model Persistence
+Dynamic Data Source does not support Query Model Persistence. Please check your data model persistence before using this feature.
+:::
+
 ## Use Case
 
 In some scenario, you want to **point the dashboards to different data source (database or data warehouse) dynamically**, based on who's viewing the report or whether it's in production or dev mode.
