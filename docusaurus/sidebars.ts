@@ -807,6 +807,15 @@ const sidebars = {
             "docs/continuous-integration/automatic-dbt-integration",
           ],
         },
+        {
+          type: "category",
+          label: "DataHub Integration",
+          link: { type: "doc", id: "docs/datahub-integration/index" },
+          items: [
+            "docs/datahub-integration/index",
+            "docs/datahub-integration/setup",
+          ],
+        },
         { type: "doc", id: "docs/development/local-agentic-development" },
         { type: "doc", id: "docs/development/vscode-extension" },
       ],
