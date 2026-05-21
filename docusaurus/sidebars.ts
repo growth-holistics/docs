@@ -1284,6 +1284,21 @@ const sidebars = {
       ],
     },
 
+    // ===== Integrations =====
+    {
+      type: "category",
+      label: "Integrations",
+      collapsible: false,
+      items: [
+        { type: "doc", id: "docs/integrations/slack", label: "Slack" },
+        { type: "link", label: "Git", href: "/docs/git-version-control/" },
+        { type: "link", label: "dbt", href: "/docs/dbt-integration/" },
+        { type: "link", label: "DataHub", href: "/docs/datahub-integration/" },
+        { type: "link", label: "Google Sheets", href: "/docs/delivery/google-sheets" },
+        { type: "link", label: "Webhook", href: "/docs/delivery/webhook" },
+      ],
+    },
+
     // ===== Look & Feel =====
     {
       type: "category",

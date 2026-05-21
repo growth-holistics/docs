@@ -1869,6 +1869,6 @@ redirects:
   - src: /docs/ai/connect-external-tools/openai-api
     dst: /docs/ai/connect-external-tools/build-custom-ai-application
 
-  # Redirect for slack bot page # https://holistics.slack.com/archives/CCEE06NMQ/p1779323808924259
+  # 2026-05-21: Slack Marketplace listing now points to /docs/integrations/slack hub page (see https://holistics.slack.com/archives/CCEE06NMQ/p1779323808924259)
   - src: /slack-integrations
-    dst: /docs/delivery/slack-schedules
+    dst: /docs/integrations/slack
