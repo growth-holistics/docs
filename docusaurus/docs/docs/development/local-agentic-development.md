@@ -36,6 +36,7 @@ Before you begin, make sure you have:
 ## How it fits together
 
 <!-- Diagram source: https://claude.ai/design/p/ccad23ff-dfa8-4a3d-8c41-0eac8a160448?file=Local+Dev+Diagram+v2.html -->
+
 ![Local agentic development — how it fits together](https://media.holistics.io/b2252252-ai-local-dev-workflow.png)
 
 ## Setup
@@ -75,13 +76,54 @@ your-holistics-repository/
 
 First, install the Holistics CLI. See [CLI installation](/docs/cli) for platform-specific instructions.
 
-Then authenticate with your Holistics API key (find it under `Account Settings` in Holistics).
+Then authenticate. The CLI supports two methods: OAuth (recommended) and API key.
 
-![](https://media.holistics.io/4a2b763e-account-settings.png)
+#### Option A: OAuth login (recommended)
 
-Pick your region:
+Run `holistics auth` with your region. The CLI opens your browser to complete login, no API key to create or copy.
 
 <p className="picker-label">App domain</p>
+
+<Tabs groupId="holistics-region" queryString className="tabs--button">
+  <TabItem value="apac" label="APAC (secure.holistics.io)">
+
+    ```bash
+    holistics auth secure
+    ```
+
+  </TabItem>
+  <TabItem value="us" label="US (us.holistics.io)">
+
+    ```bash
+    holistics auth us
+    ```
+
+  </TabItem>
+  <TabItem value="eu" label="EU (eu.holistics.io)">
+
+    ```bash
+    holistics auth eu
+    ```
+
+  </TabItem>
+  <TabItem value="custom" label="Custom domain">
+
+    Pass the full custom domain as the address:
+
+    ```bash
+    holistics auth <your-domain>.holistics.io
+    ```
+
+  </TabItem>
+</Tabs>
+
+![oauth-popup](https://media.holistics.io/4560b65d-oauth-popup.png)
+
+#### Option B: API key
+
+Find your API key under `Account Settings` in Holistics and pass it as the second argument.
+
+![](https://media.holistics.io/4a2b763e-account-settings.png)
 
 <Tabs groupId="holistics-region" queryString className="tabs--button">
   <TabItem value="apac" label="APAC (secure.holistics.io)">
@@ -106,8 +148,6 @@ Pick your region:
 
   </TabItem>
   <TabItem value="custom" label="Custom domain">
-
-    Pass the full custom domain as the address:
 
     ```bash
     holistics auth <your-domain>.holistics.io <api_key>
@@ -140,9 +180,9 @@ Leave this running in a terminal tab while you work. Local file saves push to th
 
 To stop the sync, press `Ctrl+C`.
 
-### 4. Connect the MCP server to your agent
+### 4. Give your agent MCP tools
 
-The [Holistics MCP Server](/docs/ai/connect-external-tools/mcp-server) gives your coding agent live, read-only access to your Holistics workspace. With it connected, the agent can:
+MCP tools give your coding agent live, read-only access to your Holistics workspace. With them, the agent can:
 
 - Explore datasets, models, and dimensions before suggesting changes
 - Execute AQL queries to validate logic against real data
@@ -150,13 +190,51 @@ The [Holistics MCP Server](/docs/ai/connect-external-tools/mcp-server) gives you
 - Inspect data sources and table schemas
 - Search Holistics docs
 
-Without MCP, the agent is guessing at your AML from filenames and conventions. With it, the agent can read your actual models and run AQL before suggesting changes. See the [MCP Server guide](/docs/ai/connect-external-tools/mcp-server) for setup in Claude Code, Cursor, Codex, and other clients.
+Without MCP, the agent is guessing at your AML from filenames and conventions. With it, the agent can read your actual models and run AQL before suggesting changes.
+
+You have two ways to enable these tools:
+
+#### Option A: `holistics mcp` CLI (recommended)
+
+If you already authenticated the CLI in step 3, you can invoke MCP tools directly. No extra MCP server setup or per-agent configuration needed.
+
+List available tools:
+
+```bash
+holistics mcp
+```
+
+Inspect a tool's schema:
+
+```bash
+holistics mcp execute_aql --help
+```
+
+Call a tool:
+
+```bash
+holistics mcp list_datasets '{}'
+holistics mcp execute_aql '{"dataset_name":"sales","query":"..."}'
+echo '{"dataset_name":"sales"}' | holistics mcp fetch_dataset
+```
+
+By default this targets the Development environment. Use `--live` to hit the published Reporting environment:
+
+```bash
+holistics mcp --live list_datasets '{}'
+```
+
+Your coding agent can shell out to `holistics mcp <tool> <params>` for any task that needs workspace context.
+
+#### Option B: Holistics MCP Server
+
+If your agent has native MCP client support (Claude Code, Cursor, Codex, etc.), connect it to the [Holistics MCP Server](/docs/ai/connect-external-tools/mcp-server) for a tighter integration. See the [MCP Server guide](/docs/ai/connect-external-tools/mcp-server) for client-specific setup.
 
 ### 5. Install Holistics skills
 
-The [holistics/skills](https://github.com/holistics/skills) repo packages reusable AML/AQL/analytics workflows as plugins your agent can invoke. The most relevant one for local development:
+The [holistics/skills](https://github.com/holistics/skills) repository packages reusable AML/AQL/analytics workflows as plugins your agent can invoke. The most relevant one for local development:
 
-- `holistics-development`: building AMQL projects (models, datasets, dashboards) with coding agents
+- **`holistics-development`**: building AMQL (models, datasets, dashboards) with coding agents
 
 Install in Claude Code via the plugin marketplace:
 
@@ -166,11 +244,29 @@ Install in Claude Code via the plugin marketplace:
 
 Then install via `/plugin` > `Marketplaces` > `holistics-skills` > `Browse plugins` > `holistics-development`.
 
-For other AI agents, import the skill files directly from the repo.
+For other AI agents, import the skill files directly from the repository.
 
 ## Daily workflow
 
 With the pieces above wired up, the loop looks like:
+
+```diagram
+   ╭─────────────────╮     describe change      ╭──────────────────╮
+   │       You       │ ───────────────────────▶ │   Coding Agent   │
+   ╰────────▲────────╯                          ╰─────────┬────────╯
+            │                                             │
+   preview  │                                             │ explore + query
+   + tweak  │                                             │ (CLI + Skill)
+            │                                             ▼
+   ╭────────┴────────╮                          ╭──────────────────╮
+   │  Holistics UI   │                          │  Local AML files │
+   │   (dev branch)  │                          │     (in IDE)     │
+   ╰────────▲────────╯                          ╰─────────┬────────╯
+            │                                             │
+            │           holistics sync-code               │
+            ╰─────────────────◀───────────────────────────╯
+                       bidirectional sync
+```
 
 1. Open your project in your agent and describe the change you want: a new model, a new metric, a dashboard tweak.
 2. The agent explores your workspace through MCP, edits AML files locally, and follows the patterns from the installed skills.
