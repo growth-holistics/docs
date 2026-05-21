@@ -10,7 +10,7 @@ Holistics is an **AI analytics platform** for teams that need governed, trustwor
 With Holistics, you can:
 
 - **Trust your AI analytics.** Holistics AI reasons over your governed metric definitions rather than raw tables, so answers stay consistent with the numbers your team already uses.
-- **Give business users real self-service.** Cohort retention, period comparisons, running totals, and ratios across grains can be explored inside the semantic layer instead of being exported to spreadsheets.
+- **Give business users real self-service.** Business users can answer their own questions inside the governed semantic layer instead of filing analyst tickets. The layer is expressive enough to handle complex follow-ups (cohort retention, period comparisons, ratios across grains), so exploration doesn't dead-end in spreadsheets.
 - **Manage analytics like software.** Every model, metric, and dashboard is defined as code, version-controlled in Git, and promoted through environments. Pull requests, code review, and rollbacks all work the way they do for application code.
 
 ### How Holistics is built differently
