@@ -5,17 +5,21 @@ sidebar_label: 'Introduction'
 description: "Holistics is an AI analytics platform with a programmable semantic layer (AML) and a composable query language for metrics on top (AQL). Every definition is version-controlled as code so AI and humans reason from the same governed business logic."
 ---
 
-Holistics is an **AI analytics platform** built on a uniquely expressive semantic layer.
+Holistics is an **AI analytics platform** for teams that need governed, trustworthy answers — from dashboards, from self-service, and from AI.
 
-Most BI tools now ground their AI in a semantic layer. The problem is depth: most semantic layers can only express first-order queries (slice, filter, group), so AI hits a ceiling on real analytical questions like period comparisons, cohort retention, and ratios across grains. It inherits the limits of the layer underneath.
+With Holistics, you can:
 
-Holistics is built differently:
+- **Trust your AI analytics.** Holistics AI reasons over your governed metric definitions, not raw tables, so answers stay consistent with the numbers your team already uses.
+- **Give business users real self-service.** Cohort retention, period comparisons, running totals, ratios across grains: explored inside the semantic layer, not exported to spreadsheets.
+- **Manage analytics like software.** Every model, metric, and dashboard is defined as code, version-controlled in Git, and promoted through environments. Reviewable, durable, auditable.
 
-- **A programmable semantic layer.** Most BI tools define their semantic layer in YAML configs, which are schemaless, error-prone, and require Jinja workarounds for any reuse. Holistics uses [AML](/reference/aml/), a typed modeling language where models, dimensions, measures, and relationships are first-class language constructs. Modules, extends, partials, conditionals, IDE tooling. A real language built for analytics modeling, not generic key-value configs.
+### How Holistics is built differently
+
+Most BI tools now ground their AI in a semantic layer, but the layer underneath can only express first-order queries (slice, filter, group). AI hits a ceiling on real analytical questions like period comparisons, cohort retention, and ratios across grains, and self-service stops at simple breakdowns. Holistics is built on a deeper foundation:
+
+- **A programmable semantic layer.** Most BI tools define their semantic layer in YAML configs, which are schemaless, error-prone, and require Jinja workarounds for any reuse. Holistics uses [AML](/as-code/aml/), a typed modeling language where models, dimensions, measures, and relationships are first-class language constructs. Modules, extends, partials, conditionals, IDE tooling. A real language built for analytics modeling, not generic key-value configs.
 - **A composable query language on top.** Most semantic layers treat metrics as SQL strings that can't combine or reuse. [AQL](/as-code/aql/) treats metrics as first-class composable objects, so period comparisons, cohort retention, and ratios across grains stay inside the metric layer instead of leaking into derived tables and spreadsheets.
 - **Analytics-as-code infrastructure.** Most BI tools are UI-first with Git bolted on as an afterthought (if at all). In Holistics, every definition is version-controlled in Git from day one, reviewable through pull requests, and promotable through environments. Code is the source of truth, not a side effect.
-
-This is why trusted AI analytics, governed self-service, and embedded analytics actually work in practice. AI doesn't guess from raw tables; it reasons from the same governed business definitions your team uses. Self-service goes beyond slice-and-dice because cohort retention, period comparisons, and ratios across grains stay inside the governed semantic layer instead of leaking into spreadsheets and one-off SQL.
 
 <img alt="How Holistics fits in your Data Stack" title="" src="https://cdn.holistics.io/docs/Intro/holistics_fit_data_stack.jpg" />
 
