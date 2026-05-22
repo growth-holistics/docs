@@ -1422,6 +1422,7 @@ const sidebars = {
             },
             "reference/aml/dashboard-interactions",
             "reference/aml/canvas-layout",
+            "reference/aml/tab-layout",
             "reference/aml/theme",
           ],
         },

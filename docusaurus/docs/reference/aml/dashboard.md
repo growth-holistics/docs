@@ -38,7 +38,7 @@ description                                 | Specify dashboard description
 theme                                       | Apply a theme to the dashboard. Accepts a pre-built theme name, a custom `PageTheme` object, or an extended theme. See [AML Theme](/reference/aml/theme)
 block                                       | Define blocks in the dashboard
 interactions                                | Define how blocks interact with each other in the dashboard
-view                                        | Define dashboard layout - how blocks are positioned in the dashboard
+view                                        | Define dashboard layout. Accepts `CanvasLayout`, `LinearLayout`, or `TabLayout`.
 settings                                    | Define dashboard settings
 
 
@@ -152,5 +152,6 @@ Dashboard themes are defined using `PageTheme`, `BlockTheme`, and `VizTheme` AML
 
 - [Dashboard Blocks](/reference/aml/dashboard-blocks): TextBlock, VizBlock, FilterBlock, DateDrillBlock parameter reference
 - [Dashboard Interactions](/reference/aml/dashboard-interactions): DateDrillInteraction and CustomMapping reference
-- [CanvasLayout](/reference/aml/canvas-layout): view layout and block positioning reference
+- [CanvasLayout](/reference/aml/canvas-layout): pixel-positioned view layout and block positioning reference
+- [TabLayout](/reference/aml/tab-layout): tabbed view layout reference
 - [Canvas Dashboards](/docs/dashboards/): concept guide and UI walkthrough
