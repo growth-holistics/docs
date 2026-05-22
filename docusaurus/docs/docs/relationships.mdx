@@ -120,10 +120,7 @@ Currently, this feature is available for the following databases:
 
 ## How Holistics builds JOINs
 
-When you use fields from different models in a report, Holistics walks your relationship definitions to generate the correct JOIN statements. The rules are straightforward:
-
-- **Many-to-one (n-1)**: the JOIN direction is fixed (from the "many" side to the "one" side `A LEFT JOIN B`)
-- **One-to-one (1-1)**: both directions are valid, so Holistics applies a `FULL JOIN`
+When you use fields from different models in a report, Holistics walks your relationship definitions to generate the correct JOIN statements. Holistics uses `LEFT JOIN` for both `many-to-one` and `one-to-one` relationships. For `many-to-one`, the model on the "many" side goes on the left of the join.
 
 You may also see `SELECT DISTINCT` in the generated SQL. This happens for two reasons: to prevent fan-out (see below) and to avoid showing duplicate rows where the underlying data contains them.
 
