@@ -1,7 +1,7 @@
 ---
 slug: ai-local-development
-title: "[Beta] 💻 Local development with AI agents"
-sidebar_label: "[Beta] 💻 Local Development with AI"
+title: "💻 [Beta] Local development with AI agents"
+sidebar_label: "💻 [Beta] Local Development with AI"
 description: "Coming soon: use local AI agents like Claude Code, Cursor, or GitHub Copilot alongside Holistics through MCP."
 date: 2026-06-23
 roadmap_status: upcoming
