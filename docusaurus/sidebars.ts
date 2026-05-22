@@ -61,6 +61,10 @@ const sidebars = {
         {
           type: "category",
           label: "Coming From Other BI Tools",
+          link: {
+            type: "doc",
+            id: "docs/from-others/index",
+          },
           items: [
             {
               type: "category",

@@ -4,6 +4,8 @@ slug: /docs/from-others/power-bi/
 description: "If you come from a Power BI background, learn the differences and similarities between Power BI and Holistics, and how to migrate your Power BI work to Holistics."
 ---
 
+<img alt="power-bi-to-holistics" title="" src="https://media.holistics.io/c8ad89e4-power-bi-to-holistics.png" width="1196" height="352" />
+
 :::info
 This document was written in May 2026, and may have become inaccurate as Holistics and Power BI continue to improve their products.
 :::
@@ -18,11 +20,11 @@ If you're new here, start with the [Conceptual Differences](/docs/from-others/po
 
 Both Power BI and Holistics are end-to-end BI platforms that let analysts define a **semantic layer** once and let business users explore and visualize data on top of it. Both support:
 
-* A **modeling layer** with tables/models, relationships, and reusable measures
-* A **self-service experience** for business users to build their own visualizations
-* **Row-level security** and governance controls over what each user can see
-* **Embedded analytics** for delivering dashboards inside other applications
-* **As-code** project formats (Power BI's `.pbip` / TMDL and Holistics' AMQL) that enable version control and code review workflows
+- A **modeling layer** with tables/models, relationships, and reusable measures
+- A **self-service experience** for business users to build their own visualizations
+- **Row-level security** and governance controls over what each user can see
+- **Embedded analytics** for delivering dashboards inside other applications
+- **As-code** project formats (Power BI's `.pbip` / TMDL and Holistics' AMQL) that enable version control and code review workflows
 
 ## High level differences
 
@@ -45,10 +47,11 @@ Power BI's traditional `.pbix` is a binary file that doesn't diff well. The newe
 ### Reusability
 
 Power BI semantic models are scoped to a workspace, and reusing logic across reports often means copying tables or measures. Holistics is built around a **reusability-first philosophy**:
-* Models are reusable across datasets
-* Metrics are reusable across dashboards
-* Dimensions and measures are reusable within a model
-* [Modules](/reference/aml/module) let you organize and share code across projects
+
+- Models are reusable across datasets
+- Metrics are reusable across dashboards
+- Dimensions and measures are reusable within a model
+- [Modules](/reference/aml/module) let you organize and share code across projects
 
 ### Authoring tool
 
@@ -70,5 +73,5 @@ Both Holistics and Power BI support embedding dashboards into customer applicati
 
 ## What's in this section
 
-* **[Conceptual Differences](/docs/from-others/power-bi/conceptual-differences)** — A side-by-side mapping of Power BI concepts to Holistics concepts, with deeper explanations of where the two platforms diverge.
-* **[Migration Overview](/docs/from-others/power-bi/migrating-to-holistics)** — A high-level guide for migrating a Power BI project to Holistics, including how to convert tables, relationships, DAX measures, calculated columns, and reports.
+- **[Conceptual Differences](/docs/from-others/power-bi/conceptual-differences)** — A side-by-side mapping of Power BI concepts to Holistics concepts, with deeper explanations of where the two platforms diverge.
+- **[Migration Overview](/docs/from-others/power-bi/migrating-to-holistics)** — A high-level guide for migrating a Power BI project to Holistics, including how to convert tables, relationships, DAX measures, calculated columns, and reports.
