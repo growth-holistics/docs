@@ -5,6 +5,8 @@ sidebar_label: 'Introduction'
 description: "Holistics is an AI analytics platform with a programmable semantic layer (AML) and a composable query language for metrics on top (AQL). Every definition is version-controlled as code so AI and humans reason from the same governed business logic."
 ---
 
+## What is Holistics?
+
 Holistics is an **AI analytics platform** for teams that need governed, trustworthy answers across dashboards, self-service, and AI.
 
 With Holistics, you can:
@@ -13,7 +15,7 @@ With Holistics, you can:
 - **Give business users real self-service.** Business users can answer their own questions inside the governed semantic layer instead of filing analyst tickets. The layer is expressive enough to handle complex follow-ups (cohort retention, period comparisons, ratios across grains), so exploration doesn't dead-end in spreadsheets.
 - **Manage analytics like software.** Every model, metric, and dashboard is defined as code, version-controlled in Git, and promoted through environments. Pull requests, code review, and rollbacks all work the way they do for application code.
 
-### How Holistics is built differently
+## How Holistics is built differently
 
 Most BI tools now ground their AI in a semantic layer, but the layer underneath can only express first-order queries (slice, filter, group). AI hits a ceiling on real analytical questions like period comparisons, cohort retention, and ratios across grains, and self-service stops at simple breakdowns. Holistics is built on a deeper foundation:
 
