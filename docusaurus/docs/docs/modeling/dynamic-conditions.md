@@ -124,7 +124,7 @@ buyers.buyer_gender == (param_model.gender_param | first())
 
 **For multi-value filters**, use the `in` operator:
 ```aml
-buyers.buyer_gender in [param_model.gender_param]
+buyers.buyer_gender in param_model.gender_param
 ```
 
 ## See Also
