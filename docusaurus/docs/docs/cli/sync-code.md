@@ -31,3 +31,5 @@ Run from the project root:
 cd your-holistics-repo
 holistics sync-code .
 ```
+
+![](https://media.holistics.io/b13f5d0b-CleanShot-2026-05-14-at-16-49-16.gif)
