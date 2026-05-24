@@ -32,4 +32,4 @@ cd your-holistics-repo
 holistics sync-code .
 ```
 
-![](https://media.holistics.io/b13f5d0b-CleanShot-2026-05-14-at-16-49-16.gif)
+<img alt="Demonstration of the Holistics CLI sync-code command showing bidirectional synchronization" src="https://media.holistics.io/b13f5d0b-CleanShot-2026-05-14-at-16-49-16.gif" width="800" />
