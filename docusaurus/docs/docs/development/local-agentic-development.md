@@ -72,7 +72,7 @@ your-holistics-repository/
 
 Open the project in Claude Code, then install the [holistics/skills](https://github.com/holistics/skills) plugin from the marketplace:
 
-```
+```text
 /plugin marketplace add holistics/skills
 ```
 
