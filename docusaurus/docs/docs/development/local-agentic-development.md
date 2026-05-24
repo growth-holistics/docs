@@ -94,7 +94,7 @@ The skill walks you through and automatically handles:
 - Connecting the [MCP server](/docs/ai/connect-external-tools/mcp-server) to your agent
 - Starting a continuous `holistics sync-code` session
 
-Follow the prompts from the skill. When it completes, your agent is connected to your workspace and sync is running.
+Follow the prompts from the skill. When it completes, the skill connects your agent to your workspace and starts the sync.
 
 ## Daily workflow
 
