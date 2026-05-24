@@ -84,7 +84,7 @@ For other AI agents, import the skill files directly from the repository.
 
 Trigger the skill in Claude:
 
-```
+```text
 /setup-amql-development
 ```
 
