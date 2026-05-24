@@ -129,7 +129,7 @@ Find your API key under **Account Settings** in Holistics.
 
 A successful auth prints:
 
-```
+```text
 Logging into https://<secure/us/eu>.holistics.io
 Authentication successful. Info:
 - ID: 12345
