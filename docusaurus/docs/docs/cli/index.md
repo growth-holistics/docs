@@ -137,7 +137,7 @@ Authentication successful. Info:
 - Server URL: https://<secure/us/eu>.holistics.io
 ```
 
-Credentials are saved in `~/.holistics.yml` and reused by subsequent commands.
+The CLI saves your credentials in ~/.holistics.yml and reuses them for subsequent commands.
 
 :::caution
 For backwards compatibility, the CLI still allows the use of the environment variable `HOLISTICS_HOST` to specify the server location.
