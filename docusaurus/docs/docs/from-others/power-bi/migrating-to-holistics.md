@@ -66,6 +66,10 @@ power-bi-project/                   holistics-project/
                                         performance.page.aml
 ```
 
+## Agentic migration process
+
+To be updated.
+
 <!--
 ### How the agentic process looks
 

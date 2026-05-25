@@ -4,7 +4,7 @@ slug: /docs/from-others/power-bi/
 description: "If you come from a Power BI background, learn the differences and similarities between Power BI and Holistics, and how to migrate your Power BI work to Holistics."
 ---
 
-<img alt="power-bi-to-holistics" title="" src="https://media.holistics.io/f9d9b768-powerbi-to-holistics.png" width="1196" height="352" />
+<img alt="power-bi-to-holistics" title="" src="https://media.holistics.io/c8ad89e4-power-bi-to-holistics.png" width="1196" />
 
 :::info
 This document was written in May 2026, and may have become inaccurate as Holistics and Power BI continue to improve their products.
@@ -30,19 +30,19 @@ Both Power BI and Holistics are end-to-end BI platforms that let analysts define
 
 ### Architecture and compute
 
-Power BI's default mode imports data into an **in-memory VertiPaq engine** that lives inside the `.pbix`/semantic model and is refreshed on a schedule. Holistics, by contrast, **pushes every query down to your data warehouse** at runtime — there's no separate copy of the data to manage, no refresh schedule, and the warehouse remains the single source of truth.
+Power BI's default mode imports data into an **in-memory VertiPaq engine** that lives inside the `.pbix`/semantic model and is refreshed on a schedule. Holistics, by contrast, **pushes every query down to your data warehouse** at runtime. There's no separate copy of the data to manage, no refresh schedule, and the warehouse remains the single source of truth.
 
 This has practical consequences: Power BI excels when you want fast in-memory performance on a curated extract, while Holistics excels when you want analytics that always reflect live warehouse data and want to avoid duplicating storage and refresh pipelines.
 
 ### Modeling language
 
-Power BI uses **DAX** for measures and calculated columns and **Power Query (M)** for ETL inside the file. Holistics uses **[AMQL](/as-code/amql/)** — a single declarative language for models, datasets, dashboards, and metrics — plus **[AQL](/as-code/aql/learn-in-30-minutes)** (or SQL) for defining dimensions and measures.
+Power BI uses **DAX** for measures and calculated columns and **Power Query (M)** for ETL inside the file. Holistics uses **[AMQL](/as-code/amql/)**, a single declarative language for models, datasets, dashboards, and metrics, plus **[AQL](/as-code/aql/learn-in-30-minutes)** (or SQL) for defining dimensions and measures.
 
 A key difference is that DAX measures depend on **filter context** that flows through relationships, while AQL measures use **explicit dimension scope**, which makes their behavior easier to reason about across different queries.
 
 ### Project format and version control
 
-Power BI's traditional `.pbix` is a binary file that doesn't diff well. The newer `.pbip` format exposes the semantic model as TMDL text, but report definitions remain a mix of TMDL and JSON. Holistics projects are **uniform AMQL files** across models, datasets, and dashboards — every change produces a clean text diff that's easy to review in Git.
+Power BI's traditional `.pbix` is a binary file that doesn't diff well. The newer `.pbip` format exposes the semantic model as TMDL text, but report definitions remain a mix of TMDL and JSON. Holistics projects are **uniform AMQL files** across models, datasets, and dashboards, so every change produces a clean text diff that's easy to review in Git.
 
 ### Reusability
 
@@ -73,5 +73,5 @@ Both Holistics and Power BI support embedding dashboards into customer applicati
 
 ## What's in this section
 
-- **[Conceptual Differences](/docs/from-others/power-bi/conceptual-differences)** — A side-by-side mapping of Power BI concepts to Holistics concepts, with deeper explanations of where the two platforms diverge.
-- **[Migration Overview](/docs/from-others/power-bi/migrating-to-holistics)** — A high-level guide for migrating a Power BI project to Holistics, including how to convert tables, relationships, DAX measures, calculated columns, and reports.
+- **[Conceptual Differences](/docs/from-others/power-bi/conceptual-differences)**: A side-by-side mapping of Power BI concepts to Holistics concepts, with deeper explanations of where the two platforms diverge.
+- **[Migration Overview](/docs/from-others/power-bi/migrating-to-holistics)**: A high-level guide for migrating a Power BI project to Holistics, including how to convert tables, relationships, DAX measures, calculated columns, and reports.
