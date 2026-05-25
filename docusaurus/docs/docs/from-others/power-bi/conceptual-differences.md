@@ -30,7 +30,7 @@ Core mapping:
 - Power BI **semantic model** → Holistics **dataset**
 - Power BI **report** → Holistics **dashboard**
 
-![power-bi-to-holistics](https://media.holistics.io/378f11b0-powerbi-to-holistics.png)
+<img alt="power-bi-to-holistics" title="" src="https://media.holistics.io/f9d9b768-powerbi-to-holistics.png" width="1196" />
 
 | Power BI artifact                                                                                                                  | Holistics equivalent                                     | Key difference                                                                                                                                       |
 | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -42,7 +42,7 @@ Core mapping:
 | [Calculated column](https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-calculated-columns) (DAX)                   | [Dimension](/reference/aml/field) (AQL / SQL)            | Calculated columns materialize in VertiPaq; dimensions compile inline into SQL.                                                                      |
 | [Report](https://learn.microsoft.com/en-us/power-bi/create-reports/) (`.Report` folder)                                            | [Canvas Dashboard](/docs/dashboards/)                    | Power BI reports bind to one semantic model; Holistics dashboards span multiple datasets.                                                            |
 | [Dashboard](https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboards)                                          | [Canvas Dashboard](/docs/dashboards/)                    | Power BI dashboards exist only in Power BI Cloud (Service); Desktop has no dashboard concept. Holistics has one unified Canvas Dashboard everywhere. |
-| [Workspace](https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-create-workspaces)                                | [Module](/reference/aml/module)                          | Power BI workspace = deployment + sharing; Holistics splits these into modules + [permissions](/docs/access-control/row-level-permission).                               |
+| [Workspace](https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-create-workspaces)                                | [Module](/reference/aml/module)                          | Power BI workspace = deployment + sharing; Holistics splits these into modules + [permissions](/docs/access-control/row-level-permission).           |
 | `.pbip` project folder                                                                                                             | AMQL repository                                          | Power BI splits TMDL + JSON; Holistics uses one uniform AMQL syntax for everything.                                                                  |
 
 ### Modeling language

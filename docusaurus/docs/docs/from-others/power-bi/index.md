@@ -4,7 +4,7 @@ slug: /docs/from-others/power-bi/
 description: "If you come from a Power BI background, learn the differences and similarities between Power BI and Holistics, and how to migrate your Power BI work to Holistics."
 ---
 
-<img alt="power-bi-to-holistics" title="" src="https://media.holistics.io/c8ad89e4-power-bi-to-holistics.png" width="1196" height="352" />
+<img alt="power-bi-to-holistics" title="" src="https://media.holistics.io/f9d9b768-powerbi-to-holistics.png" width="1196" height="352" />
 
 :::info
 This document was written in May 2026, and may have become inaccurate as Holistics and Power BI continue to improve their products.
