@@ -6,9 +6,13 @@ description: "A high-level guide for migrating a Power BI project to Holistics."
 
 This is the overview of the migration process from Power BI → Holistics:
 
-![power-bi-to-holistics](https://media.holistics.io/378f11b0-powerbi-to-holistics.png)
+<img alt="power-bi-to-holistics" title="" src="https://media.holistics.io/f9d9b768-powerbi-to-holistics.png" width="1196" />
 
-1. Convert your `.pbix` file to a `.pbip` project so the semantic model is exposed as TMDL text (File > Save As > `Power BI Project (*.pbip)`)
+1. Convert your `.pbix` file to a `.pbip` project
+
+By converting to a `pbip` project, the semantic model is exposed in TMDL and measures are exposed in DAX
+
+In Power BI, go to `File > Save As > Power BI Project (*.pbip)`
 
 2. [Connect Holistics to your data warehouse](/docs/connect/)
 
@@ -63,20 +67,6 @@ power-bi-project/                   holistics-project/
 ```
 
 <!--
-## Automating with AI
-
-Most of the migration is automatable using agentic coding tools (Claude Code, Amp, Cursor, etc.) combined with [Holistics MCP](/as-code/development/mcp) and [Holistics CLI](/as-code/development/cli). Here's the breakdown:
-
-| Step                              | Automation level | Why                                                                                                                                                                                                                        |
-| --------------------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **2. ETL out of Power Query (M)** | 🟡 Partial       | Simple M (filter/select/rename) translates to SQL deterministically. Multi-step merges, custom M functions, and pivots need human review.                                                                                  |
-| **3. PBI tables → `.model.aml`**  | 🟢 High          | TMDL is structured text. Mapping is deterministic: `column` → `dimension`, `dataType` → `type`, `sourceColumn` → `#SOURCE.x`.                                                                                              |
-| **4. DAX measures → AQL or SQL**  | 🟡 Partial       | `SUM/COUNT/AVG/MIN/MAX/DISTINCTCOUNT` are trivial. Time-intelligence (`SAMEPERIODLASTYEAR`, `DATESYTD`, `DATEADD`) follow templated AQL patterns. Complex `CALCULATE` + `FILTER` + iterators get flagged for human review. |
-| **5. Relationships → datasets**   | 🟢 High          | TMDL `relationship` blocks map directly to `relationship(a.x > b.y, true)`. Cardinality + active flag are knowable from TMDL.                                                                                              |
-| **6. Access control**             | 🔴 Low           | RLS in DAX uses `USERPRINCIPALNAME()` patterns; Holistics RLS is UI-driven. The agent can draft a checklist, not configure it.                                                                                             |
-| **7. Reports → dashboards**       | 🟡 Partial       | `report.json` chart types, fields, and axis bindings map cleanly. Bookmarks, custom visuals, and conditional formatting need review.                                                                                       |
-| **Validation**                    | 🟢 High          | The agent generates parallel SQL queries (PBI source vs. Holistics-compiled) and diffs the totals.                                                                                                                         |
-
 ### How the agentic process looks
 
 ```diagram
