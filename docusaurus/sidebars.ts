@@ -224,6 +224,7 @@ const sidebars = {
                 "docs/connect/databases/clickhouse",
                 "docs/connect/databases/databricks",
                 "docs/connect/databases/motherduck",
+                "docs/connect/databases/oracle",
                 "docs/connect/databases/snowflake",
                 "docs/connect/databases/sql-server",
               ],
