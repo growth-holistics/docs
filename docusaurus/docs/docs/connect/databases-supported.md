@@ -1,6 +1,6 @@
 ---
 title: "Supported Databases (Data Sources)"
-description: "View the list of SQL databases that Holistics currently support: PostgreSQL, BigQuery, Snowflake, Databricks, Redshift, Azure, SQL Server, MySQL, Presto, Clickhouse, AWS Athena."
+description: "View the list of SQL databases that Holistics currently support: PostgreSQL, BigQuery, Snowflake, Databricks, Redshift, Azure, SQL Server, MySQL, Oracle, Presto, Clickhouse, AWS Athena, MotherDuck."
 sidebar_label: "Supported Databases"
 ---
 
@@ -23,6 +23,7 @@ Holistics currently supports the following SQL databases and data sources:
 - [Amazon Athena](/docs/connect/databases/amazon-athena.md)
 - [Clickhouse](/docs/connect/databases/clickhouse.md)
 - [MotherDuck](/docs/connect/databases/motherduck.md)
+- [Oracle](/docs/connect/databases/oracle.md)
 
 :::info
 While you can connect to PostgreSQL versions older than 9.3, we cannot guarantee full backward compatibility in those cases.
@@ -53,6 +54,7 @@ The table below highlights features that vary by database. Use this to understan
         <th>Athena</th>
         <th>Clickhouse</th>
         <th>MotherDuck</th>
+        <th>Oracle</th>
       </tr>
     </thead>
     <tbody>
@@ -62,6 +64,7 @@ The table below highlights features that vary by database. Use this to understan
         <td>❌</td>
         <td>📅Coming soon</td>
         <td>✅</td>
+        <td>❌</td>
         <td>❌</td>
         <td>❌</td>
         <td>❌</td>
@@ -85,6 +88,7 @@ The table below highlights features that vary by database. Use this to understan
         <td>✅</td>
         <td>✅</td>
         <td>❌</td>
+        <td>❌</td>
       </tr>
       <tr>
         <td colSpan="2"><b>Persistence: Incremental mode</b></td>
@@ -99,6 +103,7 @@ The table below highlights features that vary by database. Use this to understan
         <td>✅</td>
         <td>📅Roadmap</td>
         <td>✅</td>
+        <td>❌</td>
         <td>❌</td>
       </tr>
       <tr>
@@ -115,13 +120,14 @@ The table below highlights features that vary by database. Use this to understan
         <td>📅Roadmap</td>
         <td>✅</td>
         <td>❌</td>
+        <td>❌</td>
       </tr>
     </tbody>
   </StickyTable>
 </table>
 
-:::note Persistence on Databricks and MotherDuck
-Databricks and MotherDuck do not currently support Holistics persistence features (Full, Incremental, or Upsert modes). For these databases, you can use native transformation tools or external orchestration to manage data transformations.
+:::note Persistence on Databricks, MotherDuck, and Oracle
+Databricks, MotherDuck, and Oracle do not currently support Holistics persistence features (Full, Incremental, or Upsert modes). For these databases, you can use native transformation tools or external orchestration to manage data transformations.
 :::
 
 :::note Clickhouse limitations
