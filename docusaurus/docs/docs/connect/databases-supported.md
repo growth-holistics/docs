@@ -88,7 +88,7 @@ The table below highlights features that vary by database. Use this to understan
         <td>✅</td>
         <td>✅</td>
         <td>❌</td>
-        <td>✅</td>
+        <td>❌</td>
       </tr>
       <tr>
         <td colSpan="2"><b>Persistence: Incremental mode</b></td>
@@ -104,7 +104,7 @@ The table below highlights features that vary by database. Use this to understan
         <td>📅Roadmap</td>
         <td>✅</td>
         <td>❌</td>
-        <td>✅</td>
+        <td>❌</td>
       </tr>
       <tr>
         <td colSpan="2"><b>Persistence: Upsert mode</b></td>
@@ -120,14 +120,14 @@ The table below highlights features that vary by database. Use this to understan
         <td>📅Roadmap</td>
         <td>✅</td>
         <td>❌</td>
-        <td>✅</td>
+        <td>❌</td>
       </tr>
     </tbody>
   </StickyTable>
 </table>
 
-:::note Persistence on Databricks and MotherDuck
-Databricks and MotherDuck do not currently support Holistics persistence features (Full, Incremental, or Upsert modes). For these databases, you can use native transformation tools or external orchestration to manage data transformations.
+:::note Persistence on Databricks, MotherDuck, and Oracle
+Databricks, MotherDuck, and Oracle do not currently support Holistics persistence features (Full, Incremental, or Upsert modes). For these databases, you can use native transformation tools or external orchestration to manage data transformations.
 :::
 
 :::note Clickhouse limitations
