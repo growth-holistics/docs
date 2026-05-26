@@ -1,6 +1,6 @@
 ---
 title: "Connect to Oracle Database"
-sidebar_label: "Oracle"
+sidebar_label: "Connect to Oracle"
 description: "Learn how to connect Oracle Database to Holistics as a data source."
 ---
 
