@@ -1,5 +1,5 @@
 ---
-slug: 2026-05-oracle-database-connector
+slug: oracle-database-connector
 title: "🔴 Oracle Database connector"
 description: "Connect Holistics directly to your Oracle Database to build models, datasets, and dashboards without ETL workarounds."
 date: 2026-05-26
