@@ -110,7 +110,7 @@ Validating on a few users first lets you confirm that user creation, profile upd
 4. Test the connection and save.
 5. Configure attribute mappings.
 6. Under **Settings > Scope**, choose **Sync only assigned users and groups**, then assign a small pilot group to the Holistics enterprise application.
-7. Enable provisioning. Once the pilot syncs cleanly, widen the assignment to the rest of your org.
+7. Enable provisioning. Once the pilot group syncs successfully, expand the assignment to the rest of your organization.
 
 :::
 
