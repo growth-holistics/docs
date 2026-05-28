@@ -76,9 +76,9 @@ Still in the **To App** section, scroll down to the attribute mappings. Make sur
 ## Step 5: assign users to Holistics
 Once SCIM is configured, you can start assigning users.
 
-:::tip Best Practice: roll out in phases
+:::tip Best practice: Roll out in phases
 
-Assign a small pilot group first (a handful of users, or one test group) and confirm they sync correctly in Holistics with the right roles. Once you're confident, assign the rest of the org.
+Assign a small pilot group first (a handful of users or one test group) and confirm they sync correctly in Holistics with the right roles. Once you are confident, assign the rest of your organization.
 
 :::
 
