@@ -133,17 +133,17 @@ This template solves both by adding a `Heat Intensity` field to your data query,
     </tr>
   </thead>
   <tbody>
-    {% map(rows) %}
-      <tr>
-        <td class="cohort-cell">{{ `Cohort Month` }}</td>
-        <td class="size-cell">{{ `Users Cohort Size` }}</td>
-        {% map(values) %}
-          <td class="percentage-cell" style="--percentage: {{ value.`Heat Intensity`.raw }};">
-            {{ value.`Total Users` }}
-          </td>
-        {% end %}
-      </tr>
+  {% map(rows) %}
+  <tr>
+    <td class="cohort-cell">{{ `Cohort Month` }}</td>
+    <td class="size-cell">{{ `Users Cohort Size` }}</td>
+    {% map(values) %}
+      <td class="percentage-cell" style="--percentage: {{ value.`Heat Intensity`.raw }};">
+        {{ value.`Total Users` }}
+      </td>
     {% end %}
+  </tr>
+  {% end %}
   </tbody>
 </table>
 </div>
