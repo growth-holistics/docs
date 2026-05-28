@@ -22,20 +22,7 @@ Use cases include:
 
 Communication flows in two directions between your application (the host) and the Holistics iframe (embedded analytics):
 
-```
-┌─────────────────────────────────┐       ┌─────────────────────────────────┐
-│         YOUR APPLICATION        │       │       HOLISTICS IFRAME          │
-│           (host app)            │       │     (embedded dashboard)        │
-│                                 │       │                                 │
-│  Send commands via              │ host  │   Receive & execute             │
-│  iframe.postMessage()     ──────┼──to───┼─> (e.g,navigate, update filter) │
-│                                 │ iframe│                                 │
-│                                 │       │                                 │
-│  Listen for events via          │iframe │   Emit status & data via        │
-│  window.addEventListener  <─────┼──to───┼── parent.postMessage()          │
-│                                 │ host  │                                 │
-└─────────────────────────────────┘       └─────────────────────────────────┘
-```
+![Embed events communication diagram](https://media.holistics.io/bf456ce7-embed-events.png)
 
 **Host to iframe:** Your app sends commands (e.g., update filters, navigate to a different dashboard) by calling `iframe.contentWindow.postMessage()`.
 
@@ -46,6 +33,18 @@ Communication flows in two directions between your application (the host) and th
 :::warning UNDER DEVELOPMENT
 Embed events are currently under design and development. The event names, payloads, and behavior described below may change before general availability.
 :::
+
+| Event | Direction | Description |
+|-------|-----------|-------------|
+| [`embed:loaded`](#embedloaded) | **iframe** to **host** | Emits when the embed is ready. Includes a list of all available dashboards and datasets. |
+| [`page:change`](#pagechange) | **host** to **iframe** | Switch the iframe to a different dashboard or object without reloading. |
+| [`page:changed`](#pagechanged) | **iframe** to **host** | Emits after a navigation action completes. Echoes back the current page path. |
+| [`dashboard:run`](#dashboardrun) | **host** to **iframe** | Refresh the current dashboard. |
+| [`dashboard:loaded`](#dashboardloaded) | **iframe** to **host** | Emits once when the dashboard finishes its initial load. Includes metadata and default filter values. `dashboard:filters:applied` does not emit during this load. |
+| [`dashboard:filters:apply`](#dashboardfiltersapply) | **host** to **iframe** | Apply filter values to the current dashboard. Only takes effect after `dashboard:loaded` has emitted. |
+| [`dashboard:filters:applied`](#dashboardfiltersapplied) | **iframe** to **host** | Emits when the user or `dashboard:filters:apply` changes filter values, after `dashboard:loaded`. |
+| [`embed:token:refresh`](#embedtokenrefresh) | **host** to **iframe** | Pass a new JWT token to extend the embed session. |
+| [`embed:error`](#embederror) | **iframe** to **host** | Emits when an error occurs inside the embed. |
 
 ### Host to iframe
 
@@ -76,7 +75,7 @@ Event properties:
 
 #### `dashboard:filters:apply`
 
-Apply filter values to the embedded dashboard and reload its data without reloading the iframe.
+Apply filter values to the current dashboard and reload its data without reloading the iframe. This command only takes effect after `dashboard:loaded` has emitted.
 
 Event structure:
 
@@ -148,7 +147,7 @@ The embedded dashboard emits these events to notify your app:
 
 #### `embed:loaded`
 
-Fires when the embed is ready. Provides a list of all dashboards and datasets available in the embed portal, useful for building custom navigation.
+Emits when the embed is ready. Provides a list of all dashboards and datasets available in the embed portal, useful for building custom navigation.
 
 Event structure:
 
@@ -189,7 +188,7 @@ Event properties:
 
 #### `dashboard:loaded`
 
-Fires when a dashboard finishes loading. Provides metadata about the loaded dashboard.
+Emits once when the dashboard finishes its initial load. At this point, dashboard metadata and default filter values are available to the host app. Note: `dashboard:filters:applied` only emits for filter changes made after this event. The initial filter values captured here do not trigger it.
 
 Event structure:
 
@@ -201,6 +200,15 @@ Event structure:
       uname: string,
       id: string,
       title: string,
+      path: string,
+      workspace?: 'org' | 'personal',
+    },
+    filters: {
+      [block_name]: {
+        operator: string,
+        value: unknown,
+        modifier?: string,
+      }
     }
   }
 }
@@ -209,16 +217,15 @@ Event structure:
 Event properties:
 
 <EventProperties>
-  <EventProperty name="dashboard.uname">Unique identifier for the dashboard.</EventProperty>
-  <EventProperty name="dashboard.id">Dashboard ID.</EventProperty>
-  <EventProperty name="dashboard.title">Display title.</EventProperty>
+  <EventProperty name="dashboard">Metadata about the loaded dashboard:<ul><li><code>uname</code>: Unique identifier for the dashboard.</li><li><code>id</code>: Dashboard ID.</li><li><code>title</code>: Display title.</li><li><code>path</code>: URL path to the dashboard.</li><li><code>workspace</code>: Optional. <code>'org'</code> or <code>'personal'</code>.</li></ul></EventProperty>
+  <EventProperty name="filters">The dashboard's current filter values at load time. Each entry includes the following properties:<ul><li><code>operator</code>: Filter operator.</li><li><code>value</code>: Current filter value.</li><li><code>modifier</code>: Optional. Filter modifier.</li></ul></EventProperty>
 </EventProperties>
 
 ---
 
 #### `page:changed`
 
-Fires after a navigation action completes. Echoes back the current page path so your app can stay in sync.
+Emits after a navigation action completes. Echoes back the current page path so your app can stay in sync.
 
 Event structure:
 
@@ -241,7 +248,7 @@ Event properties:
 
 #### `dashboard:filters:applied`
 
-Fires when filters are applied to the dashboard, either by the user or via `dashboard:filters:apply`. Only the changed filters are included in the payload.
+Emits whenever filter values change on the dashboard, either by the user or programmatically via `dashboard:filters:apply`. This event is only active after `dashboard:loaded` has emitted; filter changes during the initial load (including default filter values) do not trigger it. Only the changed filters are included in the payload.
 
 Event structure:
 
@@ -277,7 +284,7 @@ Event properties:
 
 #### `embed:error`
 
-Fires when an error occurs inside the embed (e.g., invalid object name, permission denied, or token expired).
+Emits when an error occurs inside the embed (e.g., invalid object name, permission denied, or token expired).
 
 Event structure:
 
