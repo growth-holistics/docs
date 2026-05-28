@@ -91,11 +91,11 @@ If a user belongs to multiple mapped groups, they receive the **least privileged
 ### Step 3: configure your identity provider
 Now configure SCIM provisioning in your identity provider using the **SCIM Base URL** and **SCIM API Token** from Holistics. Follow the guide for your identity provider:
 
-:::tip Best Practice: roll out in phases
+:::tip Best practice: Roll out in phases
 
-Start with a small pilot group, confirm provisioning behaves as expected, then expand to your whole org.
+Start with a small pilot group, confirm provisioning behaves as expected, then expand to your whole organization.
 
-Validating on a few users first lets you confirm that user creation, profile updates, deactivation, and group membership all sync correctly. It also caps the blast radius of any misconfiguration: SCIM syncs automatically and continuously, so changes propagate fast once it's on.
+Validating on a few users first lets you confirm that user creation, profile updates, deactivation, and group membership all sync correctly. It also caps the blast radius of any misconfiguration: SCIM syncs automatically and continuously, so changes propagate quickly once you enable it.
 
 :::
 
