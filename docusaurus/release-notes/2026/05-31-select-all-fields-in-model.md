@@ -7,9 +7,9 @@ date: 2026-06-04
 tags: [enhancement]
 ---
 
-<VideoPlayer src="https://media.holistics.io/e19c0844-Checkbox-model-2-.mp4" title="Select all fields in a model" />
+![Select all fields in a model](https://media.holistics.io/43879055-Checkbox-in-model-level.png)
 
-**Select all fields in a model** is coming to the field picker in Holistics.
+**Select all fields in a model** is now available in the field picker in Holistics.
 
 Previously, selecting every field in a model meant checking each one individually — tedious for large models and a common friction point when exploring a dataset for the first time. Now you can select or deselect all fields in a model with a single click.
 
@@ -21,4 +21,4 @@ The checkbox is available for **Table visualization only**.
 
 ## Timeline
 
-This feature is coming soon. Stay tuned for the release announcement.
+This feature is now available to all users.
