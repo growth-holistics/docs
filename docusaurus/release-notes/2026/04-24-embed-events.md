@@ -10,6 +10,8 @@ tags: [new-feature]
 
 **Embed Events** lets you control embedded Holistics dashboards from your application using JavaScript. Send commands, listen for user interactions, and keep your app and dashboard in sync — all through the browser's standard `postMessage` API.
 
+![Embed events communication diagram](https://media.holistics.io/bf456ce7-embed-events.png)
+
 Previously, embedded dashboards were one-directional — your app could configure the embed at load time but couldn't respond to user interactions or send commands afterwards. With Embed Events you can:
 
 - **Sync filters** — push filter values from your app into the dashboard, or listen for user filter changes and reflect them in your app

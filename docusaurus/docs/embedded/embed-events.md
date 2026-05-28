@@ -22,20 +22,7 @@ Use cases include:
 
 Communication flows in two directions between your application (the host) and the Holistics iframe (embedded analytics):
 
-```
-┌─────────────────────────────────┐       ┌─────────────────────────────────┐
-│         YOUR APPLICATION        │       │       HOLISTICS IFRAME          │
-│           (host app)            │       │     (embedded dashboard)        │
-│                                 │       │                                 │
-│  Send commands via              │ host  │   Receive & execute             │
-│  iframe.postMessage()     ──────┼──to───┼─> (e.g,navigate, update filter) │
-│                                 │ iframe│                                 │
-│                                 │       │                                 │
-│  Listen for events via          │iframe │   Emit status & data via        │
-│  window.addEventListener  <─────┼──to───┼── parent.postMessage()          │
-│                                 │ host  │                                 │
-└─────────────────────────────────┘       └─────────────────────────────────┘
-```
+![Embed events communication diagram](https://media.holistics.io/bf456ce7-embed-events.png)
 
 **Host to iframe:** Your app sends commands (e.g., update filters, navigate to a different dashboard) by calling `iframe.contentWindow.postMessage()`.
 
