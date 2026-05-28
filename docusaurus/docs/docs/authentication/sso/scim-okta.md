@@ -76,6 +76,12 @@ Still in the **To App** section, scroll down to the attribute mappings. Make sur
 ## Step 5: assign users to Holistics
 Once SCIM is configured, you can start assigning users.
 
+:::tip Best practice: Roll out in phases
+
+Assign a small pilot group first (a handful of users or one test group) and confirm they sync correctly in Holistics with the right roles. Once you are confident, assign the rest of your organization.
+
+:::
+
 1. In Okta, open your Holistics application.
 2. Go to the **Assignments** tab.
 3. Click **Assign** > **Assign to People** or **Assign to Groups**.
