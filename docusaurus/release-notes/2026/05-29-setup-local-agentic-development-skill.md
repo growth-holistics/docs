@@ -2,7 +2,7 @@
 slug: setup-local-agentic-development-skill
 title: "🤖 Set up local agentic development in one command"
 sidebar_label: "🤖 Local Dev Setup Skill"
-description: "A new Holistics skill installs the CLI, authenticates via OAuth, connects the MCP server, and starts code sync — so you go from a freshly cloned project to writing AML in minutes."
+description: "A new Holistics skill installs the CLI, authenticates via OAuth, connects the MCP server, and starts code sync to get you writing AML in minutes."
 date: 2026-05-29
 tags: [new-feature]
 ---
