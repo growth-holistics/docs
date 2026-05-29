@@ -188,7 +188,7 @@ abbreviation/currency **cannot be used with** percentage.
 | Raw Value | Number Pattern | Displayed as |
 | --- | --- | --- |
 | 12.3456 | `#,###0.0%` | 1,234.6% |
-| 12.3456 | `#,###0.0\\%` | 12.4% |
+| 12.3456 | `#,###0.0\\%` | 12.3% |
 
 ### abbreviation (optional)
 
