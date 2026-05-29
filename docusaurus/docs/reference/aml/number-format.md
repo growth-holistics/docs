@@ -213,7 +213,7 @@ Pick **one** of the following tokens to abbreviate long numeric values:
 
 | Raw Value | Number Pattern | Displayed as |
 | --- | --- | --- |
-| 124412.4 | '#,###0.000,,"M"' | 0.124M |
+| 124412.4 | '#,###0.000,"K"' | 124.412K |
 | 157698 | '#,###0.000,,"M"' | 0.158M |
 
 ## Additional options for Full Syntax Number Format
