@@ -25,6 +25,6 @@ The new /setup-amql-development skill collapses that into one step. Once you clo
 - Connects the [MCP server](/docs/ai/connect-external-tools/mcp-server) to your agent
 - Starts a continuous `holistics sync-code` session
 
-When it completes, your agent is wired to your workspace and you can start developing.
+When it completes, your agent connects to your workspace and you can start developing.
 
 Learn more: [Local development with AI agents](/docs/development/local-agentic-development)
