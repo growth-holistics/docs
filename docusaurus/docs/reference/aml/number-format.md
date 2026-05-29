@@ -48,7 +48,7 @@ Normally, you would use the shorthand version, which is represented as a string 
       label: "price"
       type: "number"
       description: "This dimension is using the full number format syntax"
-      format: FullNumberFormat {
+      format {
         pattern: '[$$]#,###0.00,,"\M"'
         // There are more options to choose from!
         groupSeparator: " "
@@ -89,33 +89,33 @@ abbreviation/currency **cannot be used with** percentage.
 - Currently, we only support these currency types:
 
     ```tsx
-    '$' //'($) US Dollar / MEX Peso'
-    '€' //'(€) Euro'
-    '¥' //'(¥) Yen'
-    '£' //'(£) Pound'
-    '元' //'(元) Renminbi'
-    '₺' //'(₺) Lira'
-    '₩' //'(₩) Won'
-    '₽' //'(₽) RUS Ruble'
-    '₹' //'(₹ ) IND Rupee'
-    '₨' //'(₨) PAK Rupee'
-    '₱' //'(₱) PHL Peso'
-    'A$' //'(A$) AUS Dollar'
-    'C$' //'(C$) CAN Dollar'
-    'S$' //'(S$) SGP Dollar'
-    'NZ$' //'(NZ$) NZ Dollar'
-    'HK$' //'(HK$) HK Dollar'
-    '₪' //'(₪) Shekel'
-    'R$' //'(R$) Real'
-    '฿' //'(฿ )) Thai Baht'
-    'R' //'(R) South African Rand'
-    'Fr' //'(Fr) Franc'
-    'kr' //'(kr) Krona / Krone'
-    'Ft' //'(Ft) Forint'
-    'Rp' //'(Rp) Rupiah'
-    'RM' //'(RM) Ringgit'
-    'VND' //'(VND) VN Dong'
-    'Tk' //'(Tk) BGD Taka'
+    '$'   // US Dollar / MEX Peso
+    '€'   // Euro
+    '¥'   // Yen
+    '£'   // Pound
+    '元'  // Renminbi
+    '₺'   // Lira
+    '₩'   // Won
+    '₽'   // RUS Ruble
+    '₹'   // IND Rupee
+    '₨'   // PAK Rupee
+    '₱'   // PHL Peso
+    'A$'  // AUS Dollar
+    'C$'  // CAN Dollar
+    'S$'  // SGP Dollar
+    'NZ$' // NZ Dollar
+    'HK$' // HK Dollar
+    '₪'   // Shekel
+    'R$'  // Real
+    '฿'   // Thai Baht
+    'R'   // South African Rand
+    'Fr'  // Franc
+    'kr'  // Krona / Krone
+    'Ft'  // Forint
+    'Rp'  // Rupiah
+    'RM'  // Ringgit
+    'VND' // VN Dong
+    'Tk'  // BGD Taka
     ```
 
 **Example:**
@@ -141,8 +141,8 @@ abbreviation/currency **cannot be used with** percentage.
 ```
 
 **Description:**
-- Use this pattern to specify **a group separator** for your integer values. Currently, we only support **thousands separator**.
-- The default separator is a comma (`,`). To specify another separator, refer to [Full Format: Custom Group Separator](#groupseparator).
+- Use this pattern to group your integer digits. Only **thousands grouping** is supported (a separator every three digits). There is no separate millions or billions grouping mode.
+- In shorthand syntax the separator is **always a comma** (`,`). Writing the pattern with a different character (such as `#.###`) does not change the separator. To use a space or a dot, switch to the full syntax and set [`groupSeparator`](#groupseparator).
 
 **Example:**
 
@@ -187,8 +187,8 @@ abbreviation/currency **cannot be used with** percentage.
 
 | Raw Value | Number Pattern | Displayed as |
 | --- | --- | --- |
-| 12.3456 | #,###0.0% | 1,234.6% |
-|  | #,###0.0\\% | 12.4% |
+| 12.3456 | `#,###0.0%` | 1,234.6% |
+| 12.3456 | `#,###0.0\\%` | 12.3% |
 
 ### abbreviation (optional)
 
@@ -198,24 +198,22 @@ abbreviation/currency **cannot be used with** percentage.
 
 **Syntax:**
 
-```ruby
-"A" or ,"K" or ,,"M" or ,,,"B"
-```
+Pick **one** of the following tokens to abbreviate long numeric values:
+
+- `"A"`: auto-select (K, M, or B based on the value)
+- `,"K"`: thousand
+- `,,"M"`: million
+- `,,,"B"`: billion
 
 **Description:**
-  - If your string pattern is wrapped in **single quotes (’ ‘)**, you **will not** need to to wrap your abbreviation with **escape characters(`\ \`)**. For example, this is a valid pattern: `format: '<other_format_part>,"K"'`
-  - If your string pattern is wrapped in **double quotes (” “)**, you **will** have to wrap your abbreviation with **escape characters(`\ \`)**. For example, this is a valid pattern: `format: "<other_format_part>,\"K"\"`
-  - Abbreviate long numeric value:
-      - `"A"` for automatic selection (thousand, million, or billion) depending on the value
-      - `,"K"` for thousand
-      - `,,"M"` for million
-      - `,,,"B"` for billion
+  - If your string pattern is wrapped in **single quotes (’ ‘)**, you **will not** need to wrap your abbreviation with **escape characters(`\ \`)**. For example, this is a valid pattern: `format: '<other_format_part>,"K"'`
+  - If your string pattern is wrapped in **double quotes (” “)**, you **will** have to wrap your abbreviation with **escape characters(`\ \`)**. For example, this is a valid pattern: `format: "<other_format_part>,\"K\""`
 
 **Example:**
 
 | Raw Value | Number Pattern | Displayed as |
 | --- | --- | --- |
-| 124412.4 | '#,###0.000,,"M"' | 0.124M |
+| 124412.4 | '#,###0.000,"K"' | 124.412K |
 | 157698 | '#,###0.000,,"M"' | 0.158M |
 
 ## Additional options for Full Syntax Number Format
@@ -229,7 +227,7 @@ This option allows you to select a **custom separator** **for your integer value
 **Syntax:**
 
 ```json
-format: FullNumberFormat {
+format {
   pattern: "#,###"
   groupSeparator: ","
 }
@@ -245,8 +243,8 @@ format: FullNumberFormat {
 
 | Raw Value | Number Pattern | Displayed as |
 | --- | --- | --- |
-| 543213 | groupSeparator: “ “ | 534 213  |
-| 12345,1 | groupSeparator: “,“ | 12,345.1 |
+| 543213 | groupSeparator: " " | 543 213  |
+| 12345.1 | groupSeparator: "," | 12,345.1 |
 
 ### decimalSeparator
 
@@ -255,7 +253,7 @@ This option allows you to select a **custom separator** **for your decimal value
 **Syntax:**
 
 ```json
-format: FullNumberFormat {
+format {
   pattern: "0.00"
   decimalSeparator: "."
 }
@@ -271,4 +269,4 @@ format: FullNumberFormat {
 
 | Raw Value | Number Pattern | Displayed as |
 | --- | --- | --- |
-| 54,123 | decimalSeparator: “.“ | 54.123 |
+| 54.123 | decimalSeparator: "," | 54,123 |
