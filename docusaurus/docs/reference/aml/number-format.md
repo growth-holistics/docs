@@ -269,4 +269,4 @@ format {
 
 | Raw Value | Number Pattern | Displayed as |
 | --- | --- | --- |
-| 54.123 | decimalSeparator: "." | 54.123 |
+| 54.123 | decimalSeparator: "," | 54,123 |
