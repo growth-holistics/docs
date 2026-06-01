@@ -3,19 +3,25 @@ title: "AML vs YAML"
 description: "AML is a purpose-built typed language for analytics modeling. This page is the structural argument for why we didn't use YAML, and why YAML-based 'analytics-as-code' tools end up in the Jinja-templating trap."
 ---
 
+<img alt="AML vs YAML" src="https://media.holistics.io/e59a8173-03---Typographic-hero.png" width="1196" />
+
 ## Introduction
 
-_“Aren’t all YAML-based analytics modeling languages similar? Why did Holistics have to invent a new modeling language instead of just use YAML?”_
+> "Aren't all YAML-based analytics modeling languages similar? Why did Holistics have to invent a new modeling language instead of just use YAML?"
 
-Most “Analytics as Code” solutions on the market use YAML as their underlying modeling markup syntax. While this is a popular choice among BI vendors, YAML remains a general-purpose markup language that poses many limitations when it comes to analytics development.
+Most "Analytics as Code" solutions on the market use YAML as their underlying modeling markup syntax. While this is a popular choice among BI vendors, YAML remains a general-purpose markup language that poses many limitations when it comes to analytics development.
 
 This document explains the **limitations of YAML-based modeling language**, and how **AMQL addresses those limitations**.
 
 ## YAML is ambiguous and error-prone
 
-YAML is designed for human readability, **and it tries to be “helpful” by automatically interpreting values.** But this "helpfulness" creates a minefield of edge cases and inconsistencies.
+YAML is designed for human readability, **and it tries to be "helpful" by automatically interpreting values.** But this "helpfulness" creates a minefield of edge cases and inconsistencies.
 
 ### Inconsistent type parsing
+
+<img alt="Inconsistent type parsing" src="https://media.holistics.io/320f040c-01---Balanced-dual-panels.png" width="1196" />
+
+---
 
 Consider this seemingly innocent example:
 
@@ -35,7 +41,7 @@ Also, **the same YAML document parses differently** depending on which parser an
 
 ### Whitespace indentation nightmares
 
-Furthermore, **YAML uses “whitespace indentation” to define nested structures**. This makes it really easy to cause error. Imagine working on a big YAML file and accidentally make a small spacing mistake in the code:
+Furthermore, **YAML uses "whitespace indentation" to define nested structures**. This makes it really easy to cause error. Imagine working on a big YAML file and accidentally make a small spacing mistake in the code:
 
 ```yaml
 dimensions:
@@ -135,29 +141,33 @@ AML, on the other hand, is a strongly-typed language (think TypeScript but for a
 
 Here are a few examples:
 
-**Autocompletion within the analytics IDE:** the IDE auto-suggests suitable values for the “type” property of a dimension.
+**Autocompletion within the analytics IDE:** the IDE auto-suggests suitable values for the "type" property of a dimension.
 
-![auto complete](https://media.holistics.io/rsswip-amql-autocomplete.gif)
+<img alt="auto complete" src="https://media.holistics.io/rsswip-amql-autocomplete.gif" width="1196" />
 
 **Inline docs** shown when hovering over code object
 
-![amql-inlinedocs.gif](https://media.holistics.io/khyrfb-amql-inlinedocs.gif)
+<img alt="amql-inlinedocs.gif" src="https://media.holistics.io/khyrfb-amql-inlinedocs.gif" width="1196" />
 
-**Instantly raise errors** when there’s error (duplicate dimension).
+**Instantly raise errors** when there's error (duplicate dimension).
 
-![amql-instant-error.gif](https://media.holistics.io/06zm39-amql-instant-error-duplicate-names.gif)
+<img alt="amql-instant-error.gif" src="https://media.holistics.io/06zm39-amql-instant-error-duplicate-names.gif" width="1196" />
 
 Raising error instantly when required attributes not declared
 
-![amql-instant-error-missing-attrs.gif](https://media.holistics.io/os6n5n-amql-instant-error-missing-attrs.gif)
+<img alt="amql-instant-error-missing-attrs.gif" src="https://media.holistics.io/os6n5n-amql-instant-error-missing-attrs.gif" width="1196" />
 
-**Jumps to the model’s definition code** by control-clicking on name.
+**Jumps to the model's definition code** by control-clicking on name.
 
-![amql-gotodef.gif](https://media.holistics.io/sz9aqd-amql-gotodef.gif)
+<img alt="amql-gotodef.gif" src="https://media.holistics.io/sz9aqd-amql-gotodef.gif" width="1196" />
 
 ## YAML lacks programmability and reusability
 
 YAML's nature as a pure data serialization format means it completely lacks programmability features. This forces analytics teams into inefficient workflows and prevents the kind of code reuse that's standard in modern development.
+
+AML, on the other hand, is a fully programmable language that gives you variables, functions, and composition to build reusable analytics components.
+
+<img alt="AML metric lineage" src="https://media.holistics.io/2a0c1791-aml-metric-lineage--1-.png" width="1196" />
 
 ### No variables, no functions, no abstractions
 
@@ -192,9 +202,14 @@ metrics:
     sql: "SELECT COUNT(DISTINCT user_id) FROM events WHERE event_date >= CURRENT_DATE - 30"
 ```
 
-This approach is not only tedious but dangerously error-prone. When business logic changes (like how you define an "active" user), you must find and update every copy of the logic. Also, you _can’t build derived metrics_ like “daily active users in Europe” that reference and extend existing metric. Instead, you’re forced to recreate the entire calculation from scratch.
+This approach is not only tedious but dangerously error-prone:
 
-### The templating trap: YAML + Jinja
+- When business logic changes (like how you define an "active" user), you must find and update every copy of the logic.
+- Also, you _can't build derived metrics_ like "daily active users in Europe" that reference and extend existing metric.
+
+Instead, you're forced to recreate the entire calculation from scratch.
+
+### YAML + Jinja become a templating trap
 
 Backed into a corner by YAML's limitations, many platforms resort to bolting on external templating engines. DevOps tools like Ansible have grafted string-based templating systems like Jinja onto YAML. dbt, a popular data transformation tool, also added Jinja templating on top of their SQL-based transformation language.
 
@@ -221,24 +236,163 @@ This approach isn't programming-it's **string manipulation masquerading as logic
 
 The fact that teams resort to this approach highlights how desperately they need actual programming constructs that YAML simply cannot provide.
 
+---
+
+Here is the equivalent code in AML:
+
+```aml {5,13,14,22,23,31,32}
+metric active_users {
+  label: 'Active Users'
+  type: 'number'
+  definition: @aql
+    count_distinct(events.user_id)
+  ;;
+}
+
+metric daily_active_users {
+  label: 'Daily Active Users'
+  type: 'number'
+  definition: @aql
+    active_users
+    | where(events.event_date matches @(today))
+  ;;
+}
+
+metric weekly_active_users {
+  label: 'Weekly Active Users'
+  type: 'number'
+  definition: @aql
+    active_users
+    | where(events.event_date matches @(this week))
+  ;;
+}
+
+metric monthly_active_users {
+  label: 'Monthly Active Users'
+  type: 'number'
+  definition: @aql
+    active_users
+    | where(events.event_date matches @(this month))
+  ;;
+}
+```
+
+This code is:
+
+- Composable
+- Reusable
+- Easy to read and maintain
+- Free of parsing ambiguities
+
 ## AMQL is fully programmable and reusable
 
-AMQL takes a fundamentally different approach by being a **true programming language designed specifically for analytics**. This means you can express both structure and computation in a single, coherent language with proper abstractions, control flow, and composition, eliminating the need for these dangerous workarounds.
-
-AMQL supports features like:
-
-- Declare parameterized logic (functions)
-- Define reusable variables (constants)
-- Build analytics objects on top of one another (extend)
-- Define new metrics by composing existing metrics (metrics composition)
-
-The code sample below in AMQL defines models and datasets for calculating user conversion rates across multiple time granularities. Thanks to AMQL’s reusability, we are able to deconstruct the logic into modular components, and compose them on the spot into multiple different metrics.
+AMQL takes a fundamentally different approach by being a **true programming language designed specifically for analytics**. Where YAML is a data format, AMQL gives you real programming constructs.
 
 <img alt="AMQL reusable code components composed into multiple metrics" src="https://media.holistics.io/f0170223-amql-fully-programmable.png" width="1196" />
 
+### Metric composition: build metrics from metrics
+
+Taking the `daily_active_users` metric as a base, we can easily build more metrics like `dau_in_europe` that reference and extend the original logic.
+
+```aml {5,6,14}
+metric dau_in_europe {
+  label: 'Daily Active Users in Europe'
+  type: 'number'
+  definition: @aql
+    daily_active_users
+    | where(users.country = 'Europe')
+  ;;
+}
+
+metric dau_in_europe_pct {
+  label: 'EU DAU % of Total'
+  type: 'number'
+  definition: @aql
+    (dau_in_europe / daily_active_users) * 100
+  ;;
+}
+```
+
+If you want to change the logic of `active_users`, **do it once**, and `daily_active_users`, `dau_in_europe`, `dau_in_europe_pct` all pick it up automatically.
+
+### Extend: build on existing models, don't rewrite them
+
+Need a model that's 90% the same as `events` but with extra fields? `extend` grafts new properties onto an existing object:
+
+```aml {5,12}
+model user_events = events.extend({
+  dimension user_email {
+    label: 'User Email'
+    type: 'text'
+    definition: @sql {{#SOURCE.users.email}};;
+  }
+
+  metric conversion_rate {
+    label: 'Conversion Rate'
+    type: 'number'
+    definition: @aql
+      (count_distinct(purchases.user_id) / count_distinct(user_id)) * 100
+    ;;
+  }
+})
+```
+
+In YAML, you'd copy the entire model and add your changes. In AMQL, you declare the delta. The compiler merges, preserves the original's integrity, and catches conflicts at build time.
+
+### Func: parameterize logic, not strings
+
+When you need to generate similar analytics objects with different inputs, `Func` gives you typed, parameterized functions:
+
+```aml {6-8}
+Func active_users_for(period: String, threshold: Number) {
+  metric active_users_last_${period} {
+    label: 'Active Users (last ${period}, min ${threshold})'
+    type: 'number'
+    definition: @aql
+      active_users
+      | where(events.event_date matches @(last ${period}))
+      | where(events.session_count >= threshold)
+    ;;
+  }
+}
+
+active_users_for('7 days', 5)   // active_users_last_7_days
+active_users_for('30 days', 10) // active_users_last_30_days
+```
+
+Compare to Jinja: no multi-layer parsing (Func → AML, not Jinja → YAML → SQL), no string concatenation bugs, and the IDE autocompletes parameter names because the language understands the function signature.
+
+### Constants
+
+```aml {5-9,16-17}
+const default_currency = 'USD'
+const high_value_threshold = 10000
+
+const price_category_sql = @sql
+select
+  case
+    when price >= high_value_threshold then 'Expensive'
+    else 'Cheap'
+  end as price_category
+;;
+
+metric high_value_orders {
+  label: 'High-Value Orders'
+  type: 'number'
+  definition: @aql
+    orders
+    | where(orders.amount >= high_value_threshold and orders.currency = default_currency)
+  ;;
+}
+```
+
+When the business redefines "high value" from \$10,000 to \$25,000, you change one constant. Every dashboard, every metric, every report that references it updates automatically.
+
+The code sample below ties it all together: models, datasets, and metrics for calculating user conversion rates across multiple time granularities, built from modular components and composed on the spot.
+
 ## Conclusion
 
-We’re not the first to recognize YAML's limitations for analytics. Even Looker, one of the pioneers of analytics-as-code, eventually abandoned their YAML-based LookML 1.0 in favor of creating their own proprietary language (LookML 2.0). As Looker's [engineering team explained](https://web.archive.org/web/20220702090448/https://community.looker.com/lookml-5/new-lookml-why-3531?postid=6957#post6957) when announcing the change: _"YAML has a lot of sharp edges... Building a parser with YAML wasn't sustainable... YAML is not a standard designed nor intended for data modeling."_
+We're not the first to recognize YAML's limitations for analytics. Even Looker, one of the pioneers of analytics-as-code, eventually abandoned their YAML-based LookML 1.0 in favor of creating their own proprietary language (LookML 2.0). As Looker's [engineering team explained](https://web.archive.org/web/20220702090448/https://community.looker.com/lookml-5/new-lookml-why-3531?postid=6957#post6957) when announcing the change (see also [Google's migration guide](https://docs.cloud.google.com/looker/docs/best-practices/how-to-convert-yaml-to-new-lookml)): _"YAML has a lot of sharp edges... Building a parser with YAML wasn't sustainable... YAML is not a standard designed nor intended for data modeling."_
 
 However, while Looker solved YAML's ambiguity and tooling issues, **LookML 2.0 remains essentially a markup language**. It lacks true programmability features like variables, functions, and composition. AMQL goes further by being a fully programmable language that enables the code reuse and composition that analytics teams desperately need.
 
