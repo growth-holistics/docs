@@ -297,7 +297,7 @@ const config: Config = {
     },
     ['docusaurus-plugin-llms', {
       generateMarkdownFiles: true,
-      preserveDirectoryStructure: true,
+      preserveDirectoryStructure: false,
       excludeImports: true,
       removeDuplicateHeadings: true,
     }],
