@@ -301,6 +301,7 @@ const config: Config = {
       excludeImports: true,
       removeDuplicateHeadings: true,
     }],
+    path.resolve(__dirname, 'plugins', 'markdown-queryable'),
   ].filter(Boolean),
 };
 
