@@ -5,7 +5,7 @@ description: "AML is a purpose-built typed language for analytics modeling. This
 
 ## Introduction
 
-*“Aren’t all YAML-based analytics modeling languages similar? Why did Holistics have to invent a new modeling language instead of just use YAML?”*
+_“Aren’t all YAML-based analytics modeling languages similar? Why did Holistics have to invent a new modeling language instead of just use YAML?”_
 
 Most “Analytics as Code” solutions on the market use YAML as their underlying modeling markup syntax. While this is a popular choice among BI vendors, YAML remains a general-purpose markup language that poses many limitations when it comes to analytics development.
 
@@ -21,9 +21,9 @@ Consider this seemingly innocent example:
 
 ```yaml
 versions:
-  - test    # Return 'test' (string)
-  - 10.5.1  # Return 10.5 (number)
-  - 1e+5    # Return 10000 (scientific notation)
+  - test # Return 'test' (string)
+  - 10.5.1 # Return 10.5 (number)
+  - 1e+5 # Return 10000 (scientific notation)
 config:
   enabled: yes # String or boolean? Depends on your parser!
   release: 2023-05-01 # String or date?
@@ -116,9 +116,9 @@ Without code suggestions or inline docs, analysts must memorize property names, 
 ```yaml
 metrics:
   - name: revenue_growth
-    time_grain: quater  # Typo for "quarter" goes undetected
+    time_grain: quater # Typo for "quarter" goes undetected
     # What are valid compare_methods? No way to know without external docs
-    compare_method: precentage_change  # Another typo that YAML happily accepts
+    compare_method: precentage_change # Another typo that YAML happily accepts
 ```
 
 This lack of guidance leads to countless wasted hours on trial-and-error, debugging typos, and hunting through documentation.
@@ -192,7 +192,7 @@ metrics:
     sql: "SELECT COUNT(DISTINCT user_id) FROM events WHERE event_date >= CURRENT_DATE - 30"
 ```
 
-This approach is not only tedious but dangerously error-prone. When business logic changes (like how you define an "active" user), you must find and update every copy of the logic. Also, you *can’t build derived metrics* like “daily active users in Europe” that reference and extend existing metric. Instead, you’re forced to recreate the entire calculation from scratch.
+This approach is not only tedious but dangerously error-prone. When business logic changes (like how you define an "active" user), you must find and update every copy of the logic. Also, you _can’t build derived metrics_ like “daily active users in Europe” that reference and extend existing metric. Instead, you’re forced to recreate the entire calculation from scratch.
 
 ### The templating trap: YAML + Jinja
 
@@ -234,11 +234,11 @@ AMQL supports features like:
 
 The code sample below in AMQL defines models and datasets for calculating user conversion rates across multiple time granularities. Thanks to AMQL’s reusability, we are able to deconstruct the logic into modular components, and compose them on the spot into multiple different metrics.
 
-![image.png](https://www.holistics.io/blog/content/images/size/w1000/2024/04/level4_amql_example.png)
+<img alt="AMQL reusable code components composed into multiple metrics" src="https://media.holistics.io/f0170223-amql-fully-programmable.png" width="1196" />
 
 ## Conclusion
 
-We’re not the first to recognize YAML's limitations for analytics. Even Looker, one of the pioneers of analytics-as-code, eventually abandoned their YAML-based LookML 1.0 in favor of creating their own proprietary language (LookML 2.0). As Looker's [engineering team explained](https://web.archive.org/web/20220702090448/https://community.looker.com/lookml-5/new-lookml-why-3531?postid=6957#post6957) when announcing the change: *"YAML has a lot of sharp edges... Building a parser with YAML wasn't sustainable... YAML is not a standard designed nor intended for data modeling."*
+We’re not the first to recognize YAML's limitations for analytics. Even Looker, one of the pioneers of analytics-as-code, eventually abandoned their YAML-based LookML 1.0 in favor of creating their own proprietary language (LookML 2.0). As Looker's [engineering team explained](https://web.archive.org/web/20220702090448/https://community.looker.com/lookml-5/new-lookml-why-3531?postid=6957#post6957) when announcing the change: _"YAML has a lot of sharp edges... Building a parser with YAML wasn't sustainable... YAML is not a standard designed nor intended for data modeling."_
 
 However, while Looker solved YAML's ambiguity and tooling issues, **LookML 2.0 remains essentially a markup language**. It lacks true programmability features like variables, functions, and composition. AMQL goes further by being a fully programmable language that enables the code reuse and composition that analytics teams desperately need.
 
@@ -252,12 +252,12 @@ Your analysts deserve something better than YAML.
 
 ## tldr: AMQL vs YAML
 
-| **Category** | **YAML** | **AMQL** |
-|--------------|----------|----------|
-| **Type Safety** | ❌ Schemaless, no type checking<br/>❌ Silent errors at runtime<br/>❌ Ambiguous value interpretation | ✅ Strong static type system<br/>✅ Compile-time error detection<br/>✅ Explicit, unambiguous syntax |
-| **Developer Experience** | ❌ No autocomplete or inline docs<br/>❌ Manual trial-and-error workflow<br/>❌ Whitespace indentation errors | ✅ Smart autocomplete & suggestions<br/>✅ Inline documentation<br/>✅ Instant error feedback |
-| **Reusability** | ❌ No variables, functions, or abstractions<br/>❌ Forces code duplication<br/>❌ Dangerous templating workarounds | ✅ Variables, functions, and composition<br/>✅ True code reuse and modularity<br/>✅ Native programmability |
-| **Analytics Focus** | ❌ General-purpose data format<br/>❌ No understanding of analytics concepts | ✅ Purpose-built for analytics<br/>✅ First-class analytics objects |
-| **Parsing Consistency** | ❌ Different results across parsers<br/>❌ Version-dependent behavior<br/>❌ "Helpful" but unpredictable interpretation | ✅ Consistent, predictable parsing<br/>✅ Analytics-specific language constructs |
+| **Category**             | **YAML**                                                                                                                | **AMQL**                                                                                                     |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| **Type Safety**          | ❌ Schemaless, no type checking<br/>❌ Silent errors at runtime<br/>❌ Ambiguous value interpretation                   | ✅ Strong static type system<br/>✅ Compile-time error detection<br/>✅ Explicit, unambiguous syntax         |
+| **Developer Experience** | ❌ No autocomplete or inline docs<br/>❌ Manual trial-and-error workflow<br/>❌ Whitespace indentation errors           | ✅ Smart autocomplete & suggestions<br/>✅ Inline documentation<br/>✅ Instant error feedback                |
+| **Reusability**          | ❌ No variables, functions, or abstractions<br/>❌ Forces code duplication<br/>❌ Dangerous templating workarounds      | ✅ Variables, functions, and composition<br/>✅ True code reuse and modularity<br/>✅ Native programmability |
+| **Analytics Focus**      | ❌ General-purpose data format<br/>❌ No understanding of analytics concepts                                            | ✅ Purpose-built for analytics<br/>✅ First-class analytics objects                                          |
+| **Parsing Consistency**  | ❌ Different results across parsers<br/>❌ Version-dependent behavior<br/>❌ "Helpful" but unpredictable interpretation | ✅ Consistent, predictable parsing<br/>✅ Analytics-specific language constructs                             |
 
 **Bottom Line:** YAML is a data serialization format trying to be an analytics language. AMQL is a true programming language designed specifically for analytics development.
