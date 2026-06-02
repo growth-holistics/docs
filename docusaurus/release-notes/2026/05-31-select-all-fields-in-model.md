@@ -7,7 +7,7 @@ date: 2026-05-27
 tags: [enhancement]
 ---
 
-<img alt="Select all fields in a model" src="https://media.holistics.io/43879055-Checkbox-in-model-level.png" />
+<VideoPlayer src="https://media.holistics.io/d9373a1c-Checkbox-model-1-.mp4" title="Select all fields in a model" />
 
 **Select all fields in a model** is now available in the field picker in Holistics.
 
