@@ -14,6 +14,8 @@ The **Explore interface** has a new look and feel as part of our ongoing glow-up
 
 **Configure button** - The viz settings panel now opens and closes via a **Configure** button in the toolbar area.
 
+**Toolbar** - The toolbar is where you can perform most Explore actions: ask AI, break down your data, drill by time, and more - all without opening the viz panel.
+
 **Run button in the toolbar** - The Run button has a new home in the top-right toolbar alongside Analyze and Ask AI. This is the first step toward a workflow where you can control charts entirely from the field list and toolbar, without needing to open the viz panel.
 
 Learn more: [Explore is getting a glow-up](https://community.holistics.io/t/explore-is-getting-a-glow-up/2614)
