@@ -7,7 +7,7 @@ date: 2026-05-27
 tags: [enhancement]
 ---
 
-<VideoPlayer src="https://media.holistics.io/d9373a1c-Checkbox-model-1-.mp4" title="Select all fields in a model" />
+<VideoPlayer src="https://media.holistics.io/dc8aa730-Checkbox-model-2-.mp4" title="Select all fields in a model" />
 
 **Select all fields in a model** is now available in the field picker in Holistics.
 
