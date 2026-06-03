@@ -6,7 +6,7 @@ date: 2026-06-01
 tags: [enhancement]
 ---
 
-<img alt="Explore new layout" title="Explore new layout" src="https://media.holistics.io/f29e7436-Explore---new-layout---Final-5.png" />
+<VideoPlayer src="https://media.holistics.io/74196e50-Explore2NewLayoutVideo.mp4" title="Explore new layout" />
 
 The **Explore interface** has a new look and feel as part of our ongoing glow-up.
 
