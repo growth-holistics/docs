@@ -68,128 +68,112 @@ power-bi-project/                   holistics-project/
 
 ## Agentic migration process
 
-To be updated.
+<VideoPlayer src="https://media.holistics.io/63fe71c6-PowerBiMigrationVideo-1-15x.mp4" autoPlay={false} />
 
-<!--
-### How the agentic process looks
+With the above conceptual mapping, a coding agent with the [`holistics-migrate-power-bi`](https://github.com/holistics/skills/tree/main/plugins/holistics-migrate-power-bi) skill can handle migration smoothly.
 
-```diagram
-╭───────────────────╮     ╭──────────────────╮     ╭──────────────────╮
-│ Inputs:           │────▶│ Agent loop       │────▶│ Outputs:         │
-│ • .pbip folder    │     │ + Holistics MCP  │     │ • .model.aml     │
-│ • Warehouse creds │     │ + skills         │     │ • .dataset.aml   │
-│ • Holistics proj  │     │ + holistics CLI  │     │ • .page.aml      │
-│ • Mapping rules   │     │                  │     │ • validate.sql   │
-╰───────────────────╯     ╰──────────────────╯     ╰──────────────────╯
-                                  │
-                ╭─────────────────┼──────────────────╮
-                ▼                 ▼                  ▼
-         ╭────────────╮    ╭────────────╮     ╭────────────╮
-         │ search_docs│    │ generate_  │     │ validate_  │
-         │            │    │ aql        │     │ aql / CLI  │
-         ╰────────────╯    ╰────────────╯     ╰────────────╯
+### Prerequisites
+
+Before you run the skill:
+
+- A `.pbip` export of Power BI
+  - In Power BI Desktop, go to `File > Save As > Power BI Project (*.pbip)`.
+  - Turn off **Auto date/time** to keep `LocalDateTable_*` artifacts out of TMDL.
+- A warehouse Holistics can [connect](/docs/connect/connect.md) to
+- Holistics project set up for [local development](/docs/development/local-agentic-development)
+- The `holistics-migrate-power-bi` skill installed
+
+### Run the migration
+
+Open your Holistics project in the IDE, drop the `.pbip` folder alongside it, and send one prompt:
+
+```
+/holistics-migrate-power-bi migrate this power bi project into holistics
 ```
 
-Loop per artifact:
-
-1. Read one TMDL or JSON file from the `.pbip` folder.
-2. Call `search_docs` for any ambiguous syntax.
-3. Generate the AML draft.
-4. Call `validate_aql` (MCP) or `holistics aml validate` (CLI).
-5. If invalid, self-correct. If complex (e.g. nested `CALCULATE`), flag for human review.
-6. Move to the next file.
+The skill works through the project in seven phases. You can interrupt or redirect at any point.
 
 ```diagram
-        ╭───────────────────────────╮
-        │ Pick next .pbip artifact  │◀──────────────────────────╮
-        │  (TMDL table / DAX /      │                           │
-        │   relationship / JSON)    │                           │
-        ╰─────────────┬─────────────╯                           │
-                      ▼                                         │
-        ╭───────────────────────────╮                           │
-        │ Read file contents        │                           │
-        ╰─────────────┬─────────────╯                           │
-                      ▼                                         │
-        ╭───────────────────────────╮                           │
-        │ Ambiguous syntax?         │                           │
-        ╰──────┬──────────────┬─────╯                           │
-           yes │              │ no                              │
-               ▼              │                                 │
-        ╭──────────────╮      │                                 │
-        │ search_docs  │      │                                 │
-        ╰──────┬───────╯      │                                 │
-               ▼              ▼                                 │
-        ╭───────────────────────────╮                           │
-        │ Generate AML draft        │                           │
-        │ (model / dataset / page)  │                           │
-        ╰─────────────┬─────────────╯                           │
-                      ▼                                         │
-        ╭───────────────────────────╮                           │
-        │ validate_aql /            │                           │
-        │ holistics aml validate    │                           │
-        ╰─────────────┬─────────────╯                           │
-                      ▼                                         │
-              ╭───────────────╮                                 │
-              │ Valid?        │                                 │
-              ╰──┬─────────┬──╯                                 │
-             no │         │ yes                                 │
-                ▼         ▼                                     │
-       ╭──────────────╮  ╭───────────────────────────╮          │
-       │ Too complex? │  │ Write to disk             │          │
-       ╰──┬────────┬──╯  │  + log mapping            │          │
-       no │        │ yes ╰─────────────┬─────────────╯          │
-          │        ▼                   ▼                        │
-          │  ╭──────────────╮  ╭───────────────────────────╮    │
-          │  │ Flag for     │  │ More artifacts?           │    │
-          │  │ human review │  ╰──┬─────────────────────┬──╯    │
-          │  ╰──────┬───────╯ yes │                     │ no    │
-          │         │             ╰─────────────────────│───────╯
-          │         ▼                                   ▼
-          │  ╭──────────────╮                  ╭──────────────╮
-          ╰─▶│ Self-correct │                  │ Run parity   │
-             │ + retry      │                  │ validation   │
-             ╰──────┬───────╯                  ╰──────────────╯
-                    │
-                    ╰──▶ back to validate
+╭──────────────────────────────────────────────────╮
+│ 1. Inventory                                     │
+│    Read TMDL, DAX, relationships, report JSON.   │
+│    List warehouse schemas via MCP.               │
+╰────────────────────────┬─────────────────────────╯
+                         ▼
+╭──────────────────────────────────────────────────╮
+│ 2. Models                                        │
+│    Write one .model.aml per Power BI table.      │
+│    Run `holistics aml validate` after each file. │
+╰────────────────────────┬─────────────────────────╯
+                         ▼
+╭──────────────────────────────────────────────────╮
+│ 3. Dataset                                       │
+│    Write .dataset.aml with models and            │
+│    relationships. USERELATIONSHIP becomes        │
+│    active + inactive role-playing relationships. │
+╰────────────────────────┬─────────────────────────╯
+                         ▼
+╭──────────────────────────────────────────────────╮
+│ 4. Metrics                                       │
+│    Convert DAX to AQL via `mcp generate_aql`.    │
+│    `CALCULATE` + `USERELATIONSHIP` becomes       │
+│    `with_relationships`. Time-intelligence       │
+│    becomes AQL period functions.                 │
+╰────────────────────────┬─────────────────────────╯
+                         ▼
+╭──────────────────────────────────────────────────╮
+│ 5. Dashboard                                     │
+│    Write .page.aml canvas dashboard with         │
+│    filters, visuals, and page layout.            │
+╰────────────────────────┬─────────────────────────╯
+                         ▼
+╭──────────────────────────────────────────────────╮
+│ 6. Parity                                        │
+│    Run `mcp execute_aql` on each metric across   │
+│    several dimension combinations. Print totals  │
+│    to compare against Power BI.                  │
+╰────────────────────────┬─────────────────────────╯
+                         ▼
+╭──────────────────────────────────────────────────╮
+│ 7. Sync                                          │
+│    Run `holistics sync-code` to push the new     │
+│    project to Holistics Cloud.                   │
+╰──────────────────────────────────────────────────╯
 ```
 
-### Inputs needed
+### Review results
 
-**Required:**
+Open the new dataset in Holistics. The diagram view should show the same star schema as your Power BI semantic model: fact table in the middle, dimensions around it, active and inactive relationships marked. Spot-check each translated metric against the original DAX, then open the dashboard to confirm the pages and visuals look right.
 
-- `.pbip` project folder (or `.pbix` converted via File > Save As).
-- Holistics workspace + a data source pointing at the same warehouse Power BI uses.
-- A target Holistics project (empty or partial).
+If a measure or visual is off, ask the agent to fix it in the same conversation. It still has the source `.pbip` and the generated AML in context.
 
-**Recommended:**
+### The agent uses
 
-- A mapping rules file: PBI table name → AML model name, schema overrides, naming conventions.
-- A handful of sample queries from PBI with their expected output, used as anchors during validation.
-- A list of measures marked "complex, human-only" so the agent skips them.
+The migration skill calls into other skills from the same repository:
 
-### Skills the agent uses
-
-- [`develop-amql`](/as-code/skills/develop-amql) for authoring AML.
-- `search-docs` for syntax lookup.
-- `setup-holistics-cli` for `holistics aml validate`.
-- `write-aql` and `visualize-data` for measure parity testing.
-- A custom `convert-tmdl-to-aml` skill (to be built) that codifies the deterministic mapping rules so the agent doesn't re-derive them on every run.
+- [`holistics-migrate-power-bi`](https://github.com/holistics/skills/tree/main/plugins/holistics-migrate-power-bi): orchestrates the phases and owns the DAX-to-AQL mapping rules.
+- [`setup-amql-development`](https://github.com/holistics/skills/tree/main/plugins/holistics-development/skills/setup-amql-development): prepares the CLI, MCP, and `sync-code` so the agent can validate as it writes.
+- [`develop-amql`](https://github.com/holistics/skills/tree/main/plugins/holistics-development/skills/develop-amql): authors `.model.aml`, `.dataset.aml`, and `.page.aml` files.
+- [`write-aql`](https://github.com/holistics/skills/tree/main/plugins/holistics-development/skills/write-aql): generates AQL metric definitions from natural language and DAX context.
+- [`search-docs`](https://github.com/holistics/skills/tree/main/plugins/holistics-development/skills/search-docs): looks up Holistics syntax before writing anything unfamiliar.
+- [`visualize-data`](https://github.com/holistics/skills/tree/main/plugins/holistics-reporting/skills/visualize-data): rebuilds report visuals as canvas dashboard blocks.
+- [`analyze-data`](https://github.com/holistics/skills/tree/main/plugins/holistics-reporting/skills/analyze-data): runs parity comparisons and explains deltas.
 
 ## Validation checklist
 
-- [ ] Connection to the same warehouse works in Holistics
-- [ ] One model loads with sample data preview
-- [ ] One measure value matches PBI for a known date range
-- [ ] One relationship resolves the same join PBI used
-- [ ] One dashboard mirrors a PBI report's totals
-- [ ] RLS rules produce the same row counts per user
+After the migration finishes, sanity-check the result before handing it to stakeholders:
+
+- [ ] Project compiles cleanly (`holistics aml validate`)
+- [ ] Dataset diagram view shows the same star schema as Power BI
+- [ ] Each DAX measure has a corresponding AQL metric, and totals match for a known date range
+- [ ] Role-playing date relationships (active vs inactive) resolve the same joins Power BI used
+- [ ] Dashboard pages mirror the Power BI report's layout and totals
+- [ ] Row-level security rules produce the same row counts per user
 
 ## Additional resources
 
 - [Conceptual Differences](/docs/from-others/power-bi/conceptual-differences)
 - [Project Structure](/docs/development/project)
+- [Local development with AI agents](/docs/development/local-agentic-development)
 - [Quickstart](/docs/quickstart)
 - [AML Documentation](/as-code/aml)
-- [AQL period comparison guide](/as-code/guides/aql-period-comparison)
-- [Permission System](/docs/admin/permission-system)
--->
