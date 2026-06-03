@@ -37,3 +37,6 @@ RUN mkdir -p /etc/nginx/snippets && yq e '.redirects[] | "rewrite ^" + .src + "/
 
 # Copy built assets from builder stage
 COPY --from=builder /app/docusaurus/build /usr/share/nginx/html
+
+# Validate nginx configuration (catches syntax errors at build time instead of pod startup)
+RUN nginx -t
