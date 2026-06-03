@@ -3,7 +3,7 @@ title: "AML vs YAML"
 description: "AML is a purpose-built typed language for analytics modeling. This page is the structural argument for why we didn't use YAML, and why YAML-based 'analytics-as-code' tools end up in the Jinja-templating trap."
 ---
 
-<img alt="AML vs YAML" src="https://media.holistics.io/e59a8173-03---Typographic-hero.png" width="1196" />
+<img alt="AML vs YAML" src="https://media.holistics.io/e59a8173-03---Typographic-hero.png" width="1200" />
 
 ## Introduction
 
@@ -19,7 +19,7 @@ YAML is designed for human readability, **and it tries to be "helpful" by automa
 
 ### Inconsistent type parsing
 
-<img alt="Inconsistent type parsing" src="https://media.holistics.io/320f040c-01---Balanced-dual-panels.png" width="1196" />
+<img alt="Inconsistent type parsing" src="https://media.holistics.io/320f040c-01---Balanced-dual-panels.png" width="1200" />
 
 ---
 
@@ -143,31 +143,29 @@ Here are a few examples:
 
 **Autocompletion within the analytics IDE:** the IDE auto-suggests suitable values for the "type" property of a dimension.
 
-<img alt="auto complete" src="https://media.holistics.io/rsswip-amql-autocomplete.gif" width="1196" />
+<img alt="auto complete" src="https://media.holistics.io/rsswip-amql-autocomplete.gif" width="1200" />
 
 **Inline docs** shown when hovering over code object
 
-<img alt="amql-inlinedocs.gif" src="https://media.holistics.io/khyrfb-amql-inlinedocs.gif" width="1196" />
+<img alt="amql-inlinedocs.gif" src="https://media.holistics.io/khyrfb-amql-inlinedocs.gif" width="1200" />
 
 **Instantly raise errors** when there's error (duplicate dimension).
 
-<img alt="amql-instant-error.gif" src="https://media.holistics.io/06zm39-amql-instant-error-duplicate-names.gif" width="1196" />
+<img alt="amql-instant-error.gif" src="https://media.holistics.io/06zm39-amql-instant-error-duplicate-names.gif" width="1200" />
 
 Raising error instantly when required attributes not declared
 
-<img alt="amql-instant-error-missing-attrs.gif" src="https://media.holistics.io/os6n5n-amql-instant-error-missing-attrs.gif" width="1196" />
+<img alt="amql-instant-error-missing-attrs.gif" src="https://media.holistics.io/os6n5n-amql-instant-error-missing-attrs.gif" width="1200" />
 
 **Jumps to the model's definition code** by control-clicking on name.
 
-<img alt="amql-gotodef.gif" src="https://media.holistics.io/sz9aqd-amql-gotodef.gif" width="1196" />
+<img alt="amql-gotodef.gif" src="https://media.holistics.io/sz9aqd-amql-gotodef.gif" width="1200" />
 
 ## YAML lacks programmability and reusability
 
 YAML's nature as a pure data serialization format means it completely lacks programmability features. This forces analytics teams into inefficient workflows and prevents the kind of code reuse that's standard in modern development.
 
 AML, on the other hand, is a fully programmable language that gives you variables, functions, and composition to build reusable analytics components.
-
-<img alt="AML metric lineage" src="https://media.holistics.io/2a0c1791-aml-metric-lineage--1-.png" width="1196" />
 
 ### No variables, no functions, no abstractions
 
@@ -209,36 +207,9 @@ This approach is not only tedious but dangerously error-prone:
 
 Instead, you're forced to recreate the entire calculation from scratch.
 
-### YAML + Jinja become a templating trap
+Here is the equivalent version in AML:
 
-Backed into a corner by YAML's limitations, many platforms resort to bolting on external templating engines. DevOps tools like Ansible have grafted string-based templating systems like Jinja onto YAML. dbt, a popular data transformation tool, also added Jinja templating on top of their SQL-based transformation language.
-
-This is how adding Jinja templating to a YAML-based modeling language looks like:
-
-```yaml
-# Data modeling with Jinja templating - a notorious pain point
-metrics:
-  {% for period in ['daily', 'weekly', 'monthly'] %}
-  {% set days = 1 if period == 'daily' else 7 if period == 'weekly' else 30 %}
-  - name: {{ period }}_active_users
-    description: "Users active in the last {{ days }} days"
-    type: count_distinct
-    sql: "SELECT COUNT(DISTINCT user_id) FROM events WHERE event_date >= CURRENT_DATE - {{ days }}"
-  {% endfor %}
-```
-
-While this approach might seem clever at first glance, it creates a fundamentally flawed hybrid that combines the worst aspects of both technologies:
-
-- **Multi-layer parsing nightmares**: The code must pass through multiple parsing layers (Jinja then YAML), creating cryptic errors that reference generated code rather than your source
-- **Runtime-only error detection**: Unlike proper programming languages, errors with undefined variables, type mismatches, and logic bugs only surface when templates execute, leaving you blind during development.
-
-This approach isn't programming-it's **string manipulation masquerading as logic**. Instead of coherent language constructs, you get a fragile chain of text processing that breaks in mysterious ways.
-
-The fact that teams resort to this approach highlights how desperately they need actual programming constructs that YAML simply cannot provide.
-
----
-
-Here is the equivalent code in AML:
+<img alt="AML metric lineage" src="https://media.holistics.io/392343c1-metric-lineage.png" width="1200" />
 
 ```aml {5,13,14,22,23,31,32}
 metric active_users {
@@ -277,12 +248,41 @@ metric monthly_active_users {
 }
 ```
 
-This code is:
+When you want to change the definition of **active users** from count distinct of user id to something else, the derived metrics `daily_active_users`, `weekly_active_users`, and `monthly_active_users` automatically pick up the change. You don't have to find and update every copy of the logic.
+
+This code is more:
 
 - Composable
 - Reusable
 - Easy to read and maintain
 - Free of parsing ambiguities
+
+### YAML + Jinja become a templating trap
+
+Backed into a corner by YAML's limitations, many platforms resort to bolting on external templating engines. DevOps tools like Ansible have grafted string-based templating systems like Jinja onto YAML. dbt, a popular data transformation tool, also added Jinja templating on top of their SQL-based transformation language.
+
+This is how adding Jinja templating to a YAML-based modeling language looks like:
+
+```yaml
+# Data modeling with Jinja templating - a notorious pain point
+metrics:
+  {% for period in ['daily', 'weekly', 'monthly'] %}
+  {% set days = 1 if period == 'daily' else 7 if period == 'weekly' else 30 %}
+  - name: {{ period }}_active_users
+    description: "Users active in the last {{ days }} days"
+    type: count_distinct
+    sql: "SELECT COUNT(DISTINCT user_id) FROM events WHERE event_date >= CURRENT_DATE - {{ days }}"
+  {% endfor %}
+```
+
+While this approach might seem clever at first glance, it creates a fundamentally flawed hybrid that combines the worst aspects of both technologies:
+
+- **Multi-layer parsing nightmares**: The code must pass through multiple parsing layers (Jinja then YAML), creating cryptic errors that reference generated code rather than your source
+- **Runtime-only error detection**: Unlike proper programming languages, errors with undefined variables, type mismatches, and logic bugs only surface when templates execute, leaving you blind during development.
+
+This approach isn't programming-it's **string manipulation masquerading as logic**. Instead of coherent language constructs, you get a fragile chain of text processing that breaks in mysterious ways.
+
+The fact that teams resort to this approach highlights how desperately they need actual programming constructs that YAML simply cannot provide.
 
 ## AMQL is fully programmable and reusable
 

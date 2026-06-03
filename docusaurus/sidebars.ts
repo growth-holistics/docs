@@ -322,7 +322,7 @@ const sidebars = {
               label: "AML Basics",
               link: { type: "doc", id: "as-code/aml/overview" },
               items: [
-                { type: "doc", id: "as-code/amql/aml-vs-yaml", label: "Why AML vs YAML" },
+                { type: "doc", id: "as-code/amql/aml-vs-yaml", label: "AML vs YAML" },
                 { type: "doc", id: "as-code/amql/design-principles", label: "AML Design Principles" },
               ],
             },
