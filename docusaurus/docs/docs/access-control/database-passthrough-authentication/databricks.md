@@ -2,6 +2,7 @@
 title: "Database passthrough authentication for Databricks"
 sidebar_label: "Databricks"
 description: "Set up database passthrough authentication for Databricks using custom OAuth"
+slug: "/docs/access-control/database-passthrough-authentication/databricks"
 ---
 
 This guide walks you through setting up [database passthrough authentication](/docs/access-control/database-passthrough-authentication) for Databricks. With this setup, each Holistics user authenticates with their individual Databricks credentials, and queries run under their identity in Databricks.

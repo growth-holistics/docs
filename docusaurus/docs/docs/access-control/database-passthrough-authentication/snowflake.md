@@ -2,6 +2,7 @@
 title: "Database passthrough authentication for Snowflake"
 sidebar_label: "Snowflake"
 description: "Set up database passthrough authentication for Snowflake"
+slug: "/docs/access-control/database-passthrough-authentication/snowflake"
 ---
 
 This guide walks you through setting up [database passthrough authentication](/docs/access-control/database-passthrough-authentication) for Snowflake. With this setup, each Holistics user authenticates with their individual Snowflake credentials, and queries run under their identity in Snowflake.
