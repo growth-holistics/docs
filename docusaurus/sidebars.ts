@@ -205,7 +205,20 @@ const sidebars = {
                 "docs/connect/allow-remote-connections",
               ],
             },
-            { type: "doc", id: "docs/connect/connect-tunnel" },
+            {
+              type: "category",
+              label: "Reverse SSH Tunnel",
+              link: { type: "doc", id: "docs/connect/connect-tunnel/index" },
+              items: [
+                {
+                  type: "doc",
+                  id: "docs/connect/connect-tunnel/index",
+                  label: "Overview",
+                },
+                "docs/connect/connect-tunnel/auto",
+                "docs/connect/connect-tunnel/manual",
+              ],
+            },
             { type: "doc", id: "docs/connect/create-db-user" },
             { type: "doc", id: "docs/connect/dont-have-sql-database" },
             {

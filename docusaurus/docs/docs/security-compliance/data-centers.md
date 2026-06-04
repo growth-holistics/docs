@@ -89,7 +89,7 @@ Please take note that **your existing Holistics account will be safe**. We donâ€
 If you are using [Direct Connection](/docs/connect/connect-direct) method to connect to Holistics, [IP Whitelisting](/docs/connect/ip-whitelisting)Â for our EU (or US) application server is needed **before we start the migration**.
 
 ### What you need to do after the migration
-If you are connecting to Holistics by [Reverse Tunnel](/docs/connect/connect-tunnel) method, after Holistics **has completed the migration**, you will need to follow these steps to set up a new tunnel connection in your new tenant:
+If you are connecting to Holistics by [Reverse Tunnel](/docs/connect/connect-tunnel/) method, after Holistics **has completed the migration**, you will need to follow these steps to set up a new tunnel connection in your new tenant:
 - **Step 1: Log in to your new US/ EU tenant**
   - US login link: [https://us.holistics.io](https://us.holistics.io/)
   - EU login link: [https://eu.holistics.io](https://eu.holistics.io/) <br/>
@@ -103,7 +103,7 @@ If you cannot log in to Holistics, you may need to click *Forgot your password?*
     <img src="https://cdn.holistics.io/docs/guides/data-center/step1.png" width="346" height="654" style={{ display: 'block', margin: "0 auto" }} />
     - Choose **+ New Data Source** > Create a new Data Source using Reverse Tunnel. Fill in your data source information.
 
-    Refer to [Tunnel Connection](/docs/connect/connect-tunnel) document for more information on how to setup a tunnel connection.
+    Refer to [Tunnel Connection](/docs/connect/connect-tunnel/) document for more information on how to setup a tunnel connection.
     <img src="https://cdn.holistics.io/docs/guides/data-center/step2.png" width="400" height="429" style={{ display: 'block', margin: "0 auto" }} />
 
     - Repeat for all of your APAC data sources.
@@ -158,6 +158,5 @@ For example, let's say:
 -> Migrating to the EU data center would reduce the total loading time from 12 seconds to 11 seconds, which is an 8.3% improvement. However, if your query takes 100 seconds, the migration would only give a 0.83% improvement.
 
 Therefore, we advise that if you have performance problems, start by [diagnosing the biggest contributors to slow loading time](/docs/performance/troubleshooting). **Migration decisions for reporting performance purposes should only be made after you have confirmed that network latency is the main cause of slow reports**.
-
 
 
