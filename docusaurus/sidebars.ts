@@ -1178,7 +1178,15 @@ const sidebars = {
         { type: "doc", id: "docs/access-control/row-level-permission-as-code", label: "Row-Level Permission (As-Code)" },
         { type: "doc", id: "docs/access-control/column-level-permission", label: "Column-Level Permission" },
         { type: "doc", id: "docs/access-control/date-based-access-control", label: "Date-Based Access Control" },
-        "docs/access-control/database-passthrough-authentication",
+        {
+          type: "category",
+          label: "Database Passthrough Authentication",
+          link: { type: "doc", id: "docs/access-control/database-passthrough-authentication/index" },
+          items: [
+            { type: "doc", id: "docs/access-control/database-passthrough-authentication/databricks", label: "Databricks" },
+            { type: "doc", id: "docs/access-control/database-passthrough-authentication/snowflake", label: "Snowflake" },
+          ],
+        },
         "docs/access-control/custom-access-request-page",
       ],
     },
