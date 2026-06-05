@@ -5,7 +5,7 @@ description: "Learn how to view, monitor, and manage user-created dashboards sto
 ---
 
 :::info
-This feature is available on select plans. If you don't see it enabled for your team, [contact us](https://form.jotform.com/230511857392457/prefill/684bfbbc30393001e0ede1234b54).
+This feature is available on select plans. If your team does not have access to this feature, please [contact us](https://form.jotform.com/230511857392457/prefill/684bfbbc30393001e0ede1234b54).
 :::
 
 ## Introduction
