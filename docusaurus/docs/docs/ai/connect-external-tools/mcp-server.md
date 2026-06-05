@@ -138,6 +138,10 @@ Best when:
 
 Pass a Holistics API key via the `X-Holistics-Key` HTTP header. It's long-lived and requires no login flow.
 
+Find your API key under **Account Settings** in Holistics.
+
+<img alt="Holistics Account Settings page showing the API key location" src="https://media.holistics.io/4a2b763e-account-settings.png" width="500" />
+
 Best when:
 - You're running a server-side or automated integration with no user present (e.g. a Slack bot, a custom agent)
 - Your tool doesn't support OAuth
