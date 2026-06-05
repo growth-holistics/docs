@@ -4,8 +4,8 @@ sidebar_label: "Row-level Permission"
 description: "This guide shows you how to set up and enforce row-level permissions for your embed users"
 ---
 
-:::warning BETA FEATURE
-This is a Beta feature. The documentation and feature may change rapidly. You can **[request Beta access](https://form.jotform.com/230511857392457/prefill/684bfbbc30393001e0ede1234b54)** and try it out.
+:::info
+This feature is available on select plans. If you don't see it enabled for your team, [contact us](https://form.jotform.com/230511857392457/prefill/684bfbbc30393001e0ede1234b54).
 :::
 
 ## Introduction
