@@ -34,30 +34,11 @@ flowchart LR
   Firewall -- "Allowlisted access" --> DB[("Database")]
 ```
 
-With a reverse SSH tunnel, the connection direction is reversed. A proxy or bastion server inside your network initiates an outbound SSH connection to the Holistics tunnel server on port `50022`.
+With a reverse SSH tunnel, the connection direction is reversed.
 
-```mermaid
-flowchart LR
-  subgraph Private["Your private network"]
-    DB[("Database")]
-    Proxy["Proxy or bastion server"]
-  end
+![reverse tunnel](https://media.holistics.io/f3b817dd-pasted-image-1780831380812.png)
 
-  subgraph HolisticsNetwork["Holistics network"]
-    App["Holistics BI"]
-    Tunnel["Tunnel server"]
-  end
-
-  Proxy -- "Outbound SSH to port 50022" --> Tunnel
-  App -- "Connects through restricted tunnel port" --> Tunnel
-  Tunnel -- "Uses the existing SSH tunnel" --> Proxy
-  Proxy -- "Connects to database host and port" --> DB
-```
-
-The proxy server must be able to reach both sides:
-
-- Outbound to the Holistics tunnel server on port `50022`.
-- Inbound or local network access to your database host and port.
+A proxy or bastion server inside your network initiates an outbound SSH connection to the Holistics tunnel server on port `p1`, mapping traffic to `customerdw` on port `p2`. From within Holistics network, connecting to `tunnel:p1` will route traffic to `customerdw:p2` through the existing SSH tunnel.
 
 Holistics does not need direct inbound access to your database, database subnet, or proxy server.
 
