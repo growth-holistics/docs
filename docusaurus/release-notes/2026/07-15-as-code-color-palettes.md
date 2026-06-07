@@ -1,6 +1,6 @@
 ---
 slug: as-code-color-palettes
-title: "🎨 As-Code Color Palettes"
+title: "🎨 Define color palettes as code"
 description: "Define and manage color palettes directly in AML for consistent, reusable branding across your workspace."
 date: 2026-07-15
 tags: [new-feature]
