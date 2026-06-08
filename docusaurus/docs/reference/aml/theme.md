@@ -228,9 +228,9 @@ Used for text styling in blocks and visualizations.
 
 | Property | Description | Type |
 | --- | --- | --- |
-| `font_family` | Font family | String |
+| `font_family` | Font family. [Learn more](/docs/admin/dashboard-themes/use-custom-fonts) | String |
 | `font_source` | Source URL for a custom font | String |
-| `font_size` | Font size | Number or String |
+| `font_size` | Font size (e.g. `14`, `"14px"`, `"1rem"`) | Number or String |
 | `font_color` | Font color | String |
 | `font_weight` | Font weight | `"light"`, `"normal"`, `"medium"`, `"semibold"`, `"bold"`, `"extrabold"` |
 | `font_style` | Font style | `"normal"`, `"italic"` |
