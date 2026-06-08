@@ -100,7 +100,7 @@ Default styling applied to all blocks in the dashboard. Can be overridden per bl
 
 ### viz
 
-Default styling for data visualizations. Currently supports table-based visualizations (Data Table, Pivot Table, Metric Sheet).
+Default styling for data visualizations. Currently supports table-based visualizations (Data Table, Pivot Table, Metric Sheet) and KPI Metric visualizations.
 
 #### viz.table
 
@@ -128,6 +128,41 @@ Default styling for data visualizations. Currently supports table-based visualiz
 | `sub_title.font_size` | Metric Sheet subtitle font size | Number or String |
 | `sub_title.font_color` | Metric Sheet subtitle font color | Any valid color value |
 | `sub_title.font_weight` | Metric Sheet subtitle font weight | `"light"`, `"normal"`, `"medium"`, `"semibold"`, `"bold"`, `"extrabold"` |
+
+#### viz.metric_kpi
+
+Styles KPI Metric visualizations. Use this section to set the KPI alignment, label and value fonts, progress bar styling, and trend badge styling.
+
+| Parameter | Description | Accepted values |
+| --- | --- | --- |
+| `alignment` | Aligns all KPI Metric elements inside the visualization | `"left"`, `"right"`, `"center"` |
+| `label.font_family` | Font family for the KPI label | Web-safe or custom fonts. [Learn more](/docs/admin/dashboard-themes/use-custom-fonts) |
+| `label.font_source` | Source URL for a custom font used by the KPI label | String |
+| `label.font_size` | Font size for the KPI label | Number or String e.g. `14`, `"14px"`, `"1rem"` |
+| `label.font_color` | Font color for the KPI label | Any valid color value |
+| `label.font_weight` | Font weight for the KPI label | `"light"`, `"normal"`, `"medium"`, `"semibold"`, `"bold"`, `"extrabold"` |
+| `label.font_style` | Font style for the KPI label | `"normal"`, `"italic"` |
+| `label.letter_spacing` | Letter spacing for the KPI label | Number or String |
+| `label.text_decoration` | Text decoration for the KPI label | `"underline"`, `"overline"`, `"line-through"` |
+| `label.text_transform` | Text transform for the KPI label | `"uppercase"`, `"lowercase"`, `"capitalize"` |
+| `value.font_family` | Font family for the KPI value | Web-safe or custom fonts |
+| `value.font_source` | Source URL for a custom font used by the KPI value | String |
+| `value.font_size` | Font size for the KPI value | Number or String |
+| `value.font_color` | Font color for the KPI value | Any valid color value |
+| `value.font_weight` | Font weight for the KPI value | `"light"`, `"normal"`, `"medium"`, `"semibold"`, `"bold"`, `"extrabold"` |
+| `value.font_style` | Font style for the KPI value | `"normal"`, `"italic"` |
+| `value.letter_spacing` | Letter spacing for the KPI value | Number or String |
+| `value.text_decoration` | Text decoration for the KPI value | `"underline"`, `"overline"`, `"line-through"` |
+| `value.text_transform` | Text transform for the KPI value | `"uppercase"`, `"lowercase"`, `"capitalize"` |
+| `progress.text.*` | Font styling for the progress caption | Any [FontTheme](#fonttheme) property |
+| `progress.indicator.*` | Background styling for the filled progress bar | Any [BgTheme](#bgtheme) property |
+| `progress.track.*` | Background styling for the progress bar track | Any [BgTheme](#bgtheme) property |
+| `trend.positive.text.*` | Font styling for positive trend values | Any [FontTheme](#fonttheme) property |
+| `trend.positive.background.*` | Background styling for positive trend badges | Any [BgTheme](#bgtheme) property |
+| `trend.negative.text.*` | Font styling for negative trend values | Any [FontTheme](#fonttheme) property |
+| `trend.negative.background.*` | Background styling for negative trend badges | Any [BgTheme](#bgtheme) property |
+| `trend.neutral.text.*` | Font styling for neutral trend values | Any [FontTheme](#fonttheme) property |
+| `trend.neutral.background.*` | Background styling for neutral trend badges | Any [BgTheme](#bgtheme) property |
 
 ### custom_css
 
@@ -186,6 +221,33 @@ Dashboard my_dashboard {
 ---
 
 ## Helper types
+
+### FontTheme
+
+Used for text styling in blocks and visualizations.
+
+| Property | Description | Type |
+| --- | --- | --- |
+| `font_family` | Font family | String |
+| `font_source` | Source URL for a custom font | String |
+| `font_size` | Font size | Number or String |
+| `font_color` | Font color | String |
+| `font_weight` | Font weight | `"light"`, `"normal"`, `"medium"`, `"semibold"`, `"bold"`, `"extrabold"` |
+| `font_style` | Font style | `"normal"`, `"italic"` |
+| `letter_spacing` | Letter spacing | Number or String |
+| `text_decoration` | Text decoration | `"underline"`, `"overline"`, `"line-through"` |
+| `text_transform` | Text transform | `"uppercase"`, `"lowercase"`, `"capitalize"` |
+
+### BgTheme
+
+Used for background styling in theme sections such as page backgrounds, KPI Metric progress bars, and KPI Metric trend badges.
+
+| Property | Description | Type |
+| --- | --- | --- |
+| `bg_color` | Background color | String |
+| `bg_image` | Background image | String |
+| `bg_repeat` | How the background image repeats | Boolean, `"x"`, `"y"`, `"space"`, `"round"` |
+| `bg_size` | How the background image is sized | `"cover"`, `"contain"` |
 
 ### DetailedSpacing
 

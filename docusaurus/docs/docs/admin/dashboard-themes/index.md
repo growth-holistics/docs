@@ -21,6 +21,7 @@ You can customize:
 - **Canvas & block styling:** Add paddings, shadows, or even use custom images as backgrounds
 - **Visualization styling:**
     - **Table visualization:** Customize font size, color, and borders of your table visualizations.
+    - **KPI Metric visualization:** Customize alignment, label and value fonts, progress bar colors, and trend indicator styles.
 
 <!-- <VideoPlayer src="https://cdn.holistics.io/product/canvas-dashboard-canvas-dashboard-creative-themes-v2-20240729-166.mp4" /> -->
 
@@ -121,6 +122,14 @@ Each level allows for the definition of its associated properties. (See [Syntax 
             <li>Sub-headers</li>
             <li>Subtitles</li>
           </ul>
+          <p><b>KPI Metric theme:</b> Styling for KPI Metric visualizations.</p>
+          <p>Customizable properties:</p>
+          <ul>
+            <li>Alignment</li>
+            <li>Label and value font styles</li>
+            <li>Progress caption, indicator, and track styles</li>
+            <li>Positive, negative, and neutral trend text and background styles</li>
+          </ul>
           <p><code>(To be supported)</code><b> Other visualization type themes:</b> Column charts, Line charts, Pie charts, etc.</p>
         </td>
     </tr>
@@ -175,6 +184,7 @@ Holistics offers different customization levels to provide more granular control
 - **Block Theme:** Properties that apply to individual blocks, overriding the Page Theme settings
 - **Visualization Theme (Viz Theme):** Properties that apply to the data visualization in visualization blocks.
     - **Table Theme:** Properties that apply to Table family visualizations (Data Table, Pivot Table and Metric Sheet).
+    - **KPI Metric Theme:** Properties that apply to KPI Metric visualizations, including alignment, label and value fonts, progress bars, and trend indicators.
 
 <VideoPlayer src="https://cdn.holistics.io/product/canvas-dashboard-canvas-dashboard-theme-how-to-20240729-165.mp4" />
 
@@ -332,6 +342,49 @@ PageTheme classic_blue {
         font_size: 12
         font_color: '#505D6A'
         font_weight: 'bold'
+      }
+    }
+
+    // KPI Metric Theme
+    metric_kpi {
+      alignment: "center"
+      label {
+        font_family: "Inter"
+        font_size: 14
+        font_color: "#64748B"
+        font_weight: "medium"
+      }
+      value {
+        font_family: "Inter"
+        font_size: 32
+        font_color: "#1357A0"
+        font_weight: "bold"
+      }
+      progress {
+        text {
+          font_size: 12
+          font_color: "#505D6A"
+        }
+        indicator {
+          bg_color: "#4896EA"
+        }
+        track {
+          bg_color: "#D1E5FA"
+        }
+      }
+      trend {
+        positive {
+          text { font_color: "#15803D" }
+          background { bg_color: "#DCFCE7" }
+        }
+        negative {
+          text { font_color: "#B91C1C" }
+          background { bg_color: "#FEE2E2" }
+        }
+        neutral {
+          text { font_color: "#475569" }
+          background { bg_color: "#F1F5F9" }
+        }
       }
     }
   }
