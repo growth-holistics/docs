@@ -53,14 +53,8 @@ Controls the primary reporting area that contains all dashboard blocks.
 
 | Parameter | Description | Accepted values |
 | --- | --- | --- |
-| `border.border_width` | Canvas border width | Number, String, or [DetailedSpacing](#detailedspacing) |
-| `border.border_radius` | Canvas corner roundness | Number, String, or [DetailedRadius](#detailedradius) |
-| `border.border_color` | Canvas border color | Any valid [CSS `<color>`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value) |
-| `border.border_style` | Canvas border style | `"none"`, `"solid"`, `"dotted"`, `"dashed"`, `"inset"`, `"outset"`, `"ridge"`, `"groove"`, `"double"` |
-| `background.bg_color` | Canvas background color | Any valid [CSS `<color>`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value) |
-| `background.bg_image` | Canvas background image | Any valid [CSS `<image>`](https://developer.mozilla.org/en-US/docs/Web/CSS/image) |
-| `background.bg_repeat` | How the canvas background image repeats | `false`, `true`, `"x"`, `"y"`, `"space"`, `"round"` |
-| `background.bg_size` | How the canvas background image is sized | `"cover"`, `"contain"` |
+| `border.*` | Canvas border | See [BorderTheme](#bordertheme) |
+| `background.*` | Canvas background | See [BgTheme](#bgtheme) |
 | `shadow` | Canvas shadow effect | `"none"`, `"sm"`, `"md"`, `"lg"` |
 | `opacity` | Canvas opacity | Number between `0` and `1` |
 
@@ -70,30 +64,10 @@ Default styling applied to all blocks in the dashboard. Can be overridden per bl
 
 | Parameter | Description | Accepted values |
 | --- | --- | --- |
-| `label.font_family` | Font family for block titles | Web-safe or custom fonts. [Learn more](/docs/admin/dashboard-themes/use-custom-fonts) e.g. `"Inter"`, `"Arial, sans-serif"` |
-| `label.font_size` | Font size for block titles | Any valid [CSS `<length>`](https://developer.mozilla.org/en-US/docs/Web/CSS/length) e.g. `14`, `"14px"`, `"2em"` |
-| `label.font_color` | Font color for block titles | Any valid [CSS `<color>`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value) |
-| `label.font_weight` | Font weight for block titles | `"light"`, `"normal"`, `"medium"`, `"semibold"`, `"bold"`, `"extrabold"` |
-| `label.font_style` | Font style for block titles | `"normal"`, `"italic"` |
-| `label.letter_spacing` | Letter spacing for block titles | Any valid [CSS `letter-spacing`](https://developer.mozilla.org/en-US/docs/Web/CSS/letter-spacing) e.g. `1`, `"0.05em"` |
-| `label.text_decoration` | Text decoration for block titles | `"underline"`, `"overline"`, `"line-through"` |
-| `label.text_transform` | Text transform for block titles | `"uppercase"`, `"lowercase"`, `"capitalize"` |
-| `text.font_family` | Font family for block text content | Web-safe or custom fonts. [Learn more](/docs/admin/dashboard-themes/use-custom-fonts) |
-| `text.font_size` | Font size for block text content | Any valid [CSS `<length>`](https://developer.mozilla.org/en-US/docs/Web/CSS/length) |
-| `text.font_color` | Font color for block text content | Any valid [CSS `<color>`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value) |
-| `text.font_weight` | Font weight for block text content | `"light"`, `"normal"`, `"medium"`, `"semibold"`, `"bold"`, `"extrabold"` |
-| `text.font_style` | Font style for block text content | `"normal"`, `"italic"` |
-| `text.letter_spacing` | Letter spacing for block text content | Any valid [CSS `letter-spacing`](https://developer.mozilla.org/en-US/docs/Web/CSS/letter-spacing) |
-| `text.text_decoration` | Text decoration for block text content | `"underline"`, `"overline"`, `"line-through"` |
-| `text.text_transform` | Text transform for block text content | `"uppercase"`, `"lowercase"`, `"capitalize"` |
-| `border.border_width` | Block border width | Number, String, or [DetailedSpacing](#detailedspacing) |
-| `border.border_radius` | Block corner roundness | Number, String, or [DetailedRadius](#detailedradius) |
-| `border.border_color` | Block border color | Any valid [CSS `<color>`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value) |
-| `border.border_style` | Block border style | `"none"`, `"solid"`, `"dotted"`, `"dashed"`, `"inset"`, `"outset"`, `"ridge"`, `"groove"`, `"double"` |
-| `background.bg_color` | Block background color | Any valid [CSS `<color>`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value) |
-| `background.bg_image` | Block background image | Any valid [CSS `<image>`](https://developer.mozilla.org/en-US/docs/Web/CSS/image) |
-| `background.bg_repeat` | How the block background image repeats | `false`, `true`, `"x"`, `"y"`, `"space"`, `"round"` |
-| `background.bg_size` | How the block background image is sized | `"cover"`, `"contain"` |
+| `label.*` | Font styling for block titles | See [FontTheme](#fonttheme) |
+| `text.*` | Font styling for block text content | See [FontTheme](#fonttheme) |
+| `border.*` | Block border | See [BorderTheme](#bordertheme) |
+| `background.*` | Block background | See [BgTheme](#bgtheme) |
 | `padding` | Internal block padding | Number, String, or [DetailedSpacing](#detailedspacing) |
 | `shadow` | Block shadow effect | `"none"`, `"sm"`, `"md"`, `"lg"` |
 | `opacity` | Block opacity | Number between `0` and `1` |
@@ -131,38 +105,20 @@ Default styling for data visualizations. Currently supports table-based visualiz
 
 #### viz.metric_kpi
 
-You can customize the alignment, label, KPI value, progress bar, and trend badge styling.
-
 | Parameter | Description | Accepted values |
 | --- | --- | --- |
 | `alignment` | Aligns all KPI Metric elements inside the visualization | `"left"`, `"right"`, `"center"` |
-| `label.font_family` | Font family for the KPI label | Any valid font family name |
-| `label.font_source` | Source URL for a custom font used by the KPI label | String |
-| `label.font_size` | Font size for the KPI label | Number or String e.g. `14`, `"14px"`, `"1rem"` |
-| `label.font_color` | Font color for the KPI label | Any valid color value |
-| `label.font_weight` | Font weight for the KPI label | `"light"`, `"normal"`, `"medium"`, `"semibold"`, `"bold"`, `"extrabold"` |
-| `label.font_style` | Font style for the KPI label | `"normal"`, `"italic"` |
-| `label.letter_spacing` | Letter spacing for the KPI label | Number or String |
-| `label.text_decoration` | Text decoration for the KPI label | `"underline"`, `"overline"`, `"line-through"` |
-| `label.text_transform` | Text transform for the KPI label | `"uppercase"`, `"lowercase"`, `"capitalize"` |
-| `value.font_family` | Font family for the KPI value | Any valid font family name |
-| `value.font_source` | Source URL for a custom font used by the KPI value | String |
-| `value.font_size` | Font size for the KPI value | Number or String e.g. `14`, `"14px"`, `"1rem"` |
-| `value.font_color` | Font color for the KPI value | Any valid color value |
-| `value.font_weight` | Font weight for the KPI value | `"light"`, `"normal"`, `"medium"`, `"semibold"`, `"bold"`, `"extrabold"` |
-| `value.font_style` | Font style for the KPI value | `"normal"`, `"italic"` |
-| `value.letter_spacing` | Letter spacing for the KPI value | Number or String |
-| `value.text_decoration` | Text decoration for the KPI value | `"underline"`, `"overline"`, `"line-through"` |
-| `value.text_transform` | Text transform for the KPI value | `"uppercase"`, `"lowercase"`, `"capitalize"` |
-| `progress.text.*` | Font styling for the progress caption | Any [FontTheme](#fonttheme) property |
-| `progress.indicator.*` | Background styling for the filled progress bar | Any [BgTheme](#bgtheme) property |
-| `progress.track.*` | Background styling for the progress bar track | Any [BgTheme](#bgtheme) property |
-| `trend.positive.text.*` | Font styling for positive trend values | Any [FontTheme](#fonttheme) property |
-| `trend.positive.background.*` | Background styling for positive trend badges | Any [BgTheme](#bgtheme) property |
-| `trend.negative.text.*` | Font styling for negative trend values | Any [FontTheme](#fonttheme) property |
-| `trend.negative.background.*` | Background styling for negative trend badges | Any [BgTheme](#bgtheme) property |
-| `trend.neutral.text.*` | Font styling for neutral trend values | Any [FontTheme](#fonttheme) property |
-| `trend.neutral.background.*` | Background styling for neutral trend badges | Any [BgTheme](#bgtheme) property |
+| `label.*` | Font styling for the KPI label | See [FontTheme](#fonttheme) |
+| `value.*` | Font styling for the KPI value | See [FontTheme](#fonttheme) |
+| `progress.text.*` | Font styling for the progress caption | See [FontTheme](#fonttheme) |
+| `progress.indicator.*` | Background of the filled progress bar | See [BgTheme](#bgtheme) |
+| `progress.track.*` | Background of the progress bar track | See [BgTheme](#bgtheme) |
+| `trend.positive.text.*` | Font styling for positive trend text | See [FontTheme](#fonttheme) |
+| `trend.positive.background.*` | Background of positive trend badge | See [BgTheme](#bgtheme) |
+| `trend.negative.text.*` | Font styling for negative trend text | See [FontTheme](#fonttheme) |
+| `trend.negative.background.*` | Background of negative trend badge | See [BgTheme](#bgtheme) |
+| `trend.neutral.text.*` | Font styling for neutral trend text | See [FontTheme](#fonttheme) |
+| `trend.neutral.background.*` | Background of neutral trend badge | See [BgTheme](#bgtheme) |
 
 ### custom_css
 
@@ -200,16 +156,42 @@ Dashboard my_dashboard {
 
 ## VizTheme
 
-`VizTheme` overrides the visualization styling from `PageTheme` for a specific visualization block. It accepts the same parameters as the [`viz` section of `PageTheme`](#viz).
+Use `theme { }` inside any `viz` property to override its styling for that block. Accepts the same parameters as the [`viz` section of `PageTheme`](#viz).
 
 ```aml
 Dashboard my_dashboard {
   block viz_block: VizBlock {
     viz: PivotTable {
-      theme: VizTheme {
+      theme {
         table {
           general {
             bg_color: 'white'
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+```aml
+Dashboard my_dashboard {
+  block kpi_block: VizBlock {
+    viz: MetricKpi {
+      theme {
+        metric_kpi {
+          alignment: "center"
+          value {
+            font_color: "#1357A0"
+            font_weight: "bold"
+          }
+          trend {
+            positive {
+              background { bg_color: "#DCFCE7" }
+            }
+            negative {
+              background { bg_color: "#FEE2E2" }
+            }
           }
         }
       }
@@ -226,10 +208,10 @@ Dashboard my_dashboard {
 
 Used for text styling in blocks and visualizations.
 
-| Property | Description | Type |
+| Property | Description | Accepted values |
 | --- | --- | --- |
 | `font_family` | Font family. [Learn more](/docs/admin/dashboard-themes/use-custom-fonts) | String |
-| `font_source` | Source URL for a custom font | String |
+| `font_source` | Source URL for a custom web font (used to load the font if not already available) | String |
 | `font_size` | Font size (e.g. `14`, `"14px"`, `"1rem"`) | Number or String |
 | `font_color` | Font color | String |
 | `font_weight` | Font weight | `"light"`, `"normal"`, `"medium"`, `"semibold"`, `"bold"`, `"extrabold"` |
@@ -240,14 +222,25 @@ Used for text styling in blocks and visualizations.
 
 ### BgTheme
 
-Used for background styling in theme sections such as page backgrounds, KPI Metric progress bars, and KPI Metric trend badges.
+Used for background styling in `canvas`, `block`, and KPI Metric progress bars and trend badges.
 
-| Property | Description | Type |
+| Property | Description | Accepted values |
 | --- | --- | --- |
 | `bg_color` | Background color | String |
 | `bg_image` | Background image | String |
 | `bg_repeat` | How the background image repeats | Boolean, `"x"`, `"y"`, `"space"`, `"round"` |
 | `bg_size` | How the background image is sized | `"cover"`, `"contain"` |
+
+### BorderTheme
+
+Used for border styling in `canvas` and `block`.
+
+| Property | Description | Accepted values |
+| --- | --- | --- |
+| `border_width` | Border width | Number, String, or [DetailedSpacing](#detailedspacing) |
+| `border_radius` | Corner roundness | Number, String, or [DetailedRadius](#detailedradius) |
+| `border_color` | Border color | Any valid [CSS `<color>`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value) |
+| `border_style` | Border style | `"none"`, `"solid"`, `"dotted"`, `"dashed"`, `"inset"`, `"outset"`, `"ridge"`, `"groove"`, `"double"` |
 
 ### DetailedSpacing
 

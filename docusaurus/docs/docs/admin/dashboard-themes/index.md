@@ -419,15 +419,15 @@ Dashboard ecommerce_dashboard {
   }
 }
 ```
-Another example is overriding at the VizTheme level:
+Another example is overriding at the VizTheme level. For a table visualization:
 ```tsx
 Dashboard ecommerce_dashboard {
-block viz_block: VizBlock {
+  block viz_block: VizBlock {
     ...
     viz: PivotTable {
-    ...
-    // highlight-start
-      theme: VizTheme {
+      ...
+      // highlight-start
+      theme {
         table {
           general {
             bg_color: 'white'
@@ -436,6 +436,38 @@ block viz_block: VizBlock {
       }
       // highlight-end
     }
+  }
+}
+```
+
+For a KPI Metric visualization:
+```tsx
+Dashboard ecommerce_dashboard {
+  block kpi_block: VizBlock {
+    ...
+    viz: MetricKpi {
+      ...
+      // highlight-start
+      theme {
+        metric_kpi {
+          alignment: "center"
+          value {
+            font_color: "#1357A0"
+            font_weight: "bold"
+          }
+          trend {
+            positive {
+              background { bg_color: "#DCFCE7" }
+            }
+            negative {
+              background { bg_color: "#FEE2E2" }
+            }
+          }
+        }
+      }
+      // highlight-end
+    }
+  }
 }
 ```
 
