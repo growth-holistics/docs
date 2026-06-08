@@ -22,7 +22,7 @@ You can customize:
 - **Visualization styling:**
     - **Table visualization:** Customize font size, color, and borders of your table visualizations.
 
-<!-- <VideoPlayer src="https://cdn.holistics.io/product/canvas-dashboard-canvas-dashboard-creative-themes-v2-20240729-166.mp4" /> -->
+<VideoPlayer src="https://media.holistics.io/5e045def-creative-themes.mp4" />
 
 ## High-level concepts
 
