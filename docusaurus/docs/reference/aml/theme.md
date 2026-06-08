@@ -100,7 +100,7 @@ Default styling applied to all blocks in the dashboard. Can be overridden per bl
 
 ### viz
 
-Default styling for data visualizations. Currently supports table-based visualizations (Data Table, Pivot Table, Metric Sheet) and KPI Metric visualizations.
+Default styling for data visualizations. Currently supports table-based visualizations ([Data Table](/docs/charts/table), [Pivot Table](/docs/charts/pivot-table), [Metric Sheet](/docs/charts/metric-sheets)) and [KPI Metric](/docs/charts/metric-kpi).
 
 #### viz.table
 
@@ -131,12 +131,12 @@ Default styling for data visualizations. Currently supports table-based visualiz
 
 #### viz.metric_kpi
 
-Styles KPI Metric visualizations. Use this section to set the KPI alignment, label and value fonts, progress bar styling, and trend badge styling.
+You can customize the alignment, label, KPI value, progress bar, and trend badge styling.
 
 | Parameter | Description | Accepted values |
 | --- | --- | --- |
 | `alignment` | Aligns all KPI Metric elements inside the visualization | `"left"`, `"right"`, `"center"` |
-| `label.font_family` | Font family for the KPI label | Web-safe or custom fonts. [Learn more](/docs/admin/dashboard-themes/use-custom-fonts) |
+| `label.font_family` | Font family for the KPI label | Any valid font family name |
 | `label.font_source` | Source URL for a custom font used by the KPI label | String |
 | `label.font_size` | Font size for the KPI label | Number or String e.g. `14`, `"14px"`, `"1rem"` |
 | `label.font_color` | Font color for the KPI label | Any valid color value |
@@ -145,7 +145,7 @@ Styles KPI Metric visualizations. Use this section to set the KPI alignment, lab
 | `label.letter_spacing` | Letter spacing for the KPI label | Number or String |
 | `label.text_decoration` | Text decoration for the KPI label | `"underline"`, `"overline"`, `"line-through"` |
 | `label.text_transform` | Text transform for the KPI label | `"uppercase"`, `"lowercase"`, `"capitalize"` |
-| `value.font_family` | Font family for the KPI value | Web-safe or custom fonts. [Learn more](/docs/admin/dashboard-themes/use-custom-fonts) |
+| `value.font_family` | Font family for the KPI value | Any valid font family name |
 | `value.font_source` | Source URL for a custom font used by the KPI value | String |
 | `value.font_size` | Font size for the KPI value | Number or String e.g. `14`, `"14px"`, `"1rem"` |
 | `value.font_color` | Font color for the KPI value | Any valid color value |
