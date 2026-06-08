@@ -23,7 +23,7 @@ You can customize:
     - **Table visualization:** Customize font size, color, and borders of your table visualizations.
     - **KPI Metric visualization:** Customize alignment, label and value fonts, progress bar colors, and trend indicator styles.
 
-<!-- <VideoPlayer src="https://cdn.holistics.io/product/canvas-dashboard-canvas-dashboard-creative-themes-v2-20240729-166.mp4" /> -->
+<VideoPlayer src="https://cdn.holistics.io/product/canvas-dashboard-canvas-dashboard-creative-themes-v2-20240729-166.mp4" />
 
 ## High-level concepts
 
