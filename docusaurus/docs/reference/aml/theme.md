@@ -145,9 +145,9 @@ Styles KPI Metric visualizations. Use this section to set the KPI alignment, lab
 | `label.letter_spacing` | Letter spacing for the KPI label | Number or String |
 | `label.text_decoration` | Text decoration for the KPI label | `"underline"`, `"overline"`, `"line-through"` |
 | `label.text_transform` | Text transform for the KPI label | `"uppercase"`, `"lowercase"`, `"capitalize"` |
-| `value.font_family` | Font family for the KPI value | Web-safe or custom fonts |
+| `value.font_family` | Font family for the KPI value | Web-safe or custom fonts. [Learn more](/docs/admin/dashboard-themes/use-custom-fonts) |
 | `value.font_source` | Source URL for a custom font used by the KPI value | String |
-| `value.font_size` | Font size for the KPI value | Number or String |
+| `value.font_size` | Font size for the KPI value | Number or String e.g. `14`, `"14px"`, `"1rem"` |
 | `value.font_color` | Font color for the KPI value | Any valid color value |
 | `value.font_weight` | Font weight for the KPI value | `"light"`, `"normal"`, `"medium"`, `"semibold"`, `"bold"`, `"extrabold"` |
 | `value.font_style` | Font style for the KPI value | `"normal"`, `"italic"` |
