@@ -68,7 +68,7 @@ power-bi-project/                   holistics-project/
 
 ## Agentic migration process
 
-<VideoPlayer src="https://media.holistics.io/63fe71c6-PowerBiMigrationVideo-1-15x.mp4" autoPlay={false} />
+<VideoPlayer src="https://media.holistics.io/3e7167e8-power-bi-migration-video.mp4" width="100%" />
 
 With the above conceptual mapping, a coding agent with the [`holistics-migrate-power-bi`](https://github.com/holistics/skills/tree/main/plugins/holistics-migrate-power-bi) skill can handle migration smoothly.
 

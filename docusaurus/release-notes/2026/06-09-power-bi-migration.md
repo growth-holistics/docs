@@ -7,7 +7,7 @@ date: 2026-06-09
 tags: [new-feature]
 ---
 
-<VideoPlayer src="https://media.holistics.io/f2f012d5-powerbi-migration.mp4" width="100%" />
+<VideoPlayer src="https://media.holistics.io/3e7167e8-power-bi-migration-video.mp4" width="100%" />
 
 **Power BI to Holistics migration** is now available. Holistics maps every core Power BI concept to its Holistics equivalent, and a new migration skill applies that mapping for you in a single command.
 
