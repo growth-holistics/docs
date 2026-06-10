@@ -33,9 +33,17 @@ For example, you have a widget for "App's Daily Active Users". You want to be no
 If you set the Alert Frequency to be Daily at 8:00 AM, Holistics will start checking the data at 8:00 AM every day to see if it is over 1000 or not.
 
 #### 3. Alert Destination
-In Alert Condition, users can specify their preferred channel for receiving alerts. Holistics currently supports two channels: Slack and Email.
+Alert Destination is the channel where you receive your alerts. When you create an alert, you pick the channel that fits how your team works. Holistics supports three delivery channels:
 
-You can set up Webhooks as a destination for your data alerts to integrate with third-party applications and services. To learn more about using Webhooks for Data Alerts, please refer to this [documentation](/docs/delivery/webhook).
+- **Email**: Send alerts to one or more email addresses.
+- **Slack**: Post alerts to a Slack channel (pick it from the list, or enter the channel ID manually if it isn't shown).
+- **Webhook**: Send alerts to a webhook endpoint so you can integrate with third-party applications and services.
+
+You choose the channel at the top of the Data Alert dialog, and the form swaps in the field that channel needs.
+
+<img alt="Choosing a delivery channel when setting up a data alert" title="" src="https://media.holistics.io/ec4eee54-data-alert-email.png" />
+
+For more on configuring webhook endpoints, see the [Webhook documentation](/docs/delivery/webhook).
 
 ## Set up Data Alerts
 To start creating an alert, select **Data Alert** from the menu icon of the report > click **Data Alert > Create new alert**:
@@ -61,7 +69,7 @@ There are two ways to manage the alerts you have created.
   At the Data Alert modal, you can view basic information about an alert: Title, Frequency, and Destination. Clicking on the menu icon "..." will give you 3 options: Edit, pause, or delete an alert.
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/data-alert/data-alert-manage-report.png" width="1792" height="1142" />
 
-- To manage all the alerts you have created, click on Tools > Data Alert. Here, you can filter out alerts whose channels are Email or Slack.
+- To manage all the alerts you have created, click on Tools > Data Alert. Here, you can filter alerts by their channel: Email, Slack, or Webhook.
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/data-alert/data-alert-manage-all.png" width="3358" height="1336" />
 
 ## Data Alert: Dynamic Variable Support
@@ -97,10 +105,3 @@ Yes, if your role in Holistics is Admin or Analyst, you can do that.
 It's best to use Dashboard filters when you want to limit the widget results before Holistics checks if that result meets the Alert condition.
 
 Also, you might consider using Dashboard filters as an alternative to Alert Conditions when the field you want to set as Alert Conditions does not exist in the widget settings.
-
-#### 4. How many data alerts can I set up for a particular widget?
-You can freely create data alerts in Holistics as many as possible. However, to normally run the alerts, you need to ensure the total object usage of your account does not exceed the usage quota of your pricing plan. *For example:*
-
-- Your pricing plan provides you with a total of 200 objects
-- You currently have a total of 5 reports. Each report is equal to 4 objects. So you have used a total of 4x5 = 20 objects.
-- Since 1 data alert = 5 objects, you can create a maximum (200-20)/5 = 36 alerts.
