@@ -4,10 +4,6 @@ sidebar_label: "User Roles"
 description: "Learn about the different user types in Holistics and how they can help you streamline your workflow"
 ---
 
-import ReactTooltip from 'react-tooltip';
-import StickyTable from "react-sticky-table-thead"
-
-
 ## Roles in Holistics
 There are four user roles in Holistics:
 
@@ -16,305 +12,137 @@ There are four user roles in Holistics:
 - **Explorer**: Can view and explore datasets & dashboards that are shared with them. Explorers can create and edit dashboard when granted appropriate permission or in personal workspace.
 - **Viewer (Business User)**: Can only view reports and dashboards that are shared with them.
 
-For more information on the difference between these roles, [please click here](#role-permissions-matrix).
+For more information on the difference between these roles, see the [role permissions matrix](#role-permissions-matrix) below.
 
 ## Role permissions matrix
-All permissions of each role are listed below to help you decide which role to assign.
+All permissions for each role are listed below to help you decide which role to assign. This matrix reflects Holistics 4.0.
 
-**CRUD**: Create, Read, Update and Delete
+How to read the matrix:
 
-<!-- <iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRQXQ1AxOl6mEMzp0T27qbmidfS8RcR9yP8T2Qx_20SsYqvXZ_IR-7WOKk3iqO6aQfWcffNVjICsMq0/pubhtml?gid=1552607133&amp;single=true&amp;widget=true&amp;headers=false"  width="100%" height="900"></iframe> -->
+- ✅ means the role has the permission, ❌ means it does not.
+- **CRUD** stands for create, read, update, and delete.
+- Superscript markers (such as <sup>1</sup>) point to the conditions listed beneath each table.
 
-<h3 style ={{ textAlign: "center" }}> Holistics Permission Matrix : v4.0 </h3>
+### Data sources
 
-<StickyTable height={1200}> 
-   <table>
-      <thead>
-         <tr>
-            <th style={{ background: "#009F6F", color: "white" }}>Description</th>
-            <th style={{ background: "#009F6F", color: "white" }}>Viewer</th>
-            <th style={{ background: "#009F6F", color: "white" }}>Explorer</th>
-            <th style={{ background: "#009F6F", color: "white" }}>Analyst</th>
-            <th style={{ background: "#009F6F", color: "white" }}>Admin</th>
-         </tr>
-      </thead>
-      <tbody>
-         <tr>
-            <td  style={{ background: "#77dd77", textAlign: "center" }} colSpan="5"><b>Data source</b></td>
-         </tr>
-         <tr>
-            <td >CRUD and manage data sources (access, connection credentials, etc.)</td>
-            <td >❌</td>
-            <td >❌</td>
-            <td >❌</td>
-            <td >✅</td>
-         </tr>
-         <tr>
-            <td colSpan="5" style={{ background: "#77dd77", textAlign: "center" }} ><b>SQL Editor</b></td>
-         </tr>
-         <tr>
-            <td >Access SQL Editor and Write Adhoc Queries</td>
-            <td >❌</td>
-            <td >❌</td>
-            <td >✅</td>
-            <td >✅</td>
-         </tr>
-         <tr>
-            <td >Execute adhoc queries in SQL Editor</td>
-            <td >❌</td>
-            <td >❌</td>
-            <td >✅ if data source is shared</td>
-            <td >✅</td>
-         </tr>
-          <tr>
-            <td colSpan="5" style={{ background: "#77dd77", textAlign: "center" }} ><b>Data Model</b></td>
-         </tr>
-         <tr>
-            <td>Access Development workspace</td>
-            <td >❌</td>
-            <td >❌</td>
-            <td >✅</td>
-            <td >✅</td>
-         </tr>
-         <tr>
-            <td data-tip data-for="CRUD" >CRUD data models</td>
-            <td >❌</td>
-            <td >❌</td>
-            <td >✅</td>
-            <td >✅</td>
-         </tr>
-                  <tr>
-            <td>Preview/Retrieve data from Models/Datasets/Reports in Modeling</td>
-            <td >❌</td>
-            <td >❌</td>
-            <td >✅ on shared Data Sources only</td>
-            <td >✅</td>
-         </tr>
-         <tr>
-            <td>
-               <p>Integrate with Git:</p>
-               <ul>
-                  <li>Connect to new Git Repository</li>
-                  <li>Disconnect the current External Git Repository</li>
-               </ul>
-            </td>
-            <td >❌</td>
-            <td >❌</td>
-            <td >✅</td>
-            <td >✅</td>
-         </tr>
-         <tr>
-            <td>Restore to the Previous Version</td>
-            <td >❌</td>
-            <td >❌</td>
-            <td >✅</td>
-            <td >✅</td>
-         </tr>
-         <tr>
-            <td>Deploy to Production</td>
-            <td >❌</td>
-            <td >❌</td>
-            <td >✅</td>
-            <td >✅</td>
-         </tr>
-         <tr>
-            <td colSpan="5" style={{ background: "#77dd77", textAlign: "center" }} ><b>Dataset</b></td>
-         </tr>
-         <tr>
-            <td >
-            <ul>
-               <li>View Dataset in team workspace</li>
-               <li>Explore Dataset, and Widgets generated from this dataset</li>
-               <li>Create Widgets and Filters from this dataset</li>
-               <li>CRUD Business Calculations</li>
-            </ul>
-            </td>
-            <td  >❌</td>
-            <td >✅ if dataset is shared</td>
-            <td >✅ if its data source is shared, or dataset is shared</td>
-            <td  >✅</td>
-         </tr>
-         <tr>
-            <td >CRUD and manage datasets (including managing data models, relationships, user access and row-level permission rules)</td>
-            <td >❌</td>
-            <td >❌</td>
-            <td >✅ if its data source is shared</td>
-            <td >✅</td>
-         </tr>
-         <tr>
-            <td >View custom field's definition and generated SQL</td>
-            <td >❌</td>
-            <td >❌</td>
-            <td >✅ if its data source is shared, or dataset is shared</td>
-            <td >✅</td>
-         </tr>
-         <tr>
-            <td colSpan="5" style={{ background: "#77dd77", textAlign: "center" }} ><b>Folder</b></td>
-         </tr>
-         <tr>
-            <td >View any folder and its child resources (folders, dashboards)</td>
-            <td >✅ if the folder is shared</td>
-            <td >✅ if the folder is shared</td>
-            <td >✅ but can't see the widget data if its data source is not shared with them</td>
-            <td >✅</td>
-         </tr>
-         <tr>
-            <td >Create, Update, Delete folder and its child folders/reports/dashboards</td>
-            <td >❌</td>
-            <td >✅ if the folder is shared with Edit permission</td>
-            <td >✅</td>
-            <td >✅</td>
-         </tr>
-         <tr/>
-         <tr>
-            <td colSpan="5"style={{ background: "#77dd77", textAlign: "center" }}><b>Dashboard</b></td>
-         </tr>
-         <tr>
-            <td> Create dashboard</td>
-            <td> ❌ </td>
-            <td> ✅ in personal workspace, or folder is shared with Edit permission</td>
-            <td> ✅</td>
-            <td> ✅</td>
-         </tr>
-         <tr>
-            <td>
-            <ul>
-               <li>View any dashboard in team workspace</li>
-               <li>Interact with Dashboard (Filter, Cross-filter, Drill, be drilled to)</li>
-               <li>Export</li>
-            </ul>
-            </td>
-            <td>✅ if the dashboard is shared</td>
-            <td>✅ if the dashboard is shared</td>
-            <td>✅ but they can only see the widget data if its data source or dataset is shared with them </td>
-            <td>✅</td>
-         </tr>
-         <tr>
-            <td >Edit dashboard's meta data (title, description)</td>
-            <td >❌</td>
-            <td >✅ If the user is the dashboard owner or is granted Edit permission</td>
-            <td >✅</td>
-            <td >✅</td>
-         </tr>
-         <tr>
-            <td >Lock dashboard</td>
-            <td >❌</td>
-            <td >❌</td>
-            <td >✅ if user is dashboard owner</td>
-            <td >✅</td>
-         </tr>
-         <tr>
-            <td data-tip data-for="CRUD">CRUD filters</td>
-            <td >❌</td>
-            <td >✅ If the user is the dashboard owner or is <a href="https://community.holistics.io/t/launched-ability-for-explorers-to-edit-create-canvas-dashboard-in-reporting/2082">granted Edit permission</a></td>
-            <td >✅ if its datasource / dataset is shared</td>
-            <td >✅</td>
-         </tr>
-         <tr>
-            <td data-tip data-for="CRUD" >CRUD widgets</td>
-            <td >❌</td>
-            <td >✅ If the user is the dashboard owner or is <a href="https://community.holistics.io/t/launched-ability-for-explorers-to-edit-create-canvas-dashboard-in-reporting/2082">granted Edit permission</a></td>
-            <td >✅ if its datasource / dataset is shared</td>
-            <td >✅</td>
-         </tr>
-         <tr>
-            <td >Copy &amp; Move dashboard/widget</td>
-            <td >❌</td>
-            <td >✅ in personal workspace only, or shared Edit permission on dashboard & destination folder </td>
-            <td >✅ between personal and team workspace</td>
-            <td >✅ between personal and team workspace</td>
-         </tr>
-         <tr>
-            <td >Explore a widget</td>
-            <td >❌</td>
-            <td >✅ If its dataset is shared</td>
-            <td >✅ If its data source / dataset is shared</td>
-            <td >✅</td>
-         </tr>
-         <tr>
-            <td >Share access with other users</td>
-            <td >❌</td>
-            <td >✅ in personal workspace only</td>
-            <td >✅</td>
-            <td >✅</td>
-         </tr>
-         <tr>
-            <td data-tip data-for="CRUD">CRUD Data Schedules and Shareable Links</td>
-            <td >❌</td>
-            <td >❌</td>
-            <td >✅</td>
-            <td >✅</td>
-         </tr>
-          <tr>
-            <td data-tip data-for="CRUD">CRUD Data Alerts</td>
-            <td >❌</td>
-            <td >❌</td>
-            <td >✅</td>
-            <td >✅</td>
-         </tr>
-         <tr>
-            <td data-tip data-for="CRUD">CRUD Embedded Analytics</td>
-            <td >❌</td>
-            <td >❌</td>
-            <td >❌</td>
-            <td >✅</td>
-         </tr>
-         <tr>
-            <td >Edit Cache Settings</td>
-            <td >❌</td>
-            <td >✅ if user is dashboard owner or is granted Edit permission</td>
-            <td >✅</td>
-            <td >✅</td>
-         </tr>
-         <tr>
-            <td >Enable / disable Drill-through / Cross-filtering</td>
-            <td >❌</td>
-            <td >✅ if user is dashboard owner (only 3.0 dashboard)</td>
-            <td >✅</td>
-            <td >✅</td>
-         </tr>
-         <tr>
-            <td colSpan="5" style={{ background: "#77dd77", textAlign: "center" }}><b>Admin Management</b></td>
-         </tr>
-         <tr>
-            <td >Workspace settings, Billing, etc.</td>
-            <td >❌</td>
-            <td >❌</td>
-            <td >❌</td>
-            <td >✅</td>
-         </tr>
-         <tr>
-            <td >Invite and manage Users, User Attributes</td>
-            <td >❌</td>
-            <td >❌</td>
-            <td >❌</td>
-            <td >✅</td>
-         </tr>
-         <tr>
-            <td ><a href="/docs/admin/impersonation">Log in as another user (Impersonation)</a></td>
-            <td >❌</td>
-            <td >❌</td>
-            <td >✅ <a href="/docs/admin/impersonation#impersonation-mode-as-admin-view-and-edit-as-other-users"> See usage notes for more details.</a></td>
-            <td >✅ <a href="/docs/admin/impersonation#impersonation-mode-as-analyst"> See usage notes for more details.</a></td>
-         </tr>
-         <tr>
-            <td colSpan="5" style={{ background: "#77dd77", textAlign: "center" }}><b>Holistics As-code (4.0)</b></td>
-         </tr>
-          <tr>
-            <td> Access Data Modeling layer</td>
-            <td >❌</td>
-            <td >❌</td>
-            <td >✅ All Analysts</td>
-            <td >✅</td>
-         </tr>
-      </tbody>
-   </table>
-</StickyTable>
+<div class="permissions-matrix" />
 
- <ReactTooltip id="CRUD" type="dark">
-   <span>CRUD operations include: create, read, update and delete</span>
-</ReactTooltip>
+| Permission | Viewer | Explorer | Analyst | Admin |
+|---|:---:|:---:|:---:|:---:|
+| CRUD and manage data sources (access, connection credentials, etc.) | ❌ | ❌ | ❌ | ✅ |
 
+### SQL Editor
+
+<div class="permissions-matrix" />
+
+| Permission | Viewer | Explorer | Analyst | Admin |
+|---|:---:|:---:|:---:|:---:|
+| Access SQL Editor and write adhoc queries | ❌ | ❌ | ✅ | ✅ |
+| Execute adhoc queries in SQL Editor | ❌ | ❌ | ✅ <sup>1</sup> | ✅ |
+
+**Conditions:**
+1. Only if the data source is shared with the user.
+
+### Data models
+
+<div class="permissions-matrix" />
+
+| Permission | Viewer | Explorer | Analyst | Admin |
+|---|:---:|:---:|:---:|:---:|
+| Access Development workspace | ❌ | ❌ | ✅ | ✅ |
+| CRUD data models | ❌ | ❌ | ✅ | ✅ |
+| Preview or retrieve data from models, datasets, and reports in Modeling | ❌ | ❌ | ✅ <sup>1</sup> | ✅ |
+| Integrate with Git (connect to or disconnect an external repository) | ❌ | ❌ | ✅ | ✅ |
+| Restore to a previous version | ❌ | ❌ | ✅ | ✅ |
+| Deploy to production | ❌ | ❌ | ✅ | ✅ |
+
+**Conditions:**
+1. On shared data sources only.
+
+### Datasets
+
+<div class="permissions-matrix" />
+
+| Permission | Viewer | Explorer | Analyst | Admin |
+|---|:---:|:---:|:---:|:---:|
+| View, explore, and build from a dataset:<br />• View in team workspace<br />• Explore the dataset and its widgets<br />• Create widgets and filters<br />• CRUD business calculations | ❌ | ✅ <sup>1</sup> | ✅ <sup>2</sup> | ✅ |
+| CRUD and manage datasets (data models, relationships, user access, and row-level permission rules) | ❌ | ❌ | ✅ <sup>3</sup> | ✅ |
+| View a custom field's definition and generated SQL | ❌ | ❌ | ✅ <sup>2</sup> | ✅ |
+
+**Conditions:**
+1. If the dataset is shared with the user.
+2. If the underlying data source is shared, or the dataset is shared.
+3. If the underlying data source is shared.
+
+### Folders
+
+<div class="permissions-matrix" />
+
+| Permission | Viewer | Explorer | Analyst | Admin |
+|---|:---:|:---:|:---:|:---:|
+| View any folder and its child resources (folders, dashboards) | ✅ <sup>1</sup> | ✅ <sup>1</sup> | ✅ <sup>2</sup> | ✅ |
+| Create, update, and delete a folder and its child folders, reports, and dashboards | ❌ | ✅ <sup>3</sup> | ✅ | ✅ |
+
+**Conditions:**
+1. If the folder is shared with the user.
+2. Widget data is hidden unless the underlying data source is shared with the user.
+3. If the folder is shared with Edit permission.
+
+### Dashboards
+
+<div class="permissions-matrix" />
+
+| Permission | Viewer | Explorer | Analyst | Admin |
+|---|:---:|:---:|:---:|:---:|
+| Create dashboard | ❌ | ✅ <sup>1</sup> | ✅ | ✅ |
+| View and interact with a dashboard:<br />• View in team workspace<br />• Filter, cross-filter, and drill<br />• Export | ✅ <sup>2</sup> | ✅ <sup>2</sup> | ✅ <sup>3</sup> | ✅ |
+| Edit dashboard metadata (title, description) | ❌ | ✅ <sup>4</sup> | ✅ | ✅ |
+| Lock dashboard | ❌ | ❌ | ✅ <sup>5</sup> | ✅ |
+| CRUD filters | ❌ | ✅ <sup>4</sup> | ✅ <sup>6</sup> | ✅ |
+| CRUD widgets | ❌ | ✅ <sup>4</sup> | ✅ <sup>6</sup> | ✅ |
+| Copy and move dashboards or widgets | ❌ | ✅ <sup>7</sup> | ✅ <sup>8</sup> | ✅ <sup>8</sup> |
+| Explore a widget | ❌ | ✅ <sup>9</sup> | ✅ <sup>6</sup> | ✅ |
+| Share access with other users | ❌ | ✅ <sup>10</sup> | ✅ | ✅ |
+| CRUD data schedules and shareable links | ❌ | ❌ | ✅ | ✅ |
+| CRUD data alerts | ❌ | ❌ | ✅ | ✅ |
+| CRUD embedded analytics | ❌ | ❌ | ❌ | ✅ |
+| Edit cache settings | ❌ | ✅ <sup>4</sup> | ✅ | ✅ |
+| Enable or disable drill-through and cross-filtering | ❌ | ✅ <sup>11</sup> | ✅ | ✅ |
+
+**Conditions:**
+1. In personal workspace, or if the folder is shared with Edit permission.
+2. If the dashboard is shared with the user.
+3. Widget data is only visible if the underlying data source or dataset is shared with the user.
+4. If the user owns the dashboard, or is [granted Edit permission](https://community.holistics.io/t/launched-ability-for-explorers-to-edit-create-canvas-dashboard-in-reporting/2082).
+5. If the user owns the dashboard.
+6. If the underlying data source or dataset is shared.
+7. In personal workspace only, or with Edit permission on both the dashboard and the destination folder.
+8. Between personal and team workspace.
+9. If the dataset is shared.
+10. In personal workspace only.
+11. If the user owns the dashboard (3.0 dashboards only).
+
+### Admin management
+
+<div class="permissions-matrix" />
+
+| Permission | Viewer | Explorer | Analyst | Admin |
+|---|:---:|:---:|:---:|:---:|
+| Workspace settings, billing, etc. | ❌ | ❌ | ❌ | ✅ |
+| Invite and manage users and user attributes | ❌ | ❌ | ❌ | ✅ |
+| [Log in as another user (impersonation)](/docs/admin/impersonation) | ❌ | ❌ | ✅ <sup>1</sup> | ✅ <sup>2</sup> |
+
+**Conditions:**
+1. See [when the impersonator is an analyst](/docs/admin/impersonation#when-impersonator-is-an-analyst) for details.
+2. See [when the impersonator is an admin](/docs/admin/impersonation#when-impersonator-is-an-admin) for details.
+
+### Holistics as-code (4.0)
+
+<div class="permissions-matrix" />
+
+| Permission | Viewer | Explorer | Analyst | Admin |
+|---|:---:|:---:|:---:|:---:|
+| Access the Data Modeling layer | ❌ | ❌ | ✅ | ✅ |
 
 ## Edit user role
 To edit a user's role, from **User Management Dashboard**:

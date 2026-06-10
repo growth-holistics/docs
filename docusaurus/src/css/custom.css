@@ -678,6 +678,40 @@ div.table-condensed + table thead tr th {
   font-weight: var(--font-weight-semibold);
 }
 
+/* Permissions matrix style, to use this on your markdown table:
+
+<div class="permissions-matrix" />
+
+| Permission | Viewer | Explorer | Analyst | Admin |
+
+Forces a fixed layout and equal column widths so every table in the
+matrix lines up, regardless of its own content. Note the newline between
+the div and the table, this is important, don't remove it.
+*/
+
+/* Docusaurus wraps each markdown table in <div class="table-wrapper">, so
+   target the table inside that wrapper, not the table directly. The wrapper
+   also makes the table display:block (for mobile scroll), which makes
+   table-layout:fixed and % column widths inert, so restore display:table. */
+div.permissions-matrix + .table-wrapper table {
+  display: table;
+  table-layout: fixed;
+  width: 100%;
+}
+
+div.permissions-matrix + .table-wrapper table th,
+div.permissions-matrix + .table-wrapper table td {
+  width: 14%;
+  text-align: center;
+  vertical-align: middle;
+}
+
+div.permissions-matrix + .table-wrapper table th:first-child,
+div.permissions-matrix + .table-wrapper table td:first-child {
+  width: 44%;
+  text-align: left;
+}
+
 /* Custom CSS for AQL Cheatsheet
 */
 
