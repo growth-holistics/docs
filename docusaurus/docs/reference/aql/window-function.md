@@ -1,15 +1,15 @@
 ---
-title: Window Functions Overview
+title: Window functions
 sidebar_label: 'Overview'
 description: >
-  AQL Window Functions provide ways to do secondary calculations like navigating
+  AQL window functions provide ways to do secondary calculations like navigating
   (previous, next), ranking, or aggregating (sum, avg, etc.) across a subset of
   rows of a table. These are analogous to SQL window functions.
 ---
 
 # Window Functions Overview
 
-AQL Window Functions provide ways to do secondary calculations like navigating (previous, next), ranking, or aggregating (sum, avg, etc.) across a subset of rows of a table. These are analogous to SQL window functions.
+AQL window functions provide ways to do secondary calculations like navigating (previous, next), ranking, or aggregating (sum, avg, etc.) across a subset of rows of a table. These are analogous to SQL window functions.
 
 ## Overview
 

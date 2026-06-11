@@ -25,7 +25,7 @@ Select **Oracle** as the database type and fill in the form:
 
 - **Database Type**: Select **Oracle**.
 - **Display Name**: A name for the connection (this appears in the data source picker).
-- **Connection Mode**: Direct connection. Use [Connection via Reverse Tunnel](/docs/connect/connect-tunnel) if you can't whitelist the Holistics IP.
+- **Connection Mode**: Direct connection. Use [Connection via Reverse Tunnel](/docs/connect/connect-tunnel/) if you can't whitelist the Holistics IP.
 - **Host**: The Oracle server's local or public hostname/IP.
 - **Port**: The Oracle listener port, default `1521`.
 - **Service Name / SID**: The Service Name or SID of the Oracle instance you want to connect to.
@@ -37,4 +37,4 @@ Click **Test Connect** to verify the connection. If the test succeeds, click **S
 
 - [Build your first dataset](/docs/datasets)
 - [Create a dedicated database user](/docs/connect/create-db-user)
-- [Connect via Reverse Tunnel](/docs/connect/connect-tunnel) if direct connection isn't an option
+- [Connect via Reverse Tunnel](/docs/connect/connect-tunnel/) if direct connection isn't an option

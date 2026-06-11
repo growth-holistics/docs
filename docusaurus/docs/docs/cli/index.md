@@ -92,7 +92,7 @@ The CLI opens your browser to complete login — no API key needed.
 
 Find your API key under **Account Settings** in Holistics.
 
-<img alt="Holistics Account Settings page showing the API key location" src="https://media.holistics.io/4a2b763e-account-settings.png" width="800" />
+<img alt="Holistics Account Settings page showing the API key location" src="https://media.holistics.io/4a2b763e-account-settings.png" width="500" />
 
 <Tabs groupId="holistics-region" queryString className="tabs--button">
   <TabItem value="apac" label="APAC (secure.holistics.io)">
