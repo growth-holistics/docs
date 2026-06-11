@@ -13,14 +13,33 @@ This page covers the basic settings you can configure through the **Embedded Ana
 ## General settings
 
 The **General Settings** section control some general aspects of the embedded dashboard, including:
+
 - Allowing users to export the dashboard or not
 - Allowing users to export raw data or not
 - Showing or hiding the dashboard header panel
 - Showing or hiding the dashboard control panel
+- Enabling auto-run on changes
 
 When you toggle these options on or off, the generated embedding script updates accordingly.
 
 <VideoPlayer src="https://media.holistics.io/0711f453-single-dashboard-embedding-sandbox.mp4" />
+
+### Auto-run on changes
+
+By default, the embedded dashboard waits for viewers to click **Apply** after changing a filter. Set `dashboard_autorun_on_changes: true` in your JWT payload to re-run the dashboard automatically on every filter or control change:
+
+```js
+const payload = {
+  settings: {
+    dashboard_autorun_on_changes: true,
+  },
+  // ...rest of payload
+};
+```
+
+This overrides the dashboard's internal [auto-run on changes](/docs/dashboards/settings#auto-run-on-changes) setting. The default is `false`.
+
+> **Note:** Auto-run fires a query on every filter change. For dashboards with many charts or heavy queries, leaving this off avoids unexpected query costs.
 
 
 ## Timezone settings

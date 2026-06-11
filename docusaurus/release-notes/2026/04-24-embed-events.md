@@ -3,8 +3,8 @@ slug: embed-events
 title: "🔌 Embed events: Control embedded dashboards with JavaScript"
 sidebar_label: "🔌 Embed Events"
 description: "Send commands to an embedded dashboard and listen for events back in your host app using the standard postMessage API."
-date: 2026-06-23
-roadmap_status: upcoming
+date: 2026-06-11
+roadmap_status: released
 tags: [new-feature]
 ---
 
