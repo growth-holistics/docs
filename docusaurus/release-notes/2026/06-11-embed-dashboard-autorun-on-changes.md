@@ -8,7 +8,7 @@ roadmap_status: released
 tags: [new-feature]
 ---
 
-Embedded dashboards can now re-run automatically whenever filters or controls change — no **Apply** button required. Use the new `dashboard_autorun_on_changes` setting in your JWT payload to enable this behavior across all dashboards in your embed portal.
+Embedded dashboards can now re-run automatically whenever filters or controls change, without clicking the **Apply** button. Use the new `dashboard_autorun_on_changes` setting in your JWT payload to enable this behavior across all dashboards in your embed portal.
 
 ## How to enable
 
@@ -25,7 +25,7 @@ const payload = {
 };
 ```
 
-This overrides the dashboard's internal [auto-run on changes](/docs/dashboards/settings#auto-run-on-changes) setting. The default is `false` — dashboards continue to require manual Apply unless you opt in.
+This overrides the dashboard's internal [auto-run on changes](/docs/dashboards/settings#auto-run-on-changes) setting. The default is `false` — dashboards continue to require clicking Apply unless you opt in.
 
 > **Note:** Auto-run fires a query on every filter change. For dashboards with many charts or heavy queries, leaving this off avoids unexpected query costs.
 
