@@ -3,19 +3,23 @@ title: "Webhook for Data Alerts"
 description: "Send a POST request with a JSON payload to any HTTPS endpoint when a data alert fires, so you can relay notifications into third-party apps or your own API."
 ---
 ## Introduction
-Webhook for Data Alert simplifies the process of delivering data alerts, allowing you to relay notifications to third-party applications via SMS, phone calls, and API integration. With this feature, automated alerts are assured, keeping you consistently well-informed.
+Webhook for Data Alerts lets Holistics send an HTTP POST request when a report or dashboard widget matches your alert conditions. This is useful when the alert should trigger an action in another system, such as adding customers to a CRM segment, starting a marketing automation journey, creating a support ticket, or calling an internal API.
+
+For example, you can build a report of members who have not visited in 90 days, then use a webhook alert to send those matched members to a re-engagement workflow as soon as Holistics detects them.
 
 <img src="https://cdn.holistics.io/docs/webhook/webhook.png" width="80%"></img>
 
-## How to Setup
+## How to set up
 
-To use Webhook, you have to setup Webhook's destination:
+To use Webhook, set up Webhook as the destination for your Data Alert.
 
-Webhook Endpoint (required field): Your webhook URL (must be https). Holistics will send a POST request to this URL when your data matches alert conditions.
+**Webhook Endpoint** (required): Enter your webhook URL. The URL must use HTTPS. Holistics will send a POST request to this URL when your data matches the alert conditions.
 
 <VideoPlayer src="https://cdn.holistics.io/docs/webhook/webhook.mp4" />
 
 ## Payload
+The webhook payload includes the alert metadata, the conditions that were matched, and the records that matched those conditions. Your downstream system can use these fields to decide what workflow to trigger.
+
 In Holistics' webhooks, the payload consists of these key details:
 - metadata (object)
     - data_alert_id (string)

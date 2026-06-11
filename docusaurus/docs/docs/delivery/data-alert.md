@@ -5,7 +5,11 @@ toc_max_heading_level: 3
 ---
 
 ## Introduction
-Data Alerts allow users to receive automatic notifications when the data meets certain conditions, so they can make timely and strategic decisions for their business.
+Data Alerts allow users to receive automatic notifications when the data meets certain conditions, so they can make timely and strategic decisions for their business. You can also send Data Alerts to a webhook endpoint, turning a dashboard condition into an event that triggers work in another system.
+
+:::tip Use alerts as integration triggers
+Choose **Webhook** as the alert destination when you want Holistics to push matched data into a CRM, marketing automation tool, support platform, or custom workflow. For example, you can monitor a segment such as members who have not visited in 90 days, then trigger a re-engagement campaign the moment the condition is met.
+:::
 
 <img alt="Example of an email alert" title="" src="https://cdn.holistics.io/docs/v3/data-alert/data-alert-message.png" width="1606" height="1026" />
 
@@ -17,7 +21,7 @@ Then, if the results match a certain set of conditions, our system will send an 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/data-alert/data-alert-data-flow.png" width="2214" height="658" />
 
 ### Details
-Holistics Data Alert comprises of three main components:
+Holistics Data Alert comprises three main components:
 
 #### 1. Alert Conditions
 Alert Conditions are the criteria that the data must meet in order for the alert to be triggered. It contains a field (including **Business Calculations fields**), an operator, and a value.
@@ -38,13 +42,26 @@ Alert Destination is the channel where you receive your alerts. When you create 
 
 - **Email**: Send alerts to one or more email addresses.
 - **Slack**: Post alerts to a Slack channel (pick it from the list, or enter the channel ID manually if it isn't shown).
-- **Webhook**: Send alerts to a webhook endpoint so you can integrate with third-party applications and services.
+- **Webhook**: Send alerts to a webhook endpoint so you can integrate with third-party applications and services. Use this when the alert should trigger an action outside Holistics, such as updating a CRM segment, sending leads to a marketing automation flow, opening a support ticket, or calling an internal API.
 
 You choose the channel at the top of the Data Alert dialog, and the form swaps in the field that channel needs.
 
 <img alt="Choosing a delivery channel when setting up a data alert" title="" src="https://media.holistics.io/ec4eee54-data-alert-email.png" />
 
 For more on configuring webhook endpoints, see the [Webhook documentation](/docs/delivery/webhook).
+
+## Example: Trigger re-engagement from a data segment
+
+Webhook alerts are useful when your data condition is the start of an operational workflow, not just something a person needs to read. Instead of exporting a list on a schedule, Holistics can evaluate the latest widget result and send the matching records to another system when the condition is met.
+
+For example, a customer success or marketing team could create a report of members who have not visited in the last 90 days, then create a Data Alert with these settings:
+
+1. Set the alert condition to match members whose `days_since_last_visit` is greater than or equal to `90`.
+2. Select **Webhook** as the destination.
+3. Enter the webhook endpoint from your CRM, marketing automation platform, Zapier, Make, or your own integration service.
+4. Choose the check frequency that fits the campaign, such as daily at 8:00 AM.
+
+When Holistics finds matching records, it sends the alert payload to the webhook endpoint. The downstream system can then add those members to a re-engagement audience, start an email journey, create a task for an account owner, or trigger any other workflow your team has configured.
 
 ## Set up Data Alerts
 To start creating an alert, select **Data Alert** from the menu icon of the report > click **Data Alert > Create new alert**:
@@ -54,7 +71,7 @@ To start creating an alert, select **Data Alert** from the menu icon of the repo
 Then fill in the following sections:
 - **Title:** Provide a name for your alert
 - **Destination:** Select the channel you want to send the alert to (Email, Slack, or Webhook).
-- **Recipients**: Enter a list of email addresses who will receive the alert (separated by commas).
+- **Recipients / Webhook Endpoint**: For Email, enter the email addresses who will receive the alert, separated by commas. For Webhook, enter the HTTPS endpoint that should receive the alert payload.
 - **Alert Conditions:** Select the condition that you want your data to meet.
 - **Check Frequency:** Specify how often you want Holistics to check if your data meets the condition set in Alert Conditions.
 - **Controls** (optional): Customize dashboard controls before sending alerts. You can adjust [Filters](/docs/filters/), [Period Comparison](/docs/period-comparison), and [Date Drill](/docs/interactions/date-drills.md).
