@@ -99,7 +99,7 @@ Configure feature availability and default behaviors for the embedded portal. Th
 | `settings.allow_data_subscribe` | boolean | Enable [email subscriptions](/embedded/email-subscriptions) | `false` |
 | `settings.default_timezone` | string | Timezone for data display (e.g., `"UTC"`, `"America/New_York"`) | Workspace default |
 | `settings.allow_dashboard_timezone_change` | boolean | Allow users to change the current dashboard's timezone | `true` |
-| `settings.dashboard_autorun_on_changes` | boolean | Re-run the dashboard automatically whenever filters or controls change, with no Apply button needed. Overrides the dashboard's internal [auto-run on changes](/docs/dashboards/settings#auto-run-on-changes) setting. | `false` |
+| `settings.dashboard_autorun_on_changes` | boolean | Re-run the dashboard automatically whenever filters or controls change, without requiring clicking the Apply button. Overrides the dashboard's internal [auto-run on changes](/docs/dashboards/settings#auto-run-on-changes) setting. | `false` |
 
 **Example:**
 
