@@ -1,5 +1,6 @@
 ---
 title: "AML Table Model"
+description: "Reference for AML Table Model syntax, covering all parameters (type, label, data source, dimensions, measures) and a code example to map a table to a model."
 sidebar_label: "AML Table Model"
 ---
 

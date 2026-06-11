@@ -1,5 +1,6 @@
 ---
 title: 'Datetime'
+description: "AQL's datetime type stores timestamps as \"YYYY-MM-DD HH:MM:SS\", handles time zones automatically, and adds operators for filtering by exact times or periods."
 ---
 
 

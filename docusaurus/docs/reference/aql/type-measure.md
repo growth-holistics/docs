@@ -1,5 +1,6 @@
 ---
 title: 'Measure'
+description: "How to define measures in AQL data models, including supported aggregation types, SQL definition forms, and rules for mixing native and custom aggregations."
 ---
 
 

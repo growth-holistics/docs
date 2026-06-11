@@ -1,5 +1,6 @@
 ---
 title: "Connect to Microsoft SQL Server"
+description: "Configure SQL Server authentication, TCP/IP settings, firewall rules, and IP whitelisting so Holistics can connect directly to your MS SQL Server database."
 ---
 
 **[Microsoft SQL (MS SQL) Server](https://www.microsoft.com/en-us/sql-server)** is a popular Relational Database Management System (RDBMS) used by small and large businesses.

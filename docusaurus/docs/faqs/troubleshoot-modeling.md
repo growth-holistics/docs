@@ -1,5 +1,6 @@
 ---
 title: "Data Modeling Troubleshoot"
+description: "Common \"field not found\" errors, mismatched line numbers in query syntax, and naming conflicts with SQL reserved keywords, explained with causes and fixes."
 ---
 
 ## Field not found/not exist/not recognized

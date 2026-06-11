@@ -1,5 +1,6 @@
 ---
 title: Bar Chart with Average Line
+description: "A custom chart template that adds a horizontal average line to a bar chart, so viewers can instantly see how each value compares to the overall average."
 sidebar_custom_props:
   image: https://cdn.holistics.io/docs/custom-chart/library/combo-bar-avg-line.png
 ---

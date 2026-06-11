@@ -1,5 +1,6 @@
 ---
 title: "Video Tutorial: Create a Custom Chart"
+description: "A video walkthrough of Holistics Custom Charts, covering what the feature is, when to use it, and how to build one from scratch with a worked example."
 ---
 
 Below is a video tutorial of Custom Charts. The video covers:

@@ -1,5 +1,6 @@
 ---
 title: Restricted access by IP addresses (IP whitelisting)
+description: "Restrict Holistics access to a set of approved IP addresses so only known networks can log in or call the API, keeping your workspace off-limits to outsiders."
 ---
 
 :::caution Important

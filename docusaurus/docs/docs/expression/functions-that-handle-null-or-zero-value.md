@@ -1,5 +1,6 @@
 ---
 title: "Dealing with Nulls and Zeros"
+description: "Reference for the legacy coalesce, nullif, and safe_divide functions that handle null and zero values in calculations (new users should use AQL instead)."
 ---
 
 :::danger Legacy Feature

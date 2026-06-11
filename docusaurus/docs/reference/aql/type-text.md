@@ -1,5 +1,6 @@
 ---
 title: 'Text'
+description: "AQL's text type stores strings of any characters, with operators for equality, pattern matching (like and ilike), list membership, and null checks in filters."
 ---
 
 

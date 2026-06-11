@@ -1,5 +1,6 @@
 ---
 title: "Connect Database"
+description: "Connect your SQL database or data warehouse to Holistics via a direct connection or SSH tunnel, with support for Redshift, BigQuery, Snowflake, and more."
 slug: '/docs/connect/'
 ---
 

@@ -1,5 +1,6 @@
 ---
 title: "Tutorial: Create Interactive Custom Charts"
+description: "Use point and interval selections in Vega-Lite to add cross-filtering and drill-through to custom charts, with code examples for highlights and combos."
 ---
 ## Introduction
 

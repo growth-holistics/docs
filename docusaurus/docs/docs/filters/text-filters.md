@@ -1,5 +1,6 @@
 ---
 title: "Text Filter"
+description: "Add a text filter to a Holistics report to let viewers narrow data by string values, using operators like contains, starts with, ends with, or is null."
 id: text-filters
 ---
 

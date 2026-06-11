@@ -1,5 +1,6 @@
 ---
 title: "Job controls"
+description: "How to cancel running jobs, set timeouts, auto-cancel unused jobs, and cap per-user concurrency to keep your Holistics job queues healthy and predictable."
 ---
 
 import TOCInline from '@theme/TOCInline';

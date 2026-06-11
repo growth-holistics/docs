@@ -1,5 +1,6 @@
 ---
 title: "AML Query Model"
+description: "Define a data model on top of a custom SQL query in AML, referencing other models, declaring dimensions and measures, and configuring query persistence."
 sidebar_label: "AML Query Model"
 ---
 

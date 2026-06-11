@@ -1,5 +1,6 @@
 ---
 title: "Visualization Blocks"
+description: "Visualization blocks are the charts and tables on a dashboard, with built-in support for AI follow-up questions, cross-filtering, and interactive drill-downs."
 sidebar_label: "Visualization Blocks"
 ---
 

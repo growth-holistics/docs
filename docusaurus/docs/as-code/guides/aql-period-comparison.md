@@ -1,5 +1,6 @@
 ---
 title: "Period Comparison"
+description: "AQL techniques for comparing metrics across time periods in code, covering relative offsets, fixed date ranges, granularity control, and CAGR calculations."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

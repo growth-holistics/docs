@@ -1,5 +1,6 @@
 ---
 title: 'Number'
+description: "AQL's number type holds integers, floats, and doubles for use as a dimension or measure, with comparison operators and number formatting in definitions."
 ---
 
 

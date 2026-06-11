@@ -1,5 +1,6 @@
 ---
 title: 'Data Format'
+description: "Format AML dimensions and measures for cleaner reports by adding a format property with a date or number pattern directly in your model definition file."
 ---
 
 You can format AML fields to **improve readability** for your reports. This section will help you define a **Data-Format-As-Code** using AML. 

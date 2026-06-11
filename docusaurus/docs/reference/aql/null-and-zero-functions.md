@@ -1,5 +1,6 @@
 ---
 title: "Null/Zero Functions"
+description: "Reference for AQL's null and zero handling functions (coalesce, nullif, and safe_divide), covering syntax, return types, and worked examples for each."
 ---
 
 ### coalesce

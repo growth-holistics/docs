@@ -1,5 +1,6 @@
 ---
 title: "Dashboard best practices"
+description: "Practical guidelines for building Holistics dashboards that are easy to read and fast, covering layout, chart selection, number formatting, and performance."
 ---
 
 This page outlines some best practices to follow when creating Holistics dashboards.

@@ -1,5 +1,6 @@
 ---
 title: "Create Email Schedules using API"
+description: "Set up recurring email schedules for dashboards via the Holistics API, with per-recipient filter presets so each customer gets a report scoped to their data."
 sidebar_label: "Create Email Schedules"
 ---
 

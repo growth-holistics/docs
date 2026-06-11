@@ -1,5 +1,6 @@
 ---
 title: "Semi-Additive Calculation"
+description: "Some metrics aggregate correctly across most dimensions but not time, and this walks through two AQL approaches using a bank balance as the worked example."
 ---
 ## Introduction
 

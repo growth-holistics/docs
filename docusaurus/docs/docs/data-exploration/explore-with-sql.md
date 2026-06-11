@@ -1,5 +1,6 @@
 ---
 title: "Using SQL for Data Exploration"
+description: "Write SQL queries directly in Holistics' SQL Editor for ad-hoc analysis, data shape exploration, and query prototyping, including non-SELECT statements."
 sidebar_label: "Using SQL"
 ---
 

@@ -1,5 +1,6 @@
 ---
 title: "Cumulative Metrics"
+description: "Build cumulative metrics over time with AQL's running_total(), including worked examples for running totals and cumulative averages broken down by category."
 ---
 ## Introduction
 

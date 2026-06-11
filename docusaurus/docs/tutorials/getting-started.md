@@ -1,5 +1,6 @@
 ---
 title: "Walkthrough Tutorial"
+description: "A step-by-step series covering the full Holistics workflow, from connecting data and building models to dashboards with filters, drill-throughs, and reports."
 sidebar_label: "Walkthrough Tutorial"
 ---
 

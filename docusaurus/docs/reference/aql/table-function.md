@@ -1,5 +1,6 @@
 ---
 title: 'Table Functions'
+description: "Reference for AQL's four table functions (select, group, filter, and unique), each of which transforms an input table expression into an output table result."
 ---
 
 Table functions transform an input table expression into an output table result.

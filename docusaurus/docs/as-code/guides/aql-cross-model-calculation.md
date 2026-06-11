@@ -1,5 +1,6 @@
 ---
 title: "Cross-Model Calculation"
+description: "Write AQL dimensions and measures that reference fields from related models, so calculations like quantity × price can pull data across your whole dataset."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';

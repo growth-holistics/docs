@@ -1,5 +1,6 @@
 ---
 title: 'Field Type'
+description: "How AQL's Field type works, what field origin means, how it tracks where a field came from, and why transformations that create new fields lose that origin."
 ---
 
 :::tip Knowledge Checkpoint

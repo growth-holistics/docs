@@ -1,5 +1,6 @@
 ---
 title: "Date Drill Controls"
+description: "Add a Date Drill Control to let dashboard viewers switch time granularity (year, quarter, month, day) across multiple charts without editing individual reports."
 ---
 
 Date Drill Controls are dashboard-level controls that let viewers change the time granularity (year, quarter, month, week, day) across multiple visualization blocks at once. Viewers can zoom into daily details or zoom out to quarterly trends without editing individual visualization blocks.

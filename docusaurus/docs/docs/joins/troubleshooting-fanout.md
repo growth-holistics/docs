@@ -1,5 +1,6 @@
 ---
 title: "Cannot combine fields due to fan-out issues?"
+description: "Fan-out happens when a one-to-many join duplicates aggregate measures, how Holistics auto-resolves it for AQL, and how to fix the cases it can't catch."
 id: troubleshooting-fanout
 slug: /docs/joins/troubleshooting-fanout
 ---

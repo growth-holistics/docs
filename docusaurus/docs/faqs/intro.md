@@ -1,5 +1,6 @@
 ---
 title: 'Holistics FAQs'
+description: "Answers common questions about Holistics, covering data storage practices, cloud vs. on-premise deployment, enterprise pricing, and embedded dashboard options."
 slug: /faqs/
 sidebar_label: 'Holistics'
 ---

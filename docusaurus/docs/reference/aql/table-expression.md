@@ -1,5 +1,6 @@
 ---
 title: 'Table Expressions'
+description: "Table expressions in AQL are queries that return tabular output, letting you chain table functions with the pipe operator to filter, select, and join data."
 ---
 
 Table expressions are expressions that represent a query that returns a table output, similar to SQL. They are typically [Table Functions](/reference/aql/function#table-functions) combined using the [AQL pipe operator](/reference/aql/operator#pipe).

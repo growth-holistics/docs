@@ -1,5 +1,6 @@
 ---
 title: "Create and explore a Dataset"
+description: "A Dataset groups related Data Models into a single container you can query and visualize, with steps for creating one and exploring your data inside it."
 ---
 
 :::tip Knowledge Checkpoint

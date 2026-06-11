@@ -1,5 +1,6 @@
 ---
 title: AQL Error Reference
+description: "Look up any AQL error code (ERR-0 through WARN-300) with a plain description, an example, and a suggested fix so you can debug and resolve query issues fast."
 ---
 
 This is one of three documents aimed at helping answer common questions about AQL:

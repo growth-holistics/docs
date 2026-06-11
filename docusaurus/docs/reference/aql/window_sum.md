@@ -1,5 +1,6 @@
 ---
 title: window_sum
+description: "Use window_sum to compute running totals or range-based sums across rows in AQL, with options to control ordering, partitioning, and axis-aware behavior."
 ---
 
 ## Definition

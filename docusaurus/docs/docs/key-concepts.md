@@ -1,5 +1,6 @@
 ---
 title: "Key concepts"
+description: "A glossary of the core terms in Holistics (models, datasets, metrics, AQL, AML, and more), organized by the architectural layer where each concept lives."
 sidebar_label: "Key Concepts"
 ---
 

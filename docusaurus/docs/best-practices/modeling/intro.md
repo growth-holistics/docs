@@ -1,5 +1,6 @@
 ---
 title: "Introduction"
+description: "An overview of why data modeling skills matter in Holistics, with a quick-start workflow diagram and a pointer to the docs that explain the modeling layer."
 sidebar_label: "Introduction"
 ---
 

@@ -1,5 +1,6 @@
 ---
 title: "AML Model"
+description: "The AML Model block maps a database table or SQL query to dimensions and measures, giving Holistics the structure it needs to explore and aggregate your data."
 sidebar_label: "AML Model"
 ---
 

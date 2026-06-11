@@ -1,7 +1,7 @@
 ---
 title: Terms of service
+description: "Holistics' terms of service for Holistics BI, dbdiagram, and dbdocs, covering subscription payments, data handling, confidentiality, and liability limits."
 sidebar_label: "Terms of Service"
-descriptions: "Learn about Holistics's Terms of Service"
 ---
 
 :::tip Note

@@ -1,5 +1,6 @@
 ---
 title: 'Dimension (reference)'
+description: "AQL functions that require a predefined dimension field (model.field_name): why arbitrary expressions are rejected and how to define the right dimension in AML."
 ---
 
 ## Definition

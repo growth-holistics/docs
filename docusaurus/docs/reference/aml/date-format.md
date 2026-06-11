@@ -1,5 +1,6 @@
 ---
 title: 'Date Format'
+description: "How the format property works on date dimensions and measures in AML, with the day, month, year, and separator tokens and the patterns each one accepts."
 ---
 
 

@@ -1,5 +1,6 @@
 ---
 title: "Column Chart"
+description: "Set up column charts in Holistics, including when to use them over bar charts, how to configure axes and legends, and how to avoid common display issues."
 ---
 Column Chart is one of the most common visualizations. It presents your data in rectangular vertical bars with height proportional to the values of a measure.
 

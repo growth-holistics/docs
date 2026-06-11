@@ -1,5 +1,6 @@
 ---
 title: "Relationship Ambiguity"
+description: "Multiple relationships between the same models cause join path ambiguity in AQL, and with_relationships() lets you specify the correct one per metric."
 ---
 
 <!-- Moved to /docs/dsets/dataset-path-ambiguity -->

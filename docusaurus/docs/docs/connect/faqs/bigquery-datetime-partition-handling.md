@@ -1,5 +1,6 @@
 ---
 title: "BigQuery: Handling Datetime field and partitioning in Holistics"
+description: "Filtering on a BigQuery DATETIME partition field causes a full table scan; switching to TIMESTAMP lets Holistics prune partitions and cut query costs."
 ---
 
 ## Question

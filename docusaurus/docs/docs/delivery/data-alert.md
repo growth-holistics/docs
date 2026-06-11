@@ -1,5 +1,6 @@
 ---
 title: "Data Alerts"
+description: "Set up alerts on dashboard widgets so your team is notified by email, Slack, or webhook when widget data meets a condition you check on a chosen schedule."
 toc_max_heading_level: 3
 ---
 

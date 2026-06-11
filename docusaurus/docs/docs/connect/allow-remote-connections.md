@@ -1,5 +1,6 @@
 ---
 title: "Allow Remote DB Connections"
+description: "Configure your database to accept remote connections from Holistics by whitelisting the correct IP addresses and updating config files for PostgreSQL or MySQL."
 ---
 If you use [Direct Connection](connect-direct.md) method and run into this error **"Could not connect to server: Connection refused"**, it's likely that you haven't configured your database to allow remote database connection.
 

@@ -1,5 +1,6 @@
 ---
 title: How to create a Point Map?
+description: "Plot latitude/longitude data on a point map in Holistics, then customize bubble sizes, colors, and map style to give your location data statistical meaning."
 ---
 ## What is Point Map?
 

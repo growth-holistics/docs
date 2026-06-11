@@ -1,5 +1,6 @@
 ---
 title: "Slack integration"
+description: "Connect Holistics to Slack to schedule dashboards and reports delivered to any channel, and get notified when a metric crosses a threshold via Data Alerts."
 sidebar_label: "Slack"
 ---
 

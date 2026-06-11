@@ -1,5 +1,6 @@
 ---
 title: "What view access options or sharing options are available in Holistics?"
+description: "Holistics offers four ways to share report access: viewer users, shareable links, exports, and embedded dashboards, so you can pick the right fit for your team."
 ---
 
 There are 4 ways you can grant read access to your reports with Holistics, each with its own applications and pricing methods. You can consider what mix of methods would work best for your team.

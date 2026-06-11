@@ -1,5 +1,6 @@
 ---
 title: Bar Chart with Running Average Line
+description: "A chart template that overlays a running average line on a bar chart, so you can compare period-by-period values against a smoothed trend in a single view."
 sidebar_custom_props:
   image: https://cdn.holistics.io/product/reporting-custom-chart/bar-chart-with-moving-average-20241031-354.png
 ---

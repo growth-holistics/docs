@@ -1,5 +1,6 @@
 ---
 title: "Connect to Amazon Athena"
+description: "Connect Holistics to Amazon Athena by setting up an IAM user with the right S3 and Athena permissions, then entering your credentials and result bucket."
 ---
 The following steps will help you set up the connection to your Athena Instance. Please ensure that you have an Amazon IAM account and an S3 bucket.
 

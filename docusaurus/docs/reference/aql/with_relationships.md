@@ -1,5 +1,6 @@
 ---
 title: 'with_relationships'
+description: "Use with_relationships() in AQL to pick a specific join path when two tables connect through multiple routes, so your measure gets exactly the right context."
 ---
 
 ### Definition

@@ -1,5 +1,6 @@
 ---
 title: "Dimensions & Measures"
+description: "Dimensions hold non-aggregated values like categories and dates, while measures define reusable aggregation logic (counts, sums, conditionals) for your metrics."
 ---
 
 

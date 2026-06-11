@@ -1,5 +1,6 @@
 ---
 title: "Customer Order Frequency"
+description: "Build a cumulative order-frequency chart in AQL using dimensionalize, percent-of-total, and running_total to show how item counts distribute across orders."
 ---
 ## Introduction
 

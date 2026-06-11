@@ -1,5 +1,6 @@
 ---
 title: "Aggregate Functions (Aggregators)"
+description: "A reference for AQL's aggregate functions (count, sum, average, percentile, and more), with syntax, return types, examples, and database support notes."
 ---
 
 

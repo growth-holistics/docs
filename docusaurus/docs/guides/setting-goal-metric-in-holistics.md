@@ -1,5 +1,6 @@
 ---
 title: "Setting goal/target in Holistics"
+description: "Add a static or dynamic target column to your data model, then visualize the goal alongside your metrics using Combination Charts, Metric KPI, or Metric Sheets."
 ---
 ## Introduction
 Currently, Holistics does support goal setting directly, but you can still visualize your metrics and goals using the current mechanisms. In this article, we will walk you through the steps to do so, from data preparation to visualization.

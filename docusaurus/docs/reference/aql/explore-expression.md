@@ -1,5 +1,6 @@
 ---
 title: 'Explore Expressions'
+description: "Explore expressions act as an intermediate AQL layer that auto-selects tables from your dimensions and measures, so you never write Table expressions by hand."
 ---
 
 Explore expressions are expressions that represent a Holistics [Explore](/docs/data-exploration).

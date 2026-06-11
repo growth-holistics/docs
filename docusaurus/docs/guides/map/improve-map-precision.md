@@ -1,5 +1,6 @@
 ---
 title: Improve map precision in Holistics
+description: "Fix unrecognized locations on Holistics maps by setting the correct location type, checking supported formats, or uploading a custom GeoJSON for local data."
 ---
 
 Sometimes Holistics will not recognize one or more of the location names in your data. When this happens you will see a similar error banner at the bottom left of the map preview panel. Hovering on this banner will show you the list of all the unshown locations.

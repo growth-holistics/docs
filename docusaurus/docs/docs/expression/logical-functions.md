@@ -1,5 +1,6 @@
 ---
 title: "Logical Functions"
+description: "Browse every Holistics Expression logical function (case, and, or, not, is, in) with its syntax, return types, and SQL output examples for each one shown."
 ---
 
 :::danger Legacy Feature

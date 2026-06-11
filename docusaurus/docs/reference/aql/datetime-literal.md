@@ -1,5 +1,6 @@
 ---
 title: 'Datetime Literals'
+description: "AQL datetime literals use the @ syntax for fixed dates, date ranges, and relative expressions like @(last 7 days) for use with datetime comparison operators."
 ---
 
 Datetime literal represents a single timestamp or a range of time. They are typically used with [datetime comparison operators](/reference/aql/operator#datetime).

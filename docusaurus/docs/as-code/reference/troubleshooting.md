@@ -1,5 +1,6 @@
 ---
 title: AQL Troubleshooting
+description: "Trace AQL errors to their source, diagnose unexpected results (ambiguous joins, unconnected models, LOD), and use the AMQL sandbox to isolate and test fixes."
 ---
 
 This is one of three documents aimed at helping answer common questions about AQL:

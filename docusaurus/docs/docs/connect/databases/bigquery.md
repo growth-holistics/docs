@@ -1,5 +1,6 @@
 ---
 title: 'Connect to BigQuery'
+description: "Set up a BigQuery connection in Holistics by creating a Google service account with the right IAM roles, generating a JSON key, and adding it as a data source."
 ---
 
 [BigQuery](https://cloud.google.com/bigquery/) is Google's serverless data warehouse solution designed for analytics. 

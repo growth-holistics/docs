@@ -1,5 +1,6 @@
 ---
 title: Common Relationships Problems
+description: "Fix two common data model problems: unconnected models that break filters or duplicate metrics, and ambiguous joins that send AQL down the wrong path."
 ---
 
 ## Unconnected Models

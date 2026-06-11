@@ -1,5 +1,6 @@
 ---
 title: "Logical Functions"
+description: "AQL's logical functions (case, and, or, not, is, in), with syntax, return types, and examples for writing conditional expressions in your calculations."
 ---
 
 Logical functions return value based on some logical conditions.

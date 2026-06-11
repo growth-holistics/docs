@@ -1,5 +1,6 @@
 ---
 title: "Time Intelligence Functions"
+description: "The legacy time intelligence functions in Holistics Expression (epoch, date_add, date_diff, and more), with syntax, return types, and worked usage examples."
 ---
 
 :::danger Legacy Feature

@@ -1,5 +1,6 @@
 ---
 title: 'Number Format'
+description: "Use the format property to control how number fields display currency symbols, thousands separators, decimal places, percentages, and abbreviations (K, M, B)."
 ---
 
 

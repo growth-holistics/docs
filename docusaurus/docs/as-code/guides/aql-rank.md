@@ -1,5 +1,6 @@
 ---
 title: "Ranking"
+description: "Rank items in AQL using rank() and ntile(): globally, within partitions, as a fixed dimension, or grouped into performance tiers such as quartiles or deciles."
 ---
 ## Introduction
 

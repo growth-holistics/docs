@@ -1,5 +1,6 @@
 ---
 title: 'Metric Expressions'
+description: "AQL metric expressions cover composing aggregations, setting a source table, and applying metric context (filters, LOD, window functions) via pipe syntax."
 ---
 
 Metric expressions are expressions that represent a reusable metric.

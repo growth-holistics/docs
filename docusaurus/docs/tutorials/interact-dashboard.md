@@ -1,5 +1,6 @@
 ---
 title: "Interact with the Dashboard"
+description: "Edit widgets, explore your data ad-hoc without changing the original report, and write Business Calculations to answer questions directly on your dashboard."
 ---
 
 :::tip Knowledge Checkpoint

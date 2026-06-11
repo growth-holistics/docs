@@ -1,5 +1,6 @@
 ---
 title: 'Types'
+description: "A reference to all types in AQL, covering what types are, how they serve as blueprints for objects like models and fields, and the properties each supports."
 ---
 
 

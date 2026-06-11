@@ -1,5 +1,6 @@
 ---
 title: "Create a dashboard"
+description: "Walk through the steps to build a dashboard in Holistics so you can package your analysis findings and share them effectively with the rest of your team."
 ---
 
 :::tip Knowledge Checkpoint

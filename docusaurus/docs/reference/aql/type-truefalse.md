@@ -1,5 +1,6 @@
 ---
 title: 'Truefalse'
+description: "The truefalse field type in AQL represents boolean values (true or false), with the operators you can use to filter and compare truefalse dimensions in queries."
 ---
 
 

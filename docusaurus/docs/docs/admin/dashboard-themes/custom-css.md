@@ -1,5 +1,6 @@
 ---
 title: "Custom CSS for Dashboards"
+description: "Write custom CSS in your PageTheme to apply brand-specific styles to your dashboards, targeting custom classes, semantic classes, or specific elements."
 sidebar_label: "Custom CSS"
 ---
 

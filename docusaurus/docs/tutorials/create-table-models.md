@@ -1,5 +1,6 @@
 ---
 title: "Create Table Models"
+description: "Table models map physical database tables into Holistics so you can add field descriptions, labels, and business logic without touching the underlying data."
 ---
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:

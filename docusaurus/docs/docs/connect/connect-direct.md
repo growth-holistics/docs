@@ -1,5 +1,6 @@
 ---
 title: "Direct Connection"
+description: "Set up a direct database connection in Holistics by creating a dedicated user, whitelisting Holistics IPs, and entering your credentials in Data Sources."
 ---
 
 Direct Connection is the simplest method to connect to Holistics. The steps are as below:

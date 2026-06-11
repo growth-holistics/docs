@@ -1,5 +1,6 @@
 ---
 title: "Number Filter"
+description: "Filter dashboard data by numerical values in Holistics, using operators like equal, between, and null checks, then map the filter to one or more widgets."
 ---
 
 ## What is Number Filter?

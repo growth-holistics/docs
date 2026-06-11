@@ -1,5 +1,6 @@
 ---
 title: 'AQL Expression'
+description: "What AQL expressions are, the two kinds (table and metric), how the pipe operator chains functions together, and the dataset context every expression needs."
 ---
 
 An AQL expression is a structured combination of [data types](/reference/aql/type-index), [operators](/reference/aql/operator), and [functions](/reference/aql/function), allowing you to [query your database](/reference/aql/table-expression) or define [reusable metrics](/reference/aql/metric-expression).

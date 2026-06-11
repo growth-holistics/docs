@@ -1,5 +1,6 @@
 ---
 title: 'AQL Operators'
+description: "How AQL operators work, from the pipe operator to logical comparisons across text, numbers, datetimes, and booleans, with a syntax example for each one."
 ---
 
 A key component of AQL's query syntax involves the utilization of operators to generate more precise metrics. 

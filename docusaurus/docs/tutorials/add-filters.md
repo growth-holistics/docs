@@ -1,5 +1,6 @@
 ---
 title: "Add Filters to Dashboard"
+description: "Add Field Filters (tied to a Dataset field) or Manual Filters (with a custom data type and widget) to a dashboard so viewers can slice the data interactively."
 ---
 
 :::tip Knowledge Checkpoint

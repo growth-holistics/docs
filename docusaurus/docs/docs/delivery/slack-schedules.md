@@ -1,5 +1,6 @@
 ---
 title: "Export to Slack"
+description: "Schedule dashboards and reports to be sent to Slack channels automatically, with filter options, PNG or PDF attachments, and dynamic message variables."
 sidebar_label: "Send to Slack"
 ---
 

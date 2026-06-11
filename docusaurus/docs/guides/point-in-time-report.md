@@ -1,5 +1,6 @@
 ---
 title: "Calculate Dynamic Point-In-Time Metrics"
+description: "Use a time spine and business calculations so a metric like end-of-month balance always reflects the right value for whatever date granularity the user selects."
 ---
 
 ## What is a Point-in-Time Metric?

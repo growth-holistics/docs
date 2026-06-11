@@ -1,5 +1,6 @@
 ---
 title: 'Table Type'
+description: "The Table type in AQL represents rows and columns returned from a model, where chained transformations keep returning Tables and aggregations produce a Scalar."
 ---
 
 :::tip Knowledge Checkpoint

@@ -1,5 +1,6 @@
 ---
 title: "Analyze Data with SQL Editor"
+description: "Run ad-hoc SQL against your database to explore data, prototype models, or visualize results (non-SELECT statements like INSERT and DROP are also supported)."
 sidebar_label: "SQL Editor"
 
 ---

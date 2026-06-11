@@ -1,5 +1,6 @@
 ---
 title: "Webhook for Data Alerts"
+description: "Send a POST request with a JSON payload to any HTTPS endpoint when a data alert fires, so you can relay notifications into third-party apps or your own API."
 ---
 ## Introduction
 Webhook for Data Alert simplifies the process of delivering data alerts, allowing you to relay notifications to third-party applications via SMS, phone calls, and API integration. With this feature, automated alerts are assured, keeping you consistently well-informed.

@@ -1,5 +1,6 @@
 ---
 title: How to create a Filled Map?
+description: "Set up a Filled Map in Holistics to color geographic regions by value, with location fields, choropleth setup, color scale options, and precision tips."
 ---
 ## What is a Filled Map?
 

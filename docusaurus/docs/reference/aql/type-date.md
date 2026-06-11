@@ -1,5 +1,6 @@
 ---
 title: 'Date'
+description: "Reference for AQL's Date type: what it represents, operators for filtering by periods or exact timestamps, and how to format dates in dimension definitions."
 ---
 
 
