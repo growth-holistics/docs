@@ -12,7 +12,7 @@ This page covers the basic settings you can configure through the **Embedded Ana
 
 ## General settings
 
-The **General Settings** section controls general aspects of the embedded dashboard:
+The **General Settings** section control some general aspects of the embedded dashboard, including:
 
 - Allowing users to export the dashboard or not
 - Allowing users to export raw data or not
