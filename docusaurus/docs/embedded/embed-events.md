@@ -4,10 +4,6 @@ sidebar_label: "Embed Events"
 description: "Control embedded Holistics dashboards with JavaScript: sync filters, navigate between dashboards, and handle errors through the postMessage API"
 ---
 
-:::info Upcoming Feature
-This feature is under development and will be coming soon!
-:::
-
 ## Introduction
 
 **Embed events** let you control embedded Holistics dashboards from your application using JavaScript. Send commands, listen for user interactions, and keep your app and dashboard in sync, all through the browser's standard [`postMessage`](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage) API.
