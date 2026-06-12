@@ -16,10 +16,6 @@ https://github.com/holistics/custom-chart-library/tree/main/histogram_chart
 
 <img alt="reporting-custom-chart/histogram" title="reporting-custom-chart/histogram" src="https://cdn.holistics.io/product/reporting-custom-chart/histogram-20241031-358.png" width="900" height="600" />
 
-## Chart definition
-
-Copy the full template below and paste it into your Custom Chart editor to start customizing. You can always find the latest version in the [GitHub repository](https://github.com/holistics/custom-chart-library/tree/main/histogram_chart).
-
 <div className="chart-definition-code">
 
 ```aml

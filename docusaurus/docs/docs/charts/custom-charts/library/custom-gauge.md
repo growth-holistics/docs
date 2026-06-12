@@ -18,16 +18,6 @@ https://github.com/holistics/custom-chart-library/tree/main/custom_gauge_chart
 
 <img alt="reporting-custom-chart/simple-gauge-chart" title="reporting-custom-chart/simple-gauge-chart" src="https://cdn.holistics.io/product/reporting-custom-chart/simple-gauge-chart-20241102-375.png" width="900" height="600" />
 
-### Gauge Chart with Target
-
-<img alt="reporting-custom-chart/gauge-chart-with-target" title="reporting-custom-chart/gauge-chart-with-target" src="https://cdn.holistics.io/product/reporting-custom-chart/gauge-chart-with-target-20241102-376.png" width="900" height="600" />
-
-## Chart definition
-
-Copy the full template below and paste it into your Custom Chart editor to start customizing. You can always find the latest version in the [GitHub repository](https://github.com/holistics/custom-chart-library/tree/main/custom_gauge_chart).
-
-### Simple gauge
-
 <div className="chart-definition-code">
 
 ```aml
@@ -261,7 +251,10 @@ CustomChart {
 
 </div>
 
-### Gauge with target
+
+### Gauge Chart with Target
+
+<img alt="reporting-custom-chart/gauge-chart-with-target" title="reporting-custom-chart/gauge-chart-with-target" src="https://cdn.holistics.io/product/reporting-custom-chart/gauge-chart-with-target-20241102-376.png" width="900" height="600" />
 
 <div className="chart-definition-code">
 

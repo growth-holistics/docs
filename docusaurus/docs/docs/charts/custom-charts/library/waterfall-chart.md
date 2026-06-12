@@ -15,10 +15,6 @@ https://github.com/holistics/custom-chart-library/tree/main/waterfall_chart
 
 <img alt="reporting-waterfall-chart-thumbnail" title="reporting-waterfall-chart-thumbnail" src="https://cdn.holistics.io/product/reporting-waterfall-chart-thumbnail-20250224-655.png" width="1326" height="746" />
 
-## Chart definition
-
-Copy the full template below and paste it into your Custom Chart editor to start customizing. You can always find the latest version in the [GitHub repository](https://github.com/holistics/custom-chart-library/tree/main/waterfall_chart).
-
 <div className="chart-definition-code">
 
 ```aml

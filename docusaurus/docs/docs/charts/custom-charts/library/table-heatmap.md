@@ -15,10 +15,6 @@ https://github.com/holistics/custom-chart-library/tree/main/table_heatmap
 
 <img alt="reporting-custom-chart/table_heatmap" title="reporting-custom-chart/table_heatmap" src="https://cdn.holistics.io/product/reporting-custom-chart/table_heatmap-20241031-356.png" width="900" height="600" />
 
-## Chart definition
-
-Copy the full template below and paste it into your Custom Chart editor to start customizing. You can always find the latest version in the [GitHub repository](https://github.com/holistics/custom-chart-library/tree/main/table_heatmap).
-
 <div className="chart-definition-code">
 
 ```aml

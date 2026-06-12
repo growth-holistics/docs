@@ -13,10 +13,6 @@ https://github.com/holistics/custom-chart-library/tree/main/packed_bubble
 
 <img alt="reporting-custom-chart/packed_bubble" title="reporting-custom-chart/packed_bubble" src="https://cdn.holistics.io/product/reporting-custom-chart/packed_bubble-20241101-363.png" width="900" height="600" />
 
-## Chart definition
-
-Copy the full template below and paste it into your Custom Chart editor to start customizing. You can always find the latest version in the [GitHub repository](https://github.com/holistics/custom-chart-library/tree/main/packed_bubble).
-
 <div className="chart-definition-code">
 
 ```aml

@@ -18,12 +18,6 @@ https://github.com/holistics/custom-chart-library/tree/main/sankey_chart
 
 <img alt="reporting-custom-chart/sankey" title="reporting-custom-chart/sankey" src="https://cdn.holistics.io/product/reporting-custom-chart/sankey-20241031-357.png" width="900" height="600" />
 
-## Chart definition
-
-Copy the full template below and paste it into your Custom Chart editor to start customizing. You can always find the latest version in the [GitHub repository](https://github.com/holistics/custom-chart-library/tree/main/sankey_chart).
-
-### AML definition
-
 <div className="chart-definition-code">
 
 ```aml
@@ -488,7 +482,7 @@ CustomChart {
 
 </div>
 
-### Standalone Vega specification
+If you prefer to work with the raw Vega specification directly:
 
 <div className="chart-definition-code">
 

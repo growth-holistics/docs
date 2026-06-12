@@ -15,10 +15,6 @@ https://github.com/holistics/custom-chart-library/tree/main/bubble_plot
 
 ![](https://cdn.holistics.io/docs/custom-chart/library/bubble-plot.png)
 
-## Chart definition
-
-Copy the full template below and paste it into your Custom Chart editor to start customizing. You can always find the latest version in the [GitHub repository](https://github.com/holistics/custom-chart-library/tree/main/bubble_plot).
-
 <div className="chart-definition-code">
 
 ```aml

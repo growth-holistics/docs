@@ -12,10 +12,6 @@ https://github.com/holistics/custom-chart-library/tree/main/combo_bar_chart_with
 
 <img alt="reporting-custom-chart/bar-chart-with-moving-average" title="reporting-custom-chart/bar-chart-with-moving-average" src="https://cdn.holistics.io/product/reporting-custom-chart/bar-chart-with-moving-average-20241031-354.png" width="900" height="600" />
 
-## Chart definition
-
-Copy the full template below and paste it into your Custom Chart editor to start customizing. You can always find the latest version in the [GitHub repository](https://github.com/holistics/custom-chart-library/tree/main/combo_bar_chart_with_running_average_line).
-
 <div className="chart-definition-code">
 
 ```aml

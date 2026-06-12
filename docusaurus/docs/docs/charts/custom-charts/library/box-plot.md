@@ -17,24 +17,6 @@ https://github.com/holistics/custom-chart-library/tree/main/box_plot
 
 ![](https://cdn.holistics.io/docs/custom-chart/library/box-plot-basic.png)
 
-### Box Plot with tooltip
-
-![](https://cdn.holistics.io/docs/custom-chart/library/box-plot-interaction.png)
-
-### Horizontal Box Plot 
-
-![](https://cdn.holistics.io/docs/custom-chart/library/box-plot-horizontal.png)
-
-### Vertical Box Plot
-
-![](https://cdn.holistics.io/docs/custom-chart/library/box-plot-vertical.png)
-
-## Chart definition
-
-Copy the full template below and paste it into your Custom Chart editor to start customizing. You can always find the latest version in the [GitHub repository](https://github.com/holistics/custom-chart-library/tree/main/box_plot).
-
-### Basic box plot
-
 <div className="chart-definition-code">
 
 ```aml
@@ -93,7 +75,14 @@ CustomChart {
 
 </div>
 
-### Horizontal box plot
+
+### Box Plot with tooltip
+
+![](https://cdn.holistics.io/docs/custom-chart/library/box-plot-interaction.png)
+
+### Horizontal Box Plot 
+
+![](https://cdn.holistics.io/docs/custom-chart/library/box-plot-horizontal.png)
 
 <div className="chart-definition-code">
 
@@ -205,7 +194,10 @@ CustomChart {
 
 </div>
 
-### Vertical box plot
+
+### Vertical Box Plot
+
+![](https://cdn.holistics.io/docs/custom-chart/library/box-plot-vertical.png)
 
 <div className="chart-definition-code">
 

@@ -3,7 +3,7 @@ title: Chord Diagram
 description: "Chord Diagram visualizes flows, directions and magnitude between a set of categories."
 sidebar_position: 99
 sidebar_custom_props:
-  image: https://cdn.holistics.io/product/reporting-custom-chart/chord-diagram-placeholder.png
+  image: https://cdn.holistics.io/product/reporting-chord-diagram-20260413-870.png
 ---
 
 Chord Diagram visualizes **flows, directions and magnitude** between a set of categories.
@@ -25,10 +25,6 @@ https://github.com/holistics/custom-chart-library/tree/main/chord_diagram
 :::
 
 <img alt="reporting-custom-chart/chord-diagram" title="reporting-custom-chart/chord-diagram" src="https://cdn.holistics.io/product/reporting-chord-diagram-20260413-870.png" width="900" height="600" />
-
-## Chart definition
-
-Copy the full template below and paste it into your Custom Chart editor to start customizing. You can always find the latest version in the [GitHub repository](https://github.com/holistics/custom-chart-library/tree/main/chord_diagram).
 
 <div className="chart-definition-code">
 
