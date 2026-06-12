@@ -529,7 +529,7 @@ redirects:
 
   # 2024-05-08
   - src: /docs/custom-chart-tips-and-tricks
-    dst: /docs/chats/custom-chart-tips-and-tricks
+    dst: /docs/charts/custom-chart-tips-and-tricks
 
   # 2024-05-08
   - src: /docs/data-sort
