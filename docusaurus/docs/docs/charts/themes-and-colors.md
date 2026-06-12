@@ -38,9 +38,9 @@ ColorPalette palette_name {
   // highlight-start
   categorical {
     colors: [
-      "#hex1",                // accepts hex, rgb, oklch, and other CSS color formats
-      "#hex2",
-      "#hex3"
+      "#FF5733",                // accepts hex, rgb, oklch, and other CSS color formats
+      "#33FF57",
+      "#3357FF"
     ]
   }
   // highlight-end
