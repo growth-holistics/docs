@@ -1743,3 +1743,9 @@ body.modal-embed .container {
   color: #fff;
   border-bottom: 1px solid var(--ifm-color-primary);
 }
+
+/* Scrollable code blocks for full chart definitions (custom chart library pages) */
+.chart-definition-code .prism-code {
+  max-height: 480px;
+  overflow: auto;
+}
