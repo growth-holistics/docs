@@ -5,7 +5,7 @@ description: "Learn more about subject matter and data processing here."
 ---
 
 :::info Notes
-This is a part of our [Data Processing Agreement (DPA)](/docs/security-compliance/data-processing-agreement).
+This is a part of our [Data Processing Agreement (DPA)](/docs/security-compliance/dpa).
 :::
 
 **A. LIST OF PARTIES**
@@ -46,9 +46,7 @@ Processing of Personal Data in connection with Customer&#39;s use of the Holisti
 
 Thanh Dinh Khac, Chief Engineer,
 Holistics Software Pte Ltd
-Email: [redactted]
-
-<!-- Email: [hi@holistics.io](mailto:hi@holistics.io), [security@holistics.io](mailto:security@holistics.io) -->
+Email: %%CONTACT%%
 
 **Activities relevant to the data transferred under these Clauses** : Processing of Personal Data in connection with Customer&#39;s use of the Holistics Subscription Services under the Holistics Terms of Service (&quot;Terms&quot;)
 
@@ -70,13 +68,13 @@ The personal data transferred concern the following categories of data subjects 
 
 2. **Temporary Cached Query Results from the Customer (Exporter)&#39;s database**
 
-   Once the Customer&#39;s database is connected to the Holistics server, the Holistics cache temporarily retains data from the database that is fetched in response to a users&#39; report queries. The Exporter can reduce the amount of time that query results are held in cache (minimum of 10 minutes), or to turn off the cache completely.
+   Once the Customer&#39;s database is connected to the Holistics server, the Holistics cache temporarily retains data from the database that is fetched in response to a user&#39;s report queries. The Exporter can reduce the amount of time that query results are held in cache (minimum of 10 minutes).
 
    When a dashboard widget is exported into Excel/CSV file, the file will also be temporarily stored in Holistics&#39; file storage system
 
 **Sensitive Data Transferred and Applied Restrictions or Safeguards**
 
-The parties do not anticipate the transfer of sensitive data. In the event sensitive data is stored in Customer&#39;s Database, Customer has flexibility to restrict or isolate sensitive data from the database user credential account that is used to connect to Holistics Software.
+The parties do not anticipate the transfer of sensitive data. In the event sensitive data is stored in Customer&#39;s Database, Customer has the flexibility to restrict or isolate sensitive data from the database user credential account that is used to connect to Holistics Software.
 
 **Frequency of the transfer**
 
@@ -92,7 +90,7 @@ Temporary Cached Query Results will be stored for a minimum of 10 minutes (or hi
 
 Exported files (Excel/CSV downloads) are stored for up to 24 hours before they expire automatically.
 
-Holistics Metadata and Usage Data (From Customer End Users) will be removed after 180 days after the Term expires, or earlier upon request by Customer..
+Holistics Metadata and Usage Data (From Customer End Users) will be removed after 180 days after the Term expires, or earlier upon request by Customer.
 
 **Competent Supervisory Authority**
 
@@ -102,9 +100,4 @@ For the purposes of the Standard Contractual Clauses, the supervisory authority 
 2. Where Customer is not established in an EU Member State but falls within the extra-territorial scope of the GDPR and has appointed a representative, the supervisory authority of the **EU Member State in which Customer&#39;s representative is established** ; or
 3. Where Customer is not established in an EU Member State but falls within the extra-territorial scope of the GDPR without having to appoint a representative, the supervisory authority of the EU Member State in **which the Data Subjects are predominantly located** in relation to Data Processed that is subject to the UK GDPR or Swiss DPA, the competent supervisory authority is the UK Information Commissioner or the Swiss Federal Data Protection and Information Commissioner (as applicable).
 
-| Signature:                 | Signature:     |
-| -------------------------- | -------------- |
-| Name: [redacted]           | Customer Name: |
-| Designation: [redacted]    | Designation:   |
-| Holistics Software Pte Ltd | Company:       |
-| Date:                      | Date:          |
+%%SIGNATORY%%
