@@ -18,9 +18,6 @@ https://github.com/holistics/custom-chart-library/tree/main/custom_gauge_chart
 
 <img alt="reporting-custom-chart/simple-gauge-chart" title="reporting-custom-chart/simple-gauge-chart" src="https://cdn.holistics.io/product/reporting-custom-chart/simple-gauge-chart-20241102-375.png" width="900" height="600" />
 
-<Tabs groupId="custom-chart-syntax">
-<TabItem value="new" label="New syntax">
-
 <div className="chart-definition-code">
 
 ```aml
@@ -256,8 +253,8 @@ CustomChartDef gauge_chart {
 
 </div>
 
-</TabItem>
-<TabItem value="legacy" label="Legacy syntax">
+<details>
+<summary>Legacy syntax</summary>
 
 <div className="chart-definition-code">
 
@@ -492,16 +489,12 @@ CustomChart {
 
 </div>
 
-</TabItem>
-</Tabs>
+</details>
 
 
 ### Gauge Chart with Target
 
 <img alt="reporting-custom-chart/gauge-chart-with-target" title="reporting-custom-chart/gauge-chart-with-target" src="https://cdn.holistics.io/product/reporting-custom-chart/gauge-chart-with-target-20241102-376.png" width="900" height="600" />
-
-<Tabs groupId="custom-chart-syntax">
-<TabItem value="new" label="New syntax">
 
 <div className="chart-definition-code">
 
@@ -780,8 +773,8 @@ CustomChartDef gauge_chart_with_target {
 
 </div>
 
-</TabItem>
-<TabItem value="legacy" label="Legacy syntax">
+<details>
+<summary>Legacy syntax</summary>
 
 <div className="chart-definition-code">
 
@@ -1058,5 +1051,4 @@ CustomChart {
 
 </div>
 
-</TabItem>
-</Tabs>
+</details>

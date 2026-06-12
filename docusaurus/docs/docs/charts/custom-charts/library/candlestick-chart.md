@@ -15,9 +15,6 @@ https://github.com/holistics/custom-chart-library/tree/main/candlestick_chart
 
 <img alt="reporting-custom-chart/candlestick" title="reporting-custom-chart/candlestick" src="https://cdn.holistics.io/product/reporting-custom-chart/candlestick-20241031-360.png" width="900" height="600" />
 
-<Tabs groupId="custom-chart-syntax">
-<TabItem value="new" label="New syntax">
-
 <div className="chart-definition-code">
 
 ```aml
@@ -121,8 +118,8 @@ CustomChartDef candlestick_chart {
 
 </div>
 
-</TabItem>
-<TabItem value="legacy" label="Legacy syntax">
+<details>
+<summary>Legacy syntax</summary>
 
 <div className="chart-definition-code">
 
@@ -225,5 +222,4 @@ CustomChart {
 
 </div>
 
-</TabItem>
-</Tabs>
+</details>

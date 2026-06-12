@@ -18,9 +18,6 @@ https://github.com/holistics/custom-chart-library/tree/main/sankey_chart
 
 <img alt="reporting-custom-chart/sankey" title="reporting-custom-chart/sankey" src="https://cdn.holistics.io/product/reporting-custom-chart/sankey-20241031-357.png" width="900" height="600" />
 
-<Tabs groupId="custom-chart-syntax">
-<TabItem value="new" label="New syntax">
-
 <div className="chart-definition-code">
 
 ```aml
@@ -487,8 +484,8 @@ CustomChartDef sankey_chart {
 
 </div>
 
-</TabItem>
-<TabItem value="legacy" label="Legacy syntax">
+<details>
+<summary>Legacy syntax</summary>
 
 <div className="chart-definition-code">
 
@@ -954,5 +951,4 @@ CustomChart {
 
 </div>
 
-</TabItem>
-</Tabs>
+</details>

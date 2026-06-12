@@ -1756,3 +1756,13 @@ body.modal-embed .container {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* Legacy-syntax collapsible under chart definitions: same admonition
+   styling as the default (blue) details box, but in the grey
+   "secondary" palette to de-emphasize legacy content */
+.chart-definition-code + details.alert {
+  --ifm-alert-background-color: var(--ifm-color-emphasis-100);
+  --ifm-alert-background-color-highlight: rgba(235, 237, 240, 0.15);
+  --ifm-alert-foreground-color: var(--ifm-color-emphasis-800);
+  --ifm-alert-border-color: var(--ifm-color-emphasis-400);
+}

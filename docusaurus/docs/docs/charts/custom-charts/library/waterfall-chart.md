@@ -15,9 +15,6 @@ https://github.com/holistics/custom-chart-library/tree/main/waterfall_chart
 
 <img alt="reporting-waterfall-chart-thumbnail" title="reporting-waterfall-chart-thumbnail" src="https://cdn.holistics.io/product/reporting-waterfall-chart-thumbnail-20250224-655.png" width="1326" height="746" />
 
-<Tabs groupId="custom-chart-syntax">
-<TabItem value="new" label="New syntax">
-
 <div className="chart-definition-code">
 
 ```aml
@@ -256,8 +253,8 @@ CustomChartDef waterfall_chart {
 
 </div>
 
-</TabItem>
-<TabItem value="legacy" label="Legacy syntax">
+<details>
+<summary>Legacy syntax</summary>
 
 <div className="chart-definition-code">
 
@@ -495,5 +492,4 @@ CustomChart {
 
 </div>
 
-</TabItem>
-</Tabs>
+</details>

@@ -16,9 +16,6 @@ https://github.com/holistics/custom-chart-library/tree/main/histogram_chart
 
 <img alt="reporting-custom-chart/histogram" title="reporting-custom-chart/histogram" src="https://cdn.holistics.io/product/reporting-custom-chart/histogram-20241031-358.png" width="900" height="600" />
 
-<Tabs groupId="custom-chart-syntax">
-<TabItem value="new" label="New syntax">
-
 <div className="chart-definition-code">
 
 ```aml
@@ -55,8 +52,8 @@ CustomChartDef histogram {
 
 </div>
 
-</TabItem>
-<TabItem value="legacy" label="Legacy syntax">
+<details>
+<summary>Legacy syntax</summary>
 
 <div className="chart-definition-code">
 
@@ -92,5 +89,4 @@ CustomChart {
 
 </div>
 
-</TabItem>
-</Tabs>
+</details>

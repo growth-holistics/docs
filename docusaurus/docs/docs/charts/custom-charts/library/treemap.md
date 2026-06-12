@@ -15,9 +15,6 @@ https://github.com/holistics/custom-chart-library/tree/main/treemap
 
 ![](https://cdn.holistics.io/docs/custom-chart/library/treemap.png)
 
-<Tabs groupId="custom-chart-syntax">
-<TabItem value="new" label="New syntax">
-
 <div className="chart-definition-code">
 
 ```aml
@@ -197,8 +194,8 @@ CustomChartDef treemap {
 
 </div>
 
-</TabItem>
-<TabItem value="legacy" label="Legacy syntax">
+<details>
+<summary>Legacy syntax</summary>
 
 <div className="chart-definition-code">
 
@@ -377,5 +374,4 @@ CustomChart {
 
 </div>
 
-</TabItem>
-</Tabs>
+</details>

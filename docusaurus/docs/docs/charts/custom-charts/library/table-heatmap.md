@@ -15,9 +15,6 @@ https://github.com/holistics/custom-chart-library/tree/main/table_heatmap
 
 <img alt="reporting-custom-chart/table_heatmap" title="reporting-custom-chart/table_heatmap" src="https://cdn.holistics.io/product/reporting-custom-chart/table_heatmap-20241031-356.png" width="900" height="600" />
 
-<Tabs groupId="custom-chart-syntax">
-<TabItem value="new" label="New syntax">
-
 <div className="chart-definition-code">
 
 ```aml
@@ -84,8 +81,8 @@ CustomChartDef table_heatmap {
 
 </div>
 
-</TabItem>
-<TabItem value="legacy" label="Legacy syntax">
+<details>
+<summary>Legacy syntax</summary>
 
 <div className="chart-definition-code">
 
@@ -151,5 +148,4 @@ CustomChart {
 
 </div>
 
-</TabItem>
-</Tabs>
+</details>

@@ -17,9 +17,6 @@ https://github.com/holistics/custom-chart-library/tree/main/box_plot
 
 ![](https://cdn.holistics.io/docs/custom-chart/library/box-plot-basic.png)
 
-<Tabs groupId="custom-chart-syntax">
-<TabItem value="new" label="New syntax">
-
 <div className="chart-definition-code">
 
 ```aml
@@ -80,8 +77,8 @@ CustomChartDef box_plot {
 
 </div>
 
-</TabItem>
-<TabItem value="legacy" label="Legacy syntax">
+<details>
+<summary>Legacy syntax</summary>
 
 <div className="chart-definition-code">
 
@@ -141,8 +138,7 @@ CustomChart {
 
 </div>
 
-</TabItem>
-</Tabs>
+</details>
 
 
 ### Box Plot with tooltip
@@ -152,9 +148,6 @@ CustomChart {
 ### Horizontal Box Plot 
 
 ![](https://cdn.holistics.io/docs/custom-chart/library/box-plot-horizontal.png)
-
-<Tabs groupId="custom-chart-syntax">
-<TabItem value="new" label="New syntax">
 
 <div className="chart-definition-code">
 
@@ -268,8 +261,8 @@ CustomChartDef box_plot_horizontal {
 
 </div>
 
-</TabItem>
-<TabItem value="legacy" label="Legacy syntax">
+<details>
+<summary>Legacy syntax</summary>
 
 <div className="chart-definition-code">
 
@@ -381,16 +374,12 @@ CustomChart {
 
 </div>
 
-</TabItem>
-</Tabs>
+</details>
 
 
 ### Vertical Box Plot
 
 ![](https://cdn.holistics.io/docs/custom-chart/library/box-plot-vertical.png)
-
-<Tabs groupId="custom-chart-syntax">
-<TabItem value="new" label="New syntax">
 
 <div className="chart-definition-code">
 
@@ -504,8 +493,8 @@ CustomChartDef box_plot_vertical {
 
 </div>
 
-</TabItem>
-<TabItem value="legacy" label="Legacy syntax">
+<details>
+<summary>Legacy syntax</summary>
 
 <div className="chart-definition-code">
 
@@ -617,5 +606,4 @@ CustomChart {
 
 </div>
 
-</TabItem>
-</Tabs>
+</details>

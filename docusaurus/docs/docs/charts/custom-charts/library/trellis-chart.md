@@ -15,9 +15,6 @@ https://github.com/holistics/custom-chart-library/tree/main/facet_column
 
 ![](https://cdn.holistics.io/docs/custom-chart/library/trellis-chart.png)
 
-<Tabs groupId="custom-chart-syntax">
-<TabItem value="new" label="New syntax">
-
 <div className="chart-definition-code">
 
 ```aml
@@ -171,8 +168,8 @@ CustomChartDef trellis_chart {
 
 </div>
 
-</TabItem>
-<TabItem value="legacy" label="Legacy syntax">
+<details>
+<summary>Legacy syntax</summary>
 
 <div className="chart-definition-code">
 
@@ -325,5 +322,4 @@ CustomChart {
 
 </div>
 
-</TabItem>
-</Tabs>
+</details>

@@ -13,9 +13,6 @@ https://github.com/holistics/custom-chart-library/tree/main/combo_bar_chart_with
 
 ![](https://cdn.holistics.io/docs/custom-chart/library/combo-bar-avg-line.png)
 
-<Tabs groupId="custom-chart-syntax">
-<TabItem value="new" label="New syntax">
-
 <div className="chart-definition-code">
 
 ```aml
@@ -85,8 +82,8 @@ CustomChartDef bar_chart_with_average_line {
 
 </div>
 
-</TabItem>
-<TabItem value="legacy" label="Legacy syntax">
+<details>
+<summary>Legacy syntax</summary>
 
 <div className="chart-definition-code">
 
@@ -155,5 +152,4 @@ CustomChart {
 
 </div>
 
-</TabItem>
-</Tabs>
+</details>

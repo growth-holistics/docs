@@ -26,9 +26,6 @@ https://github.com/holistics/custom-chart-library/tree/main/chord_diagram
 
 <img alt="reporting-custom-chart/chord-diagram" title="reporting-custom-chart/chord-diagram" src="https://cdn.holistics.io/product/reporting-chord-diagram-20260413-870.png" width="900" height="600" />
 
-<Tabs groupId="custom-chart-syntax">
-<TabItem value="new" label="New syntax">
-
 <div className="chart-definition-code">
 
 ```aml
@@ -297,8 +294,8 @@ CustomChartDef chord_diagram {
 
 </div>
 
-</TabItem>
-<TabItem value="legacy" label="Legacy syntax">
+<details>
+<summary>Legacy syntax</summary>
 
 <div className="chart-definition-code">
 
@@ -566,5 +563,4 @@ CustomChart {
 
 </div>
 
-</TabItem>
-</Tabs>
+</details>
