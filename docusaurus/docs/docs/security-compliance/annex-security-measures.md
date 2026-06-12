@@ -92,13 +92,13 @@ Unlike most business intelligence software, Holistics Software does not store an
 
 Holistics has implemented tools to:
 
-- collect and store server logs in a central location. The system can be queried in an ad hoc fashion by authorized users.
-- log application state into a system that allows monitoring and ad hoc queries.
-- monitor Holistics Software SQL databases and notify appropriate personnel of any events or incidents based on predetermined criteria. Incidents are escalated per policy.
-- monitor Holistics Software load balancers and notify appropriate personnel of any events or incidents based on predetermined criteria. Incidents are escalated per policy.
-- monitor Holistics Software messaging queues and notify appropriate personnel of any events or incidents based on predetermined criteria. Incidents are escalated per policy.
-- log network traffic into a system that allows monitoring and ad hoc queries.
-- monitor Holistics Software servers and notify appropriate personnel of any events or incidents based on predetermined criteria. Incidents are escalated per policy.
+- collect and store server logs in a central location, which authorized users can query in an ad hoc fashion.
+- log application state and network traffic into systems that allow monitoring and ad hoc queries.
+- monitor the following components and notify appropriate personnel of any events or incidents based on predetermined criteria, with incidents escalated per policy:
+  - Holistics Software SQL databases
+  - load balancers
+  - messaging queues
+  - servers
 - retain log entries **for at least 12 months**.
 
 %%SIGNATORY%%
