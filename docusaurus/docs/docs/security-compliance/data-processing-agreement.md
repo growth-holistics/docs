@@ -2,7 +2,7 @@
 title: 'Data processing agreement (DPA)'
 sidebar_label: "Data Processing Agreement (DPA)"
 description: "Learn more about Data Processing Agreement in Holistics here"
-slug: /docs/security-compliance/dpa
+slug: /legal/dpa
 ---
 
 <head>
@@ -340,42 +340,22 @@ _Last Updated: 28 May 2026_
    </li>
  </ol>
 
-**Included Core Documents** :
+### Core documents and annexes
 
-- This Data Protection Agreement (DPA), as defined in https://go.holistics.io/dpa
+These documents always form part of this DPA:
+
+- This Data Processing Agreement (DPA), as defined in [https://docs.holistics.io/legal/dpa](https://docs.holistics.io/legal/dpa)
 - Holistics Terms of Service (Terms), as defined in [https://holistics.io/terms](https://holistics.io/terms)
-- Annex 1: Subject Matter and Details of Data Processing
-- Annex 2: Security Measures (Technical And Organisational Measures To Ensure The Security Of The Data)
-- Annex 3: List of Holistics Sub-Processors
+- [Annex 1: Subject Matter and Details of Data Processing](/legal/annex-subject-matter)
+- [Annex 2: Security Measures](/legal/annex-security-measures) (Technical and Organisational Measures to ensure the security of the data)
+- [Annex 3: List of Holistics Sub-Processors](/legal/annex-sub-processors)
 
-Selective Annex(es) where applicable to Customer
+### Selective annexes
 
-- Annex 4A: EU SCC Module 2 (Controller to Processor)
-- Annex 4B: EU SCC Module 3 (Processor to Processor)
-- Annex 5: UK SCC (Controller to Processor)
+These annexes apply to the Customer where relevant:
+
+- [Annex 4A: EU SCC Module 2 (Controller to Processor)](/legal/annex-eu-scc-controller-to-processor)
+- [Annex 4B: EU SCC Module 3 (Processor to Processor)](/legal/annex-eu-scc-processor-to-processor)
+- [Annex 5: UK SCC (Controller to Processor)](/legal/annex-uk-scc)
 
 %%SIGNATORY%%
-
-## Annex 1: Subject Matter and Details of Data Processing
-
-Please refer to [Annex 1: Subject Matter and Details of Data Processing](/docs/security-compliance/annex-subject-matter).
-
-## Annex 2: Security Measures
-
-Please refer to [Annex 2: Security Measures](/docs/security-compliance/annex-security-measures).
-
-## Annex 3: List of Holistics Sub-Processors
-
-Please refer to [Annex 3: List of Holistics Sub-Processors](/docs/security-compliance/annex-sub-processors).
-
-## Annex 4A: EU SCC Module 2 (Controller to Processor)
-
-Please refer to [Annex 4A: EU SCC Module 2 (Controller to Processor)](/docs/security-compliance/annex-eu-scc-controller-to-processor).
-
-## Annex 4B: EU SCC Module 3 (Processor to Processor)
-
-Please refer to [Annex 4B: EU SCC Module 3 (Processor to Processor)](/docs/security-compliance/annex-eu-scc-processor-to-processor).
-
-## Annex 5: UK SCC (Controller to Processor)
-
-Please refer to [Annex 5: UK SCC (Controller to Processor)](/docs/security-compliance/annex-uk-scc).

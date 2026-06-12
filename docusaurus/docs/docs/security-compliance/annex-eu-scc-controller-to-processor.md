@@ -2,10 +2,11 @@
 title: 'Annex 4A: EU SCC Module 2 (Controller to Processor)'
 sidebar_label: "Annex 4A: EU SCC (C2P)"
 description: "EU Standard Contractual Clauses (Module 2: Controller to Processor) for the Holistics DPA."
+slug: /legal/annex-eu-scc-controller-to-processor
 ---
 
 :::info Notes
-This is a part of our [Data Processing Agreement (DPA)](/docs/security-compliance/dpa).
+This is a part of our [Data Processing Agreement (DPA)](/legal/dpa).
 :::
 
 

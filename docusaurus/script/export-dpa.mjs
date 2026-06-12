@@ -82,10 +82,16 @@ function annexBody(file, heading) {
 // ---- assemble the full document -----------------------------------------
 let master = read('data-processing-agreement.md');
 
-// Everything up to "## Annex 1:" is the main body. Annexes 1-3 and the SCC
-// annexes (4A/4B/5) each live in their own file and are only linked from the
-// DPA, so we reassemble the full document from those files here.
-const beforeAnnex = master.slice(0, master.indexOf('## Annex 1:'));
+// The main body ends with the %%SIGNATORY%% token (the signature block). The
+// annexes (1-3 and the SCC annexes 4A/4B/5) each live in their own file and are
+// only linked from the DPA page, so we reassemble the full document from those
+// files here, appended after the signature block.
+const SPLIT = '%%SIGNATORY%%';
+const splitAt = master.indexOf(SPLIT);
+if (splitAt === -1) {
+  throw new Error(`Could not find "${SPLIT}" marker in data-processing-agreement.md`);
+}
+const beforeAnnex = master.slice(0, splitAt + SPLIT.length);
 
 const full = [
   clean(beforeAnnex).trim(),

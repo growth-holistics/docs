@@ -2,10 +2,11 @@
 title: 'Annex 5: UK SCC (Controller to Processor)'
 sidebar_label: "Annex 5: UK SCC"
 description: "UK Standard Contractual Clauses (International Data Transfer Addendum) for the Holistics DPA."
+slug: /legal/annex-uk-scc
 ---
 
 :::info Notes
-This is a part of our [Data Processing Agreement (DPA)](/docs/security-compliance/dpa).
+This is a part of our [Data Processing Agreement (DPA)](/legal/dpa).
 :::
 
 
