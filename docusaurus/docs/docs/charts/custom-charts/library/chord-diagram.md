@@ -3,7 +3,7 @@ title: Chord Diagram
 description: "Chord Diagram visualizes flows, directions and magnitude between a set of categories."
 sidebar_position: 99
 sidebar_custom_props:
-  image: https://cdn.holistics.io/product/reporting-custom-chart/chord-diagram-placeholder.png
+  image: https://cdn.holistics.io/product/reporting-chord-diagram-20260413-870.png
 ---
 
 Chord Diagram visualizes **flows, directions and magnitude** between a set of categories.
@@ -18,10 +18,545 @@ Use a Chord Diagram when:
 - The main goal is to highlight **interconnectedness**
 - Your data contains **source-target pairs** with values, for example, country-to-country trade or customer movement between subscription plans
 
-:::info Get Template
-
-https://github.com/holistics/custom-chart-library/tree/main/chord_diagram
-
-:::
-
 <img alt="reporting-custom-chart/chord-diagram" title="reporting-custom-chart/chord-diagram" src="https://cdn.holistics.io/product/reporting-chord-diagram-20260413-870.png" width="900" height="600" />
+
+<div className="chart-definition-code chart-definition-code--with-footer">
+
+```aml
+CustomChartDef chord_diagram {
+  label: 'Chord Diagram'
+  description: "Chord Diagram visualizes flows, directions and magnitude between a set of categories."
+  fields {
+    field source {
+      type: "dimension"
+      label: "Source"
+      data_type: "string"
+    }
+    field target {
+      type: "dimension"
+      label: "Target"
+      data_type: "string"
+    }
+    field value {
+      type: "measure"
+      label: "Flow value"
+    }
+  }
+  options {
+    option pad_angle {
+      label: "Pad Angle"
+      type: "number-input"
+      default_value: 0.05
+    }
+    option inner_radius_ratio {
+      label: "Inner Radius Ratio"
+      type: "number-input"
+      default_value: 0.9
+    }
+    option label_padding {
+      label: "Label Padding"
+      type: "number-input"
+      default_value: 80
+    }
+  }
+  template: @vgl
+  {
+    "$schema": "https://vega.github.io/schema/vega/v5.json",
+    "width": 600,
+    "height": 600,
+    "autosize": "none",
+    "data": [
+      {
+        "name": "table",
+        "values": @{values}
+      },
+      {
+        "name": "chordData",
+        "source": "table",
+        "transform": [
+          {
+            "type": "chord",
+            "source": "datum['@{fields.source.name}']",
+            "target": "datum['@{fields.target.name}']",
+            "value": "datum['@{fields.value.name}']",
+            "padAngle": @{options.pad_angle.value},
+            "innerRadiusRatio": @{options.inner_radius_ratio.value},
+            "labelPadding": @{options.label_padding.value}
+          }
+        ]
+      },
+      {
+        "name": "uniqueGroups",
+        "source": "chordData",
+        "transform": [
+          {
+            "type": "formula",
+            "expr": "datum.sourceGroup.id",
+            "as": "groupId"
+          },
+          {
+            "type": "formula",
+            "expr": "datum.sourceGroup.startAngle",
+            "as": "groupStartAngle"
+          },
+          {
+            "type": "formula",
+            "expr": "datum.sourceGroup.endAngle",
+            "as": "groupEndAngle"
+          },
+          {
+            "type": "formula",
+            "expr": "(datum.sourceGroup.startAngle + datum.sourceGroup.endAngle) / 2",
+            "as": "groupMidAngle"
+          },
+          {
+            "type": "formula",
+            "expr": "datum.sourceGroup.value",
+            "as": "groupValue"
+          },
+          {
+            "type": "aggregate",
+            "groupby": ["groupId", "groupStartAngle", "groupEndAngle", "groupMidAngle", "groupValue"]
+          }
+        ]
+      },
+      {
+        "name": "targetGroups",
+        "source": "chordData",
+        "transform": [
+          {
+            "type": "formula",
+            "expr": "datum.targetGroup.id",
+            "as": "groupId"
+          },
+          {
+            "type": "formula",
+            "expr": "datum.targetGroup.startAngle",
+            "as": "groupStartAngle"
+          },
+          {
+            "type": "formula",
+            "expr": "datum.targetGroup.endAngle",
+            "as": "groupEndAngle"
+          },
+          {
+            "type": "formula",
+            "expr": "(datum.targetGroup.startAngle + datum.targetGroup.endAngle) / 2",
+            "as": "groupMidAngle"
+          },
+          {
+            "type": "formula",
+            "expr": "datum.targetGroup.value",
+            "as": "groupValue"
+          },
+          {
+            "type": "aggregate",
+            "groupby": ["groupId", "groupStartAngle", "groupEndAngle", "groupMidAngle", "groupValue"]
+          }
+        ]
+      },
+      {
+        "name": "allGroups",
+        "source": ["uniqueGroups", "targetGroups"],
+        "transform": [
+          {
+            "type": "aggregate",
+            "groupby": ["groupId", "groupStartAngle", "groupEndAngle", "groupMidAngle", "groupValue"]
+          }
+        ]
+      }
+    ],
+    "signals": [
+      {
+        "name": "width",
+        "init": "(containerSize()[0])",
+        "on": [
+          {
+            "update": "(containerSize()[0])",
+            "events": "window:resize"
+          }
+        ]
+      },
+      {
+        "name": "height",
+        "init": "(containerSize()[1])",
+        "on": [
+          {
+            "update": "(containerSize()[1])",
+            "events": "window:resize"
+          }
+        ]
+      },
+      {
+        "name": "labelPadding",
+        "update": "@{options.label_padding.value}"
+      },
+      {
+        "name": "outerRadius",
+        "update": "max(min(width, height) / 2 - labelPadding, 10)"
+      },
+      {
+        "name": "innerRadius",
+        "update": "outerRadius * @{options.inner_radius_ratio.value}"
+      }
+    ],
+    "scales": [
+      {
+        "name": "color",
+        "type": "ordinal",
+        "range": "category",
+        "domain": {
+          "data": "allGroups",
+          "field": "groupId"
+        }
+      }
+    ],
+    "marks": [
+      {
+        "type": "group",
+        "encode": {
+          "update": {
+            "x": {"signal": "width / 2"},
+            "y": {"signal": "height / 2"}
+          }
+        },
+        "marks": [
+          {
+            "type": "arc",
+            "name": "groupArc",
+            "from": {"data": "allGroups"},
+            "encode": {
+              "update": {
+                "startAngle": {"field": "groupStartAngle"},
+                "endAngle": {"field": "groupEndAngle"},
+                "innerRadius": {"signal": "innerRadius"},
+                "outerRadius": {"signal": "outerRadius"},
+                "fill": {"scale": "color", "field": "groupId"},
+                "stroke": {"value": "#fff"},
+                "strokeWidth": {"value": 0.5},
+                "tooltip": {"signal": "datum.groupId + ': ' + datum.groupValue"}
+              },
+              "hover": {
+                "fillOpacity": {"value": 0.8}
+              }
+            }
+          },
+          {
+            "type": "path",
+            "name": "chordRibbon",
+            "from": {"data": "chordData"},
+            "encode": {
+              "update": {
+                "path": {"field": "ribbonPath"},
+                "fill": {"scale": "color", "field": "sourceId"},
+                "fillOpacity": {"value": 0.67},
+                "stroke": {"value": "#fff"},
+                "strokeWidth": {"value": 0.5},
+                "tooltip": {"signal": "datum.sourceId + ' → ' + datum.targetId + ': ' + datum.chordValue"}
+              },
+              "hover": {
+                "fillOpacity": {"value": 0.9}
+              }
+            }
+          },
+          {
+            "type": "text",
+            "name": "groupLabel",
+            "from": {"data": "allGroups"},
+            "encode": {
+              "update": {
+                "x": {"signal": "(outerRadius + 5) * cos((datum.groupMidAngle) - PI / 2)"},
+                "y": {"signal": "(outerRadius + 5) * sin((datum.groupMidAngle) - PI / 2)"},
+                "align": {"signal": "datum.groupMidAngle > PI ? 'right' : 'left'"},
+                "baseline": {"value": "middle"},
+                "fontWeight": {"value": "normal"},
+                "fontSize": {"value": 11},
+                "text": {"field": "groupId"},
+                "angle": {"signal": "datum.groupMidAngle > PI ? (datum.groupMidAngle - PI / 2) * 180 / PI - 180 : (datum.groupMidAngle - PI / 2) * 180 / PI"},
+                "limit": {"signal": "max(labelPadding - 10, 20)"},
+                "ellipsis": {"value": "…"},
+                "tooltip": {"field": "groupId"}
+              }
+            }
+          }
+        ]
+      }
+    ]
+  };;
+}
+```
+
+<a href="https://github.com/holistics/custom-chart-library/tree/main/chord_diagram" target="_blank" rel="noopener noreferrer" className="chart-definition-github"><img src="https://cdn.holistics.io/docs/icon/github-mark.png" alt="" width="16" height="16" className="github-mark-icon" /> View on GitHub</a>
+
+</div>
+
+<details>
+<summary>Legacy syntax</summary>
+
+<div className="chart-definition-code">
+
+```aml
+CustomChart {
+  fields {
+    field source {
+      type: "dimension"
+      label: "Source"
+      data_type: "string"
+    }
+    field target {
+      type: "dimension"
+      label: "Target"
+      data_type: "string"
+    }
+    field value {
+      type: "measure"
+      label: "Flow value"
+    }
+  }
+  options {
+    option pad_angle {
+      label: "Pad Angle"
+      type: "number-input"
+      default_value: 0.05
+    }
+    option inner_radius_ratio {
+      label: "Inner Radius Ratio"
+      type: "number-input"
+      default_value: 0.9
+    }
+    option label_padding {
+      label: "Label Padding"
+      type: "number-input"
+      default_value: 80
+    }
+  }
+  template: @vgl
+  {
+    "$schema": "https://vega.github.io/schema/vega/v5.json",
+    "width": 600,
+    "height": 600,
+    "autosize": "none",
+    "data": [
+      {
+        "name": "table",
+        "values": @{values}
+      },
+      {
+        "name": "chordData",
+        "source": "table",
+        "transform": [
+          {
+            "type": "chord",
+            "source": "datum['@{fields.source.name}']",
+            "target": "datum['@{fields.target.name}']",
+            "value": "datum['@{fields.value.name}']",
+            "padAngle": @{options.pad_angle.value},
+            "innerRadiusRatio": @{options.inner_radius_ratio.value},
+            "labelPadding": @{options.label_padding.value}
+          }
+        ]
+      },
+      {
+        "name": "uniqueGroups",
+        "source": "chordData",
+        "transform": [
+          {
+            "type": "formula",
+            "expr": "datum.sourceGroup.id",
+            "as": "groupId"
+          },
+          {
+            "type": "formula",
+            "expr": "datum.sourceGroup.startAngle",
+            "as": "groupStartAngle"
+          },
+          {
+            "type": "formula",
+            "expr": "datum.sourceGroup.endAngle",
+            "as": "groupEndAngle"
+          },
+          {
+            "type": "formula",
+            "expr": "(datum.sourceGroup.startAngle + datum.sourceGroup.endAngle) / 2",
+            "as": "groupMidAngle"
+          },
+          {
+            "type": "formula",
+            "expr": "datum.sourceGroup.value",
+            "as": "groupValue"
+          },
+          {
+            "type": "aggregate",
+            "groupby": ["groupId", "groupStartAngle", "groupEndAngle", "groupMidAngle", "groupValue"]
+          }
+        ]
+      },
+      {
+        "name": "targetGroups",
+        "source": "chordData",
+        "transform": [
+          {
+            "type": "formula",
+            "expr": "datum.targetGroup.id",
+            "as": "groupId"
+          },
+          {
+            "type": "formula",
+            "expr": "datum.targetGroup.startAngle",
+            "as": "groupStartAngle"
+          },
+          {
+            "type": "formula",
+            "expr": "datum.targetGroup.endAngle",
+            "as": "groupEndAngle"
+          },
+          {
+            "type": "formula",
+            "expr": "(datum.targetGroup.startAngle + datum.targetGroup.endAngle) / 2",
+            "as": "groupMidAngle"
+          },
+          {
+            "type": "formula",
+            "expr": "datum.targetGroup.value",
+            "as": "groupValue"
+          },
+          {
+            "type": "aggregate",
+            "groupby": ["groupId", "groupStartAngle", "groupEndAngle", "groupMidAngle", "groupValue"]
+          }
+        ]
+      },
+      {
+        "name": "allGroups",
+        "source": ["uniqueGroups", "targetGroups"],
+        "transform": [
+          {
+            "type": "aggregate",
+            "groupby": ["groupId", "groupStartAngle", "groupEndAngle", "groupMidAngle", "groupValue"]
+          }
+        ]
+      }
+    ],
+    "signals": [
+      {
+        "name": "width",
+        "init": "(containerSize()[0])",
+        "on": [
+          {
+            "update": "(containerSize()[0])",
+            "events": "window:resize"
+          }
+        ]
+      },
+      {
+        "name": "height",
+        "init": "(containerSize()[1])",
+        "on": [
+          {
+            "update": "(containerSize()[1])",
+            "events": "window:resize"
+          }
+        ]
+      },
+      {
+        "name": "labelPadding",
+        "update": "@{options.label_padding.value}"
+      },
+      {
+        "name": "outerRadius",
+        "update": "max(min(width, height) / 2 - labelPadding, 10)"
+      },
+      {
+        "name": "innerRadius",
+        "update": "outerRadius * @{options.inner_radius_ratio.value}"
+      }
+    ],
+    "scales": [
+      {
+        "name": "color",
+        "type": "ordinal",
+        "range": "category",
+        "domain": {
+          "data": "allGroups",
+          "field": "groupId"
+        }
+      }
+    ],
+    "marks": [
+      {
+        "type": "group",
+        "encode": {
+          "update": {
+            "x": {"signal": "width / 2"},
+            "y": {"signal": "height / 2"}
+          }
+        },
+        "marks": [
+          {
+            "type": "arc",
+            "name": "groupArc",
+            "from": {"data": "allGroups"},
+            "encode": {
+              "update": {
+                "startAngle": {"field": "groupStartAngle"},
+                "endAngle": {"field": "groupEndAngle"},
+                "innerRadius": {"signal": "innerRadius"},
+                "outerRadius": {"signal": "outerRadius"},
+                "fill": {"scale": "color", "field": "groupId"},
+                "stroke": {"value": "#fff"},
+                "strokeWidth": {"value": 0.5},
+                "tooltip": {"signal": "datum.groupId + ': ' + datum.groupValue"}
+              },
+              "hover": {
+                "fillOpacity": {"value": 0.8}
+              }
+            }
+          },
+          {
+            "type": "path",
+            "name": "chordRibbon",
+            "from": {"data": "chordData"},
+            "encode": {
+              "update": {
+                "path": {"field": "ribbonPath"},
+                "fill": {"scale": "color", "field": "sourceId"},
+                "fillOpacity": {"value": 0.67},
+                "stroke": {"value": "#fff"},
+                "strokeWidth": {"value": 0.5},
+                "tooltip": {"signal": "datum.sourceId + ' → ' + datum.targetId + ': ' + datum.chordValue"}
+              },
+              "hover": {
+                "fillOpacity": {"value": 0.9}
+              }
+            }
+          },
+          {
+            "type": "text",
+            "name": "groupLabel",
+            "from": {"data": "allGroups"},
+            "encode": {
+              "update": {
+                "x": {"signal": "(outerRadius + 5) * cos((datum.groupMidAngle) - PI / 2)"},
+                "y": {"signal": "(outerRadius + 5) * sin((datum.groupMidAngle) - PI / 2)"},
+                "align": {"signal": "datum.groupMidAngle > PI ? 'right' : 'left'"},
+                "baseline": {"value": "middle"},
+                "fontWeight": {"value": "normal"},
+                "fontSize": {"value": 11},
+                "text": {"field": "groupId"},
+                "angle": {"signal": "datum.groupMidAngle > PI ? (datum.groupMidAngle - PI / 2) * 180 / PI - 180 : (datum.groupMidAngle - PI / 2) * 180 / PI"},
+                "limit": {"signal": "max(labelPadding - 10, 20)"},
+                "ellipsis": {"value": "…"},
+                "tooltip": {"field": "groupId"}
+              }
+            }
+          }
+        ]
+      }
+    ]
+  };;
+}
+```
+
+</div>
+
+</details>

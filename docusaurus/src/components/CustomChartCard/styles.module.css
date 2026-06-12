@@ -1,31 +1,59 @@
 .cardContainer {
-  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 14px;
+  background: var(--ifm-card-background-color);
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 8px;
+  transition:
+    border-color var(--ifm-transition-fast) ease,
+    box-shadow var(--ifm-transition-fast) ease;
+}
+
+.cardContainer:hover {
+  border-color: var(--ifm-color-primary-light);
+  box-shadow: 0 0 0 3px var(--color-green-100);
+  text-decoration: none;
+}
+
+.cardContainer:hover .cardTitle {
+  color: var(--ifm-color-primary-dark);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cardGlyph {
+  flex-shrink: 0;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.cardContainer:hover .cardGlyph {
+  color: var(--ifm-color-primary);
 }
 
 .cardTitle {
-  font-size: 1rem;
+  font-weight: var(--ifm-font-weight-semibold);
+  font-size: 0.9375rem;
+  color: var(--ifm-font-color-base);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .cardImage {
-  --ifm-link-color: var(--ifm-color-emphasis-800);
-  --ifm-link-hover-color: var(--ifm-color-emphasis-700);
-  --ifm-link-hover-decoration: none;
-
-  box-shadow: 0 1.5px 3px 0 rgb(0 0 0 / 15%);
-  border: 1px solid var(--ifm-color-emphasis-200);
-  border-radius: 4px;
-  transition: all var(--ifm-transition-fast) ease;
-  transition-property: border, box-shadow;
-  overflow: hidden;
-  display: block;
-  transition: transform 0.3s ease-in-out;
-  background: white;
-  width: 100%;
-  aspect-ratio: 3/2;
+  aspect-ratio: 3 / 2;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 6px;
+  overflow: hidden;
+  border-radius: 4px;
 }
 
 .cardImage img {
@@ -34,13 +62,6 @@
   width: auto;
   height: auto;
   object-fit: contain;
-  pointer-events: none !important;
   display: block;
-}
-
-.cardContainer:hover .cardImage {
-  border-color: var(--ifm-color-primary);
-  border-radius: 4px;
-  box-shadow: 0 3px 6px 0 rgb(0 0 0 / 20%);
-  transform: scale(1.05);
+  pointer-events: none;
 }

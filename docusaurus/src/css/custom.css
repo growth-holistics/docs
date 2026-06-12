@@ -1743,3 +1743,66 @@ body.modal-embed .container {
   color: #fff;
   border-bottom: 1px solid var(--ifm-color-primary);
 }
+
+/* Scrollable code blocks for full chart definitions (custom chart library pages).
+   max-width: none overrides the global 800px pre cap so the block (and its
+   scrollbar) stays flush with the card and footer at wide viewports */
+.chart-definition-code .prism-code {
+  max-height: 480px;
+  overflow: auto;
+  max-width: none;
+}
+
+/* Wrap long lines so chart definitions only scroll vertically */
+.chart-definition-code .prism-code code,
+.chart-definition-code .prism-code .token-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Legacy-syntax collapsible under chart definitions: same admonition
+   styling as the default (blue) details box, but in the grey
+   "secondary" palette to de-emphasize legacy content */
+.chart-definition-code + details.alert {
+  --ifm-alert-background-color: var(--ifm-color-emphasis-100);
+  --ifm-alert-background-color-highlight: rgba(235, 237, 240, 0.15);
+  --ifm-alert-foreground-color: var(--ifm-color-emphasis-800);
+  --ifm-alert-border-color: var(--ifm-color-emphasis-400);
+}
+
+/* "View on GitHub" link attached to chart definition code blocks */
+.chart-definition-code .chart-definition-github {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  margin-top: -0.5rem;
+  margin-bottom: 1rem;
+}
+
+/* GitHub mark: keep visible in dark mode */
+html[data-theme='dark'] .github-mark-icon {
+  filter: invert(1);
+}
+
+/* Footer-bar variant: GitHub link as a footer fused to the code block */
+.chart-definition-code--with-footer .theme-code-block {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  margin-bottom: 0;
+}
+
+.chart-definition-code--with-footer .chart-definition-github {
+  background: var(--ifm-color-primary-contrast-background);
+  border-top: 1px solid var(--color-green-100);
+  border-radius: 0 0 var(--ifm-pre-border-radius, var(--ifm-global-radius)) var(--ifm-pre-border-radius, var(--ifm-global-radius));
+  margin: 0 0 var(--ifm-leading);
+  padding: 10px 16px;
+  font-size: 0.85rem;
+}
+
+.chart-definition-code--with-footer .chart-definition-github:hover {
+  text-decoration: none;
+  color: var(--ifm-link-hover-color);
+}
