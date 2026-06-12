@@ -1284,63 +1284,63 @@ const sidebars = {
             { type: "doc", id: "docs/security-compliance/annex-eu-scc-processor-to-processor", label: "Annex 4B: EU SCC (P2P)" },
             { type: "doc", id: "docs/security-compliance/annex-uk-scc", label: "Annex 5: UK SCC" },
             "docs/security-compliance/privacy-policy",
-          ],
-        },
-        {
-          type: "category",
-          label: "Archive",
-          collapsed: true,
-          link: { type: "doc", id: "docs/security-compliance/archive/index" },
-          items: [
             {
               type: "category",
-              label: "DPA",
+              label: "Archive",
               collapsed: true,
+              link: { type: "doc", id: "docs/security-compliance/archive/index" },
               items: [
-                "docs/security-compliance/archive/data-processing-agreement/2022-08-24",
-                "docs/security-compliance/archive/data-processing-agreement/2022-03-15",
-                "docs/security-compliance/archive/data-processing-agreement/2021-12-13",
-              ],
-            },
-            {
-              type: "category",
-              label: "Terms of Service",
-              collapsed: true,
-              items: [
-                "docs/security-compliance/archive/terms-of-service/2024-12-24",
-                "docs/security-compliance/archive/terms-of-service/2024-10-03",
-                "docs/security-compliance/archive/terms-of-service/2024-05-24",
-                "docs/security-compliance/archive/terms-of-service/2023-03-20",
-                "docs/security-compliance/archive/terms-of-service/2020-06-02",
-              ],
-            },
-            {
-              type: "category",
-              label: "Privacy Policy",
-              collapsed: true,
-              items: [
-                "docs/security-compliance/archive/privacy-policy/2023-12-29",
-                "docs/security-compliance/archive/privacy-policy/2018-05-25",
-              ],
-            },
-            {
-              type: "category",
-              label: "GDPR Statement",
-              collapsed: true,
-              items: [
-                "docs/security-compliance/archive/gdpr/2022-07-06",
-                "docs/security-compliance/archive/gdpr/2021-08-20",
-              ],
-            },
-            {
-              type: "category",
-              label: "DPA Annexes (pre-2026-06-12)",
-              collapsed: true,
-              items: [
-                "docs/security-compliance/archive/annex-subject-matter/2026-06-11",
-                "docs/security-compliance/archive/annex-security-measures/2026-06-11",
-                "docs/security-compliance/archive/annex-sub-processors/2026-06-11",
-                "docs/security-compliance/archive/data-security/2026-06-11",
+                {
+                  type: "category",
+                  label: "DPA",
+                  collapsed: true,
+                  items: [
+                    "docs/security-compliance/archive/data-processing-agreement/2022-08-24",
+                    "docs/security-compliance/archive/data-processing-agreement/2022-03-15",
+                    "docs/security-compliance/archive/data-processing-agreement/2021-12-13",
+                  ],
+                },
+                {
+                  type: "category",
+                  label: "Terms of Service",
+                  collapsed: true,
+                  items: [
+                    "docs/security-compliance/archive/terms-of-service/2024-12-24",
+                    "docs/security-compliance/archive/terms-of-service/2024-10-03",
+                    "docs/security-compliance/archive/terms-of-service/2024-05-24",
+                    "docs/security-compliance/archive/terms-of-service/2023-03-20",
+                    "docs/security-compliance/archive/terms-of-service/2020-06-02",
+                  ],
+                },
+                {
+                  type: "category",
+                  label: "Privacy Policy",
+                  collapsed: true,
+                  items: [
+                    "docs/security-compliance/archive/privacy-policy/2023-12-29",
+                    "docs/security-compliance/archive/privacy-policy/2018-05-25",
+                  ],
+                },
+                {
+                  type: "category",
+                  label: "GDPR Statement",
+                  collapsed: true,
+                  items: [
+                    "docs/security-compliance/archive/gdpr/2022-07-06",
+                    "docs/security-compliance/archive/gdpr/2021-08-20",
+                  ],
+                },
+                {
+                  type: "category",
+                  label: "DPA Annexes (pre-2026-06-12)",
+                  collapsed: true,
+                  items: [
+                    "docs/security-compliance/archive/annex-subject-matter/2026-06-11",
+                    "docs/security-compliance/archive/annex-security-measures/2026-06-11",
+                    "docs/security-compliance/archive/annex-sub-processors/2026-06-11",
+                    "docs/security-compliance/archive/data-security/2026-06-11",
+                  ],
+                },
               ],
             },
           ],
