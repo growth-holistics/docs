@@ -82,18 +82,19 @@ function annexBody(file, heading) {
 // ---- assemble the full document -----------------------------------------
 let master = read('data-processing-agreement.md');
 
-// Everything up to "## Annex 1:" is the main body; "## Annex 4A" onward (the
-// SCCs) already lives inline in the master. The Annex 1-3 stubs in between just
-// link out, so we replace that whole stub region with the real annex content.
+// Everything up to "## Annex 1:" is the main body. Annexes 1-3 and the SCC
+// annexes (4A/4B/5) each live in their own file and are only linked from the
+// DPA, so we reassemble the full document from those files here.
 const beforeAnnex = master.slice(0, master.indexOf('## Annex 1:'));
-const sccPart = master.slice(master.indexOf('## Annex 4A:'));
 
 const full = [
   clean(beforeAnnex).trim(),
   annexBody('annex-subject-matter.md', 'Annex 1: Subject Matter and Details of Data Processing'),
   annexBody('annex-security-measures.md', 'Annex 2: Security Measures'),
   annexBody('annex-sub-processors.md', 'Annex 3: List of Holistics Sub-Processors'),
-  clean(sccPart).trim(),
+  annexBody('annex-eu-scc-controller-to-processor.md', 'Annex 4A: EU SCC Module 2 (Controller to Processor)'),
+  annexBody('annex-eu-scc-processor-to-processor.md', 'Annex 4B: EU SCC Module 3 (Processor to Processor)'),
+  annexBody('annex-uk-scc.md', 'Annex 5: UK SCC (Controller to Processor)'),
 ].join('\n\n');
 
 // ---- inject token values for the chosen profile -------------------------

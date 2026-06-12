@@ -16,6 +16,19 @@ const sidebars = {
       ],
     },
 
+    // ===== Guides =====
+    {
+      type: "category",
+      label: "Guides",
+      collapsible: true,
+      collapsed: false,
+      items: [
+        // The in-page sections live in the right-rail "On this page" TOC (see the page's
+        // exported `toc`), so the left nav just lists the page like every other doc.
+        { type: "doc", id: "docs/guides/bi-users", label: "End Users Handbook" },
+      ],
+    },
+
     // ===== Get Started =====
     {
       type: "category",
@@ -1259,6 +1272,9 @@ const sidebars = {
             { type: "doc", id: "docs/security-compliance/annex-subject-matter", label: "Annex 1: Subject Matter" },
             { type: "doc", id: "docs/security-compliance/annex-security-measures", label: "Annex 2: Security Measures" },
             { type: "doc", id: "docs/security-compliance/annex-sub-processors", label: "Annex 3: Sub-processors" },
+            { type: "doc", id: "docs/security-compliance/annex-eu-scc-controller-to-processor", label: "Annex 4A: EU SCC (C2P)" },
+            { type: "doc", id: "docs/security-compliance/annex-eu-scc-processor-to-processor", label: "Annex 4B: EU SCC (P2P)" },
+            { type: "doc", id: "docs/security-compliance/annex-uk-scc", label: "Annex 5: UK SCC" },
             "docs/security-compliance/privacy-policy",
             "docs/security-compliance/terms-of-service",
           ],
