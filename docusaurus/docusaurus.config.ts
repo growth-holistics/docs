@@ -2,8 +2,21 @@ import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import path from 'path';
+import fs from 'fs';
+import yaml from 'js-yaml';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+
+// DPA token substitutions. The DPA is authored once with %%CONTACT%% / %%SIGNATORY%%
+// tokens; the public site always renders the redacted `web` profile so no real
+// emails or signatory details are shipped. The `legal` profile is used only by
+// the export pipeline (scripts/export-dpa.mjs), never here.
+const dpaVars = yaml.load(
+  fs.readFileSync(
+    path.resolve(__dirname, 'docs/docs/security-compliance/_dpa.vars.yml'),
+    'utf8',
+  ),
+) as Record<'contact' | 'signatory', { web: string; legal: string }>;
 
 const config: Config = {
   title: 'Holistics Docs (4.0)',
@@ -80,6 +93,14 @@ const config: Config = {
 
   markdown: {
     mermaid: true,
+    // Inject the redacted (web) DPA values at build time. Runs on raw file
+    // content before MDX parsing, so the real values never reach the browser.
+    preprocessor: ({filePath, fileContent}) => {
+      if (!filePath.includes('security-compliance')) return fileContent;
+      return fileContent
+        .replace(/%%CONTACT%%/g, dpaVars.contact.web)
+        .replace(/%%SIGNATORY%%/g, dpaVars.signatory.web);
+    },
   },
 
   themes: ["docusaurus-theme-openapi-docs", "@docusaurus/theme-mermaid"],

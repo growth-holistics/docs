@@ -2,25 +2,26 @@
 title: 'Annex 2: Security measures'
 sidebar_label: "Annex 2: Security Measures"
 description: "Learn more about Data Processing Agreement - Security Measures in Holistics here"
+slug: /legal/annex-security-measures
 ---
 
 :::info Notes
-This is a part of our [Data Processing Agreement (DPA)](/docs/security-compliance/data-processing-agreement).
+This is a part of our [Data Processing Agreement (DPA)](/legal/dpa).
 :::
 
-TECHNICAL AND ORGANISATIONAL MEASURES TO ENSURE THE SECURITY OF THE DATA
+**Technical and organisational measures to ensure the security of the data**
 
-This Annex forms part of the DPA.Holistics currently observes the security practices described in this Annex 2.
+This Annex forms part of the DPA. Holistics currently observes the security practices described in this Annex 2.
 
 Notwithstanding any provision to the contrary otherwise agreed to by Customer, Holistics may modify or update these practices at its discretion provided that such modification and update does not result in a material degradation in the protection offered by these practices.
 
 All capitalized terms not otherwise defined herein shall have the meanings as set forth in the Holistics Terms of Service (Terms) stated at https://www.holistics.io/terms/.
 
-**a) Access Control**
+## a) Access Control
 
-i) Preventing Unauthorized Product Access
+### i) Preventing Unauthorized Product Access
 
-**Outsourced processing** : Holistics hosts its Service with Digital Ocean, a data center provider based in Germany, United States, and Singapore. Additionally, Holistics maintains contractual relationships with vendors in order to provide the Service. Holistics relies on contractual agreements, privacy policies, and vendor compliance programs in order to assure the protection of data processed or stored by these vendors.
+**Outsourced processing** : Holistics hosts its Service with Digital Ocean, a data center provider based in Germany, the United States, and Singapore. Additionally, Holistics maintains contractual relationships with vendors in order to provide the Service. Holistics relies on contractual agreements, privacy policies, and vendor compliance programs in order to assure the protection of data processed or stored by these vendors.
 
 **Physical and environmental security** : Our servers for the Subscription Service are hosted with Digital Ocean and Amazon Web Services. Our data centres are based in the United States, Germany, and Singapore.
 
@@ -32,7 +33,7 @@ The authorization model in each of Holistics&#39; products is designed to ensure
 
 **Application Programming Interface (API) access**: Holistics allows the customer to expose public product APIs using an API key.
 
-ii) Preventing Unauthorized Product Use
+### ii) Preventing Unauthorized Product Use
 
 Holistics implements industry standard access controls and detection capabilities for the internal networks that support its products.
 
@@ -42,7 +43,7 @@ Holistics implements industry standard access controls and detection capabilitie
 
 **Responsible Disclosure** : A Responsible Disclosure program invites and incentivizes independent security researchers to ethically discover and disclose security flaws. This widens the available opportunities to engage with the security community and improve the product defenses against sophisticated attacks.
 
-iii) Limitations of Privilege &amp; Authorization Requirements
+### iii) Limitations of Privilege &amp; Authorization Requirements
 
 **Internal Data Access by personnel** :
 
@@ -56,7 +57,7 @@ Holistics has established formal guidelines for passwords to govern the manageme
 
 Access to the corporate network, production machines, network devices, and support tools requires a unique ID.
 
-**b) Transmission Control**
+## b) Transmission Control
 
 **In-transit** :
 
@@ -74,7 +75,7 @@ Access to sensitive systems and applications requires two factor authentication 
 
 Only authorized users with the correct SSH key may gain access to production machines
 
-**c) Input Control**
+## c) Input Control
 
 **Detection** : Holistics designed its infrastructure to log extensive information about the system behavior, traffic received, system authentication, and other application requests. Internal systems aggregated log data and alert appropriate employees of malicious, unintended, or anomalous activities. Holistics personnel, including security, operations, and support personnel, are responsive to known incidents.
 
@@ -88,13 +89,13 @@ Only authorized users with the correct SSH key may gain access to production mac
 
 Notification(s) of incidents, if any, will be delivered to one or more of the Customer&#39;s contacts in a form Holistics selects, which may include via email or telephone.
 
-**d) Data Storage**
+## d) Data Storage
 
 Unlike most business intelligence software, Holistics Software does not store any physical records of Customer Data permanently. Instead Holistics generates SQL that directly queries the database and visualizes the records in the browser.
 
 **Terminating Customers** : Holistics Metadata in active (i.e primary) databases is purged 180 days after a customer terminates all agreements for such products with Holistics, or upon a customer&#39;s written request. Information stored in backups, replicas, and snapshots is not automatically purged, but instead ages out of the system as part of the data lifecycle. Holistics reserves the right to alter data purging periods in order to address technical, compliance, or statutory requirements.
 
-**e) Availability Control**
+## e) Availability Control
 
 **Infrastructure availability** : The data center providers use commercially reasonable efforts to ensure a minimum of 99.9% uptime. The providers maintain a minimum of N+1 redundancy to power, network, and HVAC services.
 
@@ -102,7 +103,7 @@ Unlike most business intelligence software, Holistics Software does not store an
 
 Holistics&#39; products are designed to ensure redundancy and seamless failover. The server instances that support the products are also architected with a goal to prevent single points of failure. This design assists Holistics operations in maintaining and updating the product applications and backend while limiting downtime.
 
-**f) Event Logging**
+## f) Event Logging
 
 Holistics has implemented tools to
 
@@ -115,9 +116,4 @@ Holistics has implemented tools to
 - Monitor Holistics Software servers and notify appropriate personnel of any events or incidents based on predetermined criteria. Incidents are escalated per policy.
 - Retain log entries **for at least 12 months**
 
-| Signature:                 | Signature:     |
-| -------------------------- | -------------- |
-| Name: [redacted]           | Customer Name: |
-| Designation: [redacted]    | Designation:   |
-| Holistics Software Pte Ltd | Company:       |
-| Date:                      | Date:          |
+%%SIGNATORY%%

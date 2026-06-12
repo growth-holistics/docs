@@ -571,19 +571,19 @@ redirects:
 
   # 2024-06-11
   - src: /docs/gdpr
-    dst: /docs/security-compliance/gdpr
+    dst: /legal/gdpr
 
   # 2024-06-11
   - src: /docs/data-processing-agreement
-    dst: /docs/security-compliance/data-processing-agreement
+    dst: /legal/dpa
 
   # 2024-06-11
   - src: /docs/privacy-policy
-    dst: /docs/security-compliance/privacy-policy
+    dst: /legal/privacy-policy
 
   # 2024-06-11
   - src: /docs/terms-of-service
-    dst: /docs/security-compliance/terms-of-service
+    dst: /legal/terms
 
   # 2024-06-11
   - src: /docs/responsible-disclosure
@@ -1872,6 +1872,46 @@ redirects:
   # 2026-05-21: Slack Marketplace listing now points to /docs/integrations/slack hub page (see https://holistics.slack.com/archives/CCEE06NMQ/p1779323808924259)
   - src: /slack-integrations
     dst: /docs/integrations/slack
+
+  # 2026-06-12: legal documents are now canonical under /legal/*; redirect the old
+  # /docs/security-compliance/* paths to the new homes.
+  - src: /docs/security-compliance/data-processing-agreement
+    dst: /legal/dpa
+  - src: /docs/security-compliance/dpa
+    dst: /legal/dpa
+  - src: /docs/security-compliance/terms-of-service
+    dst: /legal/terms
+  - src: /docs/security-compliance/privacy-policy
+    dst: /legal/privacy-policy
+  - src: /docs/security-compliance/gdpr
+    dst: /legal/gdpr
+  - src: /docs/security-compliance/annex-subject-matter
+    dst: /legal/annex-subject-matter
+  - src: /docs/security-compliance/annex-security-measures
+    dst: /legal/annex-security-measures
+  - src: /docs/security-compliance/annex-sub-processors
+    dst: /legal/annex-sub-processors
+  - src: /docs/security-compliance/annex-eu-scc-controller-to-processor
+    dst: /legal/annex-eu-scc-controller-to-processor
+  - src: /docs/security-compliance/annex-eu-scc-processor-to-processor
+    dst: /legal/annex-eu-scc-processor-to-processor
+  - src: /docs/security-compliance/annex-uk-scc
+    dst: /legal/annex-uk-scc
+
+  # 2026-06-12: /legal/* aliases. Long-name and old aliases point at the canonical
+  # short slugs; docs that stay under security-compliance keep their existing targets.
+  - src: /legal/data-processing-agreement
+    dst: /legal/dpa
+  - src: /legal/terms-of-service
+    dst: /legal/terms
+  - src: /legal
+    dst: /docs/security-compliance/intro
+  - src: /legal/responsible-disclosure
+    dst: /docs/security-compliance/responsible-disclosure
+  - src: /legal/soc2
+    dst: /docs/security-compliance/soc2
+  - src: /legal/data-security
+    dst: /docs/security-compliance/data-security
 
   # 2026-06-12: library overview page renamed from intro to index so the category itself links to the gallery (no separate Overview nav item)
   - src: /docs/charts/custom-charts/library/intro
