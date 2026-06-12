@@ -16,6 +16,19 @@ const sidebars = {
       ],
     },
 
+    // ===== Guides =====
+    {
+      type: "category",
+      label: "Guides",
+      collapsible: true,
+      collapsed: false,
+      items: [
+        // The in-page sections live in the right-rail "On this page" TOC (see the page's
+        // exported `toc`), so the left nav just lists the page like every other doc.
+        { type: "doc", id: "docs/guides/end-users", label: "End Users Handbook" },
+      ],
+    },
+
     // ===== Get Started =====
     {
       type: "category",
