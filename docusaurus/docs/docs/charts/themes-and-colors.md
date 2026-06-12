@@ -60,7 +60,7 @@ You can also reference a palette in a [dashboard theme](/docs/admin/dashboard-th
 You can set a palette as the default for all charts in your project in two ways:
 - **GUI:** Go to **Project settings > Dashboard & Visualization > Default color palette** and select from the dropdown.
 
-<img alt="Setting default color palette in Project Settings" src="https://media.holistics.io/754a29a9-default-palette.png" />
+<img alt="Setting default color palette in Project Settings" title="Default color palette settings" src="https://media.holistics.io/754a29a9-default-palette.png" width="800" height="600" />
 
 - **Code:** Update the `settings.aml` file in your **Development > settings** folder:
 
