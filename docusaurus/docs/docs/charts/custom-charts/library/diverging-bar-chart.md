@@ -1,8 +1,7 @@
 ---
 title: Diverging Bar Chart
 description: "A diverging bar chart splits positive and negative values around a zero baseline, ideal for variance against budget or plan."
-draft: true
-# TODO: remove draft flag and add a real thumbnail before publishing
+# TODO: add a real thumbnail
 # sidebar_custom_props:
 #   image: https://cdn.holistics.io/docs/custom-chart/library/diverging-bar-chart.png
 ---
@@ -56,14 +55,26 @@ CustomChartDef diverging_bar_chart {
         "field": @{fields.category.name},
         "type": "nominal",
         "sort": "-x",
-        "title": null
+        "title": null,
+        "axis": {
+          "labelOverlap": true,
+          "domain": false,
+          "ticks": false,
+          "grid": false,
+          "labelPadding": 8
+        }
       },
       "x": {
         "field": @{fields.value.name},
         "type": "quantitative",
         "axis": {
           "format": @{fields.value.format},
-          "formatType": "holisticsFormat"
+          "formatType": "holisticsFormat",
+          "domain": false,
+          "tickColor": "#E5E7EB",
+          "grid": true,
+          "gridColor": "#F3F4F6",
+          "gridOpacity": 1
         },
         "title": null
       },
@@ -73,6 +84,27 @@ CustomChartDef diverging_bar_chart {
           "value": @{options.positive_color.value}
         },
         "value": @{options.negative_color.value}
+      }
+    },
+    "config": {
+      "background": null,
+      "view": {
+        "stroke": null
+      },
+      "axis": {
+        "labelFontSize": 12,
+        "titleFontSize": 12,
+        "labelFontWeight": 400,
+        "titleFontWeight": 500
+      },
+      "legend": {
+        "labelFontSize": 12,
+        "titleFontSize": 12,
+        "labelFontWeight": 400,
+        "symbolStrokeWidth": 0
+      },
+      "bar": {
+        "cornerRadius": 2
       }
     }
   }

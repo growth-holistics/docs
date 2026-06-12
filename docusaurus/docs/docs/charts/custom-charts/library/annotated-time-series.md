@@ -1,8 +1,7 @@
 ---
 title: Annotated Time Series
 description: "A line chart with labeled event markers, so viewers can connect metric movements to campaigns, releases, and incidents."
-draft: true
-# TODO: remove draft flag and add a real thumbnail before publishing
+# TODO: add a real thumbnail
 # sidebar_custom_props:
 #   image: https://cdn.holistics.io/docs/custom-chart/library/annotated-time-series.png
 ---
@@ -48,39 +47,54 @@ CustomChartDef annotated_time_series {
   template: @vgl
   {
     "data": {"values": @{values}},
-    "transform": [
-      {"calculate": "datum['@{fields.date.name}']", "as": "date_value"},
-      {"calculate": "datum['@{fields.value.name}']", "as": "metric_value"},
-      {"calculate": "datum['@{fields.event_label.name}']", "as": "event_label"}
-    ],
     "layer": [
       {
         "mark": {"type": "line", "tooltip": true, "color": @{options.line_color.value}},
         "encoding": {
-          "x": {"field": "date_value", "type": "temporal", "title": null},
+          "x": {
+            "field": @{fields.date.name},
+            "type": "temporal",
+            "title": null,
+            "axis": {
+              "labelOverlap": true,
+              "domain": false,
+              "ticks": false,
+              "grid": false,
+              "labelPadding": 8
+            }
+          },
           "y": {
-            "field": "metric_value",
+            "field": @{fields.value.name},
             "type": "quantitative",
+            "title": null,
             "axis": {
               "format": @{fields.value.format},
-              "formatType": "holisticsFormat"
-            },
-            "title": null
-          }
+              "formatType": "holisticsFormat",
+              "domain": false,
+              "tickColor": "#E5E7EB",
+              "grid": true,
+              "gridColor": "#F3F4F6",
+              "gridOpacity": 1
+            }
+          },
+          "tooltip": [
+            {"field": @{fields.date.name}, "type": "temporal", "title": "Date"},
+            {"field": @{fields.value.name}, "type": "quantitative", "title": "Value", "format": @{fields.value.format}, "formatType": "holisticsFormat"}
+          ]
         }
       },
       {
         "transform": [
-          {"filter": "datum.event_label != null && datum.event_label != ''"}
+          {"filter": "datum['@{fields.event_label.name}'] != null && datum['@{fields.event_label.name}'] != ''"}
         ],
         "layer": [
           {
             "mark": {"type": "rule", "strokeDash": [4, 4], "color": @{options.event_color.value}},
             "encoding": {
-              "x": {"field": "date_value", "type": "temporal"},
+              "x": {"field": @{fields.date.name}, "type": "temporal"},
               "tooltip": [
-                {"field": "event_label", "type": "nominal", "title": "Event"},
-                {"field": "date_value", "type": "temporal", "title": "Date"}
+                {"field": @{fields.event_label.name}, "type": "nominal", "title": "Event"},
+                {"field": @{fields.date.name}, "type": "temporal", "title": "Date"}
               ]
             }
           },
@@ -94,13 +108,34 @@ CustomChartDef annotated_time_series {
               "color": @{options.event_color.value}
             },
             "encoding": {
-              "x": {"field": "date_value", "type": "temporal"},
-              "text": {"field": "event_label"}
+              "x": {"field": @{fields.date.name}, "type": "temporal"},
+              "text": {"field": @{fields.event_label.name}}
             }
           }
         ]
       }
-    ]
+    ],
+    "config": {
+      "background": null,
+      "view": {
+        "stroke": null
+      },
+      "axis": {
+        "labelFontSize": 12,
+        "titleFontSize": 12,
+        "labelFontWeight": 400,
+        "titleFontWeight": 500
+      },
+      "legend": {
+        "labelFontSize": 12,
+        "titleFontSize": 12,
+        "labelFontWeight": 400,
+        "symbolStrokeWidth": 0
+      },
+      "bar": {
+        "cornerRadius": 2
+      }
+    }
   }
   ;;
 }

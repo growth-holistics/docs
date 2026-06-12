@@ -1,8 +1,7 @@
 ---
 title: Bump Chart
 description: "A bump chart tracks how categories rank against each other over time, highlighting overtakes and trend reversals."
-draft: true
-# TODO: remove draft flag and add a real thumbnail before publishing
+# TODO: add a real thumbnail
 # sidebar_custom_props:
 #   image: https://cdn.holistics.io/docs/custom-chart/library/bump-chart.png
 ---
@@ -123,8 +122,27 @@ CustomChartDef bump_chart {
       }
     ],
     "axes": [
-      {"orient": "bottom", "scale": "x", "labelAngle": 0},
-      {"orient": "left", "scale": "y", "title": "Rank"}
+      {
+        "orient": "bottom",
+        "scale": "x",
+        "labelAngle": 0,
+        "domain": false,
+        "ticks": false,
+        "labelPadding": 8,
+        "labelFontSize": 12
+      },
+      {
+        "orient": "left",
+        "scale": "y",
+        "title": "Rank",
+        "domain": false,
+        "ticks": false,
+        "labelPadding": 8,
+        "labelFontSize": 12,
+        "titleFontSize": 12,
+        "grid": true,
+        "gridColor": "#F3F4F6"
+      }
     ],
     "legends": [
       {
