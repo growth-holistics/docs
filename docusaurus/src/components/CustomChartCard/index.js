@@ -1,7 +1,5 @@
 import React from 'react';
-import clsx from 'clsx';
 import Link from '@docusaurus/Link';
-import isInternalUrl from '@docusaurus/isInternalUrl';
 import {translate} from '@docusaurus/Translate';
 import styles from './styles.module.css';
 
@@ -21,33 +19,37 @@ function findFirstCategoryLink(item) {
   return null;
 }
 
-function CardContainer({href, children}) {
+function ChartGlyph() {
   return (
-    <Link
-      href={href}
-      className={styles.cardContainer}>
-      {children}
-    </Link>
+    <svg
+      className={styles.cardGlyph}
+      viewBox="0 0 16 16"
+      width="16"
+      height="16"
+      aria-hidden="true"
+    >
+      <rect x="1.5" y="8" width="3" height="6.5" rx="0.75" fill="currentColor" />
+      <rect x="6.5" y="4.5" width="3" height="10" rx="0.75" fill="currentColor" opacity="0.7" />
+      <rect x="11.5" y="1.5" width="3" height="13" rx="0.75" fill="currentColor" opacity="0.45" />
+    </svg>
   );
 }
 
-function CardLayout({href, icon, title, description, image}) {
+function CardLayout({href, title, image}) {
   return (
-    <CardContainer href={href}>
+    <Link href={href} className={styles.cardContainer}>
+      <div className={styles.cardHeader}>
+        <ChartGlyph />
+        <span className={styles.cardTitle} title={title}>
+          {title}
+        </span>
+      </div>
       {image && (
         <div className={styles.cardImage}>
-          <img 
-            src={image} 
-            alt={title} 
-            style={{ 
-              cursor: 'pointer',
-              pointerEvents: 'none' // Prevent image from capturing clicks
-            }}
-          />
+          <img src={image} alt={title} loading="lazy" />
         </div>
       )}
-      <a className={styles.cardTitle}>{title}</a>
-    </CardContainer>
+    </Link>
   );
 }
 
@@ -60,7 +62,6 @@ function CardCategory({item}) {
   return (
     <CardLayout
       href={href}
-      icon="🗃️"
       title={item.label}
       description={
         item.description ??
@@ -78,29 +79,20 @@ function CardCategory({item}) {
   );
 }
 
-function CardLink({ item }) {
-  const icon = isInternalUrl(item.href) ? '📄️' : '🔗';
+function CardLink({item}) {
   const customProps = item.customProps || {};
   const image = customProps.image;
   // Use fallback image if no image is defined
   const fallbackImage = 'https://cdn.holistics.io/product/reporting-custom-chart/thumbnail-20241112-393.png';
   const imageUrl = image || fallbackImage;
 
-  return (
-    <CardLayout
-      href={item.href}
-      icon={icon}
-      title={item.label}
-      description={item.description}
-      image={imageUrl}
-    />
-  );
+  return <CardLayout href={item.href} title={item.label} image={imageUrl} />;
 }
 
 export default function DocCard({item}) {
   switch (item.type) {
     case 'link':
-      return <CardLink item={item}  />;
+      return <CardLink item={item} />;
     case 'category':
       return <CardCategory item={item} />;
     default:
