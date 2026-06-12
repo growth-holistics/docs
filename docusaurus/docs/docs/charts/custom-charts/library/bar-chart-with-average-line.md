@@ -5,7 +5,7 @@ sidebar_custom_props:
   image: https://cdn.holistics.io/docs/custom-chart/library/combo-bar-avg-line.png
 ---
 
-![](https://cdn.holistics.io/docs/custom-chart/library/combo-bar-avg-line.png)
+<img alt="Bar chart with a horizontal average line overlaid across the bars" title="Bar Chart with Average Line" src="https://cdn.holistics.io/docs/custom-chart/library/combo-bar-avg-line.png" width="1514" height="1098" />
 
 <div className="chart-definition-code chart-definition-code--with-footer">
 
@@ -14,14 +14,14 @@ CustomChartDef bar_chart_with_average_line {
   label: 'Bar Chart with Average Line'
   description: "A custom chart template that adds a horizontal average line to a bar chart, so viewers can instantly see how each value compares to the overall average."
   fields {
-    field x_axis {
+    field x {
       type: 'dimension'
     }
     field legend {
       type: 'dimension'
       data_type: 'string'
     }
-    field y_axis {
+    field y {
       type: 'measure'
     }
   }
@@ -86,14 +86,14 @@ CustomChartDef bar_chart_with_average_line {
 ```aml
 CustomChart {
   fields {
-    field x_axis {
+    field x {
       type: 'dimension'
     }
     field legend {
       type: 'dimension'
       data_type: 'string'
     }
-    field y_axis {
+    field y {
       type: 'measure'
     }
   }

@@ -4,7 +4,7 @@ description: "A chart template that overlays a running average line on a bar cha
 sidebar_custom_props:
   image: https://cdn.holistics.io/product/reporting-custom-chart/bar-chart-with-moving-average-20241031-354.png
 ---
-<img alt="reporting-custom-chart/bar-chart-with-moving-average" title="reporting-custom-chart/bar-chart-with-moving-average" src="https://cdn.holistics.io/product/reporting-custom-chart/bar-chart-with-moving-average-20241031-354.png" width="900" height="600" />
+<img alt="Bar chart with a running average line tracking the trend across bars" title="Bar Chart with Running Average Line" src="https://cdn.holistics.io/product/reporting-custom-chart/bar-chart-with-moving-average-20241031-354.png" width="900" height="600" />
 
 <div className="chart-definition-code chart-definition-code--with-footer">
 
