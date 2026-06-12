@@ -20,16 +20,16 @@ _Last Updated: 28 May 2026_
 **Definitions**
 
 <ol type="a">
-  <li>"California Personal Information" means Personal Data that is subject to the protection of the CCPA.</li>
-  <li>"CCPA" means California Civil Code Sec. 1798.100 et seq. (also known as the California Consumer Privacy Act of 2018).</li>
-  <li>"Consumer", "Business", "Sell" and "Service Provider" shall have the meanings given to them in the CCPA.</li>
-  <li>"Customer" refers to the Customer on a paid subscription plan with Holistics as described in the Terms, and all of its Affiliates.</li>
-  <li>"Customer Data" or "Customer Database" refers to all data residing in the Customer's database(s) and data source(s) connected to Holistics by Customer.</li>
-  <li>Customer End Users means the employees of the Customer who have been invited to access the Holistics Subscription Service in their customer account, or are in contact with Holistics.</li>
-  <li>"Data Protection Laws" means all applicable worldwide legislation relating to data protection and privacy which applies to the respective party in the role of Processing Personal Data in question under the Agreement, including without limitation European Data Protection Laws (EU and UK GDPR), the US CCPA, the Swiss FDPA, the Singapore PDPA, and the data protection and privacy laws of Australia; in each case as amended, repealed, consolidated or replaced from time to time.</li>
-  <li>"Data Subject" means the individual to whom "Personal Data" relates.</li>
+  <li><strong>"California Personal Information"</strong> means Personal Data that is subject to the protection of the CCPA.</li>
+  <li><strong>"CCPA"</strong> means California Civil Code Sec. 1798.100 et seq. (also known as the California Consumer Privacy Act of 2018).</li>
+  <li><strong>"Consumer", "Business", "Sell" and "Service Provider"</strong> shall have the meanings given to them in the CCPA.</li>
+  <li><strong>"Customer"</strong> refers to the Customer on a paid subscription plan with Holistics as described in the Terms, and all of its Affiliates.</li>
+  <li><strong>"Customer Data" or "Customer Database"</strong> refers to all data residing in the Customer's database(s) and data source(s) connected to Holistics by Customer.</li>
+  <li><strong>Customer End Users</strong> means the employees of the Customer who have been invited to access the Holistics Subscription Service in their customer account, or are in contact with Holistics.</li>
+  <li><strong>"Data Protection Laws"</strong> means all applicable worldwide legislation relating to data protection and privacy which applies to the respective party in the role of Processing Personal Data in question under the Agreement, including without limitation European Data Protection Laws (EU and UK GDPR), the US CCPA, the Swiss FDPA, the Singapore PDPA, and the data protection and privacy laws of Australia; in each case as amended, repealed, consolidated or replaced from time to time.</li>
+  <li><strong>"Data Subject"</strong> means the individual to whom "Personal Data" relates.</li>
   <li>
-    "Database Metadata" refers to the following categories of metadata from the customers' database which includes broadly (but not limited to):
+    <strong>"Database Metadata"</strong> refers to the following categories of metadata from the customers' database which includes broadly (but not limited to):
     <ol type="a">
       <li>User credentials of data source(s), applied with the necessary security encryption before storing in Holistics database.</li>
       <li>The metadata (e.g. names of schemas, tables, fields, model relationships descriptions) of the database tables, excluding physical data record entries.</li>
@@ -37,10 +37,10 @@ _Last Updated: 28 May 2026_
     </ol>
   </li>
   <li>Any other metadata that may be added from time to time.</li>
-  <li>"Europe" means the European Union, the European Economic Area and/or their member states, Switzerland, and the United Kingdom.</li>
-  <li>"European Data" means Personal Data that is subject to the protection of European Data Protection Laws.</li>
+  <li><strong>"Europe"</strong> means the European Union, the European Economic Area and/or their member states, Switzerland, and the United Kingdom.</li>
+  <li><strong>"European Data"</strong> means Personal Data that is subject to the protection of European Data Protection Laws.</li>
   <li>
-    "European Data Protection Laws" means data protection laws applicable in Europe, including:
+    <strong>"European Data Protection Laws"</strong> means data protection laws applicable in Europe, including:
     <ol type="a">
       <li>Regulation 2016/679 of the European Parliament and of the Council (General Data Protection Regulation, "GDPR");</li>
       <li>Directive 2002/58/EC concerning the processing of personal data and the protection of privacy in the electronic communications sector;</li>
@@ -49,22 +49,22 @@ _Last Updated: 28 May 2026_
       <li>Swiss Federal Data Protection Act of 19 June 1992 and its Ordinance (“Swiss DPA”), as may be amended, superseded, or replaced.</li>
     </ol>
   </li>
-  <li>"Instruction" means the written instruction, issued by Customer to Holistics, and directing the same to perform a specific action with regard to the Customer Database (including, but not limited to, depersonalising, blocking, deletion, making available). Instructions shall initially be specified in the Terms and may, from time to time thereafter, be amended, amplified or replaced by Customer in separate written instructions (individual instructions).</li>
-  <li>"PDPA" refers to the Personal Data Protection Act 2012 legislated in Singapore.</li>
-  <li>"Personal Data" means the personal data contained within the Customer Database, including any special categories of personal data defined under the Data Protection Laws of each jurisdiction, in each case processed by Holistics under the Terms.</li>
-  <li>"Personal Data Breach" means a breach of security leading to the accidental or unlawful destruction, loss, alteration, unauthorized disclosure of, or access to, Personal Data transmitted, stored or otherwise Processed by Holistics and/or its Sub-Processors in connection with the provision of the Subscription Services. "Personal Data Breach" shall not include unsuccessful attempts or activities that do not compromise the security of Personal Data, including unsuccessful log-in attempts, pings, port scans, denial of service attacks, and other network attacks on firewalls or networked systems.</li>
-  <li>"Process" or "Processing" means any operation or set of operations which is performed on Personal Data, encompassing the collection, recording, organization, structuring, storage, adaptation or alteration, retrieval, consultation, use, disclosure by transmission, dissemination or otherwise making available, alignment or combination, restriction or erasure of Personal Data.</li>
+  <li><strong>"Instruction"</strong> means the written instruction, issued by Customer to Holistics, and directing the same to perform a specific action with regard to the Customer Database (including, but not limited to, depersonalising, blocking, deletion, making available). Instructions shall initially be specified in the Terms and may, from time to time thereafter, be amended, amplified or replaced by Customer in separate written instructions (individual instructions).</li>
+  <li><strong>"PDPA"</strong> refers to the Personal Data Protection Act 2012 legislated in Singapore.</li>
+  <li><strong>"Personal Data"</strong> means the personal data contained within the Customer Database, including any special categories of personal data defined under the Data Protection Laws of each jurisdiction, in each case processed by Holistics under the Terms.</li>
+  <li><strong>"Personal Data Breach"</strong> means a breach of security leading to the accidental or unlawful destruction, loss, alteration, unauthorized disclosure of, or access to, Personal Data transmitted, stored or otherwise Processed by Holistics and/or its Sub-Processors in connection with the provision of the Subscription Services. "Personal Data Breach" shall not include unsuccessful attempts or activities that do not compromise the security of Personal Data, including unsuccessful log-in attempts, pings, port scans, denial of service attacks, and other network attacks on firewalls or networked systems.</li>
+  <li><strong>"Process" or "Processing"</strong> means any operation or set of operations which is performed on Personal Data, encompassing the collection, recording, organization, structuring, storage, adaptation or alteration, retrieval, consultation, use, disclosure by transmission, dissemination or otherwise making available, alignment or combination, restriction or erasure of Personal Data.</li>
   <li>
-    "SCCs" means the Customer SCCs and/or SCCs as applicable, including:
+    <strong>"SCCs"</strong> means the Customer SCCs and/or SCCs as applicable, including:
     <ol type="a">
       <li>Module 2: From a controller based in Europe to a processor (C2P)</li>
       <li>Module 3: From a processor based in Europe to a processor (P2P)</li>
       <li>UK SCC: From a controller based in UK to a Processor</li>
     </ol>
   </li>
-  <li>"Sub-Processor" means any Processor engaged by Holistics or its Affiliates to assist in fulfilling the obligations with respect to the provision of the Subscription Services under the Agreement. Sub-Processors may include third parties or Affiliates but will exclude any Holistics employee or consultant.</li>
-  <li>"Temporary Cached Query Results" refer to all results provided to Customer, Customer End Users, or for System Consumption (APIs) for queries executed against Customer Database via Holistics for technical and performance reasons. These results are cached temporarily and will automatically expire after a specific time (minimum 10 minutes) after a unique SQL query is executed from the Customer Database.</li>
-  <li>"Terms" refers to the Terms of Service at <a href="https://www.holistics.io/terms">https://www.holistics.io/terms</a>.</li>
+  <li><strong>"Sub-Processor"</strong> means any Processor engaged by Holistics or its Affiliates to assist in fulfilling the obligations with respect to the provision of the Subscription Services under the Agreement. Sub-Processors may include third parties or Affiliates but will exclude any Holistics employee or consultant.</li>
+  <li><strong>"Temporary Cached Query Results"</strong> refer to all results provided to Customer, Customer End Users, or for System Consumption (APIs) for queries executed against Customer Database via Holistics for technical and performance reasons. These results are cached temporarily and will automatically expire after a specific time (minimum 10 minutes) after a unique SQL query is executed from the Customer Database.</li>
+  <li><strong>"Terms"</strong> refers to the Terms of Service at <a href="https://www.holistics.io/terms">https://www.holistics.io/terms</a>.</li>
 </ol>
 
 
@@ -213,7 +213,7 @@ _Last Updated: 28 May 2026_
   </li>
 
   <li>
-    Relationship between Customer and Holistics:
+    <strong>Relationship between Customer and Holistics:</strong>
     <ol type="a">
       <li>Holistics is the Processor of the Customer Database for the purposes described in the Terms.</li>
       <li>
@@ -228,7 +228,7 @@ _Last Updated: 28 May 2026_
   </li>
 
   <li>
-    Legacy MCCs: The SCCs will, as of the Transition Date, supersede and terminate any Model Contract Clauses approved under Directive 95/46/EC and previously entered into by Customer and Holistics. 
+    <strong>Legacy MCCs:</strong> The SCCs will, as of the Transition Date, supersede and terminate any Model Contract Clauses approved under Directive 95/46/EC and previously entered into by Customer and Holistics. 
     <br />
     The Transition Date means:
     <ul>
@@ -238,7 +238,7 @@ _Last Updated: 28 May 2026_
   </li>
 
   <li>
-    Data Protection Impact Assessments and Consultation with Supervisory Authorities: Holistics will (taking into account the nature of the processing and the information available to Holistics) assist Customer in ensuring compliance with its (or, where Customer is a processor, the relevant controller's) obligations under Articles 35 and 36 of the GDPR, by:
+    <strong>Data Protection Impact Assessments and Consultation with Supervisory Authorities:</strong> Holistics will (taking into account the nature of the processing and the information available to Holistics) assist Customer in ensuring compliance with its (or, where Customer is a processor, the relevant controller's) obligations under Articles 35 and 36 of the GDPR, by:
     <ol type="a">
       <li>Providing and updating our public documentation on technical security measures (see: /docs/security-compliance/data-security);</li>
       <li>Providing public documentation on how Holistics caching and job queuing mechanism work (see: /docs/performance/data-caching);</li>
@@ -248,13 +248,13 @@ _Last Updated: 28 May 2026_
   </li>
 
   <li>
-    Transfer Mechanism for Data Transfers:
+    <strong>Transfer Mechanism for Data Transfers:</strong>
     <ol type="a">
       <li>
-        Permitted Transfers: The parties acknowledge that European Data Protection Law does not require SCCs or an Alternative Transfer Solution in order for Customer Personal Data to be processed in or transferred to an Adequate Country ("Permitted Transfers").
+        <strong>Permitted Transfers:</strong> The parties acknowledge that European Data Protection Law does not require SCCs or an Alternative Transfer Solution in order for Customer Personal Data to be processed in or transferred to an Adequate Country ("Permitted Transfers").
       </li>
       <li>
-        Restricted Transfers: If the processing of Customer Personal Data is not processed in an Adequate Country, and European Data Protection Law applies to those transfers, then
+        <strong>Restricted Transfers:</strong> If the processing of Customer Personal Data is not processed in an Adequate Country, and European Data Protection Law applies to those transfers, then
         <ol type="a">
           <li>The EU SCCs (EU Controller-to-Processor) will apply with respect to Restricted Transfers between Customer and Holistics that are subject to the EU GDPR and/or the Swiss FDPA; and</li>
           <li>the UK SCCs (UK Controller-to-Processor) will apply (regardless of whether Customer is a controller and/or processor) with respect to Restricted Transfers between Customer and Holistics that are subject to the UK GDPR.</li>
@@ -277,7 +277,7 @@ _Last Updated: 28 May 2026_
   </li>
 
   <li>
-    Demonstration of Compliance:
+    <strong>Demonstration of Compliance:</strong>
     <ol type="a">
       <li>Holistics will make all information reasonably necessary to demonstrate compliance with this DPA available to Customer and allow for and contribute to audits, including inspections conducted by or an auditor appointed by Customer in order to assess compliance with this DPA.</li>
       <li>Customer acknowledges and agrees to exercise audit rights under this DPA and Clause 8 of the Standard Contractual Clauses by instructing Holistics to comply with the audit measures described in this 'Demonstration of Compliance' section.</li>
@@ -288,11 +288,11 @@ _Last Updated: 28 May 2026_
   </li>
 
   <li>
-    Processing Records: Holistics will keep appropriate documentation of its processing activities. To the extent the GDPR requires Holistics to collect and maintain records of certain information relating to Customer, Customer will, where requested, supply such information to Holistics and keep it accurate and up-to-date. Holistics may make any such information available to the Supervisory Authorities if required by the GDPR.
+    <strong>Processing Records:</strong> Holistics will keep appropriate documentation of its processing activities. To the extent the GDPR requires Holistics to collect and maintain records of certain information relating to Customer, Customer will, where requested, supply such information to Holistics and keep it accurate and up-to-date. Holistics may make any such information available to the Supervisory Authorities if required by the GDPR.
   </li>
 
   <li>
-    No Modification of SCCs: Nothing in the Agreement (including these Terms) is intended to modify or contradict any SCCs or prejudice the fundamental rights or freedoms of data subjects under European Data Protection Law.
+    <strong>No Modification of SCCs:</strong> Nothing in the Agreement (including these Terms) is intended to modify or contradict any SCCs or prejudice the fundamental rights or freedoms of data subjects under European Data Protection Law.
   </li>
 </ol>
 

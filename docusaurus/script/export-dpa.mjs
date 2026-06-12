@@ -11,6 +11,14 @@
  *   node script/export-dpa.mjs                 # -> dpa-export/Holistics-DPA.docx
  *   node script/export-dpa.mjs --profile web   # redacted version (rarely needed)
  *   node script/export-dpa.mjs --out /tmp/x.docx
+ *   node script/export-dpa.mjs --columns 2     # two newspaper columns (default is 1)
+ *
+ * The output is a single-column document styled (fonts, headings) from the
+ * signed Google Doc (https://go.holistics.io/dpa) via --reference-doc. Pass
+ * --columns 2 for a two-column layout; Pandoc's markdown->docx writer has no
+ * column knob, so we post-process the .docx (it is a zip) to set the column
+ * count + tighter margins on the document's section properties directly. Note
+ * that wide tables (e.g. the sub-processor lists) get cramped in two columns.
  *
  * Requires Pandoc on PATH (https://pandoc.org). Most people should NOT run this
  * by hand — use the "Export DPA" GitHub Action (.github/workflows/export-dpa.yml),
@@ -18,6 +26,7 @@
  */
 
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import {fileURLToPath} from 'url';
 import {execFileSync} from 'child_process';
@@ -34,9 +43,17 @@ const getArg = (name, def) => {
   return i !== -1 && args[i + 1] ? args[i + 1] : def;
 };
 const profile = getArg('profile', 'legal'); // 'legal' | 'web'
+const columns = Math.max(1, parseInt(getArg('columns', '1'), 10) || 1);
 const outPath = path.resolve(
   getArg('out', path.join(DOCS_ROOT, 'dpa-export', 'Holistics-DPA.docx')),
 );
+
+// Style template exported from the signed Google Doc (https://go.holistics.io/dpa).
+// Pandoc reads fonts (Arial) and heading styles from this so the output matches
+// the real document. Override with --reference-doc; pass "none" to skip it.
+const refArg = getArg('reference-doc', path.join(__dirname, 'dpa-reference.docx'));
+const referenceDoc =
+  refArg !== 'none' && fs.existsSync(refArg) ? path.resolve(refArg) : null;
 
 // ---- load token values --------------------------------------------------
 const vars = yaml.load(fs.readFileSync(path.join(SEC, '_dpa.vars.yml'), 'utf8'));
@@ -59,17 +76,118 @@ function clean(md) {
     .replace(/<!--[\s\S]*?-->/g, '')
     // drop MDX expression comments {/* ... */}
     .replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
-    // admonition fences (:::tip Title ... :::) -> keep inner text only
-    .replace(/^:::[a-z]+(?:\s+.*)?$/gim, '')
-    .replace(/^:::$/gim, '')
+    // drop admonition blocks entirely, content included. Removes the top
+    // ":::tip Where to sign this document" callout and each annex's redundant
+    // ":::info Notes" ("this is part of the DPA") block, so the export starts at
+    // the document's own heading.
+    .replace(/^:::[a-z]+\b.*\n[\s\S]*?^:::[ \t]*$/gim, '')
     // strip JSX-style <div style={{...}}> wrappers, keep inner content
     .replace(/<div[^>]*>/gi, '')
     .replace(/<\/div>/gi, '')
+    // Pandoc keeps the TEXT inside inline <strong>/<b> within HTML-block lists
+    // but drops the bold styling, so convert them to markdown emphasis (which it
+    // does honor). The source keeps <strong> because the website renders it
+    // reliably; here we translate for the .docx writer.
+    .replace(/<\/?(?:strong|b)>/gi, '**')
     // decode the HTML entities used in the source
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'")
     .replace(/&amp;/g, '&')
     .replace(/&#10;/g, '\n');
+}
+
+// ---- docx post-processing (bullets + columns + margins) -----------------
+// A .docx is a zip, so we unzip, rewrite a couple of XML parts, and re-zip.
+// Uses the `unzip`/`zip` CLIs (present on macOS and CI).
+//
+//  - numbering.xml: Pandoc renders bullet lists with the char U+F0B7 in the
+//    "Symbol" font (and Wingdings for sub-levels). Many viewers lack those
+//    fonts and show a box / "X" instead of a bullet, so we swap them for plain
+//    Unicode bullets in Arial (matching the Google Doc's solid "●").
+//  - document.xml: the page layout (column count, margins) lives in the
+//    body-level <w:sectPr>; we set the requested column count and tighten
+//    margins so two columns have room to breathe.
+function postProcessDocx(docxPath, numColumns) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'dpa-docx-'));
+  try {
+    execFileSync('unzip', ['-qq', '-o', docxPath, '-d', tmp]);
+
+    // --- bullets: kill the Symbol/Wingdings glyphs that render as "X" -----
+    const numXml = path.join(tmp, 'word', 'numbering.xml');
+    if (fs.existsSync(numXml)) {
+      let n = fs.readFileSync(numXml, 'utf8');
+      n = n
+        .replace(//g, '●') // Symbol bullet  -> ● (solid circle)
+        .replace(//g, '▪') // Wingdings sq.  -> ▪ (small square)
+        .replace(
+          /w:(ascii|hAnsi|cs)="(?:Symbol|Wingdings)"/g,
+          'w:$1="Arial"',
+        );
+      fs.writeFileSync(numXml, n, 'utf8');
+    }
+
+    const docXml = path.join(tmp, 'word', 'document.xml');
+    let xml = fs.readFileSync(docXml, 'utf8');
+
+    // --- tables: give them full width + visible borders -------------------
+    // Pandoc tags every table with <w:tblStyle w:val="Table"/>, but that style
+    // doesn't exist in the Google Doc we use as the reference, so tables render
+    // borderless. Their widths are also inconsistent ("auto" shrinks the
+    // signatory box and some sub-processor tables to a stub). Normalise each
+    // table to 100% page width with single-line borders so they read as proper
+    // boxes. <w:tblW> only ever appears in a table's <w:tblPr>, so appending the
+    // borders right after it lands them in the right place.
+    const tblBorder = (e) =>
+      `<w:${e} w:val="single" w:sz="4" w:space="0" w:color="auto"/>`;
+    const tblBorders =
+      '<w:tblBorders>' +
+      ['top', 'left', 'bottom', 'right', 'insideH', 'insideV']
+        .map(tblBorder)
+        .join('') +
+      '</w:tblBorders>';
+    xml = xml
+      // Drop fixed layout so columns autofit to the full width we set below.
+      .replace(/<w:tblLayout w:type="fixed"\s*\/>/g, '')
+      .replace(
+        /<w:tblW\b[^>]*\/>/g,
+        `<w:tblW w:type="pct" w:w="5000"/>${tblBorders}`,
+      );
+
+    // --- page layout: columns + margins -----------------------------------
+    if (numColumns > 1) {
+      // Newspaper-style columns with a ~0.3in gutter between them.
+      const cols = `<w:cols w:num="${numColumns}" w:space="425" w:equalWidth="1"/>`;
+      // Tighter margins (~0.75in). Twips: 1in = 1440.
+      const pgMar =
+        '<w:pgMar w:top="1080" w:right="1080" w:bottom="1080" w:left="1080" ' +
+        'w:header="720" w:footer="720" w:gutter="0"/>';
+
+      const beforeCols = xml;
+      xml = xml
+        .replace(/<w:cols\b[^>]*\/>/g, cols)
+        .replace(/<w:cols\b[^>]*>[\s\S]*?<\/w:cols>/g, cols);
+      if (xml === beforeCols) {
+        // No <w:cols> found (unexpected) — inject one into each body sectPr.
+        xml = xml.replace(/<\/w:sectPr>/g, `${cols}</w:sectPr>`);
+      }
+      if (/<w:pgMar\b[^>]*\/>/.test(xml)) {
+        xml = xml.replace(/<w:pgMar\b[^>]*\/>/g, pgMar);
+      } else {
+        // Bare Pandoc output (no reference doc) omits page size/margins.
+        const pgSz = '<w:pgSz w:w="12240" w:h="15840"/>'; // US Letter
+        xml = xml.replace(/<w:sectPr>/g, `<w:sectPr>${pgSz}${pgMar}`);
+      }
+    }
+
+    fs.writeFileSync(docXml, xml, 'utf8');
+
+    // Re-zip from inside the extracted dir so paths stay relative. Rebuild
+    // fresh to avoid stale entries.
+    fs.rmSync(docxPath, {force: true});
+    execFileSync('zip', ['-qq', '-X', '-r', docxPath, '.'], {cwd: tmp});
+  } finally {
+    fs.rmSync(tmp, {recursive: true, force: true});
+  }
 }
 
 // Pull the body of an annex file: drop frontmatter + the ":::info Notes" block,
@@ -106,7 +224,14 @@ const full = [
 // ---- inject token values for the chosen profile -------------------------
 const resolved = full
   .replace(/%%CONTACT%%/g, pick('contact'))
-  .replace(/%%SIGNATORY%%/g, pick('signatory'));
+  .replace(/%%SIGNATORY%%/g, pick('signatory'))
+  // Add a blank paragraph after each "Last Updated" line so it isn't crammed
+  // against the next section, matching the Google Doc. Pandoc collapses plain
+  // blank lines, so we drop in an explicit empty (&nbsp;) paragraph.
+  .replace(
+    /^(_Last Updated:[^\n]*_|\*\*Last updated\*\*:[^\n]*)$/gim,
+    '$1\n\n&nbsp;',
+  );
 
 // ---- write intermediate markdown + run pandoc ---------------------------
 fs.mkdirSync(path.dirname(outPath), {recursive: true});
@@ -115,13 +240,17 @@ fs.writeFileSync(mdPath, resolved, 'utf8');
 console.log(`Wrote intermediate markdown: ${mdPath}`);
 
 try {
-  execFileSync('pandoc', [mdPath, '--from=markdown', '-o', outPath], {
-    stdio: 'inherit',
-  });
-  console.log(`\n✅ Exported ${profile} DPA -> ${outPath}`);
+  const pandocArgs = [mdPath, '--from=markdown', '-o', outPath];
+  if (referenceDoc) pandocArgs.push(`--reference-doc=${referenceDoc}`);
+  execFileSync('pandoc', pandocArgs, {stdio: 'inherit'});
+  postProcessDocx(outPath, columns);
+  console.log(
+    `\n✅ Exported ${profile} DPA (${columns}-column${referenceDoc ? ', styled from dpa-reference.docx' : ''}) -> ${outPath}`,
+  );
 } catch (err) {
   console.error(
-    '\n❌ Pandoc failed or is not installed. Install from https://pandoc.org\n' +
+    '\n❌ Export failed (Pandoc missing, or post-processing error).\n' +
+      `   ${err?.message ?? err}\n` +
       `   The assembled markdown is still available at: ${mdPath}`,
   );
   process.exit(1);
