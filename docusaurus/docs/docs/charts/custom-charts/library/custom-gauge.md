@@ -1,5 +1,5 @@
 ---
-title: Custom Gauge Charts
+title: Gauge Chart
 description: "Gauge charts are effective in visualizing metrics in comparison to a threshold to monitor progress or benchmark against a target."
 sidebar_position: 2
 sidebar_custom_props:
