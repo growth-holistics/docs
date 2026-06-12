@@ -2,10 +2,11 @@
 title: 'Annex 2: Security measures'
 sidebar_label: "Annex 2: Security Measures"
 description: "Learn more about Data Processing Agreement - Security Measures in Holistics here"
+slug: /legal/annex-security-measures
 ---
 
 :::info Notes
-This is a part of our [Data Processing Agreement (DPA)](/docs/security-compliance/dpa).
+This is a part of our [Data Processing Agreement (DPA)](/legal/dpa).
 :::
 
 **Technical and organisational measures to ensure the security of the data**

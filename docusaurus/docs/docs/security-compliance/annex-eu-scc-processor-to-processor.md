@@ -2,10 +2,11 @@
 title: 'Annex 4B: EU SCC Module 3 (Processor to Processor)'
 sidebar_label: "Annex 4B: EU SCC (P2P)"
 description: "EU Standard Contractual Clauses (Module 3: Processor to Processor) for the Holistics DPA."
+slug: /legal/annex-eu-scc-processor-to-processor
 ---
 
 :::info Notes
-This is a part of our [Data Processing Agreement (DPA)](/docs/security-compliance/dpa).
+This is a part of our [Data Processing Agreement (DPA)](/legal/dpa).
 :::
 
 

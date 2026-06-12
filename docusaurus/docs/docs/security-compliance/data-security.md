@@ -5,7 +5,7 @@ description: "Information about Holistics' security: data centers; data storage 
 ---
 
 ## Is Holistics GDPR-compliant?
-Yes we are. Please see our [GDPR page](/docs/security-compliance/gdpr) for more information.
+Yes we are. Please see our [GDPR page](/legal/gdpr) for more information.
 
 ## Is Holistics SOC2-compliant?
 Yes we are. Please see our [SOC2 Compliance page](/docs/security-compliance/soc2) for more information.

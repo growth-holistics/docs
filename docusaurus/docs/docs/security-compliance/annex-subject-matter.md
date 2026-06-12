@@ -2,10 +2,11 @@
 title: 'Annex 1: Subject matter and details of data processing'
 sidebar_label: "Annex 1: Subject Matter"
 description: "Learn more about subject matter and data processing here."
+slug: /legal/annex-subject-matter
 ---
 
 :::info Notes
-This is a part of our [Data Processing Agreement (DPA)](/docs/security-compliance/dpa).
+This is a part of our [Data Processing Agreement (DPA)](/legal/dpa).
 :::
 
 **A. LIST OF PARTIES**

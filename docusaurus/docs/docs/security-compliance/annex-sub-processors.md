@@ -2,15 +2,16 @@
 title: 'Annex 3: List of Holistics sub-processors'
 sidebar_label: "Annex 3: Sub-processors"
 description: "Learn more about Holistics Sub-Processors here"
+slug: /legal/annex-sub-processors
 ---
 
 :::info Notes
-This is a part of our [Data Processing Agreement (DPA)](/docs/security-compliance/dpa).
+This is a part of our [Data Processing Agreement (DPA)](/legal/dpa).
 :::
 
 **Last updated**: 12 June 2026
 
-&quot;Sub-Processors for Customer Database&quot; refers to the service providers that are used by Holistics as described in the DPA ([https://go.holistics.io/dpa](https://go.holistics.io/dpa)).
+&quot;Sub-Processors for Customer Database&quot; refers to the service providers that are used by Holistics as described in the DPA ([https://docs.holistics.io/legal/dpa](https://docs.holistics.io/legal/dpa)).
 
 ### Infrastructure and Hosting Sub-processors
 

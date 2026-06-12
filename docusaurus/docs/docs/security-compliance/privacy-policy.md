@@ -2,6 +2,7 @@
 title: Privacy policy
 sidebar_label: "Privacy Policy"
 description: "At Holistics, we take your privacy seriously. Read our Privacy Policy to learn about our commitment to safeguarding your information"
+slug: /legal/privacy-policy
 ---
 
 :::info Shareable link
