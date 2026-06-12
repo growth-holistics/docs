@@ -1749,3 +1749,10 @@ body.modal-embed .container {
   max-height: 480px;
   overflow: auto;
 }
+
+/* Wrap long lines so chart definitions only scroll vertically */
+.chart-definition-code .prism-code code,
+.chart-definition-code .prism-code .token-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
