@@ -1872,3 +1872,7 @@ redirects:
   # 2026-05-21: Slack Marketplace listing now points to /docs/integrations/slack hub page (see https://holistics.slack.com/archives/CCEE06NMQ/p1779323808924259)
   - src: /slack-integrations
     dst: /docs/integrations/slack
+
+  # 2026-06-12: library overview page renamed from intro to index so the category itself links to the gallery (no separate Overview nav item)
+  - src: /docs/charts/custom-charts/library/intro
+    dst: /docs/charts/custom-charts/library/

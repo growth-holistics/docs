@@ -50,7 +50,7 @@ Visualization is the representation of your raw data in graphical form. Please v
   - [Candlestick Chart](/docs/charts/custom-charts/library/candlestick-chart)
   - [Histogram](/docs/charts/custom-charts/library/histogram)
   - [Waterfall Chart](/docs/charts/custom-charts/library/waterfall-chart)
-  - [See more...](/docs/charts/custom-charts/library/intro)
+  - [See more...](/docs/charts/custom-charts/library/)
 
 
 <!--

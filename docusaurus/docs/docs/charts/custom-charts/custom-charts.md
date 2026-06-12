@@ -46,7 +46,7 @@ For more details about how to create Custom Chart, please refer to the following
 - [Understand Custom Chart](understand-custom-chart)
 - [Custom Chart Properties](custom-chart-properties)
 - [Video Tutorial: Create a Custom Chart](/guides/create-custom-chart-video)
-- [Custom Chart Library](custom-charts/library/intro)
+- [Custom Chart Library](custom-charts/library/)
 
 ## Supported Holistics Features
 
