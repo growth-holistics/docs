@@ -4,8 +4,8 @@ description: "Holistics' terms of service for Holistics BI, dbdiagram, and dbdoc
 sidebar_label: "Terms of Service"
 ---
 
-:::tip Note
-To download our Terms of Service, visit:  https://go.holistics.io/terms. Click on **File >** <span style= {{ verticalAlign: "middle" }} class="material-icons">download </span> **Download As** then select your preferred format.  
+:::tip Shareable link and download
+This page is also available at the short, stable URL https://holistics.io/terms. To download a copy, visit https://go.holistics.io/terms, click **File >** <span style={{ verticalAlign: "middle" }} className="material-icons">download</span> **Download As**, then select your preferred format.
 :::
 
 _Last Updated: 14 May 2025 (from 24 December 2024)_
