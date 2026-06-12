@@ -63,6 +63,16 @@ const config: Config = {
           remarkPlugins: [remarkMath],
           rehypePlugins: [rehypeKatex],
           docItemComponent: "@theme/ApiItem",
+          sidebarItemsGenerator: async function (args) {
+            const items = await args.defaultSidebarItemsGenerator(args);
+            // The library category links to its index doc directly (like the
+            // Dynamic Content Blocks gallery); drop it from the item list so
+            // it doesn't also appear as a separate "Overview" entry.
+            return items.filter(
+              (item) =>
+                !(item.type === 'doc' && item.id === 'docs/charts/custom-charts/library/index'),
+            );
+          },
         },
 
         blog: false, // Disable blog plugin

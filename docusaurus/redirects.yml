@@ -529,7 +529,7 @@ redirects:
 
   # 2024-05-08
   - src: /docs/custom-chart-tips-and-tricks
-    dst: /docs/chats/custom-chart-tips-and-tricks
+    dst: /docs/charts/custom-chart-tips-and-tricks
 
   # 2024-05-08
   - src: /docs/data-sort
@@ -1912,3 +1912,7 @@ redirects:
     dst: /docs/security-compliance/soc2
   - src: /legal/data-security
     dst: /docs/security-compliance/data-security
+
+  # 2026-06-12: library overview page renamed from intro to index so the category itself links to the gallery (no separate Overview nav item)
+  - src: /docs/charts/custom-charts/library/intro
+    dst: /docs/charts/custom-charts/library/
