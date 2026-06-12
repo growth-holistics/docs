@@ -28,7 +28,7 @@ Holistics lets you define custom color palettes as code and apply them consisten
 
 ### Define a color palette
 
-<img alt="Defining a color palette in the palette AML file" src="https://media.holistics.io/f31c1252-color-palette.png" />
+<img alt="Defining a color palette in the palette AML file" title="Defining a color palette" src="https://media.holistics.io/f31c1252-color-palette.png" width="800" height="600" />
 
 To create a palette, go to **Development > Library > Palettes** and create a new `.palette.aml` file:
 
