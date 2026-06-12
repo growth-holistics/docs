@@ -9,83 +9,87 @@ slug: /legal/annex-subject-matter
 This is a part of our [Data Processing Agreement (DPA)](/legal/dpa).
 :::
 
-**A. LIST OF PARTIES**
+**Last updated**: 12 June 2026
 
-**Data Exporter**
+## A. List of parties
+
+### Data exporter
 
 The data exporter is the Customer, a non-Holistics entity, as defined in the Holistics Terms of Service (Terms) at [https://www.holistics.io/terms/](https://www.holistics.io/terms/).
 
-**Company Name** : \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+**Company Name**: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 
-**Company Address** :
-\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+**Company Address**: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 
-\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+**Contact Person Name**: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 
-**Contact Person Name** : \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+**Contact Person Position**: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 
-**Contact Person Position** : \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+**Contact Person Email**: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 
-**Contact Position Email** : \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+**Customer Role (check where it applies):**
 
-**Customer Role (Check where it applies):**
+☐ EU Controller, EU SCC Module 2 applies (Controller to Processor): [Annex 4A](/legal/annex-eu-scc-controller-to-processor)
 
-- EU Controller - EU SCC Module 2 Applies (Controller to Processor) - Annex 4A
-- EU Controller - EU SCC Module 2 Applies (Processor to Processor) - Annex 4B
-- UK Controller - UK SCC Applies (Processor to Processor) - Annex 5
+☐ EU Controller, EU SCC Module 2 applies (Processor to Processor): [Annex 4B](/legal/annex-eu-scc-processor-to-processor)
+
+☐ UK Controller, UK SCC applies (Processor to Processor): [Annex 5](/legal/annex-uk-scc)
 
 **Activities relevant to the data transferred under these Clauses:**
-Processing of Personal Data in connection with Customer&#39;s use of the Holistics Subscription Services under the Holistics Terms of Service (&quot;Terms&quot;)
 
-**Data importer**
+Processing of Personal Data in connection with Customer's use of the Holistics Subscription Services under the Holistics Terms of Service ("Terms").
 
-**Name** : Holistics Software Pte Ltd
-**Address** : 14 Robinson Road, Far East Finance Building, #08-01A, Singapore 048545
-**Role** : Processor
+### Data importer
 
-**Contact person&#39;s name, position and contact details** :
+**Name**: Holistics Software Pte Ltd
 
-Thanh Dinh Khac, Chief Engineer,
-Holistics Software Pte Ltd
-Email: %%CONTACT%%
+**Address**: 14 Robinson Road, Far East Finance Building, #08-01A, Singapore 048545
 
-**Activities relevant to the data transferred under these Clauses** : Processing of Personal Data in connection with Customer&#39;s use of the Holistics Subscription Services under the Holistics Terms of Service (&quot;Terms&quot;)
+**Role**: Processor
 
-**B. DESCRIPTION OF TRANSFER**
+**Contact person's name, position and contact details**:
 
-**Data subjects**
+Thanh Dinh Khac, Chief Engineer, Holistics Software Pte Ltd. Email: %%CONTACT%%
+
+**Activities relevant to the data transferred under these Clauses**: Processing of Personal Data in connection with Customer's use of the Holistics Subscription Services under the Holistics Terms of Service ("Terms").
+
+## B. Description of transfer
+
+### Data subjects
 
 The personal data transferred concern the following categories of data subjects in two main categories
 
-1. **Customer End Users of the Holistics Subscription Service** , mainly the employees of the Data Exporter, and other individuals who have been invited to access the Holistics Subscription Service in their customer account. This also includes users who have submitted their contact details through the Holistics website.
+1. **Customer End Users of the Holistics Subscription Service**, mainly the employees of the Data Exporter, and other individuals who have been invited to access the Holistics Subscription Service in their customer account. This also includes users who have submitted their contact details through the Holistics website.
 
-2. **Data subjects whose data is stored in the Exporter&#39;s database** connected to the Holistics application servers that may contain Personal Data.
+2. **Data subjects whose data is stored in the Exporter's database** connected to the Holistics application servers that may contain Personal Data.
 
-**Categories of data**
+### Categories of data
 
 1. **Holistics Metadata and Usage Data (From Customer End Users)**
 
-   The personal data transferred concern personal data, software license checks, audit trails, website usage information (URLs accessed, time of access, browser type), email data, metadata on reports and dashboards, data source schemas and other electronic data submitted, stored, sent, or received by users of the Subscription Service
+   The personal data transferred concern personal data, software license checks, audit trails, website usage information (URLs accessed, time of access, browser type, IP address), email data, metadata on reports and dashboards, data source schemas, encrypted data source connection credentials, and other electronic data submitted, stored, sent, or received by users of the Subscription Service.
 
-2. **Temporary Cached Query Results from the Customer (Exporter)&#39;s database**
+2. **Temporary Cached Query Results from the Customer (Exporter)'s database**
 
-   Once the Customer&#39;s database is connected to the Holistics server, the Holistics cache temporarily retains data from the database that is fetched in response to a user&#39;s report queries. The Exporter can reduce the amount of time that query results are held in cache (minimum of 10 minutes).
+   Once the Customer's database is connected to the Holistics server, the Holistics cache temporarily retains data from the database that is fetched in response to a user's report queries. The Exporter can reduce the amount of time that query results are held in cache (minimum of 10 minutes).
 
-   When a dashboard widget is exported into Excel/CSV file, the file will also be temporarily stored in Holistics&#39; file storage system
+   The categories of personal data within these results are determined and controlled solely by the Customer (the data exporter). Holistics does not control, and is not in a position to know, the specific categories of personal data the Customer queries through the Service. This data relates to the second category of data subjects described above (those whose data is stored in the Exporter's database), limited to the records returned by the Customer's queries.
 
-**Sensitive Data Transferred and Applied Restrictions or Safeguards**
+   When a dashboard widget is exported into Excel/CSV file, the file will also be temporarily stored in Holistics' file storage system.
 
-The parties do not anticipate the transfer of sensitive data. In the event sensitive data is stored in Customer&#39;s Database, Customer has the flexibility to restrict or isolate sensitive data from the database user credential account that is used to connect to Holistics Software.
+### Sensitive data transferred and applied restrictions or safeguards
 
-**Frequency of the transfer**
+The parties do not anticipate the transfer of sensitive data. In the event sensitive data is stored in Customer's Database, Customer has the flexibility to restrict or isolate sensitive data from the database user credential account that is used to connect to Holistics Software.
 
-Adhoc. when a dashboard loads either from user access or from a scheduled job configured by the customer.
+### Frequency of the transfer
 
-**Purpose of the transfer and further processing**
+On a continuous basis, each time a dashboard or query is loaded by a user or executed by a scheduled job configured by the Customer.
 
-Holistics will process data for the purposes of providing the Subscription Services to Customer in accordance with the Holistics Terms of Service (&quot;Terms&quot;).
+### Purpose of the transfer and further processing
 
-**Period for which Data will be retained**
+Holistics will process data for the purposes of providing the Subscription Services to Customer in accordance with the Holistics Terms of Service ("Terms").
+
+### Period for which data will be retained
 
 Temporary Cached Query Results will be stored for a minimum of 10 minutes (or higher) from the time the dashboard is first accessed.
 
@@ -93,12 +97,12 @@ Exported files (Excel/CSV downloads) are stored for up to 24 hours before they e
 
 Holistics Metadata and Usage Data (From Customer End Users) will be removed after 180 days after the Term expires, or earlier upon request by Customer.
 
-**Competent Supervisory Authority**
+### Competent supervisory authority
 
 For the purposes of the Standard Contractual Clauses, the supervisory authority that shall act as competent supervisory authority is either
 
-1. **Where Customer is established in an EU Member State** , the supervisory authority responsible for ensuring Customer&#39;s compliance with the GDPR;
-2. Where Customer is not established in an EU Member State but falls within the extra-territorial scope of the GDPR and has appointed a representative, the supervisory authority of the **EU Member State in which Customer&#39;s representative is established** ; or
+1. **Where Customer is established in an EU Member State**, the supervisory authority responsible for ensuring Customer's compliance with the GDPR;
+2. Where Customer is not established in an EU Member State but falls within the extra-territorial scope of the GDPR and has appointed a representative, the supervisory authority of the **EU Member State in which Customer's representative is established**; or
 3. Where Customer is not established in an EU Member State but falls within the extra-territorial scope of the GDPR without having to appoint a representative, the supervisory authority of the EU Member State in **which the Data Subjects are predominantly located** in relation to Data Processed that is subject to the UK GDPR or Swiss DPA, the competent supervisory authority is the UK Information Commissioner or the Swiss Federal Data Protection and Information Commissioner (as applicable).
 
 %%SIGNATORY%%
