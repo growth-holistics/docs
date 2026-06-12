@@ -5,12 +5,12 @@ description: "Learn more about Data Processing Agreement - Security Measures in 
 ---
 
 :::info Notes
-This is a part of our [Data Processing Agreement (DPA)](/docs/security-compliance/data-processing-agreement).
+This is a part of our [Data Processing Agreement (DPA)](/docs/security-compliance/dpa).
 :::
 
 TECHNICAL AND ORGANISATIONAL MEASURES TO ENSURE THE SECURITY OF THE DATA
 
-This Annex forms part of the DPA.Holistics currently observes the security practices described in this Annex 2.
+This Annex forms part of the DPA. Holistics currently observes the security practices described in this Annex 2.
 
 Notwithstanding any provision to the contrary otherwise agreed to by Customer, Holistics may modify or update these practices at its discretion provided that such modification and update does not result in a material degradation in the protection offered by these practices.
 
@@ -20,7 +20,7 @@ All capitalized terms not otherwise defined herein shall have the meanings as se
 
 i) Preventing Unauthorized Product Access
 
-**Outsourced processing** : Holistics hosts its Service with Digital Ocean, a data center provider based in Germany, United States, and Singapore. Additionally, Holistics maintains contractual relationships with vendors in order to provide the Service. Holistics relies on contractual agreements, privacy policies, and vendor compliance programs in order to assure the protection of data processed or stored by these vendors.
+**Outsourced processing** : Holistics hosts its Service with Digital Ocean, a data center provider based in Germany, the United States, and Singapore. Additionally, Holistics maintains contractual relationships with vendors in order to provide the Service. Holistics relies on contractual agreements, privacy policies, and vendor compliance programs in order to assure the protection of data processed or stored by these vendors.
 
 **Physical and environmental security** : Our servers for the Subscription Service are hosted with Digital Ocean and Amazon Web Services. Our data centres are based in the United States, Germany, and Singapore.
 
@@ -115,9 +115,4 @@ Holistics has implemented tools to
 - Monitor Holistics Software servers and notify appropriate personnel of any events or incidents based on predetermined criteria. Incidents are escalated per policy.
 - Retain log entries **for at least 12 months**
 
-| Signature:                 | Signature:     |
-| -------------------------- | -------------- |
-| Name: [redacted]           | Customer Name: |
-| Designation: [redacted]    | Designation:   |
-| Holistics Software Pte Ltd | Company:       |
-| Date:                      | Date:          |
+%%SIGNATORY%%

@@ -8,7 +8,7 @@ In this section, you will find documents related to **Security** and **Legal Com
 - [Data Security](/docs/security-compliance/data-security)
 - [GDPR Statement](/docs/security-compliance/gdpr)
 - [SOC2 Compliance](/docs/security-compliance/soc2)
-- [Data Processing Agreement](/docs/security-compliance/data-processing-agreement)
+- [Data Processing Agreement](/docs/security-compliance/dpa)
 - [Privacy Policy](/docs/security-compliance/privacy-policy)
 - [Terms of Service](/docs/security-compliance/terms-of-service)
 - [Responsible Disclosure Policy](/docs/security-compliance/responsible-disclosure)

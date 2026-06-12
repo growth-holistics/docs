@@ -2,6 +2,7 @@
 title: 'Data processing agreement (DPA)'
 sidebar_label: "Data Processing Agreement (DPA)"
 description: "Learn more about Data Processing Agreement in Holistics here"
+slug: /docs/security-compliance/dpa
 ---
 
 <head>
@@ -14,7 +15,7 @@ Sign the Holistics Data Processing Agreement at: https://go.holistics.io/signdpa
 
 ## Holistics Data Processing Agreement (DPA)
 
-_Last Updated: 24 August 2022_
+_Last Updated: 28 May 2026_
 
 **Definitions**
 
@@ -48,21 +49,21 @@ _Last Updated: 24 August 2022_
       <li>Swiss Federal Data Protection Act of 19 June 1992 and its Ordinance (“Swiss DPA”), as may be amended, superseded, or replaced.</li>
     </ol>
   </li>
-  <li>"Instruction" means the written instruction issued by Customer to Holistics directing it to perform a specific action regarding the Customer Database (e.g., depersonalising, blocking, deletion, making available). Instructions shall initially be specified in the Terms and may be amended or replaced by Customer in separate written instructions.</li>
+  <li>"Instruction" means the written instruction, issued by Customer to Holistics, and directing the same to perform a specific action with regard to the Customer Database (including, but not limited to, depersonalising, blocking, deletion, making available). Instructions shall initially be specified in the Terms and may, from time to time thereafter, be amended, amplified or replaced by Customer in separate written instructions (individual instructions).</li>
   <li>"PDPA" refers to the Personal Data Protection Act 2012 legislated in Singapore.</li>
   <li>"Personal Data" means the personal data contained within the Customer Database, including any special categories of personal data defined under the Data Protection Laws of each jurisdiction, in each case processed by Holistics under the Terms.</li>
-  <li>"Personal Data Breach" means a breach of security leading to accidental or unlawful destruction, loss, alteration, unauthorized disclosure of, or access to, Personal Data transmitted, stored or otherwise processed by Holistics and/or its Sub-Processors in connection with the provision of the Subscription Services. It shall not include unsuccessful attempts or activities that do not compromise the security of Personal Data, such as failed log-in attempts, pings, port scans, denial-of-service attacks, or other network attacks.</li>
-  <li>"Process" or "Processing" means any operation performed on Personal Data, including collection, recording, organization, structuring, storage, adaptation, retrieval, consultation, use, disclosure, dissemination, alignment, restriction, or erasure.</li>
+  <li>"Personal Data Breach" means a breach of security leading to the accidental or unlawful destruction, loss, alteration, unauthorized disclosure of, or access to, Personal Data transmitted, stored or otherwise Processed by Holistics and/or its Sub-Processors in connection with the provision of the Subscription Services. "Personal Data Breach" shall not include unsuccessful attempts or activities that do not compromise the security of Personal Data, including unsuccessful log-in attempts, pings, port scans, denial of service attacks, and other network attacks on firewalls or networked systems.</li>
+  <li>"Process" or "Processing" means any operation or set of operations which is performed on Personal Data, encompassing the collection, recording, organization, structuring, storage, adaptation or alteration, retrieval, consultation, use, disclosure by transmission, dissemination or otherwise making available, alignment or combination, restriction or erasure of Personal Data.</li>
   <li>
-    "SCCs" means the Customer SCCs and/or applicable SCCs, including:
+    "SCCs" means the Customer SCCs and/or SCCs as applicable, including:
     <ol type="a">
-      <li>Module 2: Controller in Europe to processor (C2P)</li>
-      <li>Module 3: Processor in Europe to another processor (P2P)</li>
-      <li>UK SCC: Controller in the UK to processor</li>
+      <li>Module 2: From a controller based in Europe to a processor (C2P)</li>
+      <li>Module 3: From a processor based in Europe to a processor (P2P)</li>
+      <li>UK SCC: From a controller based in UK to a Processor</li>
     </ol>
   </li>
-  <li>"Sub-Processor" means any Processor engaged by Holistics or its Affiliates to assist in fulfilling the obligations with respect to the Subscription Services under the Agreement. Sub-Processors may include third parties or Affiliates, excluding Holistics employees or consultants.</li>
-  <li>"Temporary Cached Query Results" refer to all results provided to Customer, End Users, or via APIs for queries executed against the Customer Database via Holistics. These are cached temporarily and expire automatically after a specific time (minimum 10 minutes) post-query execution.</li>
+  <li>"Sub-Processor" means any Processor engaged by Holistics or its Affiliates to assist in fulfilling the obligations with respect to the provision of the Subscription Services under the Agreement. Sub-Processors may include third parties or Affiliates but will exclude any Holistics employee or consultant.</li>
+  <li>"Temporary Cached Query Results" refer to all results provided to Customer, Customer End Users, or for System Consumption (APIs) for queries executed against Customer Database via Holistics for technical and performance reasons. These results are cached temporarily and will automatically expire after a specific time (minimum 10 minutes) after a unique SQL query is executed from the Customer Database.</li>
   <li>"Terms" refers to the Terms of Service at <a href="https://www.holistics.io/terms">https://www.holistics.io/terms</a>.</li>
 </ol>
 
@@ -114,7 +115,7 @@ _Last Updated: 24 August 2022_
          </ol>
    </li>
 
-   <li>Holistics Data Protection Team will provide prompt and reasonable assistance with any Customer queries related to processing of Customer Personal Data under the Agreement and can be contacted at [redacted].</li>
+   <li>Holistics Data Protection Team will provide prompt and reasonable assistance with any Customer queries related to processing of Customer Personal Data under the Agreement and can be contacted at %%CONTACT%%.</li>
 </ol>
 
 ### Customer Responsibilities
@@ -199,7 +200,7 @@ _Last Updated: 24 August 2022_
     The parties acknowledge and agree that European Data Protection Law will apply to the processing of Customer Data if:
     <ol type="a">
       <li>The processing is carried out in the context of the activities of an establishment of Customer in the territory of the EEA or the UK; and/or</li>
-      <li>Customer Personal Data relates to data subjects who are in the EEA or the UK, and the processing concerns offering them goods/services or monitoring their behavior in those regions.</li>
+      <li>Customer Personal Data is personal data relating to data subjects who are in the EEA or the UK and the processing relates to the offering to them of goods or services in the EEA or the UK, or the monitoring of their behavior in the EEA or the UK.</li>
     </ol>
   </li>
 
@@ -222,7 +223,7 @@ _Last Updated: 24 August 2022_
           <li>is the Processor of data stored in the Customer Database, then SCC Module 3 applies (Annex 4B - Processor to Processor).</li>
         </ol>
       </li>
-      <li>Holistics and the Customer are separately responsible for compliance with applicable data protection regulations.</li>
+      <li>Holistics and the Customer shall be separately responsible for conforming with such statutory data protection regulations as are applicable to them.</li>
     </ol>
   </li>
 
@@ -237,12 +238,12 @@ _Last Updated: 24 August 2022_
   </li>
 
   <li>
-    Data Protection Impact Assessments and Consultation with Supervisory Authorities:
+    Data Protection Impact Assessments and Consultation with Supervisory Authorities: Holistics will (taking into account the nature of the processing and the information available to Holistics) assist Customer in ensuring compliance with its (or, where Customer is a processor, the relevant controller's) obligations under Articles 35 and 36 of the GDPR, by:
     <ol type="a">
-      <li>Providing and updating public documentation on technical security measures (see: /docs/data-security);</li>
-      <li>Providing documentation on caching and job queuing mechanisms (see: /docs/performance/data-caching);</li>
-      <li>Providing the Security Measures (Annex 2) as part of the Agreement;</li>
-      <li>Upon request, offering additional reasonable cooperation where above measures are insufficient.</li>
+      <li>Providing and updating our public documentation on technical security measures (see: /docs/security-compliance/data-security);</li>
+      <li>Providing public documentation on how Holistics caching and job queuing mechanism work (see: /docs/performance/data-caching);</li>
+      <li>Providing the Security Measures (Annex 2) contained in the Agreement including these Terms; and</li>
+      <li>if the above subsections are insufficient for Customer (or the relevant controller) to comply with such obligations, upon Customer's request, providing Customer with additional reasonable cooperation and assistance.</li>
     </ol>
   </li>
 
@@ -250,27 +251,27 @@ _Last Updated: 24 August 2022_
     Transfer Mechanism for Data Transfers:
     <ol type="a">
       <li>
-        Permitted Transfers: No SCCs or alternative mechanisms required if processing is in or to an Adequate Country.
+        Permitted Transfers: The parties acknowledge that European Data Protection Law does not require SCCs or an Alternative Transfer Solution in order for Customer Personal Data to be processed in or transferred to an Adequate Country ("Permitted Transfers").
       </li>
       <li>
-        Restricted Transfers:
+        Restricted Transfers: If the processing of Customer Personal Data is not processed in an Adequate Country, and European Data Protection Law applies to those transfers, then
         <ol type="a">
-          <li>The EU SCCs apply to transfers subject to the EU GDPR and/or Swiss FDPA;</li>
-          <li>The UK SCCs apply to transfers subject to the UK GDPR;</li>
-          <li>Holistics agrees to process European Data in compliance with the SCCs;</li>
-          <li>Holistics will inform Customer of any conflict with the Singapore PDPA.</li>
+          <li>The EU SCCs (EU Controller-to-Processor) will apply with respect to Restricted Transfers between Customer and Holistics that are subject to the EU GDPR and/or the Swiss FDPA; and</li>
+          <li>the UK SCCs (UK Controller-to-Processor) will apply (regardless of whether Customer is a controller and/or processor) with respect to Restricted Transfers between Customer and Holistics that are subject to the UK GDPR.</li>
+          <li>Holistics agrees to abide by and process European Data in compliance with the Standard Contractual Clauses.</li>
+          <li>Although Holistics does not rely on the Singapore Personal Data Protection Act 2012 ("PDPA") as a legal basis for transfers of Personal Data, Holistics will inform Customer if it is unable to comply with this requirement if any conflicts arise.</li>
         </ol>
       </li>
       <li>
-        For purposes of SCCs:
+        The parties agree that for the purposes of the Standard Contractual Clauses:
         <ol type="a">
-          <li>Holistics = "data importer", Customer = "data exporter";</li>
-          <li>The Annexes will be populated as per Annex 1 and 2 of this DPA;</li>
-          <li>SCCs prevail in case of conflict with this DPA.</li>
+          <li>Holistics will be the "data importer" and Customer will be the "data exporter" (on behalf of itself and Permitted Affiliates);</li>
+          <li>the Annexes of the Standard Contractual Clauses shall be populated with the relevant information set out in Annex 1 and Annex 2 of this DPA;</li>
+          <li>if and to the extent the Standard Contractual Clauses conflict with any provision of this DPA, the Standard Contractual Clauses will prevail to the extent of such conflict.</li>
         </ol>
       </li>
       <li>
-        If SCCs are not legally valid under GDPR, fallback standard clauses under GDPR shall be incorporated by reference, and Annexes 1 and 2 used accordingly.
+        To the extent that and for so long as the Standard Contractual Clauses as implemented in accordance with this DPA cannot be relied on by the parties to lawfully transfer Personal Data in compliance with the GDPR, the applicable standard data protection clauses issued, adopted or permitted under the GDPR shall be incorporated by reference, and the annexes, appendices or tables of such clauses shall be deemed populated with the relevant information set out in Annex 1 and Annex 2 of this DPA.
       </li>
     </ol>
   </li>
@@ -278,20 +279,20 @@ _Last Updated: 24 August 2022_
   <li>
     Demonstration of Compliance:
     <ol type="a">
-      <li>Holistics will provide information and allow audits as required to demonstrate DPA compliance.</li>
-      <li>Customer agrees to audit via the process described in this section and Clause 8 of SCCs.</li>
-      <li>Customer acknowledges that the service is hosted by certified data center partners (see sub-processors list).</li>
-      <li>Holistics may charge a reasonable fee for audits, with cost details disclosed in advance.</li>
-      <li>Holistics may object to an auditor if not suitably qualified, independent, or is a competitor.</li>
+      <li>Holistics will make all information reasonably necessary to demonstrate compliance with this DPA available to Customer and allow for and contribute to audits, including inspections conducted by or an auditor appointed by Customer in order to assess compliance with this DPA.</li>
+      <li>Customer acknowledges and agrees to exercise audit rights under this DPA and Clause 8 of the Standard Contractual Clauses by instructing Holistics to comply with the audit measures described in this 'Demonstration of Compliance' section.</li>
+      <li>Customer acknowledges that the Subscription Service is hosted by our data center partners (listed in our sub-processors) who maintain independently validated security programs.</li>
+      <li>Holistics may charge a fee (based on Holistics' reasonable costs) for any audit under Demonstration of Compliance. Holistics will provide the Customer with further details of any applicable fee, and the basis of its calculation, in advance of any such audit. Customer will be responsible for any fees charged by any auditor appointed by Customer to execute any such audit.</li>
+      <li>Holistics may object in writing to an auditor appointed by Customer to conduct any audit under Demonstration of Compliance if the auditor is, in Holistics' reasonable opinion, not suitably qualified or independent, a competitor of Holistics, or otherwise manifestly unsuitable. Any such objection by Holistics will require the Customer to appoint another auditor or conduct the audit itself.</li>
     </ol>
   </li>
 
   <li>
-    Processing Records: Holistics will maintain documentation of its processing activities. Where GDPR requires Holistics to hold Customer information, Customer will provide and maintain accurate information. This may be disclosed to Supervisory Authorities.
+    Processing Records: Holistics will keep appropriate documentation of its processing activities. To the extent the GDPR requires Holistics to collect and maintain records of certain information relating to Customer, Customer will, where requested, supply such information to Holistics and keep it accurate and up-to-date. Holistics may make any such information available to the Supervisory Authorities if required by the GDPR.
   </li>
 
   <li>
-    No Modification of SCCs: Nothing in these Terms shall modify or contradict the SCCs or affect the fundamental rights of data subjects under European Data Protection Law.
+    No Modification of SCCs: Nothing in the Agreement (including these Terms) is intended to modify or contradict any SCCs or prejudice the fundamental rights or freedoms of data subjects under European Data Protection Law.
   </li>
 </ol>
 
@@ -353,12 +354,7 @@ Selective Annex(es) where applicable to Customer
 - Annex 4B: EU SCC Module 3 (Processor to Processor)
 - Annex 5: UK SCC (Controller to Processor)
 
-| Signature:                 | Signature:     |
-| -------------------------- | -------------- |
-| Name: [redacted]           | Customer Name: |
-| Designation: [redacted]    | Designation:   |
-| Holistics Software Pte Ltd | Company:       |
-| Date:                      | Date:          |
+%%SIGNATORY%%
 
 ## Annex 1: Subject Matter and Details of Data Processing
 
