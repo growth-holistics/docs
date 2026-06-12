@@ -77,7 +77,7 @@ ProjectSettings project_settings {
 
 These palettes were created through the old **Admin Settings** before as-code palette support was introduced. They have a few limitations - have no AML definition, and cannot be referenced in a dashboard theme.
 
-<img alt="Legacy color palettes in Project Settings" src="https://media.holistics.io/6586ce34-new-palette-created.png" width="1153" height="682" />
+<img alt="Legacy color palettes in Project Settings" title="Legacy color palettes" src="https://media.holistics.io/6586ce34-new-palette-created.png" width="1153" height="682" />
 
 Legacy palettes are now centralized under **Project Settings** in **Development** alongside your as-code palettes. You can view, use, and delete them, but they can no longer be edited. To replace a legacy palette, delete it and recreate it as a `.palette.aml` file.
 
