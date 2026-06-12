@@ -117,7 +117,7 @@ For the avoidance of doubt, emails sent with generic company confidentiality boi
 
 We record and transcribe video calls and meetings with customers and prospects, and we generate written notes and summaries from them. These recordings, transcripts, and notes are accessible across our company so that our teams can learn from your product feedback and pain points, recognize common use cases that help us prioritize our roadmap, and build a stronger relationship with you over time. They also help us understand your context so you do not have to repeat yourself from one conversation to the next.
 
-We use third-party meeting and note-taking tools to capture and process this content, and we store the resulting recordings and transcripts with our cloud storage providers. We retain them only for as long as they remain useful for the purposes above, in line with the principles described in the "How Long Do We Retain Your Personal Information?" section below. If you would prefer not to be recorded, let us know at the start of the call and we will accommodate your request.
+We use third-party meeting and note-taking tools to capture and process this content, and we store the resulting recordings and transcripts with our cloud storage providers. We retain them only for as long as they remain useful for the purposes above, in line with the principles described in the "How Long Do We Retain Your Personal Information?" section below.
 
 ### Shared collaboration channels
 
