@@ -8,12 +8,6 @@ sidebar_custom_props:
 
 Gauge charts are effective in visualizing metrics in comparison to a threshold to monitor progress or benchmark against a target.
 
-:::info Get Template 
-
-https://github.com/holistics/custom-chart-library/tree/main/custom_gauge_chart
-
-:::
-
 ### Simple Gauge Chart
 
 <img alt="reporting-custom-chart/simple-gauge-chart" title="reporting-custom-chart/simple-gauge-chart" src="https://cdn.holistics.io/product/reporting-custom-chart/simple-gauge-chart-20241102-375.png" width="900" height="600" />
@@ -250,6 +244,8 @@ CustomChartDef gauge_chart {
   };;
 }
 ```
+
+<a href="https://github.com/holistics/custom-chart-library/tree/main/custom_gauge_chart" target="_blank" rel="noopener noreferrer" className="chart-definition-github"><img src="https://cdn.holistics.io/docs/icon/github-mark.png" alt="" width="16" height="16" className="github-mark-icon" /> View on GitHub</a>
 
 </div>
 
@@ -770,6 +766,8 @@ CustomChartDef gauge_chart_with_target {
   };;
 }
 ```
+
+<a href="https://github.com/holistics/custom-chart-library/tree/main/custom_gauge_chart" target="_blank" rel="noopener noreferrer" className="chart-definition-github"><img src="https://cdn.holistics.io/docs/icon/github-mark.png" alt="" width="16" height="16" className="github-mark-icon" /> View on GitHub</a>
 
 </div>
 

@@ -4,12 +4,6 @@ description: "A chart template that overlays a running average line on a bar cha
 sidebar_custom_props:
   image: https://cdn.holistics.io/product/reporting-custom-chart/bar-chart-with-moving-average-20241031-354.png
 ---
-:::info Get Template 
-
-https://github.com/holistics/custom-chart-library/tree/main/combo_bar_chart_with_running_average_line
-
-:::
-
 <img alt="reporting-custom-chart/bar-chart-with-moving-average" title="reporting-custom-chart/bar-chart-with-moving-average" src="https://cdn.holistics.io/product/reporting-custom-chart/bar-chart-with-moving-average-20241031-354.png" width="900" height="600" />
 
 <div className="chart-definition-code">
@@ -109,6 +103,8 @@ CustomChartDef bar_chart_with_running_average_line {
   ]};;
 }
 ```
+
+<a href="https://github.com/holistics/custom-chart-library/tree/main/combo_bar_chart_with_running_average_line" target="_blank" rel="noopener noreferrer" className="chart-definition-github"><img src="https://cdn.holistics.io/docs/icon/github-mark.png" alt="" width="16" height="16" className="github-mark-icon" /> View on GitHub</a>
 
 </div>
 

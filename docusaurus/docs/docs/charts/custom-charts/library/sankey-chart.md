@@ -10,12 +10,6 @@ Sankey Chart visualizes the movement of a subject between its states, in which t
 - Which site do visitors often go to after the homepage
 - Which step in the shopping bag check-out has the highest drop rate
 
-:::info Get Template 
-
-https://github.com/holistics/custom-chart-library/tree/main/sankey_chart
-
-:::
-
 <img alt="reporting-custom-chart/sankey" title="reporting-custom-chart/sankey" src="https://cdn.holistics.io/product/reporting-custom-chart/sankey-20241031-357.png" width="900" height="600" />
 
 <div className="chart-definition-code">
@@ -481,6 +475,8 @@ CustomChartDef sankey_chart {
   };;
 }
 ```
+
+<a href="https://github.com/holistics/custom-chart-library/tree/main/sankey_chart" target="_blank" rel="noopener noreferrer" className="chart-definition-github"><img src="https://cdn.holistics.io/docs/icon/github-mark.png" alt="" width="16" height="16" className="github-mark-icon" /> View on GitHub</a>
 
 </div>
 

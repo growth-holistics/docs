@@ -7,12 +7,6 @@ sidebar_custom_props:
 
 Bubble plot visualize the magnitude of a measurement using the size of the circle.
 
-:::info Get Template 
-
-https://github.com/holistics/custom-chart-library/tree/main/bubble_plot
-
-:::
-
 ![](https://cdn.holistics.io/docs/custom-chart/library/bubble-plot.png)
 
 <div className="chart-definition-code">
@@ -72,6 +66,8 @@ CustomChartDef bubble_chart {
   };;
 }
 ```
+
+<a href="https://github.com/holistics/custom-chart-library/tree/main/bubble_plot" target="_blank" rel="noopener noreferrer" className="chart-definition-github"><img src="https://cdn.holistics.io/docs/icon/github-mark.png" alt="" width="16" height="16" className="github-mark-icon" /> View on GitHub</a>
 
 </div>
 

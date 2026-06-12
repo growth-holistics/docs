@@ -8,12 +8,6 @@ sidebar_custom_props:
 
 Histogram group numerical values into discrete ranges (bins) and use bars to visualize the number of members in the bins. This is a simple yet effective visualization to quickly grasp the distribution of a numerical variable.
 
-:::info Get Template 
-
-https://github.com/holistics/custom-chart-library/tree/main/histogram_chart
-
-:::
-
 <img alt="reporting-custom-chart/histogram" title="reporting-custom-chart/histogram" src="https://cdn.holistics.io/product/reporting-custom-chart/histogram-20241031-358.png" width="900" height="600" />
 
 <div className="chart-definition-code">
@@ -49,6 +43,8 @@ CustomChartDef histogram {
   ;;
 }
 ```
+
+<a href="https://github.com/holistics/custom-chart-library/tree/main/histogram_chart" target="_blank" rel="noopener noreferrer" className="chart-definition-github"><img src="https://cdn.holistics.io/docs/icon/github-mark.png" alt="" width="16" height="16" className="github-mark-icon" /> View on GitHub</a>
 
 </div>
 

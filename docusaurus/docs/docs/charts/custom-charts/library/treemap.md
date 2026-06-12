@@ -7,12 +7,6 @@ sidebar_custom_props:
 
 Treemap displays hierarchical data as a set of nested rectangles. Each branch of the tree is represented as a rectangle whose area proportional to a dimension of the data.
 
-:::info Get Template 
-
-https://github.com/holistics/custom-chart-library/tree/main/treemap
-
-:::
-
 ![](https://cdn.holistics.io/docs/custom-chart/library/treemap.png)
 
 <div className="chart-definition-code">
@@ -191,6 +185,8 @@ CustomChartDef treemap {
   };;
 }
 ```
+
+<a href="https://github.com/holistics/custom-chart-library/tree/main/treemap" target="_blank" rel="noopener noreferrer" className="chart-definition-github"><img src="https://cdn.holistics.io/docs/icon/github-mark.png" alt="" width="16" height="16" className="github-mark-icon" /> View on GitHub</a>
 
 </div>
 

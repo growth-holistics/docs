@@ -7,12 +7,6 @@ sidebar_custom_props:
 
 Error bar visualizes the uncertainty or degree of error in a reported measurement.
 
-:::info Get Template 
-
-https://github.com/holistics/custom-chart-library/tree/main/error_bar
-
-:::
-
 ![](https://cdn.holistics.io/docs/custom-chart/library/error-bar.png)
 
 <div className="chart-definition-code">
@@ -81,6 +75,8 @@ CustomChartDef error_bar {
   ;;;
 }
 ```
+
+<a href="https://github.com/holistics/custom-chart-library/tree/main/error_bar" target="_blank" rel="noopener noreferrer" className="chart-definition-github"><img src="https://cdn.holistics.io/docs/icon/github-mark.png" alt="" width="16" height="16" className="github-mark-icon" /> View on GitHub</a>
 
 </div>
 

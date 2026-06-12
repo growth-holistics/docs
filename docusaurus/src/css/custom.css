@@ -1766,3 +1766,19 @@ body.modal-embed .container {
   --ifm-alert-foreground-color: var(--ifm-color-emphasis-800);
   --ifm-alert-border-color: var(--ifm-color-emphasis-400);
 }
+
+/* "View on GitHub" link attached to chart definition code blocks */
+.chart-definition-code .chart-definition-github {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  margin-top: -0.5rem;
+  margin-bottom: 1rem;
+}
+
+/* GitHub mark: keep visible in dark mode */
+html[data-theme='dark'] .github-mark-icon {
+  filter: invert(1);
+}

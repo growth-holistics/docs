@@ -7,12 +7,6 @@ sidebar_custom_props:
 
 Box plot summarize the distribution of quantitative values by visualizing the median, first and third quartile in a single chart.
 
-:::info Get Template 
-
-https://github.com/holistics/custom-chart-library/tree/main/box_plot
-
-:::
-
 ### Basic Box Plot
 
 ![](https://cdn.holistics.io/docs/custom-chart/library/box-plot-basic.png)
@@ -74,6 +68,8 @@ CustomChartDef box_plot {
   };;
 }
 ```
+
+<a href="https://github.com/holistics/custom-chart-library/tree/main/box_plot" target="_blank" rel="noopener noreferrer" className="chart-definition-github"><img src="https://cdn.holistics.io/docs/icon/github-mark.png" alt="" width="16" height="16" className="github-mark-icon" /> View on GitHub</a>
 
 </div>
 
@@ -258,6 +254,8 @@ CustomChartDef box_plot_horizontal {
   };;
 }
 ```
+
+<a href="https://github.com/holistics/custom-chart-library/tree/main/box_plot" target="_blank" rel="noopener noreferrer" className="chart-definition-github"><img src="https://cdn.holistics.io/docs/icon/github-mark.png" alt="" width="16" height="16" className="github-mark-icon" /> View on GitHub</a>
 
 </div>
 
@@ -490,6 +488,8 @@ CustomChartDef box_plot_vertical {
   };;
 }
 ```
+
+<a href="https://github.com/holistics/custom-chart-library/tree/main/box_plot" target="_blank" rel="noopener noreferrer" className="chart-definition-github"><img src="https://cdn.holistics.io/docs/icon/github-mark.png" alt="" width="16" height="16" className="github-mark-icon" /> View on GitHub</a>
 
 </div>
 

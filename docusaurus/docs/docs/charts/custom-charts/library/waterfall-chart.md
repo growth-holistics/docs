@@ -7,12 +7,6 @@ sidebar_custom_props:
 
 Waterfall chart is useful for visualizing how intermediate values contribute to a total, particularly when showing the cumulative effect of sequential positive or negative changes. Common applications include financial statements, P&L analysis, budget variances, and sales funnels.
 
-:::info Get Template 
-
-https://github.com/holistics/custom-chart-library/tree/main/waterfall_chart
-
-:::
-
 <img alt="reporting-waterfall-chart-thumbnail" title="reporting-waterfall-chart-thumbnail" src="https://cdn.holistics.io/product/reporting-waterfall-chart-thumbnail-20250224-655.png" width="1326" height="746" />
 
 <div className="chart-definition-code">
@@ -250,6 +244,8 @@ CustomChartDef waterfall_chart {
   };;
 }
 ```
+
+<a href="https://github.com/holistics/custom-chart-library/tree/main/waterfall_chart" target="_blank" rel="noopener noreferrer" className="chart-definition-github"><img src="https://cdn.holistics.io/docs/icon/github-mark.png" alt="" width="16" height="16" className="github-mark-icon" /> View on GitHub</a>
 
 </div>
 

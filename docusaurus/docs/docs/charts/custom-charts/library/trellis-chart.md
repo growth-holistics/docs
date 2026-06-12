@@ -7,12 +7,6 @@ sidebar_custom_props:
 
 A Trellis plot (or small multiple) is a series of similar plots that displays different subsets of the same data, facilitating comparison across subsets.
 
-:::info Get Template 
-
-https://github.com/holistics/custom-chart-library/tree/main/facet_column
-
-:::
-
 ![](https://cdn.holistics.io/docs/custom-chart/library/trellis-chart.png)
 
 <div className="chart-definition-code">
@@ -165,6 +159,8 @@ CustomChartDef trellis_chart {
   };;
 }
 ```
+
+<a href="https://github.com/holistics/custom-chart-library/tree/main/facet_column" target="_blank" rel="noopener noreferrer" className="chart-definition-github"><img src="https://cdn.holistics.io/docs/icon/github-mark.png" alt="" width="16" height="16" className="github-mark-icon" /> View on GitHub</a>
 
 </div>
 

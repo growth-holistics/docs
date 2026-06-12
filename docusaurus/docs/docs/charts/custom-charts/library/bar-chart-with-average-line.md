@@ -5,12 +5,6 @@ sidebar_custom_props:
   image: https://cdn.holistics.io/docs/custom-chart/library/combo-bar-avg-line.png
 ---
 
-:::info Get Template 
-
-https://github.com/holistics/custom-chart-library/tree/main/combo_bar_chart_with_average_line
-
-:::
-
 ![](https://cdn.holistics.io/docs/custom-chart/library/combo-bar-avg-line.png)
 
 <div className="chart-definition-code">
@@ -79,6 +73,8 @@ CustomChartDef bar_chart_with_average_line {
   };;
 }
 ```
+
+<a href="https://github.com/holistics/custom-chart-library/tree/main/combo_bar_chart_with_average_line" target="_blank" rel="noopener noreferrer" className="chart-definition-github"><img src="https://cdn.holistics.io/docs/icon/github-mark.png" alt="" width="16" height="16" className="github-mark-icon" /> View on GitHub</a>
 
 </div>
 

@@ -18,12 +18,6 @@ Use a Chord Diagram when:
 - The main goal is to highlight **interconnectedness**
 - Your data contains **source-target pairs** with values, for example, country-to-country trade or customer movement between subscription plans
 
-:::info Get Template
-
-https://github.com/holistics/custom-chart-library/tree/main/chord_diagram
-
-:::
-
 <img alt="reporting-custom-chart/chord-diagram" title="reporting-custom-chart/chord-diagram" src="https://cdn.holistics.io/product/reporting-chord-diagram-20260413-870.png" width="900" height="600" />
 
 <div className="chart-definition-code">
@@ -291,6 +285,8 @@ CustomChartDef chord_diagram {
   };;
 }
 ```
+
+<a href="https://github.com/holistics/custom-chart-library/tree/main/chord_diagram" target="_blank" rel="noopener noreferrer" className="chart-definition-github"><img src="https://cdn.holistics.io/docs/icon/github-mark.png" alt="" width="16" height="16" className="github-mark-icon" /> View on GitHub</a>
 
 </div>
 
