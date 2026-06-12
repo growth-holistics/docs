@@ -1,8 +1,7 @@
 ---
 title: Faceted Sparkline
 description: "Compact line trends split into small multiples by category, laid out in a responsive grid that fills the widget."
-draft: true
-# TODO: remove draft flag and add a real thumbnail before publishing
+# TODO: add a real thumbnail
 # sidebar_custom_props:
 #   image: https://cdn.holistics.io/docs/custom-chart/library/faceted-sparkline.png
 ---

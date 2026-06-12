@@ -1,8 +1,7 @@
 ---
 title: Bullet Chart
 description: "A bullet chart shows a measure against a target and qualitative ranges, packing KPI-versus-goal context into a compact bar."
-draft: true
-# TODO: remove draft flag and add a real thumbnail before publishing
+# TODO: add a real thumbnail
 # sidebar_custom_props:
 #   image: https://cdn.holistics.io/docs/custom-chart/library/bullet-chart.png
 ---

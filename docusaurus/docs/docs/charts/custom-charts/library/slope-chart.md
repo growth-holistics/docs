@@ -1,8 +1,7 @@
 ---
 title: Slope Chart
 description: "A slope chart compares each category's value at two points in time, making increases, decreases, and rank changes immediately visible."
-draft: true
-# TODO: remove draft flag and add a real thumbnail before publishing
+# TODO: add a real thumbnail
 # sidebar_custom_props:
 #   image: https://cdn.holistics.io/docs/custom-chart/library/slope-chart.png
 ---
