@@ -9,7 +9,7 @@ Table Heatmap uses color to visualize the magnitude or intensity of a measuremen
 
 <img alt="reporting-custom-chart/table_heatmap" title="reporting-custom-chart/table_heatmap" src="https://cdn.holistics.io/product/reporting-custom-chart/table_heatmap-20241031-356.png" width="900" height="600" />
 
-<div className="chart-definition-code">
+<div className="chart-definition-code chart-definition-code--with-footer">
 
 ```aml
 CustomChartDef table_heatmap {

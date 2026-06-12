@@ -9,7 +9,7 @@ A Trellis plot (or small multiple) is a series of similar plots that displays di
 
 ![](https://cdn.holistics.io/docs/custom-chart/library/trellis-chart.png)
 
-<div className="chart-definition-code">
+<div className="chart-definition-code chart-definition-code--with-footer">
 
 ```aml
 // Generate comparative insights across segments

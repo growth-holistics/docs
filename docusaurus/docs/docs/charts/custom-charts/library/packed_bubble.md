@@ -7,7 +7,7 @@ sidebar_custom_props:
 
 <img alt="reporting-custom-chart/packed_bubble" title="reporting-custom-chart/packed_bubble" src="https://cdn.holistics.io/product/reporting-custom-chart/packed_bubble-20241101-363.png" width="900" height="600" />
 
-<div className="chart-definition-code">
+<div className="chart-definition-code chart-definition-code--with-footer">
 
 ```aml
 CustomChartDef packed_bubble {

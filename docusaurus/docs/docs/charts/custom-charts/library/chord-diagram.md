@@ -20,7 +20,7 @@ Use a Chord Diagram when:
 
 <img alt="reporting-custom-chart/chord-diagram" title="reporting-custom-chart/chord-diagram" src="https://cdn.holistics.io/product/reporting-chord-diagram-20260413-870.png" width="900" height="600" />
 
-<div className="chart-definition-code">
+<div className="chart-definition-code chart-definition-code--with-footer">
 
 ```aml
 CustomChartDef chord_diagram {

@@ -9,7 +9,7 @@ Treemap displays hierarchical data as a set of nested rectangles. Each branch of
 
 ![](https://cdn.holistics.io/docs/custom-chart/library/treemap.png)
 
-<div className="chart-definition-code">
+<div className="chart-definition-code chart-definition-code--with-footer">
 
 ```aml
 CustomChartDef treemap {

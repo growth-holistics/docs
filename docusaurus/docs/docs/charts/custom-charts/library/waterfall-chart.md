@@ -9,7 +9,7 @@ Waterfall chart is useful for visualizing how intermediate values contribute to 
 
 <img alt="reporting-waterfall-chart-thumbnail" title="reporting-waterfall-chart-thumbnail" src="https://cdn.holistics.io/product/reporting-waterfall-chart-thumbnail-20250224-655.png" width="1326" height="746" />
 
-<div className="chart-definition-code">
+<div className="chart-definition-code chart-definition-code--with-footer">
 
 ```aml
 CustomChartDef waterfall_chart {

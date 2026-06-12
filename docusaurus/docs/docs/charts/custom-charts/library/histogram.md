@@ -10,7 +10,7 @@ Histogram group numerical values into discrete ranges (bins) and use bars to vis
 
 <img alt="reporting-custom-chart/histogram" title="reporting-custom-chart/histogram" src="https://cdn.holistics.io/product/reporting-custom-chart/histogram-20241031-358.png" width="900" height="600" />
 
-<div className="chart-definition-code">
+<div className="chart-definition-code chart-definition-code--with-footer">
 
 ```aml
 CustomChartDef histogram {

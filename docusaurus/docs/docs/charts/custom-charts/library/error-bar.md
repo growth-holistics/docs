@@ -9,7 +9,7 @@ Error bar visualizes the uncertainty or degree of error in a reported measuremen
 
 ![](https://cdn.holistics.io/docs/custom-chart/library/error-bar.png)
 
-<div className="chart-definition-code">
+<div className="chart-definition-code chart-definition-code--with-footer">
 
 ```aml
 CustomChartDef error_bar {

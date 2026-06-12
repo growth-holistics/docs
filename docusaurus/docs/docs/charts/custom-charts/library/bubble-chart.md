@@ -9,7 +9,7 @@ Bubble plot visualize the magnitude of a measurement using the size of the circl
 
 ![](https://cdn.holistics.io/docs/custom-chart/library/bubble-plot.png)
 
-<div className="chart-definition-code">
+<div className="chart-definition-code chart-definition-code--with-footer">
 
 ```aml
 CustomChartDef bubble_chart {

@@ -12,7 +12,7 @@ Gauge charts are effective in visualizing metrics in comparison to a threshold t
 
 <img alt="reporting-custom-chart/simple-gauge-chart" title="reporting-custom-chart/simple-gauge-chart" src="https://cdn.holistics.io/product/reporting-custom-chart/simple-gauge-chart-20241102-375.png" width="900" height="600" />
 
-<div className="chart-definition-code">
+<div className="chart-definition-code chart-definition-code--with-footer">
 
 ```aml
 CustomChartDef gauge_chart {
@@ -492,7 +492,7 @@ CustomChart {
 
 <img alt="reporting-custom-chart/gauge-chart-with-target" title="reporting-custom-chart/gauge-chart-with-target" src="https://cdn.holistics.io/product/reporting-custom-chart/gauge-chart-with-target-20241102-376.png" width="900" height="600" />
 
-<div className="chart-definition-code">
+<div className="chart-definition-code chart-definition-code--with-footer">
 
 ```aml
 CustomChartDef gauge_chart_with_target {

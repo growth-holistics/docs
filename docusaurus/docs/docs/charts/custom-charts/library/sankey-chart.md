@@ -12,7 +12,7 @@ Sankey Chart visualizes the movement of a subject between its states, in which t
 
 <img alt="reporting-custom-chart/sankey" title="reporting-custom-chart/sankey" src="https://cdn.holistics.io/product/reporting-custom-chart/sankey-20241031-357.png" width="900" height="600" />
 
-<div className="chart-definition-code">
+<div className="chart-definition-code chart-definition-code--with-footer">
 
 ```aml
 CustomChartDef sankey_chart {

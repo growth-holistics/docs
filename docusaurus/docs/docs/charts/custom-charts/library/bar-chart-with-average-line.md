@@ -7,7 +7,7 @@ sidebar_custom_props:
 
 ![](https://cdn.holistics.io/docs/custom-chart/library/combo-bar-avg-line.png)
 
-<div className="chart-definition-code">
+<div className="chart-definition-code chart-definition-code--with-footer">
 
 ```aml
 CustomChartDef bar_chart_with_average_line {

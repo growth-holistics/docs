@@ -11,7 +11,7 @@ Box plot summarize the distribution of quantitative values by visualizing the me
 
 ![](https://cdn.holistics.io/docs/custom-chart/library/box-plot-basic.png)
 
-<div className="chart-definition-code">
+<div className="chart-definition-code chart-definition-code--with-footer">
 
 ```aml
 CustomChartDef box_plot {
@@ -145,7 +145,7 @@ CustomChart {
 
 ![](https://cdn.holistics.io/docs/custom-chart/library/box-plot-horizontal.png)
 
-<div className="chart-definition-code">
+<div className="chart-definition-code chart-definition-code--with-footer">
 
 ```aml
 // Box Plot with horizontal boxes. Select a categorical and quantitative items
@@ -379,7 +379,7 @@ CustomChart {
 
 ![](https://cdn.holistics.io/docs/custom-chart/library/box-plot-vertical.png)
 
-<div className="chart-definition-code">
+<div className="chart-definition-code chart-definition-code--with-footer">
 
 ```aml
 // Box Plot with vertical boxes. Select a categorical and quantitative items

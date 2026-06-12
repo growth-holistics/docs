@@ -1782,3 +1782,24 @@ body.modal-embed .container {
 html[data-theme='dark'] .github-mark-icon {
   filter: invert(1);
 }
+
+/* Footer-bar variant: GitHub link as a footer fused to the code block */
+.chart-definition-code--with-footer .theme-code-block {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  margin-bottom: 0;
+}
+
+.chart-definition-code--with-footer .chart-definition-github {
+  background: var(--ifm-color-primary-contrast-background);
+  border-top: 1px solid var(--color-green-100);
+  border-radius: 0 0 var(--ifm-pre-border-radius, var(--ifm-global-radius)) var(--ifm-pre-border-radius, var(--ifm-global-radius));
+  margin: 0 0 var(--ifm-leading);
+  padding: 10px 16px;
+  font-size: 0.85rem;
+}
+
+.chart-definition-code--with-footer .chart-definition-github:hover {
+  text-decoration: none;
+  color: var(--ifm-link-hover-color);
+}
