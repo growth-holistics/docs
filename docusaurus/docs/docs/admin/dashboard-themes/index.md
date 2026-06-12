@@ -64,7 +64,7 @@ There are two types of themes in Holistics: **pre-built themes**, and **local th
 ### Theme components
 **Dashboard themes** comprise 4 main levels: Page theme, Canvas theme, Block theme, and Viz theme. 
 Each level allows for the definition of its associated properties. (See [Syntax References](/docs/admin/dashboard-themes#syntax-reference) for details.)
-<img alt="themes-components" title="Themes components" src="https://media.holistics.io/a706ab0a-theme-demo.png" />
+<img alt="themes-components" title="Themes components" src="https://media.holistics.io/a706ab0a-theme-demo.png" width="800" height="600" />
 
 <table>
   <thead style={{ backgroundColor: 'var(--ifm-color-success-contrast-background)' }}>

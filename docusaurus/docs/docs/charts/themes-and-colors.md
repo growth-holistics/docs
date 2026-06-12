@@ -28,7 +28,7 @@ Holistics lets you define custom color palettes as code and apply them consisten
 
 ### Define a color palette
 
-<img alt="Defining a color palette in the palette AML file" src="https://media.holistics.io/f31c1252-color-palette.png" />
+<img alt="Defining a color palette in the palette AML file" title="Defining a color palette" src="https://media.holistics.io/f31c1252-color-palette.png" width="800" height="600" />
 
 To create a palette, go to **Development > Library > Palettes** and create a new `.palette.aml` file:
 
@@ -38,9 +38,9 @@ ColorPalette palette_name {
   // highlight-start
   categorical {
     colors: [
-      "#hex1",                // accepts hex, rgb, oklch, and other CSS color formats
-      "#hex2",
-      "#hex3"
+      "#FF5733",                // accepts hex, rgb, oklch, and other CSS color formats
+      "#33FF57",
+      "#3357FF"
     ]
   }
   // highlight-end
@@ -60,7 +60,7 @@ You can also reference a palette in a [dashboard theme](/docs/admin/dashboard-th
 You can set a palette as the default for all charts in your project in two ways:
 - **GUI:** Go to **Project settings > Dashboard & Visualization > Default color palette** and select from the dropdown.
 
-<img alt="Setting default color palette in Project Settings" src="https://media.holistics.io/754a29a9-default-palette.png" />
+<img alt="Setting default color palette in Project Settings" title="Default color palette settings" src="https://media.holistics.io/754a29a9-default-palette.png" width="800" height="600" />
 
 - **Code:** Update the `settings.aml` file in your **Development > settings** folder:
 
@@ -77,7 +77,7 @@ ProjectSettings project_settings {
 
 These palettes were created through the old **Admin Settings** before as-code palette support was introduced. They have a few limitations - have no AML definition, and cannot be referenced in a dashboard theme.
 
-<img alt="Legacy color palettes in Project Settings" src="https://media.holistics.io/6586ce34-new-palette-created.png" width="1153" height="682" />
+<img alt="Legacy color palettes in Project Settings" title="Legacy color palettes" src="https://media.holistics.io/6586ce34-new-palette-created.png" width="1153" height="682" />
 
 Legacy palettes are now centralized under **Project Settings** in **Development** alongside your as-code palettes. You can view, use, and delete them, but they can no longer be edited. To replace a legacy palette, delete it and recreate it as a `.palette.aml` file.
 
