@@ -8,18 +8,13 @@ toc_max_heading_level: 3
 ---
 
 
-**Themes** control the look and feel of dashboards across your workspace: typography, colors, spacing, and visualization styling. Use them to align dashboards with your company branding, build a consistent visual language across teams, or create dark-themed dashboards.
-
-Themes can be defined once and reused organization-wide, or applied ad-hoc to a single dashboard. Typically, admins and analysts define reusable themes for the workspace, while any dashboard builder can apply or override them locally.
+**Themes** give you full control over how your dashboards look — typography, colors, spacing, and visualization styling. Define them once to enforce consistent branding across your workspace, or apply them ad-hoc to a single dashboard.
 
 You can customize:
-
-- **Typography:** Modify the font family, font size of text and data labels
-- **Colors:** Customize the color of dashboard backgrounds, borders, and other elements
-- **Canvas & block styling:** Add paddings, shadows, or even use custom images as backgrounds
-- **Visualization styling:**
-    - **Table visualization:** Customize font size, color, and borders of your table visualizations.
-    - **KPI Metric visualization:** Customize alignment, label and value fonts, progress bar colors, and trend indicator styles.
+- **Typography:** Font family and size for text and data labels
+- **Colors:** Dashboard backgrounds, borders, and other UI elements
+- **Canvas & block styling:** Padding, shadows, and background images
+- **Visualization styling:** Tables, KPI metrics, and chart color palettes
 
 <VideoPlayer src="https://cdn.holistics.io/product/canvas-dashboard-canvas-dashboard-creative-themes-v2-20240729-166.mp4" />
 
@@ -69,7 +64,7 @@ There are two types of themes in Holistics: **pre-built themes**, and **local th
 ### Theme components
 **Dashboard themes** comprise 4 main levels: Page theme, Canvas theme, Block theme, and Viz theme. 
 Each level allows for the definition of its associated properties. (See [Syntax References](/docs/admin/dashboard-themes#syntax-reference) for details.)
-<img alt="themes-components" title="Themes components" src="https://media.holistics.io/pqf8w5-Themes_Syntax_Ref.png" />
+<img alt="themes-components" title="Themes components" src="https://media.holistics.io/a706ab0a-theme-demo.png" />
 
 <table>
   <thead style={{ backgroundColor: 'var(--ifm-color-success-contrast-background)' }}>
@@ -111,7 +106,7 @@ Each level allows for the definition of its associated properties. (See [Syntax 
       <td>
         <p><b>Table theme:</b> Background, font styles, hover/banding colors, borders, and grid lines — with overrides for headers, sub-headers, and subtitles. Applies to Data Table, Pivot Table, and Metric Sheet.</p>
         <p><b>KPI Metric theme:</b> Alignment, label/value fonts, progress bar, and trend indicator styles.</p>
-        <p><b>Other chart themes</b> (column, line, pie, etc.): to be supported.</p>
+        <p><b><a href="/docs/charts/themes-and-colors#color-palettes">Chart color palette:</a></b> Set a default color palette for all charts in the dashboard.</p>
 
       </td>
     </tr>
@@ -446,6 +441,22 @@ Dashboard ecommerce_dashboard {
   }
 }
 ```
+
+### Set a chart color palette
+
+You can set a default [color palette](/docs/charts/themes-and-colors#color-palettes) for all charts in a dashboard by referencing it in your theme:
+
+```aml
+PageTheme my_theme {
+  // highlight-start
+  color {
+    data: palette_name
+  }
+  // highlight-end
+}
+```
+
+The palette priority order is: **viz-level palette > theme palette > project default palette**. If no palette is set at a given level, it falls through to the next.
 
 ## Custom CSS
 

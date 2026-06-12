@@ -11,11 +11,14 @@ A grasp of these concepts will help you understand this documentation better:
 
 Dashboard themes in Holistics are defined using three AML objects: `PageTheme`, `BlockTheme`, and `VizTheme`. These can be declared inline in a dashboard file or in a shared file (e.g. `themes.aml`) for reuse across dashboards. Each object maps to a level in the dashboard visual hierarchy:
 
-<img alt="Theme component hierarchy" src="https://media.holistics.io/pqf8w5-Themes_Syntax_Ref.png" />
+<img alt="Theme component hierarchy" src="https://media.holistics.io/a706ab0a-theme-demo.png" />
 
 ```aml
 // Reusable theme declared in themes.aml
 PageTheme my_theme {
+  color {
+    data: palette_name
+  }
   canvas { ... }
   block { ... }
   viz { ... }
@@ -30,11 +33,28 @@ See [Dashboard Themes](/docs/admin/dashboard-themes) for how-to guides on applyi
 
 Parameter name | Description
 -------------- | -----------
+`color`        | Default [color palette](/docs/charts/themes-and-colors#color-palettes) for all charts in the dashboard
 `background`   | Background of the outer page viewport
 `canvas`       | Styling for the main canvas area
 `block`        | Default styling for all blocks
 `viz`          | Default styling for all visualizations
 `custom_css`   | Custom CSS injected into the dashboard
+
+### color
+
+Sets the default color palette for all charts in the dashboard. See [Color Palettes](/docs/charts/themes-and-colors#color-palettes) for how to define a palette.
+
+| Parameter | Description | Accepted values |
+| --- | --- | --- |
+| `data` | The color palette to use for chart data series | A `ColorPalette` identifier defined in your project |
+
+```aml
+PageTheme my_theme {
+  color {
+    data: palette_name
+  }
+}
+```
 
 ### background
 
