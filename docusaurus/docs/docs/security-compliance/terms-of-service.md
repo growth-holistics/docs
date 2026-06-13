@@ -302,9 +302,7 @@ Holistics does not warrant that the Subscription Service will be uninterrupted o
 
 **13.2 Jurisdiction:** The parties irrevocably agree that the courts of Singapore shall have exclusive jurisdiction to settle any dispute or claim that arises out of or in connection with this Agreement or its subject matter or formation (including non-contractual disputes or claims).
 
-**13.3: International Arbitration**: Any dispute arising out of or in connection with this contract, including any question regarding its existence, validity or termination, shall be referred to and finally resolved by arbitration administered by the Singapore International Arbitration Centre (“SIAC”) in accordance with the Arbitration Rules of the Singapore International Arbitration Centre (“SIAC Rules”) for the time being in force, which rules are deemed to be incorporated by reference in this clause.
-
-The seat of the arbitration shall be Singapore. The Tribunal shall consist of a sole arbitrator. The language of the arbitration shall be English.
+**13.3 International Arbitration:** Any dispute arising out of or in connection with this contract, including any question regarding its existence, validity or termination, shall be referred to and finally resolved by arbitration administered by the Singapore International Arbitration Centre (“SIAC”) in accordance with the Arbitration Rules of the Singapore International Arbitration Centre (“SIAC Rules”) for the time being in force, which rules are deemed to be incorporated by reference in this clause. The seat of the arbitration shall be Singapore. The Tribunal shall consist of a sole arbitrator. The language of the arbitration shall be English.
 
 **13.4 Virtual Arbitration Proceedings:** Unless mutually agreed otherwise, all arbitration sessions shall be conducted virtually. If the Customer and Holistics cannot agree on an arbitrator, the respective arbitration institution will appoint an arbitrator experienced in the B2B SaaS or Enterprise software industry.
 
