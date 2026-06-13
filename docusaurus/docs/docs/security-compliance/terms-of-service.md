@@ -126,21 +126,19 @@ _Last Updated: 14 May 2025 (from 24 December 2024)_
 
 If the Customer terminates this Agreement for cause, Holistics will promptly refund any prepaid but unused fees covering the use of the Subscription Service after termination.
 
-**5.6 Suspension for Cause:** Holistics may suspend the Customer's access to the Subscription Services, wholly or in part, under the following conditions:
+**5.5 Suspension for Cause:** Holistics may suspend the Customer's access to the Subscription Services, wholly or in part, under the following conditions:
 
-* **5.6.1 Service Integrity:** If the Customer's use of the Subscription Services poses an immediate threat to the security, reliability, or integrity of the services, Holistics may suspend service access with immediate effect and will notify the Customer with the reason for suspension as soon as reasonably practicable.
+* **5.5.1 Service Integrity:** If the Customer's use of the Subscription Services poses an immediate threat to the security, reliability, or integrity of the services, Holistics may suspend service access with immediate effect and will notify the Customer with the reason for suspension as soon as reasonably practicable.
 
-* **5.6.2 Non-Payment:** For conditions leading to suspension due to non-payment, refer to the specific terms set out in Section 4.12. Suspension for non-payment will not apply if the Customer is disputing the overdue charges reasonably and in good faith.
+* **5.5.2 Non-Payment:** For conditions leading to suspension due to non-payment, refer to the specific terms set out in Section 4.12. Suspension for non-payment will not apply if the Customer is disputing the overdue charges reasonably and in good faith.
 
 Upon resolution of the conditions leading to the suspension, Holistics will promptly restore the Customer's access to the services.
 
-**5.7 Termination Beyond Suspension:** The right to suspend service does not limit Holistics' right to terminate the Agreement for cause as outlined in this section, particularly if the Customer's actions have, or may negatively reflect on or affect Holistics, its prospects, or its customers.
+**5.6 Termination Beyond Suspension:** The right to suspend service does not limit Holistics' right to terminate the Agreement for cause as outlined in this section, particularly if the Customer's actions have, or may negatively reflect on or affect Holistics, its prospects, or its customers.
 
-**5.8 Support Conduct Policy**: In the event of customer misuse or abuse of support services, or disrespectful conduct towards Holistics staff, Holistics reserves the right to limit or suspend support services to the offending customer. This policy is essential to maintaining a respectful and effective support environment and ensures that our support resources are used appropriately.
+**5.7 Support Conduct Policy:** In the event of customer misuse or abuse of support services, or disrespectful conduct towards Holistics staff, Holistics reserves the right to limit or suspend support services to the offending customer. This policy is essential to maintaining a respectful and effective support environment and ensures that our support resources are used appropriately.
 
-**5.9 Non-Exclusivity of Termination Remedies**: Termination is not an exclusive remedy, and the exercise by either party of any remedy under this TOS will be without prejudice to any other remedies it may have under this TOS, by law, or otherwise.
-
-## 
+**5.8 Non-Exclusivity of Termination Remedies:** Termination is not an exclusive remedy, and the exercise by either party of any remedy under this TOS will be without prejudice to any other remedies it may have under this TOS, by law, or otherwise.
 
 ## **6\. Individual Product Terms for Holistics Business Intelligence (BI)**
 
