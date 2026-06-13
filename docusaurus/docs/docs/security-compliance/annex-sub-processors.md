@@ -13,7 +13,7 @@ This is a part of our [Data Processing Agreement (DPA)](/legal/dpa).
 
 &quot;Sub-Processors for Customer Database&quot; refers to the service providers that are used by Holistics as described in the DPA ([https://docs.holistics.io/legal/dpa](https://docs.holistics.io/legal/dpa)).
 
-### Infrastructure and Hosting Sub-processors
+### Customer Database Sub-processors
 
 These sub-processors host or process data from the Customer&#39;s connected database.
 
@@ -34,7 +34,7 @@ These sub-processors process data to provide specific features within the Servic
 | Cloudflare, Inc. | USA | Content delivery, network performance optimization, security, abuse prevention, and DNS |
 | OpenAI, Inc. | USA | LLM provider for AI-powered features |
 
-### Analytics and Data Warehouse Sub-processors
+### Usage and Metadata Sub-processors
 
 These sub-processors process Holistics metadata and usage data for internal analytics. They do not process the content of the Customer&#39;s connected database.
 
@@ -42,5 +42,7 @@ These sub-processors process Holistics metadata and usage data for internal anal
 | --- | --- | --- |
 | Google, Inc. | USA | Google Cloud Platform (GCP), BigQuery |
 | Anthropic, PBC | USA | LLM provider for data analytics |
+| OpenAI, Inc. | USA | LLM provider for data analytics |
+| GitHub, Inc. | USA | Source control hosting for AMQL/analytics definitions and logic |
 
 %%SIGNATORY%%

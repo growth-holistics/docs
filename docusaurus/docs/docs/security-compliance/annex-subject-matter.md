@@ -13,19 +13,17 @@ This is a part of our [Data Processing Agreement (DPA)](/legal/dpa).
 
 ## A. List of parties
 
-### Data exporter
+The data exporter is the Customer, a non-Holistics entity, as defined in the Holistics Terms of Service (Terms) at [https://www.holistics.io/terms/](https://www.holistics.io/terms/). The data importer is Holistics.
 
-The data exporter is the Customer, a non-Holistics entity, as defined in the Holistics Terms of Service (Terms) at [https://www.holistics.io/terms/](https://www.holistics.io/terms/).
-
-**Company Name**: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
-
-**Company Address**: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
-
-**Contact Person Name**: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
-
-**Contact Person Position**: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
-
-**Contact Person Email**: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+| | Data exporter (Customer) | Data importer (Holistics) |
+|---|---|---|
+| **Name** |  | Holistics Software Pte Ltd |
+| **Address** |  | 14 Robinson Road, Far East Finance Building, #08-01A, Singapore 048545 |
+| **Contact person's name** |  | %%CONTACT_NAME%% |
+| **Contact person's position** |  | %%CONTACT_POSITION%% |
+| **Contact person's email** |  | %%CONTACT_EMAIL%% |
+| **Role** | See selection below | Processor |
+| **Activities relevant to the data transferred under these Clauses** | Processing of Personal Data in connection with Customer's use of the Holistics Subscription Services under the Holistics Terms of Service ("Terms"). | Processing of Personal Data in connection with Customer's use of the Holistics Subscription Services under the Holistics Terms of Service ("Terms"). |
 
 **Customer Role (check where it applies):**
 
@@ -34,24 +32,6 @@ The data exporter is the Customer, a non-Holistics entity, as defined in the Hol
 ☐ EU Controller, EU SCC Module 2 applies (Processor to Processor): [Annex 4B](/legal/annex-eu-scc-processor-to-processor)
 
 ☐ UK Controller, UK SCC applies (Processor to Processor): [Annex 5](/legal/annex-uk-scc)
-
-**Activities relevant to the data transferred under these Clauses:**
-
-Processing of Personal Data in connection with Customer's use of the Holistics Subscription Services under the Holistics Terms of Service ("Terms").
-
-### Data importer
-
-**Name**: Holistics Software Pte Ltd
-
-**Address**: 14 Robinson Road, Far East Finance Building, #08-01A, Singapore 048545
-
-**Role**: Processor
-
-**Contact person's name, position and contact details**:
-
-Thanh Dinh Khac, Chief Engineer, Holistics Software Pte Ltd. Email: %%CONTACT%%
-
-**Activities relevant to the data transferred under these Clauses**: Processing of Personal Data in connection with Customer's use of the Holistics Subscription Services under the Holistics Terms of Service ("Terms").
 
 ## B. Description of transfer
 

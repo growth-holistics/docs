@@ -80,7 +80,7 @@ function clean(md) {
 
 // ---- DPA token resolution (no-op for files without the tokens) ----------
 function resolveTokens(text) {
-  if (!/%%CONTACT%%|%%SIGNATORY%%/.test(text)) return text;
+  if (!/%%CONTACT(_NAME|_POSITION|_EMAIL)?%%|%%SIGNATORY%%/.test(text)) return text;
   const vars = yaml.load(fs.readFileSync(path.join(SEC, '_dpa.vars.yml'), 'utf8'));
   const pick = (key) => {
     const v = vars?.[key]?.[profile];
@@ -88,6 +88,9 @@ function resolveTokens(text) {
     return v;
   };
   return text
+    .replace(/%%CONTACT_NAME%%/g, pick('contact_name'))
+    .replace(/%%CONTACT_POSITION%%/g, pick('contact_position'))
+    .replace(/%%CONTACT_EMAIL%%/g, pick('contact_email'))
     .replace(/%%CONTACT%%/g, pick('contact'))
     .replace(/%%SIGNATORY%%/g, pick('signatory'));
 }
@@ -140,26 +143,155 @@ function postProcessDocx(docxPath) {
     };
     const visibleBorders = mkBorders('single');
     const invisibleBorders = mkBorders('none');
-    // Blank paragraphs inserted above the signature table so there is room to
-    // sign (the signed Google Doc leaves vertical space before the block).
-    const sigSpacing = '<w:p/>'.repeat(7);
+
+    // Inject a child element (e.g. <w:keepNext/>) into a paragraph's <w:pPr>,
+    // creating the <w:pPr> if absent. Shared by the keep-table-together pass
+    // below and the keep-paragraph-above-signature pass further down.
+    const addPPrChild = (p, child) => {
+      if (/<w:pStyle [^>]*\/>/.test(p))
+        return p.replace(/(<w:pStyle [^>]*\/>)/, `$1${child}`);
+      if (/<w:pPr>/.test(p)) return p.replace('<w:pPr>', `<w:pPr>${child}`);
+      if (/<w:pPr\/>/.test(p))
+        return p.replace('<w:pPr/>', `<w:pPr>${child}</w:pPr>`);
+      return p.replace(/^(<w:p\b[^>]*>)/, `$1<w:pPr>${child}</w:pPr>`);
+    };
+
+    // Keep an entire table on a single page. Mark every row <w:cantSplit/> so a
+    // row never breaks mid-cell, then bind every row but the last to the row
+    // after it with <w:keepNext/> on its paragraphs. A table that no longer
+    // fits in the space left on the current page then moves wholesale to the
+    // top of the next page instead of splitting across the break. The only case
+    // Word can't honor is a table taller than a full page (already at the top
+    // of a page and impossible to keep whole): keepNext can't manufacture space
+    // that isn't there, so that table falls back to a natural break.
+    const keepWhole = (tbl) => {
+      const rows = tbl.match(/<w:tr\b[\s\S]*?<\/w:tr>/g) || [];
+      let i = 0;
+      return tbl.replace(/<w:tr\b[\s\S]*?<\/w:tr>/g, (row) => {
+        const last = i === rows.length - 1;
+        i += 1;
+        let r = row.replace(/(<w:tr\b[^>]*>)(\s*<w:trPr>)?/, (m, open, trPr) =>
+          trPr
+            ? `${open}${trPr}<w:cantSplit/>`
+            : `${open}<w:trPr><w:cantSplit/></w:trPr>`,
+        );
+        if (!last) {
+          r = r.replace(/<w:p\b[^>]*>[\s\S]*?<\/w:p>/g, (p) =>
+            addPPrChild(p, '<w:keepNext/>'),
+          );
+        }
+        return r;
+      });
+    };
 
     // Drop fixed layout so columns autofit to the full width set below.
     xml = xml.replace(/<w:tblLayout w:type="fixed"\s*\/>/g, '');
 
-    // Normalise each table to 100% page width, then choose borders per table:
-    // the signature block (the one containing "Signature:") gets transparent
-    // borders and 7 blank lines above it; every other table keeps visible
-    // single-line borders so sub-processor / data tables read as proper boxes.
+    // Normalise each table to 100% page width, then choose borders per table.
+    // The signature block (a table containing "Signature:") gets transparent
+    // borders, and each of its rows is marked <w:cantSplit/> so the whole block
+    // stays on one page instead of breaking across a page boundary. Every other
+    // table keeps visible single-line borders so data tables read as boxes.
     xml = xml.replace(/<w:tbl>[\s\S]*?<\/w:tbl>/g, (tbl) => {
       const isSignature = tbl.includes('Signature:');
+      const isParties = tbl.includes('Data exporter (Customer)');
       const borders = isSignature ? invisibleBorders : visibleBorders;
-      const out = tbl.replace(
+
+      // The Annex 1 "List of parties" table is a digital fill-in form: the
+      // data-exporter column is left blank for the customer to type into. Pin a
+      // fixed layout with explicit column widths so that empty column keeps a
+      // generous, predictable width (instead of collapsing under autofit while
+      // the long importer address hogs the row), and give each body row a
+      // minimum height so a blank cell is still a visible box to click into.
+      if (isParties) {
+        // twips: label | exporter (blank) | importer; sums to the 9360 page
+        // text width (Letter 12240 - 2x1440 margins).
+        const cols = [1980, 3780, 3600];
+        const grid =
+          '<w:tblGrid>' +
+          cols.map((w) => `<w:gridCol w:w="${w}"/>`).join('') +
+          '</w:tblGrid>';
+        let out = tbl
+          .replace(
+            /<w:tblW\b[^>]*\/>/,
+            `<w:tblW w:type="dxa" w:w="9360"/>${borders}<w:tblLayout w:type="fixed"/>`,
+          )
+          .replace(/<w:tblGrid>[\s\S]*?<\/w:tblGrid>/, grid);
+        // Width each cell to match its column (cells cycle label/exporter/importer).
+        let col = 0;
+        out = out.replace(/<w:tc><w:tcPr\s*\/>/g, () => {
+          const w = cols[col % cols.length];
+          col += 1;
+          return `<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="${w}"/></w:tcPr>`;
+        });
+        // Minimum height on the body rows (the header row already has <w:trPr>).
+        out = out.replace(
+          /<w:tr><w:tc>/g,
+          '<w:tr><w:trPr><w:trHeight w:hRule="atLeast" w:val="567"/></w:trPr><w:tc>',
+        );
+        return keepWhole(out);
+      }
+
+      let out = tbl.replace(
         /<w:tblW\b[^>]*\/>/g,
         `<w:tblW w:type="pct" w:w="5000"/>${borders}`,
       );
-      return isSignature ? sigSpacing + out : out;
+      if (isSignature) {
+        // The signing gap. The source puts a run of <w:br/> between
+        // "Signature:" and the name block, but a stack of line breaks renders
+        // inconsistently across Word and LibreOffice. Replace the whole run
+        // with a real paragraph break carrying a fixed space-before, so the gap
+        // lands reliably between "Signature:" and the name block everywhere.
+        // Single <w:br/> between the name/date lines aren't touched.
+        out = out.replace(
+          /(?:<w:r><w:br\s*\/><\/w:r>){2,}/g,
+          '</w:p><w:p><w:pPr><w:spacing w:before="2400" w:after="0"/></w:pPr>',
+        );
+      }
+      // keepWhole marks every row <w:cantSplit/>, which for the single-row
+      // signature block keeps "Signature:" on the same page as the name/date
+      // lines below it.
+      return keepWhole(out);
     });
+
+    // Breathing room above each signature block so "Signature:" isn't crammed
+    // against the content above it. Insert an empty spacer paragraph right
+    // before the signature table; the keepNext pass below binds it to the table
+    // so they never separate across a page break.
+    xml = xml.replace(
+      /(<w:tbl>(?:(?!<\/w:tbl>)[\s\S])*?Signature:)/g,
+      '<w:p><w:pPr><w:spacing w:before="360" w:after="0"/></w:pPr></w:p>$1',
+    );
+
+    // Keep the paragraph directly above each signature block on the same page
+    // as it (<w:keepNext/>), so the signature always has some content above it
+    // rather than being orphaned at the top of an otherwise-empty page.
+    xml = xml.replace(
+      /<w:p\b[^>]*>(?:(?!<\/w:p>)[\s\S])*<\/w:p>(?=\s*<w:tbl>(?:(?!<\/w:tbl>)[\s\S])*?Signature:)/g,
+      (p) => addPPrChild(p, '<w:keepNext/>'),
+    );
+
+    // Start each annex on a fresh page. Annex top headings are Heading2
+    // paragraphs whose text begins with "Annex <digit>"; internal annex
+    // sub-headings use letters or roman numerals, so they are not matched.
+    // Match against the paragraph's *concatenated* run text, not a single
+    // <w:t>: Pandoc sometimes splits a heading into separate runs (e.g.
+    // "Annex" / " " / "4: ...") and a per-run test would miss "Annex 4".
+    xml = xml.replace(
+      /<w:p\b[^>]*>(?:(?!<\/w:p>)[\s\S])*<\/w:p>/g,
+      (p) => {
+        if (!/<w:pStyle w:val="Heading2"\s*\/>/.test(p)) return p;
+        const text = (p.match(/<w:t[^>]*>(.*?)<\/w:t>/g) || [])
+          .map((t) => t.replace(/<[^>]+>/g, ''))
+          .join('');
+        return /^\s*Annex \d/.test(text)
+          ? p.replace(
+              /(<w:pStyle w:val="Heading2"\s*\/>)/,
+              '$1<w:pageBreakBefore/>',
+            )
+          : p;
+      },
+    );
 
     fs.writeFileSync(docXml, xml, 'utf8');
 
