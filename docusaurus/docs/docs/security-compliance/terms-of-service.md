@@ -222,12 +222,12 @@ Upon resolution of the conditions leading to the suspension, Holistics will prom
 
 **9.2 Correction for Non-Conformance:** If the Subscription Service does not conform to the above warranty, Holistics shall correct any material reproducible impairments to the features and functionality of the Service so that it materially conforms to the applicable warranty within a commercially reasonable time following receipt of written notice of breach.
 
-**9.3 Limitations**: Holistics is not liable under this warranty section if the non-conformance is caused by 
+**9.3 Limitations**: Holistics is not liable under this warranty section if the non-conformance is caused by:
 
-* (i) combining the Subscription Service with any hardware, software, equipment, or data not supplied by Holistics,   
-* (ii) any modification of the Subscription Service by any party other than Holistics, or modifications made by Holistics per specifications or instructions provided by the Customer,   
-* (iii) use of the Subscription Service in violation of or outside the scope of this Agreement, or  
-* (iv) interruptions to the Subscription Service, including but not limited to outages, that are beyond its reasonable control, such as internet disruptions, cyber-attacks, or hardware failures. Efforts to mitigate such interruptions shall be undertaken promptly, but reparation for downtime or data loss will not exceed the pro-rata service fees paid by the Customer for the duration of the interruption.
+* **9.3.1 Third-Party Combinations:** Combining the Subscription Service with any hardware, software, equipment, or data not supplied by Holistics.
+* **9.3.2 Unauthorized Modifications:** Any modification of the Subscription Service by any party other than Holistics, or modifications made by Holistics per specifications or instructions provided by the Customer.
+* **9.3.3 Out-of-Scope Use:** Use of the Subscription Service in violation of or outside the scope of this Agreement.
+* **9.3.4 Circumstances Beyond Reasonable Control:** Interruptions to the Subscription Service, including but not limited to outages, that are beyond its reasonable control, such as internet disruptions, cyber-attacks, or hardware failures. Efforts to mitigate such interruptions shall be undertaken promptly, but reparation for downtime or data loss will not exceed the pro-rata service fees paid by the Customer for the duration of the interruption.
 
 **9.4 Exclusive Remedy**: If Holistics is unable to correct the non-conformity within sixty (60) days from when you notify us of the issue ("Remedy Period"), then either party may terminate this TOS by providing the other party written notice within thirty (30) days after the end of the Remedy Period. Upon such termination for non-conformance from the Customer, Holistics will refund any prepaid but unused fees covering use of the Subscription Service after termination.
 
