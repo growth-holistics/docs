@@ -24,10 +24,16 @@ contact:
 
 signatory:
   web: ""
+  # A header-less HTML <table> (not a Markdown table). The export pipeline runs
+  # Markdown -> HTML -> .docx, and Pandoc's HTML reader turns this into a real,
+  # editable Word table. A Markdown table would force row 1 into a header (<th>),
+  # bolding "Signature:" — a signature block has no header row. Keeping every
+  # cell a plain <td> gives the two clean side-by-side columns the signed
+  # document uses. Left-aligned so Pandoc doesn't read it as an indented code block.
   legal: |
-    | Signature:                 | Signature: Customer |
-    | -------------------------- | ------------------- |
-    | Name: Vincent Woon         | Customer Name:      |
-    | Designation: CEO           | Designation:        |
-    | Holistics Software Pte Ltd | Company:            |
-    | Date:                      | Date:               |
+    <table>
+    <tr>
+    <td>Signature:<br/><br/>Name: Vincent Woon<br/>Designation: CEO<br/>Holistics Software Pte Ltd<br/>Date:</td>
+    <td>Signature:<br/><br/>Customer Name:<br/>Designation:<br/>Company:<br/>Date:</td>
+    </tr>
+    </table>

@@ -129,29 +129,52 @@ function postProcessDocx(docxPath, numColumns) {
     const docXml = path.join(tmp, 'word', 'document.xml');
     let xml = fs.readFileSync(docXml, 'utf8');
 
-    // --- tables: give them full width + visible borders -------------------
+    // --- tight lists: restore their bullets -------------------------------
+    // Pandoc tags items in a "tight" list (markdown bullets with no blank line
+    // between them) with the paragraph style "Compact". Our reference doc never
+    // defines that style, so those items lose their list bullet and render as
+    // flush-left paragraphs while "loose" lists render fine. Dropping the
+    // dangling style reference lets them fall back to default list formatting,
+    // so the bullet (from their intact <w:numPr>) shows again.
+    xml = xml.replace(/<w:pStyle w:val="Compact"\s*\/>/g, '');
+
+    // --- tables: full width, with borders chosen per table ----------------
     // Pandoc tags every table with <w:tblStyle w:val="Table"/>, but that style
     // doesn't exist in the Google Doc we use as the reference, so tables render
     // borderless. Their widths are also inconsistent ("auto" shrinks the
     // signatory box and some sub-processor tables to a stub). Normalise each
-    // table to 100% page width with single-line borders so they read as proper
-    // boxes. <w:tblW> only ever appears in a table's <w:tblPr>, so appending the
-    // borders right after it lands them in the right place.
-    const tblBorder = (e) =>
-      `<w:${e} w:val="single" w:sz="4" w:space="0" w:color="auto"/>`;
-    const tblBorders =
-      '<w:tblBorders>' +
-      ['top', 'left', 'bottom', 'right', 'insideH', 'insideV']
-        .map(tblBorder)
-        .join('') +
-      '</w:tblBorders>';
-    xml = xml
-      // Drop fixed layout so columns autofit to the full width we set below.
-      .replace(/<w:tblLayout w:type="fixed"\s*\/>/g, '')
-      .replace(
-        /<w:tblW\b[^>]*\/>/g,
-        `<w:tblW w:type="pct" w:w="5000"/>${tblBorders}`,
+    // table to 100% page width, then choose borders per table: data tables
+    // (sub-processor lists) get visible single-line borders so they read as
+    // proper boxes, while the signature block (the table containing
+    // "Signature:") gets transparent borders and 7 blank lines above it for
+    // room to sign. <w:tblW> only ever appears in a table's <w:tblPr>, so
+    // appending the borders right after it lands them in the right place.
+    const mkBorders = (val) => {
+      const edge = (e) =>
+        `<w:${e} w:val="${val}" w:sz="4" w:space="0" w:color="auto"/>`;
+      return (
+        '<w:tblBorders>' +
+        ['top', 'left', 'bottom', 'right', 'insideH', 'insideV']
+          .map(edge)
+          .join('') +
+        '</w:tblBorders>'
       );
+    };
+    const visibleBorders = mkBorders('single');
+    const invisibleBorders = mkBorders('none');
+    const sigSpacing = '<w:p/>'.repeat(7);
+
+    // Drop fixed layout so columns autofit to the full width we set below.
+    xml = xml.replace(/<w:tblLayout w:type="fixed"\s*\/>/g, '');
+    xml = xml.replace(/<w:tbl>[\s\S]*?<\/w:tbl>/g, (tbl) => {
+      const isSignature = tbl.includes('Signature:');
+      const borders = isSignature ? invisibleBorders : visibleBorders;
+      const out = tbl.replace(
+        /<w:tblW\b[^>]*\/>/g,
+        `<w:tblW w:type="pct" w:w="5000"/>${borders}`,
+      );
+      return isSignature ? sigSpacing + out : out;
+    });
 
     // --- page layout: columns + margins -----------------------------------
     if (numColumns > 1) {
@@ -240,7 +263,17 @@ fs.writeFileSync(mdPath, resolved, 'utf8');
 console.log(`Wrote intermediate markdown: ${mdPath}`);
 
 try {
-  const pandocArgs = [mdPath, '--from=markdown', '-o', outPath];
+  // Convert Markdown -> HTML -> .docx (two Pandoc passes) rather than straight
+  // Markdown -> .docx. The DPA body is authored almost entirely as raw HTML
+  // (<ol type="a"> lettered lists, nested sub-lists, the signatory <table>).
+  // Pandoc's *markdown* reader passes raw HTML through untouched, so the .docx
+  // writer flattens those lettered lists into plain paragraphs and drops HTML
+  // tables. Pandoc's *html* reader parses them into native lists/tables instead,
+  // so going through HTML preserves the a/b/c nesting and the editable signatory
+  // table. The intermediate .html is kept next to the .md for debugging.
+  const htmlPath = mdPath.replace(/\.md$/, '.html');
+  execFileSync('pandoc', [mdPath, '--from=markdown', '--to=html', '-o', htmlPath]);
+  const pandocArgs = [htmlPath, '--from=html', '-o', outPath];
   if (referenceDoc) pandocArgs.push(`--reference-doc=${referenceDoc}`);
   execFileSync('pandoc', pandocArgs, {stdio: 'inherit'});
   postProcessDocx(outPath, columns);

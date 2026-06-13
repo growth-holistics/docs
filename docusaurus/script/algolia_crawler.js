@@ -3,11 +3,26 @@
  * https://www.algolia.com/doc/rest-api/crawler/
  */
 
+// Load docusaurus/.env.local if present (no-op on Zapier, which injects the
+// vars directly into process.env). Requires Node 20.12+ / 22+.
+try {
+  process.loadEnvFile(new URL('../.env.local', import.meta.url));
+} catch {
+  // file missing or older Node — fall back to whatever is already in process.env
+}
+
 const DEV_MODE = !!process.env.DEV_MODE;
 const CRAWLER_API_BASE_URL = 'https://crawler.algolia.com/api/1/';
-const CRAWLER_USER_ID = 'f7c18fcd-ec5c-4e88-82db-2edf3239109e';
-const CRAWLER_API_KEY = '***';
-const CRAWLER_ID = 'b065577c-9312-4ad4-bd48-faf80d7e3176';
+const CRAWLER_USER_ID = process.env.ALGOLIA_CRAWLER_USER_ID;
+const CRAWLER_API_KEY = process.env.ALGOLIA_CRAWLER_API_KEY;
+const CRAWLER_ID = process.env.ALGOLIA_CRAWLER_ID;
+
+if (!CRAWLER_USER_ID || !CRAWLER_API_KEY || !CRAWLER_ID) {
+  throw new Error(
+    'Missing Algolia credentials. Set ALGOLIA_CRAWLER_USER_ID, ' +
+    'ALGOLIA_CRAWLER_API_KEY, and ALGOLIA_CRAWLER_ID (see docusaurus/.env.example).',
+  );
+}
 
 const BASE64_BASIC_AUTH = `Basic ${Buffer.from(
   `${CRAWLER_USER_ID}:${CRAWLER_API_KEY}`,
