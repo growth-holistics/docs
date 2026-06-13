@@ -45,18 +45,18 @@ These sub-processors process Holistics metadata and usage data for internal anal
 | OpenAI, Inc. | USA | LLM provider for data analytics |
 | GitHub, Inc. | USA | Source control hosting for AMQL/analytics definitions and logic |
 
-### LLM provider keys (bring-your-own-key)
-
-For the customer-facing AI-powered features, Holistics uses its own key with OpenAI by default, and OpenAI acts as a Holistics sub-processor for those features. Where the Customer uses the bring-your-own-key (BYOK) option and supplies its own LLM provider API key (for example, an OpenAI or Anthropic key), the Customer engages that provider directly under the Customer&#39;s own account and agreement, and that provider is not a Holistics sub-processor for the processing performed under the Customer&#39;s key.
-
 ### AI sub-processor data protections
 
-For the AI (LLM) sub-processor that processes Customer Data to provide the customer-facing AI-powered features under Holistics&#39; own key (currently OpenAI), Holistics configures the processing so that the provider:
+For the customer-facing AI-powered features, Holistics uses its own key with OpenAI by default, and OpenAI acts as a Holistics sub-processor for those features. Holistics configures the processing so that the provider:
 
 - does not use Customer Data to train or improve its models;
 - operates under zero or minimal data retention, so that Customer Data is not retained by the provider after the response is returned; and
 - does not log the content of API requests, where the provider offers that control.
 
 These configurations form part of the data protection terms Holistics imposes on its sub-processors under the &quot;Customer Database Sub-Processors&quot; section of the [DPA](/legal/dpa). The specific provider settings reflect each provider&#39;s current capabilities and may change as providers update their offerings; where a setting changes, Holistics will maintain protections that are materially equivalent. The current configuration and the controls available to the Customer are described at [https://docs.holistics.io/docs/ai/data-access-and-policy](https://docs.holistics.io/docs/ai/data-access-and-policy).
+
+### LLM provider keys (bring-your-own-key)
+
+Where the Customer uses the bring-your-own-key (BYOK) option and supplies its own LLM provider API key (for example, an OpenAI or Anthropic key), the Customer engages that provider directly under the Customer&#39;s own account and agreement, and that provider is not a Holistics sub-processor for the processing performed under the Customer&#39;s key.
 
 %%SIGNATORY%%
