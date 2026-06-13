@@ -45,30 +45,6 @@ These sub-processors process Holistics metadata and usage data for internal anal
 | OpenAI, Inc. | USA | LLM provider for data analytics |
 | GitHub, Inc. | USA | Source control hosting for AMQL/analytics definitions and logic |
 
-{/*
-INTERNAL NOTE — not rendered on the website and stripped from the DPA export.
-
-1) Sub-processor vs. customer-connected integration. The deciding factor is
-   WHOSE ACCOUNT / CREDENTIALS the data flows under.
-     - Holistics' own account/keys -> Holistics sub-processor; Art. 28 flow-down
-       applies. Mailgun stays under "Customer Database Sub-processors" because it
-       sends via Holistics' OWN Mailgun account.
-     - Customer connects its OWN account (Slack, Google Sheets, dbt, git, etc.)
-       -> NOT a Holistics sub-processor. We deliberately DO NOT list these: they
-       aren't sub-processors, any enumerated list would be incomplete, and most
-       vendors don't list them. Governed by the customer's own relationship with
-       the provider, not this Annex.
-
-2) GitHub row above (AMQL/analytics source control): CONFIRMED both. AMQL is
-   stored in Holistics-managed git by default (Holistics' own account -> genuine
-   sub-processor, correctly listed here); customers may optionally connect their
-   OWN git repo, which is customer-connected and not listed (per (1)).
-
-3) BYOK section below: default is Holistics-managed LLM keys (providers are
-   sub-processors). If a customer supplies its own key, the customer engages the
-   provider directly and it is not a Holistics sub-processor for that processing.
-*/}
-
 ### LLM provider keys (bring-your-own-key)
 
 By default, Holistics uses its own keys with the LLM providers listed in this Annex (OpenAI and Anthropic), and those providers act as Holistics sub-processors for the AI-powered features. Where the Customer uses the bring-your-own-key (BYOK) option and supplies its own LLM provider API key, the Customer engages that provider directly under the Customer&#39;s own account and agreement, and that provider is not a Holistics sub-processor for the processing performed under the Customer&#39;s key.

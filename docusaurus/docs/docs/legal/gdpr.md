@@ -24,7 +24,7 @@ You choose the region your workspace runs in when you sign up, and that determin
 - **Asia-Pacific** — Singapore
 - **United States** — San Francisco
 
-Customers with EU data-residency requirements can keep their workspace in the Frankfurt (EU) region. See [Data Centers](data-centers.md) for the full details, including hosting providers and regional endpoints.
+Customers with EU data-residency requirements can keep their workspace in the Frankfurt (EU) region. See [Data Centers](/docs/security-compliance/data-centers) for the full details, including hosting providers and regional endpoints.
 
 ## Data processing agreement
 You can read the [Data Processing Agreement (DPA)](data-processing-agreement.md) in full. The DPA sets out our obligations as a processor of the data you connect to Holistics, and it incorporates the annexes below as part of the agreement.

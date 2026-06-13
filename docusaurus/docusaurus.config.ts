@@ -13,7 +13,7 @@ import rehypeKatex from 'rehype-katex';
 // the export pipeline (scripts/export-dpa.mjs), never here.
 const dpaVars = yaml.load(
   fs.readFileSync(
-    path.resolve(__dirname, 'docs/docs/security-compliance/_dpa.vars.yml'),
+    path.resolve(__dirname, 'docs/docs/legal/_dpa.vars.yml'),
     'utf8',
   ),
 ) as Record<
@@ -67,6 +67,16 @@ const config: Config = {
         docs: {
           sidebarPath: './sidebars.ts',
           routeBasePath: '/',
+          // Keep the Docusaurus defaults, plus AGENTS.md files: those are
+          // internal guidance for coding agents, not documentation pages, so
+          // they must not be routed/published.
+          exclude: [
+            '**/_*.{js,jsx,ts,tsx,md,mdx}',
+            '**/_*/**',
+            '**/*.test.{js,jsx,ts,tsx}',
+            '**/__tests__/**',
+            '**/AGENTS.md',
+          ],
           remarkPlugins: [remarkMath],
           rehypePlugins: [rehypeKatex],
           docItemComponent: "@theme/ApiItem",
@@ -103,7 +113,7 @@ const config: Config = {
     // Inject the redacted (web) DPA values at build time. Runs on raw file
     // content before MDX parsing, so the real values never reach the browser.
     preprocessor: ({filePath, fileContent}) => {
-      if (!filePath.includes('security-compliance')) return fileContent;
+      if (!filePath.includes('/legal/')) return fileContent;
       return fileContent
         .replace(/%%CONTACT_NAME%%/g, dpaVars.contact_name.web)
         .replace(/%%CONTACT_POSITION%%/g, dpaVars.contact_position.web)
@@ -341,6 +351,12 @@ const config: Config = {
       preserveDirectoryStructure: false,
       excludeImports: true,
       removeDuplicateHeadings: true,
+      // Keep internal-only files out of the generated markdown/llms output so
+      // they are never published: AGENTS.md (agent guidance) and any
+      // underscore-prefixed partial/notes file (e.g. _sub-processor-
+      // classification-notes.md). The docs plugin already excludes both from
+      // routing; this mirrors that for the raw .md the llms plugin emits.
+      ignoreFiles: ['**/AGENTS.md', '**/_*.md'],
     }],
     path.resolve(__dirname, 'plugins', 'markdown-queryable'),
   ].filter(Boolean),

@@ -34,7 +34,7 @@ import yaml from 'js-yaml';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DOCS_ROOT = path.resolve(__dirname, '..'); // docusaurus/
-const SEC = path.join(DOCS_ROOT, 'docs/docs/security-compliance');
+const SEC = path.join(DOCS_ROOT, 'docs/docs/legal');
 
 // ---- args ---------------------------------------------------------------
 const args = process.argv.slice(2);
