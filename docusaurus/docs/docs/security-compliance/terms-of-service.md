@@ -237,13 +237,13 @@ Holistics does not warrant that the Subscription Service will be uninterrupted o
 
 **9.6 Indemnification:** Customer will defend, indemnify, and hold harmless Holistics, its affiliates, officers, directors, employees, agents, suppliers, licensors, and assigns from and against any claims, actions, proceedings, losses, damages, expenses, and costs (including but not limited to court costs and reasonable attorney fees) arising out of or in connection with:
 
-- #### **9.6.1 Unauthorized Use:** Unauthorized or illegal use of Holistics' Services, noncompliance with this Agreement, or actions exceeding the scope of services as permitted under this Agreement. 
+- **9.6.1 Unauthorized Use:** Unauthorized or illegal use of Holistics' Services, noncompliance with this Agreement, or actions exceeding the scope of services as permitted under this Agreement. 
 
-- #### **9.6.2 Third-Party Integrations:** Integration or use of Holistics' services with non-Holistics applications, data sources, or configurations that were not provided or explicitly approved by Holistics, including claims arising from third-party components that are part of the ecosystem but not endorsed or provided by Holistics. 
+- **9.6.2 Third-Party Integrations:** Integration or use of Holistics' services with non-Holistics applications, data sources, or configurations that were not provided or explicitly approved by Holistics, including claims arising from third-party components that are part of the ecosystem but not endorsed or provided by Holistics. 
 
-- #### **9.6.3 Unauthorized Access:** Unauthorized access to Holistics' services through the Customer’s information or infrastructure, regardless of whether the Customer had knowledge of such access. 
+- **9.6.3 Unauthorized Access:** Unauthorized access to Holistics' services through the Customer’s information or infrastructure, regardless of whether the Customer had knowledge of such access. 
 
-- #### **9.6.4 Modifications Without Consent:** Modifications to Holistics' services by the Customer or by third parties engaged by the Customer without Holistics' prior written consent, particularly if such modifications lead to the claims asserted. 
+- **9.6.4 Modifications Without Consent:** Modifications to Holistics' services by the Customer or by third parties engaged by the Customer without Holistics' prior written consent, particularly if such modifications lead to the claims asserted. 
 
 - **9.6.5 Misconfiguration and Administrative Errors:** Misconfiguration of user permissions or security settings by the Customer, which could have been configured or restricted through the normal use of Holistics' services.
 
