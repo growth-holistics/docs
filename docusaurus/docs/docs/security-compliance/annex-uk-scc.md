@@ -10,7 +10,7 @@ This is a part of our [Data Processing Agreement (DPA)](/legal/dpa).
 :::
 
 
-**Note:** If there are actual differences between the official UK SCC Module and this version below, the official EU SCC Module prevails.
+**Note:** If there are actual differences between the official UK SCC Module ([published by the ICO](https://ico.org.uk/for-organisations/guide-to-data-protection/guide-to-the-general-data-protection-regulation-gdpr/international-data-transfer-agreement-and-guidance/)) and this version below, the official UK SCC Module prevails.
 
 ---
 

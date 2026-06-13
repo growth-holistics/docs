@@ -16,7 +16,14 @@ const dpaVars = yaml.load(
     path.resolve(__dirname, 'docs/docs/security-compliance/_dpa.vars.yml'),
     'utf8',
   ),
-) as Record<'contact' | 'signatory', { web: string; legal: string }>;
+) as Record<
+  | 'contact'
+  | 'contact_name'
+  | 'contact_position'
+  | 'contact_email'
+  | 'signatory',
+  { web: string; legal: string }
+>;
 
 const config: Config = {
   title: 'Holistics Docs (4.0)',
@@ -98,6 +105,9 @@ const config: Config = {
     preprocessor: ({filePath, fileContent}) => {
       if (!filePath.includes('security-compliance')) return fileContent;
       return fileContent
+        .replace(/%%CONTACT_NAME%%/g, dpaVars.contact_name.web)
+        .replace(/%%CONTACT_POSITION%%/g, dpaVars.contact_position.web)
+        .replace(/%%CONTACT_EMAIL%%/g, dpaVars.contact_email.web)
         .replace(/%%CONTACT%%/g, dpaVars.contact.web)
         .replace(/%%SIGNATORY%%/g, dpaVars.signatory.web);
     },

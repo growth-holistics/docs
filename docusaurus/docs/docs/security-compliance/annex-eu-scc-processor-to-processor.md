@@ -10,7 +10,7 @@ This is a part of our [Data Processing Agreement (DPA)](/legal/dpa).
 :::
 
 
-**Note:** If there are actual differences between the official EU SCC Module and this version below, the official EU SCC Module prevails.
+**Note:** If there are actual differences between the official EU SCC Module ([Commission Implementing Decision (EU) 2021/914](https://eur-lex.europa.eu/eli/dec_impl/2021/914/oj)) and this version below, the official EU SCC Module prevails.
 
 ---
 

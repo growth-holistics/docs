@@ -146,9 +146,10 @@ function postProcessDocx(docxPath, numColumns) {
     // table to 100% page width, then choose borders per table: data tables
     // (sub-processor lists) get visible single-line borders so they read as
     // proper boxes, while the signature block (the table containing
-    // "Signature:") gets transparent borders and 7 blank lines above it for
-    // room to sign. <w:tblW> only ever appears in a table's <w:tblPr>, so
-    // appending the borders right after it lands them in the right place.
+    // "Signature:") gets transparent borders (its signing room comes from the
+    // blank lines baked into the %%SIGNATORY%% table itself). <w:tblW> only
+    // ever appears in a table's <w:tblPr>, so appending the borders right after
+    // it lands them in the right place.
     const mkBorders = (val) => {
       const edge = (e) =>
         `<w:${e} w:val="${val}" w:sz="4" w:space="0" w:color="auto"/>`;
@@ -162,19 +163,153 @@ function postProcessDocx(docxPath, numColumns) {
     };
     const visibleBorders = mkBorders('single');
     const invisibleBorders = mkBorders('none');
-    const sigSpacing = '<w:p/>'.repeat(7);
+
+    // Inject a child element (e.g. <w:keepNext/>) into a paragraph's <w:pPr>,
+    // creating the <w:pPr> if absent. Shared by the keep-table-together pass
+    // below and the keep-paragraph-above-signature pass further down.
+    const addPPrChild = (p, child) => {
+      if (/<w:pStyle [^>]*\/>/.test(p))
+        return p.replace(/(<w:pStyle [^>]*\/>)/, `$1${child}`);
+      if (/<w:pPr>/.test(p)) return p.replace('<w:pPr>', `<w:pPr>${child}`);
+      if (/<w:pPr\/>/.test(p))
+        return p.replace('<w:pPr/>', `<w:pPr>${child}</w:pPr>`);
+      return p.replace(/^(<w:p\b[^>]*>)/, `$1<w:pPr>${child}</w:pPr>`);
+    };
+
+    // Keep an entire table on a single page. Mark every row <w:cantSplit/> so a
+    // row never breaks mid-cell, then bind every row but the last to the row
+    // after it with <w:keepNext/> on its paragraphs. A table that no longer
+    // fits in the space left on the current page then moves wholesale to the
+    // top of the next page instead of splitting across the break. The only case
+    // Word can't honor is a table taller than a full page (already at the top
+    // of a page and impossible to keep whole): keepNext can't manufacture space
+    // that isn't there, so that table falls back to a natural break.
+    const keepWhole = (tbl) => {
+      const rows = tbl.match(/<w:tr\b[\s\S]*?<\/w:tr>/g) || [];
+      let i = 0;
+      return tbl.replace(/<w:tr\b[\s\S]*?<\/w:tr>/g, (row) => {
+        const last = i === rows.length - 1;
+        i += 1;
+        let r = row.replace(/(<w:tr\b[^>]*>)(\s*<w:trPr>)?/, (m, open, trPr) =>
+          trPr
+            ? `${open}${trPr}<w:cantSplit/>`
+            : `${open}<w:trPr><w:cantSplit/></w:trPr>`,
+        );
+        if (!last) {
+          r = r.replace(/<w:p\b[^>]*>[\s\S]*?<\/w:p>/g, (p) =>
+            addPPrChild(p, '<w:keepNext/>'),
+          );
+        }
+        return r;
+      });
+    };
 
     // Drop fixed layout so columns autofit to the full width we set below.
     xml = xml.replace(/<w:tblLayout w:type="fixed"\s*\/>/g, '');
     xml = xml.replace(/<w:tbl>[\s\S]*?<\/w:tbl>/g, (tbl) => {
       const isSignature = tbl.includes('Signature:');
+      const isParties = tbl.includes('Data exporter (Customer)');
       const borders = isSignature ? invisibleBorders : visibleBorders;
-      const out = tbl.replace(
+
+      // The Annex 1 "List of parties" table is a digital fill-in form: the
+      // data-exporter column is left blank for the customer to type into. Pin a
+      // fixed layout with explicit column widths so that empty column keeps a
+      // generous, predictable width (instead of collapsing under autofit while
+      // the long importer address hogs the row), and give each body row a
+      // minimum height so a blank cell is still a visible box to click into.
+      if (isParties) {
+        // twips: label | exporter (blank) | importer; sums to the 9360 page
+        // text width (Letter 12240 - 2x1440 margins).
+        const cols = [1980, 3780, 3600];
+        const grid =
+          '<w:tblGrid>' +
+          cols.map((w) => `<w:gridCol w:w="${w}"/>`).join('') +
+          '</w:tblGrid>';
+        let out = tbl
+          .replace(
+            /<w:tblW\b[^>]*\/>/,
+            `<w:tblW w:type="dxa" w:w="9360"/>${borders}<w:tblLayout w:type="fixed"/>`,
+          )
+          .replace(/<w:tblGrid>[\s\S]*?<\/w:tblGrid>/, grid);
+        // Width each cell to match its column (cells cycle label/exporter/importer).
+        let col = 0;
+        out = out.replace(/<w:tc><w:tcPr\s*\/>/g, () => {
+          const w = cols[col % cols.length];
+          col += 1;
+          return `<w:tc><w:tcPr><w:tcW w:type="dxa" w:w="${w}"/></w:tcPr>`;
+        });
+        // Minimum height on the body rows (the header row already has <w:trPr>).
+        out = out.replace(
+          /<w:tr><w:tc>/g,
+          '<w:tr><w:trPr><w:trHeight w:hRule="atLeast" w:val="567"/></w:trPr><w:tc>',
+        );
+        return keepWhole(out);
+      }
+
+      let out = tbl.replace(
         /<w:tblW\b[^>]*\/>/g,
         `<w:tblW w:type="pct" w:w="5000"/>${borders}`,
       );
-      return isSignature ? sigSpacing + out : out;
+      if (isSignature) {
+        // The signing gap. The source puts a run of <w:br/> between
+        // "Signature:" and the name block, but a stack of line breaks renders
+        // inconsistently (Word and LibreOffice place the gap differently, which
+        // is what made it look like the space sat on the wrong side). Replace
+        // the whole run with a real paragraph break carrying a fixed
+        // space-before, so the gap lands reliably between "Signature:" and the
+        // name block in every viewer. Single <w:br/> between the name/date
+        // lines aren't touched (they're not consecutive runs of two or more).
+        out = out.replace(
+          /(?:<w:r><w:br\s*\/><\/w:r>){2,}/g,
+          '</w:p><w:p><w:pPr><w:spacing w:before="2400" w:after="0"/></w:pPr>',
+        );
+      }
+      // keepWhole marks every row <w:cantSplit/>, which for the single-row
+      // signature block keeps "Signature:" on the same page as the name/date
+      // lines below it.
+      return keepWhole(out);
     });
+
+    // Breathing room above each signature block so "Signature:" isn't crammed
+    // against the content above it (e.g. the last sub-processor table). Insert
+    // an empty spacer paragraph right before the signature table; the keepNext
+    // pass below then binds that spacer to the table so they never separate
+    // across a page break.
+    xml = xml.replace(
+      /(<w:tbl>(?:(?!<\/w:tbl>)[\s\S])*?Signature:)/g,
+      '<w:p><w:pPr><w:spacing w:before="360" w:after="0"/></w:pPr></w:p>$1',
+    );
+
+    // Keep the paragraph directly above each signature block on the same page
+    // as it (<w:keepNext/>), so the signature always has some content above it
+    // rather than being orphaned at the top of an otherwise-empty page.
+    xml = xml.replace(
+      /<w:p\b[^>]*>(?:(?!<\/w:p>)[\s\S])*<\/w:p>(?=\s*<w:tbl>(?:(?!<\/w:tbl>)[\s\S])*?Signature:)/g,
+      (p) => addPPrChild(p, '<w:keepNext/>'),
+    );
+
+    // Start each annex on a fresh page. Annex top headings are Heading2
+    // paragraphs whose text begins with "Annex <digit>"; internal annex
+    // sub-headings use letters or roman numerals, so they are not matched
+    // (nor are the "Core documents and annexes" links, which aren't Heading2).
+    // Match against the paragraph's *concatenated* run text, not a single
+    // <w:t>: Pandoc sometimes splits a heading into separate runs (e.g.
+    // "Annex" / " " / "4: ...") and a per-run test would miss "Annex 4".
+    xml = xml.replace(
+      /<w:p\b[^>]*>(?:(?!<\/w:p>)[\s\S])*<\/w:p>/g,
+      (p) => {
+        if (!/<w:pStyle w:val="Heading2"\s*\/>/.test(p)) return p;
+        const text = (p.match(/<w:t[^>]*>(.*?)<\/w:t>/g) || [])
+          .map((t) => t.replace(/<[^>]+>/g, ''))
+          .join('');
+        return /^\s*Annex \d/.test(text)
+          ? p.replace(
+              /(<w:pStyle w:val="Heading2"\s*\/>)/,
+              '$1<w:pageBreakBefore/>',
+            )
+          : p;
+      },
+    );
 
     // --- page layout: columns + margins -----------------------------------
     if (numColumns > 1) {
@@ -220,13 +355,43 @@ function annexBody(file, heading) {
   return `## ${heading}\n\n${body}`;
 }
 
+// ---- SCC incorporation by reference -------------------------------------
+// The full verbatim text of the EU SCCs (Module 2/3) and the UK Addendum is
+// ~100KB of fixed, unmodifiable Commission/ICO boilerplate — the bulk of the
+// exported page count, and nothing a customer can redline (EU SCC Clause 2
+// forbids altering it). The party-specific Appendix content the SCCs rely on
+// lives in this DPA's Annex 1 (list of parties / description of transfer /
+// competent SA), Annex 2 (security measures) and Annex 3 (sub-processors), all
+// of which stay in the export. So the signing copy incorporates the SCCs by
+// reference (version-pinned to the official instrument) instead of reproducing
+// them; the website annex pages keep the full text as a convenience reference.
+const sccByReference = `## Annex 4: Standard Contractual Clauses (incorporated by reference)
+
+The Standard Contractual Clauses identified below are incorporated into this DPA by reference and form an integral part of it. The applicable Module is determined by the Customer's role as selected in **Annex 1.A**, and the Appendix/Annexes to the Standard Contractual Clauses are populated by **Annex 1** (Subject Matter and Details of Data Processing), **Annex 2** (Security Measures) and **Annex 3** (List of Holistics Sub-Processors) of this DPA.
+
+By signing this DPA, the parties are deemed to have executed the Standard Contractual Clauses identified below as of the effective date of this DPA. No signature in addition to this DPA is required.
+
+**(a) EU Standard Contractual Clauses.** The Standard Contractual Clauses approved by European Commission Implementing Decision (EU) 2021/914 of 4 June 2021, in their official published form:
+
+- **Module Two (Controller to Processor)** — applies where the Customer is a controller (see Annex 1.A). Referred to elsewhere in this DPA as Annex 4A.
+- **Module Three (Processor to Processor)** — applies where the Customer is a processor (see Annex 1.A). Referred to elsewhere in this DPA as Annex 4B.
+
+Official text: https://eur-lex.europa.eu/eli/dec_impl/2021/914/oj. Unmodified convenience copies are published at https://docs.holistics.io/legal/annex-eu-scc-controller-to-processor (Annex 4A) and https://docs.holistics.io/legal/annex-eu-scc-processor-to-processor (Annex 4B).
+
+**(b) UK International Data Transfer Addendum.** The International Data Transfer Addendum to the EU Commission Standard Contractual Clauses, version B1.0, issued by the UK Information Commissioner under section 119A of the Data Protection Act 2018 and in force from 21 March 2022, applies to Restricted Transfers subject to the UK GDPR (referred to elsewhere in this DPA as Annex 5).
+
+Official text: https://ico.org.uk/for-organisations/guide-to-data-protection/guide-to-the-general-data-protection-regulation-gdpr/international-data-transfer-agreement-and-guidance/. An unmodified convenience copy is published at https://docs.holistics.io/legal/annex-uk-scc (Annex 5).
+
+**(c) Precedence and no modification.** The Standard Contractual Clauses are reproduced on the Holistics documentation site for convenience only. To the extent of any conflict between a convenience copy and the official text published at the source identified above, the official text prevails. The parties have not modified the Standard Contractual Clauses; any commercial or operational terms agreed between the parties are set out in this DPA and do not amend the Standard Contractual Clauses.`;
+
 // ---- assemble the full document -----------------------------------------
 let master = read('data-processing-agreement.md');
 
 // The main body ends with the %%SIGNATORY%% token (the signature block). The
-// annexes (1-3 and the SCC annexes 4A/4B/5) each live in their own file and are
-// only linked from the DPA page, so we reassemble the full document from those
-// files here, appended after the signature block.
+// annexes (1-3) each live in their own file and are only linked from the DPA
+// page, so we reassemble the full document from those files here, appended
+// after the signature block. The SCC annexes (4A/4B/5) are incorporated by
+// reference (see sccByReference above) rather than reproduced verbatim.
 const SPLIT = '%%SIGNATORY%%';
 const splitAt = master.indexOf(SPLIT);
 if (splitAt === -1) {
@@ -239,13 +404,14 @@ const full = [
   annexBody('annex-subject-matter.md', 'Annex 1: Subject Matter and Details of Data Processing'),
   annexBody('annex-security-measures.md', 'Annex 2: Security Measures'),
   annexBody('annex-sub-processors.md', 'Annex 3: List of Holistics Sub-Processors'),
-  annexBody('annex-eu-scc-controller-to-processor.md', 'Annex 4A: EU SCC Module 2 (Controller to Processor)'),
-  annexBody('annex-eu-scc-processor-to-processor.md', 'Annex 4B: EU SCC Module 3 (Processor to Processor)'),
-  annexBody('annex-uk-scc.md', 'Annex 5: UK SCC (Controller to Processor)'),
+  sccByReference,
 ].join('\n\n');
 
 // ---- inject token values for the chosen profile -------------------------
 const resolved = full
+  .replace(/%%CONTACT_NAME%%/g, pick('contact_name'))
+  .replace(/%%CONTACT_POSITION%%/g, pick('contact_position'))
+  .replace(/%%CONTACT_EMAIL%%/g, pick('contact_email'))
   .replace(/%%CONTACT%%/g, pick('contact'))
   .replace(/%%SIGNATORY%%/g, pick('signatory'))
   // Add a blank paragraph after each "Last Updated" line so it isn't crammed
