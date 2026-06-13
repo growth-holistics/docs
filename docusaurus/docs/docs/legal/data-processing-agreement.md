@@ -9,9 +9,7 @@ slug: /legal/dpa
 Sign the Holistics Data Processing Agreement at: https://go.holistics.io/signdpa
 :::
 
-## Holistics Data Processing Agreement (DPA)
-
-_Last Updated: 28 May 2026_
+_Last Updated: 13 June 2026_
 
 **Definitions**
 
@@ -89,6 +87,7 @@ _Last Updated: 28 May 2026_
 <ol type="a">
    <li>Holistics will only Process Customer Database for the purposes described in this DPA or as otherwise agreed within the scope of the Customer&#39;s Instructions, except where and to the extent otherwise required by applicable law.</li>
    <li>Holistics will only access or use Customer Database to provide the Services ordered by Customer and will not use it for any other Holistics products, services, advertising, or to resell the data.</li>
+   <li>Where Customer enables Holistics&#39; AI-powered features, Holistics will transmit Customer Data to the AI (LLM) Sub-Processors listed in Annex 3 only to the extent necessary to provide those features and in accordance with the data-sharing controls the Customer configures in its AI settings. Holistics will not use Customer Data, and will contractually require that such Sub-Processors do not use Customer Data, to train or improve any machine-learning or AI models. Further detail on the data accessed by each AI feature and the controls available to Customer is maintained at <a href="/docs/ai/data-access-and-policy">https://docs.holistics.io/docs/ai/data-access-and-policy</a>.</li>
    <li>Holistics is not responsible for compliance with any Data Protection Laws applicable to the Customer&#39;s industry that are not applicable to us.</li>
    <li>
    Holistics shall email the customer if we become aware of a confirmed breach and also further

@@ -57,3 +57,16 @@ To change the signatory or contact person, edit the `legal:` values in `_dpa.var
 - **Moving or renaming a file** changes its Docusaurus doc ID, which is referenced in `docusaurus/sidebars.ts` and (for the DPA pieces) read by `export-dpa.mjs`. Update both and run `yarn build` (it throws on broken links).
 - **Cross-links to non-legal docs** (e.g. data centers, data retention) must be absolute (`/docs/security-compliance/...`), since those files are not in this folder. Links between files within `legal/` can stay relative.
 - **Always `yarn build`** after edits here. `onBrokenLinks: 'throw'` is the safety net.
+
+## Retention figures: keep these in sync
+
+Retention periods are stated in more than one place by necessity (the DPA export must be self-contained, so it can't just link out). When a retention period changes, update **all** of these so they don't drift:
+
+| Figure | Authoritative prose | Also restated in |
+|---|---|---|
+| AI conversation data: **30 days**, encrypted at rest | `docs/ai/data-access-and-policy.md` | `annex-subject-matter.md` (Annex 1, retention + categories), `annex-sub-processors.md` (Annex 3, AI sub-processor protections), `security-compliance/data-retention.md` |
+| Temporary Cached Query Results: **min 10 minutes** | `annex-subject-matter.md` (Annex 1) | `data-processing-agreement.md` (definitions, Data Transfers), `annex-sub-processors.md` |
+| Exported files (Excel/CSV): **24 hours** | `annex-subject-matter.md` (Annex 1) | `annex-sub-processors.md` |
+| Metadata & Usage Data / deactivated customers: **180 days** | `annex-subject-matter.md` (Annex 1) | `security-compliance/data-retention.md` |
+
+The product doc (`data-access-and-policy.md`) is the canonical prose for AI specifics; the DPA annexes restate the bare figure and cross-link to it. Vendor-specific settings (ZDR, no-training, no-logging) are worded in Annex 3 as obligations Holistics undertakes with "current configuration" framing, so a provider-side change isn't an automatic misrepresentation — keep that framing.

@@ -9,7 +9,7 @@ slug: /legal/terms
 This page is also available at the short, stable URL https://holistics.io/terms. To download a copy, visit https://go.holistics.io/terms, click **File >** <span style={{ verticalAlign: "middle" }} className="material-icons">download</span> **Download As**, then select your preferred format.
 :::
 
-_Last Updated: 14 May 2025_
+_Last Updated: 13 June 2026_
 
 
 ## **1\. Definitions**
@@ -165,6 +165,18 @@ Upon resolution of the conditions leading to the suspension, Holistics will prom
 **6.7 Suspension for Non-Payment:** If payment for Holistics BI is overdue, Holistics will issue three reminders as outlined in Section 4.12. If the overdue payment is not resolved within 30 days, access to the Service may be suspended.
 
 **6.8 Legacy Products**: For Customers using legacy products from Holistics BI, it is essential to recognize that access to the full suite of features available in newer versions may be limited. Holistics enables Customers to verify their product version in-app within each Individual’s Product. Should a Customer determine they are using a legacy version and wish to upgrade, executing a new Subscription Agreement with Holistics is required to facilitate the transition to the most current product version.
+
+**6.9 AI-Powered Features:** Holistics BI may make available optional features that use artificial intelligence and large language models ("AI Features") to assist Customers with tasks such as exploring data, generating analytics code, and producing summaries and descriptions.
+
+* **6.9.1 Optional and Customer-Controlled:** AI Features are optional and operate only where enabled by the Customer. The Customer controls what data is shared with the AI Features through its in-app AI settings. The data accessed by each feature and the controls available to the Customer are described at \[[https://docs.holistics.io/docs/ai/data-access-and-policy](https://docs.holistics.io/docs/ai/data-access-and-policy)\].
+
+* **6.9.2 Output Disclaimer:** AI Features generate output using probabilistic models and may produce information that is inaccurate, incomplete, or otherwise unreliable, and does not constitute professional advice. The Customer is responsible for reviewing and validating any AI output before relying on it or using it for any business, financial, legal, or other decision. AI Features form part of the Subscription Service and are provided "as is"; the disclaimers in Section 9.5 apply to them.
+
+* **6.9.3 Ownership of Output:** As between the parties, the Customer's inputs to the AI Features remain Customer Data, and Holistics claims no ownership over the output generated for the Customer from those inputs. Holistics does not use Customer Data to train or improve its own or any third party's AI or machine-learning models, and contractually requires its AI sub-processors not to do so, as set out in the DPA and its Annexes.
+
+* **6.9.4 AI Sub-Processors:** Where AI Features operate under Holistics' own provider keys, the AI (LLM) providers act as Holistics sub-processors and are listed in Annex 3 of the DPA. Where the Customer supplies its own provider key (bring-your-own-key), the Customer engages that provider directly under the Customer's own agreement, and that provider is not a Holistics sub-processor for the processing performed under the Customer's key.
+
+* **6.9.5 Acceptable Use:** The Customer will not use the AI Features in violation of applicable law, any third party's rights, or the usage policies of the underlying AI providers, and will not use them to develop a competing product or model.
 
 ## **7\. Individual Product Terms for Holistics dbdiagram and dbdocs.**
 

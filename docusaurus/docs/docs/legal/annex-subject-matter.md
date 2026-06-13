@@ -9,7 +9,7 @@ slug: /legal/annex-subject-matter
 This is a part of our [Data Processing Agreement (DPA)](/legal/dpa).
 :::
 
-**Last updated**: 12 June 2026
+**Last updated**: 13 June 2026
 
 ## A. List of parties
 
@@ -63,6 +63,10 @@ The personal data transferred concern the following categories of data subjects 
 
    When a dashboard widget is exported into Excel/CSV file, the file will also be temporarily stored in Holistics' file storage system.
 
+3. **AI Interaction Data (from Customer End Users who use AI-powered features)**
+
+   Where the Customer enables Holistics' AI-powered features, the data transferred to the AI (LLM) Sub-processors listed in [Annex 3](/legal/annex-sub-processors) comprises the inputs the Customer chooses to share through its AI settings: object metadata (always), and, where enabled by the Customer, a small sample of source column values and chart result data. To the extent any of this data contains Personal Data, its categories are determined and controlled solely by the Customer. The data accessed by each feature and the controls available to the Customer are described at [https://docs.holistics.io/docs/ai/data-access-and-policy](https://docs.holistics.io/docs/ai/data-access-and-policy).
+
 ### Sensitive data transferred and applied restrictions or safeguards
 
 The parties do not anticipate the transfer of sensitive data. In the event sensitive data is stored in Customer's Database, Customer has the flexibility to restrict or isolate sensitive data from the database user credential account that is used to connect to Holistics Software.
@@ -75,6 +79,8 @@ On a continuous basis, each time a dashboard or query is loaded by a user or exe
 
 Holistics will process data for the purposes of providing the Subscription Services to Customer in accordance with the Holistics Terms of Service ("Terms").
 
+Where the Customer enables AI-powered features, the purpose also includes transmitting the data described above to the AI (LLM) Sub-processors listed in [Annex 3](/legal/annex-sub-processors) to generate the requested AI responses, subject to the protections set out in this DPA and that Annex.
+
 ### Period for which data will be retained
 
 Temporary Cached Query Results will be stored for a minimum of 10 minutes (or higher) from the time the dashboard is first accessed.
@@ -82,6 +88,8 @@ Temporary Cached Query Results will be stored for a minimum of 10 minutes (or hi
 Exported files (Excel/CSV downloads) are stored for up to 24 hours before they expire automatically.
 
 Holistics Metadata and Usage Data (From Customer End Users) will be removed after 180 days after the Term expires, or earlier upon request by Customer.
+
+AI Interaction Data (conversations with AI-powered features) is encrypted at rest and retained for 30 days, after which it expires and is deleted.
 
 ### Competent supervisory authority
 

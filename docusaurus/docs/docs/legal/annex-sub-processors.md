@@ -9,7 +9,7 @@ slug: /legal/annex-sub-processors
 This is a part of our [Data Processing Agreement (DPA)](/legal/dpa).
 :::
 
-**Last updated**: 12 June 2026
+**Last updated**: 13 June 2026
 
 &quot;Sub-Processors for Customer Database&quot; refers to the service providers that are used by Holistics as described in the DPA ([https://docs.holistics.io/legal/dpa](https://docs.holistics.io/legal/dpa)).
 
@@ -48,5 +48,15 @@ These sub-processors process Holistics metadata and usage data for internal anal
 ### LLM provider keys (bring-your-own-key)
 
 By default, Holistics uses its own keys with the LLM providers listed in this Annex (OpenAI and Anthropic), and those providers act as Holistics sub-processors for the AI-powered features. Where the Customer uses the bring-your-own-key (BYOK) option and supplies its own LLM provider API key, the Customer engages that provider directly under the Customer&#39;s own account and agreement, and that provider is not a Holistics sub-processor for the processing performed under the Customer&#39;s key.
+
+### AI sub-processor data protections
+
+For the AI (LLM) sub-processors that operate under Holistics&#39; own keys (currently OpenAI and Anthropic), Holistics configures the processing so that the provider:
+
+- does not use Customer Data to train or improve its models;
+- operates under zero or minimal data retention, so that Customer Data is not retained by the provider after the response is returned; and
+- does not log the content of API requests, where the provider offers that control.
+
+These configurations form part of the data protection terms Holistics imposes on its sub-processors under the &quot;Customer Database Sub-Processors&quot; section of the [DPA](/legal/dpa). The specific provider settings reflect each provider&#39;s current capabilities and may change as providers update their offerings; where a setting changes, Holistics will maintain protections that are materially equivalent. The current configuration and the controls available to the Customer are described at [https://docs.holistics.io/docs/ai/data-access-and-policy](https://docs.holistics.io/docs/ai/data-access-and-policy).
 
 %%SIGNATORY%%

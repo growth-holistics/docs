@@ -389,6 +389,18 @@ Official text: https://ico.org.uk/for-organisations/guide-to-data-protection/gui
 // ---- assemble the full document -----------------------------------------
 let master = read('data-processing-agreement.md');
 
+// Document title. The body no longer carries an in-body heading (it duplicated
+// the frontmatter title on the web page), so inject it here as the .docx's
+// top heading. Derived from sidebar_label with a "Holistics" prefix, matching
+// export-doc.mjs, so the export keeps its "Holistics Data Processing Agreement
+// (DPA)" header.
+const dpaFm = (master.match(/^---\n([\s\S]*?)\n---\n/) || [])[1];
+const dpaMeta = dpaFm ? yaml.load(dpaFm) || {} : {};
+const dpaAutoTitle = dpaMeta.sidebar_label || dpaMeta.title || 'Data Processing Agreement';
+const docTitle = /^holistics\b/i.test(dpaAutoTitle)
+  ? dpaAutoTitle
+  : `Holistics ${dpaAutoTitle}`;
+
 // The main body ends with the %%SIGNATORY%% token (the signature block). The
 // annexes (1-3) each live in their own file and are only linked from the DPA
 // page, so we reassemble the full document from those files here, appended
@@ -402,6 +414,7 @@ if (splitAt === -1) {
 const beforeAnnex = master.slice(0, splitAt + SPLIT.length);
 
 const full = [
+  `## ${docTitle}`,
   clean(beforeAnnex).trim(),
   annexBody('annex-subject-matter.md', 'Annex 1: Subject Matter and Details of Data Processing'),
   annexBody('annex-security-measures.md', 'Annex 2: Security Measures'),

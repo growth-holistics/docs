@@ -9,7 +9,7 @@ slug: /legal/privacy-policy
 This page is also available at the short, stable URL **holistics.io/privacy** — easy to bookmark, cite in contracts, and send.
 :::
 
-_Updated: 12 Jun 2026_
+_Updated: 12 June 2026_
 
 Holistics understands you care how information about you is collected and used. Holistics is committed to protecting the privacy of individuals who interact with us. This Holistics Privacy Policy (“Privacy Policy”) describes Holistics Software Pte Ltd and its affiliated entities (collectively “Holistics”) privacy practices for our websites, services, and apps that link to this policy. This policy also details our privacy practices related to Holistics marketing, advertising, and company events.
 
