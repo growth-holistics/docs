@@ -5,10 +5,6 @@ description: "Learn more about Data Processing Agreement in Holistics here"
 slug: /legal/dpa
 ---
 
-<head>
-   <meta name="robots" content="noindex, nofollow"/>
-</head>
-
 :::tip Where to sign this document
 Sign the Holistics Data Processing Agreement at: https://go.holistics.io/signdpa
 :::
@@ -166,6 +162,7 @@ _Last Updated: 28 May 2026_
         </ol>
     </li>
     <li>Customer is responsible to remove the network connection between Customer Database and the Holistics Software Instance should they terminate the Subscription Service.</li>
+    <li>Customer may choose to connect or enable integrations with third-party services using the Customer&#39;s own accounts or credentials (for example, messaging, spreadsheet, source control, or data transformation tools). Such third-party services are not Holistics sub-processors; the Customer&#39;s use of them is governed by the Customer&#39;s own agreement with the relevant provider, and Holistics transmits data to them solely on the Customer&#39;s Instruction.</li>
  </ol>
 
 ### Customer Database Sub-Processors
@@ -215,13 +212,14 @@ _Last Updated: 28 May 2026_
   <li>
     <strong>Relationship between Customer and Holistics:</strong>
     <ol type="a">
-      <li>Holistics is the Processor of the Customer Database for the purposes described in the Terms.</li>
+      <li>Holistics is the Processor of the Customer Database for the purposes described in the Terms. Holistics is the Processor regardless of whether Customer is itself a controller or a processor of that data; the distinction below determines only which Module of the EU SCCs applies, not Holistics' role.</li>
       <li>
-        If Customer:
+        The EU SCCs (<a href="/legal/annex-eu-scc">Annex 4</a>) incorporate both Modules, and the applicable Module is determined automatically by Customer's role with respect to the relevant data (no separate election is required):
         <ol type="a">
-          <li>is the Controller of data (which may include Personal Data and Data Subjects) stored in the Customer Database, then SCC Module 2 applies (Annex 4A - Controller to Processor);</li>
-          <li>is the Processor of data stored in the Customer Database, then SCC Module 3 applies (Annex 4B - Processor to Processor).</li>
+          <li>where, and to the extent that, Customer is the Controller of data (which may include Personal Data and Data Subjects) stored in the Customer Database, SCC Module 2 (Controller to Processor) applies;</li>
+          <li>where, and to the extent that, Customer is the Processor of data stored in the Customer Database (for example, where Customer embeds the Subscription Services and processes its own customers' data on their behalf), SCC Module 3 (Processor to Processor) applies.</li>
         </ol>
+        Where Customer's role is mixed, each Module applies to the corresponding processing.
       </li>
       <li>Holistics and the Customer shall be separately responsible for conforming with such statutory data protection regulations as are applicable to them.</li>
     </ol>
@@ -354,8 +352,7 @@ These documents always form part of this DPA:
 
 These annexes apply to the Customer where relevant:
 
-- [Annex 4A: EU SCC Module 2 (Controller to Processor)](/legal/annex-eu-scc-controller-to-processor)
-- [Annex 4B: EU SCC Module 3 (Processor to Processor)](/legal/annex-eu-scc-processor-to-processor)
+- [Annex 4: EU Standard Contractual Clauses](/legal/annex-eu-scc) (incorporating Module 2 (Controller to Processor) and Module 3 (Processor to Processor); the applicable Module is determined by Customer's role)
 - [Annex 5: UK SCC (Controller to Processor)](/legal/annex-uk-scc)
 
 %%SIGNATORY%%

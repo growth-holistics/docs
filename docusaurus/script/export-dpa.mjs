@@ -367,16 +367,18 @@ function annexBody(file, heading) {
 // them; the website annex pages keep the full text as a convenience reference.
 const sccByReference = `## Annex 4: Standard Contractual Clauses (incorporated by reference)
 
-The Standard Contractual Clauses identified below are incorporated into this DPA by reference and form an integral part of it. The applicable Module is determined by the Customer's role as selected in **Annex 1.A**, and the Appendix/Annexes to the Standard Contractual Clauses are populated by **Annex 1** (Subject Matter and Details of Data Processing), **Annex 2** (Security Measures) and **Annex 3** (List of Holistics Sub-Processors) of this DPA.
+The Standard Contractual Clauses identified below are incorporated into this DPA by reference and form an integral part of it. The applicable Module is determined by the Customer's actual role under European Data Protection Law (see **Annex 1.A**), and the Appendix/Annexes to the Standard Contractual Clauses are populated by **Annex 1** (Subject Matter and Details of Data Processing), **Annex 2** (Security Measures) and **Annex 3** (List of Holistics Sub-Processors) of this DPA.
 
 By signing this DPA, the parties are deemed to have executed the Standard Contractual Clauses identified below as of the effective date of this DPA. No signature in addition to this DPA is required.
 
-**(a) EU Standard Contractual Clauses.** The Standard Contractual Clauses approved by European Commission Implementing Decision (EU) 2021/914 of 4 June 2021, in their official published form:
+**(a) EU Standard Contractual Clauses.** The Standard Contractual Clauses approved by European Commission Implementing Decision (EU) 2021/914 of 4 June 2021, in their official published form, comprising:
 
-- **Module Two (Controller to Processor)** — applies where the Customer is a controller (see Annex 1.A). Referred to elsewhere in this DPA as Annex 4A.
-- **Module Three (Processor to Processor)** — applies where the Customer is a processor (see Annex 1.A). Referred to elsewhere in this DPA as Annex 4B.
+- **Module Two (Controller to Processor)** — applies, to the extent that the Customer acts as a controller of the personal data in the Customer Database; and
+- **Module Three (Processor to Processor)** — applies, to the extent that the Customer acts as a processor on behalf of one or more third-party controllers (for example, in embedded analytics deployments).
 
-Official text: https://eur-lex.europa.eu/eli/dec_impl/2021/914/oj. Unmodified convenience copies are published at https://docs.holistics.io/legal/annex-eu-scc-controller-to-processor (Annex 4A) and https://docs.holistics.io/legal/annex-eu-scc-processor-to-processor (Annex 4B).
+The applicable Module is determined by the Customer's actual role under European Data Protection Law (see Annex 1.A); where the role is mixed, each Module applies to the corresponding processing. These Clauses are referred to elsewhere in this DPA as Annex 4.
+
+Official text: https://eur-lex.europa.eu/eli/dec_impl/2021/914/oj. An unmodified convenience copy (both Modules) is published at https://docs.holistics.io/legal/annex-eu-scc.
 
 **(b) UK International Data Transfer Addendum.** The International Data Transfer Addendum to the EU Commission Standard Contractual Clauses, version B1.0, issued by the UK Information Commissioner under section 119A of the Data Protection Act 2018 and in force from 21 March 2022, applies to Restricted Transfers subject to the UK GDPR (referred to elsewhere in this DPA as Annex 5).
 
