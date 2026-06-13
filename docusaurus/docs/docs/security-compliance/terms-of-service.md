@@ -9,7 +9,7 @@ slug: /legal/terms
 This page is also available at the short, stable URL https://holistics.io/terms. To download a copy, visit https://go.holistics.io/terms, click **File >** <span style={{ verticalAlign: "middle" }} className="material-icons">download</span> **Download As**, then select your preferred format.
 :::
 
-_Last Updated: 14 May 2025 (from 24 December 2024)_
+_Last Updated: 14 May 2025_
 
 
 ## **1\. Definitions**
