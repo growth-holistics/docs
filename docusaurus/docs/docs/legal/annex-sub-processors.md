@@ -47,11 +47,11 @@ These sub-processors process Holistics metadata and usage data for internal anal
 
 ### LLM provider keys (bring-your-own-key)
 
-By default, Holistics uses its own keys with the LLM providers listed in this Annex (OpenAI and Anthropic), and those providers act as Holistics sub-processors for the AI-powered features. Where the Customer uses the bring-your-own-key (BYOK) option and supplies its own LLM provider API key, the Customer engages that provider directly under the Customer&#39;s own account and agreement, and that provider is not a Holistics sub-processor for the processing performed under the Customer&#39;s key.
+For the customer-facing AI-powered features, Holistics uses its own key with OpenAI by default, and OpenAI acts as a Holistics sub-processor for those features. Anthropic appears in this Annex because Holistics engages it as a sub-processor for its own internal usage and metadata analytics (see &quot;Usage and Metadata Sub-processors&quot; above); it is not a default provider for the customer-facing AI-powered features. Where the Customer uses the bring-your-own-key (BYOK) option and supplies its own LLM provider API key (for example, an OpenAI or Anthropic key), the Customer engages that provider directly under the Customer&#39;s own account and agreement, and that provider is not a Holistics sub-processor for the processing performed under the Customer&#39;s key.
 
 ### AI sub-processor data protections
 
-For the AI (LLM) sub-processors that operate under Holistics&#39; own keys (currently OpenAI and Anthropic), Holistics configures the processing so that the provider:
+For the AI (LLM) sub-processor that processes Customer Data to provide the customer-facing AI-powered features under Holistics&#39; own key (currently OpenAI), Holistics configures the processing so that the provider:
 
 - does not use Customer Data to train or improve its models;
 - operates under zero or minimal data retention, so that Customer Data is not retained by the provider after the response is returned; and
