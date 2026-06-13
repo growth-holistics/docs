@@ -9,6 +9,7 @@ slug: /legal/annex-uk-scc
 This is a part of our [Data Processing Agreement (DPA)](/legal/dpa).
 :::
 
+**Last updated**: 12 June 2026
 
 **Note:** If there are actual differences between the official UK SCC Module ([published by the ICO](https://ico.org.uk/for-organisations/guide-to-data-protection/guide-to-the-general-data-protection-regulation-gdpr/international-data-transfer-agreement-and-guidance/)) and this version below, the official UK SCC Module prevails.
 

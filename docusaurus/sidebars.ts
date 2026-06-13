@@ -1294,6 +1294,7 @@ const sidebars = {
                   label: "DPA",
                   collapsed: true,
                   items: [
+                    "docs/legal/archive/data-processing-agreement/2026-05-28",
                     "docs/legal/archive/data-processing-agreement/2022-08-24",
                     "docs/legal/archive/data-processing-agreement/2022-03-15",
                     "docs/legal/archive/data-processing-agreement/2021-12-13",

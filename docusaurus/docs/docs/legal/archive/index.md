@@ -13,10 +13,11 @@ This archive keeps superseded versions of our legal and compliance documents so 
 
 ## Data Processing Agreement (DPA)
 
-Current version: [Data Processing Agreement](/legal/dpa) (28 May 2026).
+Current version: [Data Processing Agreement](/legal/dpa) (12 June 2026).
 
 | Effective date | Archived version |
 | --- | --- |
+| 28 May 2026 | [View](/legal/archive/data-processing-agreement/2026-05-28) |
 | 24 August 2022 | [View](/legal/archive/data-processing-agreement/2022-08-24) |
 | 15 March 2022 | [View](/legal/archive/data-processing-agreement/2022-03-15) |
 | 13 December 2021 | [View](/legal/archive/data-processing-agreement/2021-12-13) |

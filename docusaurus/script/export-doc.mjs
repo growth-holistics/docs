@@ -10,10 +10,15 @@
  * <ol type="a"> lettered lists and signatory <table> survive as native,
  * editable Word lists/tables.
  *
- *   node script/export-doc.mjs --in docs/docs/security-compliance/terms-of-service.md
+ *   node script/export-doc.mjs --in docs/docs/legal/terms-of-service.md
  *   node script/export-doc.mjs --in <md> --out /tmp/x.docx
+ *   node script/export-doc.mjs --in <md> --signatory      # append a signing block
+ *   node script/export-doc.mjs --in <md> --title "Custom Title"
  *
- * Output defaults to dpa-export/<source-basename>.docx. Requires Pandoc on PATH.
+ * The document title comes from the source's sidebar_label (title case) by
+ * default; --title overrides it. --signatory appends the signature block to the
+ * .docx only (it is never a token in the Markdown, so it stays off the public
+ * site). Output defaults to dpa-export/<source-basename>.docx. Requires Pandoc.
  */
 
 import fs from 'fs';
@@ -25,7 +30,7 @@ import yaml from 'js-yaml';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DOCS_ROOT = path.resolve(__dirname, '..'); // docusaurus/
-const SEC = path.join(DOCS_ROOT, 'docs/docs/security-compliance');
+const SEC = path.join(DOCS_ROOT, 'docs/docs/legal');
 
 // ---- args ---------------------------------------------------------------
 const args = process.argv.slice(2);
@@ -303,12 +308,50 @@ function postProcessDocx(docxPath) {
 }
 
 // ---- run ----------------------------------------------------------------
-const resolved = resolveTokens(clean(fs.readFileSync(inPath, 'utf8')))
+const rawSrc = fs.readFileSync(inPath, 'utf8');
+
+// Title for the .docx heading. The website renders the title from frontmatter,
+// but clean() strips frontmatter, so without this the export would have no
+// header (unlike the DPA, whose title is a heading in its body). Prefer
+// sidebar_label: per the docs style guide the frontmatter `title` is sentence
+// case ("Terms of service") for the web page, while sidebar_label is title
+// case ("Terms of Service") — the latter reads correctly as a document title
+// and matches the left nav. Override with --title; prepend it as an H1 below.
+const fmMatch = rawSrc.match(/^---\n([\s\S]*?)\n---\n/);
+const frontmatter = fmMatch ? yaml.load(fmMatch[1]) || {} : {};
+const titleArg = getArg('title', null);
+// Auto-derived titles get a "Holistics" prefix so a standalone export reads as
+// a branded legal document ("Holistics Terms of Service"), consistent with the
+// DPA's "Holistics Data Processing Agreement". Skip the prefix if it is already
+// there; an explicit --title is always used verbatim.
+const autoTitle = frontmatter.sidebar_label || frontmatter.title || base;
+const docTitle =
+  titleArg ?? (/^holistics\b/i.test(autoTitle) ? autoTitle : `Holistics ${autoTitle}`);
+
+// Optionally append the signature block (export only). Deliberately NOT a
+// %%SIGNATORY%% token in the Markdown: that would render on the public docs
+// site too. Pass --signatory to add it just to the .docx, reusing the DPA's
+// signatory block from _dpa.vars.yml for the chosen profile.
+const wantSignatory = args.includes('--signatory');
+
+let cleaned = clean(rawSrc);
+if (wantSignatory && !/%%SIGNATORY%%/.test(cleaned)) {
+  cleaned += '\n\n%%SIGNATORY%%';
+}
+
+let resolved = resolveTokens(cleaned)
   // blank paragraph after "Last Updated" so it isn't crammed against the next line
   .replace(
     /^(_Last Updated:[^\n]*_|\*\*Last updated\*\*:[^\n]*)$/gim,
     '$1\n\n&nbsp;',
   );
+
+// Prepend the document title as a heading, unless the body already opens with
+// its own heading. Use H2 (##) to match the DPA export's title level (and the
+// reference doc's heading styling).
+if (docTitle && !/^\s*#{1,6}\s/.test(resolved)) {
+  resolved = `## ${docTitle}\n\n${resolved}`;
+}
 
 fs.mkdirSync(path.dirname(outPath), {recursive: true});
 const mdPath = outPath.replace(/\.docx$/, '') + '.md';

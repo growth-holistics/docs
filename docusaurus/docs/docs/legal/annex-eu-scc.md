@@ -9,6 +9,8 @@ slug: /legal/annex-eu-scc
 This is a part of our [Data Processing Agreement (DPA)](/legal/dpa).
 :::
 
+**Last updated**: 12 June 2026
+
 **Note:** If there are actual differences between the official EU SCCs ([Commission Implementing Decision (EU) 2021/914](https://eur-lex.europa.eu/eli/dec_impl/2021/914/oj)) and this version below, the official EU SCCs prevail.
 
 ---
