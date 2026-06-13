@@ -47,7 +47,7 @@ These sub-processors process Holistics metadata and usage data for internal anal
 
 ### LLM provider keys (bring-your-own-key)
 
-For the customer-facing AI-powered features, Holistics uses its own key with OpenAI by default, and OpenAI acts as a Holistics sub-processor for those features. Anthropic appears in this Annex because Holistics engages it as a sub-processor for its own internal usage and metadata analytics (see &quot;Usage and Metadata Sub-processors&quot; above); it is not a default provider for the customer-facing AI-powered features. Where the Customer uses the bring-your-own-key (BYOK) option and supplies its own LLM provider API key (for example, an OpenAI or Anthropic key), the Customer engages that provider directly under the Customer&#39;s own account and agreement, and that provider is not a Holistics sub-processor for the processing performed under the Customer&#39;s key.
+For the customer-facing AI-powered features, Holistics uses its own key with OpenAI by default, and OpenAI acts as a Holistics sub-processor for those features. Where the Customer uses the bring-your-own-key (BYOK) option and supplies its own LLM provider API key (for example, an OpenAI or Anthropic key), the Customer engages that provider directly under the Customer&#39;s own account and agreement, and that provider is not a Holistics sub-processor for the processing performed under the Customer&#39;s key.
 
 ### AI sub-processor data protections
 
