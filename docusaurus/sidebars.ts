@@ -1280,8 +1280,7 @@ const sidebars = {
             { type: "doc", id: "docs/security-compliance/annex-subject-matter", label: "Annex 1: Subject Matter" },
             { type: "doc", id: "docs/security-compliance/annex-security-measures", label: "Annex 2: Security Measures" },
             { type: "doc", id: "docs/security-compliance/annex-sub-processors", label: "Annex 3: Sub-processors" },
-            { type: "doc", id: "docs/security-compliance/annex-eu-scc-controller-to-processor", label: "Annex 4A: EU SCC (C2P)" },
-            { type: "doc", id: "docs/security-compliance/annex-eu-scc-processor-to-processor", label: "Annex 4B: EU SCC (P2P)" },
+            { type: "doc", id: "docs/security-compliance/annex-eu-scc", label: "Annex 4: EU SCC" },
             { type: "doc", id: "docs/security-compliance/annex-uk-scc", label: "Annex 5: UK SCC" },
             "docs/security-compliance/privacy-policy",
             {

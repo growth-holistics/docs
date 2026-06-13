@@ -22,16 +22,22 @@ The data exporter is the Customer, a non-Holistics entity, as defined in the Hol
 | **Contact person's name** |  | %%CONTACT_NAME%% |
 | **Contact person's position** |  | %%CONTACT_POSITION%% |
 | **Contact person's email** |  | %%CONTACT_EMAIL%% |
-| **Role** | See selection below | Processor |
+| **Role** | Controller or Processor, determined by operation of the clause below | Processor |
 | **Activities relevant to the data transferred under these Clauses** | Processing of Personal Data in connection with Customer's use of the Holistics Subscription Services under the Holistics Terms of Service ("Terms"). | Processing of Personal Data in connection with Customer's use of the Holistics Subscription Services under the Holistics Terms of Service ("Terms"). |
 
-**Customer Role (check where it applies):**
+&nbsp;
 
-☐ EU Controller, EU SCC Module 2 applies (Controller to Processor): [Annex 4A](/legal/annex-eu-scc-controller-to-processor)
+**Customer role:**
 
-☐ EU Controller, EU SCC Module 2 applies (Processor to Processor): [Annex 4B](/legal/annex-eu-scc-processor-to-processor)
+Customer's role, and therefore the applicable transfer mechanism, is determined by the actual nature of Customer's processing under applicable Data Protection Laws. No box needs to be checked, and an unstated role does not affect the protections that apply:
 
-☐ UK Controller, UK SCC applies (Processor to Processor): [Annex 5](/legal/annex-uk-scc)
+- Where, and to the extent that, **Customer acts as a controller**, EU SCC Module 2 (Controller to Processor) applies under [Annex 4: EU SCC](/legal/annex-eu-scc).
+- Where, and to the extent that, **Customer acts as a processor** on behalf of one or more third-party controllers (for example, in embedded analytics deployments), EU SCC Module 3 (Processor to Processor) applies under [Annex 4: EU SCC](/legal/annex-eu-scc).
+- Where Customer's processing is subject to the **UK GDPR**, the UK SCC applies under [Annex 5: UK SCC](/legal/annex-uk-scc), regardless of whether Customer is a controller or processor.
+
+Where Customer's role is mixed (controller for some personal data, processor for other personal data), each mechanism applies to the corresponding processing.
+
+For Module 3 (Processor to Processor), the controller(s) on whose behalf Customer processes the personal data are the controllers identified by Customer; where not separately identified, they are the controllers on whose behalf Customer connects the relevant Customer Database to the Subscription Services. Customer will, on Holistics' reasonable request, supply the information about such controllers that the GDPR requires Holistics to maintain.
 
 ## B. Description of transfer
 

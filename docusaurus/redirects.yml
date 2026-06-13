@@ -1891,10 +1891,8 @@ redirects:
     dst: /legal/annex-security-measures
   - src: /docs/security-compliance/annex-sub-processors
     dst: /legal/annex-sub-processors
-  - src: /docs/security-compliance/annex-eu-scc-controller-to-processor
-    dst: /legal/annex-eu-scc-controller-to-processor
-  - src: /docs/security-compliance/annex-eu-scc-processor-to-processor
-    dst: /legal/annex-eu-scc-processor-to-processor
+  - src: /docs/security-compliance/annex-eu-scc
+    dst: /legal/annex-eu-scc
   - src: /docs/security-compliance/annex-uk-scc
     dst: /legal/annex-uk-scc
 
@@ -1916,3 +1914,9 @@ redirects:
   # 2026-06-12: library overview page renamed from intro to index so the category itself links to the gallery (no separate Overview nav item)
   - src: /docs/charts/custom-charts/library/intro
     dst: /docs/charts/custom-charts/library/
+
+  # 2026-06-13: consolidated EU SCC Module 2 (4A) and Module 3 (4B) into a single Annex 4 (one instrument, module selected by Customer's role)
+  - src: /legal/annex-eu-scc-controller-to-processor
+    dst: /legal/annex-eu-scc
+  - src: /legal/annex-eu-scc-processor-to-processor
+    dst: /legal/annex-eu-scc

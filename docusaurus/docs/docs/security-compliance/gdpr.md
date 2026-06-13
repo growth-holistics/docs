@@ -34,8 +34,7 @@ You can read the [Data Processing Agreement (DPA)](data-processing-agreement.md)
 ### International data transfers
 When we transfer European personal data to a country that doesn't have an adequacy decision, we rely on the Standard Contractual Clauses (SCCs) approved by the European Commission and the UK. These are attached to the DPA as annexes, and the one that applies depends on your role:
 
-- [Annex 4A: EU SCC Module 2 (Controller to Processor)](annex-eu-scc-controller-to-processor.md), when you are the controller of the data.
-- [Annex 4B: EU SCC Module 3 (Processor to Processor)](annex-eu-scc-processor-to-processor.md), when you are a processor acting on behalf of your own customers.
+- [Annex 4: EU Standard Contractual Clauses](annex-eu-scc.md). This single annex incorporates both EU SCC Module 2 (Controller to Processor) and Module 3 (Processor to Processor). The module that applies is determined automatically by your role: Module 2 where you are the controller of the data, and Module 3 where you are a processor acting on behalf of your own customers (as is common with embedded analytics).
 - [Annex 5: UK SCC (Controller to Processor)](annex-uk-scc.md), for transfers subject to the UK GDPR.
 
 ### Security measures
