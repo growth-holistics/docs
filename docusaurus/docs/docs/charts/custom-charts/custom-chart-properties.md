@@ -3,22 +3,27 @@ title: "Custom Chart Properties"
 description: "A reference of available Custom Chart properties"
 slug: /docs/charts/custom-chart-properties
 ---
+:::info Note
+The examples in this doc use Vega-lite (`template: @vgl`). If you prefer Vega, use `@vg` instead, but note that the chart template structure will differ. Refer to the [official Vega documentation](https://vega.github.io/vega/docs/) for details.
+:::
 
 ## Overview
 
-Below is a listing of all basic properties in a Custom Chart definition
+Below is a listing of all properties in a custom chart definition.
 
-<!-- TODO: Update with holisticsConfig -->
-```json
-CustomChart {
+```aml
+CustomChartDef chart_name {
+  label: String
+  description (optional): String
+
   fields {
     field (multiple) {
       label (optional): String
       type: 'dimension' | 'measure'
       sort (optional) {
-      apply_order (optional): Number
-      direction: 'asc' | 'desc'
-        }
+        apply_order (optional): Number
+        direction: 'asc' | 'desc'
+      }
       data_type (optional): 'string' | 'number' | 'boolean' | 'date'
     }
   }
@@ -33,10 +38,18 @@ CustomChart {
   }
 
   template: @vgl {
-    // Vega Lite JSON Specifications
+    // Vega-lite JSON specifications
   };;
 }
 ```
+
+## Top-level properties
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `chart_name` | identifier | Yes | Unique AML identifier for the definition. Must be snake_case (e.g. `my_bar_chart`). |
+| `label` | string | Yes | Display name shown in the chart picker. |
+| `description` | string | No | Short description shown in the chart picker. |
 
 ## Runtime data
 
@@ -50,11 +63,11 @@ Runtime data is the data generated while the code is running. It is not possible
 
 - **`format`**
 
-  Refer to the current field’s format
+  Refer to the current field's format
 
 - **`type`**
 
-  Refer to the current field’s data type
+  Refer to the current field's data type
 
 #### `option <name>`
 
@@ -66,8 +79,10 @@ Runtime data is the data generated while the code is running. It is not possible
 
 Suppose we have a Custom Chart definition as below:
 
-```json
-CustomChart {
+```aml
+CustomChartDef bar_chart {
+  label: 'Bar Chart'
+
   fields {
     field a {                    // "a" is the field name
       type: "dimension"
@@ -156,17 +171,17 @@ Suppose the user drags `Created_at` field into `field a` and `Revenue` field int
 
 **Syntax:** `field <field_name>`
 
-### `type` (string) 
+### `type` (string)
 
-**Description:** Specify if the field is a dimension or measure. If you set “measure”, any field dragged in this section will be aggregated.
+**Description:** Specify if the field is a dimension or measure. If you set "measure", any field dragged in this section will be aggregated.
 
-This is a **required** field. 
+This is a **required** field.
 
-All valid values for `type` are: “dimension” || “measure”.
+All valid values for `type` are: "dimension" || "measure".
 
-**Note**: Example charts from Vega-Lite library usually define aggregation within their codes, therefore you do not need to aggregate once more in Holistics. If you reuse those codes, it’s recommended to use the `type` “dimension” for all fields.
+**Note**: Example charts from Vega-Lite library usually define aggregation within their codes, therefore you do not need to aggregate once more in Holistics. If you reuse those codes, it's recommended to use the `type` "dimension" for all fields.
 
-###`label`(string)
+### `label` (string)
 
 **Description:** The field name, displayed in visualization settings to help users understand what it means.
 
@@ -178,7 +193,7 @@ This is an **optional** field.
 **Description:** `sort` has two properties:
 
 - `direction`: Specify the direction that the field should be sorted. All valid values for `direction` are: "asc" || "desc".
-- `apply_order`: Specify the order that the field should be sorted relative to other fields. Accepts a numeric value. 
+- `apply_order`: Specify the order that the field should be sorted relative to other fields. Accepts a numeric value.
 
 This is an **optional** field.
 
@@ -189,7 +204,7 @@ This is an **optional** field.
 
 This is an **optional** field.
 
-All valid values for `type` are: “string” || ”number” || “boolean” || “date”.
+All valid values for `type` are: "string" || "number" || "boolean" || "date".
 
 
 ## Option definition properties
@@ -198,9 +213,9 @@ All valid values for `type` are: “string” || ”number” || “boolean” |
 
 ### `type` (string) (required)
 
-**Description:** This property determines how the option will be displayed in the STYLES tab. 
+**Description:** This property determines how the option will be displayed in the STYLES tab.
 
-All valid values for `types` are: "input" || "number-input" || "toggle" ||  "radio" || "select" || "color-picker". 
+All valid values for `types` are: "input" || "number-input" || "toggle" ||  "radio" || "select" || "color-picker".
 
 #### "input" type
 **Description:** This type of option renders a text input in the **Settings** section, and will accept a text input from users.
@@ -209,7 +224,7 @@ All valid values for `types` are: "input" || "number-input" || "toggle" ||  "rad
 
 **Sample code:**
 
-```
+```aml
 option my_text_input_option{
   type: 'input',
   default_value: 'Some default value here'
@@ -219,7 +234,7 @@ option my_text_input_option{
 - After defining this option, you can access its value using this syntax:
 
   ``` 
-  @{{ options.my_text_input_option.value }}
+  @{options.my_text_input_option.value}
   ```
 
 
@@ -231,7 +246,7 @@ option my_text_input_option{
 
 **Sample code:**
 
-```
+```aml
 option my_number_input_option{
   type: 'number-input',
   default_value: 1
@@ -241,10 +256,10 @@ option my_number_input_option{
 **Notes:** 
 - After defining this option, you can access its value using this syntax: 
   ```
-  @{{ options.my_number_input_option.value }}
+  @{options.my_number_input_option.value}
   ```
 
-#### "option" type
+#### "toggle" type
 
 **Description:** This option type renders a toggle element, and accepts a Boolean value (true/false).
 <img alt="" title="" src="https://cdn.holistics.io/docs/custom-chart/types2.png" width="432" height="118" />
@@ -252,7 +267,7 @@ option my_number_input_option{
 
 **Sample code:**
 
-```
+```aml
 option my_toggle_option{
   type: 'toggle',
   default_value: false
@@ -262,7 +277,7 @@ option my_toggle_option{
 **Notes:** 
 - After defining this option, you can access its value using this syntax:
   ```
-  @{{ options.my_toggle_option.value }}
+  @{options.my_toggle_option.value}
   ```
 
 #### "radio" type
@@ -273,7 +288,7 @@ option my_toggle_option{
 
 **Sample code:**
 
-```
+```aml
 option my_radio_option{
   type: 'radio',
   options: ['option 1', 'option 2', 'option 3', 'option 4'] // list all your options here
@@ -284,7 +299,7 @@ option my_radio_option{
 **Notes:** 
 - After defining this option, you can access its value using this syntax:
   ```
-  @{{ options.my_radio_option.value }}
+  @{options.my_radio_option.value}
   ```
 #### "select" type
 
@@ -294,7 +309,7 @@ option my_radio_option{
 
 **Sample code:**
 
-```
+```aml
 option my_select_option{
   type: 'select',
   options: ['option 1', 'option 2', 'option 3', 'option 4'] // list all your options here
@@ -305,7 +320,7 @@ option my_select_option{
 **Notes:** 
 - After defining this option, you can access its value using this syntax:
   ```
-  @{{ options.my_select_option.value }}
+  @{options.my_select_option.value}
   ```
 
 #### "color-picker" type
@@ -316,7 +331,7 @@ option my_select_option{
 
 **Sample code:**
 
-```
+```aml
 option bar_color {
   type: 'color-picker'
   label: 'Bar color'
@@ -324,9 +339,9 @@ option bar_color {
 }
 ```
 
-Then to reference it in the Vega Lite JSON encoding. Sample as below:
+Then to reference it in the Vega-lite JSON encoding:
 
-```
+```json
 "mark": {
   "type": "bar",
   "width": 20,
@@ -337,24 +352,24 @@ Then to reference it in the Vega Lite JSON encoding. Sample as below:
 
 ### `options` (string)
 
-If you set `type` as “select” or "radio", **you are required** to specify the option values users can choose from by this property. **Otherwise, this property is optional**.
+If you set `type` as "select" or "radio", **you are required** to specify the option values users can choose from by this property. **Otherwise, this property is optional**.
 
-### `label` (string) 
+### `label` (string)
 
 **Description:** It specifies the label to be displayed in Visualization settings for the Option.
 
-This is an **optional** field. 
+This is an **optional** field.
 
 
 ### `default_value` (string/number/boolean)
 **Description:** This defines the value the option will take by default.
 
-This is an **optional** field. 
+This is an **optional** field.
 
 ## Vega-lite properties
 
 :::info Note 
-For a full list of Vega-lite's properties, we highly recommend going through the [official Vega-lite’s documentation](https://vega.github.io/vega-lite/docs/). 
+For a full list of Vega-lite's properties, we highly recommend going through the [official Vega-lite's documentation](https://vega.github.io/vega-lite/docs/). 
 
 This section only serves as a quick introduction, or a refresher if you are already familiar with Vega-lite.
 :::
@@ -423,19 +438,16 @@ A valid params declaration may look like this:
 
 ```json
 template: @vgl {
-  "params:" [
-    // Different types of user interaction declaration
-    // 1. A simple Point selection declaration. The name of the selection is "pointSelection",
-    // and the type of select is "point". 
+  "params": [
+    // 1. A simple Point selection declaration.
     { "name": "pointSelection", "select": "point" },
-    // 2. More advanced Point selection declaration. The name of the selection is
-    // "hightlight" and the select is "point" only on when user hovers over the chart. 
+    // 2. Point selection only on hover.
     { "name": "highlight", "select": {"type": "point", "on": "mouseover"} }
   ]
 }
 ```
 
-On its own, `params` declaration does not do much, but it lays the foundation so that you can create interesting interactive effects with your chart. 
+On its own, `params` declaration does not do much, but it lays the foundation so that you can create interesting interactive effects with your chart.
 
 Head over to [Tutorial: Create Interactive Custom Charts](/guides/create-interactive-custom-charts) to learn more.
 
@@ -443,7 +455,7 @@ Head over to [Tutorial: Create Interactive Custom Charts](/guides/create-interac
 
 ### `holisticsConfig` property
 
-Use `holisticsConfig` to enable interactive chart features like Cross Filter or Drill-through to be triggered on user’s interactions.
+Use `holisticsConfig` to enable interactive chart features like Cross Filter or Drill-through to be triggered on user's interactions.
 
 :::tip combine Vega-lite's `params` and `holisticsConfig`
 
@@ -459,7 +471,7 @@ Please refer to [Custom chart's selection types](/guides/create-interactive-cust
 
 Takes in an **Array** of valid user selections as input. This configuration enables your chart to listen for declared user selections, and trigger **Cross Filter** on those interactions.
 
-If you are not sure on how to declare a user selection for your chart, head over to [params](#params-property). 
+If you are not sure on how to declare a user selection for your chart, head over to [params](#params-property).
 
 When a user creates a selection whose type matches the input declaration, [Cross Filtering](/docs/cross-filtering) feature is automatically triggered.
 
@@ -493,7 +505,7 @@ If you enable **Context Menu**, [Explore](/docs/data-exploration) and [Date dril
 
 Accepts an **Array** of valid user selections as input. This configuration enables your chart to listen for declared user selections, and trigger **Context Menu** on those interactions.
 
-If you are not sure on how to declare a user selection for your chart, head over to [params](#params-property). 
+If you are not sure on how to declare a user selection for your chart, head over to [params](#params-property).
 
 When a user creates a selection whose type matches the input declaration, the selected data will become the input params for the Drill-through feature.
 
@@ -546,5 +558,5 @@ For example, to apply Holistics format to the fields' axis labels:
   }
 ```
 
-You can also apply it to Legend, Header, Tooltips, etc. in the same way. Please refer to [Format | Vega-lite’s documentation](https://vega.github.io/vega-lite/docs/format.html#formatting-axis-legend-and-header-labels) for more details.
+You can also apply it to Legend, Header, Tooltips, etc. in the same way. Please refer to [Format | Vega-lite's documentation](https://vega.github.io/vega-lite/docs/format.html#formatting-axis-legend-and-header-labels) for more details.
 
