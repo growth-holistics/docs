@@ -1,5 +1,6 @@
 ---
 title: "Add Report Widget to Dashboard"
+description: "Add a second report widget to an existing dashboard directly from the dashboard page, using a column chart to visualize data from a dataset you have set up."
 ---
 
 <!-- Move to docusaurus/docs/docs/dashboards/dashboards.md -->

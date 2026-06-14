@@ -1,5 +1,6 @@
 ---
 title: "Direct Connection"
+description: "Set up a direct database connection in Holistics by creating a dedicated user, whitelisting Holistics IPs, and entering your credentials in Data Sources."
 ---
 
 Direct Connection is the simplest method to connect to Holistics. The steps are as below:
@@ -20,7 +21,7 @@ Direct Connection is the simplest method to connect to Holistics. The steps are 
 
 * **IP Whitelisting:** If your database is behind a firewall, please allow [access for Holistics IPs](ip-whitelisting.md).
 * **Remote Database Connection:** For some databases (PostgreSQL, MySQL), you might need to make sure [remote connection is allowed](allow-remote-connections.md).
-* **or Reverse Tunnel:** If you're unable to whitelist our IP or allow remote connection, consider using [Connection via Reverse Tunnel](connect-tunnel.md) instead.
+* **or Reverse Tunnel:** If you're unable to whitelist our IP or allow remote connection, consider using [Connection via Reverse Tunnel](connect-tunnel/index.md) instead.
 
 ### 3. Connect to Holistics
 

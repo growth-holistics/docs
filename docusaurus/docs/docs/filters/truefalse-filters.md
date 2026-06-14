@@ -1,5 +1,6 @@
 ---
 title: "True/False Filter"
+description: "A True/False filter restricts dashboard data to boolean fields using is, is not, and null operators, either from a model field or a manual-input filter."
 id: truefalse-filters
 ---
 

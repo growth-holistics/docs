@@ -1,5 +1,6 @@
 ---
 title: "Set up Drill-throughs in your report"
+description: "Set up drill-through links between dashboards so viewers can click any data point to open a related dashboard pre-filtered to that value, keeping their context."
 slug: use-drill-through
 ---
 

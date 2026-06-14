@@ -1,0 +1,73 @@
+# Variable substitutions for the Data Processing Agreement (DPA).
+#
+# The DPA is authored ONCE in data-processing-agreement.md using tokens
+# (%%CONTACT%% and %%SIGNATORY%%). The values below are injected per render
+# profile so we never maintain more than one copy of the agreement:
+#
+#   web   -> public docs site. Injected at build time by docusaurus.config.ts
+#            (markdown.preprocessor). Real emails / signatory are hidden so the
+#            public page stays free of harvestable addresses.
+#   legal -> the binding outputs (.docx / Google Doc / presigned template).
+#            Injected by scripts/export-dpa.mjs. These carry the real details.
+#
+# This file is NEVER served as a page (Docusaurus only routes .md/.mdx, and the
+# leading underscore marks it as a non-page partial). The repo is private, so
+# the legal values are safe to keep here.
+#
+# To update the signatory or contact details, edit the `legal:` values below.
+
+contact:
+  # Rendered inside an HTML <li>, so use an anchor tag (Markdown link syntax
+  # would render literally there). Matches the existing "Terms" definition style.
+  web: '<a href="https://holistics.io/contact-us">contact us</a>'
+  legal: "security@holistics.io"
+
+# Data importer's contact person (Annex 1, section A). The named individual is
+# only filled in on the binding legal export; the public site shows a placeholder
+# since these details are completed when the agreement is executed. Update the
+# `legal` values if the contact changes.
+contact_name:
+  web: "(To be added in the final executed agreement)"
+  legal: "Thanh Dinh Khac"
+
+contact_position:
+  web: "(To be added in the final executed agreement)"
+  legal: "Chief Engineer"
+
+# Annex 1 contact-person email. Kept separate from `contact` above (which is the
+# general contact route used in the DPA body, rendered as a "contact us" link on
+# the public site) so this cell can show the same placeholder as name/position.
+contact_email:
+  web: "(To be added in the final executed agreement)"
+  legal: "security@holistics.io"
+
+signatory:
+  # Public site: show the signature block so readers can tell this is a signable
+  # agreement, but with "(completed on signing)" placeholders in the value cells
+  # instead of the real signatory's name/designation, which we keep out of the
+  # public HTML. No signing gap here (you don't sign a web page); the gap only
+  # matters in the `legal` .docx below. Same header-less <table> shape as `legal`
+  # so it renders as a clean two-column block, not a Markdown header row.
+  web: |
+    <table>
+    <tr>
+    <td>Signature:<br/>Name: (completed on signing)<br/>Designation: (completed on signing)<br/>Holistics Software Pte Ltd<br/>Date: (completed on signing)</td>
+    <td>Signature:<br/>Customer Name: (completed on signing)<br/>Designation: (completed on signing)<br/>Company: (completed on signing)<br/>Date: (completed on signing)</td>
+    </tr>
+    </table>
+  # A header-less HTML <table> (not a Markdown table). The export pipeline runs
+  # Markdown -> HTML -> .docx, and Pandoc's HTML reader turns this into a real,
+  # editable Word table. A Markdown table would force row 1 into a header (<th>),
+  # bolding "Signature:" — a signature block has no header row. Keeping every
+  # cell a plain <td> gives the two clean side-by-side columns the signed
+  # document uses. Left-aligned so Pandoc doesn't read it as an indented code block.
+  # The run of <br/> after "Signature:" leaves blank lines to sign on (you sign
+  # in the space above the Name line in each box); the export keeps the whole
+  # block on one page so this signing room never splits across a page break.
+  legal: |
+    <table>
+    <tr>
+    <td>Signature:<br/><br/><br/><br/><br/><br/>Name: Vincent Woon<br/>Designation: CEO<br/>Holistics Software Pte Ltd<br/>Date:</td>
+    <td>Signature:<br/><br/><br/><br/><br/><br/>Customer Name:<br/>Designation:<br/>Company:<br/>Date:</td>
+    </tr>
+    </table>

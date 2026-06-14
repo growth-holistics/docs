@@ -1,11 +1,12 @@
 ---
 title: "Dealing with Nulls and Zeros"
+description: "Reference for the legacy coalesce, nullif, and safe_divide functions that handle null and zero values in calculations (new users should use AQL instead)."
 ---
 
 :::danger Legacy Feature
 Starting from **April 19, 2024**, Business Calculation and Holistics Expression are no longer supported for new user signups, and are only be available for legacy use cases. 
 
-Holistics Expression is now **replaced by [AQL Expression](/as-code/reference/null-and-zero-functions#coalesce)** with enhanced functionality.
+Holistics Expression is now **replaced by [AQL Expression](/reference/aql/null-and-zero-functions#coalesce)** with enhanced functionality.
 :::
 
 

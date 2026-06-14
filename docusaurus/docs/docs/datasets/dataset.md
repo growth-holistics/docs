@@ -41,15 +41,15 @@ Alternatively, you can also write the `.dataset.aml` file from scratch. In the n
 ## Dataset components
 
 :::info Reference
-Please refer to [AML Dataset Reference](/as-code/aml/dataset) to learn more about all available parameters and their example usage.
+Please refer to [AML Dataset Reference](/reference/aml/dataset) to learn more about all available parameters and their example usage.
 :::
 
 In general, a dataset has the following components:
 
 - **Dataset metadata:** dataset labels, descriptions, owners, and the data source that the dataset will query from.
 - [**Data models**](/docs/data-model) included in the dataset.
-- [**Relationships**](/as-code/aml/relationship) between the included models.
-- [**Metrics**](/docs/what-is-a-metric) for complex aggregations.
+- [**Relationships**](/reference/aml/relationship) between the included models.
+- [**Metrics**](/as-code/aql/learn/what-aql-is-for) for complex aggregations.
 - [**Dimension**](/docs/dimensions-in-datasets) for complex cross-model reporting use cases.
 - [**Dataset Views**](/docs/datasets/custom-views) for customizing the look of the dataset.
 
@@ -143,7 +143,7 @@ You can also explore a report / dashboard widget's result by clicking on it and 
 
 ### Share dataset
 
-Just like with your reports, dashboard or KPI metric sheets, you can share Datasets to specific users or groups. Sharing a folder will automatically share all items inside.
+You can share datasets to specific users or groups. Note that while you can group dashboards or reports into a folder and share them all at once, this is not supported for datasets — each dataset must be shared individually. This is because datasets represent the underlying data model and can expose large portions of your database or multiple tables at once.
 
 <!-- <img alt="" title="" src="https://cdn.holistics.io/docs/readme/614d7f0-share_ds.png" width="786" height="474" /> -->
 

@@ -1,7 +1,7 @@
 ---
 title: "Monetize Analytics with Subscription Tiers"
 sidebar_label: "SaaS Tiered Plans"
-description: "Differentiate your analytics offering by subscription tier — Basic users view dashboards, Pro users explore data, Enterprise users get AI"
+description: "Differentiate your analytics offering by subscription tier: Basic users view dashboards, Pro users explore data, Enterprise users get AI"
 ---
 
 ## Introduction
@@ -15,16 +15,16 @@ Turn your embedded analytics into a revenue driver by offering different capabil
 | **Enterprise** | View + Explore + [Ask AI](/embedded/ask-ai) |
 
 This approach lets you:
-- **Create upsell opportunities** — Users see the value of higher tiers through feature limits
-- **Match pricing to value** — Charge more for self-service exploration and AI
-- **Reduce support load** — Higher-tier users answer their own questions
+- **Create upsell opportunities**: Users see the value of higher tiers through feature limits
+- **Match pricing to value**: Charge more for self-service exploration and AI
+- **Reduce support load**: Higher-tier users answer their own questions
 
 ## How it works
 
 You control capabilities through two mechanisms:
 
-1. **Portal contents** — Including datasets enables exploration; omitting them creates a view-only experience
-2. **Embed payload settings** — The `settings.ai.enabled` flag controls Ask AI access
+1. **Portal contents**: Including datasets enables exploration; omitting them creates a view-only experience
+2. **Embed payload settings**: The `settings.ai.enabled` flag controls Ask AI access
 
 ```
 Basic:      Portal (dashboards only)           → View only
@@ -114,7 +114,7 @@ function generateEmbedUrl(user) {
 
 ### Step 3: Embed in your frontend
 
-The frontend code is the same regardless of tier — all the logic is in your backend.
+The frontend code is the same regardless of tier. All the logic is in your backend.
 
 ```html
 <iframe
@@ -199,7 +199,7 @@ function generateEmbedUrl(user) {
 
 ## Related guides
 
-- [Role-based portal access](/embedded/role-based-portal-access) — Show different dashboards to different user roles
-- [Self-serve exploration](/embedded/self-serve-exploration) — Enable data exploration features
-- [Ask AI](/embedded/ask-ai) — Set up AI-powered analytics
-- [Parameters reference](/embedded/embed-portal/parameters-reference) — Full list of embed payload options
+- [Role-based portal access](/embedded/role-based-portal-access): Show different dashboards to different user roles
+- [Self-serve exploration](/embedded/self-serve-exploration): Enable data exploration features
+- [Ask AI](/embedded/ask-ai): Set up AI-powered analytics
+- [Parameters reference](/embedded/embed-portal/parameters-reference): Full list of embed payload options

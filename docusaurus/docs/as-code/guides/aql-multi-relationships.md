@@ -1,5 +1,6 @@
 ---
-title: "Manage Relationships Ambiguity in Dataset"
+title: "Relationship Ambiguity"
+description: "Multiple relationships between the same models cause join path ambiguity in AQL, and with_relationships() lets you specify the correct one per metric."
 ---
 
 <!-- Moved to /docs/dsets/dataset-path-ambiguity -->
@@ -7,7 +8,7 @@ title: "Manage Relationships Ambiguity in Dataset"
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 
-- [with_relationships](/as-code/reference/with_relationships)
+- [with_relationships](/reference/aql/with_relationships)
 
 :::
 
@@ -17,7 +18,7 @@ There may be instances when you need to disable certain relationships within you
 
 :::tip Measures and Metrics
 
-You may see the use of `measure` in code snippets throughout this article. In Holistics, metrics defined inside data models are syntactically referred to as `measure`. We will use the word "metric" outside of code snippets to avoid confusions. [Read more about Metrics here](/docs/what-is-a-metric)
+You may see the use of `measure` in code snippets throughout this article. In Holistics, metrics defined inside data models are syntactically referred to as `measure`. We will use the word "metric" outside of code snippets to avoid confusions. [Read more about Metrics here](/as-code/aql/learn/what-aql-is-for)
 
 :::
 
@@ -39,7 +40,7 @@ Having a single active relationship means there is a default filter propagation 
 
 ### How to overcome this problem
 
-The method is to handle inactive relationship is to use a function in AQL called `with_relationship()` ([Learn more here](/as-code/reference/with_relationships)). The function literally telling Holistics that for this expression, use this relationship, even if it is inactive.
+The method is to handle inactive relationship is to use a function in AQL called `with_relationship()` ([Learn more here](/reference/aql/with_relationships)). The function literally telling Holistics that for this expression, use this relationship, even if it is inactive.
 
 Let’s say that we want to understand how many Orders have been delivered, cancelled, refunded, you can create the metrics as below
 

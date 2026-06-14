@@ -1,5 +1,6 @@
 ---
 title: 'Unicode Character Not Displayed Properly with MySQL'
+description: "Fix MySQL not displaying multi-byte characters (such as Chinese or Vietnamese) properly by configuring the database character set and collation to UTF-8."
 ---
 
 I have Chinese/Vietnamese characters, but when I query it into a report, the characters are not displayed properly?

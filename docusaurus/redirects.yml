@@ -85,15 +85,15 @@ redirects:
 
   # 2023-08-12
   - src: /docs/as-code/data-format
-    dst: /as-code/data-format
+    dst: /reference/aml/data-format
 
   # 2023-08-12
   - src: /docs/as-code/date-format
-    dst: /as-code/date-format
+    dst: /reference/aml/date-format
 
   # 2023-08-12
   - src: /docs/as-code/number-format
-    dst: /as-code/number-format
+    dst: /reference/aml/number-format
 
   # 2023-08-12
   - src: /docs/as-code/aml/dataset
@@ -211,61 +211,9 @@ redirects:
   - src: /guides/connect-aws-db
     dst: /docs/connect
 
-  # 2021-11-03
-  - src: /docs/holistics-product-version
-    dst: /docs/product-versions
-
-  # 2021-10-29
-  - src: /docs/aml
-    dst: /docs/as-code
-
-  # 2021-12-08
-  - src: /docs/aml/syntax/query-model
-    dst: /docs/as-code/aml/query-model
-
   # 2022-02-09
   - src: /docs/aml/getting-started#deploy-to-production
     dst: /docs/as-code/get-started#deploy-to-production
-
-  # 2021-10-22
-  - src: /docs/custom-dimensions-measures
-    dst: /docs/model-fields
-
-  # 2021-10-01
-  - src: /annotations
-    dst: /docs/annotations
-
-  # 2021-09-21
-  - src: /docs/troubleshooting
-    dst: /faqs/troubleshoot-reporting
-
-  # 2021-08-13
-  - src: /tutorials/connect-to-datasource
-    dst: /docs/connect/
-
-  # 2021-07-24
-  - src: /guides/add-and-manage-your-model-relationships
-    dst: /docs/relationships
-
-  # 2021-07-23
-  - src: /docs/storage-mode
-    dst: /docs/persistence
-
-  # 2021-07-23
-  - src: /guides/third-party-models
-    dst: /guides/consolidate-data-from-different-sources
-
-  # 2021-05-17
-  - src: /guides/build-year-over-year-metrics
-    dst: /guides/build-period-comparison-metrics
-
-  # 2021-04-28
-  - src: /guides/filter-data-in-a-dashboard
-    dst: /docs/filters/
-
-  # 2021-04-21
-  - src: /docs/period-over-period
-    dst: /docs/reporting/period-comparison
 
   # 2024-03-01
   - src: /docs/dashboard-period-over-period
@@ -279,50 +227,6 @@ redirects:
   - src: /as-code/guides/aql-period-over-period
     dst: /as-code/guides/aql-period-comparison
 
-  # 2021-04-20
-  - src: /docs/timezones
-    dst: /docs/datetimes/timezones
-
-  # 2021-04-20
-  - src: /docs/relative-dates
-    dst: /docs/datetimes/relative-dates
-
-  # 2021-04-18
-  - src: /docs/row-level-permission
-    dst: /docs/access-control/row-level-permission
-
-  # 2021-04-16
-  - src: /docs/private-workspace
-    dst: /docs/workspaces
-
-  # 2021-04-16
-  - src: /docs/timezone-settings
-    dst: /docs/timezones
-
-  # 2021-04-16
-  - src: /docs/week-start-date-settings
-    dst: /docs/datetimes/week-start-day
-
-  # 2021-06-02
-  - src: /docs/week-start-date
-    dst: /docs/datetimes/week-start-day
-
-  # 2021-06-02
-  - src: /docs/datetimes/week-start-date
-    dst: /docs/datetimes/week-start-day
-
-  # 2021-04-16
-  - src: /docs/working-with-dates
-    dst: /docs/relative-dates
-
-  # 2021-04-14
-  - src: /docs/base-models
-    dst: /docs/table-models
-
-  # 2021-04-13
-  - src: /guides/how-to-use-drill-through
-    dst: /docs/drill-through
-
   # 2022-06-10
   - src: /docs/charts/custom-charts#acknowledgments
     dst: /docs/charts/custom-charts#limitations
@@ -331,131 +235,27 @@ redirects:
   - src: /docs/import-latest-file-from-google-drive-folder/
     dst: https://docs-v2.holistics.io/docs/import-latest-file-from-google-drive-folder
 
-  # 2021-04-13
-  - src: /guides/top-bottom-n-filter
-    dst: /docs/top-bottom-n-filter
-
   # api
-  # 2020-11-12
-  - src: /reference
-    dst: /api/
-  # 2021-04-13
-  - src: /guides/get-data-via-api
-    dst: /api/v2/get-data
   # 2024-03-08
   - src: /api/v2
     dst: /api
 
   # connects
-  # 2020-11-12
-  - src: /docs/tunnel-setup
-    dst: /docs/connect/connect-tunnel
-  - src: /docs/connect-database
-    dst: /docs/connect
-  - src: /docs/whitelist-holistics-ip-addresses
-    dst: /docs/connect/ip-whitelisting
-  - src: /docs/allow-external-connections
-    dst: /docs/connect/allow-remote-connections
-  - src: /docs/create-holistics-db-user
-    dst: /docs/connect/create-db-user
-  - src: /docs/allow-external-connections
-    dst: /docs/connect/allow-remote-connections
-  - src: /docs/amazon-aws-athena-setup
-    dst: /docs/connect/databases/amazon-athena
-  - src: /docs/bigquery-setup
-    dst: /docs/connect/databases/bigquery
 
   # reporting
-  # 2020-11-12
-  - src: /docs/filter-suggestions
-    dst: /docs/filters/#filter-suggestions
 
   # prep
-  # 2020-11-12
-  - src: /docs/incremental
-    dst: /docs/imports-incremental
 
   # delivery
-  # 2020-11-12
-  - src: /docs/export-data
-    dst: /docs/delivery/export-data
-  - src: /docs/email-schedules
-    dst: /docs/delivery/email-schedules
-  - src: /docs/slack-schedules
-    dst: /docs/delivery/slack-schedules
-  - src: /docs/export-google-sheet
-    dst: /docs/delivery/google-sheets
-  - src: /docs/adls2
-    dst: /docs/delivery/azure-blob-schedules
-  # 2020-12-16
-  - src: /docs/shareable-links
-    dst: /docs/delivery/shareable-links
   # charts
-  # 2020-11-12
-  - src: /docs/pie-chart
-    dst: /docs/pie-chart-donut-chart
-  - src: /docs/donut-chart
-    dst: /docs/pie-chart-donut-chart
-
-  # 2020-11-12
-  - src: /docs/area-chart
-    dst: /docs/charts/area-chart
-  - src: /docs/area-chart
-    dst: /docs/charts/area-chart
-  - src: /docs/bar-chart
-    dst: /docs/charts/bar-chart
-  - src: /docs/bubble-chart
-    dst: /docs/charts/bubble-chart
-  - src: /docs/cohort-retention
-    dst: /docs/charts/cohort-retention
-  - src: /docs/column-chart
-    dst: /docs/charts/column-chart
-  - src: /docs/combination-chart
-    dst: /docs/charts/combination-chart
-  - src: /docs/conversion-funnel
-    dst: /docs/charts/conversion-funnel
-  - src: /docs/gauge-chart
-    dst: /docs/charts/gauge-chart
-  - src: /docs/geo-heatmap
-    dst: /docs/charts/geo-heatmap
-  - src: /docs/line-chart
-    dst: /docs/charts/line-chart
-  - src: /docs/map
-    dst: /docs/charts/map
-  - src: /docs/metric-kpi
-    dst: /docs/charts/metric-kpi
-  - src: /docs/metric-sheets
-    dst: /docs/charts/metric-sheets
-  - src: /docs/pie-chart-donut-chart
-    dst: /docs/charts/pie-chart-donut-chart
-  - src: /docs/pivot-table
-    dst: /docs/charts/pivot-table
-  - src: /docs/radar-chart
-    dst: /docs/charts/radar-chart
-  - src: /docs/scatter-chart
-    dst: /docs/charts/scatter-chart
-  - src: /docs/table
-    dst: /docs/charts/table
-  - src: /docs/word-cloud
-    dst: /docs/charts/word-cloud
 
   # 2024-05-08
   - src: /docs/supported-location-formats
     dst: /docs/charts/map/supported-location-formats
 
   # others
-  # 2020-11-12
-  - src: /docs/whitelist-ip-addresses
-    dst: /docs/restrict-access-by-ip
-
-  # 2020-11-12
-  - src: /docs/holistics-support-and-feature-requests
-    dst: /docs/customer-support
 
   # faqs
-  # 2020-11-12
-  - src: /docs/fan-out-issue
-    dst: /faqs/fan-out-issue
 
   # 2021-09-24
   - src: /faqs/el-deprecation
@@ -463,202 +263,22 @@ redirects:
 
   # guides
 
-  # 2020-11-22
-  - src: /guides/what-is-holistics/
-    dst: /docs
-  - src: /guides/what-data-builders-can-do-with-holistics/
-    dst: /docs/for-data-teams
-  - src: /guides/what-data-consumers-can-do-with-holistics/
-    dst: /docs/for-business-teams
-
   # guides / spin up db
-  # 2020-11-12
-  - src: /guides/create-cloud-db
-    dst: /guides/setup-db/google-cloud-sql
-  - src: /guides/setup-bigquery
-    dst: /guides/setup-db/bigquery
-  - src: /guides/free-postgres
-    dst: /guides/setup-db/postgresql-elephantsql
 
   # misc
-  # 2020-11-12
-  - src: /docs/mongodb-setup
-    dst: /guides/mongodb-reporting
 
   # old readme.com
-  # 2020-11-12
-  - src: /docs/reports/
-    dst: /docs/reporting/
-  - src: /docs/custom-fields
-    dst: /docs/model-fields
-  - src: /docs/fields-measures
-    dst: /docs/model-fields
-  - src: /docs/non-data-warehouse-sources
-    dst: /docs/integrations
-  - src: /docs/supported-databases
-    dst: /docs/data-warehouses
-  - src: /docs/data-source
-    dst: /docs/data-connections
-  - src: /docs/derived-model
-    dst: /docs/query-models
-  - src: /docs/base-model
-    dst: /docs/base-models
-  - src: /docs/third-party-models
-    dst: /docs/import-models
-  - src: /docs/data-imports
-    dst: /v2.0/docs/data-imports
-  - src: /docs/supported-third-party-sources
-    dst: /v2.0/docs/supported-third-party-sources
-  - src: /v2.0/docs/incremental
-    dst: /v2.0/docs/imports-incremental
-  - src: /docs/imports-incremental
-    dst: /v2.0/docs/imports-incremental
-  - src: /v2.0/docs/incremental
-    dst: /v2.0/docs/imports-incremental
-  - src: /v2.0/docs/holistics-filters
-    dst: /v2.0/docs/filters
 
   # v1
   # 2020-11-12
-  - src: /slack-integrations
-    dst: /docs/slack-schedules
-  - src: /docs/holistics-metric-sheets-metrics
-    dst: /docs/holistics-metric-sheets
-  - src: /docs/shareable-links-manager
-    dst: /docs/shareable-links
-  - src: /docs/permission/
-    dst: /docs/permission-system#section-filter-permissions
   - src: /discuss
     dst: https://www.holistics.io/community/
-  - src: /docs/user-roles-invitation
-    dst: /docs/manage-users
-  - src: /docs/grant-database-user-permission
-    dst: /docs/create-holistics-db-user
-  - src: /docs/holistics-data-flow-technical
-    dst: /docs/holistics-data-flow-caching
-  - src: /docs/holistics-data-flow-caching
-    dst: /docs/holistics-mechanism
-  - src: /docs/holistics-reports
-    dst: /docs/reports
-  - src: /docs/holistics-dashboards
-    dst: /docs/dashboards
-  - src: /docs/holistics-filters
-    dst: /docs/filters
-  - src: /docs/holistics-visualizations
-    dst: /docs/charts/index
-  - src: /docs/viz-settings
-    dst: /docs/charts/index#section-visualization-settings
-  - src: /docs/users-management
-    dst: /docs/manage-users
-  - src: /docs/view-and-edit-as-other-users
-    dst: /docs/manage-users#section-view-and-edit-as-other-users
-  - src: /docs/dataset
-    dst: /docs/datasets
-  - src: /docs/data-models
-    dst: /docs/data-modeling
-  - src: /docs/third-party-model
-    dst: /docs/third-party-models
-  - src: /data-import/
-    dst: /v2.0/docs/data-imports
-  - src: /data-sources/aws-athena/
-    dst: /docs/amazon-aws-athena-setup
-  - src: /v2.0/data-sources/aws-athena/
-    dst: /v2.0/docs/amazon-aws-athena-setup
-  - src: /v2.0/data-sources/aws-athena/
-    dst: /v2.0/docs/amazon-aws-athena-setup
-  - src: /data-import/facebook-ads/
-    dst: /docs/import-facebook-ads-data
-  - src: /v2.0/visualizations/
-    dst: /v2.0/docs/charts/index
-  - src: v2.0/docs/date-filters
-    dst: v2.0/docs/date-filter
-  - src: /v2.0/docs/facebook-ads-setup
-    dst: /v2.0/docs/import-facebook-ads-data
-  - src: /v2.0/slack-integrations/
-    dst: /v2.0/docs/slack-schedules
-  - src: /v2.0/slack-integrations
-    dst: /v2.0/docs/slack-schedules
-  - src: /v2.0/email-schedules/
-    dst: /v2.0/docs/email-schedules/
-  - src: /v2.0/data-import/
-    dst: /v2.0/docs/data-imports
-  - src: /v2.0/automated-tunnel-setup/#d-removing-reverse-tunnel
-    dst: /v2.0/docs/tunnel-setup
-  - src: /v2.0/tunnel-setup/
-    dst: /v2.0/docs/tunnel-setup
-  - src: /v2.0/data-import/facebook-ads/
-    dst: /v2.0/docs/import-facebook-ads-data
   - src: /v2.0/guides/mongodb/
     dst: https://www.holistics.io/blog/build-reporting-analytics-mongodb-using-holistics/
-  - src: /working-with-date/#timezone/
-    dst: /v2.0/docs/working-with-date#global-time-zone
-  - src: /v2.0/working-with-date/#timezone/
-    dst: /v2.0/docs/working-with-date#global-time-zone
-  - src: /v2.0/metrics
-    dst: /v2.0/docs/holistics-metric-sheets
-  - src: /metrics
-    dst: /v2.0/docs/holistics-metric-sheets
-  - src: /v2.0/query-syntax/
-    dst: /v2.0/docs/query-syntax
-  - src: /v2.0/report-filters
-    dst: /v2.0/docs/reports#report-filters
-  - src: /v2.0/quick-pivot
-    dst: /v2.0/docs/quick-pivot
-  - src: /v2.0/colors/
-    dst: /v2.0/docs/themes-and-colors
-  - src: /v2.0/visualizations/conversion-funnel/
-    dst: /v2.0/docs/conversion-funnel
-  - src: /v2.0/visualizations/cohort-retention
-    dst: /v2.0/docs/cohort-retention
   - src: /v2.0/visualizations/cohort-retention/#2-how-do-i-write-the-sql
     dst: https://www.holistics.io/blog/calculate-cohort-retention-analysis-with-sql/
-  - src: /v2.0/data-preparation/incremental/
-    dst: /v2.0/docs/imports-incremental
-  - src: /data-import/schedule/
-    dst: /v2.0/docs/schedule-execution
-  - src: /v2.0/data-import/schedule/
-    dst: /v2.0/data-import/schedule/
-  - src: /v2.0/create-database-user/#granting-write-permissions
-    dst: /v2.0/docs/create-holistics-db-user#create-user--grant-permissions-to-tables
-  - src: /v2.0/data-manager/
-    dst: /v2.0/docs/data-manager
-  - src: /v2.0/data-import/pipedrive/#how-to-import-pipedrive-data
-    dst: /v2.0/docs/import-pipedrive-data
-  - src: /docs/holistics-metric-sheets
-    dst: /v2.0/docs/holistics-metric-sheets
-  - src: /v2.0/docs/holistics-visualizations#section-error-too-many-columns-not-showing-all-data
-    dst: /v2.0/docs/charts/index#error-too-many-columns-not-showing-all-data
-  - src: /v2.0/data-transform#materialized-incremental
-    dst: /v2.0/docs/data-transforms#incremental-transform
-  - src: /v2.0/relative-date/
-    dst: /v2.0/docs/working-with-date#relative-date-syntax
-  - src: /v2.0/annotations
-    dst: /v2.0/docs/annotations
-  - src: /v2.0/dashboard-overview/#shareable-links
-    dst: /v2.0/docs/dashboards#share
-  - src: /v2.0/parent-child-filters/
-    dst: /v2.0/docs/dropdown-filter#parent-child-filters
-  - src: /v2.0/api/
-    dst: /v2.0/reference#holistics-api
-  - src: /v2.0/docs/embedded-analytics-v2
-    dst: /v2.0/docs/embedded-analytics
-  - src: /docs/filter-template
-    dst: /v2.0/docs/filter-template
-  - src: /docs/data-transforms
-    dst: /v2.0/docs/data-transforms
-  - src: /v2.0/connecting-your-data-source/
-    dst: /v2.0/docs/connect-database
-  - src: /docs/shareable-link-with-row-level-permission
-    dst: /docs/shareable-links#row-level-permission-permission-settings
-  - src: /docs/import-facebook-ads-data
-    dst: /docs/facebook-ads-setup
-  - src: /docs/import-google-analytics
-    dst: /docs/google-analytics-setup
 
   # docs v1
-  # 2020-11-12
-  - src: /data-transports
-    dst: /v2.0/docs/data-transport
   # 2024-02-26
   - src: /parent-child-filters
     dst: /docs/dropdown-filter#section-parent-child-filters
@@ -686,33 +306,6 @@ redirects:
     dst: /docs/report-editor
   - src: /visualizations
     dst: /docs/holistics-visualizations
-  # 2020-11-12
-  - src: /visualizations/line-chart
-    dst: /docs/line-chart
-  - src: /visualizations/area-chart
-    dst: /docs/area-chart
-  - src: /visualizations/bar-chart
-    dst: /docs/bar-chart
-  - src: /visualizations/column-chart
-    dst: /docs/column-chart
-  - src: /visualizations/pie-chart
-    dst: /docs/pie-chart
-  - src: /visualizations/scatter-chart
-    dst: /docs/scatter-chart
-  - src: /visualizations/bubble-chart
-    dst: /docs/bubble-chart
-  - src: /visualizations/funnel-chart
-    dst: /docs/funnel-chart
-  - src: /visualizations/cohort-retention
-    dst: /docs/cohort-retention
-  - src: /visualizations/pivot-table
-    dst: /docs/pivot-table
-  - src: /visualizations/geo-heatmap
-    dst: /docs/geo-heatmap
-  - src: /visualizations/conversion-funnel
-    dst: /docs/conversion-funnel
-  - src: /visualizations/#chart-settings
-    dst: /docs/holistics-visualizations
   # 2024-02-26
   - src: /dashboard-overview
     dst: /docs/holistics-dashboards
@@ -720,27 +313,6 @@ redirects:
     dst: /docs/holistics-metric-sheets
   - src: /report-filters
     dst: /docs/holistics-filters
-  # 2020-11-12
-  - src: /report-filters/#shared-filters
-    dst: /docs/shared-filter
-  - src: /report-filters/#dropdown-filter
-    dst: /docs/dropdown-filter
-  - src: /report-filters/#date-filter
-    dst: /docs/date-filter
-  # 2021-01-05
-  - src: /docs/date-filters
-    dst: /docs/filters/date-filters
-  # 2020-11-12
-  - src: /report-filters/#date-range-filter
-    dst: /docs/date-range-filter
-  - src: /report-filters/#list-input-filter
-    dst: /docs/list-input-filter
-  - src: /report-filters/#text-filter
-    dst: /docs/text-filter
-  - src: /report-filters/#separator-filter
-    dst: /docs/seperator-filter
-  - src: /report-filters#dropdown-filter
-    dst: /docs/permission
   # 2024-02-26
   - src: /annotations
     dst: /docs/annotations
@@ -750,63 +322,22 @@ redirects:
     dst: /docs/schedule-cache#section-report
   - src: /query-syntax
     dst: /docs/query-syntax
-  # 2020-11-12
-  - src: /query-syntax/#sql-query-variables
-    dst: /docs/query-syntax
-  - src: /query-syntax/#sql-query-conditions
-    dst: /docs/query-syntax
-  - src: /docs/working-with-date
-    dst: /docs/working-with-dates
   # 2024-02-26
   - src: /relative-date
     dst: /docs/working-with-dates
   - src: /permissions
     dst: /docs/permission-system
-  # 2020-11-12
-  - src: /permissions/#roles-amp-groups
-    dst: /docs/permission-system
-  - src: /permissions/#report-dashboard-level-permissions
-    dst: /docs/permission-system
-  - src: /permissions/#filter-permissions
-    dst: /docs/permission-system
-  - src: /permissions/#sharing-data-source-to-analysts
-    dst: /docs/permission-system
-  - src: /permissions/#locking-objects
-    dst: /docs/permission-system
   # 2024-02-26
   - src: /email-schedules
     dst: /docs/email-schedules
-  # 2020-11-12
-  - src: /export-spreadsheet
-    dst: /docs/export-google-sheet
-  - src: /export-data/export-spreadsheet
-    dst: /docs/export-google-sheet
   # 2024-02-26
   - src: /data-preparation
     dst: /docs/holistics-data-prepartion
   - src: /data-import
     dst: /v2.0/docs/data-imports
-  # 2020-11-12
-  - src: /data-import/database-table
-    dst: /docs/database-table
-  - src: /data-import/google-sheets
-    dst: /docs/import-google-spreadsheets
-  - src: /data-import/google-drive
-    dst: /docs/import-latest-file-from-google-drive-folder
-  - src: /data-import/csv
-    dst: /docs/import-csvs
-  - src: /data-import/facebook-ads
-    dst: /docs/import-facebook-ads-data
-  - src: /data-import/pipedrive
-    dst: /docs/import-pipedrive-data
-  - src: /data-import/schedule
-    dst: /docs/schedule-execution
   # 2024-02-26
   - src: /data-preparation/incremental
     dst: /docs/incremental
-  # 2020-11-12
-  - src: /data-transform/
-    dst: /v2.0/docs/data-transforms
   # 2024-02-26
   - src: /embedded-analytics
     dst: /embedded/
@@ -826,33 +357,6 @@ redirects:
     dst: /docs/whitelist-ip-addresses
   - src: /legacy-visualizations
     dst: /docs/holistics-visualizations-legacy
-  # 2020-11-12
-  - src: /legacy-visualizations/line-chart
-    dst: /docs/line-chart-legacy
-  - src: /legacy-visualizations/area-chart
-    dst: /docs/area-chart-legacy
-  - src: /legacy-visualizations/bar-chart
-    dst: /docs/bar-chart-legacy
-  - src: /legacy-visualizations/column-chart
-    dst: /docs/column-chart-legacy
-  - src: /legacy-visualizations/pie-chart
-    dst: /docs/pie-chart-legacy
-  - src: /legacy-visualizations/scatter-chart
-    dst: /docs/scatter-chart-legacy
-  - src: /legacy-visualizations/bubble-chart
-    dst: /docs/bubble-chart-legacy
-  - src: /legacy-visualizations/funnel-chart
-    dst: /docs/funnel-chart-legacy
-  - src: /legacy-visualizations/cohort-retention
-    dst: /docs/cohort-retention-legacy
-  - src: /legacy-visualizations/pivot-table
-    dst: /docs/pivot-table
-  - src: /legacy-visualizations/conversion-funnel
-    dst: /docs/conversion-funnel-legacy
-  - src: /legacy-visualizations/#chart-settings
-    dst: /docs/holistics-visualizations-legacy
-  - src: /quick-pivot/
-    dst: /docs/quick-pivot
 
   # 2020-11-12
   - src: /sql-guide/
@@ -868,21 +372,7 @@ redirects:
 
   # v2
 
-  # 2020-11-12
-  - src: /docs/sftp-schedules
-    dst: /v2.0/docs/sftp-schedules/
-
   # modeling redirects
-  # 2021-02-02
-  - src: /docs/data-modeling
-    dst: /docs/modeling
-  # 2021-03-11
-  - src: /docs/data-modeling-syntax
-    dst: /docs/modeling/query-syntax
-
-  # 2021-07-26
-  - src: /docs/embedded-analytics-v2
-    dst: /embedded
 
   # Google Spreadsheet set up redirects
   # 2022-02-09
@@ -1039,7 +529,7 @@ redirects:
 
   # 2024-05-08
   - src: /docs/custom-chart-tips-and-tricks
-    dst: /docs/chats/custom-chart-tips-and-tricks
+    dst: /docs/charts/custom-chart-tips-and-tricks
 
   # 2024-05-08
   - src: /docs/data-sort
@@ -1061,7 +551,6 @@ redirects:
   - src: /docs/charts/test
     dst: /docs/visualizations
 
-
   # Jun 2024: Embedded Analytics section update
   # 2024-06-05
   - src: /docs/embedded-analytics/filter-display-settings
@@ -1082,19 +571,19 @@ redirects:
 
   # 2024-06-11
   - src: /docs/gdpr
-    dst: /docs/security-compliance/gdpr
+    dst: /legal/gdpr
 
   # 2024-06-11
   - src: /docs/data-processing-agreement
-    dst: /docs/security-compliance/data-processing-agreement
+    dst: /legal/dpa
 
   # 2024-06-11
   - src: /docs/privacy-policy
-    dst: /docs/security-compliance/privacy-policy
+    dst: /legal/privacy-policy
 
   # 2024-06-11
   - src: /docs/terms-of-service
-    dst: /docs/security-compliance/terms-of-service
+    dst: /legal/terms
 
   # 2024-06-11
   - src: /docs/responsible-disclosure
@@ -1120,7 +609,7 @@ redirects:
 
   # 2024-06-29
   - src: /as-code/amql/creating-using-metrics
-    dst: /docs/metrics/metrics-in-datasets
+    dst: /docs/metrics-in-datasets
 
   # 2024-07-05
   - src: /as-code/dataset-view
@@ -1462,7 +951,6 @@ redirects:
   - src: /as-code/amql/aql-learn-in-30-minutes
     dst: /as-code/aql/learn-in-30-minutes
 
-
   # Nov 02, 2024: Revamp Date filter-related docs
   # 2024-11-02
   - src: /docs/filters/date-filters#exact-date
@@ -1489,7 +977,6 @@ redirects:
   # 2024-12-17
   - src: /docs/two-factor-authentication-enforcement
     dst: /docs/authentication/2fa#enforcement
-
 
   # Jan 09, 2025: Canvas docs. Redirect old 'in-modeling' doc to 'in-development' doc
   # 2025-01-09
@@ -1601,7 +1088,7 @@ redirects:
 
   # 2025-05-16
   - src: /docs/sso-integration-with-azure
-    dst: /docs/authentication/sso/azure-active-directory
+    dst: /docs/authentication/sso/entra-id
 
   # 2025-05-16
   - src: /docs/sso-integration-with-okta
@@ -1659,31 +1146,28 @@ redirects:
   - src: /docs/dashboard-overview
     dst: /docs/dashboards/
 
-
-  # 2024-05
   # Dec 25, 2024: Redirect to the correct dashboard themes doc
   # Jun 17, 2025: Redirect to the correct dashboard themes doc
   # 2025-07-01
   - src: /as-code/canvas-dashboard/dashboard-themes
-    dst: /docs/dashboards/themes/
+    dst: /docs/admin/dashboard-themes/
   - src: /as-code/canvas-dashboard/page-themes
-    dst: /docs/dashboards/themes/
+    dst: /docs/admin/dashboard-themes/
   - src: /docs/canvas-dashboard/dashboard-themes
-    dst: /docs/dashboards/themes/
+    dst: /docs/admin/dashboard-themes/
   # 2025-06-17
   - src: /docs/canvas-dashboard/themes/dashboard-themes
-    dst: /docs/dashboards/themes/
+    dst: /docs/admin/dashboard-themes/
   # 2025-07-01
   - src: /docs/dashboards/themes/index
-    dst: /docs/dashboards/themes/
+    dst: /docs/admin/dashboard-themes/
 
   # 2025-07-01
   - src: /docs/canvas-dashboard/guides/use-custom-fonts
-    dst: /docs/dashboards/themes/use-custom-fonts
+    dst: /docs/admin/dashboard-themes/use-custom-fonts
   # 2025-06-17
   - src: /docs/canvas-dashboard/themes/use-custom-fonts
-    dst: /docs/dashboards/themes/use-custom-fonts
-
+    dst: /docs/admin/dashboard-themes/use-custom-fonts
 
   # 2025-06-23
   - src: /docs/embedded-analytics/single-dashboard/intro
@@ -1815,7 +1299,6 @@ redirects:
     dst: /docs/charts/dynamic-content-blocks/gallery/user-profile
   - src: /docs/canvas-dashboard/dynamic-content-blocks/gallery/control-buttons
     dst: /docs/charts/dynamic-content-blocks/gallery/control-buttons
-
 
   # 2026-01-29
   - src: /docs/embedded-analytics/embed-portal/email-subscriptions
@@ -2089,3 +1572,359 @@ redirects:
   # 2026-04-29: AI roadmap page removed; superseded by global /roadmap board
   - src: /docs/ai/roadmap
     dst: /docs/ai
+
+  # 2026-05-08: Azure AD SSO doc renamed to Entra ID following Microsoft rebrand
+  - src: /docs/authentication/sso/azure-active-directory
+    dst: /docs/authentication/sso/entra-id
+  - src: /docs/authentication/sso/azure-ad
+    dst: /docs/authentication/sso/entra-id
+
+  # 2026-05-14: Stub aql-error page removed; canonical error reference is AQL Error Reference
+  - src: /as-code/reference/aql-error
+    dst: /reference/aql/error-reference
+
+  # 2026-05-14: amql/aql-metrics (15-line stub) and amql/creating-using-metrics removed; metric content now lives in the AQL learning arc.
+  - src: /as-code/amql/aql-metrics
+    dst: /as-code/aql/learn/what-aql-is-for
+
+  # 2026-05-14: aml-vs-yaml moved under amql/ to sit with other structural-argument pages (design-principles, reusability-overview).
+  - src: /as-code/aml-vs-yaml
+    dst: /as-code/amql/aml-vs-yaml
+
+  # 2026-05-14: validation-rules-best-practices split into validation-rules (reference) and best-practices (explanation). The combined page was mixing two intents.
+  - src: /as-code/aql/validation-rules-best-practices
+    dst: /as-code/aql/best-practices
+
+  # 2026-05-14: AQL/AML reference pages re-slugged from /as-code/reference/* to /reference/aql/* (and /reference/aml/* for AML constructs). Pure-lookup material now lives under /reference/ to match the Reference top-nav.
+  - src: /as-code/reference/aggregator-functions
+    dst: /reference/aql/aggregator-functions
+  - src: /as-code/reference/ai-functions
+    dst: /reference/aql/ai-functions
+  - src: /as-code/reference/aql-condition
+    dst: /reference/aql/aql-condition
+  - src: /as-code/reference/bottom
+    dst: /reference/aql/bottom
+  - src: /as-code/reference/datetime-literal
+    dst: /reference/aql/datetime-literal
+  - src: /as-code/reference/dense_rank
+    dst: /reference/aql/dense_rank
+  - src: /as-code/reference/dimensionalize
+    dst: /reference/aql/dimensionalize
+  - src: /as-code/reference/error-reference
+    dst: /reference/aql/error-reference
+  - src: /as-code/reference/eval
+    dst: /reference/aql/eval
+  - src: /as-code/reference/exact_period
+    dst: /reference/aql/exact_period
+  - src: /as-code/reference/explore-expression
+    dst: /reference/aql/explore-expression
+  - src: /as-code/reference/expression
+    dst: /reference/aql/expression
+  - src: /as-code/reference/filter
+    dst: /reference/aql/filter
+  - src: /as-code/reference/first_value
+    dst: /reference/aql/first_value
+  - src: /as-code/reference/function
+    dst: /reference/aql/function
+  - src: /as-code/reference/group
+    dst: /reference/aql/group
+  - src: /as-code/reference/keep
+    dst: /reference/aql/keep
+  - src: /as-code/reference/last_value
+    dst: /reference/aql/last_value
+  - src: /as-code/reference/logical-functions
+    dst: /reference/aql/logical-functions
+  - src: /as-code/reference/macros
+    dst: /reference/aql/macros
+  - src: /as-code/reference/math-functions
+    dst: /reference/aql/math-functions
+  - src: /as-code/reference/metric-expression
+    dst: /reference/aql/metric-expression
+  - src: /as-code/reference/metric-function
+    dst: /reference/aql/metric-function
+  - src: /as-code/reference/miscellaneous-functions
+    dst: /reference/aql/miscellaneous-functions
+  - src: /as-code/reference/next
+    dst: /reference/aql/next
+  - src: /as-code/reference/nth_value
+    dst: /reference/aql/nth_value
+  - src: /as-code/reference/ntile
+    dst: /reference/aql/ntile
+  - src: /as-code/reference/null-and-zero-functions
+    dst: /reference/aql/null-and-zero-functions
+  - src: /as-code/reference/of_all
+    dst: /reference/aql/of_all
+  - src: /as-code/reference/operator
+    dst: /reference/aql/operator
+  - src: /as-code/reference/percent_of_total
+    dst: /reference/aql/percent_of_total
+  - src: /as-code/reference/percent_rank
+    dst: /reference/aql/percent_rank
+  - src: /as-code/reference/period_to_date
+    dst: /reference/aql/period_to_date
+  - src: /as-code/reference/pipe
+    dst: /reference/aql/operator#pipe
+  - src: /as-code/reference/previous
+    dst: /reference/aql/previous
+  - src: /as-code/reference/rank
+    dst: /reference/aql/rank
+  - src: /as-code/reference/relative_period
+    dst: /reference/aql/relative_period
+  - src: /as-code/reference/running_total_all
+    dst: /reference/aql/running_total_all
+  - src: /as-code/reference/running_total
+    dst: /reference/aql/running_total
+  - src: /as-code/reference/select
+    dst: /reference/aql/select
+  - src: /as-code/reference/sql-passthrough-functions
+    dst: /reference/aql/sql-passthrough-functions
+  - src: /as-code/reference/table-expression
+    dst: /reference/aql/table-expression
+  - src: /as-code/reference/table-function
+    dst: /reference/aql/table-function
+  - src: /as-code/reference/text-functions
+    dst: /reference/aql/text-functions
+  - src: /as-code/reference/time-intelligence-functions
+    dst: /reference/aql/time-intelligence-functions
+  - src: /as-code/reference/top
+    dst: /reference/aql/top
+  - src: /as-code/reference/type-date
+    dst: /reference/aql/type-date
+  - src: /as-code/reference/type-datetime
+    dst: /reference/aql/type-datetime
+  - src: /as-code/reference/type-dimension
+    dst: /reference/aql/type-dimension
+  - src: /as-code/reference/type-field
+    dst: /reference/aql/type-field
+  - src: /as-code/reference/type-index
+    dst: /reference/aql/type-index
+  - src: /as-code/reference/type-measure
+    dst: /reference/aql/type-measure
+  - src: /as-code/reference/type-number
+    dst: /reference/aql/type-number
+  - src: /as-code/reference/type-scalar
+    dst: /reference/aql/type-scalar
+  - src: /as-code/reference/type-table
+    dst: /reference/aql/type-table
+  - src: /as-code/reference/type-text
+    dst: /reference/aql/type-text
+  - src: /as-code/reference/type-truefalse
+    dst: /reference/aql/type-truefalse
+  - src: /as-code/reference/unique
+    dst: /reference/aql/unique
+  - src: /as-code/reference/where-vs-filter
+    dst: /reference/aql/where-vs-filter
+  - src: /as-code/reference/where
+    dst: /reference/aql/where
+  - src: /as-code/reference/window_avg
+    dst: /reference/aql/window_avg
+  - src: /as-code/reference/window_count
+    dst: /reference/aql/window_count
+  - src: /as-code/reference/window_max
+    dst: /reference/aql/window_max
+  - src: /as-code/reference/window_min
+    dst: /reference/aql/window_min
+  - src: /as-code/reference/window_stdev
+    dst: /reference/aql/window_stdev
+  - src: /as-code/reference/window_stdevp
+    dst: /reference/aql/window_stdevp
+  - src: /as-code/reference/window_sum
+    dst: /reference/aql/window_sum
+  - src: /as-code/reference/window_var
+    dst: /reference/aql/window_var
+  - src: /as-code/reference/window_varp
+    dst: /reference/aql/window_varp
+  - src: /as-code/reference/window-function
+    dst: /reference/aql/window-function
+  - src: /as-code/reference/with_relationships
+    dst: /reference/aql/with_relationships
+  - src: /as-code/reference/trailing_period
+    dst: /reference/aql/trailing_period
+
+  # 2026-05-14: getting-started consolidated into the AQL overview; quick-example and learning-path bullets moved into the overview.
+  - src: /as-code/aql/getting-started
+    dst: /as-code/aql/
+
+  # 2026-05-14: aql-in-action.md retired; router merged into Cookbook landing.
+  - src: /as-code/aql/aql-in-action
+    dst: /as-code/amql/metrics-by-example
+
+  # 2026-05-14: AQL concept pages superseded by the numbered Learn arc under /as-code/aql/learn/. Old verbose tutorial pages deleted.
+  - src: /as-code/amql/aql-concepts
+    dst: /as-code/aql/
+  - src: /as-code/amql/aql-concepts-row
+    dst: /as-code/aql/learn/tables-and-rows
+  - src: /as-code/amql/aql-concepts-grouping
+    dst: /as-code/aql/learn/grouping
+  - src: /as-code/amql/cross-model-reference
+    dst: /as-code/aql/learn/cross-model
+  - src: /as-code/amql/aql-concepts-context
+    dst: /as-code/aql/learn/metric-context
+
+  # 2026-05-14: what-is-a-metric retired; terminology folded into defining-a-metric, narrative covered by overview + aql-vs-sql + what-aql-is-for
+  - src: /docs/what-is-a-metric
+    dst: /as-code/aql/learn/what-aql-is-for
+
+  # 2026-05-14: Single vs Multi-Aggregation Metrics page folded into Cookbook landing
+  - src: /as-code/amql/single-vs-multiple-aggregation-metrics
+    dst: /as-code/amql/metrics-by-example
+
+  # 2026-05-14: order-of-executions renamed to order-of-operations, moved from /amql/ to /aql/
+  - src: /as-code/amql/aql-order-of-executions
+    dst: /as-code/aql/order-of-operations
+
+  # 2026-05-15: renamed filter-auto-apply release note to auto-run-on-changes
+  - src: /release-notes/filter-auto-apply
+    dst: /release-notes/auto-run-on-changes
+
+  # 2026-05-14: AQL cheatsheets moved under /reference/aql/
+  - src: /as-code/aql/aql-cheatsheet/functions
+    dst: /reference/aql/functions
+  - src: /as-code/aql/aql-cheatsheet/operators
+    dst: /reference/aql/operators
+
+  # 2026-05-14: AML Reference moved to /reference/aml/ namespace
+  - src: /as-code/aml/constant
+    dst: /reference/aml/constant
+  - src: /as-code/aml/dashboard
+    dst: /reference/aml/dashboard
+  - src: /as-code/aml/dataset-field
+    dst: /reference/aml/dataset-field
+  - src: /as-code/aml/dataset
+    dst: /reference/aml/dataset
+  - src: /as-code/aml/examples
+    dst: /reference/aml/examples
+  - src: /as-code/aml/extend
+    dst: /reference/aml/extend
+  - src: /as-code/aml/field
+    dst: /reference/aml/field
+  - src: /as-code/aml/func
+    dst: /reference/aml/func
+  - src: /as-code/aml/if-else
+    dst: /reference/aml/if-else
+  - src: /as-code/aml/model
+    dst: /reference/aml/model
+  - src: /as-code/aml/module
+    dst: /reference/aml/module
+  - src: /as-code/aml/partial
+    dst: /reference/aml/partial
+  - src: /as-code/aml/persistence
+    dst: /reference/aml/persistence
+  - src: /as-code/aml/query-model
+    dst: /reference/aml/query-model
+  - src: /as-code/aml/string-interpolation
+    dst: /reference/aml/string-interpolation
+  - src: /as-code/aml/table-model
+    dst: /reference/aml/table-model
+  - src: /as-code/aml/types
+    dst: /reference/aml/types
+  - src: /as-code/aml/relationship
+    dst: /reference/aml/relationship
+
+  # 2026-05-14: AML Data Format moved under AML Reference namespace
+  - src: /as-code/data-format
+    dst: /reference/aml/data-format
+  - src: /as-code/date-format
+    dst: /reference/aml/date-format
+  - src: /as-code/number-format
+    dst: /reference/aml/number-format
+
+  # 2026-05-15: dataset-relationships merged into relationships
+  - src: /docs/datasets/dataset-relationships
+    dst: /docs/relationships
+
+  # 2026-05-15: dashboard themes moved from Build Dashboards to Admin → Look & Feel
+  - src: /docs/dashboards/themes
+    dst: /docs/admin/dashboard-themes
+  - src: /docs/dashboards/themes/use-custom-fonts
+    dst: /docs/admin/dashboard-themes/use-custom-fonts
+  - src: /docs/dashboards/themes/custom-css
+    dst: /docs/admin/dashboard-themes/custom-css
+  - src: /docs/canvas-dashboard/guides/use-external-theme-builder
+    dst: /docs/admin/dashboard-themes/theme-builder
+
+  # 2026-05-15: local development page reframed as local agentic development
+  - src: /docs/development/local-development-workflow
+    dst: /docs/development/local-agentic-development
+
+  # 2026-05-15: Extensibility & Integrations → Connect with External Tools
+  - src: /docs/ai/mcp-server
+    dst: /docs/ai/connect-external-tools/mcp-server
+  - src: /docs/ai/guides/running-a-self-hosted-slack-bot
+    dst: /docs/ai/connect-external-tools/slack
+
+  # 2026-05-18: Connect with External Tools restructure — per-tool pages merged into connect-ai-tools
+  - src: /docs/ai/connect-external-tools/claude-ai
+    dst: /docs/ai/connect-external-tools/connect-ai-tools
+  - src: /docs/ai/connect-external-tools/claude-code
+    dst: /docs/ai/connect-external-tools/connect-ai-tools
+  - src: /docs/ai/connect-external-tools/claude-desktop
+    dst: /docs/ai/connect-external-tools/connect-ai-tools
+  - src: /docs/ai/connect-external-tools/cursor
+    dst: /docs/ai/connect-external-tools/connect-ai-tools
+  - src: /docs/ai/connect-external-tools/chatgpt
+    dst: /docs/ai/connect-external-tools/connect-ai-tools
+  - src: /docs/ai/connect-external-tools/troubleshooting
+    dst: /docs/ai/connect-external-tools/mcp-server
+  - src: /docs/ai/connect-external-tools/openai-api
+    dst: /docs/ai/connect-external-tools/build-custom-ai-application
+
+  # 2026-05-21: Slack Marketplace listing now points to /docs/integrations/slack hub page (see https://holistics.slack.com/archives/CCEE06NMQ/p1779323808924259)
+  - src: /slack-integrations
+    dst: /docs/integrations/slack
+
+  # 2026-06-12: legal documents are now canonical under /legal/*; redirect the old
+  # /docs/security-compliance/* paths to the new homes.
+  - src: /docs/security-compliance/data-processing-agreement
+    dst: /legal/dpa
+  - src: /docs/security-compliance/dpa
+    dst: /legal/dpa
+  - src: /docs/security-compliance/terms-of-service
+    dst: /legal/terms
+  - src: /docs/security-compliance/privacy-policy
+    dst: /legal/privacy-policy
+  - src: /docs/security-compliance/gdpr
+    dst: /legal/gdpr
+  - src: /docs/security-compliance/annex-subject-matter
+    dst: /legal/annex-subject-matter
+  - src: /docs/security-compliance/annex-security-measures
+    dst: /legal/annex-security-measures
+  - src: /docs/security-compliance/annex-sub-processors
+    dst: /legal/annex-sub-processors
+  - src: /docs/security-compliance/annex-eu-scc
+    dst: /legal/annex-eu-scc
+  - src: /docs/security-compliance/annex-uk-scc
+    dst: /legal/annex-uk-scc
+
+  # 2026-06-12: /legal/* aliases. Long-name and old aliases point at the canonical
+  # short slugs; docs that stay under security-compliance keep their existing targets.
+  - src: /legal/data-processing-agreement
+    dst: /legal/dpa
+  - src: /legal/terms-of-service
+    dst: /legal/terms
+  - src: /legal
+    dst: /docs/security-compliance/intro
+  - src: /legal/responsible-disclosure
+    dst: /docs/security-compliance/responsible-disclosure
+  - src: /legal/soc2
+    dst: /docs/security-compliance/soc2
+  - src: /legal/data-security
+    dst: /docs/security-compliance/data-security
+
+  # 2026-06-12: library overview page renamed from intro to index so the category itself links to the gallery (no separate Overview nav item)
+  - src: /docs/charts/custom-charts/library/intro
+    dst: /docs/charts/custom-charts/library/
+
+  # 2026-06-13: consolidated EU SCC Module 2 (4A) and Module 3 (4B) into a single Annex 4 (one instrument, module selected by Customer's role)
+  - src: /legal/annex-eu-scc-controller-to-processor
+    dst: /legal/annex-eu-scc
+  - src: /legal/annex-eu-scc-processor-to-processor
+    dst: /legal/annex-eu-scc
+
+  # 2026-06-14: removed Power BI section index; conceptual-differences is now the landing page
+  - src: /docs/from-others/power-bi
+    dst: /docs/from-others/power-bi/conceptual-differences
+
+  # 2026-06-14: renamed Power BI migration page to an SEO-friendly route
+  - src: /docs/from-others/power-bi/migrating-to-holistics
+    dst: /docs/from-others/power-bi/migration-guide

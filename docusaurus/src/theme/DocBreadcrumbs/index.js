@@ -1,18 +1,18 @@
-import React from 'react';
-import clsx from 'clsx';
-import {ThemeClassNames} from '@docusaurus/theme-common';
-import {useSidebarBreadcrumbs} from '@docusaurus/plugin-content-docs/client';
-import {useHomePageRoute} from '@docusaurus/theme-common/internal';
-import {useLocation} from '@docusaurus/router';
-import Link from '@docusaurus/Link';
-import {translate} from '@docusaurus/Translate';
-import HomeBreadcrumbItem from '@theme/DocBreadcrumbs/Items/Home';
-import DocBreadcrumbsStructuredData from '@theme/DocBreadcrumbs/StructuredData';
+import React from "react";
+import clsx from "clsx";
+import { ThemeClassNames } from "@docusaurus/theme-common";
+import { useSidebarBreadcrumbs } from "@docusaurus/plugin-content-docs/client";
+import { useHomePageRoute } from "@docusaurus/theme-common/internal";
+import { useLocation } from "@docusaurus/router";
+import Link from "@docusaurus/Link";
+import { translate } from "@docusaurus/Translate";
+import HomeBreadcrumbItem from "@theme/DocBreadcrumbs/Items/Home";
+import DocBreadcrumbsStructuredData from "@theme/DocBreadcrumbs/StructuredData";
 
-import styles from './styles.module.css';
+import styles from "./styles.module.css";
 
-function BreadcrumbsItemLink({children, href, isLast}) {
-  const className = 'breadcrumbs__link';
+function BreadcrumbsItemLink({ children, href, isLast }) {
+  const className = "breadcrumbs__link";
   if (isLast) {
     return <span className={className}>{children}</span>;
   }
@@ -25,12 +25,13 @@ function BreadcrumbsItemLink({children, href, isLast}) {
   );
 }
 
-function BreadcrumbsItem({children, active}) {
+function BreadcrumbsItem({ children, active }) {
   return (
     <li
-      className={clsx('breadcrumbs__item', {
-        'breadcrumbs__item--active': active,
-      })}>
+      className={clsx("breadcrumbs__item", {
+        "breadcrumbs__item--active": active,
+      })}
+    >
       {children}
     </li>
   );
@@ -40,29 +41,69 @@ function BreadcrumbsItem({children, active}) {
 // Order matters - more specific paths should come first
 const SECTION_BREADCRUMBS = [
   {
-    pathPrefix: '/docs/visualizations',
-    label: 'Visualizations',
-    href: '/docs/visualizations/',
+    pathPrefix: "/docs/visualizations",
+    label: "Visualizations",
+    href: "/docs/visualizations/",
   },
   {
-    pathPrefix: '/docs/charts',
-    label: 'Visualizations',
-    href: '/docs/visualizations/',
+    pathPrefix: "/docs/charts",
+    label: "Visualizations",
+    href: "/docs/visualizations/",
   },
   {
-    pathPrefix: '/as-code',
-    label: 'AMQL',
-    href: '/as-code/amql/',
+    pathPrefix: "/docs/authentication",
+    label: "Admin",
+    href: "/docs/admin/",
   },
   {
-    pathPrefix: '/embedded',
-    label: 'Embedding',
-    href: '/embedded/',
+    pathPrefix: "/docs/access-control",
+    label: "Admin",
+    href: "/docs/admin/",
   },
   {
-    pathPrefix: '/api',
-    label: 'API',
-    href: '/api/',
+    pathPrefix: "/docs/admin",
+    label: "Admin",
+    href: "/docs/admin/",
+  },
+  {
+    pathPrefix: "/docs/billing-and-subscriptions",
+    label: "Admin",
+    href: "/docs/admin/",
+  },
+  {
+    pathPrefix: "/docs/customer-support",
+    label: "Admin",
+    href: "/docs/admin/",
+  },
+  {
+    pathPrefix: "/docs/security-compliance",
+    label: "Admin",
+    href: "/docs/admin/",
+  },
+  {
+    pathPrefix: "/docs/monitoring",
+    label: "Admin",
+    href: "/docs/admin/",
+  },
+  {
+    pathPrefix: "/docs/jobs",
+    label: "Admin",
+    href: "/docs/admin/",
+  },
+  {
+    pathPrefix: "/docs/performance",
+    label: "Admin",
+    href: "/docs/admin/",
+  },
+  {
+    pathPrefix: "/embedded",
+    label: "Embedding",
+    href: "/embedded/",
+  },
+  {
+    pathPrefix: "/api",
+    label: "API",
+    href: "/api/",
   },
 ];
 
@@ -92,7 +133,7 @@ export default function DocBreadcrumbs() {
 
   // Combine custom breadcrumb with sidebar breadcrumbs
   const allBreadcrumbs = customBreadcrumb
-    ? [{type: 'link', ...customBreadcrumb}, ...breadcrumbs]
+    ? [{ type: "link", ...customBreadcrumb }, ...breadcrumbs]
     : breadcrumbs;
 
   return (
@@ -104,16 +145,17 @@ export default function DocBreadcrumbs() {
           styles.breadcrumbsContainer,
         )}
         aria-label={translate({
-          id: 'theme.docs.breadcrumbs.navAriaLabel',
-          message: 'Breadcrumbs',
-          description: 'The ARIA label for the breadcrumbs',
-        })}>
+          id: "theme.docs.breadcrumbs.navAriaLabel",
+          message: "Breadcrumbs",
+          description: "The ARIA label for the breadcrumbs",
+        })}
+      >
         <ul className="breadcrumbs">
           {homePageRoute && <HomeBreadcrumbItem />}
           {allBreadcrumbs.map((item, idx) => {
             const isLast = idx === allBreadcrumbs.length - 1;
             const href =
-              item.type === 'category' && item.linkUnlisted
+              item.type === "category" && item.linkUnlisted
                 ? undefined
                 : item.href;
             return (

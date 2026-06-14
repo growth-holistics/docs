@@ -1,5 +1,6 @@
 ---
 title: "How to report slow-running jobs"
+description: "What information to include when filing a support ticket for a slow-running job in Holistics, so the support team can diagnose and resolve the issue faster."
 ---
 
 Holistics is here to help! Please send us a ticket via support@holistics.io should you encounter slow-running jobs while using our application. To help us serve you better, consider including these suggested information in your request:

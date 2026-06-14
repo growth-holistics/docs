@@ -135,12 +135,14 @@
 
   /* Other Settings */
   --ifm-code-font-size: 85%;
+  --ifm-font-size-base: 15px;
   --ifm-spacing-horizontal: calc(1.5 * var(--ifm-global-spacing, 1rem));
-  --ifm-menu-link-padding-vertical: 4px;
+  --ifm-menu-link-padding-vertical: 2px;
   --ifm-menu-link-padding-horizontal: 8px;
   --ifm-breadcrumb-border-radius: 4px;
   --ifm-list-item-margin: .5rem;
-  --ifm-navbar-item-padding-vertical: .5rem;
+  --ifm-navbar-height: 48px;
+  --ifm-navbar-item-padding-vertical: .375rem;
   --ifm-line-height-base: 1.5;
   --ifm-heading-line-height: 1.25;
   --ifm-heading-font-weight: var(--font-weight-semibold);
@@ -451,7 +453,7 @@ img {
 
 .navbar__logo img {
   border: none;
-  height: 28px;
+  height: 22px;
 }
 
 .feature_gap_table{
@@ -674,6 +676,40 @@ div.table-condensed + table td {
 
 div.table-condensed + table thead tr th {
   font-weight: var(--font-weight-semibold);
+}
+
+/* Permissions matrix style, to use this on your markdown table:
+
+<div class="permissions-matrix" />
+
+| Permission | Viewer | Explorer | Analyst | Admin |
+
+Forces a fixed layout and equal column widths so every table in the
+matrix lines up, regardless of its own content. Note the newline between
+the div and the table, this is important, don't remove it.
+*/
+
+/* Docusaurus wraps each markdown table in <div class="table-wrapper">, so
+   target the table inside that wrapper, not the table directly. The wrapper
+   also makes the table display:block (for mobile scroll), which makes
+   table-layout:fixed and % column widths inert, so restore display:table. */
+div.permissions-matrix + .table-wrapper table {
+  display: table;
+  table-layout: fixed;
+  width: 100%;
+}
+
+div.permissions-matrix + .table-wrapper table th,
+div.permissions-matrix + .table-wrapper table td {
+  width: 14%;
+  text-align: center;
+  vertical-align: middle;
+}
+
+div.permissions-matrix + .table-wrapper table th:first-child,
+div.permissions-matrix + .table-wrapper table td:first-child {
+  width: 44%;
+  text-align: left;
 }
 
 /* Custom CSS for AQL Cheatsheet
@@ -1706,4 +1742,67 @@ body.modal-embed .container {
   border-color: var(--ifm-color-primary);
   color: #fff;
   border-bottom: 1px solid var(--ifm-color-primary);
+}
+
+/* Scrollable code blocks for full chart definitions (custom chart library pages).
+   max-width: none overrides the global 800px pre cap so the block (and its
+   scrollbar) stays flush with the card and footer at wide viewports */
+.chart-definition-code .prism-code {
+  max-height: 480px;
+  overflow: auto;
+  max-width: none;
+}
+
+/* Wrap long lines so chart definitions only scroll vertically */
+.chart-definition-code .prism-code code,
+.chart-definition-code .prism-code .token-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Legacy-syntax collapsible under chart definitions: same admonition
+   styling as the default (blue) details box, but in the grey
+   "secondary" palette to de-emphasize legacy content */
+.chart-definition-code + details.alert {
+  --ifm-alert-background-color: var(--ifm-color-emphasis-100);
+  --ifm-alert-background-color-highlight: rgba(235, 237, 240, 0.15);
+  --ifm-alert-foreground-color: var(--ifm-color-emphasis-800);
+  --ifm-alert-border-color: var(--ifm-color-emphasis-400);
+}
+
+/* "View on GitHub" link attached to chart definition code blocks */
+.chart-definition-code .chart-definition-github {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  margin-top: -0.5rem;
+  margin-bottom: 1rem;
+}
+
+/* GitHub mark: keep visible in dark mode */
+html[data-theme='dark'] .github-mark-icon {
+  filter: invert(1);
+}
+
+/* Footer-bar variant: GitHub link as a footer fused to the code block */
+.chart-definition-code--with-footer .theme-code-block {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  margin-bottom: 0;
+}
+
+.chart-definition-code--with-footer .chart-definition-github {
+  background: var(--ifm-color-primary-contrast-background);
+  border-top: 1px solid var(--color-green-100);
+  border-radius: 0 0 var(--ifm-pre-border-radius, var(--ifm-global-radius)) var(--ifm-pre-border-radius, var(--ifm-global-radius));
+  margin: 0 0 var(--ifm-leading);
+  padding: 10px 16px;
+  font-size: 0.85rem;
+}
+
+.chart-definition-code--with-footer .chart-definition-github:hover {
+  text-decoration: none;
+  color: var(--ifm-link-hover-color);
 }

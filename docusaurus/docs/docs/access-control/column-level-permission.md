@@ -27,14 +27,13 @@ In this post, we'll share with you how to implement the PII access example above
 Once set up, whenever a user views the Orders report or dataset, appropriate PII check will take place to determine the user can see the customer information.
 
 ## Implementation
-The key idea is to make the dimension's SQL definition dynamic based on user attributes. We achieve this using [AML If-else expression](/as-code/aml/if-else) and [string interpolation](/as-code/aml/string-interpolation) directly in a [Table Model](/docs/table-models).
+The key idea is to make the dimension's SQL definition dynamic based on user attributes. We achieve this using [AML If-else expression](/reference/aml/if-else) and [string interpolation](/reference/aml/string-interpolation) directly in a [Table Model](/docs/table-models).
 
 Here's how it works:
 
 1. **Create a user attribute** to determine PII access for each user
 2. **Create a user group** and assign the attribute to grant access to specific users
-3. **Use an AML expression** to check the user's PII access and return either the actual column reference or a redacted string literal
-4. **Inject this expression** into the dimension's SQL definition via string interpolation
+3. **Use an AML expression** to check the user's PII access and return either the actual column reference or a redacted string literal, then inject it into the dimension's SQL definition via string interpolation
 
 ### Step 1: create user attribute `pii_access`
 Create a [user attribute](/docs/admin/user-attributes) called `pii_access` with Number type. 0 will mean no access, and 1 will mean access.
@@ -48,52 +47,8 @@ Add all manager-level users to this group.
 
 <img alt="Column-level Permission for PII" title="" src="https://cdn.holistics.io/docs/v3/row-level-permission/clp-create-group.png" width="916" height="489" />
 
-### Step 3: define the PII logic using an AML expression
-Create a constant that checks the user's `pii_access` attribute and returns either a redacted string literal or the actual column reference.
-
-```aml title="users.model.aml"
-//highlight-start
-const pii =
-  if (H.current_user.pii_access != 1) {
-    '\'(redacted)\''
-  } else {
-    '{{ #SOURCE.email }}'
-  }
-//highlight-end
-
-Model users {
-
-  type: 'table'
-  label: 'Users'
-  description: ''
-  data_source_name: 'demodb'
-
-  ...
-
-  dimension id {
-    label: 'Id'
-    type: 'number'
-    definition: @sql {{ #SOURCE.id }};;
-  }
-
-  dimension email {
-    label: 'Email'
-    type: 'text'
-    definition: @sql {{ #SOURCE.email }};;
-  }
-
-  // Other dimensions...
-
-  table_name: 'ecommerce.users'
-}
-
-```
-
-- If the user **doesn't have** PII access, the expression returns a string literal `'(redacted)'`
-- If the user **has** access, it returns `{{ #SOURCE.email }}` which references the actual column
-
-### Step 4: use the expression in the table model dimension
-Apply the constant directly in the dimension's SQL definition using string interpolation.
+### Step 3: define the PII logic and apply it to the dimension
+Create a constant that checks the user's `pii_access` attribute and returns either a redacted string literal or the actual column reference, then apply it to the dimension's SQL definition using string interpolation.
 
 ```aml title="users.model.aml"
 //highlight-start
@@ -133,6 +88,9 @@ Model users {
   table_name: 'ecommerce.users'
 }
 ```
+
+- If the user **doesn't have** PII access, the expression returns a string literal `'(redacted)'`
+- If the user **has** access, it returns `{{ #SOURCE.email }}` which references the actual column
 
 ### Result
 Done. Now when a user explores the `email` field, or views a chart/dashboard that uses this field, the system checks their PII access and shows the customer email only when they have been granted permission.

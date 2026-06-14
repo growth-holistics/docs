@@ -1,5 +1,6 @@
 ---
 title: "Connect Database"
+description: "Connect your SQL database or data warehouse to Holistics via a direct connection or SSH tunnel, with support for Redshift, BigQuery, Snowflake, and more."
 slug: '/docs/connect/'
 ---
 
@@ -17,7 +18,7 @@ After you have set up this dedicated user, you can connect it to Holistics.
 There are 2 methods to connect SQL database to Holistics:
 
 * **[Direct Connection](connect-direct.md)**: this is the easiest method as it simply requires you to whitelist Holistics IPs.
-* **[Reverse SSH Tunnel](connect-tunnel.md)**: If your database is behind a firewall/closed network/VPN you don't want to modify any firewall rules, you can consider setting up a reverse SSH tunnel.
+* **[Reverse SSH Tunnel](connect-tunnel/index.md)**: If your database is behind a firewall/closed network/VPN you don't want to modify any firewall rules, you can consider setting up a reverse SSH tunnel.
 
 
 ## Supported Databases
@@ -54,7 +55,7 @@ You can check out our [Data Security](/docs/security-compliance/data-security) p
 
 ### Can I connect to a local SQL database (for testing purpose)?
 
-Since Holistics is a cloud-based application, you will either need a public accessible IP or use a [SSH reverse tunnel](/docs/connect/connect-tunnel.md) to connect your localhost to Holistics app.
+Since Holistics is a cloud-based application, you will either need a public accessible IP or use a [SSH reverse tunnel](/docs/connect/connect-tunnel/) to connect your localhost to Holistics app.
 
 Or you can consider using something like [ngrok](https://ngrok.com/) for testing purpose.
 

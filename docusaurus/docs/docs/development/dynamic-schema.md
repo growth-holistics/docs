@@ -4,6 +4,10 @@ description: "Point your dashboards/reports to different schema dynamically."
 image: "https://cdn.holistics.io/product/modeling-dynamic-schema-20250124-562.png"
 ---
 
+:::warning Model Persistence
+Dynamic Schema does not support Query Model Persistence. Please check your data model persistence before using this feature.
+:::
+
 ## Introduction
 
 The Dynamic Schema feature also supports all the use cases mentioned in [Dynamic Data Sources](/docs/development/dynamic-data-source#use-case). 

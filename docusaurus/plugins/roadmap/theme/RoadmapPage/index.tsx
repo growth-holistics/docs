@@ -176,10 +176,17 @@ function RoadmapModal({
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const modalContentRef = useRef<HTMLDivElement | null>(null);
   const fallbackTimerRef = useRef<number | null>(null);
+  const [expandedVideoSrc, setExpandedVideoSrc] = useState<string | null>(null);
+  const expandedVideoSrcRef = useRef<string | null>(null);
   const titleId = `roadmap-modal-title-${item.slug}`;
   const [fallback, setFallback] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [contentHeight, setContentHeight] = useState<number | null>(null);
+
+  // Keep a ref in sync so the Escape handler always sees the latest value.
+  useEffect(() => {
+    expandedVideoSrcRef.current = expandedVideoSrc;
+  }, [expandedVideoSrc]);
 
   const clearFallbackTimer = useCallback(() => {
     if (fallbackTimerRef.current !== null) {
@@ -196,7 +203,11 @@ function RoadmapModal({
     const handleKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
-        onClose();
+        if (expandedVideoSrcRef.current !== null) {
+          setExpandedVideoSrc(null);
+        } else {
+          onClose();
+        }
       }
     };
     document.addEventListener('keydown', handleKey);
@@ -225,7 +236,7 @@ function RoadmapModal({
     // never reaches this window. embed.js forwards Esc as a postMessage.
     const handleMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin) return;
-      const data = event.data as {type?: string; height?: number} | null;
+      const data = event.data as {type?: string; height?: number; src?: string} | null;
       if (data?.type === 'roadmap-modal-close') {
         onClose();
       } else if (
@@ -233,6 +244,8 @@ function RoadmapModal({
         typeof data.height === 'number'
       ) {
         setContentHeight(data.height);
+      } else if (data?.type === 'video-expand' && typeof data.src === 'string') {
+        setExpandedVideoSrc(data.src);
       }
     };
     window.addEventListener('message', handleMessage);
@@ -256,74 +269,101 @@ function RoadmapModal({
     }
   };
 
-  return createPortal(
-    <div
-      className={styles.modalOverlay}
-      onClick={handleOverlayClick}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby={titleId}>
-      <div
-        className={styles.modalContent}
-        ref={modalContentRef}
-        style={
-          contentHeight !== null ? {height: `${contentHeight}px`} : undefined
-        }>
-        <h2 id={titleId} className="sr-only" style={{position: 'absolute', left: '-9999px'}}>
-          {item.title}
-        </h2>
-        <button
-          ref={closeButtonRef}
-          type="button"
-          className={styles.modalClose}
-          onClick={onClose}
-          aria-label="Close (Esc)"
-          title="Close (Esc)">
-          <CloseIcon />
-        </button>
-        <iframe
-          key={item.permalink}
-          className={styles.modalIframe}
-          src={`${item.permalink}?modal=1`}
-          title={item.title}
-          onLoad={(event) => {
-            clearFallbackTimer();
-            setFallback(false);
-            setLoaded(true);
-            // Ask the iframe for a post-layout height measurement; the
-            // initial in-module measurement can fire before fonts/images
-            // settle, so the first open would otherwise stay at the default
-            // 88vh until the next ResizeObserver tick.
-            const iframe = event.currentTarget;
-            try {
-              iframe.contentWindow?.postMessage(
-                {type: 'roadmap-modal-measure'},
-                window.location.origin,
-              );
-            } catch {
-              // Cross-origin iframes can't be reached — same-origin only.
-            }
-          }}
-          onError={() => {
-            clearFallbackTimer();
-            setFallback(true);
-          }}
-        />
+  return (
+    <>
+      {createPortal(
         <div
-          className={styles.loadingOverlay}
-          data-hidden={loaded ? 'true' : 'false'}
-          aria-hidden="true">
-          <div className={styles.spinner} />
-        </div>
-        {fallback ? (
-          <div className={styles.modalFallback}>
-            Taking a while?
-            <Link to={item.permalink}>Open this release note in a new tab</Link>
+          className={styles.modalOverlay}
+          onClick={handleOverlayClick}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={titleId}>
+          <div
+            className={styles.modalContent}
+            ref={modalContentRef}
+            style={
+              contentHeight !== null ? {height: `${contentHeight}px`} : undefined
+            }>
+            <h2 id={titleId} className="sr-only" style={{position: 'absolute', left: '-9999px'}}>
+              {item.title}
+            </h2>
+            <button
+              ref={closeButtonRef}
+              type="button"
+              className={styles.modalClose}
+              onClick={onClose}
+              aria-label="Close (Esc)"
+              title="Close (Esc)">
+              <CloseIcon />
+            </button>
+            <iframe
+              key={item.permalink}
+              className={styles.modalIframe}
+              src={`${item.permalink}?modal=1`}
+              title={item.title}
+              onLoad={(event) => {
+                clearFallbackTimer();
+                setFallback(false);
+                setLoaded(true);
+                // Ask the iframe for a post-layout height measurement; the
+                // initial in-module measurement can fire before fonts/images
+                // settle, so the first open would otherwise stay at the default
+                // 88vh until the next ResizeObserver tick.
+                const iframe = event.currentTarget;
+                try {
+                  iframe.contentWindow?.postMessage(
+                    {type: 'roadmap-modal-measure'},
+                    window.location.origin,
+                  );
+                } catch {
+                  // Cross-origin iframes can't be reached — same-origin only.
+                }
+              }}
+              onError={() => {
+                clearFallbackTimer();
+                setFallback(true);
+              }}
+            />
+            <div
+              className={styles.loadingOverlay}
+              data-hidden={loaded ? 'true' : 'false'}
+              aria-hidden="true">
+              <div className={styles.spinner} />
+            </div>
+            {fallback ? (
+              <div className={styles.modalFallback}>
+                Taking a while?
+                <Link to={item.permalink}>Open this release note in a new tab</Link>
+              </div>
+            ) : null}
           </div>
-        ) : null}
-      </div>
-    </div>,
-    document.body,
+        </div>,
+        document.body,
+      )}
+      {expandedVideoSrc &&
+        createPortal(
+          <div
+            className={styles.videoExpandOverlay}
+            onClick={() => setExpandedVideoSrc(null)}>
+            <div
+              className={styles.videoExpandContent}
+              onClick={(e) => e.stopPropagation()}>
+              <button
+                type="button"
+                className={styles.videoExpandClose}
+                onClick={() => setExpandedVideoSrc(null)}
+                aria-label="Close video (Esc)"
+                title="Close video (Esc)">
+                <CloseIcon /> Close
+              </button>
+              <video controls autoPlay className={styles.videoExpandPlayer}>
+                <source src={expandedVideoSrc} type="video/mp4" />
+              </video>
+            </div>
+          </div>,
+          document.body,
+        )}
+    </>
   );
 }
 

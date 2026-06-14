@@ -1,5 +1,6 @@
 ---
 title: "Model & Field Naming Convention"
+description: "Naming and labeling conventions for Holistics models and fields, including casing rules, plural forms, dim/fact prefixes, and label formatting for end users."
 ---
 
 ## Introduction

@@ -1,5 +1,6 @@
 ---
 title: Common Relationships Problems
+description: "Fix two common data model problems: unconnected models that break filters or duplicate metrics, and ambiguous joins that send AQL down the wrong path."
 ---
 
 ## Unconnected Models
@@ -69,7 +70,7 @@ In such cases, there are at least two possible paths between any two models in t
 The simplest solution is to disable one of the relationships that creates a cycle, leaving only one relationship active by default.
 
 #### 2. Explicitly Enable Relationships
-When you need a specific relationship for a metric, enable it using [with_relationships](/as-code/reference/with_relationships):
+When you need a specific relationship for a metric, enable it using [with_relationships](/reference/aql/with_relationships):
 
 ```aml
 // Activate a specific relationship between order_items and products

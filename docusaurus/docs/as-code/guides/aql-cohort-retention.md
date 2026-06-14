@@ -1,24 +1,16 @@
 ---
-title: "Create Cohort Retention"
+title: "Cohort Retention"
 description: "This step-by-step tutorial helps you understand and apply AQL for solving the Cohort Retention Analysis use case"
 image: "https://media.holistics.io/04d0d4ca-cohort-retention-background.png"
 ---
-:::tip Knowledge Checkpoint
-A grasp of these concepts will help you understand this documentation better:
-
-- [dimensionalize](/as-code/reference/dimensionalize)
-- [of_all](/as-code/reference/of_all)
-
-:::
-
 :::info Options to build a retention heatmap in Holistics
 We support multiple ways to build a retention heatmap. Here's a quick comparison to help you pick the right one:
 
 | Option | Custom colors | Auto color scale* | Maintenance |
 |--------|---------------|-------------------|-------------|
-| [Built-in, legacy Retention Heatmap](/docs/charts/cohort-retention) | No | Yes | Low — built-in visualization |
-| **Pivot Table** with conditional formatting *(this page, recommended)* | Yes | Coming soon | Low — built-in visualization |
-| [Dynamic Content Block](/docs/charts/dynamic-content-blocks/gallery/retention-heatmap) | Yes | Yes | Higher — you maintain the HTML/CSS yourself |
+| [Built-in, legacy Retention Heatmap](/docs/charts/cohort-retention) | No | Yes | Low -- built-in visualization |
+| **Pivot Table** with conditional formatting *(this page, recommended)* | Yes | Coming soon | Low -- built-in visualization |
+| [Dynamic Content Block](/docs/charts/dynamic-content-blocks/gallery/retention-heatmap) | Yes | Yes | Higher -- you maintain the HTML/CSS yourself |
 
 **(*) Auto color scale**: Color intensity adjusts automatically to the current data range. Without it, a heatmap built for a max of 1,000 will look washed out when a user's data only goes up to 80, or when a time filter reduces the range.
 :::
@@ -39,42 +31,6 @@ For this tutorial, we will be using an e-commerce dataset that consists of two m
 
 Before diving into the implementation, let's take a quick look at our dataset setup.
 
-
-<Tabs defaultValue="1.0"
-values={[
-{label: "Initial Setup", value: '1.0'},
-{label: "Final Setup", value: '2.0'},
-]}>
-<TabItem value = "1.0">
-
-```aml
-// orders.model.aml
-Model orders {
-  ...
-  dimension id {...}
-  dimension user_id {}
-  dimension created_at {}
-}
-// users.model.aml
-Model users {
-  ...
-  dimension id {...}
-  dimension name {...}
-}
-
-// e_commerce.dataset.aml
-Dataset e_commerce {
-  ...
-  models: [orders, users]
-  relationships: [
-    relationship(orders.user_id > users.id, true)
-  ]
-
-}
-```
-
-</TabItem>
-<TabItem value = "2.0">
 
 ```aml
 // orders.model.aml
@@ -136,10 +92,6 @@ Dataset e_commerce {
 ```
 
 
-</TabItem>
-
-</Tabs>
-
 _Sample data_
 <img alt="" title="" src="https://cdn.holistics.io/guides/aql-acquisition-cohort/context-data-preview.png" width="1069" height="436" />
 
@@ -159,7 +111,7 @@ _Sample data_
 
 Let’s define the acquisition cohort as the month that users made their first purchase.
 
-Since 1 user can make multiple purchases on different days, to find each user's first order date, obtain the earliest order created date (in the `Orders` model) and dimensionalize it by associating it with the User ID in the `Users` model. This can be done by using `min()` function and [`dimensionalize()`](/as-code/reference/dimensionalize).
+Since 1 user can make multiple purchases on different days, to find each user's first order date, obtain the earliest order created date (in the `Orders` model) and dimensionalize it by associating it with the User ID in the `Users` model. This can be done by using `min()` function and [`dimensionalize()`](/reference/aql/dimensionalize).
 
 ```aml
 Dataset e_commerce {
@@ -215,7 +167,7 @@ And then, to find out how many users are in this Acquisition Cohort, you will us
 
 :::
 
-First, calculate the **Month since Acquisition** by using the [`date_diff()`](/as-code/reference/time-intelligence-functions#date_diff) function.
+First, calculate the **Month since Acquisition** by using the [`date_diff()`](/reference/aql/time-intelligence-functions#date_diff) function.
 
 This dimension is necessary to determine how many users from a specific acquisition cohort return in subsequent months.
 

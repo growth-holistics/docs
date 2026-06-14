@@ -1,5 +1,6 @@
 ---
 title: "Connect to Snowflake"
+description: "Set up a dedicated Snowflake user and role, add Snowflake as a data source in Holistics, and configure optional key-pair authentication and timezone settings."
 ---
 
 **Snowflake** is a cloud data platform that provides a data warehouse-as-a-service designed for the cloud.

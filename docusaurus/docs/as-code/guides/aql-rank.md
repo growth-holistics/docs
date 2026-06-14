@@ -1,14 +1,7 @@
 ---
-title: "Multiple Levels Ranking"
+title: "Ranking"
+description: "Rank items in AQL using rank() and ntile(): globally, within partitions, as a fixed dimension, or grouped into performance tiers such as quartiles or deciles."
 ---
-:::tip Knowledge Checkpoint
-This documentation assumes you are familiar with the following concepts:
-- [Measure](/as-code/reference/type-measure)
-- [Dimension](/as-code/reference/type-dimension)
-- [Rank](/as-code/reference/rank)
-- [Dimensionalize](/as-code/reference/dimensionalize)
-:::
-
 ## Introduction
 
 The requirement to rank items in a report is a common business requirement. For example, you need to know the top-performing products in a certain aspect so you can double-down on them, or knowing the worst performing items so you can investigate for further problems.
@@ -31,44 +24,6 @@ The first two questions can be answered by a ranking metric (dynamic ranking), w
 ### Setup
 
 In this example, the `e_commerce` dataset will contain the following models: `order_items` , `products` .
-
-<Tabs defaultValue="1.0"
-values={[
-  {label: "Initial Setup", value: '1.0'},
-  {label: "Final Setup", value: '2.0'},
-]}>
-
-<TabItem value = "1.0">
-
-```aml
-// order_items.model.aml
-Model order_items.model.aml {
-  ...
-  dimension order_id {...}
-  dimension product_id {...}
-  dimension quantity {...}
-}
-
-// products.model.aml
-Model products {
-  ...
-  dimension id {...}
-  dimension price {...}
-  dimension category_id {...}
-}
-
-// e_commerce.dataset.aml
-Dataset e_commerce {
-  ...
-  models: [order_items, products]
-  relationships: [
-    relationship(order_items.product_id > products.id, true)
-  ]
-}
-```
-</TabItem>
-
-<TabItem value = "2.0">
 
 ```aml
 // order_items.model.aml
@@ -110,9 +65,6 @@ Dataset e_commerce {
 }
 ```
 
-</TabItem>
-
-</Tabs>
 
 
 ### High-level flow
@@ -188,62 +140,6 @@ Sometimes knowing what sells the most across the whole platform is not insightfu
 
 The setup will be quite similar to Example 1. The only difference is that we will add the `categories` model to the dataset:
 
-<Tabs defaultValue="1.0"
-values={[
-  {label: "Initial Setup", value: '1.0'},
-  {label: "Final Setup", value: '2.0'},
-]}>
-
-<TabItem value = "1.0">
-
-```aml
-// order_items.model.aml
-Model order_items.model.aml {
-  ...
-  dimension order_id {...}
-  dimension product_id {...}
-  dimension quantity {...}
-}
-
-// products.model.aml
-Model products {
-  ...
-  dimension id {...}
-  dimension price {...}
-  dimension category_id {...}
-}
-
-// merchants.model.aml
-Model merchants {
-  ...
-  dimension id {...}
-  dimension name {...}
-}
-
-// categories.model.aml
-Model categories {
-  ...
-  dimension id {...}
-  dimension name {...}
-}
-
-// e_commerce.dataset.aml
-Dataset e_commerce {
-  ...
-  models: [order_items, products, merchants]
-  relationships: [
-    relationship(order_items.product_id > products.id, true)
-    relationship(products.merchant_id > merchants.id, true)
-    relationship(products.category_id > categories.id, true)
-  ]
-}
-```
-
-</TabItem>
-
-
-<TabItem value = "2.0">
-
 ```aml
 // order_items.model.aml
 Model order_items.model.aml {
@@ -299,9 +195,6 @@ Dataset e_commerce {
 }
 ```
 
-</TabItem>
-
-</Tabs>
 
     
 ### High-level flow
@@ -377,60 +270,6 @@ What if we want to display only Products in the Snacks category, but still retai
 
 The only difference with the other examples is how we create the ranking field. In previous examples, the ranking fields are **metrics,** but in static ranking, the field will be a **dimension**.
 
-<Tabs defaultValue="1.0"
-values={[
-  {label: "Initial Setup", value: '1.0'},
-  {label: "Final Setup", value: '2.0'},
-]}>
-
-<TabItem value = "1.0">
-
-```aml
-// order_items.model.aml
-Model order_items.model.aml {
-  ...
-  dimension order_id {...}
-  dimension product_id {...}
-  dimension quantity {...}
-}
-
-// products.model.aml
-Model products {
-  ...
-  dimension id {...}
-  dimension price {...}
-  dimension category_id {...}
-}
-
-// merchants.model.aml
-Model merchants {
-  ...
-  dimension id {...}
-  dimension name {...}
-}
-
-// categories.model.aml
-Model categories {
-  ...
-  dimension id {...}
-  dimension name {...}
-}
-
-// e_commerce.dataset.aml
-Dataset e_commerce {
-  ...
-  models: [order_items, products, merchants]
-  relationships: [
-    relationship(order_items.product_id > products.id, true)
-    relationship(products.merchant_id > merchants.id, true)
-    relationship(products.category_id > categories.id, true)
-  ]
-}
-```
-</TabItem>
-
-<TabItem value = "2.0">
-
 ```aml
   // order_items.model.aml
   Model order_items.model.aml {
@@ -487,9 +326,7 @@ Dataset e_commerce {
   
   }
 ```
-</TabItem>
 
-</Tabs>
 
 
 
@@ -523,7 +360,7 @@ Dataset e_commerce {
 }
 ```
 
-For more details about this process of **dimensionalize a metric**, please refer to our [dimensionalize](/as-code/reference/dimensionalize) doc.
+For more details about this process of **dimensionalize a metric**, please refer to our [dimensionalize](/reference/aql/dimensionalize) doc.
 
 
 #### 2. Visualization
@@ -535,3 +372,52 @@ To compare the result created by the ranking metric and dimension, we will use t
 Now if we add **Category Name is “Audio Gadget”** filter, we can see that the **Ranking metric**’s values are re-calculated, while the **Product Ranking dimension**’s values are maintained. There are gaps between the values because products of other categories have been removed from the visualization.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/rank-05.png" width="1085" height="579" />
+
+
+## Example 4: Performance tiers with `ntile()`
+
+Sometimes you don't want exact ranks. You want to bucket items into tiers (top 25%, bottom quartile, etc.). [`ntile()`](/reference/aql/ntile) splits an ordered set into N equal-sized buckets.
+
+The setup is the same as Example 1. We define a dimension on `products` that assigns each product to a quartile based on revenue:
+
+```aml
+Dataset e_commerce {
+  ...
+  metric revenue { ... }
+
+  dimension product_performance_tier {
+    model: products
+    label: 'Product Performance Tier'
+    type: 'text'
+    definition: @aql
+      case(
+        when: ntile(4, order: revenue | desc()) = 1, then: 'Top 25%',
+        when: ntile(4, order: revenue | desc()) = 2, then: '25-50%',
+        when: ntile(4, order: revenue | desc()) = 3, then: '50-75%',
+        else: 'Bottom 25%'
+      )
+      | dimensionalize(products.id)
+    ;;
+  }
+}
+```
+
+`ntile(4, order: revenue | desc())` ranks products by revenue and divides them into 4 buckets. Bucket 1 contains the top 25%. We wrap it in `dimensionalize(products.id)` so the tier is fixed to each product and reusable as a regular dimension.
+
+Use it to analyze the distribution of products across tiers:
+
+```aml
+explore {
+  dimensions {
+    products.product_performance_tier
+  }
+
+  measures {
+    product_count: count(products.id),
+    total_revenue: revenue,
+    avg_revenue_per_product: revenue / count(products.id)
+  }
+}
+```
+
+Swap `4` for `10` to get deciles, or use `ntile(100, ...)` for percentiles.

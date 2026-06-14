@@ -1,5 +1,6 @@
 ---
 title: "Query Timeout Setting"
+description: "Set a query timeout per data source in Holistics to cancel long-running queries, with supported databases and the error each one returns when the limit is hit."
 id: query-timeout
 ---
 # Query Timeout

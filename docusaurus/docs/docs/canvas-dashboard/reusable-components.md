@@ -92,7 +92,7 @@ Dashboard another_dashboard {
 }
 ```
 
-With [AML Extend](/as-code/aml/extend), you can also customize the reused block like below
+With [AML Extend](/reference/aml/extend), you can also customize the reused block like below
 ```tsx title="another_dashboard.page.aml"
 Dashboard another_dashboard {
     // other properties omitted
@@ -104,7 +104,7 @@ Dashboard another_dashboard {
 
 ### Reusing independent Block and Filters
 
-Alternatively, you can put the viz block and filter in a separate file and reuse them with [AML Constant](/as-code/aml/constant) like so:
+Alternatively, you can put the viz block and filter in a separate file and reuse them with [AML Constant](/reference/aml/constant) like so:
 ```tsx title="my_reusable_blocks.aml"
 VizBlock myviz {
   label: 'A pie chart'
@@ -144,7 +144,7 @@ Dashboard my_reused_dashboard {
 Compared to the previous method, placing the reused blocks in a separate file offers a cleaner structure. However, it can make editing those blocks more challenging as you need to put them in a concrete dashboard to edit them in the UI. Ultimately, the choice between methods depends on your preferences and specific needs.
 
 ### Parameterizing components
-You can also use [Func](/as-code/aml/func) to parameterize your component, like so:
+You can also use [Func](/reference/aml/func) to parameterize your component, like so:
 ```tsx title="my_functions.aml"
 Func myvizBlockWithDataset(dataset: String) {
   VizBlock {

@@ -1,10 +1,11 @@
 ---
 title: AQL Troubleshooting
+description: "Trace AQL errors to their source, diagnose unexpected results (ambiguous joins, unconnected models, LOD), and use the AMQL sandbox to isolate and test fixes."
 ---
 
 This is one of three documents aimed at helping answer common questions about AQL:
 1. [Troubleshooting](/as-code/reference/troubleshooting) (this guide)
-2. [AQL Error Reference](/as-code/reference/error-reference)
+2. [AQL Error Reference](/reference/aql/error-reference)
 
 This guide covers two main topics:
 - How to [identify the source of an error](#narrow-down-error-source) when you're stuck
@@ -28,7 +29,7 @@ This visual indication should provide enough information to help you fix most er
 
 If your visualization returns an error, consult:
 
-- [AQL Error Reference](/as-code/reference/error-reference):
+- [AQL Error Reference](/reference/aql/error-reference):
   A comprehensive guide to AQL error codes with explanations and solutions. Error messages in AQL include direct links to relevant sections of this guide.
 
 ## Unexpected Results

@@ -1,5 +1,6 @@
 ---
 title: 'PostgreSQL: Error with canceling statement due to conflict with recovery'
+description: "This PostgreSQL error shows up when a report queries a read replica and the standby cancels the statement; here is what causes it and how to resolve it."
 ---
 
 ## Question

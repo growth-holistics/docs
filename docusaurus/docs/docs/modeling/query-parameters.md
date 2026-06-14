@@ -228,7 +228,7 @@ When you include your model in a dataset, you will see the parameter appears und
 
 
 :::tip
-The full list of Query Model's parameters is documented in the [AML Models - Query Model](https://docs.holistics.io/as-code/aml/query-model) reference page.
+The full list of Query Model's parameters is documented in the [AML Models - Query Model](https://docs.holistics.io/reference/aml/query-model) reference page.
 :::
 
 ### 2. Link Dashboard Filters to Query Parameters

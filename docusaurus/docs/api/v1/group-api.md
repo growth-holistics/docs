@@ -1,5 +1,6 @@
 ---
 title: "Group API"
+description: "Legacy v1 API endpoints for managing groups in your Holistics tenant, covering creation, updates, deletion, and adding or removing users programmatically."
 ---
 :::caution Warning
 This is a **legacy API**. It is still functional but is **not in active development/ maintenance** anymore. 

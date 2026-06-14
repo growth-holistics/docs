@@ -4,6 +4,8 @@ slug: /docs/from-others/looker/
 description: "If you come from Looker background, learn the difference and similarities between Looker and Holistics."
 ---
 
+<img alt="looker-to-holistics" title="" src="https://media.holistics.io/703bad37-looker-to-holistics.png" width="1196" height="352" />
+
 :::caution Looker Core vs Looker Studio
 Whenever Looker is mentioned in this document, we are talking about **[Looker Core](https://cloud.google.com/looker/docs/looker-core-overview)**, which is a BI product [acquired by Google in 2020](https://techcrunch.com/2020/02/13/google-closes-2-6b-looker-acquisition/), and **not about** [Looker Studio](https://lookerstudio.google.com/u/0/) (previously known as Google Data Studio).
 :::
@@ -21,19 +23,21 @@ This document aims to give a high level comparison between Holistics and Looker,
 Both Holistics and Looker are built on the insight that analytics development has **two main types** of stakeholders: **analysts** who develop the analytics foundation for an organization, and **business users** who want to consume and **self-serve** their analytics needs. Both understand the similarities between analytics development and software development, and thus **borrow practices from the latter** in their product design.
 
 As a result, both Looker and Holistics enable **self-service analytics** through a **code-based semantic (or modeling) layer**. Both Holistics and Looker:
-* Use a **declarative language** (Holistics' [AMQL](/as-code/amql/) vs Looker's [LookML](https://cloud.google.com/looker/docs/what-is-lookml)) to describe both the semantic layer and the visualization layer
-* Provide a **self-served interface** for business users to explore data
-* Analysts can **use SQL to define dimension and measure** (in Holistics, you can additionally use [AQL](/as-code/aql/learn-in-30-minutes))
-* **SQL queries are dynamically generated** from semantic layer logic during the self-service process and get sent to customer data warehouses
+
+- Use a **declarative language** (Holistics' [AMQL](/as-code/amql/) vs Looker's [LookML](https://cloud.google.com/looker/docs/what-is-lookml)) to describe both the semantic layer and the visualization layer
+- Provide a **self-served interface** for business users to explore data
+- Analysts can **use SQL to define dimension and measure** (in Holistics, you can additionally use [AQL](/as-code/aql/learn-in-30-minutes))
+- **SQL queries are dynamically generated** from semantic layer logic during the self-service process and get sent to customer data warehouses
 
 Consequently, both Holistics and Looker provides good support for:
-* Data governance through Git integration, CI/CD and approval/auditing process
-* Strong analytics reusability and maintainability
 
+- Data governance through Git integration, CI/CD and approval/auditing process
+- Strong analytics reusability and maintainability
 
 ## High level differences
 
 ### Modeling and Semantic Layer
+
 To enable self-service data exploration, Looker has the concept of LookML models, explores and views. The analogous concepts in Holistics are dataset and models. The key difference between the two lies in the way exploration is enabled. In Looker, a LookML's explore is a view (represents a table) that users can query. It uses **[explicit join type](https://cloud.google.com/looker/docs/reference/param-explore-join-type)** from **a specific LookML view**. On the other hand, Holistics's dataset uses **[relationship type](/docs/datasets/dataset-relationships)** **without a specific starting table/model** (and compiles to appropriate join type at runtime). As a result, Holistics is more flexible as the join can be dynamically chosen to fit the use case. On the other hand, Looker gives more explicit control over the join type of the generated SQL but this control is only static ([which has its own downside](https://www.reddit.com/r/Looker/comments/1coqeix/alternative_to_suggest_explore)). The consequence is that Holistics and Looker handle [fan-out problem](https://www.googlecloudcommunity.com/gc/Technical-Tips-Tricks/The-problem-of-SQL-fanouts/ta-p/587483) differently. Holistics chooses the right join type to avoid the problem while Looker uses [symmetric aggregates](https://cloud.google.com/looker/docs/best-practices/understanding-symmetric-aggregates).
 
 On the **metric building** aspect, Looker only supports SQL to define metrics while Holistics supports **both SQL and AQL** to define metrics. Holistics **AQL metrics are more robust than SQL ones and can support more use cases natively instead of depending on dimensional modeling (building derived tables) with SQL**. For example, [calculate cumulative sum in Looker requires a derived table](https://www.googlecloudcommunity.com/gc/Modeling/How-to-calculate-cumulative-totals-on-a-measure-in-a-pivot-table/m-p/569910/highlight/true#M1036) while it is a one-line of code in AQL using `running_total` or `window_sum`/`window_avg` function. Another example is [nested aggregation in Looker](https://www.googlecloudcommunity.com/gc/Technical-Tips-Tricks/ERROR-Measures-with-Looker-aggregations-sum-average-min-max-list/ta-p/592389) vs [Holistics](/as-code/guides/aql-nested-aggregation). The downside of Holistics is that there is a learning curve associated with using AQL as it is not based on SQL.
@@ -42,12 +46,13 @@ On the **metric building** aspect, Looker only supports SQL to define metrics wh
 
 Looker has two types of dashboards: [user-defined dashboards](https://cloud.google.com/looker/docs/creating-user-defined-dashboards) and [LookML dashboards](https://cloud.google.com/looker/docs/reference/lookml-dashboard-overview). The key difference is that user-defined dashboards are not "as-code" while LookML dashboards are.
 
-Holistics also has two types of dashboards: the legacy 3.0 dashboards and the new Canvas Dashboards. Compared to Looker's dashboards, Holistics' Canvas Dashboards provide both a **code and visual** interface for analysts to build dashboards. 
+Holistics also has two types of dashboards: the legacy 3.0 dashboards and the new Canvas Dashboards. Compared to Looker's dashboards, Holistics' Canvas Dashboards provide both a **code and visual** interface for analysts to build dashboards.
 
 Due to the nature of its canvas-based structure, Holistics' Canvas Dashboards are **more flexible** than Looker, and can provide features such as:
-* Freely put a tile/widget anywhere on a dashboard, even on top of each other for a specific effect
-* Put interactive controls near your charts for better user experience
-* [Custom tooltip](/docs/charts/customizing-chart-tooltip) that displays additional information when user hovers on chart data points
+
+- Freely put a tile/widget anywhere on a dashboard, even on top of each other for a specific effect
+- Put interactive controls near your charts for better user experience
+- [Custom tooltip](/docs/charts/customizing-chart-tooltip) that displays additional information when user hovers on chart data points
 
 In terms of **custom visualization**, both Holistics and Looker supports ways to build visualizations that are not supported natively by the platforms. In Looker, developing custom visualization requires [knowledge of Javascript](https://github.com/looker-open-source/custom_visualizations_v2/blob/master/docs/getting_started.md). Holistics, on the other hand, leverages [Vega-lite](https://vega.github.io/vega-lite/), which provides a declarative way to define [custom charts](/docs/charts/custom-charts). Both has their own advantages and disadvantages. Looker's approach is more flexible, but also takes a lot more effort compared to Holistics' approach. In addition, Holistics' custom charts integrate better with the platform as the inputs from end-user perspectice [are not different](/docs/charts/understand-custom-chart#field-definition) from built-in visualizations.
 

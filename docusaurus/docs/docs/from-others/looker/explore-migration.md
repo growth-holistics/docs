@@ -49,7 +49,7 @@ Follow the video guide below
 #### Step 1: Set Up Your Environment
 
 1. Open your Looker explore file
-2. Create a new Holistics [dataset](/as-code/aml/dataset)
+2. Create a new Holistics [dataset](/reference/aml/dataset)
 3. Create dataset object inside dataset file `Dataset name { }`
 4. Identify the connection name, all views, and their relationships
 
@@ -256,8 +256,8 @@ Use Holistics [Row-level Permission](/docs/access-control/row-level-permission) 
 | LookML Parameter | Purpose | Support | Holistics Equivalent & Implementation |
 |-----------------|---------|----------------------|-----------------------------------|
 | **Structural Parameters** | | | |
-| `extends` | The extends parameter lets you build upon the content and settings from another Explore | ✅ | Holistics [AML Extend](/as-code/aml/extend) |
-| `extension: required` | flags an Explore as requiring extension | ✔️ <br/> (partial) | Holistics doesn't support this exact concept but we can rebuild this via [Function](/as-code/aml/func) |
+| `extends` | The extends parameter lets you build upon the content and settings from another Explore | ✅ | Holistics [AML Extend](/reference/aml/extend) |
+| `extension: required` | flags an Explore as requiring extension | ✔️ <br/> (partial) | Holistics doesn't support this exact concept but we can rebuild this via [Function](/reference/aml/func) |
 | `fields: [field-ref]` | specify which fields from an Explore are exposed in the Explore UI | ✅ | Holistics [Dataset Custom View](/docs/datasets/custom-views) |
 | `tags: ["string"]` | Specifies text that can be passed to other applications | 🕑 <br/> Coming Soon | |
 | **Display Parameters** | | | |

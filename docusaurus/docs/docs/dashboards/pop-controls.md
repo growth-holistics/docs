@@ -1,5 +1,6 @@
 ---
 title: "Period-over-Period Controls"
+description: "Let viewers compare metrics across time periods (this month vs last month, year over year) on multiple charts at once from one dashboard-level control."
 sidebar_label: "Period-over-Period Controls"
 ---
 

@@ -1,5 +1,6 @@
 ---
 title: "Connect to Azure MS SQL"
+description: "Connect your Azure MS SQL database to Holistics by whitelisting Holistics IP addresses, creating a dedicated database user, and filling in the connection form."
 ---
 
 **[Azure MS SQL Database](https://azure.microsoft.com/en-in/services/sql-database/)** is an intelligent, scalable, and relational database service built for the cloud.

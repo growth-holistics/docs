@@ -1,0 +1,76 @@
+name: Export DPA
+
+# One-click export of the Data Processing Agreement to a .docx that a customer's
+# legal team can redline. No command line needed:
+#
+#   1. Go to the repo on GitHub -> "Actions" tab
+#   2. Pick "Export DPA" in the left sidebar
+#   3. Click "Run workflow" (leave profile = legal), then "Run workflow" again
+#   4. When the green check appears, open the run and download the
+#      "Holistics-DPA" artifact at the bottom — that .docx is your file.
+#
+# To turn the .docx into a Google Doc for redlining: upload it to Google Drive
+# and open with Google Docs (Drive converts it automatically), or in Google Docs
+# use File > Open > Upload.
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: "Which version to export"
+        type: choice
+        default: legal
+        options:
+          - legal   # real contact + signatory (for signing / redlining)
+          - web     # redacted, matches the public docs page
+      upload_to_drive:
+        description: "Also upload to the Google Drive legal folder (as a Google Doc)"
+        type: boolean
+        default: false
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Pandoc
+        run: sudo apt-get update && sudo apt-get install -y pandoc
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        working-directory: docusaurus
+        run: |
+          corepack enable
+          yarn install --immutable
+
+      - name: Export DPA (${{ inputs.profile }})
+        working-directory: docusaurus
+        run: node script/export-dpa.mjs --profile "${{ inputs.profile }}"
+
+      - name: Upload document
+        uses: actions/upload-artifact@v4
+        with:
+          name: Holistics-DPA
+          path: |
+            docusaurus/dpa-export/*.docx
+            docusaurus/dpa-export/*.md
+          if-no-files-found: error
+
+      # Optional: push the .docx into the Google Drive legal folder as a Google Doc.
+      # Requires the GOOGLE_DRIVE_SA_KEY secret (service account JSON). Folder
+      # defaults to the DPA folder; override with the repo variables below.
+      - name: Upload to Google Drive
+        if: ${{ inputs.upload_to_drive }}
+        working-directory: docusaurus
+        env:
+          GOOGLE_DRIVE_SA_KEY: ${{ secrets.GOOGLE_DRIVE_SA_KEY }}
+          DPA_DRIVE_FOLDER_ID: ${{ vars.DPA_DRIVE_FOLDER_ID }}
+          DPA_DRIVE_FOLDER_RESOURCE_KEY: ${{ vars.DPA_DRIVE_FOLDER_RESOURCE_KEY }}
+          GOOGLE_IMPERSONATE_USER: ${{ vars.GOOGLE_IMPERSONATE_USER }}
+        run: |
+          npm install --no-save googleapis@144
+          node script/upload-to-drive.mjs "dpa-export/Holistics-DPA.docx"

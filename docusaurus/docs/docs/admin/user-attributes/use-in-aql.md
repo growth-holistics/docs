@@ -1,5 +1,6 @@
 ---
 title: "Use user attributes in AQL"
+description: "Use user attributes in AQL to write conditional field logic that masks sensitive data or localizes values based on the current user's assigned attributes."
 sidebar_label: "Use User Attributes in AQL"
 
 ---

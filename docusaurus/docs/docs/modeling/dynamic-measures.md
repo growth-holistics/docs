@@ -7,7 +7,7 @@ image: "https://media.holistics.io/pvlqaz-dynamic-metric-switch.png"
 :::tip knowledge checkpoint
 A grasp of these concepts will help you understand this documentation better:
 - [Parameter Fields](/docs/modeling/param-fields)
-- [AQL Expression](/as-code/reference/expression)
+- [AQL Expression](/reference/aql/expression)
 - [Measure](/docs/model-fields#measures)
 :::
 
@@ -35,7 +35,7 @@ Model sales_model {
 
 
 
-This can be implemented using [Parameter Field](/docs/modeling/param-fields) and [AQL Expression](/as-code/reference/expression)  
+This can be implemented using [Parameter Field](/docs/modeling/param-fields) and [AQL Expression](/reference/aql/expression)  
 
 
 ### Step 1: Create a Parameter Field

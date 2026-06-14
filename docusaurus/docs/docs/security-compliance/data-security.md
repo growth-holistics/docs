@@ -5,7 +5,7 @@ description: "Information about Holistics' security: data centers; data storage 
 ---
 
 ## Is Holistics GDPR-compliant?
-Yes we are. Please see our [GDPR page](/docs/security-compliance/gdpr) for more information.
+Yes we are. Please see our [GDPR page](/legal/gdpr) for more information.
 
 ## Is Holistics SOC2-compliant?
 Yes we are. Please see our [SOC2 Compliance page](/docs/security-compliance/soc2) for more information.
@@ -53,7 +53,7 @@ Similar to reports, dashboards, filters, and other elements, Holistics only stor
 As mentioned in [Connect Database](/docs/connect/connect.md), to securely open your DB for Holistics to access, there are two ways:
 
 - **IP Whitelist**: You can add Holistics' IP addresses to your whitelist so that Holistics can connect to your DB. For more information, please refer to [Direct Connection](/docs/connect/connect-direct.md) section.
-- **SSH Tunnel**: You can setup a secure SSH tunnel from your DB to Holistics Network, so that all traffic will go through this channel. For more information, please refer to [Setup Reverse SSH Tunnels](/docs/connect/connect-tunnel.md) section.
+- **SSH Tunnel**: You can setup a secure SSH tunnel from your DB to Holistics Network, so that all traffic will go through this channel. For more information, please refer to [Setup Reverse SSH Tunnels](/docs/connect/connect-tunnel/) section.
 
 ## Since our database credentials are stored in Holistics's system, how do you protect them?{#credentials-protection}
 We apply AES encryption before storing your credentials in our database. The credentials are then decrypted on the fly whenever we make a connection to your DB server, and the raw credentials are never persisted anywhere. The encryption key resides in a server separated from the DB server.

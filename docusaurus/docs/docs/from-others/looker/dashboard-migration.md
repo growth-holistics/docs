@@ -152,7 +152,7 @@ Dashboard your_dashboard {
 	//highlight-start
 	settings {
 		timezone: 'America/Los_Angeles'
-		autorun: false
+		autorun_on_open: false
 		cache_duration: 10
 	}
 	//highlight-end
@@ -191,7 +191,7 @@ Dashboard sales_overview {
   description: "Sales performance metrics and trends"
 
   settings {
-    autorun: true
+    autorun_on_open: true
   }
 
   view: CanvasLayout {
@@ -514,15 +514,15 @@ Note: Holistics uses Markdown syntax for text formatting, providing a more famil
 | title (for dashboard) | Change the way a dashboard name appears to users. | ✅ | Using `title: 'Dashboard Title'` |	
 | description (for dashboard) | Add a description to a dashboard. | ✅ | Using `description: 'Dashboard description'` |
 | enable_viz_full_screen | Define whether dashboard viewers can see dashboard tiles in full-screen and expanded views. | ❌ | Users can see full-screen VizBlock by default and admins/analysts cannot control this |
-| extends	| Base the LookML dashboard on another LookML dashboard. | ✅ | Using Holistics [AML Extend](/as-code/aml/extend) |
-| extension	| Require that the dashboard is extended by another dashboard. | ✔️ <br/> (partial) | No direct equivalent, but can create [AML Func](/as-code/aml/func) for a Dashboard|
+| extends	| Base the LookML dashboard on another LookML dashboard. | ✅ | Using Holistics [AML Extend](/reference/aml/extend) |
+| extension	| Require that the dashboard is extended by another dashboard. | ✔️ <br/> (partial) | No direct equivalent, but can create [AML Func](/reference/aml/func) for a Dashboard|
 | layout	| Start a section of LookML to define the elements that should go into each row of a layout: grid dashboard. | ❌ | Not supported yet, but default, our dashboard will be layout as canvas. |
 | elements (for rows) | Define the elements that should go into a row of a `layout: grid` dashboard. | ❌ | Holistics doesn't support grid layout. | 
 | height (for rows)	| Define the height of a row for a `layout: grid` dashboard. | ❌ | Holistics doesn't support grid layout. |
 | tile_size | Define the size of a tile for a `layout: tile` dashboard. | ❌ | Not supported yet. | 
 | width (for dashboard) | Define the width of the dashboard for a `layout: static` dashboard. | ✅| Can change both width and height of a Dashboard via view: <br/> `CanvasLayout { width: 1560 height: 1080 }` |
 | refresh (for dashboard) | Set the interval on which dashboard elements will automatically refresh. <br/><br/> Note that the dashboard must be open in a browser window for this parameter to have an effect. <br/>This setting does not run in the background to "pre-warm" the dashboard cache. | ❌ | Not suppported yet. | 
-| auto_run | 	Determine whether dashboards run automatically when initially opened or reloaded. | ✅ | By default, the Dashboard is auto-run, but users can disable it by using <br/> `settings { autorun: false }` | 
+| auto_run | 	Determine whether dashboards run automatically when initially opened or reloaded. | ✅ | By default, the dashboard runs automatically. You can disable this by using <br/> `settings { autorun_on_open: false }` | 
 | **Filter Parameters** | | | |
 | crossfilter_enabled | Enable or disable cross-filtering for a dashboard. | ✅ | Holistics support [cross-filtering](/docs/cross-filtering) by default | 
 | filters_bar_collapsed | Set the dashboard filter bar as default collapsed or expanded for a dashboard. | ❌ | Holistics doesn't have dedicated filter bar as filters can place anywhere in the dashboard | 

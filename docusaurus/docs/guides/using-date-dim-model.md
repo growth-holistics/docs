@@ -1,5 +1,6 @@
 ---
 title: Using a Date Dimension model
+description: "Use a shared date dimension model to align metrics from different tables on a common date axis, preventing gaps and join-based distortions in your reports."
 ---
 
 Date Dimension is a popular data modeling practice when working with date/calendar data. Date Dimension is a table that has one record per each day. Depends on the period used in the business you can define start and end of the date dimension.

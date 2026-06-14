@@ -1,5 +1,6 @@
 ---
 title: "Job controls"
+description: "How to cancel running jobs, set timeouts, auto-cancel unused jobs, and cap per-user concurrency to keep your Holistics job queues healthy and predictable."
 ---
 
 import TOCInline from '@theme/TOCInline';
@@ -69,10 +70,10 @@ In your workspace's **Admin Settings**, Holistics offers the **Unused Job Timeou
         * Use [Scheduled Deliveries](/docs/delivery/external)
 
 ## Disable dashboard auto-run
-Disable Dashboard Auto-run also helps avoid spawning unnecessary Jobs.
+Disable **Dashboard auto-run** also helps avoid spawning unnecessary jobs.
 
 :::info
-Please refer to [Disable Dashboard Auto-run](/docs/dashboards/settings#disable-dashboard-auto-run).
+Refer to [Dashboard auto-run](/docs/dashboards/settings#dashboard-auto-run).
 :::
 
 ## Increase your default slots for specific job queues

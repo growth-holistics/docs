@@ -116,7 +116,7 @@ measure sum_b {
 ```
 
 #### What if my measure is a SQL measure?
-We would strongly recommend you to convert your SQL measure into an [AQL](/as-code/aql/getting-started) measure (i.e. using `@aql` syntax instead of `@sql` syntax):
+We would strongly recommend you to convert your SQL measure into an [AQL](/as-code/aql/) measure (i.e. using `@aql` syntax instead of `@sql` syntax):
 ```aml
 // in Model definition
 measure sum_x {

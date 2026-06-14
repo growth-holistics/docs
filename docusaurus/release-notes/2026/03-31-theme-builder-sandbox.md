@@ -17,4 +17,4 @@ Previously, creating a theme required writing AML code by hand — a tedious pro
 2. Customize colors, fonts, and layout visually
 3. Copy the AML code and paste it into your Holistics **theme.aml** file
 
-Learn more: [Dashboard Themes](/docs/dashboards/themes)
+Learn more: [Dashboard Themes](/docs/admin/dashboard-themes)

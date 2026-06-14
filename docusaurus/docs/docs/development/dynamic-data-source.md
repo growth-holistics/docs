@@ -4,6 +4,10 @@ description: "Point your dashboards/reports to different data source dynamically
 image: "https://cdn.holistics.io/product/modeling-dynamic-ds-new-20241021-332.png"
 ---
 
+:::warning Model Persistence
+Dynamic Data Source does not support Query Model Persistence. Please check your data model persistence before using this feature.
+:::
+
 ## Use Case
 
 In some scenario, you want to **point the dashboards to different data source (database or data warehouse) dynamically**, based on who's viewing the report or whether it's in production or dev mode.
@@ -186,7 +190,7 @@ First, **[connect](/docs/connect/)** to all of your customers' databases.
 
 ### 2. Define new user attribute & set values for each user
 
-Go to Users (or Group Management) in Holistics, define a new attribute named `data_source` (or any name you prefer — the attribute name just needs to match what you reference in your AML code). You can do this either at the user level or user group level.
+Go to Users (or Group Management) in Holistics, define a new attribute named `data_source` (or any name you prefer; the attribute name just needs to match what you reference in your AML code). You can do this either at the user level or user group level.
 
 ![user attributes setup](https://cdn.holistics.io/product/modeling-user-attribute-setup-20240830-215.png)
 

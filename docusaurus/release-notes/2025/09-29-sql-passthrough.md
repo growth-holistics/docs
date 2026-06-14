@@ -31,4 +31,4 @@ That means you can:
 - Apply database-specific functions (Postgres, BigQuery, MySQL, etc.)
 - Extend the power of AQL without breaking your workflow
 
-For more details, you can visit our public doc about [SQL Passthrough](/as-code/reference/sql-passthrough-functions)
+For more details, you can visit our public doc about [SQL Passthrough](/reference/aql/sql-passthrough-functions)

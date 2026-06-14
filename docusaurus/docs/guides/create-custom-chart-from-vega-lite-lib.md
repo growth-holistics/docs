@@ -1,5 +1,6 @@
 ---
 title: "Tutorial: Create a Custom Chart from Vega-Lite library"
+description: "Build a custom chart type in Holistics by defining fields and a Vega-Lite template in AML, then reuse that chart type across reports in your organization."
 ---
 
 Besides default visualization types, you can create and customize your own charts in Holistics using [Vega-lite - a grammar of interactive graphics](https://vega.github.io/vega-lite/). 

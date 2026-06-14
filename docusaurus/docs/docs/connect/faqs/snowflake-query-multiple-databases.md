@@ -1,5 +1,6 @@
 ---
 title: 'How to query tables from multiple databases in Snowflake?'
+description: "Use a Query Model in Holistics to reference tables in a second Snowflake database, since each data source can only connect to one database by default."
 ---
 
 ## Question

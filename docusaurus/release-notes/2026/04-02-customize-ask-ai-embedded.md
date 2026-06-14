@@ -2,11 +2,11 @@
 slug: customize-ask-ai-embedded
 title: "🎨 Customize Ask AI Interface in Embedded Analytics"
 description: "Turn Ask AI into a seamless part of your product with full branding control over logos, messages, and naming"
-date: 2026-06-01
+date: 2026-05-01
 tags: [new-feature]
 ---
 
-<VideoPlayer src="https://media.holistics.io/3b2eea34-ask-ai-customization.mp4" />
+<VideoPlayer src="https://media.holistics.io/7ba45eef-white-label-ask-ai.mp4" />
 
 **Customize Ask AI Experience** lets Ask AI feel like a native part of your product.
 

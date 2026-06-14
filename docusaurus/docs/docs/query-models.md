@@ -44,7 +44,7 @@ After running the query and save the model, a new `.model.aml` file will be crea
 ### Query Model Syntax
 
 :::info
-Please refer to [AML Query Model Reference](/as-code/aml/query-model) to learn more about all available parameters and example usage.
+Please refer to [AML Query Model Reference](/reference/aml/query-model) to learn more about all available parameters and example usage.
 :::
 
 

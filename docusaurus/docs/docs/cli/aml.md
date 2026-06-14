@@ -4,7 +4,7 @@ sidebar_label: 'aml'
 description: 'AML-related commands'
 ---
 
-These commands work with modeling/analytics files within your project's local directory. Holistics uses [AML](/as-code/aml/) as the code-based modeling language.
+These commands work with modeling/analytics files within your project's local directory. Holistics uses [AML](/reference/aml/) as the code-based modeling language.
 
 :::info Root Directory
 In order to use AML-related commands, the current working directory must be the root directory of a valid AML repository.

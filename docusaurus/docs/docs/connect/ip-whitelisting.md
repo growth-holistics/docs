@@ -1,5 +1,6 @@
 ---
 title: "IP Whitelisting"
+description: "Add Holistics' IP addresses to your database firewall so a direct connection can be established, with addresses listed by data center region (APAC, EU, US)."
 ---
 
 

@@ -43,10 +43,9 @@ For detailed information about how path ambiguity works, including the automatic
 
 ### How JOINs are constructed
 
-The JOINs are constructed following some simple rules:
+Holistics uses `LEFT JOIN` for both `many-to-one` and `one-to-one` relationships. For `many-to-one`, the model on the "many" side goes on the left of the join.
 
-- If the relationship between A and B is **n - 1**, then valid JOIN path is **from n to 1** (`A LEFT JOIN B` or `B RIGHT JOIN A`)
-- If the relationship is **1 - 1**, the path is valid both ways (`A LEFT JOIN B` or `B LEFT JOIN A` are OK) so we apply **FULL JOIN** in this case.
+For more details, see [How Holistics handles joins](/docs/joins/how-joins-work#how-we-generate-sql-based-on-different-join-types).
 
 
 ### 'SELECT DISTINCT' in the SQL

@@ -1,5 +1,6 @@
 ---
 title: How to create a Heatmap?
+description: "Configure a heatmap in Holistics to show geographic density or magnitude (like population or revenue) on a map using latitude, longitude, and a value field."
 ---
 
 ## What is Heatmap?

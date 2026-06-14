@@ -1,0 +1,57 @@
+.sidebarGroup {
+  list-style: none;
+}
+
+.groupTitle {
+  color: var(--docsearch-muted-color);
+}
+
+.collapsibleTitle {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: inherit;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  user-select: none;
+  color: var(--docsearch-muted-color);
+}
+
+.collapsibleTitle:hover {
+  color: var(--ifm-color-primary);
+}
+
+.collapseIcon {
+  transition: transform 0.2s ease;
+  display: inline-block;
+  transform: rotate(90deg);
+}
+
+.collapseIconCollapsed {
+  transform: rotate(0deg);
+}
+
+.sidebarGroupItems {
+  padding-left: 12px;
+  padding-right: 8px;
+  margin-bottom: 12px;
+}
+
+.groupItems {
+  overflow: hidden;
+}
+
+.groupItemsExpanded {
+  /* cap for max-height transition; content beyond this height will clip */
+  max-height: 1000px;
+  transition: max-height 0.3s ease-in;
+}
+
+.groupItemsCollapsed {
+  max-height: 0;
+  transition: max-height 0.2s ease-out;
+}

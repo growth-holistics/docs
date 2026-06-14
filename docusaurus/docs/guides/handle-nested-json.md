@@ -79,7 +79,7 @@ Given the column **info** that contains JSON objects storing order information. 
 { "customer": "Raju Kumar", "items": {"product": "coffee", "qty": 6}}
 ```
 
-1. **(Optional)** Create a [Table Model](/as-code/aml/table-model) from your table.
+1. **(Optional)** Create a [Table Model](/reference/aml/table-model) from your table.
 
   <img alt="" title="" src="https://cdn.holistics.io/docs/handle-nested-json/01.png" width="4256" height="2488" />
 
@@ -190,13 +190,13 @@ from {{ #inventories_proper inv }}
 
 
 
-Given that your **orders** table contains a column **info** that is of JSON type storing order information. Let's flatten **order_info** column into a separate **[Query Model (Query Model)](/as-code/aml/query-model)**, **order_info**.
+Given that your **orders** table contains a column **info** that is of JSON type storing order information. Let's flatten **order_info** column into a separate **[Query Model (Query Model)](/reference/aml/query-model)**, **order_info**.
 
 <img src="https://cdn.holistics.io/docs/handle-nested-json/table.png" width="200" height="350" style={{ display: 'block', margin: "0 auto" }} />
 
 <br/>
 
-1. Create a [Table Model](/as-code/aml/table-model) from your table if you haven't already.
+1. Create a [Table Model](/reference/aml/table-model) from your table if you haven't already.
 
   <img alt="" title="" src="https://cdn.holistics.io/docs/handle-nested-json/01.png" width="4256" height="2488" />
 
@@ -204,7 +204,7 @@ Given that your **orders** table contains a column **info** that is of JSON type
 
   <img alt="" title="" src="https://cdn.holistics.io/docs/handle-nested-json/03.png" width="3016" height="1488" />
 
-3. Let's build a [Query Model (Query Model)](/as-code/aml/query-model) from this **Table Model**. The syntax for this model is as below.
+3. Let's build a [Query Model (Query Model)](/reference/aml/query-model) from this **Table Model**. The syntax for this model is as below.
 
   ```sql
   select
@@ -325,7 +325,7 @@ Here's the full animated video of the steps:
   ```
   Note that this JSON has a `tags` field that contains a JSON array. Let's transform the data so that we can answer the question: *"How many blog posts there are for each tag?"*.
 
-  1. Create a [Table Model](/as-code/aml/table-model) from your table if you haven't already.
+  1. Create a [Table Model](/reference/aml/table-model) from your table if you haven't already.
 
     <img alt="Create your AML Table Model" title="" src="https://cdn.holistics.io/docs/handle-nested-json/07.png" width="4552" height="2292" />
   2. **(Important)** By default, the auto-generated **JSON** field will have the type **composite**. As **Holistics 4.0** does not support this data type at the moment, change the type of your **JSON** field into **text**.
@@ -344,7 +344,7 @@ Here's the full animated video of the steps:
         ({{ #SOURCE.info }} -> 'tags') as tags;;
     }
   ```
-  4. Let's build a [Query Model (Query Model)](/as-code/aml/query-model) to unnested the values in the JSON array of the newly-created dimension above. The syntax for this model is as below.
+  4. Let's build a [Query Model (Query Model)](/reference/aml/query-model) to unnested the values in the JSON array of the newly-created dimension above. The syntax for this model is as below.
 
     ```sql
       select
@@ -358,7 +358,7 @@ Here's the full animated video of the steps:
 
   5. Finally, create a **Dataset** that contains the **Query Model** created in step 5 `post_info_unnested.model.aml` and the original **Table Model** in step 1 `public_posts.model.aml`.
 
-  Then, set-up the relationship between `posts.id` and `posts_info_unnested.post_id` to be **many to one** by adding this [RelationshipConfig](/as-code/aml/relationship#relationship-config) into the **Dataset** definition.
+  Then, set-up the relationship between `posts.id` and `posts_info_unnested.post_id` to be **many to one** by adding this [RelationshipConfig](/reference/aml/relationship#relationship-config) into the **Dataset** definition.
 
    <img alt="Create a Dataset from the two Models" title="" src="https://cdn.holistics.io/docs/handle-nested-json/create_dataset.png" width="5032" height="3152" />
 

@@ -1,5 +1,6 @@
 ---
 title: "Connect to Microsoft SQL Server"
+description: "Configure SQL Server authentication, TCP/IP settings, firewall rules, and IP whitelisting so Holistics can connect directly to your MS SQL Server database."
 ---
 
 **[Microsoft SQL (MS SQL) Server](https://www.microsoft.com/en-us/sql-server)** is a popular Relational Database Management System (RDBMS) used by small and large businesses.
@@ -16,7 +17,7 @@ There are a few configurations you’ll need to make to use Holistics with a SQL
 - To enable connection from Holistics to the host machine(s) by using `Direct Connection`:
     - Allow access to SQL Server via the Windows firewall.
     - Whitelist the Holistics’ IP address if your SQL instance is behind the firewall
-    - If you're unable to whitelist our IP or allow remote connection, consider using [Connection via Reverse Tunnel](/docs/connect/connect-tunnel) instead.
+    - If you're unable to whitelist our IP or allow remote connection, consider using [Connection via Reverse Tunnel](/docs/connect/connect-tunnel/) instead.
 - A dedicated user with [Read & Write](/docs/connect/create-db-user#read-only-or-write-permission) permission.
 
 ## Step-by-step Instructions

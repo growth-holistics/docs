@@ -156,16 +156,16 @@ For pivot-style layouts (like heatmaps or matrices), you can loop through column
     </tr>
   </thead>
   <tbody>
-    {% map(rows) %}
-      <tr>
-        <td>{{ `Cohort Month` }}</td>
-        {% map(values) %}
-          <td style="--percentage: {{ value.`Retention Rate`.raw }};">
-            {{ value.`Total Users` }}
-          </td>
-        {% end %}
-      </tr>
+  {% map(rows) %}
+  <tr>
+    <td>{{ `Cohort Month` }}</td>
+    {% map(values) %}
+      <td style="--percentage: {{ value.`Retention Rate`.raw }};">
+        {{ value.`Total Users` }}
+      </td>
     {% end %}
+  </tr>
+  {% end %}
   </tbody>
 </table>
 ```

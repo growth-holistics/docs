@@ -1,8 +1,13 @@
 ---
 title: "Mobile responsiveness in Canvas dashboard"
+description: "Canvas dashboards stack blocks into a single column on mobile, with three layout modes (auto, manual, none) to control how your desktop design adapts."
 sidebar_label: "Mobile Responsiveness"
 image: "https://cdn.holistics.io/canvas/canvas-dashboard-thumbnail.png"
 ---
+
+:::tip AML Reference
+For the full `CanvasLayout` syntax including mobile parameters, see [CanvasLayout](/reference/aml/canvas-layout).
+:::
 
 ## Introduction
 **Mobile view** (in Canvas dashboard) automatically adjusts the dashboards for different screen sizes across desktop and mobile devices.

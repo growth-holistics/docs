@@ -1,5 +1,6 @@
 ---
 title: "Transform your data"
+description: "Use Holistics Query Models to reshape raw or nested data into clean, explorable tables, then optionally persist the results for better query performance."
 ---
 
 :::tip Knowledge Checkpoint

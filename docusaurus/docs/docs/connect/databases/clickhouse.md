@@ -51,7 +51,7 @@ Since Holistics is a cloud-based application, our servers must be able to reach 
 
 ![Example of IP allowlisting in ClickHouse Cloud](https://media.holistics.io/0477a4e3-clickhouse-ip-whitelist.png)
 
-2. **Reverse SSH Tunnel:** If your database is in a private network (VPC) and cannot be exposed publicly, use a [Reverse SSH Tunnel](/docs/connect/connect-tunnel).
+2. **Reverse SSH Tunnel:** If your database is in a private network (VPC) and cannot be exposed publicly, use a [Reverse SSH Tunnel](/docs/connect/connect-tunnel/).
 
 ## Step 3: Add Data Source in Holistics
 

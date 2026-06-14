@@ -1,5 +1,6 @@
 ---
 title: I Don't Have a SQL Database
+description: "How to connect Holistics if you don't have a dedicated analytics database, with options for NoSQL, Excel, Google Sheets, and production SQL databases."
 ---
 
 If you don't have a SQL database for doing analytics, consider the below scenarios:

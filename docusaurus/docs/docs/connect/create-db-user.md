@@ -1,5 +1,6 @@
 ---
 title: "Creating Dedicated Database User for Holistics"
+description: "SQL commands for creating a dedicated database user across MySQL, PostgreSQL, Oracle, and Redshift, with the right permissions for Holistics to query your data."
 sidebar_label: "Create Database User"
 ---
 

@@ -13,18 +13,31 @@ A grasp of these concepts will help you understand this documentation better:
 
 Once you've created your data models, you can specify **how they should be linked together** by setting up Relationships.
 
-This step is needed for Holistics to build the right SQL query when you combine fields from different models to create a report.
+This step is needed for Holistics to build the right SQL query when you combine fields from different models to create a report. For example, given a dataset with `orders`, `users`, `cities`, and `countries`, to calculate "Total orders by customers' countries" Holistics walks the relationship chain and generates the appropriate JOINs:
+
+```sql
+SELECT
+  T3."name" AS "name",
+  count(1) AS "total_orders"
+FROM
+  "ecommerce"."orders" T0
+  LEFT JOIN "ecommerce"."users" T1 ON T0."user_id" = T1."id"
+  LEFT JOIN "ecommerce"."cities" T2 ON T1."city_id" = T2."id"
+  LEFT JOIN "ecommerce"."countries" T3 ON T2."country_code" = T3."code"
+GROUP BY 1
+ORDER BY 2 DESC
+```
 
 
-## Creating Relationship
+## Creating a relationship
 
 :::info
-Please refer to [AML Relationship](/as-code/aml/relationship) to learn more about all available parameters and their example usage.
+Please refer to [AML Relationship](/reference/aml/relationship) to learn more about all available parameters and their example usage.
 :::
 
 In **Holistics 4.0**, a relationship can be defined **within a dataset** or **as separate relationship files**. You can either use the interactive UI to create a relationship, or define them programatically using AML syntax.
 
-### Define Relationship inside Dataset (using Interactive UI)
+### Define relationship inside a dataset (using Interactive UI)
 
 This option is only available inside a **[Dataset](/docs/datasets)**
 
@@ -58,11 +71,9 @@ Dataset ecommerce {
 }
 ```
 
-For more details, please refer to [Relationship in Dataset](/docs/datasets/dataset-relationships)
+### Define relationship in a separate file (using AML syntax)
 
-### Define Relationship in a separated file (using AML syntax)
-
-You can define the relationship in a model file or [define the relationship as a separate file](/as-code/aml/relationship#defining-reusable-relationships).
+You can define the relationship in a model file or [define the relationship as a separate file](/reference/aml/relationship#defining-reusable-relationships).
 
 ```tsx
 //Relationship defined in relationship file: relationships.aml
@@ -80,7 +91,7 @@ Relationship order_items_products {
 }
 ```
 
-And then, when you want to add that relationship to the Dataset, simply reference the relationship name and indicate whether you want it enabled or disabled. 
+And then, when you want to add that relationship to the Dataset, simply reference the relationship name and indicate whether you want it enabled or disabled.
 
 ```typescript
 Dataset ecommerce {
@@ -93,10 +104,10 @@ Dataset ecommerce {
 }
 ```
 
-Learn more about Relationship AML syntax by visiting [AML Relationship](/as-code/aml/relationship).
+Learn more about Relationship AML syntax by visiting [AML Relationship](/reference/aml/relationship).
 
 
-## Automatic Relationship Creation
+## Automatic relationship creation
 
 In some databases where foreign key constraints are already implemented, Holistics will automatically detect these constraints and turn them into relationships.
 
@@ -106,7 +117,21 @@ Currently, this feature is available for the following databases:
 - Microsoft SQL Server
 - Redshift
 
-## Relationship on Composite Keys
+
+## How Holistics builds JOINs
+
+When you use fields from different models in a report, Holistics walks your relationship definitions to generate the correct JOIN statements. Holistics uses `LEFT JOIN` for both `many-to-one` and `one-to-one` relationships. For `many-to-one`, the model on the "many" side goes on the left of the join.
+
+You may also see `SELECT DISTINCT` in the generated SQL. This happens for two reasons: to prevent fan-out (see below) and to avoid showing duplicate rows where the underlying data contains them.
+
+### Path ambiguity
+
+When multiple join paths exist between two models, Holistics automatically picks the most appropriate one using a ranking algorithm that considers relationship patterns, explicit specifications, and path complexity. For detailed information see [Path Ambiguity in Dataset](/docs/joins/path-ambiguity).
+
+
+## Edge cases
+
+### Composite keys
 
 There are cases where models must be joined on two keys. For example, last year's sales aggregation by cities vs. this year's sales aggregation by cities:
 
@@ -140,7 +165,7 @@ join last_year ly
     on concat(ty.city, ty.month) = concat(ly.city, ly.month) -- using one compound key
 ```
 
-## Handling many-to-many (n-n) relationship
+### Many-to-many (n-n) relationships
 
 It is not possible to specify a many-to-many (n - n) relationship directly. To join models with n - n relationships, you will need a junction model, which you can create with a [Query Model](/docs/query-models), so that the relationship is interpreted as 1 - n - 1.
 
@@ -155,15 +180,11 @@ To join these two models, you will need a `products_merchants` junction model:
 After that, you are good to explore datasets with those 3 data models.
 
 
-## Common got-chas
-
 ### Fan-out issues
 
-When you set relationships between models (many-to-one or one-to-one ), we assume that the fields at the "one" end is already unique.
+When you set relationships between models (many-to-one or one-to-one), we assume that the fields at the "one" end are already unique.
 
-If the field is not unique, when you drag in fields from those two models, a fan-out will happen. The result set will be a Cartesian product of the two models and may "explode" into millions of rows.
-
-This would result in the `fan-out error` in the Data Exploration window.
+If the field is not unique, when you drag in fields from those two models, a fan-out will happen. The result set will be a Cartesian product of the two models and may "explode" into millions of rows, triggering a `fan-out error` in the Data Exploration window.
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/explore_data/fan-out.png" width="1538" height="274" />
 

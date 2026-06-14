@@ -1,5 +1,6 @@
 ---
-title: "Compare Between Periods"
+title: "Period Comparison"
+description: "AQL techniques for comparing metrics across time periods in code, covering relative offsets, fixed date ranges, granularity control, and CAGR calculations."
 ---
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -7,14 +8,6 @@ import SampleCode from '@site/src/components/SampleCode';
 
 :::info Alternative
 We also support [native GUI-based time period comparison](/docs/reporting/period-comparison.md).
-:::
-
-:::tip Knowledge Checkpoint
-A grasp of these concepts will help you understand this documentation better:
-
-- [relative_period](/as-code/reference/relative_period)
-- [exact_period](/as-code/reference/exact_period)
-- [where](/as-code/reference/where)
 :::
 
 ## Introduction
@@ -61,7 +54,7 @@ Ref: orders.country_id > countries.id
 <iframe className='aspect-ratio-16/9' src='https://dbdiagram.io/e/65a4e765ac844320aeeb5137/66f662993430cb846cce663b'> </iframe>
 
 ## Method 1: Relative period
-You may consider writing measure that relatively changes based on the present period or the conditioned period. This is useful when you want to compare a specific KPI from one period to another one relatively. In AQL, we can employ [relative_period()](/as-code/reference/relative_period) to perform that result 
+You may consider writing measure that relatively changes based on the present period or the conditioned period. This is useful when you want to compare a specific KPI from one period to another one relatively. In AQL, we can employ [relative_period()](/reference/aql/relative_period) to perform that result 
 
 ```aml
 # orders.model.aml
@@ -82,7 +75,7 @@ You may consider writing measure that relatively changes based on the present pe
   measure percent_change_previous_year {
     label: "Percent Change Previous Year"
     type: "number"
-    definition: @aql safe_divde(
+    definition: @aql safe_divide(
         (orders.count_orders - orders.count_orders_previous_year)*1.0,
         orders.count_orders_previous_year
       );;
@@ -115,7 +108,7 @@ Note that the filter condition applied at the exploration layer is combined with
 If you would like to use filter condition together with a defined period, check out the [*method 3*](#method-3) and [*method 4*](#method-4) below. It will provide a clearer understanding of how the filter condition and defined period interact
 :::
 
-In case you prefer to maintain a fixed period within the measure definition. You can apply [where()](/as-code/reference/where) along with a time operator to filter the specific period from which you want to derive the measure
+In case you prefer to maintain a fixed period within the measure definition. You can apply [where()](/reference/aql/where) along with a time operator to filter the specific period from which you want to derive the measure
 
 ```aml
 # orders.model.aml
@@ -168,7 +161,7 @@ import { example_2b } from './aql_period_over_period.js';
 
 
 ## Method 3: Fixed period and fixed granularity {#method-3}
-If you need to compare a specific period to a series of consecutive periods, you can employ the [of_all()](/as-code/reference/of_all) function to fulfill this use case.
+If you need to compare a specific period to a series of consecutive periods, you can employ the [of_all()](/reference/aql/of_all) function to fulfill this use case.
 
 ```aml
 	
@@ -211,7 +204,7 @@ import { example_4a } from './aql_period_over_period.js';
 
 ## Method 4: Fixed period and dynamic granularity {#method-4}
 
-Similar to Method 2, this approach enables explicit filtering on the desired period. However, it also provides the flexibility to separate its context from the filter conditions which is applied at the exploration layer. We’ll employ [exact_period()](/as-code/reference/exact_period) to perform this use case. In this example, we’ll compare a metric at an arbitrary period to Holiday Season period
+Similar to Method 2, this approach enables explicit filtering on the desired period. However, it also provides the flexibility to separate its context from the filter conditions which is applied at the exploration layer. We’ll employ [exact_period()](/reference/aql/exact_period) to perform this use case. In this example, we’ll compare a metric at an arbitrary period to Holiday Season period
 
 ```aml
 	
@@ -266,4 +259,33 @@ import { example_3c } from './aql_period_over_period.js';
 <SampleCode 
   rawResult={example_3c} 
   title = "Count Orders Last Month vs Count Orders on Holiday Season 2022 per Day"
-/> 
+/>
+
+## Method 5: Compound annual growth rate (CAGR)
+
+For multi-year growth, a single year-over-year number can be misleading. CAGR smooths growth across N years into one figure, useful for "average annual growth across the period" headlines.
+
+Build it from two `relative_period()` metrics (current revenue and revenue N years ago). Then apply the CAGR formula:
+
+```aml
+metric revenue_2_years_ago {
+  label: 'Revenue 2 Years Ago'
+  type: 'number'
+  definition: @aql
+    revenue
+    | relative_period(orders.created_at, interval(-2 years))
+  ;;
+}
+
+metric revenue_2y_cagr {
+  label: '2-Year CAGR'
+  type: 'number'
+  definition: @aql
+    (pow(revenue / revenue_2_years_ago, 1.0 / 2) - 1) * 100
+  ;;
+}
+```
+
+The formula is `(end / start)^(1/n) - 1`. For an N-year CAGR, replace the `2`s with N. Multiply by 100 to express as a percent.
+
+This composes with any dimension. Drop `revenue_2y_cagr` alongside `merchants.name` to see each merchant's 2-year growth rate, or `categories.name` for category-level CAGR.

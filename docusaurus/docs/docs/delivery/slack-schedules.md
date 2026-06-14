@@ -1,36 +1,20 @@
 ---
 title: "Export to Slack"
+description: "Schedule dashboards and reports to be sent to Slack channels automatically, with filter options, PNG or PDF attachments, and dynamic message variables."
 sidebar_label: "Send to Slack"
 ---
 
-Enabling Slack integration to deliver scheduled reports/dashboards to your Slack team. This helps your team keep in touch with the latest data changes as well as start discussing data questions instantly from Slack.
+## Introduction
+
+Send scheduled reports and dashboards to your Slack workspace so your team stays in touch with the latest data and can start discussing questions instantly from Slack.
 
 <VideoPlayer src="https://media.holistics.io/1d905253-slack-schedule.mp4" width="1280" height="720" />
 
+:::info Prerequisite
+Your workspace must be connected to Slack first. See [Slack integration](/docs/integrations/slack#connect-holistics-to-slack) for the one-time setup.
+:::
 
-## Data Freshness
-Check out [Data Freshness](/docs/delivery/export-data#data-freshness) for more details.
-
-## Set up Slack Schedules
-
-### Configure Slack Integration
-To integrate Slack with Holistics, go to **Organization Settings > Integrations**:
-![](https://cdn.holistics.io/product/reporting-slack-schedule-setup-1-20250218-635.png)
-
-- Just Click **Connect to Slack** and you will be redirected to the Slack authorization page and asked for a Slack team you want to send to. This authorization process is required for any user since Holistics can only post to Slack channels to which the user has access.
-  <img alt="Slack authorization" title="" src="https://cdn.holistics.io/docs/data-delivery/slack/slack_authorization.png" width="408" height="489" />
-
-<!--<img alt="" title="" src="https://cdn.holistics.io/docs-images/integrations/slack/slack-schedule-button.png" width="190" height="124" />-->
-<!--<img alt="" title="" src="https://cdn.holistics.io/docs-images/integrations/slack/slack-authorization.png" width="444" height="580" />-->
-
-- The first authorization with Slack requires an **admin role**. This authorization determines the Slack team connecting to the Holistics tenant. A Holistics tenant can connect to only 1 Slack team at a time.
-  <img alt="Chose Slack team" title="" src="https://cdn.holistics.io/docs/data-delivery/slack/slack_team.png" width="204" height="132" />
-  
-  To change your Slack team or disable Slack integration, please go back to **Organization Settings > Integrations**.
-
-<!--<img alt="" title="" src="https://cdn.holistics.io/docs-images/integrations/slack/slack-team.png" width="209" height="50" />-->
-
-### Set up scheduled export options
+## Set up a Slack schedule
 
 To set a Slack schedule for a dashboard, in the dashboard view page, click on **Export > Send to Slack**:
 <img alt="" title="" src="https://media.holistics.io/bbe79e2d-reporting-slack-schedule-setup-2.png" />
@@ -48,27 +32,11 @@ You'll see the following form:
 - **Message content**: You can customize Slack message using [Slack markup](https://api.slack.com/reference/surfaces/formatting#basic-formatting) and dynamic variables like `{{$dashboard_title}}`, `{{$today}}`, and more. See [Dynamic Variable Support](/docs/delivery/email-schedules#data-schedule-dynamic-variables-support) for details.
 - **Failure Recipient Email** (optional): A comma-separated list of email addresses to receive notifications when the Slack schedule fails to deliver, in addition to the schedule creator and the report/dashboard creator. Learn more in [Notify Delivery Failures](/docs/delivery/notify-failed-deliveries).
 
-## Report Storage
-
-Reports are **uploaded directly to your Slack workspace** and remain available according to your Slack plan's [storage limits](https://slack.com/help/articles/115002422943-Message-file-and-app-limits-on-the-free-version-of-Slack#file-storage-limit). The download link Holistics generates for each delivery expires after **1 week**.
-
-:::info
-You may need to re-authorize Slack in Holistics to grant the file uploading permission. Visit the **Integration Settings** page, in the Slack Integration section, you will be prompted to authorize Slack again if the current token is outdated. Otherwise, if there is no prompt, that means the Slack token has enough permission and no further action is needed.
-:::
-
-## Manage Slack Schedules
+## Manage Slack schedules
 
 Similar to Email, you can track all of your Slack Schedule from an individual dashboard, or from the global Schedules Management page. Refer to [this section](/docs/delivery/email-schedules#manage-email-schedules) for more details.
 
-# Manage all Holistics Slack authorizations of your team
+## Related
 
-To view and manage all Holistics Slack authorizations of your team, please follow these steps:
-
-1. Visit [Holistics on Slack App Directory](https://holistics.slack.com/apps/A8KKGBABX-holistics) 
-2. Make sure you have selected the correct Slack workspace in the top-right corner
-    
-<img alt="Slack App Directory" title="" src="https://cdn.holistics.io/docs/data-delivery/slack/slack-app-directory.png" width="1500" height="581" />
-    
-3. Go to the **Configuration** tab and manage the authorizations of your team.
-
-<img alt="Slack App Configuration" title="" src="https://cdn.holistics.io/docs/data-delivery/slack/slack-app-configuration.png" width="1033" height="1216" />
+- [Data freshness](/docs/delivery/export-data#data-freshness): how Holistics handles freshness for scheduled exports.
+- [Report storage and authorizations](/docs/integrations/slack#permissions-and-data-handling): storage limits, link expiry, and managing Slack authorizations across your team.

@@ -1,5 +1,6 @@
 ---
 title: Show rows with no data when applying filter
+description: "\"Show rows with no data\" can return unexpected null values when a filter is also active, and this page explains why and how to fix it by reordering dimensions."
 ---
 
 In some cases, when exploring you apply a filter “not null” and it returns a column with a null/empty value that cannot be filtered out.

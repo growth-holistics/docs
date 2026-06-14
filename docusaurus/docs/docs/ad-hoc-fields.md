@@ -7,7 +7,7 @@ description: "Define ad-hoc fields when building reports"
 
 Ad-hoc Fields give you the flexibility to create custom calculations on the fly without modifying your data models.
 
-When building a report, you might need a formula that isn’t available in your dataset. Instead of waiting for the Data Team to prepare new fields in the datasets, you can create custom metrics and dimensions — called Ad-hoc Fields — directly in your report.
+When building a report, you might need a formula that isn’t available in your dataset. Instead of waiting for the Data Team to prepare new fields in the datasets, you can create custom metrics and dimensions (called Ad-hoc Fields) directly in your report.
 
 This is especially useful for quick analyses and one-off calculations.
 
@@ -136,8 +136,8 @@ If you're new to AQL, the AQL Quick Reference helps you write queries faster wit
 <img src="https://media.holistics.io/a5cb7363-aql-quick-reference.png" width="1214" height="1080" alt="AQL Quick Reference" />
 
 Besides, there are handy cheatsheets you can read anytime:
-- [AQL Cheatsheet - Functions](/as-code/aql/aql-cheatsheet/functions)
-- [AQL Cheatsheet - Operators](/as-code/aql/aql-cheatsheet/operators)
+- [AQL Cheatsheet - Functions](/reference/aql/functions)
+- [AQL Cheatsheet - Operators](/reference/aql/operators)
 
 
 #### Walkthrough

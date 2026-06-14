@@ -1,5 +1,6 @@
 ---
 title: "Export Widget Data via API"
+description: "Use the Holistics API to export dashboard widget data as a CSV or Excel file by submitting an async job, polling for completion, and downloading the result."
 sidebar_label: "Export Widget Data"
 ---
 

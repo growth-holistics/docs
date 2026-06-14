@@ -4,12 +4,16 @@ description: "Use Holistics CLI to interact with Holistics services."
 sidebar_label: "CLI Overview"
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 ## Introduction
 
 The Holistics CLI tool provides a powerful tooling to interact with Holistics services. This tool allows developers and analysts to integrate Holistics capabilities directly into their analytics development pipeline.
 
 With the Holistics CLI, you can:
 
+- Sync local AML code with the Holistics cloud in continuous bidirectional sync
 - Compile AML files into JSON objects
 - Validate AML repositories for errors
 - Integrate and upload dbt models
@@ -47,38 +51,93 @@ At the moment, we do not have an installation script for Windows. Please manuall
 
 ## Authentication
 
-Find your API key in the **Users &gt; Settings** section within the Holistics app.
+### OAuth (recommended)
 
-Then, run the following command to authenticate:
+The CLI opens your browser to complete login — no API key needed.
 
-```bash
-$ holistics auth <api_key>
+<p className="picker-label">App domain</p>
+
+<Tabs groupId="holistics-region" queryString className="tabs--button">
+  <TabItem value="apac" label="APAC (secure.holistics.io)">
+
+    ```bash
+    holistics auth secure
+    ```
+
+  </TabItem>
+  <TabItem value="us" label="US (us.holistics.io)">
+
+    ```bash
+    holistics auth us
+    ```
+
+  </TabItem>
+  <TabItem value="eu" label="EU (eu.holistics.io)">
+
+    ```bash
+    holistics auth eu
+    ```
+
+  </TabItem>
+  <TabItem value="custom" label="Custom domain">
+
+    ```bash
+    holistics auth <your-domain>.holistics.io
+    ```
+
+  </TabItem>
+</Tabs>
+
+### API key
+
+Find your API key under **Account Settings** in Holistics.
+
+<img alt="Holistics Account Settings page showing the API key location" src="https://media.holistics.io/4a2b763e-account-settings.png" width="500" />
+
+<Tabs groupId="holistics-region" queryString className="tabs--button">
+  <TabItem value="apac" label="APAC (secure.holistics.io)">
+
+    ```bash
+    holistics auth secure <api_key>
+    ```
+
+  </TabItem>
+  <TabItem value="us" label="US (us.holistics.io)">
+
+    ```bash
+    holistics auth us <api_key>
+    ```
+
+  </TabItem>
+  <TabItem value="eu" label="EU (eu.holistics.io)">
+
+    ```bash
+    holistics auth eu <api_key>
+    ```
+
+  </TabItem>
+  <TabItem value="custom" label="Custom domain">
+
+    Pass the full custom domain as the address:
+
+    ```bash
+    holistics auth <your-domain>.holistics.io <api_key>
+    ```
+
+  </TabItem>
+</Tabs>
+
+A successful auth prints:
+
+```text
+Logging into https://<secure/us/eu>.holistics.io
+Authentication successful. Info:
+- ID: 12345
+- Email: user@acme.com
+- Server URL: https://<secure/us/eu>.holistics.io
 ```
 
-Your API Key will be saved in `~/.holistics.yml`. Subsequent commands that require authentication with Holistics will use this API Key to authenticate.
-
-:::info Important - Invalid Authentication Token error
-
-By default, the CLI connects to the Asia-Pacific servers. If your account is in another server (EU or US), you can specify the server by running:
-
-```bash
-holistics auth [address] <your-api-key>
-```
-
-Where `address` can be:
-- `eu` for the EU server
-- `us` for the US server
-- `sg` for the Asia-Pacific server
-- The custom URL of the server you want to connect to
-
-**Examples**
-
-```bash
-holistics auth <your-api-key>                      # Default: Use the Asia-Pacific server
-holistics auth eu <your-api-key>                   # Use the EU server
-holistics auth secure.holistics.io <your-api-key>  # Use the custom server
-```
-:::
+The CLI saves your credentials in ~/.holistics.yml and reuses them for subsequent commands.
 
 :::caution
 For backwards compatibility, the CLI still allows the use of the environment variable `HOLISTICS_HOST` to specify the server location.
@@ -128,5 +187,6 @@ The Holistics CLI is organized into several modules, each with its own set of co
 
 | Module | Description |
 |--------|-------------|
+| [`sync-code`](/docs/cli/sync-code) | Continuous bidirectional sync between local AML files and the Holistics cloud dev branch |
 | [`aml`](/docs/cli/aml) | AML-related commands |
 | [`dbt`](/docs/cli/dbt) | dbt-related commands |

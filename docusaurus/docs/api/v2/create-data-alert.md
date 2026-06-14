@@ -1,5 +1,6 @@
 ---
 title: "Create Data Alerts using API"
+description: "Create data alerts on dashboard widgets through the Holistics API, defining conditions, schedules, and delivery to email or Slack in a single POST request."
 sidebar_label: "Create Data Alerts"
 ---
 

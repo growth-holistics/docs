@@ -16,7 +16,7 @@ To provide a seamless user experience, **your embedded analytics should be a nat
 
 ## Brand styling (Themes & Custom CSS)
 
-Use [Themes and Custom CSS](/docs/dashboards/themes) to align your dashboards with your application’s design system. You can adjust key visual elements such as:
+Use [Themes and Custom CSS](/docs/admin/dashboard-themes) to align your dashboards with your application’s design system. You can adjust key visual elements such as:
 - **Typography**: Adjust font families, import brand fonts, and customize data label sizes.
 - **Colors**: Modify backgrounds, borders, and visualization color palettes.
 - **Layout**: Add custom images, shadows, and padding to blocks.
@@ -26,12 +26,12 @@ Use [Themes and Custom CSS](/docs/dashboards/themes) to align your dashboards wi
 
 **How to use:**
 
-1. [Create a Local Theme](/docs/dashboards/themes#create-a-new-local-theme) to customize your dashboard's look and feel to match your brand.
-2. (Optional) Add [Custom CSS](/docs/dashboards/themes/custom-css) on top of any theme to fine-tune specific elements.
+1. [Create a Local Theme](/docs/admin/dashboard-themes#create-a-new-local-theme) to customize your dashboard's look and feel to match your brand.
+2. (Optional) Add [Custom CSS](/docs/admin/dashboard-themes/custom-css) on top of any theme to fine-tune specific elements.
 3. Embed your dashboard. Themes are automatically applied.
 
 :::tip
-Want consistent branding across multiple dashboards? [Create a Custom Theme](/docs/dashboards/themes#create-new-custom-themes-or-reusable-themes) and reuse it everywhere.
+Want consistent branding across multiple dashboards? [Create a Custom Theme](/docs/admin/dashboard-themes#create-new-custom-themes-or-reusable-themes) and reuse it everywhere.
 :::
 
 ## Visualization styling
@@ -69,7 +69,7 @@ Standard charts don't always fit your product's needs. [Custom Charts](/docs/cha
 2. [Add it to your dashboard](/docs/dashboards/visualization-blocks#creating-visualization-blocks) as a visualization block.
 3. Embed your dashboard, and your custom charts will render automatically.
 
-Check out more examples in the [Chart Library](/docs/charts/custom-charts/library/intro).
+Check out more examples in the [Chart Library](/docs/charts/custom-charts/library/).
 
 ### Dynamic content blocks
 

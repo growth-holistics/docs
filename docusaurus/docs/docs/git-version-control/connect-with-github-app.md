@@ -1,13 +1,9 @@
 ---
-title: "[Upcoming] Connect with GitHub App"
+title: "Connect with GitHub App"
 description: "Connect Holistics to your GitHub repository via the Holistics GitHub App for org-level, secure integration"
 sidebar_label: "GitHub App"
 slug: "/docs/git-version-control/connect-with-github-app"
 ---
-
-:::caution Upcoming feature
-The GitHub App connection method is currently **under development** and will be released soon. This guide is published in advance so you can review the setup flow and prepare your organization. In the meantime, use the [SSH Deploy Key method](/docs/git-version-control/connect-with-ssh-deploy-key) to connect GitHub repositories.
-:::
 
 ## Introduction
 

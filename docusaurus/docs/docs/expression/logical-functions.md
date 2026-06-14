@@ -1,11 +1,12 @@
 ---
 title: "Logical Functions"
+description: "Browse every Holistics Expression logical function (case, and, or, not, is, in) with its syntax, return types, and SQL output examples for each one shown."
 ---
 
 :::danger Legacy Feature
 Starting from **April 19, 2024**, Business Calculation and Holistics Expression are no longer supported for new user signups, and are only be available for legacy use cases. 
 
-Holistics Expression is now replaced by [AQL Expression](/as-code/aql/getting-started) with enhanced functionality.
+Holistics Expression is now replaced by [AQL Expression](/as-code/aql/) with enhanced functionality.
 :::
 
 

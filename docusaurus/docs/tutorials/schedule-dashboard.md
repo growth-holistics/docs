@@ -1,5 +1,6 @@
 ---
 title: "Schedule a Dashboard Export"
+description: "Set up scheduled dashboard exports in Holistics to email reports with custom recipients, delivery frequency, attachments, and filter overrides on autopilot."
 ---
 
 :::tip Knowledge Checkpoint

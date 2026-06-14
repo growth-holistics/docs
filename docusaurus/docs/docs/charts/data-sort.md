@@ -80,6 +80,8 @@ This also explains the caution in the [Limiting data](/docs/data-exploration#lim
 - Ascending order (text from A to Z, capital letter before lowercase letter), number from smallest to largest, and date from oldest to newest).
 - Descending order (text from Z to A, lowercase letter to capital letter), number from largest to smallest, and date from newest to oldest).
 
+Sorting is performed on the original data values, not the formatted values. For example, values like `1.01` and `1.04` that both format to `1` are still sorted differently based on their original values.
+
 ### Sort fields
 
 You can sort by one or many fields at the same time. The fields must exist in Visualization Settings to be sorted.

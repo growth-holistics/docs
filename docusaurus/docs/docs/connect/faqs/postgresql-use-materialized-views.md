@@ -1,5 +1,6 @@
 ---
 title: 'PostgreSQL: How to add materialized view as a data table?'
+description: "Holistics skips PostgreSQL materialized views by default, but you can add one as a data table by creating a query model that selects from it directly."
 ---
 
 ## Question

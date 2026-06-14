@@ -2,10 +2,10 @@
 title: "Analytics-as-Code"
 sidebar_label: "Overview"
 slug: "/docs/analytics-as-code/"
-description: "Analytics-as-code is the second structural foundation behind Holistics. Every definition is code, version-controlled, and reviewable, which unlocks governance, composability, developer ergonomics, AI extensibility, and automation."
+description: "Analytics-as-code is the durability backbone behind Holistics' expressive semantic layer. Every definition is code, version-controlled, and reviewable, which unlocks governance, composability, developer ergonomics, AI extensibility, and automation."
 ---
 
-Analytics-as-code is Holistics' second structural foundation. Foundation #1 (the [expressive semantic layer](/as-code/aql/)) is what lets AI and humans reason from real business definitions; analytics-as-code is what makes those definitions durable, evolvable, and useful inside modern engineering workflows.
+Analytics-as-code is the **durability backbone** behind Holistics' programmable semantic layer ([AML](/reference/aml/)) and composable query language ([AQL](/as-code/aql/)). The semantic layer is what lets AI and humans reason from real business definitions; analytics-as-code is what keeps those definitions durable, evolvable, and useful inside modern engineering workflows.
 
 For the full positioning argument, see [Why Holistics](/docs/difference).
 
@@ -13,7 +13,7 @@ For the full positioning argument, see [Why Holistics](/docs/difference).
 
 Every definition in Holistics is **code, in a Git repository**:
 
-- **Models, datasets, dashboards, relationships**: written in [AML](/as-code/aml/), the typed declarative language
+- **Models, datasets, dashboards, relationships**: written in [AML](/reference/aml/), the typed declarative language
 - **Metrics**: written in [AQL](/as-code/aql/), composable and reusable
 - **Permissions, user attributes, environments**: also defined declaratively in code
 
@@ -24,9 +24,9 @@ You can edit through the GUI or write code directly in [AML Studio](/docs/develo
 Many BI tools offer "Git export" or YAML modeling as a developer-experience add-on. In Holistics, code is the substrate, which means several capabilities follow at once:
 
 - **Governance.** Every definition has history, authorship, review, branches, environments, and rollback. The same engineering rigor that protects production code now protects business logic. ([See below](#governance-durable-reviewable-traceable-business-logic).)
-- **Composability and reuse.** Many BI tools call themselves "analytics-as-code" but use YAML, which is schemaless, untyped, and forces Jinja-template workarounds for any reuse. [AML](/as-code/aml/) is a typed language built for analytics: real types, real abstractions ([modules](/as-code/aml/module), [extends](/as-code/aml/extend), [partials](/as-code/aml/partial), [constants](/as-code/aml/constant), [string interpolation](/as-code/aml/string-interpolation), [conditionals](/as-code/aml/if-else)), and real IDE tooling. See [AML vs YAML](/as-code/aml-vs-yaml) for the full argument.
+- **Composability and reuse.** Many BI tools call themselves "analytics-as-code" but use YAML, which is schemaless, untyped, and forces Jinja-template workarounds for any reuse. [AML](/reference/aml/) is a typed language built for analytics: real types, real abstractions ([modules](/reference/aml/module), [extends](/reference/aml/extend), [partials](/reference/aml/partial), [constants](/reference/aml/constant), [string interpolation](/reference/aml/string-interpolation), [conditionals](/reference/aml/if-else)), and real IDE tooling. See [AML vs YAML](/as-code/amql/aml-vs-yaml) for the full argument.
 - **Developer ergonomics.** Type checking at compile time, autocomplete and go-to-definition in [AML Studio](/docs/development/aml-studio), [inspectable compiled SQL](/as-code/aql/), and a [CLI](/docs/cli/) for local development against the editor of your choice.
-- **AI extensibility.** AI agents can read, write, and edit structured code; that's far harder against opaque GUI configurations. Holistics AI generates AQL against the same code your team wrote, and external tools can drive the system through the [MCP server](/docs/ai/mcp-server) or [API](/api/).
+- **AI extensibility.** AI agents can read, write, and edit structured code; that's far harder against opaque GUI configurations. Holistics AI generates AQL against the same code your team wrote, and external tools can drive the system through the [MCP server](/docs/ai/connect-external-tools/mcp-server) or [API](/api/).
 - **Automation.** [CI/CD validation](/docs/continuous-integration/), [auto-publish on merge](/docs/continuous-integration/auto-publish), programmatic deploys, and [dynamic environments per branch](/docs/continuous-integration/dynamic-dev-prod-environment).
 
 ## Governance: durable, reviewable, traceable business logic
@@ -59,26 +59,26 @@ See [Why Holistics AI is reliable](/docs/ai/architecture) for the mechanism in d
 ## Where to go from here
 
 ### The basics
-- [Version Control with Git](/docs/git-version-control/) — branches, history, rollback
-- [Quickstart](/docs/quickstart) — end-to-end: connect, model, develop, publish
-- [Code Deployment (Dev/Prod)](/docs/development/dev-prod-mode) — how dev and prod separation works
+- [Version Control with Git](/docs/git-version-control/): branches, history, rollback
+- [Quickstart](/docs/quickstart): end-to-end: connect, model, develop, publish
+- [Code Deployment (Dev/Prod)](/docs/development/dev-prod-mode): how dev and prod separation works
 
 ### Code review
-- [Pull Request Workflow](/docs/continuous-integration/pr-workflow-auto-deploy) — the PR loop in Holistics
-- [GitHub PR Workflow](/docs/continuous-integration/github-pr-workflow) — connect with GitHub
-- [GitLab MR Workflow](/docs/continuous-integration/gitlab-mr-workflow) — connect with GitLab
-- [Code Search](/docs/development/code-search) — search across your analytics code base
+- [Pull Request Workflow](/docs/continuous-integration/pr-workflow-auto-deploy): the PR loop in Holistics
+- [GitHub PR Workflow](/docs/continuous-integration/github-pr-workflow): connect with GitHub
+- [GitLab MR Workflow](/docs/continuous-integration/gitlab-mr-workflow): connect with GitLab
+- [Code Search](/docs/development/code-search): search across your analytics code base
 
 ### CI/CD
-- [CI/CD Overview](/docs/continuous-integration/) — automated validation and deployment
-- [Validation API](/docs/continuous-integration/validation-api) — validate AML changes in your CI pipeline
-- [Auto-publish](/docs/continuous-integration/auto-publish) — automatic deployment after merge
+- [CI/CD Overview](/docs/continuous-integration/): automated validation and deployment
+- [Validation API](/docs/continuous-integration/validation-api): validate AML changes in your CI pipeline
+- [Auto-publish](/docs/continuous-integration/auto-publish): automatic deployment after merge
 
 ### Multi-environment
-- [Dynamic Data Sources](/docs/development/dynamic-data-source) — different warehouses per environment
-- [Dynamic Schemas](/docs/development/dynamic-schema) — different schemas per environment
-- [Dynamic Environments](/docs/continuous-integration/dynamic-dev-prod-environment) — full env promotion patterns
+- [Dynamic Data Sources](/docs/development/dynamic-data-source): different warehouses per environment
+- [Dynamic Schemas](/docs/development/dynamic-schema): different schemas per environment
+- [Dynamic Environments](/docs/continuous-integration/dynamic-dev-prod-environment): full env promotion patterns
 
 ### Integrations
-- [dbt Integration](/docs/dbt-integration/) — work alongside dbt for transformation
-- [Local Development](/docs/development/local-development-workflow) — work in your editor with the Holistics CLI
+- [dbt Integration](/docs/dbt-integration/): work alongside dbt for transformation
+- [Local Agentic Dev](/docs/development/local-agentic-development): work in your editor (or with a coding agent) using the Holistics CLI

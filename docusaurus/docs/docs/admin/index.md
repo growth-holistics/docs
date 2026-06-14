@@ -35,5 +35,5 @@ The panel groups settings into:
 ## Common starting points
 - **Setting up SSO?** Begin with the [SAML/SSO Overview](/docs/authentication/sso/).
 - **Investigating slow reports?** See [Performance optimization](/docs/performance) and the [Troubleshooting guide](/docs/performance/troubleshooting).
-- **Compliance or security review?** Pull together [Audit & Activity Logs](/docs/monitoring/activity-logs), [Data Security](/docs/security-compliance/data-security), [GDPR](/docs/security-compliance/gdpr), and [SOC 2](/docs/security-compliance/soc2).
+- **Compliance or security review?** Pull together [Audit & Activity Logs](/docs/monitoring/activity-logs), [Data Security](/docs/security-compliance/data-security), [GDPR](/legal/gdpr), and [SOC 2](/docs/security-compliance/soc2).
 - **Need a hand?** See [Customer Support](/docs/customer-support/support-sla).

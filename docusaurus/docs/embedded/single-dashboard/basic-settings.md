@@ -7,20 +7,39 @@ image: https://cdn.holistics.io/product/embedded-og-image-20240916-284.png
 
 ## Introduction
 
-This page covers the basic settings you can configure through the **Embedded Analytics Sandbox** — things like export permissions, timezone, header visibility, and filter defaults.
+This page covers the basic settings you can configure through the **Embedded Analytics Sandbox**: things like export permissions, timezone, header visibility, and filter defaults.
 
 
 ## General settings
 
 The **General Settings** section control some general aspects of the embedded dashboard, including:
+
 - Allowing users to export the dashboard or not
 - Allowing users to export raw data or not
 - Showing or hiding the dashboard header panel
 - Showing or hiding the dashboard control panel
+- Enabling auto-run on changes
 
 When you toggle these options on or off, the generated embedding script updates accordingly.
 
 <VideoPlayer src="https://media.holistics.io/0711f453-single-dashboard-embedding-sandbox.mp4" />
+
+### Auto-run on changes
+
+By default, the embedded dashboard waits for viewers to click **Apply** after changing a filter. Set `dashboard_autorun_on_changes: true` in your JWT payload to re-run the dashboard automatically on every filter or control change:
+
+```js
+const payload = {
+  settings: {
+    dashboard_autorun_on_changes: true,
+  },
+  // ...rest of payload
+};
+```
+
+This overrides the dashboard's internal [auto-run on changes](/docs/dashboards/settings#auto-run-on-changes) setting. The default is `false`.
+
+> **Note:** Auto-run fires a query on every filter change. For dashboards with many charts or heavy queries, leaving this off avoids unexpected query costs.
 
 
 ## Timezone settings
@@ -35,7 +54,7 @@ For more details, see [Timezone Settings](/docs/datetimes/timezones).
 
 :::danger This is not a data security feature
 
-Overriding filter default values is only a convenience feature. Your users can still change filter values freely on the embedded dashboard — **no data restriction is enforced**.
+Overriding filter default values is only a convenience feature. Your users can still change filter values freely on the embedded dashboard. **No data restriction is enforced**.
 
 To enforce what data your users can access, use [**Permission Settings**](/embedded/single-dashboard/permission-settings) instead. See the [Security](/embedded/security#enforcing-data-access-control-the-right-way) documentation for more details on the difference.
 :::
@@ -43,7 +62,7 @@ To enforce what data your users can access, use [**Permission Settings**](/embed
 
 The **Control Settings** section lets you control what data is initially displayed by overriding the default settings of your dashboard filters. This is useful when you want to:
 
-- **Show contextual data on load:** For example, if a user clicks "Europe" in your application, you can set the region filter to default to "Europe" — so they see relevant data right away.
+- **Show contextual data on load:** For example, if a user clicks "Europe" in your application, you can set the region filter to default to "Europe". That way, they see relevant data right away.
 - **Improve performance:** By narrowing default filter values, you reduce the amount of data loaded initially, resulting in faster dashboard load times.
 
 <VideoPlayer src="https://media.holistics.io/e6c70e38-single-dashboard-embedding-control-settings.mp4" />

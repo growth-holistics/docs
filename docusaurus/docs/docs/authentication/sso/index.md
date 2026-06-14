@@ -28,7 +28,7 @@ In case you want anyone with an email on the domains configured can only use SAM
 
 ## Configure SSO integrations with third-party identity provider
 - [Setup SSO Integration with Okta](/docs/authentication/sso/okta)
-- [Setup SSO Integration with Azure Active Directory](/docs/authentication/sso/azure-active-directory)
+- [Set up SSO integration with Microsoft Entra ID (Azure AD)](/docs/authentication/sso/entra-id)
 
 ## Automate user provisioning with SCIM
 Once SSO is configured, you can enable SCIM to automatically sync users and groups from your identity provider to Holistics.

@@ -66,7 +66,7 @@ You can customize the appearance of your tables using these styling options:
 - **Border styles**: Customize which borders to include or remove in your table.
 
 :::info Note
-Custom table styles applied here will override any table theme styles defined in your [Dashboard Theme](/docs/dashboards/themes/index.md).
+Custom table styles applied here will override any table theme styles defined in your [Dashboard Theme](/docs/admin/dashboard-themes/index.md).
 :::
 
 

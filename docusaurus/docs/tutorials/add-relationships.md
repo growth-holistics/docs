@@ -1,5 +1,6 @@
 ---
 title: "Add Relationships"
+description: "Define relationships between data models in a dataset so your reports can pull in data from multiple tables, like combining movies with production companies."
 ---
 
 :::tip Knowledge Checkpoint

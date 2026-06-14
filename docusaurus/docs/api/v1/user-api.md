@@ -1,5 +1,6 @@
 ---
 title: "User API"
+description: "Reference for Holistics' legacy User API endpoints, covering how to invite, delete, restore, and manage users and their API access tokens programmatically."
 id: user-api
 ---
 :::caution Warning

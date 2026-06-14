@@ -1,18 +1,7 @@
 ---
-title: "Perform Semi-additive Calculation"
+title: "Semi-Additive Calculation"
+description: "Some metrics aggregate correctly across most dimensions but not time, and this walks through two AQL approaches using a bank balance as the worked example."
 ---
-:::tip Knowledge Checkpoint
-A grasp of these concepts will help you understand this documentation better:
-
-- [Cross-Model Reference](/as-code/amql/cross-model-reference)
-- [aggregator-functions](/as-code/reference/aggregator-functions)
-- [where](/as-code/reference/where)
-- [of_all](/as-code/reference/of_all)
-- [unique](/as-code/reference/unique)
-- [select](/as-code/reference/select)
-
-:::
-
 ## Introduction
 
 Any calculations can be either Additive, Semi-additive, or Non-additive. 
@@ -39,7 +28,7 @@ The total at the quarter level cannot be computed by summing the individual mont
 
 One of the solution is to search for the Last Date of the Balance Date and compare it with the Date used in the Dimension
 
-```tsx
+```aml
 metric sum_bank_balance {
     label: 'Sum Bank Balance'
     type: 'number'
@@ -70,7 +59,7 @@ So, based on what your company needs, you might want the last balance day for ea
 
 If you want to calculate the Last day for the All Customers, you may want to use the `of_all()` function in your calculation.
 
-```tsx
+```aml
 metric sum_bank_balance_any_customers {
     label: 'Sum Bank Balance Any Customers'
     type: 'number'
@@ -91,7 +80,7 @@ The other Solution is to calculate the Last Balance Day for each individual cust
 
 You can leverage the function `unique()` to calculate the **Last Balance day** by each Customer 
 
-```tsx
+```aml
 metric sum_bank_balance_each_customers {
     label: 'Sum Bank Balance Each Customers'
     type: 'number'

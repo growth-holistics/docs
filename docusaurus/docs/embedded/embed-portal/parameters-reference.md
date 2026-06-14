@@ -23,7 +23,7 @@ Embed Portal supports two types of parameters:
 
 Payload parameters let you create personalized, secure analytics experiences for each user. These parameters are included in your JWT token and control security-sensitive aspects like identity, permissions, and data access.
 
-Since these are cryptographically signed, users can't modify them—making them perfect for security-critical settings like data access and permissions.
+Since these are cryptographically signed, users can't modify them (making them perfect for security-critical settings like data access and permissions).
 
 ### Basic configuration
 
@@ -99,6 +99,7 @@ Configure feature availability and default behaviors for the embedded portal. Th
 | `settings.allow_data_subscribe` | boolean | Enable [email subscriptions](/embedded/email-subscriptions) | `false` |
 | `settings.default_timezone` | string | Timezone for data display (e.g., `"UTC"`, `"America/New_York"`) | Workspace default |
 | `settings.allow_dashboard_timezone_change` | boolean | Allow users to change the current dashboard's timezone | `true` |
+| `settings.dashboard_autorun_on_changes` | boolean | Re-run the dashboard automatically whenever filters or controls change, without clicking the Apply button. Overrides the dashboard's internal [auto-run on changes](/docs/dashboards/settings#auto-run-on-changes) setting. | `false` |
 
 **Example:**
 
@@ -112,6 +113,7 @@ const payload = {
     allow_raw_data_export: false,
     allow_data_subscribe: true,
     allow_dashboard_timezone_change: true,
+    dashboard_autorun_on_changes: true,
   },
 };
 ```
@@ -165,6 +167,7 @@ const embed_payload = {
     allow_dashboard_export: true,
     allow_raw_data_export: false,
     allow_data_subscribe: true,
+    dashboard_autorun_on_changes: true,
   },
 
   // Workspace permissions
@@ -186,7 +189,7 @@ const token = jwt.sign(embed_payload, embed_secret, { algorithm: 'HS256' });
 
 URL parameters give you flexibility to customize the user interface without regenerating JWT tokens. Use them to control UI elements like navigation panel state, deep-link to specific dashboards, or adjust display preferences.
 
-Since they don't affect security or data access, users can safely modify these parameters by changing the URL—perfect for features like bookmarking specific views or sharing links to particular dashboards.
+Since they don't affect security or data access, users can safely modify these parameters by changing the URL (perfect for features like bookmarking specific views or sharing links to particular dashboards).
 
 
 ### URL structure
@@ -208,7 +211,7 @@ https://holistics.io/embed/{embed_key_id}/{initial_object}?_token={token}&{query
 
 ### Initial object (URL path)
 
-Deep-link users directly to the content they need—whether it's a specific dashboard, dataset, or the Ask AI page. This lets you create targeted links from emails, notifications, or your application's navigation.
+Deep-link users directly to the content they need (whether it's a specific dashboard, dataset, or the Ask AI page). This lets you create targeted links from emails, notifications, or your application's navigation.
 
 
 

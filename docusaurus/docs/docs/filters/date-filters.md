@@ -1,5 +1,6 @@
 ---
 title: "Date Filter"
+description: "Reference for every date filter operator in Holistics (is on, between, before, after, last, next, matches) with examples showing which dates each selects."
 ---
 
 :::tip Knowledge Checkpoint

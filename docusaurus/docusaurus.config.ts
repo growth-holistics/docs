@@ -2,8 +2,28 @@ import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import path from 'path';
+import fs from 'fs';
+import yaml from 'js-yaml';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+
+// DPA token substitutions. The DPA is authored once with %%CONTACT%% / %%SIGNATORY%%
+// tokens; the public site always renders the redacted `web` profile so no real
+// emails or signatory details are shipped. The `legal` profile is used only by
+// the export pipeline (scripts/export-dpa.mjs), never here.
+const dpaVars = yaml.load(
+  fs.readFileSync(
+    path.resolve(__dirname, 'docs/docs/legal/_dpa.vars.yml'),
+    'utf8',
+  ),
+) as Record<
+  | 'contact'
+  | 'contact_name'
+  | 'contact_position'
+  | 'contact_email'
+  | 'signatory',
+  { web: string; legal: string }
+>;
 
 const config: Config = {
   title: 'Holistics Docs (4.0)',
@@ -47,9 +67,29 @@ const config: Config = {
         docs: {
           sidebarPath: './sidebars.ts',
           routeBasePath: '/',
+          // Keep the Docusaurus defaults, plus AGENTS.md files: those are
+          // internal guidance for coding agents, not documentation pages, so
+          // they must not be routed/published.
+          exclude: [
+            '**/_*.{js,jsx,ts,tsx,md,mdx}',
+            '**/_*/**',
+            '**/*.test.{js,jsx,ts,tsx}',
+            '**/__tests__/**',
+            '**/AGENTS.md',
+          ],
           remarkPlugins: [remarkMath],
           rehypePlugins: [rehypeKatex],
           docItemComponent: "@theme/ApiItem",
+          sidebarItemsGenerator: async function (args) {
+            const items = await args.defaultSidebarItemsGenerator(args);
+            // The library category links to its index doc directly (like the
+            // Dynamic Content Blocks gallery); drop it from the item list so
+            // it doesn't also appear as a separate "Overview" entry.
+            return items.filter(
+              (item) =>
+                !(item.type === 'doc' && item.id === 'docs/charts/custom-charts/library/index'),
+            );
+          },
         },
 
         blog: false, // Disable blog plugin
@@ -70,6 +110,17 @@ const config: Config = {
 
   markdown: {
     mermaid: true,
+    // Inject the redacted (web) DPA values at build time. Runs on raw file
+    // content before MDX parsing, so the real values never reach the browser.
+    preprocessor: ({filePath, fileContent}) => {
+      if (!filePath.includes('/legal/')) return fileContent;
+      return fileContent
+        .replace(/%%CONTACT_NAME%%/g, dpaVars.contact_name.web)
+        .replace(/%%CONTACT_POSITION%%/g, dpaVars.contact_position.web)
+        .replace(/%%CONTACT_EMAIL%%/g, dpaVars.contact_email.web)
+        .replace(/%%CONTACT%%/g, dpaVars.contact.web)
+        .replace(/%%SIGNATORY%%/g, dpaVars.signatory.web);
+    },
   },
 
   themes: ["docusaurus-theme-openapi-docs", "@docusaurus/theme-mermaid"],
@@ -155,31 +206,37 @@ const config: Config = {
           to: '/docs/',
           // Docs tab matches /docs/, /as-code/, /tutorials/, /guides/, /best-practices/, /faqs/
           // Excludes /docs/charts, /docs/visualizations (Visualizations tab) and admin paths (Admin tab).
-          activeBaseRegex: '^/((docs(?!/charts|/visualizations|/authentication|/access-control|/admin|/billing-and-subscriptions|/customer-support|/security-compliance|/monitoring|/jobs|/performance))|as-code|tutorials|best-practices|faqs|guides)',
+          activeBaseRegex: '^/((docs(?!/charts|/visualizations|/authentication|/access-control|/admin|/billing-and-subscriptions|/customer-support|/security-compliance|/monitoring|/jobs|/performance|/integrations))|as-code|tutorials|best-practices|faqs|guides)',
           label: 'Docs',
           position: 'left',
         },
         {
-          to: '/docs/admin',
+          type: 'docSidebar',
+          sidebarId: 'admin',
           label: 'Admin',
-          activeBaseRegex: '^/docs/(authentication|access-control|admin|billing-and-subscriptions|customer-support|security-compliance|monitoring|jobs|performance)',
           position: 'left',
         },
         {
-          to: '/api/',
+          type: 'docSidebar',
+          sidebarId: 'api',
           label: 'API',
-          activeBasePath: 'api',
           position: 'left',
         },
         {
-          to: '/embedded/',
+          type: 'docSidebar',
+          sidebarId: 'embedded',
           label: 'Embedding',
-          activeBasePath: 'embedded',
           position: 'left'
         },
         {
-          to: '/docs/visualizations/',
-          activeBaseRegex: 'docs/(charts|visualizations)',
+          type: 'docSidebar',
+          sidebarId: 'reference',
+          label: 'Reference',
+          position: 'left',
+        },
+        {
+          type: 'docSidebar',
+          sidebarId: 'visualizations',
           label: 'Visualizations',
           position: 'left',
         },
@@ -291,10 +348,17 @@ const config: Config = {
     },
     ['docusaurus-plugin-llms', {
       generateMarkdownFiles: true,
-      preserveDirectoryStructure: true,
+      preserveDirectoryStructure: false,
       excludeImports: true,
       removeDuplicateHeadings: true,
+      // Keep internal-only files out of the generated markdown/llms output so
+      // they are never published: AGENTS.md (agent guidance) and any
+      // underscore-prefixed partial/notes file (e.g. _sub-processor-
+      // classification-notes.md). The docs plugin already excludes both from
+      // routing; this mirrors that for the raw .md the llms plugin emits.
+      ignoreFiles: ['**/AGENTS.md', '**/_*.md'],
     }],
+    path.resolve(__dirname, 'plugins', 'markdown-queryable'),
   ].filter(Boolean),
 };
 

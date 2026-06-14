@@ -1,5 +1,6 @@
 ---
 title: "Pyramid chart & Funnel chart"
+description: "Pyramid and funnel charts show proportional segments for hierarchical or sequential data, making it easy to spot category breakdowns or drop-offs across stages."
 ---
 
 ## Pyramid chart

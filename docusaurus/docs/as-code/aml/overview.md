@@ -20,17 +20,17 @@ Moreover, we envision a language that is both **programmable** and **maintainabl
 * **Declarative**: AML is designed for data analysts to declaratively specify the data semantic models and logic, not how to build those imperatively.
 * **Friendly yet rigorous syntax**: AML syntax is crafted with data analysts in mind, drawing inspiration from familiar languages like JSON, YAML, and JavaScript. It strikes a balance between being strict and well-defined, which promotes clarity and minimizes ambiguity in data and configuration expressions.
 * **Static type checking**: AML features a robust built-in static type system that provides instant feedback, enhancing the developer experience with top-notch smart auto-completion and template suggestions directly within the IDE.
-* **Composability and Reusability**: Every component of the language is designed for reuse and composition, utilizing features such as [Constant](/as-code/aml/constant), [Function](/as-code/aml/func), [Module](/as-code/aml/module), [Extend](/as-code/aml/extend).
+* **Composability and Reusability**: Every component of the language is designed for reuse and composition, utilizing features such as [Constant](/reference/aml/constant), [Function](/reference/aml/func), [Module](/reference/aml/module), [Extend](/reference/aml/extend).
 
 
 ## Using AML in Holistics
 
 AML are written in `.<object-type>.aml` files in the [Development workspace](/docs/development/aml-studio#supported-files). Currently the following objects are defined using AML:
 
-- [Model](/as-code/aml/model): `model_name.model.aml`
-- [Dataset](/as-code/aml/dataset): `dataset_name.dataset.aml`
-- [Relationships](/as-code/aml/relationship): `relationships.aml`
-- [Dashboard](/as-code/aml/dashboard): `dashboard_name.page.aml`
+- [Model](/reference/aml/model): `model_name.model.aml`
+- [Dataset](/reference/aml/dataset): `dataset_name.dataset.aml`
+- [Relationships](/reference/aml/relationship): `relationships.aml`
+- [Dashboard](/reference/aml/dashboard): `dashboard_name.page.aml`
 
 When users create a new object in the Modeling layer, base AML codes are automatically generated for the object. Users can extend on these bases either via the GUI, or manually write AML definitions (like dimension and measure definition, or model relationships...) which will also be reflected visually.
 
@@ -53,10 +53,10 @@ Please visit our [Guides](/guides/) for more examples of how to leverage AML and
 
 To quickly get used to AML, we suggest checking out the following pages:
 
-- [AML Examples](/as-code/aml/examples)
-- [AML Model](/as-code/aml/model)
-- [AML Dimension & Measure](/as-code/aml/field)
-- [AML Dataset](/as-code/aml/dataset)
-- [AML Dashboard](/as-code/aml/dashboard)
+- [AML Examples](/reference/aml/examples)
+- [AML Model](/reference/aml/model)
+- [AML Dimension & Measure](/reference/aml/field)
+- [AML Dataset](/reference/aml/dataset)
+- [AML Dashboard](/reference/aml/dashboard)
 
 More documents can be found in the sidebar.

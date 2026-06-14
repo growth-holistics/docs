@@ -1,5 +1,6 @@
 ---
 title: "BigQuery: Working with Date-sharded Tables"
+description: "Query BigQuery date-sharded tables (such as those from Firebase) in Holistics using a Query Model with wildcard syntax, as direct data models are not supported."
 ---
 
 ## Question

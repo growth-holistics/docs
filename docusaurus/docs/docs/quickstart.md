@@ -60,7 +60,7 @@ To enable Development Mode, navigate to the **Development workspace** and click 
 Data models are abstract representations of your database tables. They let you define business logic, add calculated fields, and enrich raw data with metadata, all without modifying the underlying database.
 
 :::info
-For detailed instructions, see [Data Models](/docs/data-model) and [AML Model syntax](/as-code/aml/model).
+For detailed instructions, see [Data Models](/docs/data-model) and [AML Model syntax](/reference/aml/model).
 :::
 
 Holistics supports two types of data models:
@@ -86,7 +86,7 @@ You can create models using either the visual GUI or by writing AML code directl
 Datasets connect your data models together with relationships, making them available for exploration. Think of a dataset as a curated collection of related models that business users can query without writing SQL.
 
 :::info
-For detailed instructions, see [Datasets](/docs/datasets) and [AML Dataset syntax](/as-code/aml/dataset).
+For detailed instructions, see [Datasets](/docs/datasets) and [AML Dataset syntax](/reference/aml/dataset).
 :::
 
 A dataset includes:
@@ -103,7 +103,7 @@ Once published, datasets appear in the Reporting tab where users can explore the
 Dashboards combine visualizations, filters, and interactive controls into a single view for end users. In Holistics, dashboards are defined in AML code, which gives you full control over layout, interactions, and styling with the benefits of version control and reusability.
 
 :::info
-For detailed instructions, see [Canvas Dashboard](/docs/dashboards/) and [AML Dashboard syntax](/as-code/aml/dashboard).
+For detailed instructions, see [Canvas Dashboard](/docs/dashboards/) and [AML Dashboard syntax](/reference/aml/dashboard).
 :::
 
 A dashboard consists of:

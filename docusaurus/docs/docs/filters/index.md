@@ -3,7 +3,7 @@ title: "Filter Controls"
 description: "Filters allow users to control the displayed data according to their preferences"
 ---
 
-Dashboard filters let viewers instantly focus on the data they care about—whether that's a specific region, time period, or customer segment. Instead of creating separate reports for different audiences, you build once and let viewers control what they see.
+Dashboard filters let viewers instantly focus on the data they care about: whether that's a specific region, time period, or customer segment. Instead of creating separate reports for different audiences, you build once and let viewers control what they see.
 
 This guide focuses on **dashboard-level filter controls** that apply across multiple widgets. You can also apply filters at the block-level (pre-applied conditions on individual widgets).
 

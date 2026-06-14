@@ -1,5 +1,6 @@
 ---
 title: "Cannot combine fields due to fan-out issues?"
+description: "Fan-out happens when a one-to-many join duplicates aggregate measures, how Holistics auto-resolves it for AQL, and how to fix the cases it can't catch."
 id: troubleshooting-fanout
 slug: /docs/joins/troubleshooting-fanout
 ---
@@ -144,7 +145,7 @@ safe_divide(
 
 ### Writing the measure using AML syntax (only in 4.0)
 
-If writing the [measure using AML](/as-code/aml/field#measure), we have a mechanism to cope with fan-out.
+If writing the [measure using AML](/reference/aml/field#measure), we have a mechanism to cope with fan-out.
 
 By using our aggregation_type (`'count' | 'count distinct' | 'sum' | 'avg' | 'max' | 'min'`), we can easily detect the aggregation type of a field and prevent fanout issues.
 
