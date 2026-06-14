@@ -6,9 +6,7 @@ date: 2026-06-12
 tags: [new-feature, enhancement]
 ---
 
-<video width="100%" controls>
-  <source src="https://media.holistics.io/c440b131-KPIMetricVideoV2.mp4" type="video/mp4" />
-</video>
+<VideoPlayer src="https://media.holistics.io/c440b131-KPIMetricVideoV2.mp4" />
 
 Previously, KPI styling had to be set widget by widget. Now you can define it once in your dashboard theme and every KPI updates automatically.
 
