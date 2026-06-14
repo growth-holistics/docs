@@ -44,7 +44,7 @@ To learn how to write a custom chart definition:
 
 Once defined, the chart definition is available in the chart picker alongside built-in charts. Select it in the Data Exploration view, drag in your dataset fields, and adjust styling options to build a visualization.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/custom-chart/custom-chart-high-level.png" width="3711" height="1490" />
+<img alt="" title="" src="https://media.holistics.io/fe84c5e9-custom-chart-3.png" width="3711" height="1490" />
 
 ## Supported Holistics features
 
