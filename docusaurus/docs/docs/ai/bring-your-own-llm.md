@@ -15,10 +15,9 @@ For reference, check out Holistics' [data controls for default AI providers](/do
 
 ## Supported AI providers
 
-- OpenAI
+- OpenAI, including OpenAI-compatible endpoints (e.g. OpenRouter, LiteLLM)
 - Anthropic
 - Gemini
-- OpenAI-compatible endpoints (e.g. OpenRouter, LiteLLM)
 
 ## Model classes
 
