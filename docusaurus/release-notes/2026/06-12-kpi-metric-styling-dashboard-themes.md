@@ -6,9 +6,10 @@ date: 2026-06-12
 tags: [new-feature, enhancement]
 ---
 
-<VideoPlayer src="https://media.holistics.io/c440b131-KPIMetricVideoV2.mp4" />
+ <img alt="KPI metric styling" title="KPI metric styling is coming to dashboard theme" src="https://media.holistics.io/90b1ca75-KpiMetric
+  StylingVideo-thumbnail.png" />
 
-Previously, KPI styling had to be set widget by widget. Now you can define it once in your dashboard theme and every KPI updates automatically.
+Previously, KPI styling had to be set widget by widget and had limited styling options.
 
 ## 🌟 What's new
 
