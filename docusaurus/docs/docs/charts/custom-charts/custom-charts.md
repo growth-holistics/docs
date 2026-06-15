@@ -19,7 +19,7 @@ Custom Charts is powered by [**Vega**](https://vega.github.io/vega/) or [**Vega-
 
 ## Getting started
 
-<img alt="" title="" src="https://media.holistics.io/fe84c5e9-custom-chart-3.png" />
+<img alt="" title="" src="https://media.holistics.io/fe84c5e9-custom-chart-3.png" width="3711" height="1490" />
 
 ### Step 1: Define a custom chart
 
