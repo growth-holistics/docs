@@ -1,21 +1,25 @@
 ---
-title: "AML Theme"
-sidebar_label: "AML Theme"
-description: "Reference syntax for PageTheme, BlockTheme, and VizTheme AML objects"
+title: "AML Theme and Colors"
+sidebar_label: "AML Theme and Colors"
+description: "Reference syntax for PageTheme, BlockTheme, VizTheme, and ColorPalette AML objects"
 ---
 
 :::tip Knowledge Checkpoint
 A grasp of these concepts will help you understand this documentation better:
 - [Dashboard Themes](/docs/admin/dashboard-themes)
+- [Themes and Colors](/docs/charts/themes-and-colors)
 :::
 
 Dashboard themes in Holistics are defined using three AML objects: `PageTheme`, `BlockTheme`, and `VizTheme`. These can be declared inline in a dashboard file or in a shared file (e.g. `themes.aml`) for reuse across dashboards. Each object maps to a level in the dashboard visual hierarchy:
 
-<img alt="Theme component hierarchy" src="https://media.holistics.io/pqf8w5-Themes_Syntax_Ref.png" />
+<img alt="Theme component hierarchy" title="Theme component hierarchy" src="https://media.holistics.io/a706ab0a-theme-demo.png" width="800" height="600" />
 
 ```aml
 // Reusable theme declared in themes.aml
 PageTheme my_theme {
+  color {
+    data: palette_name
+  }
   canvas { ... }
   block { ... }
   viz { ... }
@@ -30,11 +34,20 @@ See [Dashboard Themes](/docs/admin/dashboard-themes) for how-to guides on applyi
 
 Parameter name | Description
 -------------- | -----------
+`color`        | Default [color palette](/docs/charts/themes-and-colors#color-palettes) for all charts in the dashboard
 `background`   | Background of the outer page viewport
 `canvas`       | Styling for the main canvas area
 `block`        | Default styling for all blocks
 `viz`          | Default styling for all visualizations
 `custom_css`   | Custom CSS injected into the dashboard
+
+### color
+
+Sets the default color palette for all charts in the dashboard.
+
+| Parameter | Description | Accepted values |
+| --- | --- | --- |
+| `data` | The color palette to use for chart data series | A [`ColorPalette`](#colorpalette) identifier defined in your project |
 
 ### background
 
@@ -199,6 +212,32 @@ Dashboard my_dashboard {
   }
 }
 ```
+
+---
+
+## ColorPalette
+
+`ColorPalette` defines a named set of colors that can be applied to chart data series. Palettes are declared in `.palette.aml` files and referenced by name in the [`color` block of `PageTheme`](#color) or project settings.
+
+| Parameter | Description | Accepted values |
+| --- | --- | --- |
+| `title` | Display name shown in the palette picker | String |
+| `categorical.colors` | Ordered list of colors for chart data series | Array of CSS color strings (hex, rgb, oklch, etc.) |
+
+```aml
+ColorPalette my_palette {
+  title: "My Palette"
+  categorical {
+    colors: [
+      "#FF5733",
+      "#33FF57",
+      "#3357FF"
+    ]
+  }
+}
+```
+
+See [Color Palettes](/docs/charts/themes-and-colors#color-palettes) for a full guide on creating and applying palettes.
 
 ---
 

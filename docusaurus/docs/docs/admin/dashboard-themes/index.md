@@ -8,18 +8,13 @@ toc_max_heading_level: 3
 ---
 
 
-**Themes** control the look and feel of dashboards across your workspace: typography, colors, spacing, and visualization styling. Use them to align dashboards with your company branding, build a consistent visual language across teams, or create dark-themed dashboards.
-
-Themes can be defined once and reused organization-wide, or applied ad-hoc to a single dashboard. Typically, admins and analysts define reusable themes for the workspace, while any dashboard builder can apply or override them locally.
+**Themes** give you full control over how your dashboards look — typography, colors, spacing, and visualization styling. Define them once to enforce consistent branding across your workspace, or apply them ad-hoc to a single dashboard.
 
 You can customize:
-
-- **Typography:** Modify the font family, font size of text and data labels
-- **Colors:** Customize the color of dashboard backgrounds, borders, and other elements
-- **Canvas & block styling:** Add paddings, shadows, or even use custom images as backgrounds
-- **Visualization styling:**
-    - **Table visualization:** Customize font size, color, and borders of your table visualizations.
-    - **KPI Metric visualization:** Customize alignment, label and value fonts, progress bar colors, and trend indicator styles.
+- **Typography:** Font family and size for text and data labels
+- **Colors:** Dashboard backgrounds, borders, and other UI elements
+- **Canvas & block styling:** Padding, shadows, and background images
+- **Visualization styling:** Tables, KPI metrics, and chart color palettes
 
 <VideoPlayer src="https://cdn.holistics.io/product/canvas-dashboard-canvas-dashboard-creative-themes-v2-20240729-166.mp4" />
 
@@ -27,7 +22,7 @@ You can customize:
 
 ### Theme types
 
-There are two types of themes in Holistics: **pre-built themes**, and **local themes**. Each serves different use cases:
+There are two types of themes in Holistics: **reusable themes**, and **local themes**. Each serves different use cases:
 
 <table>
   <thead style={{ backgroundColor: 'var(--ifm-color-success-contrast-background)' }}>
@@ -38,12 +33,12 @@ There are two types of themes in Holistics: **pre-built themes**, and **local th
   </thead>
   <tbody>
     <tr>
-      <td><b>Pre-built themes (or reusable themes)</b></td>
+      <td><b>Reusable themes</b></td>
       <td>
-        <p>Pre-built themes that can be applied across multiple dashboards, providing consistency and efficiency. There are two sub-types:</p>
+        <p>Themes that can be applied across multiple dashboards, providing consistency and efficiency. There are two sub-types:</p>
         <ul>
-          <li><b>System themes:</b> Built-in themes created by Holistics</li>
-          <li><b>Custom themes:</b> Reusable themes created by your team's admins and analysts, saved for organization-wide use</li>
+          <li><b>Built-in themes:</b> Ready-to-use themes shipped by Holistics</li>
+          <li><b>Custom themes:</b> Themes created by your team's admins and analysts, saved for organization-wide use</li>
         </ul>
         <p>These themes can be selected from a dropdown menu when styling any dashboard.</p>
       </td>
@@ -67,88 +62,43 @@ There are two types of themes in Holistics: **pre-built themes**, and **local th
 
 
 ### Theme components
-**Dashboard themes** comprise 4 main levels: Page theme, Canvas theme, Block theme, and Viz theme. 
-Each level allows for the definition of its associated properties. (See [Syntax References](/docs/admin/dashboard-themes#syntax-reference) for details.)
-<img alt="themes-components" title="Themes components" src="https://media.holistics.io/pqf8w5-Themes_Syntax_Ref.png" />
 
-<table>
-  <thead style={{ backgroundColor: 'var(--ifm-color-success-contrast-background)' }}>
-    <tr>
-      <th><b>Level</b></th>
-      <th><b>Description</b></th>
-      <th><b>Customizable properties</b></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><b>Page theme</b></td>
-      <td>Control the styling of the outermost container of the Canvas (the viewport surrounding the entire canvas area).</td>
-      <td>Background color</td>
-    </tr>
-    <tr>
-      <td><b>Canvas theme</b></td>
-      <td>Control the styling of the primary reporting area that contains all dashboard blocks.</td>
-      <td>Background, border, shadow, opacity</td>
-    </tr>
-    <tr>
-      <td><b>Block theme</b></td>
-      <td>Control the styling of [analytics blocks](/docs/dashboards/#block).</td>
-      <td>
-        <ul>
-          <li>Label (block title)</li>
-          <li>Text font styles</li>
-          <li>Border</li>
-          <li>Background</li>
-          <li>Shadow</li>
-          <li>Padding</li>
-          <li>Opacity</li>
-        </ul>
-      </td>
-    </tr>
-    <tr>
-      <td><b>Viz theme</b></td>
-      <td>Control the styling for data visualizations.</td>
-      <td>
-        <p><b>Table theme:</b> Background, font styles, hover/banding colors, borders, and grid lines — with overrides for headers, sub-headers, and subtitles. Applies to Data Table, Pivot Table, and Metric Sheet.</p>
-        <p><b>KPI Metric theme:</b> Alignment, label/value fonts, progress bar, and trend indicator styles.</p>
-        <p><b>Other chart themes</b> (column, line, pie, etc.): to be supported.</p>
+A theme is defined as a `PageTheme` object that contains the following sections:
 
-      </td>
-    </tr>
-  </tbody>
-</table>
+<img alt="themes-components" title="Themes components" src="https://media.holistics.io/a706ab0a-theme-demo.png" width="800" height="600" />
 
-## How-to
+| Section | Description |
+| --- | --- |
+| `color` | Default [color palette](/docs/charts/themes-and-colors#color-palettes) for all charts in the dashboard |
+| `background` | Background of the outermost page viewport |
+| `canvas` | Styling for the main canvas area: background, border, shadow, opacity |
+| `block` | Default styling for all blocks: label, text, border, background, shadow, padding, opacity |
+| `viz` | Default styling for data visualizations |
+| `custom_css` | [Custom CSS](/docs/admin/dashboard-themes/custom-css) injected into the dashboard |
 
-:::tip Use the Theme Builder
-Themes are currently configured in AML code with no built-in visual editor. To make this easier, use the **[external Theme Builder](/docs/admin/dashboard-themes/theme-builder)**: an interactive sandbox to design and preview your theme visually, then copy the generated AML code into Holistics.
-:::
+See [AML Theme Reference](/reference/aml/theme) for full syntax details.
 
-### Apply pre-built themes
+## Apply a theme
 
-You can apply pre-built themes to your Canvas Dashboard using either the GUI or code approach:
+You can apply reusable themes to your canvas dashboards using either the GUI or code approach:
 
-**GUI Method:**
-1. Open **Themes Setting** at the top right corner of your dashboard
-2. Choose from either **system themes** (built-in by Holistics) or **your organization's custom themes**
-<img alt="themes-panel" title="Themes panel" src="https://media.holistics.io/j63m1k-theme-panel.png"/>
+- **GUI:** Open **Themes setting** at the top right corner of your dashboard and choose from either built-in or custom themes: 
+  <img alt="themes-panel" title="Themes panel" src="https://media.holistics.io/j63m1k-theme-panel.png"/>
 
-**Code Method:**
-Reference the theme directly in your dashboard code in Development mode using the following syntax:
+- **Code:** Reference the theme directly in your dashboard code in **Development** using the following syntax:
+    ```tsx
+    Dashboard ecommerce_dashboard {
+      // highlight-next-line
+      theme: H.themes.name // built-in themes
+    }
+    ```
 
-```tsx
-Dashboard ecommerce_dashboard {
-  // highlight-next-line
-  theme: H.themes.name // built-in, system themes
-}
-```
-
-```tsx
-Dashboard ecommerce_dashboard {
-  // highlight-next-line
-  theme: theme_name // custom, reusable themes
-}
-```
+    ```tsx
+    Dashboard ecommerce_dashboard {
+      // highlight-next-line
+      theme: theme_name // custom themes
+    }
+    ```
 
 <!-- ## Use pre-built themes
 There are two types of pre-built themes: 
@@ -157,10 +107,16 @@ There are two types of pre-built themes:
 
 <VideoPlayer src="https://cdn.holistics.io/product/reporting-themes-overview-20240909-258.mp4" /> -->
 
-### Create a new Local theme
-**Local themes** are defined directly within your dashboard code using the `theme` parameter. When your dashboard uses a local theme, you'll see a local theme indicator in the Theme Settings panel: 
-<img alt="local-themes" title="Local theme" src="https://media.holistics.io/4a052a01-local-theme.png"/>
+## Create a theme
 
+:::tip Use the Theme Builder
+Themes are currently configured in AML code with no built-in visual editor. To make this easier, use the **[external Theme Builder](/docs/admin/dashboard-themes/theme-builder)**: an interactive sandbox to design and preview your theme visually, then copy the generated AML code into Holistics.
+:::
+
+### Create a local theme
+
+**Local themes** are defined directly within your dashboard code using the `theme` parameter. When your dashboard uses a local theme, you'll see a local theme indicator in the Theme Settings panel:
+<img alt="local-themes" title="Local theme" src="https://media.holistics.io/4a052a01-local-theme.png"/>
 
 <VideoPlayer src="https://cdn.holistics.io/product/canvas-dashboard-canvas-dashboard-theme-how-to-20240729-165.mp4" />
 
@@ -182,23 +138,17 @@ Dashboard ecommerce_dashboard {
 ```tsx
 Dashboard ecommerce_dashboard {
   // highlight-next-line
-  theme: theme_name.extend({}) // local theme created from extending a pre-built theme
+  theme: theme_name.extend({}) // local theme created from extending a reusable theme
 }
 ```
 
-### Create new custom themes (or reusable themes)
-
-To make a theme reusable across your team, declare it as a named `PageTheme` in a shared AML file.
+### Create a reusable theme
 
 To create a reusable custom theme, simply follow these steps:
-* **Step 1:** Declare a reusable variable for the PageTheme using [AML Constant](/reference/aml/constant). 
-* **Step 2:** Apply the custom theme from the Themes menu; or call the variable at the dashboard's `theme` parameter.
+1. Go to **Development > Library > Themes** and create a new `.theme.aml` file with a `PageTheme` definition.
+2. Once saved, apply it from the **Theme settings** menu or reference it directly in your dashboard code via the `theme` parameter.
 
-:::tip Best Practice
-While reusable themes can be declared anywhere in your project, we recommend organizing them in a separate file (e.g. `themes.aml`) for better management. 
-:::
-
-For example, here we create a `themes.aml` file to declare a custom theme named **classic_blue**, and then reference it in the dashboard file under the `theme` parameter:  
+For example, here we create a `themes.aml` file to declare a custom theme named **classic_blue**, and then reference it in the dashboard file under the `theme` parameter:
 
 ```mdx-code-block
 <Tabs defaultValue="themes.aml">
@@ -375,11 +325,49 @@ PageTheme classic_blue {
 **Result:**
 <img alt="reporting-themes-classic-blue" title="reporting-themes-classic-blue" src="https://media.holistics.io/iorwpi-custom-theme-result.png"/>
 
-### Modify specific blocks
+### Set a chart color palette
 
-<img alt="modify-theme" title="Modify selected theme" src="https://media.holistics.io/4b3bnz-modify-selected-theme.png" width="85%"/>
+You can set a default [color palette](/docs/charts/themes-and-colors#color-palettes) for all charts in a dashboard by referencing it in your theme:
 
-To style a specific block or override the dashboard theme for it, define the theme inline:
+```aml
+PageTheme my_theme {
+  // highlight-start
+  color {
+    data: palette_name
+  }
+  // highlight-end
+}
+```
+
+The palette priority order is: **viz-level palette > theme palette > project default palette**. If no palette is set at a given level, it falls through to the next.
+
+### Add custom CSS
+
+You can include CSS snippets directly in your theme using the `custom_css` parameter and reuse it across dashboards. [Read more for details and examples](/docs/admin/dashboard-themes/custom-css).
+
+```tsx
+PageTheme classic {
+  // existing theme properties
+  // highlight-start
+  custom_css: @css
+    /* your custom CSS rules here */
+  ;;
+  // highlight-end
+}
+```
+
+## Customize individual blocks
+
+Block and viz styling works at two levels:
+
+- **Theme level**: Define inside a `PageTheme` to set defaults for any dashboard using that theme:
+  - `block {}` applies to all [block types](/docs/dashboards#block)
+  - `viz {}` applies only to [Viz blocks](/docs/dashboards/visualization-blocks)
+- **Block level**: Define overrides on a specific block in your dashboard file using `BlockTheme` (for block container styling) or `VizTheme` (for viz content inside a Viz block) to customize that specific block only.
+
+<!-- <img alt="modify-theme" title="Modify selected theme" src="https://media.holistics.io/4b3bnz-modify-selected-theme.png" width="85%"/> -->
+
+### Override block styling
 
 ```tsx
 Dashboard ecommerce_dashboard {
@@ -395,15 +383,24 @@ Dashboard ecommerce_dashboard {
   }
 }
 ```
-Another example is overriding at the VizTheme level. For a table visualization:
+
+### Override viz styling
+
+Currently, viz-level styling is supported for [Table](/docs/charts/table), [Pivot Table](/docs/charts/pivot-table), [Metric Sheet](/docs/charts/metric-sheets), and [KPI Metric](/docs/charts/metric-kpi) visualizations. 
+
+```mdx-code-block
+<Tabs>
+<TabItem value="table" label="Table">
+```
+
 ```tsx
 Dashboard ecommerce_dashboard {
-  block viz_block: VizBlock {
+  block table_name: VizBlock {
     ...
     viz: PivotTable {
       ...
       // highlight-start
-      theme {
+      theme: VizTheme {
         table {
           general {
             bg_color: 'white'
@@ -416,15 +413,19 @@ Dashboard ecommerce_dashboard {
 }
 ```
 
-For a KPI Metric visualization:
+```mdx-code-block
+</TabItem>
+<TabItem value="kpi" label="KPI Metric">
+```
+
 ```tsx
 Dashboard ecommerce_dashboard {
-  block kpi_block: VizBlock {
+  block kpi_name: VizBlock {
     ...
     viz: MetricKpi {
       ...
       // highlight-start
-      theme {
+      theme: VizTheme {
         metric_kpi {
           alignment: "center"
           value {
@@ -447,25 +448,16 @@ Dashboard ecommerce_dashboard {
 }
 ```
 
-## Custom CSS
-
-You can include CSS snippets directly in your theme using the custom_css parameter and reuse it across dashboards. [Read more for details and examples](/docs/admin/dashboard-themes/custom-css).
-
-```tsx
-PageTheme classic {
-  // existing theme properties
-  // highlight-start
-  custom_css: @css
-    /* your custom CSS rules here */
-  ;;
-  // highlight-end
-}
+```mdx-code-block
+</TabItem>
+</Tabs>
 ```
 
-## Reusing themes with AML reusability
-You can use [AML reusability](/as-code/aml/reusability-overview) features to make it easier to modify and reuse themes. For examples:
+## Reuse theme values
 
-### Make it easier to change color and font family without worrying about consistency
+Theme definitions often repeat the same values - the same color code or font family appearing across `block`, `canvas`, and `viz` sections. You can use [AML reusability](/as-code/aml/reusability-overview) features to define these values once and reference them throughout, so a single change updates the whole theme.
+
+### Use constants for reusable values
 
 ```tsx
 const classic_blue_border_color = "#4896EA"
@@ -498,7 +490,7 @@ PageTheme classic_blue {
 }
 ```
 
-### Use AML Dict to avoid polluting project namespace
+### Use AML Dict to avoid namespace pollution
 
 ```tsx
 // Instead of separate constant for each variable
