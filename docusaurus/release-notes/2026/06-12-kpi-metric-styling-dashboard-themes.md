@@ -6,8 +6,7 @@ date: 2026-06-12
 tags: [new-feature, enhancement]
 ---
 
- <img alt="KPI metric styling" title="KPI metric styling is coming to dashboard theme" src="https://media.holistics.io/90b1ca75-KpiMetric
-  StylingVideo-thumbnail.png" />
+ <img alt="KPI metric styling" title="KPI metric styling is coming to dashboard theme" src="https://media.holistics.io/90b1ca75-KpiMetricStylingVideo-thumbnail.png" />
 
 Previously, KPI styling had to be set widget by widget and had limited styling options.
 
