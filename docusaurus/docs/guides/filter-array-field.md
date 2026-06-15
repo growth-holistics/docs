@@ -40,6 +40,12 @@ For available text filter operators, see: https://docs.holistics.io/docs/filters
 
 ## Approach 2: Delimiter-based filter (avoid false positives)
 
+<Aside title="Pick a non-colliding delimiter">
+
+Choose a delimiter that is unlikely to appear in your element values (for example `#`). With it, the string becomes `#PROMO10#`, so searching for `#PROMO10#` won't match `PROMO100`.
+
+</Aside>
+
 To ensure exact matches, wrap each array element with delimiters (i.e. `,`, `#`) before converting it to text. This prevents partial matches such as `PROMO10` matching `PROMO100`.
 
 ```aml
@@ -67,7 +73,3 @@ model.applied_promo_codes LIKE concat('%#', model.array_value_param | first(), '
 ```
 
 Apply this as an AQL condition at the widget or metric level, and map a dashboard filter to `array_value_param`.
-
-:::tip Accuracy tip
-Pick a delimiter that is unlikely to appear in the element values (for example `#`). With the delimiter-based transform, the string becomes `#PROMO10#` and `#WELCOME#`, so searching for `#PROMO10#` avoids matching `PROMO100`.
-:::

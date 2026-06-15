@@ -23,8 +23,9 @@ const sidebars = {
       collapsible: true,
       collapsed: false,
       items: [
-        // The in-page sections live in the right-rail "On this page" TOC (see the page's
-        // exported `toc`), so the left nav just lists the page like every other doc.
+        // The in-page sections live in the right-rail "On this page" TOC (generated from
+        // the page's markdown headings), so the left nav just lists the page like every
+        // other doc. The previous version is kept unlisted at /guides/end-users-v1.
         { type: "doc", id: "docs/guides/end-users", label: "End Users Handbook" },
       ],
     },

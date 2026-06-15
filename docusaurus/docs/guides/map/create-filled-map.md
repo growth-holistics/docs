@@ -62,10 +62,13 @@ Your location data should be in the form of full-text country names or abbreviat
 <img alt="Location colors" title="" src="https://res.cloudinary.com/holistics/image/upload/v1597121740/Tuan/Map%20/location_color_qvelyz.gif" width="1699" height="1080" />
 
 
-:memo: **Next**: Now that your Filled Map can visualize all the states in the US, let's highlight the **cumulative number of COVID cases across all states**. This is where [Choropleth Map](/guides/map/create-filled-map#choropleth-map) comes in.
+<Aside title="Next: Choropleth">
 
+To color regions by a number (like cumulative COVID cases) instead of a flat fill, switch to a [Choropleth Map](/guides/map/create-filled-map#choropleth-map).
 
-To generate a Choropleth Map, follow these steps:
+</Aside>
+
+Now that your Filled Map can visualize all the states in the US, let's highlight the **cumulative number of COVID cases across all states**. To generate a Choropleth Map, follow these steps:
 
 **Step 1**: Input your location data into the **`Location`** field
 

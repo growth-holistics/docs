@@ -32,6 +32,12 @@ In Holistics, you can use Heatmap to:
 ### Step 2: Define the Location
 In the Viz settings, drag or type your latitude and longitude values into the **`Latitude`** and **`Longitude`** fields, respectively.
 
+<Aside title="Density vs. magnitude">
+
+A lat/long-only heatmap shows where points *cluster*. To weight it by a value instead (Step 3), drag a numeric field like `Population` into the **Value** field.
+
+</Aside>
+
 If you click on **`Get Results`**, Holistics will display a heatmap that represents the **density of cities in the US,** which is informational but might not directly answer our question.
 
 DEMO GIF HERE

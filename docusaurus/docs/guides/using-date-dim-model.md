@@ -56,7 +56,13 @@ Edit your existing dataset and include `dim_dates` model.
 
 <VideoPlayer src="https://cdn.holistics.io/docs/v3/date-dim-model/date_dim_link_datasets.mp4" />
 
-Then, in the Explore UI, drag in the Date field from the `dim_dates` model to report the numbers along with it. Note that if in the `dim_dates` model you use a future date instead of `current_date` as the end of the date series, you will need to add a filter to show only rows up to the current date:
+<Aside title="Using a future end date">
+
+If your `dim_dates` series ends on a future date instead of `current_date`, add a filter so reports only show rows up to today.
+
+</Aside>
+
+Then, in the Explore UI, drag in the Date field from the `dim_dates` model to report the numbers along with it:
 
 
 <VideoPlayer src="https://cdn.holistics.io/docs/v3/date-dim-model/date_dim_explore.mp4" />
