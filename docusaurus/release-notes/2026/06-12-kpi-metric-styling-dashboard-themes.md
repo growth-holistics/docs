@@ -12,7 +12,7 @@ tags: [new-feature, enhancement]
 Previously, KPI styling had to be set widget by widget and had limited styling options.
 
 ## 🌟 What's new
-
+We're bringing KPI metric styling to the dashboard theme and supporting much richer styling options.
 - **Style once, apply everywhere:** Configure in the dashboard theme, and changes will be applied to every KPI across the dashboard. [Learn how to style with dashboard theme](/docs/admin/dashboard-themes).
 
 - **More styling options:** Customize alignment, label and value text, progress bars (text, indicator, track), and trend indicators per state (positive, negative, neutral). [Learn how to customize your KPI metric](/reference/aml/theme#vizmetric_kpi).
