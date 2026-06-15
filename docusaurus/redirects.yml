@@ -1928,3 +1928,7 @@ redirects:
   # 2026-06-14: renamed Power BI migration page to an SEO-friendly route
   - src: /docs/from-others/power-bi/migrating-to-holistics
     dst: /docs/from-others/power-bi/migration-guide
+
+  # 2026-06-15: custom chart properties page converted to AML reference
+  - src: /docs/charts/custom-chart-properties
+    dst: /reference/aml/custom-chart

@@ -85,7 +85,7 @@ fields {
 
 <img alt="" title="" src="https://media.holistics.io/c56ac033-custom-chart-2.png" width="3220" height="1688" />
 
-For more information about `fields` object's properties, please refer to the [Field Properties](custom-chart-properties#field-definition-properties) doc.
+For more information about `fields` object's properties, please refer to the [Field Properties](custom-chart-properties#fields) doc.
 
 ### Option definition
 This is written in **Holistics Syntax**. This is where you define the styling options your chart accepts, such as tooltip visibility, goal line value or histogram bin size customization, etc. These options can be found in **Styles tab** in **Data Exploration** view. 
@@ -94,10 +94,10 @@ For example, you want to give users the option to toggle on/off tooltip. Your To
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/custom-charts/custom_chart_option_to_viz_v1.png" width="2392" height="1780" />
 
-For more information about `option` object's properties, please refer to the [Option Properties](custom-chart-properties#option-definition-properties) doc.
+For more information about `option` object's properties, please refer to the [Option Properties](custom-chart-properties#options) doc.
 
 
-### Chart Template definition
+### Chart template definition
 
 This is written using **Vega-lite syntax** (`template: @vgl`) or **Vega syntax** (`template: @vg`). This dictates the visualization properties, such as the shapes to be used (bars, points, lines,...), which field is mapped to the X/Y axis, or styling details like line thickness, colors etc...
 
@@ -114,7 +114,7 @@ A Vega-lite chart is defined with three required properties:
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/custom-charts/template_definition_v2.png" width="4080" height="2052" />
 
 
-Other than these required properties, you can specify how end-users can interact with your chart using Vega-lite's [`params`](custom-chart-properties#params-property), and Holistics's [`holisticsConfig`](custom-chart-properties#holisticsconfig-property) property.
+Other than these required properties, you can specify how end-users can interact with your chart using Vega-lite's [`params`](custom-chart-properties#params), and Holistics's [`holisticsConfig`](custom-chart-properties#holisticsconfig) property.
 
 :::tip
 For a full reference, check the [official Vega-lite documentation](https://vega.github.io/vega-lite/docs/). If you just need a quick refresher on how properties work within Holistics, see [Vega-lite Properties](custom-chart-properties#vega-lite-properties).
@@ -222,7 +222,7 @@ After that, a complete Vega-lite chart definition will be compiled:
 }
 ```
 
-### Reference syntax & String interpolation
+### Reference syntax and string interpolation
 
 To reference a property of a declared object and pass its value into the Vega-lite chart template, we use **dot notation** and **string interpolation** syntax: 
 
@@ -238,16 +238,13 @@ Similar to field reference, to pass the value of an option to Vega-lite chart: `
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/custom-charts/string_interpolation_option_def.png" width="610" height="723" />
 
----
+## Legacy custom chart definition
 
-## Legacy syntax
+Before as-code support, custom charts used a `CustomChart` block defined through **Admin Settings > Custom Chart**. Only admins can create or manage them there.
 
-Before as-code support, custom charts used the `CustomChart` block and were defined through the [Settings UI](/docs/charts/custom-charts#legacy-custom-chart-definition). The key differences from `CustomChartDef` are:
+<img alt="" title="" src="https://cdn.holistics.io/docs/custom-chart/add-custom-chart.png" width="1517" height="723" />
 
-- No name identifier after the block keyword
-- No `label` or `description` properties
-
-Everything inside (fields, options, template) is identical.
+It has the same structure as `CustomChartDef` - `fields`, `options`, and `template` work identically - but without a name identifier, `label`, or `description`:
 
 ```aml
 CustomChart {
