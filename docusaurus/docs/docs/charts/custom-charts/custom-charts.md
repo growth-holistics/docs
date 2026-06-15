@@ -40,7 +40,7 @@ CustomChartDef my_bar_chart {
 To learn how to write a custom chart definition:
 
 - [Understand Custom Chart](understand-custom-chart)
-- [AML Custom Chart Reference](custom-chart-properties)
+- [AML Custom Chart Reference](/reference/aml/custom-chart)
 - [Video Tutorial: Create a Custom Chart](/guides/create-custom-chart-video)
 - [Custom Chart Library](custom-charts/library)
 

@@ -85,7 +85,7 @@ fields {
 
 <img alt="Custom Chart Fields in Visualization Settings" title="Custom Chart Fields" src="https://media.holistics.io/c56ac033-custom-chart-2.png" width="3220" height="1688" />
 
-For more information about `fields` object's properties, please refer to the [Field Properties](custom-chart-properties#fields) doc.
+For more information about `fields` object's properties, please refer to the [Field Properties](/reference/aml/custom-chart#fields) doc.
 
 ### Option definition
 This is written in **Holistics Syntax**. This is where you define the styling options your chart accepts, such as tooltip visibility, goal line value or histogram bin size customization, etc. These options can be found in **Styles tab** in **Data Exploration** view. 
@@ -94,7 +94,7 @@ For example, you want to give users the option to toggle on/off tooltip. Your To
 
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/custom-charts/custom_chart_option_to_viz_v1.png" width="2392" height="1780" />
 
-For more information about `option` object's properties, please refer to the [Option Properties](custom-chart-properties#options) doc.
+For more information about `option` object's properties, please refer to the [Option Properties](/reference/aml/custom-chart#options) doc.
 
 
 ### Chart template definition
@@ -114,10 +114,10 @@ A Vega-lite chart is defined with three required properties:
 <img alt="" title="" src="https://cdn.holistics.io/docs/v3/custom-charts/template_definition_v2.png" width="4080" height="2052" />
 
 
-Other than these required properties, you can specify how end-users can interact with your chart using Vega-lite's [`params`](custom-chart-properties#params), and Holistics's [`holisticsConfig`](custom-chart-properties#holisticsconfig) property.
+Other than these required properties, you can specify how end-users can interact with your chart using Vega-lite's [`params`](/reference/aml/custom-chart#params), and Holistics's [`holisticsConfig`](/reference/aml/custom-chart#holisticsconfig) property.
 
 :::tip
-For a full reference, check the [official Vega-lite documentation](https://vega.github.io/vega-lite/docs/). If you just need a quick refresher on how properties work within Holistics, see [Vega-lite Properties](custom-chart-properties#vega-lite-properties).
+For a full reference, check the [official Vega-lite documentation](https://vega.github.io/vega-lite/docs/). If you just need a quick refresher on how properties work within Holistics, see [Vega-lite Properties](/reference/aml/custom-chart#vega-lite-properties).
 :::
 
 
