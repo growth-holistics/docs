@@ -59,7 +59,7 @@ CustomChartDef bar_chart {
 
 Below is a visual guide showing how each component in the definition will appear in the Data Exploration view:
 
-<img alt="" title="" src="https://media.holistics.io/5cf72953-custom-chart.png" />
+<img alt="Custom Chart Overview" title="Custom Chart Overview" src="https://media.holistics.io/5cf72953-custom-chart.png" width="800" height="600" />
 
 In the following sections, we will go deeper into each component.
 
