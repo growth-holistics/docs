@@ -106,14 +106,28 @@ html[data-theme='dark'] .scope {
     border-color var(--ifm-transition-fast) ease,
     box-shadow var(--ifm-transition-fast) ease;
 }
-/* Linked cards get the lift + accent on hover; static cards stay flat. */
-a.card:hover {
-  text-decoration: none;
+/* Linked cards get the lift + accent on hover; static cards stay flat. The card
+   root is a <div> (so a steps disclosure can sit outside the inner link), so the
+   hover hook is the .cardLinked modifier rather than the anchor itself. */
+.cardLinked:hover {
   border-color: var(--layout-accent);
   box-shadow: 0 0 0 3px var(--color-green-100);
 }
-html[data-theme='dark'] a.card:hover {
+html[data-theme='dark'] .cardLinked:hover {
   box-shadow: 0 0 0 3px rgba(44, 182, 127, 0.18);
+}
+/* Inner link carries the navigational content; the card box owns padding + border. */
+.cardLink {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: 0.6rem;
+  min-width: 0;
+  color: inherit;
+}
+.cardLink:hover {
+  text-decoration: none;
+  color: inherit;
 }
 .cardHead {
   display: flex;
@@ -142,8 +156,27 @@ html[data-theme='dark'] a.card:hover {
   font-weight: 600;
   color: var(--ifm-heading-color);
 }
-a.card:hover .cardTitle {
+.cardLinked:hover .cardTitle {
   color: var(--layout-accent-strong);
+}
+/* Audience badge + estimated time share one row above the blurb. */
+.cardMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.cardTime {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ifm-color-emphasis-600);
+}
+.cardTime svg {
+  width: 0.95em;
+  height: 0.95em;
 }
 .cardBadge {
   align-self: flex-start;
@@ -206,6 +239,49 @@ html[data-theme='dark'] .cardBadge {
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--layout-accent-strong);
+}
+/* Quick steps: a collapsed "Show steps" disclosure so readers can skim the gist
+   in place without opening the full guide. Sits below the link, outside the <a>. */
+.cardSteps {
+  margin-top: 0.2rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+}
+.cardSteps summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--layout-accent-strong);
+}
+.cardSteps summary::-webkit-details-marker {
+  display: none;
+}
+/* Caret that rotates open. */
+.cardSteps summary::before {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 0.34rem solid currentColor;
+  border-top: 0.28rem solid transparent;
+  border-bottom: 0.28rem solid transparent;
+  transition: transform var(--ifm-transition-fast) ease;
+}
+.cardSteps[open] summary::before {
+  transform: rotate(90deg);
+}
+.cardSteps ol {
+  margin: 0.6rem 0 0;
+  padding-left: 1.15rem;
+  font-size: 0.85rem;
+  color: var(--ifm-color-emphasis-700);
+}
+.cardSteps li {
+  margin: 0.25rem 0;
+  line-height: 1.5;
 }
 
 /* ---- Aside (right-floated side note) ------------------------------------- */

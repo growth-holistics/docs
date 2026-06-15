@@ -82,15 +82,19 @@ A responsive grid of cards. Each card is an entry point or a feature callout.
 | `icon` | string \| JSX | Optional. A CDN image URL, or inline SVG/JSX. No icon font is bundled. |
 | `badge` | string | Optional. Small uppercase pill (e.g. `Start here`, an audience, a setup time). |
 | `cta` | string | Optional. Renders as `cta →` at the bottom; only shows when `href` is set. |
+| `time` | string | Optional. Estimated time investment (e.g. `3 min`), shown as a small clock chip on the meta row beside the badge. |
+| `steps` | string[] | Optional. Quick steps for the task. Rendered as a collapsed "Show steps" disclosure so readers can skim the gist in place without opening the full guide. Sits below the link (outside the `<a>`, since a `<details>` can't nest in a link), so clicking it toggles rather than navigates. |
 | `media` | object | Optional. A thumbnail shown between the blurb and the cta: `{type: 'video' \| 'youtube' \| 'image', src}`. Videos autoplay muted/looping only while on screen; YouTube shows its poster frame; images render as-is. |
 | children | nodes | The card blurb. One or two sentences. |
 
-Media example (a card with an autoplaying video thumbnail):
+Media example (a card with an autoplaying video thumbnail, an estimated time, and quick steps):
 
 ```mdx
 <Card
   title="Start with Ask AI"
   badge="First-time users"
+  time="2 min"
+  steps={["Open Ask AI.", "Type your question in plain language.", "Review the suggested chart or dashboard."]}
   media={{type: 'video', src: 'https://cdn.holistics.io/.../ai-explore-data.mp4'}}
   href="/docs/ai/capabilities#explore-data"
   cta="Full guide">
