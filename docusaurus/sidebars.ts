@@ -150,10 +150,9 @@ const sidebars = {
               label: "Power BI",
               link: {
                 type: "doc",
-                id: "docs/from-others/power-bi/index",
+                id: "docs/from-others/power-bi/conceptual-differences",
               },
               items: [
-                "docs/from-others/power-bi/index",
                 {
                   type: "doc",
                   id: "docs/from-others/power-bi/conceptual-differences",
@@ -161,8 +160,8 @@ const sidebars = {
                 },
                 {
                   type: "doc",
-                  id: "docs/from-others/power-bi/migrating-to-holistics",
-                  label: "Migrating to Holistics",
+                  id: "docs/from-others/power-bi/migration-guide",
+                  label: "Power BI Migration",
                 },
               ],
             },
@@ -1267,7 +1266,7 @@ const sidebars = {
           type: "category",
           label: "Compliance",
           items: [
-            "docs/security-compliance/gdpr",
+            "docs/legal/gdpr",
             "docs/security-compliance/soc2",
           ],
         },
@@ -1275,15 +1274,74 @@ const sidebars = {
           type: "category",
           label: "Legal",
           items: [
-            "docs/security-compliance/terms-of-service",
-            "docs/security-compliance/data-processing-agreement",
-            { type: "doc", id: "docs/security-compliance/annex-subject-matter", label: "Annex 1: Subject Matter" },
-            { type: "doc", id: "docs/security-compliance/annex-security-measures", label: "Annex 2: Security Measures" },
-            { type: "doc", id: "docs/security-compliance/annex-sub-processors", label: "Annex 3: Sub-processors" },
-            { type: "doc", id: "docs/security-compliance/annex-eu-scc-controller-to-processor", label: "Annex 4A: EU SCC (C2P)" },
-            { type: "doc", id: "docs/security-compliance/annex-eu-scc-processor-to-processor", label: "Annex 4B: EU SCC (P2P)" },
-            { type: "doc", id: "docs/security-compliance/annex-uk-scc", label: "Annex 5: UK SCC" },
-            "docs/security-compliance/privacy-policy",
+            "docs/legal/terms-of-service",
+            "docs/legal/data-processing-agreement",
+            { type: "doc", id: "docs/legal/annex-subject-matter", label: "Annex 1: Subject Matter" },
+            { type: "doc", id: "docs/legal/annex-security-measures", label: "Annex 2: Security Measures" },
+            { type: "doc", id: "docs/legal/annex-sub-processors", label: "Annex 3: Sub-processors" },
+            { type: "doc", id: "docs/legal/annex-eu-scc", label: "Annex 4: EU SCC" },
+            { type: "doc", id: "docs/legal/annex-uk-scc", label: "Annex 5: UK SCC" },
+            "docs/legal/privacy-policy",
+            {
+              type: "category",
+              label: "Archive",
+              collapsed: true,
+              link: { type: "doc", id: "docs/legal/archive/index" },
+              items: [
+                {
+                  type: "category",
+                  label: "DPA",
+                  collapsed: true,
+                  items: [
+                    "docs/legal/archive/data-processing-agreement/2026-05-28",
+                    "docs/legal/archive/data-processing-agreement/2022-08-24",
+                    "docs/legal/archive/data-processing-agreement/2022-03-15",
+                    "docs/legal/archive/data-processing-agreement/2021-12-13",
+                  ],
+                },
+                {
+                  type: "category",
+                  label: "Terms of Service",
+                  collapsed: true,
+                  items: [
+                    "docs/legal/archive/terms-of-service/2024-12-24",
+                    "docs/legal/archive/terms-of-service/2024-10-03",
+                    "docs/legal/archive/terms-of-service/2024-05-24",
+                    "docs/legal/archive/terms-of-service/2023-03-20",
+                    "docs/legal/archive/terms-of-service/2020-06-02",
+                  ],
+                },
+                {
+                  type: "category",
+                  label: "Privacy Policy",
+                  collapsed: true,
+                  items: [
+                    "docs/legal/archive/privacy-policy/2023-12-29",
+                    "docs/legal/archive/privacy-policy/2018-05-25",
+                  ],
+                },
+                {
+                  type: "category",
+                  label: "GDPR Statement",
+                  collapsed: true,
+                  items: [
+                    "docs/legal/archive/gdpr/2022-07-06",
+                    "docs/legal/archive/gdpr/2021-08-20",
+                  ],
+                },
+                {
+                  type: "category",
+                  label: "DPA Annexes (pre-2026-06-12)",
+                  collapsed: true,
+                  items: [
+                    "docs/legal/archive/annex-subject-matter/2026-06-11",
+                    "docs/legal/archive/annex-security-measures/2026-06-11",
+                    "docs/legal/archive/annex-sub-processors/2026-06-11",
+                    "docs/legal/archive/data-security/2026-06-11",
+                  ],
+                },
+              ],
+            },
           ],
         },
       ],
@@ -1857,7 +1915,7 @@ const sidebars = {
           type: "category",
           label: "Custom Chart Library",
           collapsed: false,
-          link: { type: "doc", id: "docs/charts/custom-charts/library/intro" },
+          link: { type: "doc", id: "docs/charts/custom-charts/library/index" },
           items: [
             {
               type: "autogenerated",

@@ -2,10 +2,14 @@
 title: Privacy policy
 sidebar_label: "Privacy Policy"
 description: "At Holistics, we take your privacy seriously. Read our Privacy Policy to learn about our commitment to safeguarding your information"
+slug: /legal/privacy-policy
 ---
 
+:::info Shareable link
+This page is also available at the short, stable URL **https://holistics.io/privacy**.
+:::
 
-_Updated: 29 Dec 2023_
+_Updated: 13 June 2026_
 
 Holistics understands you care how information about you is collected and used. Holistics is committed to protecting the privacy of individuals who interact with us. This Holistics Privacy Policy (“Privacy Policy”) describes Holistics Software Pte Ltd and its affiliated entities (collectively “Holistics”) privacy practices for our websites, services, and apps that link to this policy. This policy also details our privacy practices related to Holistics marketing, advertising, and company events.
 
@@ -24,6 +28,10 @@ In this Privacy Policy, we will refer to the Holistics Data Platform and related
 &emsp;[Trial Sign-Ups](#trial-sign-ups)
 
 &emsp;[Information from Support and Success Channels](#information-from-support-and-success-channels)
+
+&emsp;[Call recordings and meeting notes](#call-recordings-and-meeting-notes)
+
+&emsp;[Shared collaboration channels](#shared-collaboration-channels)
 
 &emsp;[Information Collected from Third Parties](#information-collected-from-third-parties)
 
@@ -106,6 +114,16 @@ Information sent to our group emails for support and customer success will be ac
 
 For the avoidance of doubt, emails sent with generic company confidentiality boilerplates footers at all emails appended by default will not be classified as such sensitive/confidential information unless otherwise stated.
 
+### Call recordings and meeting notes
+
+We record and transcribe video calls and meetings with customers and prospects, and we generate written notes and summaries from them. These recordings, transcripts, and notes are accessible across our company so that our teams can learn from your product feedback and pain points, recognize common use cases that help us prioritize our roadmap, and build a stronger relationship with you over time. We may also analyze this content, including with the help of AI tools, to share insights across our teams, support training and coaching, and improve our products and Services. They also help us understand your context so you do not have to repeat yourself from one conversation to the next.
+
+We use third-party meeting and note-taking tools to capture and process this content, and we store the resulting recordings and transcripts with our cloud storage providers. We retain them only for as long as they remain useful for the purposes above, in line with the principles described in the "How Long Do We Retain Your Personal Information?" section below.
+
+### Shared collaboration channels
+
+To make working together easier, we may set up shared communication channels with you, such as a Slack channel using a guest account that Holistics sponsors, or a shared Slack Connect channel between our two organizations. These channels give both companies visibility into the messages and files shared within them, which speeds up collaboration and gives you a more direct line to our team. Any information you share in these channels is subject to this Privacy Policy as well as the terms of the underlying platform (for example, Slack).
+
 ### Information Collected from Third Parties
 
 We maintain pages on online social networks and advertising sites. We may collect information when you interact with our social network pages.
@@ -150,6 +168,7 @@ functions, refining the user experience, increasing Service technical performanc
 etc.).
 * Email you periodically (intervals of months) to to explore if you like to re-evaluate our Services if you have previously tried us.
 * Enable advertising delivered to you to be more relevant.
+* Analyze our communications and interactions with you (including with the help of AI tools) to understand your needs, enable our customer-facing teams, and improve our Services and communications.
 * For other purposes about which we notify you.
 
 From time to time, we may provide information to our customers and potential customers in the form of electronic or print newsletters. When you subscribe to our newsletter you may be added to our mailing list and will receive announcements and information about Holistics. It will be emailed or mailed to the address that you provide when you subscribe.
@@ -162,6 +181,14 @@ Holistics’ third-party service providers serve ads on our behalf across the In
 * We do not share or sell any of your files with any third parties.
 * We reserve the right to review the data you provide solely as required for the upkeep, provision, and enhancement of the Service, or to address a support request initiated by you. Additionally, we may examine this data in the aggregate and on an anonymous basis to gain insights into the usage patterns of Holistics.
 
+### How we use AI to learn from our interactions with you
+
+We analyze the communications and interactions we have with customers and prospects, including emails, support and success conversations, community and forum contributions, feedback, and the recordings, transcripts, and notes from calls and meetings, to share insights across our customer-facing teams, support internal training and enablement, and improve our products, Services, and communications.
+
+To help us do this, we use third-party AI and machine-learning service providers to summarize and analyze this content. We share only the information reasonably necessary for this purpose, and we do not permit these providers to use your information to train their own models.
+
+This applies to our own relationship and communications data. It does not extend to the data within your connected Customer Database, which we process solely as described in the "As a Processor of Personal Information" section and under your instructions.
+
 ## Personal Information Sharing
 
 In certain circumstances, Holistics may share your Personal Information with third-party service providers that provide the below services for Holisics:
@@ -173,8 +200,11 @@ In certain circumstances, Holistics may share your Personal Information with thi
 * Payment card processing.
 * Helpdesk services.
 * Shipping services.
-* Collaboration services.
+* Collaboration services (including shared communication channels).
 * Cloud services.
+* Meeting scheduling, recording, and transcription services.
+* Survey and feedback services.
+* Artificial intelligence and machine-learning services (used to help us analyze and summarize our communications and interactions with you). We do not permit these providers to use your information to train their models.
 * Online Advertisements. For Google User data, we do not transfer or disclose or sell your information to third parties services providers that provide Online Advertisements service.
 
 We will only pass your data on to third parties without your express consent if we are obliged to do so by statutory law or an instruction by a public authority or court.

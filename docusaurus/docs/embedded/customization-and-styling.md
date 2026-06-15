@@ -69,7 +69,7 @@ Standard charts don't always fit your product's needs. [Custom Charts](/docs/cha
 2. [Add it to your dashboard](/docs/dashboards/visualization-blocks#creating-visualization-blocks) as a visualization block.
 3. Embed your dashboard, and your custom charts will render automatically.
 
-Check out more examples in the [Chart Library](/docs/charts/custom-charts/library/intro).
+Check out more examples in the [Chart Library](/docs/charts/custom-charts/library/).
 
 ### Dynamic content blocks
 

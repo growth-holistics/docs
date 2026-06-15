@@ -2,13 +2,14 @@
 title: Terms of service
 description: "Holistics' terms of service for Holistics BI, dbdiagram, and dbdocs, covering subscription payments, data handling, confidentiality, and liability limits."
 sidebar_label: "Terms of Service"
+slug: /legal/terms
 ---
 
 :::tip Shareable link and download
 This page is also available at the short, stable URL https://holistics.io/terms. To download a copy, visit https://go.holistics.io/terms, click **File >** <span style={{ verticalAlign: "middle" }} className="material-icons">download</span> **Download As**, then select your preferred format.
 :::
 
-_Last Updated: 14 May 2025 (from 24 December 2024)_
+_Last Updated: 13 June 2026_
 
 
 ## **1\. Definitions**
@@ -47,10 +48,10 @@ _Last Updated: 14 May 2025 (from 24 December 2024)_
 
 **2.3 Entire Agreement and Order of Precedence**. This TOS is the entire agreement between Holistics and Customer regarding Customer’s use of Services and supersedes all prior and contemporaneous agreements, proposals or representations, written or oral, concerning its subject matter. The parties agree that any term or condition stated in a Customer purchase order or in any other Customer order documentation (excluding Subscription Agreements) is void. In the event of any conflict or inconsistency among the following documents, the order of precedence shall be: 
 
-* **2.3.1: The applicable Subscription Agreement(s)** \- This is specific to the services purchased and contains terms tailored to the individual transaction. It overrides other documents for aspects specifically addressed therein.  
-* **2.3.2: Custom Terms of Service** \- This document provides customized terms for certain customers based on specific agreements and will take precedence over the Standard TOS where applicable.  
-* **2.3.3: This Standard Terms of Service (TOS)** \-  Governs the general use of Holistics Services and applies to all customers unless superseded by more specific agreements as noted above.  
-* **2.3.4: The online documentation** of the applicable Holistics Individual Product(s) \- This includes user manuals, product guidelines, and operational procedures that provide detailed information about the use and limitations of the services but do not override the legally binding terms found in the aforementioned documents.
+* **2.3.1 The applicable Subscription Agreement(s):** This is specific to the services purchased and contains terms tailored to the individual transaction. It overrides other documents for aspects specifically addressed therein.  
+* **2.3.2 Custom Terms of Service:** This document provides customized terms for certain customers based on specific agreements and will take precedence over the Standard TOS where applicable.  
+* **2.3.3 This Standard Terms of Service (TOS):** Governs the general use of Holistics Services and applies to all customers unless superseded by more specific agreements as noted above.  
+* **2.3.4 The online documentation of the applicable Holistics Individual Product(s):** This includes user manuals, product guidelines, and operational procedures that provide detailed information about the use and limitations of the services but do not override the legally binding terms found in the aforementioned documents.
 
 **2.4 Relationship of the Parties**. This TOS does not create a partnership, franchise, joint venture, agency, fiduciary or employment relationship between the parties. Each party will be solely responsible for payment of all compensation owed to its employees, as well as all employment-related taxes.
 
@@ -118,28 +119,26 @@ _Last Updated: 14 May 2025 (from 24 December 2024)_
 
 **5.4 Termination for Cause**: This clause applies to any or all Subscription Services of the Individual Products under this TOS (including all related Subscription Agreements). Either party may terminate this Agreement for cause under the following conditions:
 
-* **5.5.1 Material Breach:** Upon thirty (30) days' notice to the other party of a material breach if such breach remains uncured at the expiration of such period.  
-* **5.5.2 Insolvency and Bankruptcy:** Immediately, if the other party becomes the subject of a petition in bankruptcy or any proceeding relating to insolvency, cessation of business, liquidation, or assignment for the benefit of creditors, or if any such proceeding is instituted against such party (and not dismissed within sixty (60) days).  
-* **5.5.3 Cessation of Operations:** Immediately if the other party ceases its business operations without a successor.  
-* **5.5.4 Detrimental Conduct:** Upon thirty (30) days' written notice if one party reasonably determines that the other's conduct is damaging or could potentially damage the party’s reputation, business relationships, or operations. This includes, but is not limited to, engaging in illegal activities, fostering a hostile work environment, or other actions deemed significantly injurious to the other party's interests..
+* **5.4.1 Material Breach:** Upon thirty (30) days' notice to the other party of a material breach if such breach remains uncured at the expiration of such period.
+* **5.4.2 Insolvency and Bankruptcy:** Immediately, if the other party becomes the subject of a petition in bankruptcy or any proceeding relating to insolvency, cessation of business, liquidation, or assignment for the benefit of creditors, or if any such proceeding is instituted against such party (and not dismissed within sixty (60) days).
+* **5.4.3 Cessation of Operations:** Immediately if the other party ceases its business operations without a successor.
+* **5.4.4 Detrimental Conduct:** Upon thirty (30) days' written notice if one party reasonably determines that the other's conduct is damaging or could potentially damage the party’s reputation, business relationships, or operations. This includes, but is not limited to, engaging in illegal activities, fostering a hostile work environment, or other actions deemed significantly injurious to the other party's interests.
 
 If the Customer terminates this Agreement for cause, Holistics will promptly refund any prepaid but unused fees covering the use of the Subscription Service after termination.
 
-**5.6 Suspension for Cause:** Holistics may suspend the Customer's access to the Subscription Services, wholly or in part, under the following conditions:
+**5.5 Suspension for Cause:** Holistics may suspend the Customer's access to the Subscription Services, wholly or in part, under the following conditions:
 
-* **5.6.1 Service Integrity**: If the Customer's use of the Subscription Services poses an immediate threat to the security, reliability, or integrity of the services, Holistics may suspend service access with immediate effect and will notify the Customer with the reason for suspension as soon as reasonably practicable.
+* **5.5.1 Service Integrity:** If the Customer's use of the Subscription Services poses an immediate threat to the security, reliability, or integrity of the services, Holistics may suspend service access with immediate effect and will notify the Customer with the reason for suspension as soon as reasonably practicable.
 
-* **5.6.2 Non-Payment**: For conditions leading to suspension due to non-payment, refer to the specific terms set out in Section 4.12. Suspension for non-payment will not apply if the Customer is disputing the overdue charges reasonably and in good faith.
+* **5.5.2 Non-Payment:** For conditions leading to suspension due to non-payment, refer to the specific terms set out in Section 4.12. Suspension for non-payment will not apply if the Customer is disputing the overdue charges reasonably and in good faith.
 
 Upon resolution of the conditions leading to the suspension, Holistics will promptly restore the Customer's access to the services.
 
-**5.7 Termination Beyond Suspension:** The right to suspend service does not limit Holistics' right to terminate the Agreement for cause as outlined in this section, particularly if the Customer's actions have, or may negatively reflect on or affect Holistics, its prospects, or its customers.
+**5.6 Termination Beyond Suspension:** The right to suspend service does not limit Holistics' right to terminate the Agreement for cause as outlined in this section, particularly if the Customer's actions have, or may negatively reflect on or affect Holistics, its prospects, or its customers.
 
-**5.8 Support Conduct Policy**: In the event of customer misuse or abuse of support services, or disrespectful conduct towards Holistics staff, Holistics reserves the right to limit or suspend support services to the offending customer. This policy is essential to maintaining a respectful and effective support environment and ensures that our support resources are used appropriately.
+**5.7 Support Conduct Policy:** In the event of customer misuse or abuse of support services, or disrespectful conduct towards Holistics staff, Holistics reserves the right to limit or suspend support services to the offending customer. This policy is essential to maintaining a respectful and effective support environment and ensures that our support resources are used appropriately.
 
-**5.9 Non-Exclusivity of Termination Remedies**: Termination is not an exclusive remedy, and the exercise by either party of any remedy under this TOS will be without prejudice to any other remedies it may have under this TOS, by law, or otherwise.
-
-## 
+**5.8 Non-Exclusivity of Termination Remedies:** Termination is not an exclusive remedy, and the exercise by either party of any remedy under this TOS will be without prejudice to any other remedies it may have under this TOS, by law, or otherwise.
 
 ## **6\. Individual Product Terms for Holistics Business Intelligence (BI)**
 
@@ -147,11 +146,11 @@ Upon resolution of the conditions leading to the suspension, Holistics will prom
 
 “**Customer Data for Holistics BI**” shall encompass all data and information provided by or on behalf of the Customer in connection with their use of the Holistics Business Intelligence (BI) software. Customer Data is classified into the following categories:
 
-* **6.1.1: “Customer Database” or “Customer Databases”** refers to any and all data records stored within the databases connected to the Holistics BI software by the Customer, and the database user credentials necessary for such connection. It is important to note that Holistics does not store, warehouse, or retain any raw physical data records contained within the Customer’s databases. Instead, Holistics queries the data directly from the Customer's databases in real-time when a report is loaded, ensuring data privacy and minimizing data exposure.
+* **6.1.1 “Customer Database” or “Customer Databases”:** Refers to any and all data records stored within the databases connected to the Holistics BI software by the Customer, and the database user credentials necessary for such connection. It is important to note that Holistics does not store, warehouse, or retain any raw physical data records contained within the Customer’s databases. Instead, Holistics queries the data directly from the Customer's databases in real-time when a report is loaded, ensuring data privacy and minimizing data exposure.
 
-* **6.1.2. “Query Results Cache” or “Cache”** refers to the output results of SQL queries executed against the Customer’s Database. These results are temporarily cached within the Holistics system to enhance software performance and reduce the load on the Customer’s Database. Cached data is subject to automatic expiration after a customer-defined duration, with a minimum cache duration of ten minutes. Detailed information on the caching mechanism employed by Holistics is available at Holistics Data Caching Documentation.
+* **6.1.2 “Query Results Cache” or “Cache”:** Refers to the output results of SQL queries executed against the Customer’s Database. These results are temporarily cached within the Holistics system to enhance software performance and reduce the load on the Customer’s Database. Cached data is subject to automatic expiration after a customer-defined duration, with a minimum cache duration of ten minutes. Detailed information on the caching mechanism employed by Holistics is available at Holistics Data Caching Documentation.
 
-* **6.1.3. “Application Metadata”** includes data pertaining to the usage of the Holistics software by the Customer, as well as descriptive information inputted by the Customer to label, contextualize, and define the logic of data within the Holistics platform. This category encompasses, without limitation, report titles, column and formatting settings, data field formulas, logic, labels, analytics modeling definitions, and data delivery recipients. Application Metadata serves to facilitate the organization, interpretation, and application of analytics definitions to facilitate self-service analytics.
+* **6.1.3 “Application Metadata”:** Includes data pertaining to the usage of the Holistics software by the Customer, as well as descriptive information inputted by the Customer to label, contextualize, and define the logic of data within the Holistics platform. This category encompasses, without limitation, report titles, column and formatting settings, data field formulas, logic, labels, analytics modeling definitions, and data delivery recipients. Application Metadata serves to facilitate the organization, interpretation, and application of analytics definitions to facilitate self-service analytics.
 
 **6.2 Data Center Locations**: Holistics BI operates globally, with data centers in the US, Europe, and Asia. Customers can select the data center where their databases will be processed, in compliance with local data residency laws. More information on our data center locations is available at \[[https://docs.holistics.io/docs/data-centers](https://docs.holistics.io/docs/security-compliance/data-centers)\].
 
@@ -167,13 +166,25 @@ Upon resolution of the conditions leading to the suspension, Holistics will prom
 
 **6.8 Legacy Products**: For Customers using legacy products from Holistics BI, it is essential to recognize that access to the full suite of features available in newer versions may be limited. Holistics enables Customers to verify their product version in-app within each Individual’s Product. Should a Customer determine they are using a legacy version and wish to upgrade, executing a new Subscription Agreement with Holistics is required to facilitate the transition to the most current product version.
 
+**6.9 AI-Powered Features:** Holistics BI may make available optional features that use artificial intelligence and large language models ("AI Features") to assist Customers with tasks such as exploring data, generating analytics code, and producing summaries and descriptions.
+
+* **6.9.1 Optional and Customer-Controlled:** AI Features are optional and operate only where enabled by the Customer. The Customer controls what data is shared with the AI Features through its in-app AI settings. The data accessed by each feature and the controls available to the Customer are described at \[[https://docs.holistics.io/docs/ai/data-access-and-policy](https://docs.holistics.io/docs/ai/data-access-and-policy)\].
+
+* **6.9.2 Output Disclaimer:** AI Features generate output using probabilistic models and may produce information that is inaccurate, incomplete, or otherwise unreliable, and does not constitute professional advice. The Customer is responsible for reviewing and validating any AI output before relying on it or using it for any business, financial, legal, or other decision. AI Features form part of the Subscription Service and are provided "as is"; the disclaimers in Section 9.5 apply to them.
+
+* **6.9.3 Ownership of Output:** As between the parties, the Customer's inputs to the AI Features remain Customer Data, and Holistics claims no ownership over the output generated for the Customer from those inputs. Holistics does not use Customer Data to train or improve its own or any third party's AI or machine-learning models, and contractually requires its AI sub-processors not to do so, as set out in the DPA and its Annexes.
+
+* **6.9.4 AI Sub-Processors:** Where AI Features operate under Holistics' own provider keys, the AI (LLM) providers act as Holistics sub-processors and are listed in Annex 3 of the DPA. Where the Customer supplies its own provider key (bring-your-own-key), the Customer engages that provider directly under the Customer's own agreement, and that provider is not a Holistics sub-processor for the processing performed under the Customer's key.
+
+* **6.9.5 Acceptable Use:** The Customer will not use the AI Features in violation of applicable law, any third party's rights, or the usage policies of the underlying AI providers, and will not use them to develop a competing product or model.
+
 ## **7\. Individual Product Terms for Holistics dbdiagram and dbdocs.**
 
 **7.1 Customer Data Definitions:** “Customer Data” shall encompass all data and information provided by or on behalf of the Customer and is classified into the following categories:
 
-* **7.1.1 “Customer Data for dbdiagram”** refers to the Entity Relationship Diagrams metadata stored on dbdiagram software by the Customer, including the information necessary for defining the database structure and visualizing the entity relationship diagram.
+* **7.1.1 “Customer Data for dbdiagram”:** Refers to the Entity Relationship Diagrams metadata stored on dbdiagram software by the Customer, including the information necessary for defining the database structure and visualizing the entity relationship diagram.
 
-* **7.1.2** “**Customer Data for dbdocs**” refers to the Database Documentation metadata stored on dbdocs software by the Customer, including the information necessary for defining the database structure and visualizing the database documentation.
+* **7.1.2 “Customer Data for dbdocs”:** Refers to the Database Documentation metadata stored on dbdocs software by the Customer, including the information necessary for defining the database structure and visualizing the database documentation.
 
 * **7.1.3 Customer Data is only Metadata only:** For avoidance of doubt, both dbdiagram and dbdocs contain only metadata, and do not connect, store, and/or contain any live database records or credentials
 
@@ -192,16 +203,16 @@ Upon resolution of the conditions leading to the suspension, Holistics will prom
 
 **8.1 Confidential Information:** “Confidential Information” means all information disclosed by a party (“Disclosing Party”) to the other party (“Receiving Party”), whether orally or in writing, that is designated as confidential or that reasonably should be understood to be confidential given the nature of the information and the circumstances of disclosure. For avoidance of doubt, this includes any proprietary information related to the Embedded Solutions that Customers are authorized to resell, provided such information is not publicly available or independently developed by the Receiving Party. For avoidance of doubt,
 
-* **8.1.1: Confidential Information of Customer** refers to the **Customer Data** as mentioned in the Individual Product Terms.  
-* **8.1.2: Confidential Information of Holistics** refers to the Services of the Individual Product(s) subscribed by the Customer, the terms and conditions of this Agreement, custom pricing plans, and all exceptional commercial arrangements Holistics made for the Customer and are not available to the majority of other Customers.  
-* **8.1.3: Mutual Confidential Information** includes business and marketing plans, technology and technical information, product plans and designs, and business processes disclosed by such party. 
+* **8.1.1 Confidential Information of Customer:** Refers to the **Customer Data** as mentioned in the Individual Product Terms.  
+* **8.1.2 Confidential Information of Holistics:** Refers to the Services of the Individual Product(s) subscribed by the Customer, the terms and conditions of this Agreement, custom pricing plans, and all exceptional commercial arrangements Holistics made for the Customer and are not available to the majority of other Customers.  
+* **8.1.3 Mutual Confidential Information:** Includes business and marketing plans, technology and technical information, product plans and designs, and business processes disclosed by such party. 
 
 **8.2 Confidential Information Exclusions**: Confidential Information does not include any information of the below categories:
 
 * **8.2.1 Public Knowledge:** Information that is or becomes generally known to the public without breach of any obligation owed to the Disclosing Party,   
-* **8.2.2 Prior Knowledge**: Information was known to the Receiving Party prior to its disclosure by the Disclosing Party without breach of any obligation owed to the Disclosing Party,   
-* **8.2.3 Third-Party Information**: Information that is received from a third party without knowledge of any breach of any obligation owed to the Disclosing Party, or   
-* **8.2.4 Independent Development**: Information that was independently developed by the Receiving Party.
+* **8.2.2 Prior Knowledge:** Information was known to the Receiving Party prior to its disclosure by the Disclosing Party without breach of any obligation owed to the Disclosing Party,   
+* **8.2.3 Third-Party Information:** Information that is received from a third party without knowledge of any breach of any obligation owed to the Disclosing Party, or   
+* **8.2.4 Independent Development:** Information that was independently developed by the Receiving Party.
 
 **8.3 Application of Confidentiality Obligations to Additional Services Evaluation:** For the avoidance of doubt, the non-disclosure obligations set forth in this “Confidentiality” section apply to Confidential Information exchanged between the parties in connection with the evaluation of each Individual Product.
 
@@ -221,12 +232,12 @@ Upon resolution of the conditions leading to the suspension, Holistics will prom
 
 **9.2 Correction for Non-Conformance:** If the Subscription Service does not conform to the above warranty, Holistics shall correct any material reproducible impairments to the features and functionality of the Service so that it materially conforms to the applicable warranty within a commercially reasonable time following receipt of written notice of breach.
 
-**9.3 Limitations**: Holistics is not liable under this warranty section if the non-conformance is caused by 
+**9.3 Limitations**: Holistics is not liable under this warranty section if the non-conformance is caused by:
 
-* (i) combining the Subscription Service with any hardware, software, equipment, or data not supplied by Holistics,   
-* (ii) any modification of the Subscription Service by any party other than Holistics, or modifications made by Holistics per specifications or instructions provided by the Customer,   
-* (iii) use of the Subscription Service in violation of or outside the scope of this Agreement, or  
-* (iv) interruptions to the Subscription Service, including but not limited to outages, that are beyond its reasonable control, such as internet disruptions, cyber-attacks, or hardware failures. Efforts to mitigate such interruptions shall be undertaken promptly, but reparation for downtime or data loss will not exceed the pro-rata service fees paid by the Customer for the duration of the interruption.
+* **9.3.1 Third-Party Combinations:** Combining the Subscription Service with any hardware, software, equipment, or data not supplied by Holistics.
+* **9.3.2 Unauthorized Modifications:** Any modification of the Subscription Service by any party other than Holistics, or modifications made by Holistics per specifications or instructions provided by the Customer.
+* **9.3.3 Out-of-Scope Use:** Use of the Subscription Service in violation of or outside the scope of this Agreement.
+* **9.3.4 Circumstances Beyond Reasonable Control:** Interruptions to the Subscription Service, including but not limited to outages, that are beyond its reasonable control, such as internet disruptions, cyber-attacks, or hardware failures. Efforts to mitigate such interruptions shall be undertaken promptly, but reparation for downtime or data loss will not exceed the pro-rata service fees paid by the Customer for the duration of the interruption.
 
 **9.4 Exclusive Remedy**: If Holistics is unable to correct the non-conformity within sixty (60) days from when you notify us of the issue ("Remedy Period"), then either party may terminate this TOS by providing the other party written notice within thirty (30) days after the end of the Remedy Period. Upon such termination for non-conformance from the Customer, Holistics will refund any prepaid but unused fees covering use of the Subscription Service after termination.
 
@@ -236,13 +247,13 @@ Holistics does not warrant that the Subscription Service will be uninterrupted o
 
 **9.6 Indemnification:** Customer will defend, indemnify, and hold harmless Holistics, its affiliates, officers, directors, employees, agents, suppliers, licensors, and assigns from and against any claims, actions, proceedings, losses, damages, expenses, and costs (including but not limited to court costs and reasonable attorney fees) arising out of or in connection with:
 
-- #### **9.6.1 Unauthorized Use:** Unauthorized or illegal use of Holistics' Services, noncompliance with this Agreement, or actions exceeding the scope of services as permitted under this Agreement. 
+- **9.6.1 Unauthorized Use:** Unauthorized or illegal use of Holistics' Services, noncompliance with this Agreement, or actions exceeding the scope of services as permitted under this Agreement. 
 
-- #### **9.6.2 Third-Party Integrations:** Integration or use of Holistics' services with non-Holistics applications, data sources, or configurations that were not provided or explicitly approved by Holistics, including claims arising from third-party components that are part of the ecosystem but not endorsed or provided by Holistics. 
+- **9.6.2 Third-Party Integrations:** Integration or use of Holistics' services with non-Holistics applications, data sources, or configurations that were not provided or explicitly approved by Holistics, including claims arising from third-party components that are part of the ecosystem but not endorsed or provided by Holistics. 
 
-- #### **9.6.3 Unauthorized Access:** Unauthorized access to Holistics' services through the Customer’s information or infrastructure, regardless of whether the Customer had knowledge of such access. 
+- **9.6.3 Unauthorized Access:** Unauthorized access to Holistics' services through the Customer’s information or infrastructure, regardless of whether the Customer had knowledge of such access. 
 
-- #### **9.6.4 Modifications Without Consent:** Modifications to Holistics' services by the Customer or by third parties engaged by the Customer without Holistics' prior written consent, particularly if such modifications lead to the claims asserted. 
+- **9.6.4 Modifications Without Consent:** Modifications to Holistics' services by the Customer or by third parties engaged by the Customer without Holistics' prior written consent, particularly if such modifications lead to the claims asserted. 
 
 - **9.6.5 Misconfiguration and Administrative Errors:** Misconfiguration of user permissions or security settings by the Customer, which could have been configured or restricted through the normal use of Holistics' services.
 
@@ -268,13 +279,13 @@ Holistics does not warrant that the Subscription Service will be uninterrupted o
 
 **11.1 Third-Party Information Retrieval:** Customers may direct Holistics to retrieve certain information maintained online by third-party providers with whom the customer has a customer-vendor relationship.
 
-**11.2 Authorization for Access**: Holistics may require the customer to provide the login information necessary to access the customer's account with third-party providers with whom the customer has a customer relationship. By using the Service and providing Customer Access Information, customers expressly authorize Holistics to access and use their account information maintained by identified third parties, on their behalf as their agent.
+**11.2 Authorization for Access:** Holistics may require the customer to provide the login information necessary to access the customer's account with third-party providers with whom the customer has a customer relationship. By using the Service and providing Customer Access Information, customers expressly authorize Holistics to access and use their account information maintained by identified third parties, on their behalf as their agent.
 
 **11.3 Customer Representations and Warranties:** Customers represent and warrant that neither the foregoing (nor anything else in this TOS) nor their use of the Services will violate any agreement or terms to which they are subject, including without limitation, those with respect to any third-party site.
 
 **11.4 Agency Relationship and Liability Disclaimer:** Customers acknowledge and agree that when Holistics accesses and retrieves account information from third-party sites, Holistics acts as the customer's agent and not as the agent of or on behalf of the third party. As such, Holistics is not liable for any damage or loss caused or alleged to be caused by or in connection with the use of or reliance on any such third-party services.
 
-**11.3 No Liability for Third-Party Services**: Holistics does not guarantee that any such third-party services will continue to be made available within the Service, and such services may be removed or disabled by Holistics at any time without notice to the customer. Customers acknowledge and agree that the Service may not be sponsored or endorsed by the third-party services accessible through the Service.
+**11.5 No Liability for Third-Party Services:** Holistics does not guarantee that any such third-party services will continue to be made available within the Service, and such services may be removed or disabled by Holistics at any time without notice to the customer. Customers acknowledge and agree that the Service may not be sponsored or endorsed by the third-party services accessible through the Service.
 
 ## **12\. Limitation of Liability**
 
@@ -285,15 +296,15 @@ Holistics does not warrant that the Subscription Service will be uninterrupted o
 **12.3. Exclusion for Service Interruptions**: Holistics specifically excludes liability for any compensation, reimbursement, or damages arising from the Customer’s inability to use the services due to:
 
 * **12.3.1:** Termination or suspension of this Agreement or the Customer's use of or access to the Service offerings;  
-* **12.3.2**: Discontinuation of any or all of the Service offerings by Holistics;  
+* **12.3.2:** Discontinuation of any or all of the Service offerings by Holistics;  
 * **12.3.3:** Any unanticipated or unscheduled downtime of all or a portion of the services for any reason, including as a result of power outages, system failures, or other interruptions attributable to third-party hosting or infrastructure providers used by Holistics.
 
 **12.4 Exclusion for Customer Mismanagement**: Holistics specifically excludes liability for any losses or damages arising from the Customer’s mismanagement of their use of the services. This includes, but is not limited to:
 
-* 12.4.1: Failure to follow adequate data security practices that prevent unauthorized access to their accounts;  
-* 12.4.2: Incorrect or improper configuration of the service settings by the Customer;  
-* 12.4.3: The Customer's provision of incorrect or incomplete information that is necessary for the proper provisioning and operation of the services;  
-* 12.4.4: Unauthorized actions taken by the Customer or their agents that compromise the integrity or confidentiality of data processed through the services.
+* **12.4.1:** Failure to follow adequate data security practices that prevent unauthorized access to their accounts;  
+* **12.4.2:** Incorrect or improper configuration of the service settings by the Customer;  
+* **12.4.3:** The Customer's provision of incorrect or incomplete information that is necessary for the proper provisioning and operation of the services;  
+* **12.4.4:** Unauthorized actions taken by the Customer or their agents that compromise the integrity or confidentiality of data processed through the services.
 
 **12.5 Agreement to Liability Limit**: The liability limits herein are fundamental to the pricing of Holistics' services. By agreeing to these terms, the Customer acknowledges that accepting increased liability would require an adjustment to the pricing structure.
 
@@ -303,9 +314,7 @@ Holistics does not warrant that the Subscription Service will be uninterrupted o
 
 **13.2 Jurisdiction:** The parties irrevocably agree that the courts of Singapore shall have exclusive jurisdiction to settle any dispute or claim that arises out of or in connection with this Agreement or its subject matter or formation (including non-contractual disputes or claims).
 
-**13.3: International Arbitration**: Any dispute arising out of or in connection with this contract, including any question regarding its existence, validity or termination, shall be referred to and finally resolved by arbitration administered by the Singapore International Arbitration Centre (“SIAC”) in accordance with the Arbitration Rules of the Singapore International Arbitration Centre (“SIAC Rules”) for the time being in force, which rules are deemed to be incorporated by reference in this clause.
-
-The seat of the arbitration shall be Singapore. The Tribunal shall consist of a sole arbitrator. The language of the arbitration shall be English.
+**13.3 International Arbitration:** Any dispute arising out of or in connection with this contract, including any question regarding its existence, validity or termination, shall be referred to and finally resolved by arbitration administered by the Singapore International Arbitration Centre (“SIAC”) in accordance with the Arbitration Rules of the Singapore International Arbitration Centre (“SIAC Rules”) for the time being in force, which rules are deemed to be incorporated by reference in this clause. The seat of the arbitration shall be Singapore. The Tribunal shall consist of a sole arbitrator. The language of the arbitration shall be English.
 
 **13.4 Virtual Arbitration Proceedings:** Unless mutually agreed otherwise, all arbitration sessions shall be conducted virtually. If the Customer and Holistics cannot agree on an arbitrator, the respective arbitration institution will appoint an arbitrator experienced in the B2B SaaS or Enterprise software industry.
 

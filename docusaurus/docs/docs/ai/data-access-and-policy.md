@@ -1,6 +1,6 @@
 ---
-title: "Data Access & Policy"
-sidebar_label: "Data Access & Policy"
+title: "AI Data Access & Policy"
+sidebar_label: "AI Data Access & Policy"
 description: "Data processing and sharing policies of Holistics AI"
 slug: "/docs/ai/data-access-and-policy"
 ---
