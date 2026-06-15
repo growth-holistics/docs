@@ -138,6 +138,37 @@ function postProcessDocx(docxPath, numColumns) {
     // so the bullet (from their intact <w:numPr>) shows again.
     xml = xml.replace(/<w:pStyle w:val="Compact"\s*\/>/g, '');
 
+    // --- paragraph spacing: separate the numbered clauses -----------------
+    // The reference doc sets no space after a paragraph, so every block sits
+    // flush against the next: the numbered X.X clauses (which are plain
+    // paragraphs, not list items) and the X.X.X bullets alike. Add a half-line
+    // (120 twips ≈ 6pt) of space after paragraphs by default, on docDefaults so
+    // it applies document-wide (individual styles can still override). This is
+    // what gives each clause its own breathing room.
+    const stylesXml = path.join(tmp, 'word', 'styles.xml');
+    if (fs.existsSync(stylesXml)) {
+      let st = fs.readFileSync(stylesXml, 'utf8');
+      if (/<w:pPrDefault>[\s\S]*?<w:spacing\b[^>]*\/>/.test(st)) {
+        // docDefaults already has a default <w:spacing> (line height): add w:after.
+        st = st.replace(
+          /(<w:pPrDefault>[\s\S]*?<w:spacing\b)([^>]*?)(\s*\/>)/,
+          (m, a, attrs, c) =>
+            /w:after=/.test(attrs) ? m : `${a}${attrs} w:after="120"${c}`,
+        );
+      } else if (/<w:pPrDefault>\s*<w:pPr>/.test(st)) {
+        st = st.replace(
+          /<w:pPrDefault>\s*<w:pPr>/,
+          '<w:pPrDefault><w:pPr><w:spacing w:after="120"/>',
+        );
+      } else if (/<w:docDefaults>/.test(st)) {
+        st = st.replace(
+          '<w:docDefaults>',
+          '<w:docDefaults><w:pPrDefault><w:pPr><w:spacing w:after="120"/></w:pPr></w:pPrDefault>',
+        );
+      }
+      fs.writeFileSync(stylesXml, st, 'utf8');
+    }
+
     // --- tables: full width, with borders chosen per table ----------------
     // Pandoc tags every table with <w:tblStyle w:val="Table"/>, but that style
     // doesn't exist in the Google Doc we use as the reference, so tables render

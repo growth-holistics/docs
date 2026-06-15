@@ -7,6 +7,17 @@ import styles from './styles.module.css';
 // .md/.mdx page can reach for them without an import. Visual language follows the
 // BI Users Handbook; colors come from theme tokens so light/dark both adapt.
 
+// Small inline clock for the estimated-time chip. currentColor so it follows
+// the surrounding text color in both themes.
+function ClockIcon() {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <circle cx="8" cy="8" r="6.25" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M8 4.75V8l2.25 1.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 // Renders an icon prop that may be a CDN image URL (string) or arbitrary JSX/SVG.
 function CardIcon({icon}) {
   if (!icon) {
@@ -127,8 +138,12 @@ export function CardGrid({cols = 2, children}) {
   );
 }
 
-export function Card({title, href, icon, badge, cta, media, mediaRatio, children}) {
-  const inner = (
+export function Card({title, href, icon, badge, cta, time, steps, media, mediaRatio, children}) {
+  const hasSteps = Array.isArray(steps) && steps.length > 0;
+
+  // Navigational content. When the card both links out and lists steps, this part
+  // is the only thing wrapped in the <Link>; the steps disclosure stays a sibling.
+  const main = (
     <>
       {(icon || title) && (
         <div className={styles.cardHead}>
@@ -136,21 +151,53 @@ export function Card({title, href, icon, badge, cta, media, mediaRatio, children
           {title && <h3 className={styles.cardTitle}>{title}</h3>}
         </div>
       )}
-      {badge && <span className={styles.cardBadge}>{badge}</span>}
+      {(badge || time) && (
+        <div className={styles.cardMeta}>
+          {badge && <span className={styles.cardBadge}>{badge}</span>}
+          {time && (
+            <span className={styles.cardTime}>
+              <ClockIcon />
+              {time}
+            </span>
+          )}
+        </div>
+      )}
       {children && <div className={styles.cardBody}>{children}</div>}
       <CardMedia media={media} title={title} mediaRatio={mediaRatio} />
       {href && cta && <span className={styles.cardArrow}>{cta} →</span>}
     </>
   );
 
+  // A <details>/<summary> is interactive, so it can't live inside an <a>. Keep the
+  // quick steps outside the link as a sibling, letting readers skim the gist without
+  // leaving for the full guide.
+  const stepsEl = hasSteps ? (
+    <details className={styles.cardSteps}>
+      <summary>Show steps</summary>
+      <ol>
+        {steps.map((step, i) => (
+          <li key={i}>{step}</li>
+        ))}
+      </ol>
+    </details>
+  ) : null;
+
   if (href) {
     return (
-      <Link to={href} className={clsx(styles.scope, styles.card)}>
-        {inner}
-      </Link>
+      <div className={clsx(styles.scope, styles.card, styles.cardLinked)}>
+        <Link to={href} className={styles.cardLink}>
+          {main}
+        </Link>
+        {stepsEl}
+      </div>
     );
   }
-  return <div className={clsx(styles.scope, styles.card)}>{inner}</div>;
+  return (
+    <div className={clsx(styles.scope, styles.card)}>
+      {main}
+      {stepsEl}
+    </div>
+  );
 }
 
 // A tangential "side flow" note that floats to the right while the prose after it
