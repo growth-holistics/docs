@@ -83,7 +83,7 @@ fields {
 }
 ```
 
-<img alt="" title="" src="https://media.holistics.io/c56ac033-custom-chart-2.png" width="3220" height="1688" />
+<img alt="Custom Chart Fields in Visualization Settings" title="Custom Chart Fields" src="https://media.holistics.io/c56ac033-custom-chart-2.png" width="3220" height="1688" />
 
 For more information about `fields` object's properties, please refer to the [Field Properties](custom-chart-properties#fields) doc.
 
