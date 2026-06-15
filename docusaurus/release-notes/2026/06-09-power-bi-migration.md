@@ -19,4 +19,4 @@ Here's how the concepts line up:
 
 Previously, switching from Power BI meant rebuilding all of that by hand, which is weeks of work that kept teams from making the move. Now you drop your `.pbip` export next to a Holistics project and run one command. The skill writes the models, translates the metrics, rebuilds the dashboards, validates parity against your original Power BI values, and syncs to Cloud. Weeks become hours.
 
-Learn more: [Migrating to Holistics from Power BI](/docs/from-others/power-bi/migrating-to-holistics)
+Learn more: [Migrating to Holistics from Power BI](/docs/from-others/power-bi/migration-guide)

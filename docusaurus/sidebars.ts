@@ -150,10 +150,9 @@ const sidebars = {
               label: "Power BI",
               link: {
                 type: "doc",
-                id: "docs/from-others/power-bi/index",
+                id: "docs/from-others/power-bi/conceptual-differences",
               },
               items: [
-                "docs/from-others/power-bi/index",
                 {
                   type: "doc",
                   id: "docs/from-others/power-bi/conceptual-differences",
@@ -161,8 +160,8 @@ const sidebars = {
                 },
                 {
                   type: "doc",
-                  id: "docs/from-others/power-bi/migrating-to-holistics",
-                  label: "Migrating to Holistics",
+                  id: "docs/from-others/power-bi/migration-guide",
+                  label: "Power BI Migration",
                 },
               ],
             },

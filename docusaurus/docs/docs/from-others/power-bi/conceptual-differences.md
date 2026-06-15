@@ -5,6 +5,8 @@ description: "If you come from a Power BI background, learn the differences and 
 
 If you come from a Power BI background, this page maps Power BI concepts to their Holistics equivalents and explains where the two platforms diverge in philosophy.
 
+<img alt="power-bi-to-holistics" title="" src="https://media.holistics.io/f9d9b768-powerbi-to-holistics.png" width="1200" />
+
 ## TL;DR
 
 | Dimension             | Power BI                                   | Holistics                                                                                                                                                                                                                                     |
@@ -29,8 +31,6 @@ Core mapping:
 - Power BI **table** → Holistics **model**
 - Power BI **semantic model** → Holistics **dataset**
 - Power BI **report** → Holistics **dashboard**
-
-<img alt="power-bi-to-holistics" title="" src="https://media.holistics.io/f9d9b768-powerbi-to-holistics.png" width="1196" />
 
 | Power BI artifact                                                                                                                  | Holistics equivalent                                     | Key difference                                                                                                                                       |
 | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -1920,3 +1920,11 @@ redirects:
     dst: /legal/annex-eu-scc
   - src: /legal/annex-eu-scc-processor-to-processor
     dst: /legal/annex-eu-scc
+
+  # 2026-06-14: removed Power BI section index; conceptual-differences is now the landing page
+  - src: /docs/from-others/power-bi
+    dst: /docs/from-others/power-bi/conceptual-differences
+
+  # 2026-06-14: renamed Power BI migration page to an SEO-friendly route
+  - src: /docs/from-others/power-bi/migrating-to-holistics
+    dst: /docs/from-others/power-bi/migration-guide
