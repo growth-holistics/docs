@@ -2,33 +2,49 @@
 title: Bubble Plot
 description: "Bubble plot visualize the magnitude of a measurement using the size of the circle."
 sidebar_custom_props:
-  image: https://cdn.holistics.io/docs/custom-chart/library/bubble-plot.png
+  image: https://media.holistics.io/c30310cb-bubble-chart.png
+# sidebar_custom_props:
+#   image: https://cdn.holistics.io/docs/custom-chart/library/bubble-plot.png
 ---
 
 Bubble plot visualize the magnitude of a measurement using the size of the circle.
 
-![](https://cdn.holistics.io/docs/custom-chart/library/bubble-plot.png)
+<!-- ![](https://cdn.holistics.io/docs/custom-chart/library/bubble-plot.png) -->
+![](https://media.holistics.io/c30310cb-bubble-chart.png)
 
 <div className="chart-definition-code chart-definition-code--with-footer">
 
 ```aml
 CustomChartDef bubble_chart {
   label: 'Bubble Chart'
-  description: "Bubble plot visualize the magnitude of a measurement using the size of the circle."
+  description: 'To visualize the magnitude of a measurement using the size of each circle.'
   fields {
     field x_axis {
-      type: "dimension"
-      label: "X axis"
+      label: 'X-axis'
+      type: 'dimension'
+      sort {
+        apply_order: 1
+        direction: 'asc'
+      }
     }
 
     field y_axis {
-      type: "dimension"
-      label: "Y axis"
+      label: 'Y-axis'
+      type: 'dimension'
+      sort {
+        apply_order: 2
+        direction: 'asc'
+      }
     }
 
     field size {
-      type: "dimension"
-      label: "Size"
+      label: 'Size'
+      type: 'dimension'
+      data_type: 'number'
+      sort {
+        apply_order: 3
+        direction: 'asc'
+      }
     }
 
   }
@@ -37,31 +53,51 @@ CustomChartDef bubble_chart {
     "data": {
       "values": @{values}
     },
-    "mark": {
-      "type": "circle",
-      "opacity": 0.8,
-      "stroke": "black",
-      "strokeWidth": 1
-    },
+    "mark": {"type": "circle", "opacity": 0.7, "color": "#255DD4"},
     "encoding": {
       "x": {
         "field": @{fields.x_axis.name},
-        "type": "temporal",
-        "axis": {"grid": false}
+        "type": "quantitative",
+        "scale": {"zero": false},
+        "axis": {"format": @{fields.x_axis.format}, "formatType": "holisticsFormat"}
       },
       "y": {
         "field": @{fields.y_axis.name},
-        "type": "nominal",
-        "axis": {"title": ""}
+        "type": "quantitative",
+        "scale": {"zero": false},
+        "axis": {"format": @{fields.y_axis.format}, "formatType": "holisticsFormat"}
       },
       "size": {
         "field": @{fields.size.name},
         "type": "quantitative",
-        "title": "Annual Global Deaths",
-        "legend": {"clipHeight": 30},
-        "scale": {"rangeMax": 5000}
+        "title": null,
+        "legend": {"orient": "bottom"}
       },
-      "color": {"field": @{fields.y_axis.name}, "type": "nominal", "legend": null}
+      "tooltip": [
+        {"field": @{fields.x_axis.name}, "type": "quantitative", "format": @{fields.x_axis.format}, "formatType": "holisticsFormat"},
+        {"field": @{fields.y_axis.name}, "type": "quantitative", "format": @{fields.y_axis.format}, "formatType": "holisticsFormat"},
+        {"field": @{fields.size.name}, "type": "quantitative", "format": @{fields.size.format}, "formatType": "holisticsFormat"}
+      ]
+    },
+    "config": {
+      "background": null,
+      "view": {"stroke": null},
+      "font": "Inter",
+      "axis": {
+        "title": null,
+        "ticks": false,
+        "labelPadding": 10,
+        "labelFontSize": 11,
+        "labelColor": "#858B9E",
+        "titleColor": "#858B9E",
+        "labelOverlap": "parity",
+        "gridDash": [8, 3],
+        "gridColor": "#F4F6F8",
+        "domainColor": "#bec1cb"
+      },
+      "axisX": {"grid": true, "labelAngle": 0},
+      "axisY": {"domain": false, "grid": true},
+      "legend": {"orient": "bottom", "title": null, "labelFontSize": 11, "labelColor": "#858B9E", "symbolStrokeWidth": 0}
     }
   };;
 }

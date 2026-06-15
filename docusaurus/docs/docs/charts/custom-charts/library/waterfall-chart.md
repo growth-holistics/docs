@@ -14,16 +14,32 @@ Waterfall chart is useful for visualizing how intermediate values contribute to 
 ```aml
 CustomChartDef waterfall_chart {
   label: 'Waterfall Chart'
-  description: "Waterfall Chart visualizes the cumulative effects of a sequence of positive and negative changes to a quantity."
+  description: 'To show how a sequence of positive and negative changes builds up to a running total.'
   fields {
     field amount {
+      label: 'Amount'
       type: 'measure'
+      sort {
+        apply_order: 1
+        direction: 'desc'
+      }
     }
     field label {
+      label: 'Label'
       type: 'dimension'
+      sort {
+        apply_order: 2
+        direction: 'asc'
+      }
     }
-    field label_sorter {
+    field sort_order {
+      label: 'Sort Order'
       type: 'dimension'
+      data_type: 'number'
+      sort {
+        apply_order: 3
+        direction: 'asc'
+      }
     }
   }
   options {
@@ -37,10 +53,10 @@ CustomChartDef waterfall_chart {
       type: 'input'
       default_value: 'Total'
     }
-    option bar_size {
-      label: 'Bar Size'
+    option bar_padding {
+      label: 'Bar Padding (0-0.9)'
       type: 'number-input'
-      default_value: 50
+      default_value: 0.3
     }
     option begin_end_color {
       label: 'Begin - End Color'
@@ -77,7 +93,7 @@ CustomChartDef waterfall_chart {
     "transform": [
       {"calculate": "datum['@{fields.amount.name}']", "as": "amount"},
       {"calculate": "datum['@{fields.label.name}']", "as": "label"},
-      {"calculate": "datum['@{fields.label_sorter.name}']", "as": "label_sorter"},
+      {"calculate": "datum['@{fields.sort_order.name}']", "as": "label_sorter"},
       {
         "window": [{"op": "sum", "field": "amount", "as": "sum"}],
         "sort": [{"field": "label_sorter", "order": "ascending"}]
@@ -90,38 +106,35 @@ CustomChartDef waterfall_chart {
       {"calculate": "datum.label === '@{options.end_label.value}' ? 0 : datum.sum - datum.amount", "as": "previous_sum"},
       {"calculate": "datum.label === '@{options.end_label.value}' ? datum.sum : datum.amount", "as": "amount"},
       {
-        "calculate": "(datum.label !== '@{options.begin_label.value}' && datum.label !== '@{options.end_label.value}' && datum.amount > 0 ? '+' + format(datum.amount, '@{options.value_format.value}') : format(datum.amount, '@{options.value_format.value}'))", 
+        "calculate": "(datum.label !== '@{options.begin_label.value}' && datum.label !== '@{options.end_label.value}' && datum.amount > 0 ? '+' + format(datum.amount, '@{options.value_format.value}') : format(datum.amount, '@{options.value_format.value}'))",
         "as": "text_amount"
       },
       {"calculate": "(datum.sum + datum.previous_sum) / 2", "as": "center"},
       {"calculate": "datum.sum < datum.previous_sum ? datum.sum : ''", "as": "sum_dec"},
       {"calculate": "datum.sum > datum.previous_sum ? datum.sum : ''", "as": "sum_inc"}
     ],
-    "params": [
-      {"name": "barSize", "value": @{options.bar_size.value}},
-      {"name": "ruleOffset", "expr": "barSize/2"}
-    ],
     "encoding": {
       "x": {
         "field": "label",
         "type": "ordinal",
         "sort": {"field": "label_sorter", "order": "ascending"},
+        "scale": {"paddingInner": @{options.bar_padding.value}, "paddingOuter": 0.15},
         "axis": {
           "format": @{fields.label.format},
           "formatType": "holisticsFormat"
-        } 
+        }
       }
     },
     "layer": [
       {
-        "mark": {"type": "bar", "size": @{options.bar_size.value}},
+        "mark": {"type": "bar"},
         "params": [
           {
-            "name": "normalPointSelection", 
+            "name": "normalPointSelection",
             "select": {
               "type": "point",
               "toggle": "true",
-              "clear": "mouseup" 
+              "clear": "mouseup"
             }
           }
         ],
@@ -156,12 +169,12 @@ CustomChartDef waterfall_chart {
         ],
         "encoding": {
           "x": {
-            "field": "lead", 
+            "field": "lead",
             "sort": null,
             "axis": {
               "format": @{fields.label.format},
               "formatType": "holisticsFormat"
-            } 
+            }
           },
           "tooltip": [
             {"field": "sum", "title": "Total", "format": @{options.value_format.value}}
@@ -169,14 +182,14 @@ CustomChartDef waterfall_chart {
         },
         "layer": [
           {
-            "mark": {"type": "bar", "size": @{options.bar_size.value}},
+            "mark": {"type": "bar"},
             "encoding": {
               "y": {"field": "sum", "type": "quantitative"},
               "color": {"value": @{options.begin_end_color.value}}
             }
           },
           {
-            "mark": {"type": "text", "fontWeight": "bold", "baseline": "middle"},
+            "mark": {"type": "text", "limit": {"expr": "bandwidth('x') * 1.8"}},
             "encoding": {
               "y": {"field": "center_end", "type": "quantitative"},
               "text": {"field": "sum", "format": @{options.value_format.value}},
@@ -189,10 +202,8 @@ CustomChartDef waterfall_chart {
         "mark": {
           "type": "rule",
           "color": @{options.begin_end_color.value},
-          "opacity": 1,
-          "strokeWidth": 1,
-          "xOffset": {"expr": "ruleOffset"},
-          "x2Offset": {"expr": "-ruleOffset"}
+          "xOffset": {"expr": "bandwidth('x') / 2"},
+          "x2Offset": {"expr": "0 - bandwidth('x') / 2"}
         },
         "encoding": {
           "x2": {"field": "lead"},
@@ -200,7 +211,7 @@ CustomChartDef waterfall_chart {
         }
       },
       {
-        "mark": {"type": "text", "fontWeight": "bold", "baseline": "middle"},
+        "mark": {"type": "text", "limit": {"expr": "bandwidth('x') * 1.8"}},
         "encoding": {
           "y": {"field": "center", "type": "quantitative"},
           "text": {"field": "text_amount", "type": "nominal"},
@@ -226,6 +237,7 @@ CustomChartDef waterfall_chart {
         "labelPadding": 10,
         "labelFontSize": 11,
         "labelColor": "#858B9E",
+        "titleColor": "#858B9E",
         "labelAngle": 0,
         "labelOverlap": "parity",
         "labelLimit": 70,
@@ -235,6 +247,14 @@ CustomChartDef waterfall_chart {
       },
       "axisY": {
         "domain": false
+      },
+      "text": {
+        "fontWeight": "bold",
+        "baseline": "middle"
+      },
+      "rule": {
+        "opacity": 1,
+        "strokeWidth": 1
       },
       "view": {
         "opacity": 0

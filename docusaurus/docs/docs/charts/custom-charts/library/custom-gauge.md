@@ -17,15 +17,23 @@ Gauge charts are effective in visualizing metrics in comparison to a threshold t
 ```aml
 CustomChartDef gauge_chart {
   label: 'Gauge Chart'
-  description: "Gauge charts are effective in visualizing metrics in comparison to a threshold to monitor progress or benchmark against a target."
+  description: 'To show a single metric as a needle on a gauge against its maximum, making progress easy to read at a glance.'
   fields {
     field value {
-      type: "measure"
-      label: "Value"
+      label: 'Value'
+      type: 'measure'
+      sort {
+        apply_order: 1
+        direction: 'desc'
+      }
     }
     field max_value {
-      type: "measure"
-      label: "Max Value"
+      label: 'Max Value'
+      type: 'measure'
+      sort {
+        apply_order: 2
+        direction: 'desc'
+      }
     }
   }
 
@@ -78,7 +86,8 @@ CustomChartDef gauge_chart {
       "view": {
         "stroke": "transparent"
       },
-      "font": "Inter"
+      "font": "Inter",
+      "text": {"fontWeight": 600}
     },
     "params": [
       {"name": "centerX", "expr": "width/2"},
@@ -152,7 +161,6 @@ CustomChartDef gauge_chart {
         "mark": {
           "type": "text",
           "fontSize": {"expr": "fontFactor/2"},
-          "fontWeight": 600,
           "x": {"expr": "centerX"},
           "y": {"expr": "centerY"},
           "radius": {"expr": "outerRadius*1.05"},
@@ -174,7 +182,6 @@ CustomChartDef gauge_chart {
         "mark": {
           "type": "text",
           "fontSize": {"expr": "fontFactor"},
-          "fontWeight": 600,
           "x": {"expr": "centerX"},
           "y": {"expr": "centerY + fontFactor*1.2"},
           "baseline": "alphabetic",
@@ -489,19 +496,31 @@ CustomChart {
 ```aml
 CustomChartDef gauge_chart_with_target {
   label: 'Gauge Chart with Target'
-  description: "Gauge charts are effective in visualizing metrics in comparison to a threshold to monitor progress or benchmark against a target."
+  description: 'To show a metric as a needle on a gauge against its maximum, with a target marker to benchmark progress toward a goal.'
   fields {
     field value {
-      type: "measure"
-      label: "Value"
+      label: 'Value'
+      type: 'measure'
+      sort {
+        apply_order: 1
+        direction: 'desc'
+      }
     }
     field max_value {
-      type: "measure"
-      label: "Max Value"
+      label: 'Max Value'
+      type: 'measure'
+      sort {
+        apply_order: 2
+        direction: 'desc'
+      }
     }
     field target {
-      type: "measure"
-      label: "Target"
+      label: 'Target'
+      type: 'measure'
+      sort {
+        apply_order: 3
+        direction: 'desc'
+      }
     }
   }
 
@@ -559,7 +578,8 @@ CustomChartDef gauge_chart_with_target {
       "view": {
         "stroke": "transparent"
       },
-      "font": "Inter"
+      "font": "Inter",
+      "text": {"fontWeight": 600}
     },
     "params": [
       {"name": "centerX", "expr": "width/2"},
@@ -642,7 +662,6 @@ CustomChartDef gauge_chart_with_target {
         "mark": {
           "type": "text",
           "fontSize": {"expr": "fontFactor/2"},
-          "fontWeight": 600,
           "x": {"expr": "centerX"},
           "y": {"expr": "centerY"},
           "radius": {"expr": "outerRadius*1.05"},
@@ -668,7 +687,6 @@ CustomChartDef gauge_chart_with_target {
         "mark": {
           "type": "text",
           "fontSize": {"expr": "fontFactor"},
-          "fontWeight": 600,
           "x": {"expr": "centerX"},
           "y": {"expr": "centerY + fontFactor*1.2"},
           "baseline": "alphabetic",

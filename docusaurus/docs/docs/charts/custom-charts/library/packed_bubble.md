@@ -7,240 +7,105 @@ sidebar_custom_props:
 
 <img alt="reporting-custom-chart/packed_bubble" title="reporting-custom-chart/packed_bubble" src="https://cdn.holistics.io/product/reporting-custom-chart/packed_bubble-20241101-363.png" width="900" height="600" />
 
-<div className="chart-definition-code chart-definition-code--with-footer">
-
-```aml
-CustomChartDef packed_bubble {
-  label: 'Packed Bubble Chart'
-  description: ""
-  fields {
-    field category {
-      label: 'Category'
-      type: 'dimension'
-    }
-    field value {
-      label: 'Value',
-      type: 'measure'
-    }
-  }
-  options {
-    option color_scale {
-      label: 'Color scale'
-      type: 'select'
-      default_value: 'category'
-      options: ['category', 'ramp', 'heatmap']
-    }
-    option gravity_x {
-      label: 'Gravity X'
-      type: 'select'
-      default_value: 0.5
-      options: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1]
-    }
-    option gravity_y {
-      label: 'Gravity Y'
-      type: 'select'
-      default_value: 0.5
-      options: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1]
-    }
-    option size_scale_min {
-      label: 'Size scale - Min'
-      type: 'number-input'
-      default_value: 0
-    }
-    option size_scale_max {
-      label: 'Size scale - Max'
-      type: 'number-input'
-      default_value: 10
-    }
-    option text_length_limit {
-      label: 'Text length limit (px)'
-      type: 'number-input'
-      default_value: 100
-    }
-  }
-  template: @vg {
-    "$schema": "https://vega.github.io/schema/vega/v5.json",
-    "padding": 0,
-    "signals": [
-      {"name": "width", "init": "containerSize()[0]", "on": [{ "events": "window:resize", "update": "containerSize()[0]" }]},
-      {"name": "height", "init": "containerSize()[1]", "on": [{ "events": "window:resize", "update": "containerSize()[1]" }]},
-      {"name": "cx", "update": "width / 2"},
-      {"name": "cy", "update": "height / 2"}
-    ],
-    "data": [
-      {
-        "name": "table",
-        "values": @{values},
-        "transform": [
-          {
-            "type": "formula",
-            "expr": "datum['@{fields.category.name}']",
-            "as": "category"
-          },
-          {
-            "type": "formula",
-            "expr": "datum['@{fields.value.name}']",
-            "as": "amount"
-          }
-        ]
-      }
-    ],
-    "scales": [
-      {
-        "name": "size",
-        "domain": {"data": "table", "field": "amount"},
-        "range": [@{options.size_scale_min.value}, @{options.size_scale_max.value}]
-      },
-      {
-        "name": "color",
-        "type": "ordinal",
-        "domain": {"data": "table", "field": "category"},
-        "range": @{options.color_scale.value}
-      }
-    ],
-    "marks": [
-      {
-        "name": "nodes",
-        "type": "symbol",
-        "from": {"data": "table"},
-        "encode": {
-          "enter": {
-            "fill": {"scale": "color", "field": "category"},
-            "xfocus": {"signal": "cx"},
-            "yfocus": {"signal": "cy"}
-          },
-          "update": {
-            "size": {"signal": "pow(2 * datum.amount, 2)", "scale": "size"},
-            "stroke": {"value": "white"},
-            "strokeWidth": {"value": 1},
-            "tooltip": {
-              "signal": "{ '@{fields.category.name}': datum.category, '@{fields.value.name}': datum.amount }"
-            }
-          }
-        },
-        "transform": [
-          {
-            "type": "force",
-            "iterations": 100,
-            "static": false,
-            "forces": [
-              {
-                "force": "collide",
-                "iterations": 2,
-                "radius": {"expr": "sqrt(datum.size) / 2"}
-              },
-              {"force": "center", "x": {"signal": "cx"}, "y": {"signal": "cy"}},
-              {"force": "x", "x": "xfocus", "strength": @{options.gravity_x.value}},
-              {"force": "y", "y": "yfocus", "strength": @{options.gravity_y.value}}
-            ]
-          }
-        ]
-      },
-      {
-        "type": "text",
-        "from": {"data": "nodes"},
-        "encode": {
-          "enter": {
-            "align": {"value": "center"},
-            "baseline": {"value": "middle"},
-            "fontSize": {"value": 15},
-            "fontWeight": {"value": "bold"},
-            "fill": {"value": "white"},
-            "text": {"field": "datum.category"},
-            "limit": {"value": @{options.text_length_limit.value}}
-          },
-          "update": {"x": {"field": "x"}, "y": {"field": "y"}}
-        }
-      }
-    ],
-    "params": [
-      {
-        "bind": "..."
-      }
-    ]
-  };;
-}
-```
-
-<a href="https://github.com/holistics/custom-chart-library/tree/main/packed_bubble" target="_blank" rel="noopener noreferrer" className="chart-definition-github"><img src="https://cdn.holistics.io/docs/icon/github-mark.png" alt="" width="16" height="16" className="github-mark-icon" /> View on GitHub</a>
-
-</div>
-
-<details>
-<summary>Legacy syntax</summary>
+A packed bubble chart shows category magnitudes as circles sized by value, where bubbles gravitate toward the center with a physics simulation and settle into place. Labels sit inside the larger bubbles, the layout adapts continuously to the container, and cluster tightness is tunable via the gravity options. Hovering a bubble highlights it and fades the others.
 
 <div className="chart-definition-code">
 
 ```aml
-CustomChart {
+CustomChartDef packed_bubble_force {
+  label: 'Packed Bubble (Force)'
+  description: 'To show category magnitudes as gravity-clustered bubbles, with labels inside the larger bubbles.'
+
   fields {
-    field category {
-      label: 'Category'
+    field dimension {
+      label: 'Dimension'
       type: 'dimension'
+      sort {
+        apply_order: 1
+        direction: 'asc'
+      }
     }
+
     field value {
-      label: 'Value',
+      label: 'Value'
       type: 'measure'
+      sort {
+        apply_order: 2
+        direction: 'desc'
+      }
     }
   }
+
   options {
-    option color_scale {
-      label: 'Color scale'
-      type: 'select'
-      default_value: 'category'
-      options: ['category', 'ramp', 'heatmap']
-    }
     option gravity_x {
-      label: 'Gravity X'
+      label: 'Horizontal gravity'
       type: 'select'
-      default_value: 0.5
-      options: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1]
+      options: [0.05, 0.1, 0.2, 0.3, 0.5]
+      default_value: 0.1
     }
+
     option gravity_y {
-      label: 'Gravity Y'
+      label: 'Vertical gravity'
       type: 'select'
-      default_value: 0.5
-      options: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1]
+      options: [0.05, 0.1, 0.2, 0.3, 0.5]
+      default_value: 0.2
     }
-    option size_scale_min {
-      label: 'Size scale - Min'
-      type: 'number-input'
-      default_value: 0
+
+    option show_labels {
+      label: 'Show labels in bubbles'
+      type: 'toggle'
+      default_value: true
     }
-    option size_scale_max {
-      label: 'Size scale - Max'
-      type: 'number-input'
-      default_value: 10
-    }
-    option text_length_limit {
-      label: 'Text length limit (px)'
-      type: 'number-input'
-      default_value: 100
+
+    option color_scheme {
+      label: 'Color scheme'
+      type: 'select'
+      options: ['tableau10', 'category10', 'accent', 'dark2', 'paired', 'set2']
+      default_value: 'tableau10'
     }
   }
+
   template: @vg {
     "$schema": "https://vega.github.io/schema/vega/v5.json",
-    "padding": 0,
     "signals": [
-      {"name": "width", "init": "containerSize()[0]", "on": [{ "events": "window:resize", "update": "containerSize()[0]" }]},
-      {"name": "height", "init": "containerSize()[1]", "on": [{ "events": "window:resize", "update": "containerSize()[1]" }]},
+      {
+        "name": "width",
+        "init": "containerSize()[0] - 10",
+        "on": [{ "events": "window:resize", "update": "containerSize()[0] - 10" }]
+      },
+      {
+        "name": "height",
+        "init": "containerSize()[1] - 10",
+        "on": [{ "events": "window:resize", "update": "containerSize()[1] - 10" }]
+      },
       {"name": "cx", "update": "width / 2"},
-      {"name": "cy", "update": "height / 2"}
+      {"name": "cy", "update": "height / 2"},
+      {"name": "gravityX", "update": "@{options.gravity_x.value}"},
+      {"name": "gravityY", "update": "@{options.gravity_y.value}"},
+      {"name": "maxSize", "update": "(width * height * 0.55) / max(1, length(data('table')))"},
+      {
+        "name": "hovered",
+        "value": null,
+        "on": [
+          {"events": "@nodes:mouseover", "update": "datum.category"},
+          {"events": "@nodes:mouseout", "update": "null"}
+        ]
+      }
     ],
     "data": [
       {
         "name": "table",
         "values": @{values},
         "transform": [
+          {"type": "formula", "expr": "datum['@{fields.dimension.name}']", "as": "category"},
+          {"type": "formula", "expr": "datum['@{fields.value.name}']", "as": "amount"},
+          {"type": "filter", "expr": "datum.amount != null && datum.amount > 0"},
           {
-            "type": "formula",
-            "expr": "datum['@{fields.category.name}']",
-            "as": "category"
-          },
-          {
-            "type": "formula",
-            "expr": "datum['@{fields.value.name}']",
-            "as": "amount"
+            "type": "aggregate",
+            "groupby": ["category"],
+            "fields": ["amount"],
+            "ops": ["sum"],
+            "as": ["amount"]
           }
         ]
       }
@@ -248,14 +113,16 @@ CustomChart {
     "scales": [
       {
         "name": "size",
+        "type": "linear",
+        "zero": true,
         "domain": {"data": "table", "field": "amount"},
-        "range": [@{options.size_scale_min.value}, @{options.size_scale_max.value}]
+        "range": [16, {"signal": "maxSize"}]
       },
       {
         "name": "color",
         "type": "ordinal",
-        "domain": {"data": "table", "field": "category"},
-        "range": @{options.color_scale.value}
+        "domain": {"data": "table", "field": "category", "sort": true},
+        "range": {"scheme": @{options.color_scheme.value}}
       }
     ],
     "marks": [
@@ -265,16 +132,19 @@ CustomChart {
         "from": {"data": "table"},
         "encode": {
           "enter": {
-            "fill": {"scale": "color", "field": "category"},
             "xfocus": {"signal": "cx"},
             "yfocus": {"signal": "cy"}
           },
           "update": {
-            "size": {"signal": "pow(2 * datum.amount, 2)", "scale": "size"},
+            "size": {"scale": "size", "field": "amount"},
+            "fill": {"scale": "color", "field": "category"},
+            "fillOpacity": {
+              "signal": "hovered === null || hovered === datum.category ? 1 : 0.3"
+            },
             "stroke": {"value": "white"},
-            "strokeWidth": {"value": 1},
+            "strokeWidth": {"value": 1.5},
             "tooltip": {
-              "signal": "{ '@{fields.category.name}': datum.category, '@{fields.value.name}': datum.amount }"
+              "signal": "{'Category': datum.category, 'Value': format(datum.amount, ',')}"
             }
           }
         },
@@ -287,35 +157,38 @@ CustomChart {
               {
                 "force": "collide",
                 "iterations": 2,
-                "radius": {"expr": "sqrt(datum.size) / 2"}
+                "radius": {"expr": "sqrt(datum.size) / 2 + 1"}
               },
               {"force": "center", "x": {"signal": "cx"}, "y": {"signal": "cy"}},
-              {"force": "x", "x": "xfocus", "strength": @{options.gravity_x.value}},
-              {"force": "y", "y": "yfocus", "strength": @{options.gravity_y.value}}
+              {"force": "x", "x": "xfocus", "strength": {"signal": "gravityX"}},
+              {"force": "y", "y": "yfocus", "strength": {"signal": "gravityY"}}
             ]
           }
         ]
       },
       {
         "type": "text",
+        "interactive": false,
         "from": {"data": "nodes"},
         "encode": {
-          "enter": {
+          "update": {
+            "x": {"field": "x"},
+            "y": {"field": "y"},
             "align": {"value": "center"},
             "baseline": {"value": "middle"},
-            "fontSize": {"value": 15},
-            "fontWeight": {"value": "bold"},
-            "fill": {"value": "white"},
             "text": {"field": "datum.category"},
-            "limit": {"value": @{options.text_length_limit.value}}
-          },
-          "update": {"x": {"field": "x"}, "y": {"field": "y"}}
+            "fontSize": {"signal": "clamp(sqrt(datum.size) / 5.5, 8, 14)"},
+            "fontWeight": {"value": 500},
+            "fill": {"value": "white"},
+            "fillOpacity": {
+              "signal": "hovered === null || hovered === datum.datum.category ? 1 : 0.3"
+            },
+            "limit": {"signal": "sqrt(datum.size) * 0.95"},
+            "opacity": {
+              "signal": "@{options.show_labels.value} && sqrt(datum.size) / 2 > 16 ? 1 : 0"
+            }
+          }
         }
-      }
-    ],
-    "params": [
-      {
-        "bind": "..."
       }
     ]
   };;
@@ -324,4 +197,3 @@ CustomChart {
 
 </div>
 
-</details>

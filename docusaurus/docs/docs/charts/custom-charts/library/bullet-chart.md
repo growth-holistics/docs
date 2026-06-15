@@ -1,27 +1,27 @@
 ---
 title: Bullet Chart
 description: "A bullet chart shows a measure against a target and qualitative ranges, packing KPI-versus-goal context into a compact bar."
-# TODO: add a real thumbnail
+sidebar_custom_props:
+  image: https://media.holistics.io/4a601342-bullet-chart.png
 # sidebar_custom_props:
-#   image: https://cdn.holistics.io/docs/custom-chart/library/bullet-chart.png
+#   image: https://media.holistics.io/faf9e6f0-bullet-chart.png
 ---
 
 A bullet chart shows a measure against a target and qualitative ranges, packing KPI-versus-goal context into a compact bar.
 
-<!-- TODO: add a screenshot of the rendered chart here -->
+![](https://media.holistics.io/4a601342-bullet-chart.png)
 
 <div className="chart-definition-code">
 
 ```aml
 CustomChartDef bullet_chart {
   label: 'Bullet Chart'
-  description: 'Use this chart to compare target, pace, and current values across categories in a compact bullet chart layout.'
+  description: 'To compare target, pace, and current values across categories in a compact bullet chart layout.'
 
   fields {
-    field category {
-      label: 'Category'
+    field dimension {
+      label: 'Dimension'
       type: 'dimension'
-      data_type: 'string'
       sort {
         apply_order: 1
         direction: 'asc'
@@ -31,7 +31,6 @@ CustomChartDef bullet_chart {
     field target {
       label: 'Target'
       type: 'measure'
-      data_type: 'number'
       sort {
         apply_order: 2
         direction: 'desc'
@@ -41,7 +40,6 @@ CustomChartDef bullet_chart {
     field pace {
       label: 'Pace'
       type: 'measure'
-      data_type: 'number'
       sort {
         apply_order: 3
         direction: 'desc'
@@ -51,7 +49,6 @@ CustomChartDef bullet_chart {
     field current {
       label: 'Current'
       type: 'measure'
-      data_type: 'number'
       sort {
         apply_order: 4
         direction: 'desc'
@@ -83,8 +80,6 @@ CustomChartDef bullet_chart {
     "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
     "description": "A reusable target-vs-pace-vs-current bullet-style comparison chart.",
     "data": {"values": @{values}},
-    "width": "container",
-    "height": "container",
     "transform": [
       {
         "calculate": "datum['@{fields.target.name}']",
@@ -99,7 +94,7 @@ CustomChartDef bullet_chart {
         "as": "current_value"
       },
       {
-        "calculate": "datum['@{fields.category.name}']",
+        "calculate": "datum['@{fields.dimension.name}']",
         "as": "category_value"
       },
       {
@@ -118,28 +113,12 @@ CustomChartDef bullet_chart {
     "encoding": {
       "y": {
         "field": "category_value",
-        "type": "ordinal",
-        "title": null,
-        "axis": {
-          "labelOverlap": true,
-          "domain": false,
-          "ticks": false,
-          "grid": false,
-          "labelPadding": 8
-        }
+        "type": "ordinal"
       },
       "x": {
         "field": "series_value",
         "type": "quantitative",
-        "stack": null,
-        "axis": {
-          "title": null,
-          "domain": false,
-          "tickColor": "#E5E7EB",
-          "grid": true,
-          "gridColor": "#F3F4F6",
-          "gridOpacity": 1
-        }
+        "stack": null
       },
       "order": {
         "field": "series_order",
@@ -186,15 +165,7 @@ CustomChartDef bullet_chart {
           "color": {
             "field": "series_label",
             "type": "nominal",
-            "legend": {
-              "title": null,
-              "orient": "top",
-              "direction": "horizontal",
-              "symbolType": "square",
-              "symbolSize": 80,
-              "labelLimit": 140,
-              "symbolOpacity": 1
-            },
+            "legend": {},
             "scale": {
               "domain": ["Target", "Pace", "Current"],
               "range": ["#9CA3AF", "#E5E7EB", "#4F46E5"]
@@ -297,19 +268,32 @@ CustomChartDef bullet_chart {
     ],
     "config": {
       "background": null,
-      "view": {
-        "stroke": null
-      },
+      "view": {"stroke": null},
+      "font": "Inter",
       "axis": {
-        "labelFontSize": 12,
-        "titleFontSize": 12,
-        "labelFontWeight": 400,
-        "titleFontWeight": 500
+        "title": null,
+        "ticks": false,
+        "labelPadding": 10,
+        "labelFontSize": 11,
+        "labelColor": "#858B9E",
+        "titleColor": "#858B9E",
+        "labelOverlap": "parity",
+        "gridDash": [8, 3],
+        "gridColor": "#F4F6F8",
+        "domainColor": "#bec1cb"
       },
+      "axisX": {"grid": true},
+      "axisY": {"domain": false, "grid": false},
       "legend": {
-        "labelFontSize": 12,
-        "titleFontSize": 12,
-        "labelFontWeight": 400,
+        "orient": "top",
+        "direction": "horizontal",
+        "symbolType": "square",
+        "symbolSize": 80,
+        "labelLimit": 140,
+        "symbolOpacity": 1,
+        "title": null,
+        "labelFontSize": 11,
+        "labelColor": "#858B9E",
         "symbolStrokeWidth": 0
       },
       "bar": {

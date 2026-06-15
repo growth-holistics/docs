@@ -2,34 +2,47 @@
 title: Annotated Time Series
 description: "A line chart with labeled event markers, so viewers can connect metric movements to campaigns, releases, and incidents."
 # TODO: add a real thumbnail
+sidebar_custom_props:
+  image: https://media.holistics.io/beca8cdb-annotated-time-series.png
 # sidebar_custom_props:
 #   image: https://cdn.holistics.io/docs/custom-chart/library/annotated-time-series.png
 ---
 
 A line chart with labeled event markers, so viewers can connect metric movements to campaigns, releases, and incidents. Events come from a third field input: map a column that holds the event name on event dates and is null everywhere else (for example, a calculated field or a left join from an events table).
 
-<!-- TODO: add a screenshot of the rendered chart here -->
+![](https://media.holistics.io/beca8cdb-annotated-time-series.png)
 
 <div className="chart-definition-code">
 
 ```aml
 CustomChartDef annotated_time_series {
   label: 'Annotated Time Series'
-  description: "A line chart with labeled event markers, so viewers can connect metric movements to campaigns, releases, and incidents."
+  description: 'To plot a metric over time with labeled event markers tied to specific dates.'
   fields {
     field date {
-      type: 'dimension'
       label: 'Date'
+      type: 'dimension'
       data_type: 'date'
+      sort {
+        apply_order: 1
+        direction: 'asc'
+      }
     }
     field value {
-      type: 'measure'
       label: 'Value'
+      type: 'measure'
+      sort {
+        apply_order: 2
+        direction: 'desc'
+      }
     }
     field event_label {
+      label: 'Event Label'
       type: 'dimension'
-      label: 'Event Label (null on non-event dates)'
-      data_type: 'string'
+      sort {
+        apply_order: 3
+        direction: 'asc'
+      }
     }
   }
   options {
@@ -53,28 +66,14 @@ CustomChartDef annotated_time_series {
         "encoding": {
           "x": {
             "field": @{fields.date.name},
-            "type": "temporal",
-            "title": null,
-            "axis": {
-              "labelOverlap": true,
-              "domain": false,
-              "ticks": false,
-              "grid": false,
-              "labelPadding": 8
-            }
+            "type": "temporal"
           },
           "y": {
             "field": @{fields.value.name},
             "type": "quantitative",
-            "title": null,
             "axis": {
               "format": @{fields.value.format},
-              "formatType": "holisticsFormat",
-              "domain": false,
-              "tickColor": "#E5E7EB",
-              "grid": true,
-              "gridColor": "#F3F4F6",
-              "gridOpacity": 1
+              "formatType": "holisticsFormat"
             }
           },
           "tooltip": [
@@ -117,24 +116,23 @@ CustomChartDef annotated_time_series {
     ],
     "config": {
       "background": null,
-      "view": {
-        "stroke": null
-      },
+      "view": {"stroke": null},
+      "font": "Inter",
       "axis": {
-        "labelFontSize": 12,
-        "titleFontSize": 12,
-        "labelFontWeight": 400,
-        "titleFontWeight": 500
+        "title": null,
+        "ticks": false,
+        "labelPadding": 10,
+        "labelFontSize": 11,
+        "labelColor": "#858B9E",
+        "titleColor": "#858B9E",
+        "labelOverlap": "parity",
+        "gridDash": [8, 3],
+        "gridColor": "#F4F6F8",
+        "domainColor": "#bec1cb"
       },
-      "legend": {
-        "labelFontSize": 12,
-        "titleFontSize": 12,
-        "labelFontWeight": 400,
-        "symbolStrokeWidth": 0
-      },
-      "bar": {
-        "cornerRadius": 2
-      }
+      "axisX": {"grid": false, "labelAngle": 0},
+      "axisY": {"domain": false, "grid": true},
+      "legend": {"orient": "bottom", "title": null, "labelFontSize": 11, "labelColor": "#858B9E", "symbolStrokeWidth": 0}
     }
   }
   ;;

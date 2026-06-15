@@ -2,39 +2,67 @@
 title: Candlestick Chart
 description: "Candlestick chart is essentially multiple box plots placed next to one another into a sequence. It is often employed in to visualize price movement of financial instruments, such as forex, stock, bonds..."
 sidebar_custom_props:
-  image: https://cdn.holistics.io/product/reporting-custom-chart/candlestick-20241031-360.png
+  image: https://media.holistics.io/e39cf75c-candlestick-chart.png
+# sidebar_custom_props:
+#   image: https://cdn.holistics.io/product/reporting-custom-chart/candlestick-20241031-360.png
 ---
 
 Candlestick chart is essentially multiple box plots placed next to one another into a sequence. It is often employed in to visualize price movement of financial instruments, such as forex, stock, bonds...
 
-<img alt="reporting-custom-chart/candlestick" title="reporting-custom-chart/candlestick" src="https://cdn.holistics.io/product/reporting-custom-chart/candlestick-20241031-360.png" width="900" height="600" />
+<!-- <img alt="reporting-custom-chart/candlestick" title="reporting-custom-chart/candlestick" src="https://cdn.holistics.io/product/reporting-custom-chart/candlestick-20241031-360.png" width="900" height="600" /> -->
+<img alt="reporting-custom-chart/candlestick" title="reporting-custom-chart/candlestick" src="https://media.holistics.io/e39cf75c-candlestick-chart.png" width="900" height="600" />
 
 <div className="chart-definition-code chart-definition-code--with-footer">
 
 ```aml
 CustomChartDef candlestick_chart {
   label: 'Candlestick Chart'
-  description: "Candlestick chart is essentially multiple box plots placed next to one another into a sequence. It is often employed in to visualize price movement of financial instruments, such as forex, stock, bonds..."
+  description: 'To visualize the open, high, low, and close price movement of financial instruments over time.'
   fields {
     field date {
-      type: "dimension"
-      label: "Date field"
+      label: 'Date'
+      type: 'dimension'
+      data_type: 'date'
+      sort {
+        apply_order: 1
+        direction: 'asc'
+      }
     }
     field low {
-      type: "dimension"
-      label: "Low price"
+      label: 'Low'
+      type: 'measure'
+      data_type: 'number'
+      sort {
+        apply_order: 2
+        direction: 'asc'
+      }
     }
     field high {
-      type: "dimension"
-      label: "High price"
+      label: 'High'
+      type: 'measure'
+      data_type: 'number'
+      sort {
+        apply_order: 3
+        direction: 'asc'
+      }
     }
     field open {
-      type: "dimension"
-      label: "Open price"
+      label: 'Open'
+      type: 'measure'
+      data_type: 'number'
+      sort {
+        apply_order: 4
+        direction: 'asc'
+      }
     }
     field close {
-      type: "dimension"
-      label: "Close price"
+      label: 'Close'
+      type: 'measure'
+      data_type: 'number'
+      sort {
+        apply_order: 5
+        direction: 'asc'
+      }
     }
   }
 
@@ -82,12 +110,8 @@ CustomChartDef candlestick_chart {
     ],
     "encoding": {
       "x": {
-        "axis": {
-          "format": "%m/%d",
-          "labelAngle": -45
-        },
         "type": "temporal",
-        "field": @{fields.date.name},
+        "field": @{fields.date.name}
       },
       "y": {
         "axis": {
@@ -100,11 +124,30 @@ CustomChartDef candlestick_chart {
       },
       "color": {
         "condition": {
-          "test": "datum.@{fields.open.name} < datum.@{fields.close.name}",
+          "test": "datum['@{fields.open.name}'] < datum['@{fields.close.name}']",
           "value": @{options.green_candle.value}
         },
         "value": @{options.red_candle.value}
       }
+    },
+    "config": {
+      "background": null,
+      "view": {"stroke": null},
+      "font": "Inter",
+      "axis": {
+        "title": null,
+        "ticks": false,
+        "labelPadding": 10,
+        "labelFontSize": 11,
+        "labelColor": "#858B9E",
+        "titleColor": "#858B9E",
+        "labelOverlap": "parity",
+        "gridDash": [8, 3],
+        "gridColor": "#F4F6F8",
+        "domainColor": "#bec1cb"
+      },
+      "axisX": {"grid": false, "format": "%b %Y", "labelAngle": 0},
+      "axisY": {"domain": false, "grid": true}
     }
   };;
 }

@@ -2,6 +2,8 @@
 title: Slope Chart
 description: "A slope chart compares each category's value at two points in time, making increases, decreases, and rank changes immediately visible."
 # TODO: add a real thumbnail
+sidebar_custom_props:
+  image: https://media.holistics.io/0d9c7893-slope-chart.png
 # sidebar_custom_props:
 #   image: https://cdn.holistics.io/docs/custom-chart/library/slope-chart.png
 ---
@@ -10,14 +12,14 @@ A slope chart answers "who went up, who went down, and by how much?" between two
 
 If you feed it more than two periods, it automatically compares the first and last, ignoring the ones in between. It works best with roughly 10 or fewer categories; for many categories use the [Faceted Sparkline](/docs/charts/custom-charts/library/faceted-sparkline), and for rank stories over many periods use the [Bump Chart](/docs/charts/custom-charts/library/bump-chart). Hovering a line or label highlights that category and fades the rest.
 
-<!-- TODO: add a screenshot of the rendered chart here -->
+![](https://media.holistics.io/0d9c7893-slope-chart.png)
 
 <div className="chart-definition-code">
 
 ```aml
 CustomChartDef slope_chart {
   label: 'Slope Chart'
-  description: 'Use this chart to compare each category at two points in time, with lines colored by direction of change and labeled at both ends.'
+  description: 'To compare each category at two points in time, with lines colored by direction of change and labeled at both ends.'
 
   fields {
     field period {
@@ -29,8 +31,8 @@ CustomChartDef slope_chart {
       }
     }
 
-    field category {
-      label: 'Category'
+    field dimension {
+      label: 'Dimension'
       type: 'dimension'
       sort {
         apply_order: 2
@@ -41,7 +43,6 @@ CustomChartDef slope_chart {
     field value {
       label: 'Value'
       type: 'measure'
-      data_type: 'number'
       sort {
         apply_order: 3
         direction: 'asc'
@@ -71,9 +72,6 @@ CustomChartDef slope_chart {
 
   template: @vg {
     "$schema": "https://vega.github.io/schema/vega/v5.json",
-    "description": "Two-endpoint slope chart with direction coloring and direct labels.",
-    "autosize": "none",
-    "padding": 0,
     "signals": [
       {
         "name": "width",
@@ -109,7 +107,7 @@ CustomChartDef slope_chart {
         "values": @{values},
         "transform": [
           {"type": "formula", "expr": "datum['@{fields.period.name}']", "as": "period"},
-          {"type": "formula", "expr": "datum['@{fields.category.name}']", "as": "category"},
+          {"type": "formula", "expr": "datum['@{fields.dimension.name}']", "as": "category"},
           {"type": "formula", "expr": "datum['@{fields.value.name}']", "as": "amount"},
           {"type": "filter", "expr": "datum.amount != null"}
         ]
@@ -237,16 +235,7 @@ CustomChartDef slope_chart {
       }
     ],
     "axes": [
-      {
-        "orient": "bottom",
-        "scale": "x",
-        "domain": false,
-        "ticks": false,
-        "labelFontSize": 12,
-        "labelFontWeight": 600,
-        "labelPadding": 8,
-        "offset": -22
-      }
+      {"orient": "bottom", "scale": "x", "offset": -22}
     ],
     "marks": [
       {
@@ -336,7 +325,10 @@ CustomChartDef slope_chart {
           }
         }
       }
-    ]
+    ],
+    "config": {
+      "axis": {"domain": false, "ticks": false, "labelFontSize": 12, "labelFontWeight": 600, "labelPadding": 8}
+    }
   };;
 }
 ```

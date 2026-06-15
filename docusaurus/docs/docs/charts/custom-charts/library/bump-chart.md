@@ -2,32 +2,46 @@
 title: Bump Chart
 description: "A bump chart tracks how categories rank against each other over time, highlighting overtakes and trend reversals."
 # TODO: add a real thumbnail
+sidebar_custom_props:
+  image: https://media.holistics.io/7461ed58-bump-chart.png
 # sidebar_custom_props:
 #   image: https://cdn.holistics.io/docs/custom-chart/library/bump-chart.png
 ---
 
 A bump chart tracks how categories rank against each other over time, highlighting overtakes and trend reversals. Use it for questions like "which products have been our top sellers each month?" where the rank matters more than the raw value. This template uses full Vega (`@vg`) so hovering a point or legend entry highlights that category's line and fades the others.
 
-<!-- TODO: add a screenshot of the rendered chart here -->
+![](https://media.holistics.io/7461ed58-bump-chart.png)
 
 <div className="chart-definition-code">
 
 ```aml
 CustomChartDef bump_chart {
   label: 'Bump Chart'
-  description: "A bump chart that tracks category rankings over time, highlighting the hovered category and fading the others."
+  description: 'To track how categories rank against each other over time, highlighting overtakes and trend reversals.'
   fields {
     field period {
-      type: 'dimension'
       label: 'Period'
-    }
-    field category {
       type: 'dimension'
-      label: 'Category'
+      sort {
+        apply_order: 1
+        direction: 'asc'
+      }
+    }
+    field dimension {
+      label: 'Dimension'
+      type: 'dimension'
+      sort {
+        apply_order: 2
+        direction: 'asc'
+      }
     }
     field value {
+      label: 'Value'
       type: 'measure'
-      label: 'Value (used for ranking)'
+      sort {
+        apply_order: 3
+        direction: 'desc'
+      }
     }
   }
   options {
@@ -54,9 +68,6 @@ CustomChartDef bump_chart {
   }
   template: @vg {
     "$schema": "https://vega.github.io/schema/vega/v5.json",
-    "description": "Bump chart with hover-to-highlight interaction and legend.",
-    "autosize": {"type": "fit", "contains": "padding"},
-    "padding": {"left": 5, "right": 5, "top": 5, "bottom": 5},
     "signals": [
       {
         "name": "width",
@@ -85,7 +96,7 @@ CustomChartDef bump_chart {
         "values": @{values},
         "transform": [
           {"type": "formula", "expr": "datum['@{fields.period.name}']", "as": "period"},
-          {"type": "formula", "expr": "datum['@{fields.category.name}']", "as": "category"},
+          {"type": "formula", "expr": "datum['@{fields.dimension.name}']", "as": "category"},
           {"type": "formula", "expr": "datum['@{fields.value.name}']", "as": "amount"},
           {
             "type": "window",
@@ -122,35 +133,13 @@ CustomChartDef bump_chart {
       }
     ],
     "axes": [
-      {
-        "orient": "bottom",
-        "scale": "x",
-        "labelAngle": 0,
-        "domain": false,
-        "ticks": false,
-        "labelPadding": 8,
-        "labelFontSize": 12
-      },
-      {
-        "orient": "left",
-        "scale": "y",
-        "title": "Rank",
-        "domain": false,
-        "ticks": false,
-        "labelPadding": 8,
-        "labelFontSize": 12,
-        "titleFontSize": 12,
-        "grid": true,
-        "gridColor": "#F3F4F6"
-      }
+      {"orient": "bottom", "scale": "x"},
+      {"orient": "left", "scale": "y", "title": "Rank"}
     ],
     "legends": [
       {
         "fill": "color",
-        "orient": "top",
-        "direction": "horizontal",
         "title": null,
-        "symbolType": "circle",
         "encode": {
           "symbols": {
             "name": "legendSymbol",
@@ -206,7 +195,31 @@ CustomChartDef bump_chart {
           }
         ]
       }
-    ]
+    ],
+    "config": {
+      "background": null,
+      "axis": {
+        "domain": false,
+        "ticks": false,
+        "labelPadding": 10,
+        "labelColor": "#858B9E",
+        "labelFont": "Inter",
+        "labelFontSize": 11,
+        "titleColor": "#858B9E",
+        "titleFont": "Inter",
+        "titleFontSize": 11
+      },
+      "axisX": {"labelAngle": 0},
+      "axisY": {"grid": true, "gridDash": [8, 3], "gridColor": "#F4F6F8"},
+      "legend": {
+        "orient": "top",
+        "direction": "horizontal",
+        "symbolType": "circle",
+        "labelColor": "#858B9E",
+        "labelFont": "Inter",
+        "labelFontSize": 11
+      }
+    }
   }
   ;;
 }

@@ -2,6 +2,8 @@
 title: Control Chart (XmR)
 description: "An XmR process behaviour chart that separates routine variation from real change, flagging signals with three detection rules."
 # TODO: add a real thumbnail
+sidebar_custom_props:
+  image: https://media.holistics.io/d7134102-control-chart.png
 # sidebar_custom_props:
 #   image: https://cdn.holistics.io/docs/custom-chart/library/control-chart.png
 ---
@@ -10,14 +12,14 @@ A control chart (XmR, also called a process behaviour chart) answers "did someth
 
 Following the XmR method, limits come from the average moving range, not the standard deviation, and points are flagged by three rules: outside the process limits (strong signal, red), three of four successive points closer to a limit than the center line (moderate, orange), and eight or more consecutive points on one side of the center line (weak, yellow).
 
-<!-- TODO: add a screenshot of the rendered chart here -->
+![](https://media.holistics.io/d7134102-control-chart.png)
 
 <div className="chart-definition-code">
 
 ```aml
 CustomChartDef control_chart {
   label: 'Control Chart (XmR)'
-  description: 'Use this chart to separate routine variation from real change, with XmR process limits and color-coded signal detection rules.'
+  description: 'To separate routine variation from real change, with XmR process limits and color-coded signal detection rules.'
 
   fields {
     field period {
@@ -32,7 +34,6 @@ CustomChartDef control_chart {
     field value {
       label: 'Value'
       type: 'measure'
-      data_type: 'number'
       sort {
         apply_order: 2
         direction: 'asc'
@@ -62,9 +63,6 @@ CustomChartDef control_chart {
 
   template: @vg {
     "$schema": "https://vega.github.io/schema/vega/v5.json",
-    "description": "XmR process behaviour chart: X panel with natural process limits, Moving Range panel, and color-coded signal rules.",
-    "autosize": "none",
-    "padding": {"left": 44, "top": 6, "right": 8, "bottom": 4},
     "signals": [
       {
         "name": "width",
@@ -183,15 +181,7 @@ CustomChartDef control_chart {
       }
     ],
     "axes": [
-      {
-        "orient": "bottom",
-        "scale": "x",
-        "domain": false,
-        "ticks": false,
-        "labelPadding": 8,
-        "labelFontSize": 12,
-        "labelOverlap": true
-      }
+      {"orient": "bottom", "scale": "x"}
     ],
     "marks": [
       {
@@ -303,16 +293,7 @@ CustomChartDef control_chart {
           }
         ],
         "axes": [
-          {
-            "orient": "left",
-            "scale": "yx",
-            "domain": false,
-            "ticks": false,
-            "labelFontSize": 12,
-            "labelPadding": 8,
-            "grid": true,
-            "gridColor": "#F3F4F6"
-          }
+          {"orient": "left", "scale": "yx"}
         ],
         "marks": [
           {
@@ -482,17 +463,7 @@ CustomChartDef control_chart {
           }
         ],
         "axes": [
-          {
-            "orient": "left",
-            "scale": "ymr",
-            "domain": false,
-            "ticks": false,
-            "labelFontSize": 12,
-            "labelPadding": 8,
-            "grid": true,
-            "gridColor": "#F3F4F6",
-            "tickCount": 3
-          }
+          {"orient": "left", "scale": "ymr", "tickCount": 3}
         ],
         "marks": [
           {
@@ -585,7 +556,23 @@ CustomChartDef control_chart {
           }
         ]
       }
-    ]
+    ],
+    "config": {
+      "background": null,
+      "axis": {
+        "domain": false,
+        "ticks": false,
+        "labelPadding": 10,
+        "labelColor": "#858B9E",
+        "labelFont": "Inter",
+        "labelFontSize": 11,
+        "titleColor": "#858B9E",
+        "titleFont": "Inter",
+        "titleFontSize": 11
+      },
+      "axisX": {"labelOverlap": true},
+      "axisY": {"grid": true, "gridDash": [8, 3], "gridColor": "#F4F6F8"}
+    }
   };;
 }
 ```

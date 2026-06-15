@@ -3,7 +3,9 @@ title: Chord Diagram
 description: "Chord Diagram visualizes flows, directions and magnitude between a set of categories."
 sidebar_position: 99
 sidebar_custom_props:
-  image: https://cdn.holistics.io/product/reporting-chord-diagram-20260413-870.png
+  image: https://media.holistics.io/7465db80-chord-diagram.png
+# sidebar_custom_props:
+#   image: https://cdn.holistics.io/product/reporting-chord-diagram-20260413-870.png
 ---
 
 Chord Diagram visualizes **flows, directions and magnitude** between a set of categories.
@@ -18,28 +20,39 @@ Use a Chord Diagram when:
 - The main goal is to highlight **interconnectedness**
 - Your data contains **source-target pairs** with values, for example, country-to-country trade or customer movement between subscription plans
 
-<img alt="reporting-custom-chart/chord-diagram" title="reporting-custom-chart/chord-diagram" src="https://cdn.holistics.io/product/reporting-chord-diagram-20260413-870.png" width="900" height="600" />
+<!-- <img alt="reporting-custom-chart/chord-diagram" title="reporting-custom-chart/chord-diagram" src="https://cdn.holistics.io/product/reporting-chord-diagram-20260413-870.png" width="900" height="600" /> -->
+<img alt="reporting-custom-chart/chord-diagram" title="reporting-custom-chart/chord-diagram" src="https://media.holistics.io/7465db80-chord-diagram.png" width="900" height="600" />
 
 <div className="chart-definition-code chart-definition-code--with-footer">
 
 ```aml
 CustomChartDef chord_diagram {
   label: 'Chord Diagram'
-  description: "Chord Diagram visualizes flows, directions and magnitude between a set of categories."
+  description: 'To visualize the flows, directions, and magnitude of source-target relationships between a set of categories.'
   fields {
     field source {
-      type: "dimension"
-      label: "Source"
-      data_type: "string"
+      label: 'Source'
+      type: 'dimension'
+      sort {
+        apply_order: 1
+        direction: 'asc'
+      }
     }
     field target {
-      type: "dimension"
-      label: "Target"
-      data_type: "string"
+      label: 'Target'
+      type: 'dimension'
+      sort {
+        apply_order: 2
+        direction: 'asc'
+      }
     }
     field value {
-      type: "measure"
-      label: "Flow value"
+      label: 'Value'
+      type: 'measure'
+      sort {
+        apply_order: 3
+        direction: 'desc'
+      }
     }
   }
   options {

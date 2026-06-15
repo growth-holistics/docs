@@ -2,28 +2,38 @@
 title: Pareto Chart
 description: "A Pareto chart combines sorted bars with a cumulative percentage line to show which categories contribute most of the total."
 # TODO: add a real thumbnail
+sidebar_custom_props:
+  image: https://media.holistics.io/7e02370f-pareto-chart.png
 # sidebar_custom_props:
 #   image: https://cdn.holistics.io/docs/custom-chart/library/pareto-chart.png
 ---
 
 A Pareto chart combines sorted bars with a cumulative percentage line to show which categories contribute most of the total. It answers 80/20 questions like "which customers drive most of our revenue?" at a glance.
 
-<!-- TODO: add a screenshot of the rendered chart here -->
+![](https://media.holistics.io/7e02370f-pareto-chart.png)
 
 <div className="chart-definition-code">
 
 ```aml
 CustomChartDef pareto_chart {
   label: 'Pareto Chart'
-  description: "A Pareto chart combines sorted bars with a cumulative percentage line to show which categories contribute most of the total."
+  description: 'To combine sorted bars with a cumulative percentage line and reveal which categories contribute most of the total.'
   fields {
-    field category {
+    field dimension {
+      label: 'Dimension'
       type: 'dimension'
-      label: 'Category'
+      sort {
+        apply_order: 1
+        direction: 'asc'
+      }
     }
     field value {
-      type: 'measure'
       label: 'Value'
+      type: 'measure'
+      sort {
+        apply_order: 2
+        direction: 'desc'
+      }
     }
   }
   options {
@@ -78,18 +88,10 @@ CustomChartDef pareto_chart {
     ],
     "encoding": {
       "x": {
-        "field": @{fields.category.name},
+        "field": @{fields.dimension.name},
         "type": "nominal",
         "sort": {"field": @{fields.value.name}, "order": "descending"},
-        "title": null,
-        "scale": {"paddingInner": 0.25},
-        "axis": {
-          "labelOverlap": true,
-          "domain": false,
-          "ticks": false,
-          "grid": false,
-          "labelPadding": 8
-        }
+        "scale": {"paddingInner": 0.25}
       }
     },
     "layer": [
@@ -106,15 +108,14 @@ CustomChartDef pareto_chart {
             "axis": {
               "format": @{fields.value.format},
               "formatType": "holisticsFormat",
-              "domain": false,
-              "tickColor": "#E5E7EB",
               "grid": true,
-              "gridColor": "#F3F4F6",
+              "gridDash": [8, 3],
+              "gridColor": "#F4F6F8",
               "gridOpacity": 1
             }
           },
           "tooltip": [
-            {"field": @{fields.category.name}, "type": "nominal", "title": "Category"},
+            {"field": @{fields.dimension.name}, "type": "nominal", "title": "Category"},
             {"field": @{fields.value.name}, "type": "quantitative", "title": "Value", "format": @{fields.value.format}, "formatType": "holisticsFormat"},
             {"field": "item_share", "type": "quantitative", "title": "Share of Total", "format": ".1%"},
             {"field": "cumulative_percent", "type": "quantitative", "title": "Cumulative", "format": ".1%"}
@@ -138,14 +139,12 @@ CustomChartDef pareto_chart {
               "title": "Cumulative %",
               "orient": "right",
               "titleColor": @{options.line_color.value},
-              "domain": false,
-              "tickColor": "#E5E7EB",
               "grid": false
             },
             "scale": {"domain": [0, 1]}
           },
           "tooltip": [
-            {"field": @{fields.category.name}, "type": "nominal", "title": "Category"},
+            {"field": @{fields.dimension.name}, "type": "nominal", "title": "Category"},
             {"field": "cumulative_percent", "type": "quantitative", "title": "Cumulative", "format": ".1%"}
           ]
         }
@@ -184,19 +183,30 @@ CustomChartDef pareto_chart {
     "resolve": {"scale": {"y": "independent"}},
     "config": {
       "background": null,
-      "view": {
-        "stroke": null
-      },
+      "view": {"stroke": null},
+      "font": "Inter",
       "axis": {
-        "labelFontSize": 12,
-        "titleFontSize": 12,
-        "labelFontWeight": 400,
-        "titleFontWeight": 500
+        "domain": false,
+        "ticks": false,
+        "labelPadding": 10,
+        "labelFontSize": 11,
+        "labelColor": "#858B9E",
+        "titleFontSize": 11,
+        "titleColor": "#858B9E"
+      },
+      "axisX": {
+        "title": null,
+        "grid": false,
+        "labelOverlap": "parity",
+        "labelAngle": -45,
+        "domainColor": "#bec1cb"
+      },
+      "axisY": {
+        "domain": false
       },
       "legend": {
-        "labelFontSize": 12,
-        "titleFontSize": 12,
-        "labelFontWeight": 400,
+        "labelFontSize": 11,
+        "labelColor": "#858B9E",
         "symbolStrokeWidth": 0
       },
       "bar": {
