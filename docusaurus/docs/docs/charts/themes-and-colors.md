@@ -47,6 +47,8 @@ ColorPalette palette_name {
 }
 ```
 
+See [`ColorPalette` AML reference](/reference/aml/theme#colorpalette) for all available parameters.
+
 ### Apply a color palette
 
 Once defined, the palette is available in the **Edit** or **Explore** modal. To apply it to a chart, click its radio button in the **Visualization Settings**.
