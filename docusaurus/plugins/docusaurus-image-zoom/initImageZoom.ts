@@ -57,5 +57,5 @@ export function onRouteDidUpdate(): void {
     customSize: '100%',
     bgOpacity: 0.95,
     scaleBase: 0.8,
-  }).listen('.markdown img:not([data-svg-zoom])');
+  }).listen('.markdown img:not([data-svg-zoom]):not([data-no-zoom])');
 }

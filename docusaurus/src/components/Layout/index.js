@@ -24,7 +24,7 @@ function CardIcon({icon}) {
 // Videos lazy-load and autoplay (muted, looping) only while on screen; YouTube
 // shows its poster frame; images render as-is. Trimmed down from the handbook's
 // teaser: thumbnail only, no expand/lightbox.
-function CardMedia({media, title}) {
+function CardMedia({media, title, mediaRatio}) {
   const ref = useRef(null);
   const isVideo = media && media.type === 'video';
   // Depend on the primitive src, not the `media` object: callers pass `media`
@@ -77,6 +77,7 @@ function CardMedia({media, title}) {
         src={`https://img.youtube.com/vi/${ytId}/hqdefault.jpg`}
         alt={title ? `${title} preview` : ''}
         loading="lazy"
+        data-no-zoom=""
       />
     );
   } else {
@@ -86,11 +87,18 @@ function CardMedia({media, title}) {
         src={media.src}
         alt={title ? `${title} preview` : ''}
         loading="lazy"
+        data-no-zoom=""
       />
     );
   }
 
-  return <div className={styles.cardMedia}>{inner}</div>;
+  return (
+    <div
+      className={styles.cardMedia}
+      style={mediaRatio ? {aspectRatio: mediaRatio} : undefined}>
+      {inner}
+    </div>
+  );
 }
 
 export function Hero({title, subtitle, image, imageAlt, children}) {
@@ -119,7 +127,7 @@ export function CardGrid({cols = 2, children}) {
   );
 }
 
-export function Card({title, href, icon, badge, cta, media, children}) {
+export function Card({title, href, icon, badge, cta, media, mediaRatio, children}) {
   const inner = (
     <>
       {(icon || title) && (
@@ -130,7 +138,7 @@ export function Card({title, href, icon, badge, cta, media, children}) {
       )}
       {badge && <span className={styles.cardBadge}>{badge}</span>}
       {children && <div className={styles.cardBody}>{children}</div>}
-      <CardMedia media={media} title={title} />
+      <CardMedia media={media} title={title} mediaRatio={mediaRatio} />
       {href && cta && <span className={styles.cardArrow}>{cta} →</span>}
     </>
   );

@@ -170,6 +170,9 @@ html[data-theme='dark'] .cardBadge {
 /* Optional thumbnail (video / youtube / image). Sits between the blurb and cta. */
 .cardMedia {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin-top: 0.2rem;
   aspect-ratio: 16 / 9;
   border-radius: 0.5rem;
@@ -185,8 +188,16 @@ html[data-theme='dark'] .cardBadge {
   object-fit: cover;
   background: #000;
 }
+/* Image thumbnails fit fully inside the box (letterboxed, never cropped) for any
+   aspect ratio. Uses max-width/height + auto so it survives the global
+   `article img { height: auto !important }` rule that would otherwise break
+   object-fit and let the image overflow and clip. */
 .cardMediaContain {
   object-fit: contain;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100%;
+  max-height: 100%;
   background: #fff;
 }
 .cardArrow {
