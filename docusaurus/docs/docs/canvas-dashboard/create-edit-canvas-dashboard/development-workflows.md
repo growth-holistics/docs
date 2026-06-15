@@ -24,17 +24,17 @@ If your changes are minor and only affect a single dashboard, editing directly i
 - You’re confident with your changes and want them available immediately.
 - You wish to avoid dealing with the git workflow: your changes are presented as a commit in master.
 
-<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/product/modeling-edit-canvas-dashboard-on-production.png" width="2000" height="607" />
+<img alt="" title="" src="https://cdn.holistics.io/product/modeling-edit-canvas-dashboard-on-production.png" width="2000" height="607" />
 
 **Step 1: Navigate to the dashboard you wish to update**
 
 **Step 2: Click the Edit button**
 
-<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/product/modeling-edit-dashboard-edit-button.png" width="2000" height="607" />
+<img alt="" title="" src="https://cdn.holistics.io/product/modeling-edit-dashboard-edit-button.png" width="2000" height="607" />
 
 **Step 3: Edit your dashboard right on Reporting**
 
-<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/product/modeling-edit-dashboard-save-button.png" width="2000" height="607" />
+<img alt="" title="" src="https://cdn.holistics.io/product/modeling-edit-dashboard-save-button.png" width="2000" height="607" />
 
 :::tip Development in Reporting 
 Please refer to the [Development in Reporting ](/docs/canvas-dashboard/create-edit-canvas-dashboard/in-reporting) document for more information.
@@ -55,7 +55,7 @@ For more complex updates involving multiple files or when you need team review, 
 
 If your current work-in-progress (WIP) changes may affect the dashboard:
 
-<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/product/modeling-modeling-current-branch.png" width="2000" height="607" />
+<img alt="" title="" src="https://cdn.holistics.io/product/modeling-modeling-current-branch.png" width="2000" height="607" />
 
 **Step 1:  Commit Current WIP:** Save your ongoing work.
 
@@ -76,7 +76,7 @@ If your current work-in-progress (WIP) changes may affect the dashboard:
 
 By handling features and fixes in separate branches, you can work on multiple updates simultaneously and maintain a clean `main` branch free from questionable code:
 
-<img alt="" title="" src="https://holistics-cdn.s3.amazonaws.com/product/modeling-modeling-new-branch.png" width="2000" height="607" />
+<img alt="" title="" src="https://cdn.holistics.io/product/modeling-modeling-new-branch.png" width="2000" height="607" />
 
 **Step 1: Commit Current WIP:** Save your ongoing work.
 
