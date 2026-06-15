@@ -47,9 +47,10 @@ CustomChartDef chart_name {
 
 | Property | Type | Required | Description |
 |---|---|---|---|
-| `chart_name` | identifier | Yes | Unique AML identifier for the definition. Must be snake_case (e.g. `my_bar_chart`). |
-| `label` | string | Yes | Display name shown in the chart picker. |
-| `description` | string | No | Short description shown in the chart picker. |
+| `chart_name` | identifier | Yes | Unique AML identifier for the definition. Must be snake_case (e.g. `my_bar_chart`) |
+| `label` | string | Yes | Display name shown in the chart picker |
+| `description` | string | No | Short description shown in the chart picker |
+| `icon` | string | No | Icon shown in the chart picker |
 
 ## Runtime data
 
