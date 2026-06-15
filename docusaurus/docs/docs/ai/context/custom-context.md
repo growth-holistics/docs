@@ -50,7 +50,7 @@ const ai_context = @md
 
 ### Customize context by team
 
-Context can be dynamic. Reference user attributes to give different teams responses tailored to their workflows and datasets.
+Context can be dynamic. Reference [AML user attributes and variables](/reference/aml/user-attributes-and-variables) to give different teams responses tailored to their workflows and datasets.
 
 ```aml
 const product_context = '''

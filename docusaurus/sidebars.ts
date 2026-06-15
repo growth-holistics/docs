@@ -1548,6 +1548,7 @@ const sidebars = {
             "reference/aml/partial",
             "reference/aml/string-interpolation",
             "reference/aml/if-else",
+            "reference/aml/user-attributes-and-variables",
             "reference/aml/module",
           ],
         },

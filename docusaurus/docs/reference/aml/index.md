@@ -39,6 +39,7 @@ AML is a declarative language for defining semantic models. The sidebar groups b
 - **[Partial](/reference/aml/partial)**: composable object fragments
 - **[If-else](/reference/aml/if-else)**: conditional logic
 - **[String Interpolation](/reference/aml/string-interpolation)**: dynamic string values
+- **[User Attributes and Variables](/reference/aml/user-attributes-and-variables)**: runtime context from users and Git environments
 
 ## Quick start
 
