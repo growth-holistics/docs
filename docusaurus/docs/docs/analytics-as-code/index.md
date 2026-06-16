@@ -3,7 +3,12 @@ title: "Analytics-as-Code"
 sidebar_label: "Overview"
 slug: "/docs/analytics-as-code/"
 description: "Analytics-as-code is the durability backbone behind Holistics' expressive semantic layer. Every definition is code, version-controlled, and reviewable, which unlocks governance, composability, developer ergonomics, AI extensibility, and automation."
+hide_title: true
 ---
+
+<Hero
+  title="Analytics-as-Code"
+  subtitle="Every definition is code in Git: version-controlled, reviewable, and durable inside modern engineering workflows." />
 
 Analytics-as-code is the **durability backbone** behind Holistics' programmable semantic layer ([AML](/reference/aml/)) and composable query language ([AQL](/as-code/aql/)). The semantic layer is what lets AI and humans reason from real business definitions; analytics-as-code is what keeps those definitions durable, evolvable, and useful inside modern engineering workflows.
 
@@ -59,26 +64,81 @@ See [Why Holistics AI is reliable](/docs/ai/architecture) for the mechanism in d
 ## Where to go from here
 
 ### The basics
-- [Version Control with Git](/docs/git-version-control/): branches, history, rollback
-- [Quickstart](/docs/quickstart): end-to-end: connect, model, develop, publish
-- [Code Deployment (Dev/Prod)](/docs/development/dev-prod-mode): how dev and prod separation works
+
+Get comfortable with the core code workflow: version control, the end-to-end loop, and how dev and prod stay separate.
+
+<CardGrid cols={3}>
+  <Card title="Version control with Git" href="/docs/git-version-control/" cta="Read the guide">
+    Branches, history, and rollback for your analytics code base.
+  </Card>
+  <Card title="Quickstart" href="/docs/quickstart" badge="Start here" cta="Try it end to end">
+    Connect, model, develop, and publish in one pass.
+  </Card>
+  <Card title="Code deployment (dev/prod)" href="/docs/development/dev-prod-mode" cta="Read the guide">
+    How dev and prod separation works when you ship changes.
+  </Card>
+</CardGrid>
 
 ### Code review
-- [Pull Request Workflow](/docs/continuous-integration/pr-workflow-auto-deploy): the PR loop in Holistics
-- [GitHub PR Workflow](/docs/continuous-integration/github-pr-workflow): connect with GitHub
-- [GitLab MR Workflow](/docs/continuous-integration/gitlab-mr-workflow): connect with GitLab
-- [Code Search](/docs/development/code-search): search across your analytics code base
+
+Wrong logic shouldn't merge silently. Bring pull request review to your business definitions, with GitHub or GitLab.
+
+<CardGrid cols={2}>
+  <Card title="Pull request workflow" href="/docs/continuous-integration/pr-workflow-auto-deploy" cta="Read the guide">
+    The PR loop in Holistics, from branch to merge.
+  </Card>
+  <Card title="GitHub PR workflow" href="/docs/continuous-integration/github-pr-workflow" cta="Connect GitHub">
+    Wire up pull requests against a GitHub repository.
+  </Card>
+  <Card title="GitLab MR workflow" href="/docs/continuous-integration/gitlab-mr-workflow" cta="Connect GitLab">
+    Wire up merge requests against a GitLab repository.
+  </Card>
+  <Card title="Code search" href="/docs/development/code-search" cta="Read the guide">
+    Search across your analytics code base to find what to review.
+  </Card>
+</CardGrid>
 
 ### CI/CD
-- [CI/CD Overview](/docs/continuous-integration/): automated validation and deployment
-- [Validation API](/docs/continuous-integration/validation-api): validate AML changes in your CI pipeline
-- [Auto-publish](/docs/continuous-integration/auto-publish): automatic deployment after merge
+
+Automate validation and deployment so breaks get caught before users do.
+
+<CardGrid cols={3}>
+  <Card title="CI/CD overview" href="/docs/continuous-integration/" cta="Read the guide">
+    Automated validation and deployment for analytics code.
+  </Card>
+  <Card title="Validation API" href="/docs/continuous-integration/validation-api" cta="Read the guide">
+    Validate AML changes inside your own CI pipeline.
+  </Card>
+  <Card title="Auto-publish" href="/docs/continuous-integration/auto-publish" cta="Read the guide">
+    Deploy automatically once a change is merged.
+  </Card>
+</CardGrid>
 
 ### Multi-environment
-- [Dynamic Data Sources](/docs/development/dynamic-data-source): different warehouses per environment
-- [Dynamic Schemas](/docs/development/dynamic-schema): different schemas per environment
-- [Dynamic Environments](/docs/continuous-integration/dynamic-dev-prod-environment): full env promotion patterns
+
+Run dev, staging, and prod against different warehouses and schemas, with a real promotion workflow.
+
+<CardGrid cols={3}>
+  <Card title="Dynamic data sources" href="/docs/development/dynamic-data-source" cta="Read the guide">
+    Point each environment at a different warehouse.
+  </Card>
+  <Card title="Dynamic schemas" href="/docs/development/dynamic-schema" cta="Read the guide">
+    Use a different schema per environment.
+  </Card>
+  <Card title="Dynamic environments" href="/docs/continuous-integration/dynamic-dev-prod-environment" cta="Read the guide">
+    Full environment promotion patterns, including per-branch envs.
+  </Card>
+</CardGrid>
 
 ### Integrations
-- [dbt Integration](/docs/dbt-integration/): work alongside dbt for transformation
-- [Local Agentic Dev](/docs/development/local-agentic-development): work in your editor (or with a coding agent) using the Holistics CLI
+
+Fit Holistics into the rest of your stack and your local editor workflow.
+
+<CardGrid cols={2}>
+  <Card title="dbt integration" href="/docs/dbt-integration/" cta="Read the guide">
+    Work alongside dbt for upstream transformation.
+  </Card>
+  <Card title="Local agentic dev" href="/docs/development/local-agentic-development" cta="Read the guide">
+    Work in your editor (or with a coding agent) using the Holistics CLI.
+  </Card>
+</CardGrid>

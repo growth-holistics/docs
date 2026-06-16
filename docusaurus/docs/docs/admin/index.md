@@ -3,17 +3,39 @@ title: "Administration overview"
 sidebar_label: "Admin Overview"
 description: "Configure, secure, and operate your Holistics workspace."
 slug: /docs/admin
+hide_title: true
 ---
 
-This section covers everything administrators need to set up, secure, and operate Holistics. Most teams pick up these tasks in roughly the order below, but each part of the navigation stands on its own once you know which problem you're solving.
+<Hero
+  title="Administration"
+  subtitle="Everything you need to set up, secure, and operate your Holistics workspace." />
+
+This section covers the work administrators do in Holistics. Most teams pick up these tasks in roughly the order below, but each area stands on its own once you know which problem you're solving.
 
 ## What admins do in Holistics
-1. **Configure your workspace**: workspace-level settings, [row limits](/docs/admin/row-limits), [maintenance mode](/docs/admin/maintenance-mode), and your hosting region.
-2. **Manage users and permissions**: invite users, assign roles, control which data each user sees through row-level and column-level permissions. Start with the [Permission System](/docs/admin/permission-system).
-3. **Set up authentication**: password rules, 2FA, SSO via SAML, and automated user provisioning via SCIM. Start with [Authentication Methods](/docs/authentication).
-4. **Maintain security and compliance**: restrict access by IP, review audit logs, share security posture with reviewers. Start with [Data Security](/docs/security-compliance/data-security).
-5. **Operate the system**: tune performance, manage the job queue, monitor usage and health. Start with [Performance optimization](/docs/performance).
-6. **Manage billing**: subscriptions, invoices, plan changes. Start with [Billing](/docs/billing-and-subscriptions/billing).
+
+Admin work spans six areas, from configuring the workspace to managing users, security, day-to-day operations, and billing.
+
+<CardGrid cols={3}>
+  <Card title="Configure your workspace" href="/docs/admin/row-limits" cta="Configure settings">
+    Workspace-level settings: [row limits](/docs/admin/row-limits), [maintenance mode](/docs/admin/maintenance-mode), and your hosting region.
+  </Card>
+  <Card title="Manage users and permissions" href="/docs/admin/permission-system" badge="Start here" cta="Permission System">
+    Invite users, assign roles, and control which data each user sees through row-level and column-level permissions.
+  </Card>
+  <Card title="Set up authentication" href="/docs/authentication" cta="Authentication Methods">
+    Password rules, 2FA, SSO via SAML, and automated user provisioning via SCIM.
+  </Card>
+  <Card title="Maintain security and compliance" href="/docs/security-compliance/data-security" cta="Data Security">
+    Restrict access by IP, review audit logs, and share your security posture with reviewers.
+  </Card>
+  <Card title="Operate the system" href="/docs/performance" cta="Performance optimization">
+    Tune performance, manage the job queue, and monitor usage and health.
+  </Card>
+  <Card title="Manage billing" href="/docs/billing-and-subscriptions/billing" cta="Billing">
+    Subscriptions, invoices, and plan changes.
+  </Card>
+</CardGrid>
 
 ## The Admin Settings panel
 
@@ -33,7 +55,20 @@ The panel groups settings into:
 - **IP Whitelisting**: see [IP whitelisting](/docs/security-compliance/ip-whitelisting).
 
 ## Common starting points
-- **Setting up SSO?** Begin with the [SAML/SSO Overview](/docs/authentication/sso/).
-- **Investigating slow reports?** See [Performance optimization](/docs/performance) and the [Troubleshooting guide](/docs/performance/troubleshooting).
-- **Compliance or security review?** Pull together [Audit & Activity Logs](/docs/monitoring/activity-logs), [Data Security](/docs/security-compliance/data-security), [GDPR](/legal/gdpr), and [SOC 2](/docs/security-compliance/soc2).
-- **Need a hand?** See [Customer Support](/docs/customer-support/support-sla).
+
+The settings admins reach for most often.
+
+<CardGrid cols={2}>
+  <Card title="Setting up SSO?" href="/docs/authentication/sso/" cta="SAML/SSO Overview">
+    Begin with the overview of SAML-based single sign-on and provisioning.
+  </Card>
+  <Card title="Investigating slow reports?" href="/docs/performance" cta="Performance optimization">
+    Start with performance optimization, then dig into the [troubleshooting guide](/docs/performance/troubleshooting).
+  </Card>
+  <Card title="Compliance or security review?" href="/docs/security-compliance/data-security" cta="Data Security">
+    Pull together [audit logs](/docs/monitoring/activity-logs), [GDPR](/legal/gdpr), and [SOC 2](/docs/security-compliance/soc2).
+  </Card>
+  <Card title="Need a hand?" href="/docs/customer-support/support-sla" cta="Customer Support">
+    See how to reach support and what response times to expect.
+  </Card>
+</CardGrid>

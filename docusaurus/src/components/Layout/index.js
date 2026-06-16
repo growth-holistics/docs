@@ -148,7 +148,7 @@ export function Card({title, href, icon, badge, cta, time, steps, media, mediaRa
       {(icon || title) && (
         <div className={styles.cardHead}>
           <CardIcon icon={icon} />
-          {title && <h3 className={styles.cardTitle}>{title}</h3>}
+          {title && <h3 className={styles.cardTitle} style={{ marginTop: 0, marginBottom: 0 }}>{title}</h3>}
         </div>
       )}
       {(badge || time) && (

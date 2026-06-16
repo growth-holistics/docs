@@ -2,7 +2,12 @@
 title: Holistics API
 sidebar_label: Introduction
 description: "With Holistics API, you can integrate Holistics into your workflow, enabling data retrieval, schedule management, job triggering, and user provisioning"
+hide_title: true
 ---
+
+<Hero
+  title="Holistics API"
+  subtitle="Integrate Holistics into your own workflow: retrieve data, manage schedules, trigger jobs, and provision users." />
 
 ## Introduction
 
@@ -24,14 +29,24 @@ The latest API version is API v2.
 API v1 and below is considered legacy API. Legacy API is functional but is not in active development/ maintenance anymore.
 :::
 
-## Use Cases
+## Use cases
 
-While there are many possible ideas, these are some common use cases that you could use our API for:
+These are some of the most common things teams reach for the API to do.
 
-- **Get Report Data:** Use API to programmatically retrieve CSV, Excel data from any Holistics dashboard/chart. Useful if you need to pass live data to your other applications.
-- **Trigger data schedule executions:** Integrate with your own workflow, use our API or CLI to trigger [data schedule jobs](https://www.holistics.io/product/data-delivery/).
-- **Manage/CRUD of Dashboard Schedules:** Set up email report delivery to your customers when a new customer onboards.
-- **User Management** (upcoming): Automatic provision/deprovision of users via our API.
+<CardGrid cols={2}>
+  <Card title="Get report data" href="/api/v2/get-data" cta="Export widget data">
+    Programmatically export CSV or Excel data from any dashboard or chart, so you can pass live numbers to your other applications.
+  </Card>
+  <Card title="Trigger schedules" href="/api/v2/reference/data-schedules-submit-execute" cta="Execute a schedule">
+    Kick off data schedule jobs from your own workflow, on your own triggers, instead of waiting for the next scheduled run.
+  </Card>
+  <Card title="Manage dashboards" href="/api/v2/reference/dashboards-list" cta="Browse dashboard endpoints">
+    List, fetch, clone, and manage dashboards. Set up email report delivery to your customers when a new account onboards.
+  </Card>
+  <Card title="User management" href="/api/v2/reference/users-list" badge="Upcoming" cta="Browse user endpoints">
+    Provision and deprovision users programmatically to keep access in sync with your own systems.
+  </Card>
+</CardGrid>
 
 :::info
 Our API is currently work-in-progress, so some of the use cases/features might not be available. If you have an API use case you want to support/prioritize, please reach out to our Support.

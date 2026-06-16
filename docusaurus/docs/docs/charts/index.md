@@ -2,55 +2,154 @@
 title: "Visualizations"
 description: "Discover the comprehensive documentation on visualizations in Holistics. Simplify the process of creating effective visualizations for better data analysis"
 slug: /docs/visualizations
+hide_title: true
 ---
 
-Visualization is the representation of your raw data in graphical form. Please visit the following pages to find out more about our supported visualizations in Holistics.
+<Hero
+  title="Visualizations"
+  subtitle="Turn raw query results into charts, tables, and maps that surface the patterns in your data." />
+
+Visualization is the representation of your raw data in graphical form. Holistics supports a wide range of visualization types, from simple tables to fully custom charts, grouped here by the kind of data they're built for.
 
 ## Types of Visualizations
 
 ### Tables
-- [Data Table](/docs/charts/table)
-- [Pivot Table](/docs/charts/pivot-table)
-- [Cohort Retention](/docs/charts/cohort-retention)
-- [Conversion Funnel](/docs/charts/conversion-funnel)
-- [Metric Sheets](/docs/charts/metric-sheets)
 
-### Single Value, KPI, and Metrics
-- [KPI Metric](/docs/charts/metric-kpi)
-- [Gauge Chart](/docs/charts/gauge-chart)
+Tabular and grid-style visualizations for detailed, row-level data and structured breakdowns.
 
-### Line, Bar, and other charts
-- [Line Chart](/docs/charts/line-chart)
-- [Area Chart](/docs/charts/area-chart)
-- [Bar Chart](/docs/charts/bar-chart)
-- [Column Chart](/docs/charts/column-chart)
-- [Combination Chart](/docs/charts/combination-chart)
-- [Pie Chart & Donut Chart](/docs/charts/pie-chart-donut-chart)
-- [Scatter Chart](/docs/charts/scatter-chart)
-- [Bubble Chart](/docs/charts/bubble-chart)
-- [Pyramid Chart & Funnel Chart](/docs/charts/pyramid-chart-funnel-chart)
-- [Radar Chart](/docs/charts/radar-chart)
-- [Word Cloud](/docs/charts/word-cloud)
+<CardGrid cols={3}>
+  <Card title="Data table" icon="/img/chart-icons/table-color.svg" href="/docs/charts/table">
+    The default view: every row of your query result, sortable and formatted.
+  </Card>
+  <Card title="Pivot table" icon="/img/chart-icons/pivot-color.svg" href="/docs/charts/pivot-table">
+    Cross-tabulate values across rows and columns to compare groups.
+  </Card>
+  <Card title="Cohort retention" icon="/img/chart-icons/retention-heatmap-color.svg" href="/docs/charts/cohort-retention">
+    Track how groups of users behave over time after a starting event.
+  </Card>
+  <Card title="Conversion funnel" icon="/img/chart-icons/conversion-funnel-color.svg" href="/docs/charts/conversion-funnel">
+    Visualize drop-off across the steps of a multi-stage process.
+  </Card>
+  <Card title="Metric sheets" icon="/img/chart-icons/metric-sheet-color.svg" href="/docs/charts/metric-sheets">
+    A spreadsheet-style grid for laying out metrics side by side.
+  </Card>
+</CardGrid>
+
+### Single value, KPI, and metrics
+
+Compact visualizations for highlighting a single number or tracking it against a goal.
+
+<CardGrid cols={3}>
+  <Card title="KPI metric" icon="/img/chart-icons/metric-kpi-color.svg" href="/docs/charts/metric-kpi">
+    Show one headline number, with optional comparison and trend.
+  </Card>
+  <Card title="Gauge chart" icon="/img/chart-icons/gauge-color.svg" href="/docs/charts/gauge-chart">
+    Plot a value against a range to show progress toward a target.
+  </Card>
+</CardGrid>
+
+### Line, bar, and other charts
+
+The core chart library for trends, distributions, comparisons, and relationships.
+
+<CardGrid cols={3}>
+  <Card title="Line chart" icon="/img/chart-icons/line-color.svg" href="/docs/charts/line-chart">
+    Show how values change over a continuous dimension like time.
+  </Card>
+  <Card title="Area chart" icon="/img/chart-icons/area-color.svg" href="/docs/charts/area-chart">
+    A line chart with the area below filled in to emphasize volume.
+  </Card>
+  <Card title="Bar chart" icon="/img/chart-icons/bar-color.svg" href="/docs/charts/bar-chart">
+    Compare values across categories with horizontal bars.
+  </Card>
+  <Card title="Column chart" icon="/img/chart-icons/column-color.svg" href="/docs/charts/column-chart">
+    Compare values across categories with vertical columns.
+  </Card>
+  <Card title="Combination chart" icon="/img/chart-icons/combination-color.svg" href="/docs/charts/combination-chart">
+    Layer bars and lines together to plot two related measures.
+  </Card>
+  <Card title="Pie & donut chart" icon="/img/chart-icons/pie-color.svg" href="/docs/charts/pie-chart-donut-chart">
+    Show how parts make up a whole as proportional slices.
+  </Card>
+  <Card title="Scatter chart" icon="/img/chart-icons/scatter-color.svg" href="/docs/charts/scatter-chart">
+    Plot two measures against each other to spot correlation.
+  </Card>
+  <Card title="Bubble chart" icon="/img/chart-icons/bubble-color.svg" href="/docs/charts/bubble-chart">
+    A scatter chart with a third measure mapped to bubble size.
+  </Card>
+  <Card title="Pyramid & funnel chart" icon="/img/chart-icons/pyramid-color.svg" href="/docs/charts/pyramid-chart-funnel-chart">
+    Show staged or ranked values as tapering segments.
+  </Card>
+  <Card title="Radar chart" icon="/img/chart-icons/radar-color.svg" href="/docs/charts/radar-chart">
+    Compare several measures across categories on a circular axis.
+  </Card>
+  <Card title="Word cloud" icon="/img/chart-icons/wordcloud-color.svg" href="/docs/charts/word-cloud">
+    Size words by frequency to highlight prominent terms.
+  </Card>
+</CardGrid>
 
 ### Maps
-- [Geo Map](/docs/charts/map)
-  - [Point Map](/guides/map/create-point-map)
-  - [Heatmap](/docs/charts/geo-heatmap)
-  - [Filled Map](/guides/map/create-filled-map)
 
-### Dynamic Content Blocks
-- [Dynamic Content Blocks](/docs/charts/dynamic-content-block): Build custom, data-driven content using HTML/Markdown templates
-  - [Getting Started](/docs/charts/dynamic-content-blocks/getting-started)
-  - [Syntax Reference](/docs/charts/dynamic-content-blocks/syntax-reference)
-  - [Template Gallery](/docs/charts/dynamic-content-blocks/gallery)
+Geospatial visualizations for plotting data across locations and regions.
 
-### Custom Charts
-- [Custom Charts](/docs/charts/custom-charts)
-  - [Box Plot](/docs/charts/custom-charts/library/box-plot)
-  - [Candlestick Chart](/docs/charts/custom-charts/library/candlestick-chart)
-  - [Histogram](/docs/charts/custom-charts/library/histogram)
-  - [Waterfall Chart](/docs/charts/custom-charts/library/waterfall-chart)
-  - [See more...](/docs/charts/custom-charts/library/)
+<CardGrid cols={3}>
+  <Card title="Geo map" icon="/img/chart-icons/geo-map.svg" href="/docs/charts/map">
+    Plot your data on a geographic map. The starting point for all map types.
+  </Card>
+  <Card title="Point map" icon="/img/chart-icons/point-map-color.svg" href="/guides/map/create-point-map">
+    Drop a marker at each location to show individual data points.
+  </Card>
+  <Card title="Heatmap" icon="/img/chart-icons/heatmap-color.svg" href="/docs/charts/geo-heatmap">
+    Shade areas by density to reveal geographic hotspots.
+  </Card>
+  <Card title="Filled map" icon="/img/chart-icons/filled-map-color.svg" href="/guides/map/create-filled-map">
+    Color regions by value for choropleth-style comparisons.
+  </Card>
+</CardGrid>
+
+### Dynamic content blocks
+
+Build custom, data-driven content using HTML and Markdown templates.
+
+<CardGrid cols={3}>
+  <Card title="Dynamic content blocks" href="/docs/charts/dynamic-content-block">
+    Render data-driven content with your own HTML or Markdown templates.
+  </Card>
+  <Card title="Getting started" href="/docs/charts/dynamic-content-blocks/getting-started">
+    Set up your first dynamic content block step by step.
+  </Card>
+  <Card title="Syntax reference" href="/docs/charts/dynamic-content-blocks/syntax-reference">
+    The template syntax for binding data into your content.
+  </Card>
+  <Card title="Template gallery" href="/docs/charts/dynamic-content-blocks/gallery">
+    Ready-made templates you can copy and adapt.
+  </Card>
+</CardGrid>
+
+### Custom charts
+
+When the built-in types don't fit, build your own with the custom chart library.
+
+<CardGrid cols={3}>
+  <Card title="Custom charts" href="/docs/charts/custom-charts">
+    Define bespoke visualizations using the custom chart framework.
+  </Card>
+  <Card title="Box plot" href="/docs/charts/custom-charts/library/box-plot">
+    Summarize a distribution with quartiles, median, and outliers.
+  </Card>
+  <Card title="Candlestick chart" href="/docs/charts/custom-charts/library/candlestick-chart">
+    Plot open, high, low, and close values over time.
+  </Card>
+  <Card title="Histogram" href="/docs/charts/custom-charts/library/histogram">
+    Group values into bins to see how a measure is distributed.
+  </Card>
+  <Card title="Waterfall chart" href="/docs/charts/custom-charts/library/waterfall-chart">
+    Show how sequential increases and decreases add up to a total.
+  </Card>
+  <Card title="See the full library" href="/docs/charts/custom-charts/library/" cta="Browse all custom charts">
+    More custom chart types ready to drop into your dashboards.
+  </Card>
+</CardGrid>
 
 
 <!--

@@ -4,7 +4,14 @@ sidebar_label: "What is Holistics AI"
 description: "AI analytics is only as trustworthy as the foundation it reasons from. Holistics AI reasons from your governed semantic layer using AQL, not from raw schema, which is why its answers stay reliable."
 slug: "/docs/ai"
 image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
+hide_title: true
 ---
+
+<Hero
+  title="What is Holistics AI"
+  subtitle="AI analytics that reasons from your governed semantic layer, not raw schema, so the answers stay reliable."
+  image="https://media.holistics.io/88896a56-ai-thumbnail.png"
+  imageAlt="Holistics AI" />
 
 :::info
 Don't see AI in your workspace? [Request access](https://www.jotform.com/230511857392457?betaFeature=Holistics%20AI) to get it enabled.
@@ -54,10 +61,29 @@ Your data is protected by design. Holistics AI uses OpenAI with Zero Data Retent
 
 Admins can enable AI, control user access, configure data sharing, and connect custom LLM providers from [AI Settings](/docs/ai/ai-settings).
 
-## Extensibility
+## Where to go next
 
-Connect Holistics AI to your own tools using the [MCP Server](/docs/ai/connect-external-tools/mcp-server), or use [AI functions directly in your data warehouse](/docs/ai/run-ai-functions).
+Pick the path that matches what you're after, whether that's understanding the capabilities, tuning answer quality, or wiring AI into your own stack.
 
-## Roadmap
+<CardGrid cols={3}>
+  <Card title="What you can do" href="/docs/ai/capabilities" cta="See capabilities">
+    Explore data, build dashboards, understand charts, and generate assets, all through conversation.
+  </Card>
+  <Card title="Why it's reliable" href="/docs/ai/architecture" cta="Read the architecture">
+    How generating AQL against your semantic layer keeps answers verifiable and governed.
+  </Card>
+  <Card title="What AI uses for context" href="/docs/ai/context/overview" cta="Improve answers">
+    Enrich your semantic layer, define custom context, and add context on the fly.
+  </Card>
+  <Card title="AI settings" href="/docs/ai/ai-settings" badge="Admins" cta="Configure AI">
+    Enable AI, control user access, configure data sharing, and connect custom LLM providers.
+  </Card>
+  <Card title="Data access & policy" href="/docs/ai/data-access-and-policy" cta="Review the policy">
+    What data is sent to AI providers, how it's handled, and the controls you have.
+  </Card>
+  <Card title="MCP server" href="/docs/ai/connect-external-tools/mcp-server" cta="Connect your tools">
+    Connect Holistics AI to your own tools, or run AI functions in your data warehouse.
+  </Card>
+</CardGrid>
 
 See what's coming next in our [roadmap](/roadmap).
