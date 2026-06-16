@@ -7,6 +7,8 @@ slug: /legal/dpa
 
 :::tip Where to sign this document
 Sign the Holistics Data Processing Agreement at: https://go.holistics.io/signdpa
+
+Unfortunately, we are unable to review or sign DPAs provided by our customers, and customized DPAs are only available on a case-by-case basis for customers on our custom Enterprise Plans and may come with additional costs.
 :::
 
 _Last Updated: 13 June 2026_
