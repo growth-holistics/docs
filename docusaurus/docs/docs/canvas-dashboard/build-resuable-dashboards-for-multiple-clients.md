@@ -12,7 +12,7 @@ Let's say that you're creating reports for multiple clients with the following r
 This documentation will show you how to build a reusable dashboard for all clients but can be customized for specific purposes.
 
 ![Overview](
-https://holistics-cdn.s3.amazonaws.com/aql/overview.png)
+https://cdn.holistics.io/aql/overview.png)
 
 ## Step-by-step solution
 1. **Define a master dashboard template** with reusable chart components.
@@ -48,7 +48,7 @@ Dashboard master_dashboard_template {
 }
 ```
 
-![Define master dashboard template](https://holistics-cdn.s3.amazonaws.com/aql/define-master-template-dashboard.png)
+![Define master dashboard template](https://cdn.holistics.io/aql/define-master-template-dashboard.png)
 
 ### Build client dashboards from the master dashboard template
 
@@ -89,7 +89,7 @@ Dashboard master_dashboard_template {
 
 You should see changes being reflected in the client dashboard.
 
-![Edit and propagate](https://holistics-cdn.s3.amazonaws.com/aql/edit-and-propagate.png)
+![Edit and propagate](https://cdn.holistics.io/aql/edit-and-propagate.png)
 
 :::warning Important Note
 Please note that, **once you use [Extend](/reference/aml/extend), [Const](/reference/aml/constant), or [Function](/reference/aml/func), you need to define charts, layouts, and positions as code instead of UI**. Editing in UI mode will not work if your code contains AML Extend. This is a known limitation that we're working on removing in the near future.
@@ -118,7 +118,7 @@ Dashboard client_dashboard = master_dashboard_template.extend({
 
 Now the client dashboard will use the bar chart instead of the pie chart. This doesn't affect the dashboard template or any other client dashboards you may have.
 
-![Replace pie chart with bar chart](https://holistics-cdn.s3.amazonaws.com/aql/customize_replace_pie_with_bar_chart.png)
+![Replace pie chart with bar chart](https://cdn.holistics.io/aql/customize_replace_pie_with_bar_chart.png)
 
 Finally, you can use [AML Function](/reference/aml/func) that accepts a dataset parameter and returns a pie chart. This will allow you to dynamically point any chart to a specific client's data source.
 

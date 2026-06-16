@@ -3,7 +3,12 @@ title: "Holistics Docs"
 slug: '/docs/'
 sidebar_label: 'Introduction'
 description: "Holistics is an AI analytics platform with a programmable semantic layer (AML) and a composable query language for metrics on top (AQL). Every definition is version-controlled as code so AI and humans reason from the same governed business logic."
+hide_title: true
 ---
+
+<Hero
+  title="Holistics Docs"
+  subtitle="The AI analytics platform built on a programmable semantic layer and analytics-as-code, so AI and humans reason from the same governed business logic." />
 
 ## What is Holistics?
 
@@ -19,34 +24,79 @@ With Holistics, you can:
 
 Most BI tools now ground their AI in a semantic layer, but the layer underneath can only express first-order queries (slice, filter, group). AI hits a ceiling on real analytical questions like period comparisons, cohort retention, and ratios across grains, and self-service stops at simple breakdowns. Holistics is built on a deeper foundation:
 
+
 - **A programmable semantic layer.** Most BI tools define their semantic layer in YAML configs, which are schemaless, error-prone, and require Jinja workarounds for any reuse. Holistics uses [AML](/as-code/aml/), a typed modeling language where models, dimensions, measures, and relationships are first-class language constructs. Modules, extends, partials, conditionals, IDE tooling. A real language built for analytics modeling, not generic key-value configs.
 - **A composable query language on top.** Most semantic layers treat metrics as SQL strings that can't combine or reuse. [AQL](/as-code/aql/) treats metrics as first-class composable objects, so period comparisons, cohort retention, and ratios across grains stay inside the metric layer instead of leaking into derived tables and spreadsheets.
 - **Analytics-as-code infrastructure.** Most BI tools are UI-first with Git bolted on as an afterthought (if at all). In Holistics, every definition is version-controlled in Git from day one, reviewable through pull requests, and promotable through environments. Code is the source of truth.
+
 
 <img alt="How Holistics fits in your Data Stack" title="" src="https://cdn.holistics.io/docs/Intro/holistics_fit_data_stack.jpg" />
 
 ## Where to start
 
-**Understand Holistics**:
+New to Holistics? Start by understanding the product, then try it hands-on.
 
-- **[Why Holistics](/docs/difference)**: what problem we solve and how we solve it differently
-- **[How Holistics works](/docs/how-holistics-works)**: the architecture and end-to-end workflow
-- **[Key Concepts](/docs/key-concepts)**: terminology and core abstractions
-- **[Product Philosophy](/docs/philosophy)**: the principles behind our product decisions
+### Understand Holistics
 
-**Try it hands-on**:
+<CardGrid cols={2}>
+  <Card title="Why Holistics" href="/docs/difference">
+    What problem we solve, and how we solve it differently.
+  </Card>
+  <Card title="How Holistics works" href="/docs/how-holistics-works">
+    The architecture and the end-to-end workflow.
+  </Card>
+  <Card title="Key concepts" href="/docs/key-concepts">
+    The terminology and core abstractions you'll see throughout.
+  </Card>
+  <Card title="Product philosophy" href="/docs/philosophy">
+    The principles behind our product decisions.
+  </Card>
+</CardGrid>
 
-- **[Walkthrough tutorial](/tutorials/getting-started)**: build a dataset and dashboard step-by-step
-- **[Sample demo environment](https://demo4.holistics.io/demo)**: a live, sample workspace you can poke around in
-- **[Playground](https://playground.holistics.io/play)**: write AQL and AML in your browser
+### Try it hands-on
 
-If you have a specific evaluation in mind: [Holistics AI](/docs/ai) (AI on the governed semantic layer), [Open Semantic Layer](/docs/open-semantic-layer) (query metrics programmatically), [Embedded Analytics](/embedded/) (dashboards and AI in your product), or [Coming from Looker](/docs/from-others/looker).
+<CardGrid cols={3}>
+  <Card title="Walkthrough tutorial" href="/tutorials/getting-started">
+    Build a dataset and dashboard step by step.
+  </Card>
+  <Card title="Sample demo environment" href="https://demo4.holistics.io/demo">
+    A live, sample workspace you can poke around in.
+  </Card>
+  <Card title="Playground" href="https://playground.holistics.io/play">
+    Write AQL and AML right in your browser.
+  </Card>
+</CardGrid>
+
+### Evaluating something specific?
+
+<CardGrid cols={2}>
+  <Card title="Holistics AI" href="/docs/ai">
+    AI on top of the governed semantic layer.
+  </Card>
+  <Card title="Open Semantic Layer" href="/docs/open-semantic-layer">
+    Query your governed metrics programmatically.
+  </Card>
+  <Card title="Embedded Analytics" href="/embedded/">
+    Put dashboards and AI directly in your product.
+  </Card>
+  <Card title="Coming from Looker" href="/docs/from-others/looker">
+    Map LookML concepts onto Holistics.
+  </Card>
+</CardGrid>
 
 ## Stay in the loop
 
-- **[Release notes](/release-notes/)**: what shipped recently
-- **[Roadmap](/roadmap)**: what's coming next
-- **[Community forum](https://community.holistics.io)**: questions, feature requests, tips and tricks
+<CardGrid cols={3}>
+  <Card title="Release notes" href="/release-notes/">
+    What shipped recently.
+  </Card>
+  <Card title="Roadmap" href="/roadmap">
+    What's coming next.
+  </Card>
+  <Card title="Community forum" href="https://community.holistics.io">
+    Questions, feature requests, tips and tricks.
+  </Card>
+</CardGrid>
 
 ## Older versions of Holistics
 

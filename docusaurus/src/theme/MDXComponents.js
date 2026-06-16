@@ -4,6 +4,7 @@ import VideoPlayer from '@theme/VideoPlayer';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { EventProperties, EventProperty } from '@site/src/components/EventProperties';
+import { Hero, CardGrid, Card, Columns, Aside } from '@site/src/components/Layout';
 
 const DocImage = (props) => {
   return (
@@ -30,4 +31,9 @@ export default {
   TabItem: TabItem,
   EventProperties: EventProperties,
   EventProperty: EventProperty,
+  Hero: Hero,
+  CardGrid: CardGrid,
+  Card: Card,
+  Columns: Columns,
+  Aside: Aside,
 };

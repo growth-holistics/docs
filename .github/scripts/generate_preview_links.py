@@ -6,7 +6,11 @@ import re
 import subprocess
 import sys
 from pathlib import Path
-from typing import Optional, Tuple, List
+from typing import Optional, Tuple, List, Set
+
+# Production docs site. Used to build a "current" link next to each preview link
+# so reviewers can compare the changed page against what's live.
+PROD_BASE_URL = 'https://docs.holistics.io'
 
 
 def extract_frontmatter(file_path: Path, original_path: str) -> Tuple[Optional[str], Optional[str]]:
@@ -99,8 +103,45 @@ def get_changed_files(base_ref: str) -> str:
     return result.stdout.strip()
 
 
-def generate_preview_links(base_url: str, numstat_lines: List[str], limit: int = 20) -> str:
+def get_new_paths(base_ref: str) -> Set[str]:
+    """Return the set of file paths that are added or renamed in this diff.
+
+    These pages don't exist at their current path on production yet, so we skip
+    the "current" comparison link for them (it would just 404).
+    """
+    cmd = [
+        'git', 'diff', '--name-status', f'origin/{base_ref}...HEAD', '--',
+        'docusaurus/docs/**/*.md',
+        'docusaurus/docs/**/*.mdx',
+        'docusaurus/release-notes/**/*.md',
+        'docusaurus/release-notes/**/*.mdx',
+    ]
+    result = subprocess.run(cmd, capture_output=True, text=True)
+    if result.returncode != 0:
+        # Fail loud: a silent empty set would make every added/renamed page get a
+        # "current" link that 404s, which is exactly what we're trying to avoid.
+        print(f"Warning: git diff --name-status failed (exit {result.returncode}): "
+              f"{result.stderr.strip()}", file=sys.stderr)
+        return set()
+
+    new_paths: Set[str] = set()
+    for line in result.stdout.strip().split('\n'):
+        if not line.strip():
+            continue
+        parts = line.split('\t')
+        status = parts[0]
+        # Added: "A\tpath". Renamed/Copied: "R100\told\tnew" -> the new path is last.
+        if status.startswith('A') and len(parts) >= 2:
+            new_paths.add(parts[1])
+        elif (status.startswith('R') or status.startswith('C')) and len(parts) >= 3:
+            new_paths.add(parts[2])
+    return new_paths
+
+
+def generate_preview_links(base_url: str, numstat_lines: List[str], limit: int = 20,
+                           new_paths: Optional[Set[str]] = None) -> str:
     """Generate markdown preview links for changed files, sorted by changes."""
+    new_paths = new_paths or set()
     files_with_stats = []
 
     for line in numstat_lines:
@@ -123,21 +164,29 @@ def generate_preview_links(base_url: str, numstat_lines: List[str], limit: int =
         display_name = url_path.lstrip('/')
         full_url = f'{base_url}{url_path}'
 
+        # Added/renamed pages don't exist at this path on production yet, so we
+        # skip the "current" link (it would 404).
+        is_new = filepath in new_paths
+        current_url = None if is_new else f'{PROD_BASE_URL}{url_path}'
+
         total_changes = added + removed
-        files_with_stats.append((display_name, full_url, title, added, removed, total_changes))
+        files_with_stats.append((display_name, full_url, current_url, title, added, removed, total_changes))
 
     # Sort by total changes (descending), then limit
-    files_with_stats.sort(key=lambda x: x[5], reverse=True)
+    files_with_stats.sort(key=lambda x: x[6], reverse=True)
     files_with_stats = files_with_stats[:limit]
 
     # Generate links with stats
     links = []
-    for display_name, full_url, title, added, removed, _ in files_with_stats:
+    for display_name, full_url, current_url, title, added, removed, _ in files_with_stats:
         stats = f'(+{added}, -{removed})'
         if title:
-            links.append(f'- [{display_name}]({full_url}) — **{title}** {stats}')
+            line = f'- [{display_name}]({full_url}) — **{title}** {stats}'
         else:
-            links.append(f'- [{display_name}]({full_url}) {stats}')
+            line = f'- [{display_name}]({full_url}) {stats}'
+        if current_url:
+            line += f' · [current ↗]({current_url})'
+        links.append(line)
 
     return '\n'.join(links)
 
@@ -193,7 +242,8 @@ def main():
         sys.exit(0)
 
     numstat_lines = numstat.split('\n')
-    links = generate_preview_links(base_url, numstat_lines, args.limit)
+    new_paths = get_new_paths(args.base_ref)
+    links = generate_preview_links(base_url, numstat_lines, args.limit, new_paths)
 
     if not links:
         if args.output == 'body' and pr_body:

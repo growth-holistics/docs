@@ -55,13 +55,17 @@ Awesome! Our Georgia state is back! Now we can start adding fields to add more m
 
 ### Holistics Geojson library has not supported your location data
 
+<Aside title="What we need for Custom Maps">
+
+You only upload the GeoJSON that draws the map, not your business data (sales by country, profit per district, and so on).
+
+</Aside>
+
 If your business operates on a hyper-local scale, the chance is you possess very complicated and specific geographical data of some regions which Holistics have not added to our library.
 
 To check if our library has already supported your data, please try to search for some location names in Holistics' [Supported location formats](/docs/charts/map/supported-location-formats).
 
 If we have not supported your location data, don't worry. We have designed Custom Maps so you can upload your own GeoJSON file and build unique maps with your geographical data. For more information, see [how to create a custom map](/guides/map/create-custom-map.md)
-
-*Please note that we only need the Geojson file of your data - used for drawing the map, not your business data (i.e. sales by country, profit per districts...)*
 
 ### Your data may contain typos, or written in a different format from its name in our database.
 

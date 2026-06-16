@@ -4,7 +4,14 @@ slug: /embedded
 sidebar_label: "Introduction"
 image: "https://cdn.holistics.io/product/embedded-og-image-20240916-284.png"
 description: "This page will guide you through embedding your Holistics dashboard into your own application or website"
+hide_title: true
 ---
+
+<Hero
+  title="Embedded Analytics"
+  subtitle="Put dashboards and self-service analytics right inside your own product."
+  image="https://cdn.holistics.io/product/embedded-og-image-20240916-284.png"
+  imageAlt="Embedded Analytics" />
 
 With **Embedded Analytics**, you can embed specific dashboards (or a full
 analytics portal) directly into your own application. Your users get analytics
@@ -23,6 +30,22 @@ what you get out of the box:
 - **Secure multi-tenancy**: row-level permissions filter each report to the viewer's own data, mapped to your existing user system
 - **Self-service exploration**: let users build their own dashboards and explore data
 - **Developer friendly**: define portals as code, with Git integration, sandbox testing, and preview environments
+
+## Get started
+
+Pick the entry point that matches where you are. If you're new, start with the Quickstart.
+
+<CardGrid cols={3}>
+  <Card title="Quickstart" href="/embedded/quickstart" badge="Start here" cta="Embed in minutes">
+    Spin up a working embed end to end: generate a signed URL and load it in an iframe.
+  </Card>
+  <Card title="Single Dashboard" href="/embedded/single-dashboard" cta="Set up in ~5 min">
+    Embed one dashboard for viewing, filtering, and export. The quickest win.
+  </Card>
+  <Card title="Embed Portal" href="/embedded/embed-portal" cta="Set up in ~15 min">
+    Embed a mini BI app with multiple dashboards and self-service exploration.
+  </Card>
+</CardGrid>
 
 ## Two approaches to embedding
 
@@ -78,3 +101,18 @@ Holistics offers two ways to embed analytics: **Single Dashboard** and **Embed P
 Start with **Single Dashboard**. It takes about 5 minutes to set up. You can upgrade to Embed Portal later without losing any work.
 :::
 
+## Go further
+
+Once you have a basic embed working, these guides cover production concerns.
+
+<CardGrid cols={3}>
+  <Card title="Security" href="/embedded/security" cta="Read the guide">
+    How signed URLs, row-level permissions, and multi-tenancy keep each viewer's data isolated.
+  </Card>
+  <Card title="Authentication" href="/embedded/ea-authentication" cta="Read the guide">
+    Map embedded viewers to your existing user system and manage their sessions.
+  </Card>
+  <Card title="Customization & styling" href="/embedded/customization-and-styling" cta="Read the guide">
+    White-label the look, theme, and domain so the embed matches your product.
+  </Card>
+</CardGrid>

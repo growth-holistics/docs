@@ -2,28 +2,38 @@
 title: Diverging Bar Chart
 description: "A diverging bar chart splits positive and negative values around a zero baseline, ideal for variance against budget or plan."
 # TODO: add a real thumbnail
+sidebar_custom_props:
+  image: https://media.holistics.io/3ba4bd01-diverging-bar-chart.png
 # sidebar_custom_props:
 #   image: https://cdn.holistics.io/docs/custom-chart/library/diverging-bar-chart.png
 ---
 
 A diverging bar chart splits positive and negative values around a zero baseline, ideal for variance against budget or plan. Categories are sorted by value so the biggest gains and shortfalls sit at opposite ends.
 
-<!-- TODO: add a screenshot of the rendered chart here -->
+![](https://media.holistics.io/3ba4bd01-diverging-bar-chart.png)
 
 <div className="chart-definition-code">
 
 ```aml
 CustomChartDef diverging_bar_chart {
   label: 'Diverging Bar Chart'
-  description: "A diverging bar chart splits positive and negative values around a zero baseline, ideal for variance against budget or plan."
+  description: 'To split positive and negative values around a zero baseline, ideal for showing variance against budget or plan.'
   fields {
-    field category {
+    field dimension {
+      label: 'Dimension'
       type: 'dimension'
-      label: 'Category'
+      sort {
+        apply_order: 1
+        direction: 'asc'
+      }
     }
     field value {
+      label: 'Value'
       type: 'measure'
-      label: 'Value (positive or negative)'
+      sort {
+        apply_order: 2
+        direction: 'desc'
+      }
     }
   }
   options {
@@ -52,31 +62,17 @@ CustomChartDef diverging_bar_chart {
     },
     "encoding": {
       "y": {
-        "field": @{fields.category.name},
+        "field": @{fields.dimension.name},
         "type": "nominal",
-        "sort": "-x",
-        "title": null,
-        "axis": {
-          "labelOverlap": true,
-          "domain": false,
-          "ticks": false,
-          "grid": false,
-          "labelPadding": 8
-        }
+        "sort": "-x"
       },
       "x": {
         "field": @{fields.value.name},
         "type": "quantitative",
         "axis": {
           "format": @{fields.value.format},
-          "formatType": "holisticsFormat",
-          "domain": false,
-          "tickColor": "#E5E7EB",
-          "grid": true,
-          "gridColor": "#F3F4F6",
-          "gridOpacity": 1
-        },
-        "title": null
+          "formatType": "holisticsFormat"
+        }
       },
       "color": {
         "condition": {
@@ -88,24 +84,23 @@ CustomChartDef diverging_bar_chart {
     },
     "config": {
       "background": null,
-      "view": {
-        "stroke": null
-      },
+      "view": {"stroke": null},
+      "font": "Inter",
       "axis": {
-        "labelFontSize": 12,
-        "titleFontSize": 12,
-        "labelFontWeight": 400,
-        "titleFontWeight": 500
+        "title": null,
+        "ticks": false,
+        "labelPadding": 10,
+        "labelFontSize": 11,
+        "labelColor": "#858B9E",
+        "titleColor": "#858B9E",
+        "labelOverlap": "parity",
+        "gridDash": [8, 3],
+        "gridColor": "#F4F6F8",
+        "domainColor": "#bec1cb"
       },
-      "legend": {
-        "labelFontSize": 12,
-        "titleFontSize": 12,
-        "labelFontWeight": 400,
-        "symbolStrokeWidth": 0
-      },
-      "bar": {
-        "cornerRadius": 2
-      }
+      "axisX": {"grid": true},
+      "axisY": {"domain": false, "grid": false},
+      "bar": {"cornerRadius": 2}
     }
   }
   ;;

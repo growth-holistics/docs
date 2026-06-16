@@ -3,36 +3,48 @@ title: Sankey Chart
 description: "Sankey Chart visualizes the movement of a subject between its states, in which the width of the line between states correspond to the flow rate."
 sidebar_position: 1
 sidebar_custom_props:
-  image: https://cdn.holistics.io/product/reporting-custom-chart/sankey-20241031-357.png
+  image: https://media.holistics.io/4a9b0332-sankey-chart.png
+# sidebar_custom_props:
+#   image: https://cdn.holistics.io/product/reporting-custom-chart/sankey-20241031-357.png
 ---
 
 Sankey Chart visualizes the movement of a subject between its states, in which the width of the line between states correspond to the flow rate. For example, Sankey Chart can be used to visualize user's journey in a website and figure out:
 - Which site do visitors often go to after the homepage
 - Which step in the shopping bag check-out has the highest drop rate
 
-<img alt="reporting-custom-chart/sankey" title="reporting-custom-chart/sankey" src="https://cdn.holistics.io/product/reporting-custom-chart/sankey-20241031-357.png" width="900" height="600" />
+<!-- <img alt="reporting-custom-chart/sankey" title="reporting-custom-chart/sankey" src="https://cdn.holistics.io/product/reporting-custom-chart/sankey-20241031-357.png" width="900" height="600" /> -->
+<img alt="reporting-custom-chart/sankey" title="reporting-custom-chart/sankey" src="https://media.holistics.io/4a9b0332-sankey-chart.png" width="900" height="600" />
 
 <div className="chart-definition-code chart-definition-code--with-footer">
 
 ```aml
 CustomChartDef sankey_chart {
   label: 'Sankey Chart'
-  description: "Sankey Chart visualizes the movement of a subject between its states, in which the width of the line between states correspond to the flow rate."
+  description: 'To trace how a subject flows between states, where each link width is proportional to its flow rate.'
   fields {
     field source {
-      type: "dimension"
-      label: "Source Node"
-      data_type: "string"
+      label: 'Source'
+      type: 'dimension'
+      sort {
+        apply_order: 1
+        direction: 'asc'
+      }
     }
     field target {
-      type: "dimension"
-      label: "Target Node"
-      data_type: "string"
+      label: 'Target'
+      type: 'dimension'
+      sort {
+        apply_order: 2
+        direction: 'asc'
+      }
     }
-    field volume {
-      type: "measure"
-      label: "Volume for link from Source-Target"
-      data_type: "number"
+    field value {
+      label: 'Value'
+      type: 'measure'
+      sort {
+        apply_order: 3
+        direction: 'desc'
+      }
     }
   }
   options {
@@ -102,7 +114,7 @@ CustomChartDef sankey_chart {
             "type": "sankey",
             "source": "datum['@{fields.source.name}']",
             "target": "datum['@{fields.target.name}']",
-            "volume": "datum['@{fields.volume.name}']",
+            "volume": "datum['@{fields.value.name}']",
             "nodeAlign": @{options.node_align.value},
             "nodeWidth": @{options.node_width.value},
             "nodePadding": @{options.node_padding.value},

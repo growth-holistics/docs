@@ -2,13 +2,15 @@
 title: Sunburst Chart
 description: "A sunburst chart shows hierarchical composition as concentric rings, with each level of the hierarchy radiating outward."
 # TODO: add a real thumbnail
+sidebar_custom_props:
+  image: https://media.holistics.io/ef72a833-sunburst-chart-three-level.png
 # sidebar_custom_props:
 #   image: https://cdn.holistics.io/docs/custom-chart/library/sunburst-chart.png
 ---
 
 A sunburst chart shows hierarchical composition as concentric rings: the inner ring breaks the total into categories, and the outer ring splits each category into its subcategories. Use it to answer "what makes up the total, and what makes up each part?" in one view, such as revenue by product line and product, or tickets by team and ticket type.
 
-<!-- TODO: add a screenshot of the rendered chart here -->
+![](https://media.holistics.io/86d279dc-sunburst-chart.png)
 
 ### Two-level hierarchy
 
@@ -17,19 +19,31 @@ A sunburst chart shows hierarchical composition as concentric rings: the inner r
 ```aml
 CustomChartDef sunburst_chart {
   label: 'Sunburst Chart'
-  description: "A sunburst chart shows hierarchical composition as concentric rings, with each level of the hierarchy radiating outward."
+  description: 'To show a two-level hierarchy as concentric rings, with categories on the inner ring and subcategories on the outer ring.'
   fields {
-    field category {
+    field level_1 {
+      label: 'Level 1'
       type: 'dimension'
-      label: 'Category (inner ring)'
+      sort {
+        apply_order: 1
+        direction: 'asc'
+      }
     }
-    field subcategory {
+    field level_2 {
+      label: 'Level 2'
       type: 'dimension'
-      label: 'Subcategory (outer ring)'
+      sort {
+        apply_order: 2
+        direction: 'asc'
+      }
     }
     field value {
-      type: 'measure'
       label: 'Value'
+      type: 'measure'
+      sort {
+        apply_order: 3
+        direction: 'desc'
+      }
     }
   }
   options {
@@ -48,9 +62,6 @@ CustomChartDef sunburst_chart {
   }
   template: @vg {
     "$schema": "https://vega.github.io/schema/vega/v5.json",
-    "description": "Sunburst chart of a two-level hierarchy, built from stacked angles.",
-    "autosize": "none",
-    "padding": 0,
     "signals": [
       {
         "name": "width",
@@ -87,8 +98,8 @@ CustomChartDef sunburst_chart {
         "name": "leaves",
         "values": @{values},
         "transform": [
-          {"type": "formula", "expr": "datum['@{fields.category.name}']", "as": "category"},
-          {"type": "formula", "expr": "datum['@{fields.subcategory.name}']", "as": "subcategory"},
+          {"type": "formula", "expr": "datum['@{fields.level_1.name}']", "as": "category"},
+          {"type": "formula", "expr": "datum['@{fields.level_2.name}']", "as": "subcategory"},
           {"type": "formula", "expr": "datum['@{fields.value.name}']", "as": "amount"},
           {"type": "filter", "expr": "datum.amount != null && datum.amount > 0"},
           {
@@ -265,28 +276,46 @@ CustomChartDef sunburst_chart {
 
 The same chart with one more ring: category, subcategory, then item (for example, product line, product, then variant). Works best when the outer ring has a manageable number of slices; beyond a few dozen items the tooltips remain usable but the slices get thin.
 
+![](https://media.holistics.io/ef72a833-sunburst-chart-three-level.png)
+
 <div className="chart-definition-code">
 
 ```aml
 CustomChartDef sunburst_chart_three_level {
   label: 'Sunburst Chart (3 levels)'
-  description: "A sunburst chart with three rings showing a category, subcategory, and item hierarchy as nested composition."
+  description: 'To show a three-level hierarchy as nested rings of category, subcategory, and item composition.'
   fields {
-    field category {
+    field level_1 {
+      label: 'Level 1'
       type: 'dimension'
-      label: 'Category (inner ring)'
+      sort {
+        apply_order: 1
+        direction: 'asc'
+      }
     }
-    field subcategory {
+    field level_2 {
+      label: 'Level 2'
       type: 'dimension'
-      label: 'Subcategory (middle ring)'
+      sort {
+        apply_order: 2
+        direction: 'asc'
+      }
     }
-    field item {
+    field level_3 {
+      label: 'Level 3'
       type: 'dimension'
-      label: 'Item (outer ring)'
+      sort {
+        apply_order: 3
+        direction: 'asc'
+      }
     }
     field value {
-      type: 'measure'
       label: 'Value'
+      type: 'measure'
+      sort {
+        apply_order: 4
+        direction: 'desc'
+      }
     }
   }
   options {
@@ -305,9 +334,6 @@ CustomChartDef sunburst_chart_three_level {
   }
   template: @vg {
     "$schema": "https://vega.github.io/schema/vega/v5.json",
-    "description": "Three-ring sunburst built from stacked angles.",
-    "autosize": "none",
-    "padding": 0,
     "signals": [
       {
         "name": "width",
@@ -349,9 +375,9 @@ CustomChartDef sunburst_chart_three_level {
         "name": "leaves",
         "values": @{values},
         "transform": [
-          {"type": "formula", "expr": "datum['@{fields.category.name}']", "as": "category"},
-          {"type": "formula", "expr": "datum['@{fields.subcategory.name}']", "as": "subcategory"},
-          {"type": "formula", "expr": "datum['@{fields.item.name}']", "as": "item"},
+          {"type": "formula", "expr": "datum['@{fields.level_1.name}']", "as": "category"},
+          {"type": "formula", "expr": "datum['@{fields.level_2.name}']", "as": "subcategory"},
+          {"type": "formula", "expr": "datum['@{fields.level_3.name}']", "as": "item"},
           {"type": "formula", "expr": "datum['@{fields.value.name}']", "as": "amount"},
           {"type": "filter", "expr": "datum.amount != null && datum.amount > 0"},
           {

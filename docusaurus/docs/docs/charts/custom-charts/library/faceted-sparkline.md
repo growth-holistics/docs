@@ -2,6 +2,8 @@
 title: Faceted Sparkline
 description: "Compact line trends split into small multiples by category, laid out in a responsive grid that fills the widget."
 # TODO: add a real thumbnail
+sidebar_custom_props:
+  image: https://media.holistics.io/9a9abea1-faceted-sparkline.png
 # sidebar_custom_props:
 #   image: https://cdn.holistics.io/docs/custom-chart/library/faceted-sparkline.png
 ---
@@ -10,17 +12,17 @@ Faceted Sparkline shows the same metric's trend for many categories side by side
 
 Hovering shows a crosshair at the same date in every panel, with each panel's header showing the values at that date (color-coded by series) next to the date, so you can check how all categories were doing at one moment in time. Hovering a line highlights that series across all panels.
 
-<!-- TODO: add a screenshot of the rendered chart here -->
+![](https://media.holistics.io/9a9abea1-faceted-sparkline.png)
 
 <div className="chart-definition-code">
 
 ```aml
 CustomChartDef faceted_sparkline {
   label: 'Faceted Sparkline'
-  description: 'Use this chart to show a compact line trend split into small multiples by category, with optional series coloring and tooltip control.'
+  description: 'To show a compact line trend split into small multiples by category, with optional series coloring and tooltip control.'
 
   fields {
-    field date_dimension {
+    field date {
       label: 'Date'
       type: 'dimension'
       data_type: 'date'
@@ -33,7 +35,6 @@ CustomChartDef faceted_sparkline {
     field value {
       label: 'Value'
       type: 'measure'
-      data_type: 'number'
       sort {
         apply_order: 2
         direction: 'asc'
@@ -49,8 +50,8 @@ CustomChartDef faceted_sparkline {
       }
     }
 
-    field series_color {
-      label: 'Series Color Group'
+    field series {
+      label: 'Series'
       type: 'dimension'
       sort {
         apply_order: 4
@@ -82,9 +83,6 @@ CustomChartDef faceted_sparkline {
 
   template: @vg {
     "$schema": "https://vega.github.io/schema/vega/v5.json",
-    "description": "Responsive faceted sparklines in a signal-computed grid.",
-    "autosize": "none",
-    "padding": 0,
     "signals": [
       {
         "name": "width",
@@ -126,10 +124,10 @@ CustomChartDef faceted_sparkline {
         "name": "source",
         "values": @{values},
         "transform": [
-          {"type": "formula", "expr": "toDate(datum['@{fields.date_dimension.name}'])", "as": "date_value"},
+          {"type": "formula", "expr": "toDate(datum['@{fields.date.name}'])", "as": "date_value"},
           {"type": "formula", "expr": "datum['@{fields.value.name}']", "as": "amount"},
           {"type": "formula", "expr": "datum['@{fields.facet.name}']", "as": "facet_value"},
-          {"type": "formula", "expr": "datum['@{fields.series_color.name}']", "as": "series_value"},
+          {"type": "formula", "expr": "datum['@{fields.series.name}']", "as": "series_value"},
           {"type": "filter", "expr": "datum.amount != null"},
           {"type": "collect", "sort": {"field": "date_value"}}
         ]

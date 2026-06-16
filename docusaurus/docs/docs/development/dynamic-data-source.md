@@ -106,64 +106,11 @@ Dataset sales {
 
 ## Available Variables
 
-While not exhaustive, here are some common system variables you can use:
+Dynamic data source expressions can reference the current user and Git environment at runtime. For the full reference, see [AML user attributes and variables](/reference/aml/user-attributes-and-variables).
 
-### User Attributes
-
-You can use `H.current_user.<attribute_name>` to access any [custom user attribute](/docs/admin/user-attributes) of the current user. For example, `H.current_user.data_source` will return the `data_source` user attribute value, which you can use to dynamically switch the database connection based on who's viewing the dashboard.
-
-Note that you need to define your user attributes first in [**User Attributes Management**](/docs/admin/user-attributes#add-new-user-attributes) before you can use them in your AML code.
-
-In this example, each user has a `data_source` attribute set to their respective database name. The dataset will automatically connect to the correct database based on who's viewing the dashboard:
+For example, this setup uses the current user's `data_source` attribute in production, but always uses a development database while modeling:
 
 ```aml
-Dataset sales {
-  // highlight-next-line
-  data_source_name: H.current_user.data_source
-  models: [ orders ]
-}
-```
-
-### System User Attributes
-
-[System User Attributes](/docs/admin/user-attributes#system-user-attributes) are provided by Holistics, prefixed with `h_`, and cannot be modified by any users.
-
-| Attribute | Description |
-|---|---|
-| `H.current_user.h_email` | The email of the current user account. |
-| `H.current_user.h_role` | The role of the current user account (e.g., `admin`, `analyst`, `explorer`, `viewer`). |
-
-In this example, admins connect to the production database while other roles are routed to a restricted data source:
-
-```aml
-Dataset sales {
-  // highlight-start
-  data_source_name:
-    if (H.current_user.h_role == 'admin') {
-      'production_data_source'
-    } else {
-      'restricted_data_source'
-    }
-  // highlight-end
-  models: [ orders ]
-}
-```
-
-### Holistics built-in variables
-
-These are environment variables that help you set up dynamic data sources easily based on branch or dev/prod environment.
-
-| Variable | Description |
-|---|---|
-| `H.git.current_branch` | Returns the name of the current Git branch. |
-| `H.git.is_production` | Returns `true` when in the Reporting tab or in the Development workspace with production mode enabled. |
-
-<br />
-
-For example, this is a sample setup that:
-- In Production: use the `data_source` user attribute value of the current user
-- In Development: use the data source `develop`
-```tsx
 Dataset sales {
   // highlight-start
   data_source_name:

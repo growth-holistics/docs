@@ -183,6 +183,26 @@ Technical details for those who need them
 ## Related resources
 ```
 
+## Landing & overview pages
+
+For **category / overview / landing pages** (the `index.md` at the top of a sidebar
+section, whose job is "here's what's in this area, where do I go"), use the landing-style
+layout primitives instead of a wall of markdown: `<Hero>`, `<CardGrid>` / `<Card>`, and
+`<Columns>`. They're globally registered, so no import is needed.
+
+- **Augment, don't replace.** Layer a hero and curated card grids on top of substantive
+  prose, tables, and tips. Keep content that does a real job (a comparison table beats a
+  card grid for side-by-side comparison).
+- **Don't card-ify deep how-to pages.** Step-by-step guides want prose and callouts, not
+  grids of cards. Reach for cards when pointing readers *to* other pages.
+- **The hero subtitle is a tagline, not the intro paragraph.** Keep the opening prose in
+  the body so it doesn't start mid-thought.
+- Set `hide_title: true` in frontmatter when using `<Hero>`, and group cards with real
+  markdown `##` headings (so the right-rail TOC works).
+
+Full props, examples, and gotchas: `docusaurus/src/components/Layout/README.md`. Worked
+examples: `docs/embedded/index.md`, `docs/docs/intro.md`, `docs/docs/guides/end-users-v2.mdx`.
+
 ## Review Checklist
 
 When reviewing a doc, check:
@@ -192,6 +212,7 @@ When reviewing a doc, check:
 - [ ] Clear step-by-step for setup sections
 - [ ] Limitations stated upfront
 - [ ] Feature docs separate from operations docs
+- [ ] Overview/landing pages use layout primitives appropriately (hero subtitle is a tagline, `hide_title: true` set, cards group under real `##` headings)
 
 ### Style
 - [ ] Flowing prose, not bullet-heavy

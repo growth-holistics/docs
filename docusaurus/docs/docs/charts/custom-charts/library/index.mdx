@@ -2,28 +2,37 @@
 title: "Custom Chart Library"
 sidebar_label: "Overview"
 sidebar_position: 0
-description: "A collection of example Custom Chart templates to demonstrate a variety of use cases that Custom Chart can support."
+description: "Ready-to-use Custom Chart templates for distributions, hierarchies, KPIs, process monitoring, and more. Copy any definition into Holistics and map your own fields."
 hide_table_of_contents: true
 pagination_next: "docs/charts/custom-charts/library/sankey-chart"
 ---
 
 import CustomChartGallery from '@site/src/components/CustomChartGallery';
+import Button from '@site/src/components/Button';
 import {useCurrentSidebarCategory} from '@docusaurus/theme-common';
 
+export const githubIcon = (
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/>
+  </svg>
+);
 
-This is a collection of example Custom Chart templates to demonstrate a variety of use cases that Custom Chart can support.
 
-You can use the templates to familiarize yourself with Custom Chart feature, or copy-paste them to use in Holistics.
+A collection of ready-made Custom Chart templates, from distributions and hierarchies to KPIs and process monitoring. Pick one that matches what you want to show, then copy its definition into a Custom Chart and map it to your own fields.
 
+Browse or contribute to the collection on GitHub, and share what you build with the community.
+
+<div style={{display: 'flex', flexWrap: 'wrap', gap: '12px', margin: '1.25rem 0'}}>
+  <Button href="https://github.com/holistics/custom-chart-library/tree/main" icon={githubIcon}>
+    Contribute on GitHub
+  </Button>
+  <Button href="https://community.holistics.io/" variant="outline">
+    Share on Holistics Community
+  </Button>
+</div>
 
 <CustomChartGallery 
   items={useCurrentSidebarCategory().items.filter(item => 
     !["Overview"].includes(item.label)
   )}
 />
-
-## Contribution
-
-All of the templates are hosted in our public repository <span ><img style={{  width: "20px", height: "20px" }} class="manImg" src="https://cdn.holistics.io/docs/icon/github-mark.png" width="20" height="20"></img></span> <a href="https://github.com/holistics/custom-chart-library/tree/main"> Holistics Custom Chart Library</a>.
-
-We welcome contributors to this library! And don't forget to share your templates on [Holistics Community](https://community.holistics.io/) so more people can see it too.

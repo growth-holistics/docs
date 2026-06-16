@@ -182,6 +182,7 @@ The OpenAPI spec source lives in the [holistics repo](https://github.com/holisti
 - `<Tabs>` / `<TabItem>` - Tabbed content
 - `DocImage` - Custom image wrapper (auto-applied)
 - `CustomChartGallery` - Chart examples gallery
+- `<Hero>`, `<CardGrid>` / `<Card>`, `<Columns>`, `<Aside>` - Landing-style layout primitives for category/overview pages (Stripe-style hero + card grids). `<Aside>` is a right-floated tangential side-note usable on any page (side flow, not for warnings/prerequisites). Globally registered, no import needed. See `docusaurus/src/components/Layout/README.md` for props, examples, and gotchas (e.g. set `hide_title: true` when using `<Hero>`; place `<Aside>` before the paragraph it wraps beside).
 
 ## Development Patterns
 

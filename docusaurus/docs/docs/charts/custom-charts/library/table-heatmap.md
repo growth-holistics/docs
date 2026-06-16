@@ -2,27 +2,39 @@
 title: Table Heatmap
 description: "Table Heatmap uses color to visualize the magnitude or intensity of a measurement in relation to two other dimensions."
 sidebar_custom_props:
-  image: https://cdn.holistics.io/product/reporting-custom-chart/table_heatmap-20241031-356.png
+  image: https://media.holistics.io/5581e3d4-table-heatmap.png
+# sidebar_custom_props:
+#   image: https://cdn.holistics.io/product/reporting-custom-chart/table_heatmap-20241031-356.png
 ---
 
 Table Heatmap uses color to visualize the magnitude or intensity of a measurement in relation to two other dimensions. This chart is useful when you want to quickly spot pattern of interactions between two dimensions.
 
-<img alt="reporting-custom-chart/table_heatmap" title="reporting-custom-chart/table_heatmap" src="https://cdn.holistics.io/product/reporting-custom-chart/table_heatmap-20241031-356.png" width="900" height="600" />
+<!-- <img alt="reporting-custom-chart/table_heatmap" title="reporting-custom-chart/table_heatmap" src="https://cdn.holistics.io/product/reporting-custom-chart/table_heatmap-20241031-356.png" width="900" height="600" /> -->
+<img alt="reporting-custom-chart/table_heatmap" title="reporting-custom-chart/table_heatmap" src="https://media.holistics.io/5581e3d4-table-heatmap.png" width="900" height="600" />
 
 <div className="chart-definition-code chart-definition-code--with-footer">
 
 ```aml
 CustomChartDef table_heatmap {
   label: 'Table Heatmap'
-  description: "Table Heatmap uses color to visualize the magnitude or intensity of a measurement in relation to two other dimensions."
+  description: 'To reveal patterns across days and months by coloring each cell of a calendar grid by a measure value.'
   fields {
     field date {
-      type: 'dimension',
-      label: "Pick a date field",
+      label: 'Date'
+      type: 'dimension'
+      data_type: 'date'
+      sort {
+        apply_order: 1
+        direction: 'asc'
+      }
     }
-    field temperature {
-      type: 'measure',
-      label: "Then a number field",
+    field value {
+      label: 'Value'
+      type: 'measure'
+      sort {
+        apply_order: 2
+        direction: 'desc'
+      }
     }
   }
   template: @vgl {
@@ -34,20 +46,34 @@ CustomChartDef table_heatmap {
       "tooltip": true
     },
     "config": {
+      "background": null,
+      "font": "Inter",
       "axis": {
-        "domain": false
+        "domain": false,
+        "ticks": false,
+        "labelPadding": 8,
+        "labelColor": "#858B9E",
+        "labelFontSize": 11,
+        "titleColor": "#858B9E",
+        "titleFontSize": 11
+      },
+      "axisX": {
+        "format": "%e",
+        "labelAngle": 0
       },
       "view": {
         "step": 13,
         "strokeWidth": 0
+      },
+      "legend": {
+        "labelColor": "#858B9E",
+        "labelFontSize": 11,
+        "titleColor": "#858B9E",
+        "titleFontSize": 11
       }
     },
     "encoding": {
       "x": {
-        "axis": {
-          "format": "%e",
-          "labelAngle": 0
-        },
         "type": "ordinal",
         "field": @{fields.date.name},
         "title": "Day",
@@ -61,7 +87,8 @@ CustomChartDef table_heatmap {
       },
       "color": {
         "type": "quantitative",
-        "field": @{fields.temperature.name},
+        "field": @{fields.value.name},
+        "scale": {"scheme": "blues"},
         "legend": {
           "title": null
         },
