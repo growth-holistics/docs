@@ -17,8 +17,6 @@ Custom charts in Holistics involve two AML objects:
 - **`CustomChartDef`** - defines a reusable chart template, stored in a `.chart.aml` file.
 - **`CustomChart`** - uses a chart definition inside a `VizBlock` to render data.
 
----
-
 ## CustomChartDef
 
 `CustomChartDef` declares a reusable custom chart template powered by [Vega](https://vega.github.io/vega/) or [Vega-Lite](https://vega.github.io/vega-lite/). Define it in a `.chart.aml` file under **Development > Library > Custom Charts**.
