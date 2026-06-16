@@ -1529,6 +1529,7 @@ const sidebars = {
             "reference/aml/canvas-layout",
             "reference/aml/tab-layout",
             "reference/aml/theme",
+            "docs/charts/custom-charts/custom-chart-properties",
           ],
         },
         "reference/aml/types",
@@ -1912,7 +1913,6 @@ const sidebars = {
           label: "Introduction",
         },
         "docs/charts/custom-charts/understand-custom-chart",
-        "docs/charts/custom-charts/custom-chart-properties",
         {
           type: "category",
           label: "Custom Chart Library",
