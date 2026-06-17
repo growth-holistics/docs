@@ -11,7 +11,7 @@ image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
 1. Open **Settings > Apps**, then click **Advanced settings** at the bottom.
 2. Toggle **Developer mode** on.
 
-   <img src="https://media.holistics.io/8f49a5bc-pasted-image-1777441434966.png" alt="Developer mode toggle in ChatGPT settings" width="842" height="743" style={{width: 600}} />
+<img src="https://media.holistics.io/8f49a5bc-pasted-image-1777441434966.png" alt="Developer mode toggle in ChatGPT settings" title="Developer mode toggle in ChatGPT settings" width="842" height="743" style={{width: 600}} />
 
 3. Click **Create app**. Enter a name, your [connection URL](/docs/ai/mcp-server/setup#oauth), and select **OAuth** as the authentication method.
 
