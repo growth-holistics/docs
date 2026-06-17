@@ -22,7 +22,7 @@ Setting up a local development workflow used to mean a string of manual steps, e
 The new /setup-amql-development skill collapses that into one step. Once you clone your project, install the [holistics/skills](https://github.com/holistics/skills) plugin, run the skill, and wait for it to finish. Under the hood it:
 
 - Installs and authenticates the [Holistics CLI](/docs/cli) over OAuth (no more API key copying)
-- Connects the [MCP server](/docs/ai/connect-external-tools/mcp-server) to your agent
+- Connects the [MCP server](/docs/ai/mcp-server/capabilities) to your agent
 - Starts a continuous `holistics sync-code` session
 
 When it completes, your agent connects to your workspace and you can start developing.

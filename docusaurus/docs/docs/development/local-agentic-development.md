@@ -8,7 +8,7 @@ slug: "/docs/development/local-agentic-development"
 
 ## Introduction
 
-Holistics supports using a coding agent (Claude Code, Cursor, GitHub Copilot, Codex) for BI development. You edit AML locally in your IDE, the [Holistics CLI](/docs/cli) keeps those files in continuous sync with a cloud dev branch, and the [MCP server](/docs/ai/connect-external-tools/mcp-server) gives the agent access to your workspace to run queries, get sample data, or inspect data warehouse schemas.
+Holistics supports using a coding agent (Claude Code, Cursor, GitHub Copilot, Codex) for BI development. You edit AML locally in your IDE, the [Holistics CLI](/docs/cli) keeps those files in continuous sync with a cloud dev branch, and the [MCP server](/docs/ai/mcp-server/capabilities) gives the agent access to your workspace to run queries, get sample data, or inspect data warehouse schemas.
 
 <VideoPlayer src="https://media.holistics.io/10c27b47--Captions--Local-dev-experience.mp4" width="100%" />
 
@@ -91,7 +91,7 @@ Trigger the skill in Claude:
 The skill walks you through and automatically handles:
 
 - Installing and authenticating the [Holistics CLI](/docs/cli)
-- Connecting the [MCP server](/docs/ai/connect-external-tools/mcp-server) to your agent
+- Connecting the [MCP server](/docs/ai/mcp-server/capabilities) to your agent
 - Starting a continuous `holistics sync-code` session
 
 Follow the prompts from the skill. When it completes, the skill connects your agent to your workspace and starts the sync.
@@ -232,7 +232,7 @@ The [Holistics VS Code extension](/docs/development/vscode-extension) adds Intel
 
 ## What's next
 
-- [Use AI agents with MCP Server](/docs/ai/connect-external-tools/mcp-server)
+- [Use AI agents with MCP Server](/docs/ai/mcp-server/capabilities)
 - [Connect to an external Git repository](/docs/git-version-control/external-git)
 - [Set up PR workflows with GitHub](/docs/continuous-integration/github-pr-workflow)
 - [Configure CI/CD with the Validation API](/docs/continuous-integration/validation-api)

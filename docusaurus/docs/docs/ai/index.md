@@ -81,7 +81,7 @@ Pick the path that matches what you're after, whether that's understanding the c
   <Card title="Data access & policy" href="/docs/ai/data-access-and-policy" cta="Review the policy">
     What data is sent to AI providers, how it's handled, and the controls you have.
   </Card>
-  <Card title="MCP server" href="/docs/ai/connect-external-tools/mcp-server" cta="Connect your tools">
+  <Card title="MCP server" href="/docs/ai/mcp-server/capabilities" cta="Connect your tools">
     Connect Holistics AI to your own tools, or run AI functions in your data warehouse.
   </Card>
 </CardGrid>

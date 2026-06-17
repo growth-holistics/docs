@@ -10,4 +10,4 @@ tags: [new-feature]
 
 Holistics MCP Server now supports **OAuth authentication**. No API key needed — each user authenticates with their own Holistics account, so you get per-user access control and a proper audit trail out of the box. No shared credentials.
 
-Learn more: [Connect AI Tools](/docs/ai/connect-external-tools/connect-ai-tools)
+Learn more: [Connect AI Tools](/docs/ai/mcp-server/claude)

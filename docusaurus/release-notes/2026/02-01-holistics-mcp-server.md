@@ -20,4 +20,4 @@ The MCP server works with Claude Desktop, Claude Code, Cursor, VS Code, OpenAI-c
 
 You can also build your own AI-powered bots and embed them in your product or internal tools - giving your end users a way to ask data questions without needing a Holistics account.
 
-Learn more: [Holistics MCP Server](/docs/ai/connect-external-tools/mcp-server)
+Learn more: [Holistics MCP Server](/docs/ai/mcp-server/capabilities)
