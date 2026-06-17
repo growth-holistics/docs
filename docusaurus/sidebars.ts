@@ -1929,9 +1929,9 @@ const sidebars = {
           type: "category",
           label: "Tutorials",
           items: [
-            "guides/create-custom-chart-video",
             "guides/create-custom-chart-from-vega-lite-lib",
             "guides/create-interactive-custom-charts",
+            "guides/create-custom-chart-video",
           ],
         },
         {
