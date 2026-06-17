@@ -4,6 +4,8 @@ description: "Discover tips and tricks for creating customized charts in Holisti
 slug: /docs/charts/custom-chart-tips-and-tricks
 ---
 
+A few practical shortcuts that make building custom charts faster, from figuring out how many fields to declare to theming the whole chart in one paste. If you are new to custom charts, start with [Understand Custom Chart](/docs/charts/understand-custom-chart) first.
+
 ## 1. Quickly know how many fields you should declare
 
 To know how many fields you should declare for your Custom Chart, you can look at the "data" object or at the “encoding” object of the example template you are referring.
