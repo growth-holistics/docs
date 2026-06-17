@@ -282,7 +282,7 @@ It wires Vega-Lite selections (declared in `params`) to Holistics interactive fe
 | Property | Type | Description |
 | --- | --- | --- |
 | `crossFilterSignals` | Array of strings | Selection names that trigger [Cross Filter](/docs/cross-filtering). |
-| `contextMenuSignals` | Array of strings | Selection names that open the Context Menu (Explore, Date-drill, Drill-through). |
+| `contextMenuSignals` | Array of strings | Selection names that open the Context Menu (Date-drill, Drill-through). |
 
 ```json
 "holisticsConfig": {
