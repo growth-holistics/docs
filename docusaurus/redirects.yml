@@ -1933,10 +1933,6 @@ redirects:
   - src: /docs/charts/custom-chart-properties
     dst: /reference/aml/custom-chart
 
-  # 2026-06-17: faq.md renamed to setup.md
-  - src: /docs/ai/mcp-server/faq
-    dst: /docs/ai/mcp-server/setup
-
   # 2026-06-17: connect-external-tools section reorganized under mcp-server
   - src: /docs/ai/connect-external-tools/mcp-server
     dst: /docs/ai/mcp-server/capabilities
