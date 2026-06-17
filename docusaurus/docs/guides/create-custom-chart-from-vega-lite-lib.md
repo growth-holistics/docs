@@ -1,6 +1,8 @@
 ---
 title: "Create a custom chart from Vega-Lite library"
 description: "Build a custom chart type in Holistics by defining fields and a Vega-Lite template in AML, then reuse that chart type across reports in your organization."
+sidebar_label: "Create a Custom Chart from Vega-Lite Library"
+slug: "/guides/create-custom-chart-from-vega-lite-lib"
 ---
 
 :::tip Before you start
@@ -9,7 +11,7 @@ For the concepts behind a custom chart definition (how fields, options, and the 
 
 This tutorial walks you through the steps to create a [Simple Bar Chart](https://vega.github.io/vega-lite/examples/bar.html) from [Vega-Lite library](https://vega.github.io/vega-lite/examples/). This is our expected result:
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/v3/custom-charts/how-to/how_to_intro.png" width="1663" height="759" />
+<img alt="Simple bar chart rendered as a custom chart in Holistics" title="Expected result: a Simple Bar Chart" src="https://cdn.holistics.io/docs/v3/custom-charts/how-to/how_to_intro.png" width="1663" height="759" />
 
 <Columns align="start">
 <div>
@@ -164,7 +166,7 @@ The `@{...}` syntax is string interpolation. It is how the template reads data a
 
 Add a visualization, then pick your new **Simple Bar Chart** from the chart picker. Drag a dimension into the **Category** slot and a measure into the **Value** slot, and the chart renders:
 
-<img alt="simple-bar-chart.gif" title="" src="https://cdn.holistics.io/docs/v3/custom-charts/how-to/simple-bar-chart.gif" width="1919" height="971" />
+<img alt="Dragging Category and Value fields to build the bar chart" title="Building a report with the custom chart" src="https://cdn.holistics.io/docs/v3/custom-charts/how-to/simple-bar-chart.gif" width="1919" height="971" />
 
 :::note
 Editing the `CustomChartDef` updates every report that uses this chart type, so changes to the definition propagate everywhere at once.

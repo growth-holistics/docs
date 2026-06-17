@@ -1,6 +1,8 @@
 ---
 title: "Make a custom chart interactive"
 description: "Add cross-filtering, drill-through, and highlight effects to custom charts using Vega-Lite point and interval selections, with copy-ready code examples."
+sidebar_label: "Make a Custom Chart Interactive"
+slug: "/guides/create-interactive-custom-charts"
 ---
 
 Custom charts can have the same interactions as Holistics's built-in charts, such as:
@@ -28,7 +30,7 @@ A selection is either point-based or interval-based.
 
 **Point selection (click).** A point selection fires when a user clicks a single value (left click), or selects several values (hold Shift and left click). To deselect, the user clicks a selected value again. Read more in the [Vega-Lite selection docs](https://vega.github.io/vega-lite/docs/parameter.html#select).
 
-<img src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/01.png" width="500" height="350" style={{ display: 'block', margin: "0 auto" }} />
+<img alt="Point selection highlighting a value on a bar chart" title="Point selection" src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/01.png" width="500" height="350" style={{ display: 'block', margin: "0 auto" }} />
 
 **Interval selection (drag).** An interval selection fires when a user holds left click and drags across a range of values. To deselect, the user double-clicks anywhere on the chart.
 
@@ -81,7 +83,7 @@ Each example below starts from a working chart and adds one interaction. The ful
 
 3. Try it. Click a single column, then select a range by holding Shift and clicking. The selected columns should stay highlighted.
 
-   <img alt="" title="" src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/first-milestone.png" width="2276" height="948" />
+   <img alt="Selected columns highlighted while the others fade out" title="Highlighted selection" src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/first-milestone.png" width="2276" height="948" />
 
 4. Add a `strokeWidth` rule so hovered columns get a light stroke and selected columns get a bolder one.
 
@@ -109,7 +111,7 @@ Each example below starts from a working chart and adds one interaction. The ful
 
 5. Try selecting and hovering again. You should see a light stroke on hovered columns and a bolder stroke on selected ones.
 
-   <img alt="" title="" src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/second-milestone.png" width="2286" height="1178" />
+   <img alt="Light stroke on hovered columns and a bolder stroke on selected columns" title="Hover and selection strokes" src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/second-milestone.png" width="2286" height="1178" />
 
 **Full code example:** [Highlight stroke effect on point selection](https://github.com/holistics/custom-chart-library/blob/main/interactive_features/highlight_stroke_effect_on_point_selection.md).
 

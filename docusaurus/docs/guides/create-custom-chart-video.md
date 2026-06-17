@@ -1,6 +1,8 @@
 ---
 title: "Create a custom chart (video walkthrough)"
 description: "A video walkthrough of Holistics Custom Charts, covering what the feature is, when to use it, and how to build one from scratch with a worked example."
+sidebar_label: "Create a Custom Chart (Video Walkthrough)"
+slug: "/guides/create-custom-chart-video"
 ---
 
 :::danger Legacy custom chart

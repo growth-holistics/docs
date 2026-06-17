@@ -1,6 +1,8 @@
 ---
 title: "Style a custom chart"
 description: "Style a custom chart with Vega-Lite's config property, drop in a ready-made theme, and match the look of Holistics's built-in charts."
+sidebar_label: "Style a Custom Chart"
+slug: "/guides/style-custom-charts"
 ---
 
 This guide shows how to style a custom chart with Vega-Lite's [`config`](https://vega.github.io/vega-lite/docs/config.html): how `config` works and how to match the look of Holistics built-in charts.
@@ -30,15 +32,15 @@ If you want a polished look quickly, Vega-Lite ships several themes you can copy
 
 1. Open your chart's example in the [Vega Online Editor](https://vega.github.io/editor/).
 
-   <img alt="" title="" src="https://cdn.holistics.io/docs/v3/custom-charts/tip_customize_1.png" width="867" height="522" />
+   <img alt="Vega-Lite example page with the open-in-editor link" title="Open the example in the Vega editor" src="https://cdn.holistics.io/docs/v3/custom-charts/tip_customize_1.png" width="867" height="522" />
 
 2. Go to the **CONFIG** tab, pick a theme, and copy the config it generates.
 
-   <img alt="" title="" src="https://cdn.holistics.io/docs/v3/custom-charts/tip_customize_2.png" width="969" height="859" />
+   <img alt="CONFIG tab in the Vega editor with a theme selected" title="Copy a theme's config" src="https://cdn.holistics.io/docs/v3/custom-charts/tip_customize_2.png" width="969" height="859" />
 
 3. Paste it into your template's root-level `config`, then tweak the colors and fonts to taste.
 
-   <img alt="" title="" src="https://cdn.holistics.io/docs/v3/custom-charts/tip_customize_3.png" width="629" height="540" />
+   <img alt="Theme config pasted into a Holistics chart template" title="Paste the config into your template" src="https://cdn.holistics.io/docs/v3/custom-charts/tip_customize_3.png" width="629" height="540" />
 
 ## Match the look of built-in charts
 
