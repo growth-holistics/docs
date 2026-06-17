@@ -113,7 +113,7 @@ LLM providers supported by slack-mcp-client: OpenAI, Anthropic, Ollama.
     ```
 
     **NOTE**:
-    * Make sure to replace `https://mcp-<region>.holistics.io/mcp` with the proper [endpoint](/docs/ai/mcp-server/capabilities#connection-url).
+    * Replace the connection URL placeholder with your [connection URL](/docs/ai/mcp-server/setup#oauth).
     * Configure `providers` according to your LLM provider.
 4. Create `.env` inside `slack-bot`:
     ```shell
