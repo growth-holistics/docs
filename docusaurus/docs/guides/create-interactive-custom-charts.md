@@ -1,291 +1,276 @@
 ---
-title: "Tutorial: Create Interactive Custom Charts"
-description: "Use point and interval selections in Vega-Lite to add cross-filtering and drill-through to custom charts, with code examples for highlights and combos."
+title: "Make a custom chart interactive"
+description: "Add cross-filtering, drill-through, and highlight effects to custom charts using Vega-Lite point and interval selections, with copy-ready code examples."
+sidebar_label: "Make a Custom Chart Interactive"
+slug: "/guides/create-interactive-custom-charts"
 ---
-## Introduction
 
-Interactive features like Cross-filter and Drill-through are now available to Custom Charts too. To enable this feature, you will need to declare your user interaction (or "Signal", as Vega-lite calls it) in your chart definition so that your Custom Chart can listen for those interactions.
+Custom charts can have the same interactions as Holistics's built-in charts, such as:
 
-For example, if you want select an interval/ range of data in the chart by dragging your mouse, simply an "Interval" interaction. Your chart will be able to listen for the dragging motion.
+- [Cross-filtering](/docs/cross-filtering)
+- [Drill-through](/docs/interactions/drill-through)
+- [Date drills](/docs/interactions/date-drills)
 
-## Selection Types 
+You enable this in two steps. First, you declare the interactions your chart accepts. Then you wire those interactions to Holistics features. This guide walks you through both.
 
-### Point selection (click selection)
+## How interactions work
 
-:::info 
+Interactions come from two parts of the chart template:
 
-You can read more about point selection in Vega-lite docs here: https://vega.github.io/vega-lite/docs/parameter.html#select. 
+- **Selections** declare what a user can do, such as clicking a data point or dragging to select a range. You define them with Vega-Lite [`params`](/reference/aml/custom-chart#params). Vega-Lite calls a selection a *signal*.
+- **`holisticsConfig`** wires those selections to Holistics features. Two fields matter:
+  - `crossFilterSignals`: selections that trigger [Cross Filter](/docs/cross-filtering).
+  - `contextMenuSignals`: selections that open the context menu (Date-drill, Drill-through).
 
-:::
+For the full property reference, see [`holisticsConfig`](/reference/aml/custom-chart#holisticsconfig) and [`params`](/reference/aml/custom-chart#params). If you are new to chart templates, start with [Understand Custom Chart](/docs/charts/understand-custom-chart).
 
-Point selection happens when a user selects **a value** (by *Left Click*), or **a range of value** (by *holding Shift then Left Click*) on your chart. 
+### Selection types
 
-To deselect, a user would need to Left Click once more time on the selected values.
+A selection is either point-based or interval-based.
 
+**Point selection (click).** A point selection fires when a user clicks a single value (left click), or selects several values (hold Shift and left click). To deselect, the user clicks a selected value again. Read more in the [Vega-Lite selection docs](https://vega.github.io/vega-lite/docs/parameter.html#select).
 
-<img src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/01.png" width="500" height="350" style={{ display: 'block', margin: "0 auto" }} />
+<img alt="Point selection highlighting a value on a bar chart" title="Point selection" src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/01.png" width="500" height="350" style={{ display: 'block', margin: "0 auto" }} />
 
-<!-- #### Point on hover selection (hover selection) -->
-
-
-### Interval selection 
-
-Interval selection happens when a user creates selection by holding Left Click then dragging it across their chosen values. 
-
-To deselect, a user would need to Double Click on anywhere in the chart.
+**Interval selection (drag).** An interval selection fires when a user holds left click and drags across a range of values. To deselect, the user double-clicks anywhere on the chart.
 
 <VideoPlayer src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/01.mp4" />
 
+## Interaction examples
 
-## Interactive Custom Chart Guides
-### Create highlight/stroke effect on point selection
+Each example below starts from a working chart and adds one interaction. The full, copy-ready code for each one lives in the [Custom Chart Library](https://github.com/holistics/custom-chart-library/tree/main/interactive_features).
 
-#### Outcome
-When a user selects a column, or a range of columns (using Shift-Left Click), the data should be highlighted. Additionally, on mouse hover, there should be a stroke outlining the column.
+### Highlight selected columns on point selection
+
+**Outcome.** When a user selects one or more columns, those columns stay fully visible while the rest fade out. On hover, a stroke outlines the column.
 
 <VideoPlayer src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome1.mp4" />
 
-#### Step-by-step instruction
+1. In your template, declare two point selections in `params`: one that fires on click, and one that fires on hover.
 
-1. In your **Template** definition, create a Point Selection declaration so that your chart can recognize this type of user's interaction.
-    
-```json
-template: @vgl {
-    ...
-    "params": [
-            // This selection is only effective when user hovers over it
-            {
-            "name": "pointSelectionOnMouseOver",
-            "select": {"type": "point", "on": "mouseover"}
-            },
-                // This selection is effective when user clicks on the chart
-            {"name": "normalPointSelection", "select": "point"}
-    ],
-    ...
-}
-```
-2. Next, let's define a `fillOpacity` rule so that on user's selection, the selected column(s) would have full opacity while the others would be faded out. 
-    
-```json
-template: @vgl {
-...
-    "mark": {
-        // define color for your columns
-        "fill": "#484848"
-    },
-    "encoding": {
-        "fillOpacity": {
-            // selected columns will have full visibility
-        "condition": {"param": "normalPointSelection", "value": 1},
-            // unselected columns will only be visible 30%
-        "value": 0.3
-        },
-    }
-...
-}
-```
+   ```aml
+   template: @vgl {
+     ...
+     "params": [
+       // effective only while the user hovers
+       { "name": "pointSelectionOnMouseOver", "select": {"type": "point", "on": "mouseover"} },
+       // effective when the user clicks
+       { "name": "normalPointSelection", "select": "point" }
+     ]
+     ...
+   }
+   ```
 
-3. Now try: 
- - Click on a single column.
- - Select a range of columns by holding Shift and click on them.
- 
-You should see that the selected columns are highlighted.
+2. Add a `fillOpacity` rule so selected columns keep full opacity while the rest fade.
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/first-milestone.png" width="2276" height="948" />
+   ```aml
+   template: @vgl {
+     ...
+     "mark": {
+       "fill": "#484848"   // base color of the columns
+     },
+     "encoding": {
+       "fillOpacity": {
+         // selected columns stay fully visible
+         "condition": {"param": "normalPointSelection", "value": 1},
+         // unselected columns fade to 30%
+         "value": 0.3
+       }
+     }
+     ...
+   }
+   ```
 
-4. Next, let's create stroke when you hover over a column(s). Your selected columns should have bolder stroke than the hover ones. 
-    
-```json
-template: @vgl {
-...
-"encoding":{
-    "mark": {
-        // define color for your stroke
-        "stroke": "black",
-    },
-    "strokeWidth": {
-        "condition": [
-            {
-                    // stroke border value is 2 on selected columns
-            "param": "normalPointSelection",
-            "empty": false,
-            "value": 2
-            },
-            {
-                    // stroke border value is 1 on hover columns
-            "param": "pointSelectionOnMouseOver",
-            "empty": false,
-            "value": 1
-            }
-        ],
-            // by default, there should be no stroke
-        "value": 0
-        }
-    }
-...
-}
-```
+3. Try it. Click a single column, then select a range by holding Shift and clicking. The selected columns should stay highlighted.
 
-5. Try selecting and hovering on your columns. You should see there is a light stroke on hovered column(s), and bolder stroke(s) on selected one.
+   <img alt="Selected columns highlighted while the others fade out" title="Highlighted selection" src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/first-milestone.png" width="2276" height="948" />
 
-<img alt="" title="" src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/second-milestone.png" width="2286" height="1178" />
+4. Add a `strokeWidth` rule so hovered columns get a light stroke and selected columns get a bolder one.
 
+   ```aml
+   template: @vgl {
+     ...
+     "mark": {
+       "fill": "#484848",
+       "stroke": "black"   // stroke color
+     },
+     "encoding": {
+       "strokeWidth": {
+         "condition": [
+           // bolder stroke (2) on selected columns
+           { "param": "normalPointSelection", "empty": false, "value": 2 },
+           // light stroke (1) on hovered columns
+           { "param": "pointSelectionOnMouseOver", "empty": false, "value": 1 }
+         ],
+         "value": 0   // no stroke by default
+       }
+     }
+     ...
+   }
+   ```
 
-#### Full code example
+5. Try selecting and hovering again. You should see a light stroke on hovered columns and a bolder stroke on selected ones.
 
-Visit [Create highlight/stroke effect on point selection](https://github.com/holistics/custom-chart-library/blob/main/interactive_features/highlight_stroke_effect_on_point_selection.md) for the full code example.
+   <img alt="Light stroke on hovered columns and a bolder stroke on selected columns" title="Hover and selection strokes" src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/second-milestone.png" width="2286" height="1178" />
 
+**Full code example:** [Highlight stroke effect on point selection](https://github.com/holistics/custom-chart-library/blob/main/interactive_features/highlight_stroke_effect_on_point_selection.md).
 
-### Enable Cross Filtering on point selection
+### Cross-filter on point selection
 
-:::info **What is Cross Filtering?**
-
-💡
-Cross filtering creates shared filters that are applied to all report widgets in your dashboard. To learn more about this feature, head over to [Cross Filter](/docs/cross-filtering).
-
+:::info What is Cross Filter?
+Cross Filter creates shared filters that apply to all report widgets in your dashboard. To learn more, see [Cross Filter](/docs/cross-filtering).
 :::
 
-#### Outcome
-
-When a user selects a data range on your chart, a cross filter containing the selected range would be applied to all report widgets in your dashboard. 
+**Outcome.** When a user selects data on your chart, a cross filter for that selection is applied to every widget in the dashboard.
 
 <VideoPlayer src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome2.mp4" />
 
-#### Prerequisite
+**Prerequisite:** a chart with a point selection declared. The [highlight example](#highlight-selected-columns-on-point-selection) above is a good starting point.
 
-For highlight/stroke effect on user's point selection, please see [Create highlight/stroke effect on user's point selection guide](#create-highlightstroke-effect-on-point-selection).
+1. In your template, declare a point selection in `params`.
 
-#### Step-by-step instruction
+   ```aml
+   template: @vgl {
+     ...
+     "params": [
+       // effective when the user clicks
+       { "name": "normalPointSelection", "select": "point" }
+     ]
+     ...
+   }
+   ```
 
-1. In your **Template** definition, create a **point selection** declaration so that your chart can recognize this type of user's interaction.
-    
-```json
-template: @vgl {
-    ...
-    "params": [
-                // This selection is effective when user clicks on the chart
-            {"name": "normalPointSelection", "select": "point"}
-    ],
-    ...
-}
-```
-2. In your **Template** definition, add **holisticsConfig** field. Add **crossFilterSignals** field. Then, insert your Point Selection from step 1 into this field. 
-    
-```json
-template: @vgl {
-    ...
-    "holisticsConfig": {
-        "crossFilterSignals": ["normalPointSelection"],
-    }
-    ...
-}
-```
-3. Let's try: 
-- Click on a single column.
-- Select a range of columns by holding Shift and click on them.
+2. Add a `holisticsConfig` field with `crossFilterSignals`, and list the point selection from step 1.
 
-On these actions, a cross filter should be created and applied to other reports in your dashboard.
+   ```aml
+   template: @vgl {
+     ...
+     "holisticsConfig": {
+       "crossFilterSignals": ["normalPointSelection"]
+     }
+     ...
+   }
+   ```
 
-#### Full code example
+3. Try it. Click a single column, or select a range with Shift and click. A cross filter should be created and applied to the other reports in your dashboard.
 
-Visit [Enable Cross Filter on point selection](https://github.com/holistics/custom-chart-library/blob/main/interactive_features/cross_filter_on_point_selection.md)
-for the full code example.
+**Full code example:** [Cross Filter on point selection](https://github.com/holistics/custom-chart-library/blob/main/interactive_features/cross_filter_on_point_selection.md).
 
-### Enable Cross Filtering on interval selection
+### Cross-filter on interval selection
 
-#### Outcome
-
-When a user creates an interval selection (by holding Left Click then dragging it across your chosen values) on your chart, a cross filter would be applied to all report widgets in your dashboard. 
+**Outcome.** When a user drags to select an interval on your chart, a cross filter for that range is applied to every widget in the dashboard.
 
 <VideoPlayer src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome3.mp4" />
 
-#### Prerequisite
+**Prerequisite:** a working custom chart you can add a selection to.
 
-For highlight/stroke effect on user's point selection, please see [Create highlight/stroke effect on user's point selection guide](#create-highlightstroke-effect-on-point-selection).
+1. In your template, declare an interval selection in `params`.
 
-#### Step-by-step instruction
+   ```aml
+   template: @vgl {
+     ...
+     "params": [
+       {
+         "name": "intervalSelection",
+         "select": {"type": "interval", "encodings": ["x"]}
+       }
+     ]
+     ...
+   }
+   ```
 
-1. In your **Template** definition, create an **interval** **selection** declaration so that your chart can recognize this type of user's interaction.
-    
-```json
-template: @vgl {
-    ...
-    {
-        "name": "intervalSelection",
-        "select": {"type": "interval", "encodings": ["x"]} 
-        }
-    ...
-}
-```
-2. In your **Template** definition, add **holisticsConfig** field. Add **crossFilterSignals** field. Then, insert your Point Selection from step 1 into this field. 
-    
-```json
-template: @vgl {
-    ...
-    "holisticsConfig": {
-        "crossFilterSignals": ["intervalSelection"],
-    }
-    ...
-}
-```
-    
-3. Let's try: 
-- Create an interval selection by holding Left Click and dragging it across your chosen values.
+2. Add a `holisticsConfig` field with `crossFilterSignals`, and list the interval selection from step 1.
 
-A cross filter should be created and applied to other reports in your dashboard.
+   ```aml
+   template: @vgl {
+     ...
+     "holisticsConfig": {
+       "crossFilterSignals": ["intervalSelection"]
+     }
+     ...
+   }
+   ```
 
-#### Full code example
+3. Try it. Hold left click and drag across a range of values. A cross filter should be created and applied to the other reports in your dashboard.
 
-Visit [Enable Cross Filter on interval selection](https://github.com/holistics/custom-chart-library/blob/main/interactive_features/cross_filter_on_interval_selection.md) for the full code example.
+**Full code example:** [Cross Filter on interval selection](https://github.com/holistics/custom-chart-library/blob/main/interactive_features/cross_filter_on_interval_selection.md).
 
+### Cross-filter all sub-charts in a combo chart
 
-
-### Enable Cross Filter for all sub-charts in a Mixed Chart
-
-#### Outcome
+**Outcome.** A selection on a combo (mixed) chart applies the cross filter to every sub-chart in the layer, not just the one the user interacted with.
 
 <VideoPlayer src="https://cdn.holistics.io/docs/custom-chart/interactive-charts/outcome5.mp4" />
 
+**Prerequisite:** a combo chart built with a Vega-Lite `layer`. See [Cross Filter on sub-charts in a combo chart](https://github.com/holistics/custom-chart-library/blob/main/interactive_features/cross_filter_on_subcharts_combo_chart.md) for how to build one.
 
-#### Prerequisite
+1. In your template, find the sub-chart in the `layer` array that the cross filter should also apply to.
 
-For instructions on how to build a mixed chart, see: [Tutorial: Create a Combo Chart](https://github.com/holistics/custom-chart-library/blob/main/interactive_features/cross_filter_on_subcharts_combo_chart.md) . 
+   ```aml
+   template: @vgl {
+     ...
+     "layer": [
+       // your bar chart definition
+       { ... },
+       // your line chart definition (the one we'll filter)
+       { ... }
+     ]
+     ...
+   }
+   ```
 
-#### Step-by-step instruction
+2. Add a `transform` to that sub-chart with a `filter` that takes the user's selection as its `param`.
 
-1. In your **Template** definition, navigate to the definition of the sub-chart that you want the cross filter would be applied to. 
+   ```aml
+   template: @vgl {
+     ...
+     "layer": [
+       { ... },   // your bar chart definition
+       {
+         "transform": [
+           // filter this sub-chart by the user's interval selection
+           { "filter": {"param": "intervalSelection"} }
+         ]
+         // ...the rest of the sub-chart definition
+       }
+     ]
+     ...
+   }
+   ```
 
-```json
-template: @vgl {
-	...
-	"layer": [{ // Your bar chart definition },
-                { // Your line chart definition - Let's define some rules so that cross filter 
-                //would be applied to this subchart. 
-                }]
-	...	
-}
-```
+3. Create a cross filter on your dashboard and confirm the sub-chart updates along with the rest.
 
-2. Add **transform** field into the definition. In this field, add a **filter** that takes your user's selection as its **params.** 
+**Full code example:** [Cross Filter on sub-charts in a combo chart](https://github.com/holistics/custom-chart-library/blob/main/interactive_features/cross_filter_on_subcharts_combo_chart.md).
 
-```json
-template: @vgl {
-	...
-	"layer": [{ // Your bar chart definition },
-			{
-        "transform": [{
-					// Remember to declare your intervalSelection!
-          "filter": {"param": "intervalSelection"}
-        }],
-        // the rest of the sub-chart definition
-      }]
-	...	
-}
+### Drill-through on point selection
 
-```
+**Outcome.** When a user clicks a data point, the Holistics context menu opens so they can Date-drill or Drill-through, just like on a built-in chart.
 
-3. Try creating a cross-filter on your dashboard and see if your sub-chart changes accordingly. 
+**Prerequisite:** a chart with a point selection declared (see the [cross-filter example](#cross-filter-on-point-selection)).
 
-#### Full code example
+1. In your template, declare a point selection in `params`.
 
-Visit [Enable Cross Filter for all sub-charts in a Combo Chart](https://github.com/holistics/custom-chart-library/blob/main/interactive_features/cross_filter_on_subcharts_combo_chart.md) for the full code example.
+   ```aml
+   template: @vgl {
+     ...
+     "params": [
+       { "name": "normalPointSelection", "select": "point" }
+     ]
+     ...
+   }
+   ```
+
+2. Add a `holisticsConfig` field with `contextMenuSignals`, and list the point selection from step 1.
+
+   ```aml
+   template: @vgl {
+     ...
+     "holisticsConfig": {
+       "contextMenuSignals": ["normalPointSelection"]
+     }
+     ...
+   }
+   ```
+
+3. Try it. Click a data point and the context menu should appear, with options to Date-drill and Drill-through.
+
+A selection can drive both features at once. List it in `crossFilterSignals` and `contextMenuSignals` to have the same click cross-filter the dashboard and open the context menu. For the full property reference, see [`holisticsConfig`](/reference/aml/custom-chart#holisticsconfig).

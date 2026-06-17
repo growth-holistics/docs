@@ -1,7 +1,13 @@
 ---
-title: "Video Tutorial: Create a Custom Chart"
+title: "Create a custom chart (video walkthrough)"
 description: "A video walkthrough of Holistics Custom Charts, covering what the feature is, when to use it, and how to build one from scratch with a worked example."
+sidebar_label: "Create a Custom Chart (Video Walkthrough)"
+slug: "/guides/create-custom-chart-video"
 ---
+
+:::danger Legacy custom chart
+This video shows the legacy **Admin Settings** workflow. The current approach defines charts as code with a `CustomChartDef` block. See [Custom Charts](/docs/charts/custom-charts) to get started.
+:::
 
 Below is a video tutorial of Custom Charts. The video covers:
 - What Custom Chart is, and when you will need it

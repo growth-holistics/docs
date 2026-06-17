@@ -529,7 +529,7 @@ redirects:
 
   # 2024-05-08
   - src: /docs/custom-chart-tips-and-tricks
-    dst: /docs/charts/custom-chart-tips-and-tricks
+    dst: /guides/style-custom-charts
 
   # 2024-05-08
   - src: /docs/data-sort
@@ -1946,3 +1946,6 @@ redirects:
     dst: /docs/ai/mcp-server/slack
   - src: /docs/ai/connect-external-tools/build-custom-ai-application
     dst: /docs/ai/mcp-server/custom-ai-app
+  # 2026-06-17: tips & tricks page removed; styling content moved to a dedicated tutorial
+  - src: /docs/charts/custom-chart-tips-and-tricks
+    dst: /guides/style-custom-charts

@@ -61,7 +61,7 @@ The CLI opens your browser to complete login — no API key needed.
   <TabItem value="apac" label="APAC (secure.holistics.io)">
 
     ```bash
-    holistics auth secure
+    holistics auth apac
     ```
 
   </TabItem>

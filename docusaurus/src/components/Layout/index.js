@@ -214,12 +214,15 @@ export function Aside({title, children}) {
   );
 }
 
-export function Columns({reverse = false, children}) {
+export function Columns({reverse = false, align, children}) {
   const count = React.Children.count(children) || 1;
   return (
     <div
       className={clsx(styles.scope, styles.columns, reverse && styles.columnsReverse)}
-      style={{gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))`}}>
+      style={{
+        gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))`,
+        ...(align ? {alignItems: align} : null),
+      }}>
       {children}
     </div>
   );

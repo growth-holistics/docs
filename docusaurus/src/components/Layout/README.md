@@ -131,6 +131,7 @@ Some explanation, with **markdown** and [links](/as-code/aml/).
 | Prop | Type | Notes |
 |---|---|---|
 | `reverse` | boolean | Optional. Flips column order on desktop (e.g. image-left); still stacks on mobile. |
+| `align` | string | Optional. Sets `align-items` for the columns (e.g. `start` to top-align). Defaults to `center` (good for text-beside-image). Use `start` when columns hold blocks of differing height, like two code snippets. |
 
 ### `<Aside>`
 
