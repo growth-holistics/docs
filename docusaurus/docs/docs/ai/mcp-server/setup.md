@@ -9,7 +9,7 @@ image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-## Enable MCP Server
+## Enable MCP server
 
 This is a one-time setup done by a workspace admin. Go to [AI Settings](/docs/ai/ai-settings) and enable both **[Holistics AI](/docs/ai/enable-ai)** and the **MCP Server**. 
 

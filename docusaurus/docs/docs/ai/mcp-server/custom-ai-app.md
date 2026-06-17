@@ -1,6 +1,6 @@
 ---
 title: "Custom AI app"
-sidebar_label: "Custom AI app"
+sidebar_label: "Custom AI App"
 description: "Add Holistics MCP to a custom AI application built with the OpenAI Responses API to query data and run analytics."
 slug: "/docs/ai/mcp-server/custom-ai-app"
 image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
