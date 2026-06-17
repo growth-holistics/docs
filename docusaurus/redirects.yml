@@ -529,7 +529,7 @@ redirects:
 
   # 2024-05-08
   - src: /docs/custom-chart-tips-and-tricks
-    dst: /docs/charts/custom-chart-tips-and-tricks
+    dst: /guides/style-custom-charts
 
   # 2024-05-08
   - src: /docs/data-sort
@@ -1932,3 +1932,7 @@ redirects:
   # 2026-06-15: custom chart properties page converted to AML reference
   - src: /docs/charts/custom-chart-properties
     dst: /reference/aml/custom-chart
+
+  # 2026-06-17: tips & tricks page removed; styling content moved to a dedicated tutorial
+  - src: /docs/charts/custom-chart-tips-and-tricks
+    dst: /guides/style-custom-charts

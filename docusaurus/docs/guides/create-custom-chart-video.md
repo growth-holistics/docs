@@ -1,5 +1,5 @@
 ---
-title: "Video walkthrough: Create a custom chart"
+title: "Create a custom chart (video walkthrough)"
 description: "A video walkthrough of Holistics Custom Charts, covering what the feature is, when to use it, and how to build one from scratch with a worked example."
 ---
 

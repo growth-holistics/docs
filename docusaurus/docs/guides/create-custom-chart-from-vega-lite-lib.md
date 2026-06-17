@@ -1,5 +1,5 @@
 ---
-title: "Create a Custom Chart from Vega-Lite Library"
+title: "Create a custom chart from Vega-Lite library"
 description: "Build a custom chart type in Holistics by defining fields and a Vega-Lite template in AML, then reuse that chart type across reports in your organization."
 ---
 
@@ -183,6 +183,6 @@ When you copy a Vega-Lite spec, remember the two changes from [Step 3](#step-3-w
 
 ## Next steps
 
-- Add styling controls (toggles, color pickers, dropdowns) with [options](/reference/aml/custom-chart#options).
-- Make the chart respond to clicks and selections in [Tutorial: Create Interactive Custom Charts](/guides/create-interactive-custom-charts).
-- Pick up shortcuts in [Custom Chart Tips and Tricks](/docs/charts/custom-chart-tips-and-tricks).
+- Make your chart match your built-in charts in [Style a custom chart](/guides/style-custom-charts).
+- [Make a custom chart interactive](/guides/create-interactive-custom-charts) so users can click and drag to filter.
+- Add user-configurable styling controls with [options](/reference/aml/custom-chart#options).

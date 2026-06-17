@@ -1930,14 +1930,10 @@ const sidebars = {
           label: "Tutorials",
           items: [
             "guides/create-custom-chart-from-vega-lite-lib",
+            "guides/style-custom-charts",
             "guides/create-interactive-custom-charts",
             "guides/create-custom-chart-video",
           ],
-        },
-        {
-          type: "doc",
-          id: "docs/charts/custom-charts/custom-chart-tips-and-tricks",
-          label: "Tips and Tricks",
         },
       ],
     },

@@ -1,5 +1,5 @@
 ---
-title: "Create Interactive Custom Charts"
+title: "Make a custom chart interactive"
 description: "Add cross-filtering, drill-through, and highlight effects to custom charts using Vega-Lite point and interval selections, with copy-ready code examples."
 ---
 

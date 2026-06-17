@@ -277,7 +277,7 @@ See the [Vega-Lite params documentation](https://vega.github.io/vega-lite/docs/p
 #### Holistics-specific template properties
 
 ##### `holisticsConfig`
-It wires Vega-Lite selections (declared in `params`) to Holistics interactive features. See [Tutorial: Create Interactive Custom Charts](/guides/create-interactive-custom-charts) for a full walkthrough.
+It wires Vega-Lite selections (declared in `params`) to Holistics interactive features. See [Make a custom chart interactive](/guides/create-interactive-custom-charts) for a full walkthrough.
 
 | Property | Type | Description |
 | --- | --- | --- |
