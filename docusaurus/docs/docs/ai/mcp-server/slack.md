@@ -1,13 +1,13 @@
 ---
 title: "Build an AI chatbot in Slack"
-sidebar_label: "Build an AI Chatbot in Slack"
+sidebar_label: "Slack"
 description: "Run a self-hosted Slack bot that connects to Holistics MCP so your team can query data directly from Slack."
-slug: "/docs/ai/connect-external-tools/slack"
+slug: "/docs/ai/mcp-server/slack"
 image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
 ---
 
 ## Introduction
-This guide walks you through running your own Slack bot that connects to [Holistics MCP server](/docs/ai/connect-external-tools/mcp-server), enabling your team to chat with your Holistics data on Slack.
+This guide walks you through running your own Slack bot that connects to [Holistics MCP server](/docs/ai/mcp-server/capabilities), enabling your team to chat with your Holistics data on Slack.
 
 :::warning DISCLAIMER
 This guide uses open-source code (https://github.com/tuannvm/slack-mcp-client) as an example to implement the Slack bot.
@@ -23,7 +23,7 @@ This guide uses open-source code (https://github.com/tuannvm/slack-mcp-client) a
 * **Slack Bot**: The bot runtime that listens and responds to Slack messages.
     * It uses the LLM from the LLM provider to write responses and prepare tool calls.
     * It executes the tool calls on the MCP servers.
-* [**Holistics MCP Server**](/docs/ai/connect-external-tools/mcp-server): The server that accepts the Bot's tool call requests to perform analytical tasks on Holistics and return the result to the Bot.
+* [**Holistics MCP Server**](/docs/ai/mcp-server/capabilities): The server that accepts the Bot's tool call requests to perform analytical tasks on Holistics and return the result to the Bot.
 
 ## Walkthrough
 ### A. Set up your LLM provider
@@ -113,7 +113,7 @@ LLM providers supported by slack-mcp-client: OpenAI, Anthropic, Ollama.
     ```
 
     **NOTE**:
-    * Make sure to replace `https://mcp-<region>.holistics.io/mcp` with the proper [endpoint](/docs/ai/connect-external-tools/mcp-server#connection-url).
+    * Make sure to replace `https://mcp-<region>.holistics.io/mcp` with the proper [endpoint](/docs/ai/mcp-server/capabilities#connection-url).
     * Configure `providers` according to your LLM provider.
 4. Create `.env` inside `slack-bot`:
     ```shell

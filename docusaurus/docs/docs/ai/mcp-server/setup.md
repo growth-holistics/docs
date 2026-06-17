@@ -1,33 +1,38 @@
 ---
-title: "MCP Server"
-sidebar_label: "MCP Server"
-description: "Learn how Holistics AI is connected to external tools via MCP Server"
-slug: "/docs/ai/connect-external-tools/mcp-server"
+title: "Set up"
+sidebar_label: "Set up"
+description: "Connection details and troubleshooting for the Holistics MCP Server."
+slug: "/docs/ai/mcp-server/setup"
 image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-## What is MCP Server?
+## Enable MCP Server
 
-Holistics connects to external tools via its **MCP (Model Context Protocol) Server.** MCP is an open standard that defines how your tool discovers what Holistics can do, calls those capabilities, and receives results. When your tool connects to Holistics via MCP, it can query datasets, list dashboards, export data, and more.
+This is a one-time setup done by a workspace admin. Go to [AI Settings](/docs/ai/ai-settings) and enable both **[Holistics AI](/docs/ai/enable-ai)** and the **MCP Server**. 
 
-## Why MCP Server?
 
-The MCP Server lets you combine the best of both worlds:
+<img alt="ai-mcp-setting" title="ai-mcp-setting" src="https://cdn.holistics.io/product/ai-enable-mcp-20260518-886.png" width="2464" height="744" />
 
-* **Holistics** brings your governed data — datasets, dashboards, metrics, and [AI-powered exploration](/docs/ai/capabilities)
-* **Your AI agent** brings its reasoning ability, other connected tools, and the interface your team already uses
 
-The result: your AI tool can answer data questions, build dashboards, and run analytics — all through natural conversation, without switching apps.
+## Authentication
 
-## Connection details
+Holistics MCP supports two authentication methods. Choose the one that best fits your needs:
 
-The Holistics MCP Server uses **Streamable HTTP** transport. You'll need a connection URL and an authentication method to connect.
+| | OAuth (recommended) | API key |
+|---|---|---|
+| **Best for** | Individual users connecting under their own Holistics identity | Admins managing keys centrally, or automated workflows |
+| **Setup complexity** | Low — browser login flow | Medium — manual configuration |
+| **Key management** | Automatic | Manual |
+| **User permissions** | Uses your Holistics account permissions | Uses the API key owner's permissions |
 
-### Connection URL
-Select options to build your connection URL:
+### OAuth
+
+<VideoPlayer src="https://cdn.holistics.io/product/ai-mcp-oauth-20260518-894.mp4" autoPlay={false} />
+
+Your connection URL depends on your data center region and the Holistics environment you want your AI to work with.
 
 <p className="picker-label">App domain</p>
 
@@ -36,6 +41,7 @@ Select options to build your connection URL:
     <p className="picker-label">Environment</p>
     <Tabs groupId="holistics-env" queryString className="tabs--button">
       <TabItem value="reporting" label="Reporting">
+        <p className="picker-label" style={{textTransform: 'none'}}>Let your AI work with published Holistics objects — those on the Reporting tab.</p>
         <p className="picker-label">Connection URL</p>
 
         ```text
@@ -44,6 +50,7 @@ Select options to build your connection URL:
 
       </TabItem>
       <TabItem value="development" label="Development">
+        <p className="picker-label" style={{textTransform: 'none'}}>Let your AI work with unpublished Holistics objects in your current AMQL project branch — those on the Development tab.</p>
         <p className="picker-label">Connection URL</p>
 
         ```text
@@ -57,6 +64,7 @@ Select options to build your connection URL:
     <p className="picker-label">Environment</p>
     <Tabs groupId="holistics-env" queryString className="tabs--button">
       <TabItem value="reporting" label="Reporting">
+        <p className="picker-label" style={{textTransform: 'none'}}>Let your AI work with published Holistics objects — those on the Reporting tab.</p>
         <p className="picker-label">Connection URL</p>
 
         ```text
@@ -65,6 +73,7 @@ Select options to build your connection URL:
 
       </TabItem>
       <TabItem value="development" label="Development">
+        <p className="picker-label" style={{textTransform: 'none'}}>Let your AI work with unpublished Holistics objects in your current AMQL project branch — those on the Development tab.</p>
         <p className="picker-label">Connection URL</p>
 
         ```text
@@ -78,6 +87,7 @@ Select options to build your connection URL:
     <p className="picker-label">Environment</p>
     <Tabs groupId="holistics-env" queryString className="tabs--button">
       <TabItem value="reporting" label="Reporting">
+        <p className="picker-label" style={{textTransform: 'none'}}>Let your AI work with published Holistics objects — those on the Reporting tab.</p>
         <p className="picker-label">Connection URL</p>
 
         ```text
@@ -86,6 +96,7 @@ Select options to build your connection URL:
 
       </TabItem>
       <TabItem value="development" label="Development">
+        <p className="picker-label" style={{textTransform: 'none'}}>Let your AI work with unpublished Holistics objects in your current AMQL project branch — those on the Development tab.</p>
         <p className="picker-label">Connection URL</p>
 
         ```text
@@ -122,35 +133,13 @@ https://mcp-<REGION>.holistics.io/<ENV>/mcp
 
 </details>
 
-### Authentication
+### API key
 
-Holistics MCP supports two authentication methods.
-
-**OAuth (recommended when available)**
-
-Your tool redirects you through a standard login flow. You authenticate with your Holistics account, approve access, and your tool handles token refresh automatically — no credential management on your end.
-
-Best when:
-- Multiple users connect under their own Holistics identities
-- You want per-user access control and audit trails
-
-**API Key**
-
-Pass a Holistics API key via the `X-Holistics-Key` HTTP header. It's long-lived and requires no login flow.
-
-Find your API key under **Account Settings** in Holistics.
+Pass a Holistics API key via the `X-Holistics-Key` HTTP header. It's long-lived and requires no login flow. Find your key under **Account settings** in Holistics.
 
 <img alt="Holistics Account Settings page showing the API key location" src="https://media.holistics.io/4a2b763e-account-settings.png" width="500" />
 
-Best when:
-- You're running a server-side or automated integration with no user present (e.g. a Slack bot, a custom agent)
-- Your tool doesn't support OAuth
-
-Notes:
-API key requests are attributed to the key owner's account — all users of a shared deployment act as the same Holistics identity. Use OAuth when individual identity matters.
-
-
-## Test your connection
+## Test and troubleshoot
 
 If your AI tool can't connect, use [MCP Inspector](https://modelcontextprotocol.io/legacy/tools/inspector) to test the server directly.
 
