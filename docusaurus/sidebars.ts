@@ -562,7 +562,7 @@ const sidebars = {
           collapsible: true,
           label: "MCP Server",
           items: [
-            "docs/ai/mcp-server/capabilities",
+            "docs/ai/mcp-server/index",
             "docs/ai/mcp-server/setup",
             "docs/ai/mcp-server/claude",
             "docs/ai/mcp-server/claude-code",

@@ -1935,13 +1935,17 @@ redirects:
 
   # 2026-06-17: connect-external-tools section reorganized under mcp-server
   - src: /docs/ai/connect-external-tools/mcp-server
-    dst: /docs/ai/mcp-server/capabilities
+    dst: /docs/ai/mcp-server
   - src: /docs/ai/connect-external-tools/connect-ai-tools
     dst: /docs/ai/mcp-server/claude
   - src: /docs/ai/connect-external-tools/slack
     dst: /docs/ai/mcp-server/slack
   - src: /docs/ai/connect-external-tools/build-custom-ai-application
     dst: /docs/ai/mcp-server/custom-ai-app
+  # 2026-07-07: mcp-server/capabilities renamed to mcp-server/index (slug now /docs/ai/mcp-server)
+  - src: /docs/ai/mcp-server/capabilities
+    dst: /docs/ai/mcp-server
+
   # 2026-06-17: tips & tricks page removed; styling content moved to a dedicated tutorial
   - src: /docs/charts/custom-chart-tips-and-tricks
     dst: /guides/style-custom-charts

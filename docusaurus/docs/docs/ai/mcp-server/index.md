@@ -2,7 +2,7 @@
 title: "Overview"
 sidebar_label: "Overview"
 description: "Learn how Holistics AI is connected to external tools via MCP Server"
-slug: "/docs/ai/mcp-server/capabilities"
+slug: "/docs/ai/mcp-server"
 image: "https://media.holistics.io/88896a56-ai-thumbnail.png"
 ---
 
